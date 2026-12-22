@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2648 - Modular SDK checkpoint
+
+Complete a clean full regression run with native probes and the reference provider prepared. Refresh readiness from a passing report. Continue separating image decoding and execution helpers from shared module lifecycle. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 Check the fresh pull request workflow against the promotion commit. Keep the historical backend variant isolated. Extend behavior coverage of the new comparator and maintain the separate [compiler reproduction profiles](validation/part-2643/README.md) when updating the corpus.

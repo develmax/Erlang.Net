@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
+  </ItemGroup>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Runtime.Beam</PackageId>
+  </PropertyGroup>
+</Project>

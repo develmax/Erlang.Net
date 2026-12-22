@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Compiler/Erlang.Compiler/ClrSources.props" />
+  <ItemGroup>
+    <Compile Include="@(ClrSource)" />
+    <ProjectReference Include="../../Otp/Managed/Erlang.Otp.Behaviours/Erlang.Otp.Behaviours.csproj" />
+    <InternalsVisibleTo Include="Erlang.Compiler" />
+    <InternalsVisibleTo Include="Erlang.Tests" />
+    <InternalsVisibleTo Include="Erlang.CompilerPasses" />
+  </ItemGroup>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Runtime.Clr</PackageId>
+  </PropertyGroup>
+</Project>

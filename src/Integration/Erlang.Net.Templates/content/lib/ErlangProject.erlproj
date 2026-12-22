@@ -1,0 +1,7 @@
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ErlangBackend>Clr</ErlangBackend>
+  </PropertyGroup>
+</Project>

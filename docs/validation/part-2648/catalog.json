@@ -1,0 +1,493 @@
+{
+  "Erlang.Net": {
+    "bytes": 112868,
+    "dependencies": [
+      "Erlang.Net.CSharp"
+    ],
+    "libraries": [],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.CSharp": {
+    "bytes": 39152965,
+    "dependencies": [],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Behaviours.dll",
+      "lib/net10.0/Erlang.Otp.Kernel.dll",
+      "lib/net10.0/Erlang.Otp.Stdlib.dll",
+      "lib/net10.0/Erlang.Runtime.Beam.dll",
+      "lib/net10.0/Erlang.Runtime.Bundle.dll",
+      "lib/net10.0/Erlang.Runtime.Clr.dll",
+      "lib/net10.0/Erlang.Runtime.dll",
+      "lib/net10.0/Erlang.Serialization.dll",
+      "lib/net10.0/Erlang.Terms.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Compiler": {
+    "bytes": 14762337,
+    "dependencies": [
+      "Erlang.Net.Runtime",
+      "Erlang.Net.Runtime.Clr",
+      "Erlang.Otp.Behaviours"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Compiler.dll",
+      "lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll",
+      "lib/net10.0/Microsoft.CodeAnalysis.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Runtime": {
+    "bytes": 114356,
+    "dependencies": [
+      "Erlang.Net.Runtime.Beam",
+      "Erlang.Net.Runtime.Core",
+      "Erlang.Otp.Kernel.Managed",
+      "Erlang.Otp.Stdlib.Managed"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Runtime.Bundle.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Runtime.Beam": {
+    "bytes": 135349,
+    "dependencies": [
+      "Erlang.Net.Runtime.Core"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Runtime.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Runtime.Clr": {
+    "bytes": 277910,
+    "dependencies": [
+      "Erlang.Otp.Behaviours"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Runtime.Clr.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Runtime.Core": {
+    "bytes": 2366607,
+    "dependencies": [
+      "Erlang.Net.Serialization",
+      "Erlang.Net.Terms"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Runtime.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Sdk": {
+    "bytes": 17991608,
+    "dependencies": [],
+    "libraries": [],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Serialization": {
+    "bytes": 147156,
+    "dependencies": [
+      "Erlang.Net.Terms"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Serialization.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Templates": {
+    "bytes": 114306,
+    "dependencies": [],
+    "libraries": [],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Terms": {
+    "bytes": 180532,
+    "dependencies": [],
+    "libraries": [
+      "lib/net10.0/Erlang.Terms.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Net.Tool": {
+    "bytes": 22153499,
+    "dependencies": [],
+    "libraries": [],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Asn1.Beam": {
+    "bytes": 1194528,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Asn1.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Behaviours": {
+    "bytes": 115172,
+    "dependencies": [
+      "Erlang.Net.Runtime.Core",
+      "Erlang.Otp.Kernel.Managed",
+      "Erlang.Otp.Stdlib.Managed"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Behaviours.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.CommonTest.Beam": {
+    "bytes": 2049429,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.CommonTest.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Compiler.Beam": {
+    "bytes": 3424052,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Compiler.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Crypto.Beam": {
+    "bytes": 215245,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Crypto.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Debugger.Beam": {
+    "bytes": 684872,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Debugger.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Dialyzer.Beam": {
+    "bytes": 1473928,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Dialyzer.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Diameter.Beam": {
+    "bytes": 1246169,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Diameter.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Edoc.Beam": {
+    "bytes": 648911,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Edoc.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Eldap.Beam": {
+    "bytes": 174850,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Eldap.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Erts.Beam": {
+    "bytes": 928388,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Erts.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Et.Beam": {
+    "bytes": 244153,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Et.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Eunit.Beam": {
+    "bytes": 258184,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Eunit.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Ftp.Beam": {
+    "bytes": 145527,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Ftp.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Inets.Beam": {
+    "bytes": 1019523,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Inets.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Kernel.Beam": {
+    "bytes": 3461440,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Kernel.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Kernel.Managed": {
+    "bytes": 258091,
+    "dependencies": [
+      "Erlang.Net.Runtime.Core",
+      "Erlang.Otp.Stdlib.Managed"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Kernel.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Megaco.Beam": {
+    "bytes": 5207572,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Megaco.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Mnesia.Beam": {
+    "bytes": 1277899,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Mnesia.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Observer.Beam": {
+    "bytes": 1366544,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Observer.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Odbc.Beam": {
+    "bytes": 76249,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Odbc.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.OsMon.Beam": {
+    "bytes": 172959,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.OsMon.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Parsetools.Beam": {
+    "bytes": 301163,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Parsetools.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.PublicKey.Beam": {
+    "bytes": 2472095,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.PublicKey.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Reltool.Beam": {
+    "bytes": 507431,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Reltool.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.RuntimeTools.Beam": {
+    "bytes": 352563,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.RuntimeTools.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Sasl.Beam": {
+    "bytes": 463059,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Sasl.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Snmp.Beam": {
+    "bytes": 3013927,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Snmp.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Ssh.Beam": {
+    "bytes": 1472045,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Ssh.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Ssl.Beam": {
+    "bytes": 2604264,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Ssl.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Stdlib.Beam": {
+    "bytes": 7248871,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Stdlib.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Stdlib.Managed": {
+    "bytes": 736482,
+    "dependencies": [
+      "Erlang.Net.Runtime.Core"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Stdlib.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.SyntaxTools.Beam": {
+    "bytes": 516413,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.SyntaxTools.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Tftp.Beam": {
+    "bytes": 154282,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Tftp.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Tools.Beam": {
+    "bytes": 812996,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Tools.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Wx.Beam": {
+    "bytes": 6480121,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Wx.Beam.dll"
+    ],
+    "version": "0.1.0"
+  },
+  "Erlang.Otp.Xmerl.Beam": {
+    "bytes": 1964522,
+    "dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "libraries": [
+      "lib/net10.0/Erlang.Otp.Xmerl.Beam.dll"
+    ],
+    "version": "0.1.0"
+  }
+}

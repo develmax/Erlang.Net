@@ -1,0 +1,18 @@
+<Project>
+  <!-- Each child gets its own restore graph, intermediates and output assembly. -->
+  <Target Name="PackErlangVariants" BeforeTargets="GenerateNuspec" Condition="'$(ErlangPackageLayout)' == 'Split'">
+    <Error Condition="'$(OutputType)' != 'Library' Or '$(ErlangBackend)' != 'Both'"
+           Text="Split requires a library with ErlangBackend=Both." />
+    <Error Condition="'%(ErlangSource.Backend)' != 'Both'" Text="Split requires both formats for every module." />
+    <PropertyGroup>
+      <_VariantArgs>ErlangPackageLayout=Single;ErlangFamily=$(PackageId);PackageOutputPath=$(PackageOutputPath);Configuration=$(Configuration)</_VariantArgs>
+      <NuspecFile>$(IntermediateOutputPath)Family.nuspec</NuspecFile>
+      <NuspecProperties>family=$(PackageId);release=$(PackageVersion);creator=$(Authors);summary=CLR and BEAM implementations of $(PackageId)</NuspecProperties>
+    </PropertyGroup>
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Family.nuspec.in" DestinationFiles="$(NuspecFile)" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore;Pack"
+             Properties="$(_VariantArgs);_ErlangPart=Clr;ErlangBackend=Clr;BaseIntermediateOutputPath=obj/variants/clr/;BaseOutputPath=bin/variants/clr/" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore;Pack"
+             Properties="$(_VariantArgs);_ErlangPart=Beam;ErlangBackend=Beam;BaseIntermediateOutputPath=obj/variants/beam/;BaseOutputPath=bin/variants/beam/" />
+  </Target>
+</Project>

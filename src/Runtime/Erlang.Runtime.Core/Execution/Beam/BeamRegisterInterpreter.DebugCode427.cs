@@ -8,7 +8,8 @@ internal static partial class BeamRegisterInterpreter
     // A future native-threaded implementation must provide its own profile;
     // NativeAOT/unknown method bodies are refused, not relabeled as this one.
     private static readonly Lazy<DebugCodeProfile?> debugCode427 = new(() =>
-        DebugCodeProfile.CaptureManagedRegisterOwner(typeof(BeamRegisterInterpreter), nameof(ExecuteCore), typeof(BeamRegisterState)));
+        executionHandler432 is null ? null : DebugCodeProfile.CaptureManagedRegisterOwner(
+            executionHandler432.Method.DeclaringType!, executionHandler432.Method.Name, typeof(BeamRegisterState)));
 
     internal static DebugCodeProfile? ManagedDebugCodeProfile427 => debugCode427.Value;
 }

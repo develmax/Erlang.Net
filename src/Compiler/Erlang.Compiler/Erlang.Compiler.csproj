@@ -7,9 +7,22 @@
     <None Update="runtimes/win-x64/native/Erlang.Beam.Zlib.dll" Pack="true" PackagePath="%(Identity)" />
     <None Update="runtimes/$(BeamZlibRid)/native/Erlang.Beam.Zlib.dll" CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" TargetPath="Erlang.Beam.Zlib.dll" />
-    <None Include="../../../licenses/ZLIB-LICENSE.txt" Pack="true" PackagePath="licenses/" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Erlang.CompilerPasses" />
+  </ItemGroup>
+  <Import Project="ClrSources.props" />
+  <ItemGroup>
+    <Compile Remove="@(ClrSource->'%(FullPath)')" />
+    <ProjectReference Include="../../Runtime/Erlang.Runtime.Clr/Erlang.Runtime.Clr.csproj" />
+  </ItemGroup>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Compiler</PackageId>
+    <Description>Explicit in-process Erlang compilation API for CLR and BEAM with SDK Roslyn dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.dll;$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll"
+          Pack="true" PackagePath="lib/$(TargetFramework)/" />
   </ItemGroup>
 </Project>

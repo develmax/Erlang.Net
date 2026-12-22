@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2648 - Modular SDK checkpoint
+
+Pure Erlang apps and libraries build, pack and publish locally. The full regression gate remains open. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 The default reference now points to OTP 29.2.1. The [promotion record](validation/part-2643/README.md) connects the compiler, boot image, original libraries, runtime checks and generated readiness reports to the reviewed candidate.

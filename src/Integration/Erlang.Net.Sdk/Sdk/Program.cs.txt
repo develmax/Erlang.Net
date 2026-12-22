@@ -1,0 +1,117 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Erlang;
+using Erlang.Generated;
+
+using Catalog = System.Collections.Generic.IEnumerable<(string Name, System.Action<Erlang.ModuleRegistry>? Register, bool HasBeam, bool PreferBeam)>;
+
+try
+{
+    bool? preferBeam = args.FirstOrDefault() switch
+    {
+        "--erlang-backend=beam" => true,
+        "--erlang-backend=clr" => false,
+        string option when option.StartsWith("--erlang-backend=", StringComparison.Ordinal) =>
+            throw new ArgumentException("Expected --erlang-backend=clr or --erlang-backend=beam."),
+        _ => null
+    };
+    if (preferBeam.HasValue)
+        args = args[1..];
+    if (args.FirstOrDefault() == "--")
+        args = args[1..];
+
+    await using var runtime = new ProcessRuntime();
+    var images = new List<PreparedBeamImage>();
+    var modules = new Dictionary<string, (string Family, Action<ModuleRegistry>? Clr, Assembly? Beam, bool PreferBeam)>(StringComparer.Ordinal);
+    try
+    {
+        Collect(Assembly.GetExecutingAssembly(), SdkModuleCatalog.Modules(), SdkModuleCatalog.Family);
+        foreach (string library in SdkModuleCatalog.Libraries)
+        {
+            var assembly = Assembly.Load(new AssemblyName(library));
+            var type = assembly.GetType("Erlang.Generated.SdkModuleCatalog", throwOnError: true)!;
+            var catalog = (Catalog)type.GetMethod("Modules")!.Invoke(null, null)!;
+            Collect(assembly, catalog, (string)type.GetField("Family")!.GetRawConstantValue()!);
+        }
+        foreach (var (name, module) in modules)
+        {
+            if (module.Clr != null && (module.Beam == null || !(preferBeam ?? module.PreferBeam)))
+            {
+                module.Clr(runtime.Modules);
+                continue;
+            }
+
+            using var stream = module.Beam!.GetManifestResourceStream("erlang." + name + ".beam")
+                ?? throw new InvalidDataException("Missing image for " + name);
+            using var buffer = new MemoryStream();
+            stream.CopyTo(buffer);
+            var image = runtime.Modules.PrepareBeamWithRegistryImports(buffer.ToArray());
+            images.Add(image);
+            if (image.Name != name)
+                throw new InvalidDataException("Image name mismatch for " + name);
+        }
+        if (images.Count > 0 && runtime.Modules.PublishPreparedBeam(images.ToArray()).Status != BeamPublicationStatus.Published)
+            throw new InvalidOperationException("BEAM module publication failed.");
+    }
+    finally
+    {
+        foreach (var image in images)
+            if (!image.IsConsumed)
+                image.Dispose();
+    }
+
+    string[] entry = SdkModuleCatalog.Entry.Split(':', '/');
+    Term[] parameters = entry[2] == "0" ? [] : [Cons.From(args.Select(Term.String))];
+    Term? result = null;
+    var worker = runtime.Spawn(async context =>
+    {
+        result = await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+
+        return Nil.Value;
+    });
+    Term reason = await worker.Completion;
+    if (!reason.Equals(Term.A("normal")) || result is null)
+    {
+        Console.Error.WriteLine(reason);
+
+        return 1;
+    }
+    if (result is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0].Equals(Term.A("error")))
+    {
+        Console.Error.WriteLine(tuple.Items[1]);
+
+        return 1;
+    }
+    if (!result.Equals(Term.A("ok")))
+        Console.WriteLine(result);
+
+    return 0;
+
+    void Collect(Assembly assembly, Catalog catalog, string family)
+    {
+        foreach (var module in catalog)
+        {
+            bool seen = modules.TryGetValue(module.Name, out var previous);
+            if (seen && (family.Length == 0 || previous.Family != family
+                || (previous.Clr != null && module.Register != null)
+                || (previous.Beam != null && module.HasBeam)))
+                throw new InvalidOperationException("Duplicate Erlang module: " + module.Name);
+            modules[module.Name] = (
+                family,
+                module.Register ?? previous.Clr,
+                module.HasBeam ? assembly : previous.Beam,
+                module.PreferBeam
+            );
+        }
+    }
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error.Message);
+
+    return 1;
+}

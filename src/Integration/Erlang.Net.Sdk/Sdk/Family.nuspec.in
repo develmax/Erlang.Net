@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>$family$</id>
+    <version>$release$</version>
+    <authors>$creator$</authors>
+    <description>$summary$</description>
+    <dependencies>
+
+        <dependency id="$family$.Clr" version="[$release$]" />
+        <dependency id="$family$.Beam" version="[$release$]" />
+
+    </dependencies>
+  </metadata>
+  <files />
+</package>

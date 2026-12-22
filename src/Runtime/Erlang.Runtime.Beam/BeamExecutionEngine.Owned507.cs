@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal static partial class BeamRegisterInterpreter
+internal static partial class BeamExecutionEngine
 {
     // This adapter is created only in the opt-in owned lane. The helper checks
     // the original delegate's provenance, not the adapter or a module name.

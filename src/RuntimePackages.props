@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">0.1.0</PackageVersion>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)../licenses/*.txt" Exclude="$(MSBuildThisFileDirectory)../licenses/LICENSE.local.txt" Pack="true" PackagePath="licenses/" />
+    <None Include="$(MSBuildThisFileDirectory)../docs/OTP-PORTS.md" Pack="true" PackagePath="licenses/" />
+  </ItemGroup>
+</Project>

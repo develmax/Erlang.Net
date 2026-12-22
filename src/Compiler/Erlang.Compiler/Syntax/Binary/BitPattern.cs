@@ -15,7 +15,7 @@ public sealed record BitPattern(IReadOnlyList<BitPatternSegment> Segments) : Pat
             bool whole = segment.Type == BitSegmentTypes.Binary && (segment.Size is null || segment.Size is Expr.Literal { Value: Atom { Name: BitSizeAtoms.All } });
             if (whole && i != bits.Segments.Count - 1)
                 throw new CompileException(CompilerDiagnosticCodes.InvalidPattern, BitPatternDiagnostics.UnsizedBinaryNotLast, 0);
-            var value = Parser.ToPattern(segment.Value);
+            var value = ExpressionPattern.ToPattern(segment.Value);
             if (segment.Type == BitSegmentTypes.Float && value is Pattern.Literal { Value: Integer integer })
             {
                 if (!integer.TryToDouble(out double number))

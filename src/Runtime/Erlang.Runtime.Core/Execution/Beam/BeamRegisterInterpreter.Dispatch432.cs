@@ -4,7 +4,16 @@ internal static partial class BeamRegisterInterpreter
 {
     // This is the actual selected entry, not a second catalogue of parsed opcodes.
     // Every external/local-function entry uses this exact delegate below.
-    private static readonly BeamExecutionHandler432 executionHandler432 = ExecuteCore;
+    private static readonly BeamExecutionHandler432? executionHandler432 = ResolveEngine();
+
+    private static BeamExecutionHandler432? ResolveEngine()
+    {
+        Type? engine = Type.GetType("Erlang.BeamExecutionEngine, Erlang.Runtime.Beam", throwOnError: false);
+        if (engine is null) return null;
+        var entry = engine.GetMethod("ExecuteCore", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new MissingMethodException(engine.FullName, "ExecuteCore");
+        return entry.CreateDelegate<BeamExecutionHandler432>();
+    }
 
     private static ValueTask<Term> Dispatch432(
         ProcessContext context,
@@ -18,7 +27,7 @@ internal static partial class BeamRegisterInterpreter
         LocalFunctionInvocation? invocation = null,
         SourceCodeLease? admittedLease647 = null
     )
-        => executionHandler432(
+        => (executionHandler432 ?? throw new NotSupportedException("BEAM execution requires Erlang.Net.Runtime.Beam."))(
             context,
             code,
             function,
@@ -34,7 +43,7 @@ internal static partial class BeamRegisterInterpreter
     internal static Term ActiveInstructions432()
     {
         DebugCodeProfile? profile = ManagedDebugCodeProfile427;
-        if (profile is null || !executionHandler432.Method.Equals(profile.Entry))
+        if (executionHandler432 is null || profile is null || !executionHandler432.Method.Equals(profile.Entry))
             throw new NotSupportedException(DebugDispatchNames.Profile);
 
         return Cons.From(new[] { Term.String(executionHandler432.Method.Name) });

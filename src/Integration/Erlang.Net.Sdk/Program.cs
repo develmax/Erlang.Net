@@ -1,0 +1,117 @@
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Erlang.Compiler;
+
+string plan = Path.GetFullPath(args.Single());
+string output = Path.GetDirectoryName(plan)!;
+string[][] rows = File.ReadAllLines(plan).Select(line => line.Split('|')).ToArray();
+string[] settings = rows.Single(row => row[0] == "Output");
+bool executable = settings[1] == "Exe";
+bool publishOtp = settings[4] is "Otp" or "Both";
+var otp = publishOtp ? new OtpExport(output) : null;
+string entry = settings[2];
+var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+var code = new StringBuilder();
+code.AppendLine("""
+    #nullable enable
+    using System;
+    using System.Collections.Generic;
+    using Erlang;
+
+    namespace Erlang.Generated;
+
+    internal static class SdkModuleCatalog
+    {
+        public static IEnumerable<(string, Action<ModuleRegistry>?, bool, bool)> Modules()
+        {
+    """);
+try
+{
+    if (settings[1] is not ("Exe" or "Library") || settings[3] is not ("Clr" or "Beam"))
+        throw new InvalidDataException(SdkDiagnostics.Settings);
+    if (executable && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
+        throw new InvalidDataException(SdkDiagnostics.Entry);
+    foreach (string[] row in rows.Where(row => row[0] == "Source"))
+    {
+        string path = row[1];
+        string name = Path.GetFileNameWithoutExtension(path);
+        string mode = row[2];
+        string preferred = row[3].Length == 0 ? settings[3] : row[3];
+        if (!Regex.IsMatch(name, "^[a-z][a-zA-Z0-9_]*$") || !modules.Add(name))
+            throw new InvalidDataException(SdkDiagnostics.Module + path);
+        if (mode is not ("Clr" or "Beam" or "Both") || preferred is not ("Clr" or "Beam"))
+            throw new InvalidDataException(SdkDiagnostics.Backend + path);
+        if (publishOtp && mode == "Clr")
+            throw new InvalidDataException(SdkDiagnostics.MissingBeam + name);
+        string register = "null";
+        string[] includes = [Path.GetFullPath("include")];
+        if (mode != "Beam")
+        {
+            string source = CodeGeneration.CompileModuleFile(path, includeDirectories: includes);
+            File.WriteAllText(Path.Combine(output, name + ".erl.g.cs"), source);
+            register = $"ErlangModule_{name}.Register";
+        }
+        if (mode != "Clr")
+        {
+            byte[] image = CodeGeneration.CompileBeamFile(path, includeDirectories: includes);
+            string file = Path.Combine(output, name + ".beam");
+            File.WriteAllBytes(file, image);
+            otp?.Add(name, file);
+        }
+        string beam = mode == "Clr" ? "false" : "true";
+        string useBeam = preferred == "Beam" ? "true" : "false";
+        code.AppendLine($"        yield return (\"{name}\", {register}, {beam}, {useBeam});");
+    }
+    code.AppendLine("    }");
+    if (executable || publishOtp)
+    {
+        var libraries = rows.Where(row => row[0] == "Reference")
+            .Select(row => row[1])
+            .Where(path => Path.GetExtension(path).Equals(".dll", StringComparison.OrdinalIgnoreCase))
+            .Select(path => CatalogAssembly(path, otp))
+            .OfType<string>()
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal);
+        code.AppendLine($"    internal const string Entry = {JsonSerializer.Serialize(entry)};");
+        code.AppendLine($"    internal static readonly string[] Libraries = {JsonSerializer.Serialize(libraries)};");
+    }
+    string family = settings[5] == "" ? "" : settings[5] + "/" + settings[6];
+    code.AppendLine($"    public const string Family = {JsonSerializer.Serialize(family)};");
+    code.AppendLine("}");
+    File.WriteAllText(Path.Combine(output, "Project.g.cs"), code.ToString());
+
+    otp?.Save();
+
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(SdkDiagnostics.Build + error.Message);
+
+    return 1;
+}
+
+static string? CatalogAssembly(string path, OtpExport? otp)
+{
+    using var stream = File.OpenRead(path);
+    using var pe = new PEReader(stream);
+    if (!pe.HasMetadata)
+        return null;
+    MetadataReader reader = pe.GetMetadataReader();
+    foreach (var handle in reader.TypeDefinitions)
+    {
+        var type = reader.GetTypeDefinition(handle);
+        if (reader.StringComparer.Equals(type.Name, "SdkModuleCatalog")
+            && reader.StringComparer.Equals(type.Namespace, "Erlang.Generated"))
+        {
+            otp?.Collect(pe, reader, type);
+
+            return reader.GetString(reader.GetAssemblyDefinition().Name);
+        }
+    }
+
+    return null;
+}

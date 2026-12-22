@@ -4,4 +4,8 @@
     <EmbeddedResource Include="Text/UnicodeUtil/UnicodeUtilData.json.gz" LogicalName="Erlang.UnicodeUtil.Data" />
     <ProjectReference Include="../../../Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
   </ItemGroup>
+  <Import Project="../../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Otp.Stdlib.Managed</PackageId>
+  </PropertyGroup>
 </Project>

@@ -42,4 +42,8 @@
     <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(PosixFileOutput)'))" />
     <Exec Command="cc -std=c11 -O2 -fPIC -Wall -Wextra -Werror $(PosixFileLinkFlag) &quot;$(PosixFileSource)/filesystem.c&quot; -o &quot;$(PosixFileOutput)&quot;" />
   </Target>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Runtime.Core</PackageId>
+  </PropertyGroup>
 </Project>

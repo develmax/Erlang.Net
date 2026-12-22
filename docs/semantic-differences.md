@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2648 - Modular SDK checkpoint
+
+The console host invokes main/0 or main/1. OTP export produces ebin files and requires an external installation with dependencies. Moved CLR types require rebuilding existing binary consumers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 The target passes retain the OTP optimizer and documentation changes. [165 shipped images](validation/part-2641/README.md) differ from the target output. For the runtime, erts_internal:cmp_term/4 is the built-in and the exact two-argument interface remains callable through the wrapper.

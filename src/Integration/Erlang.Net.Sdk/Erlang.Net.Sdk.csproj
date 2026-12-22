@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageType>MSBuildSdk</PackageType>
+    <OutputType>Exe</OutputType>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <Description>Build Erlang modules as CLR code and embedded BEAM images.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" PrivateAssets="all" />
+    <None Update="Sdk/**/*" Pack="true" PackagePath="Sdk/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CollectSdkTools" BeforeTargets="_GetPackageFiles">
+    <ItemGroup>
+      <None Include="$(TargetDir)*.dll;$(TargetDir)*.json" Pack="true" PackagePath="tools/net10.0/" />
+    </ItemGroup>
+  </Target>
+</Project>

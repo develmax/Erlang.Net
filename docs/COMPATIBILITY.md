@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2648 - Modular SDK checkpoint
+
+The SDK example returned 42 on CLR, interpreted BEAM and external OTP 29.2.1. No MFA coverage change is claimed. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 [OTP 29.2.1](validation/part-2643/README.md) is the default reference. The [readiness report](MODULE_READINESS.md) lists 745 registered functions. Registration and selected calls alone cannot establish complete compatibility.

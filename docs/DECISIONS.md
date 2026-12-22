@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2648 - Modular SDK checkpoint
+
+Keep source compilation separate from expression execution. Generate module catalogs per project. Libraries may ship both implementations together or as version-matched siblings. The register dispatch loop ships independently. Core retains image preparation and execution helpers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 Use one [pinned reference](../reference-baseline.json) for OTP 29.2.1 compilation, runtime and library refreshes. Keep the older compiler profile confined to [release reproduction](validation/part-2643/README.md). The updater prepares a reviewable change and leaves promotion to an explicit repository decision.
