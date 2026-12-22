@@ -14,7 +14,7 @@ internal static class StatisticsTrapTestNames
     internal const string Module = "erts_internal";
     internal const string Helper = "await_sched_wall_time_modifications";
     internal const string Resource = "Erlang.Runtime.PinnedOtp.erts_internal.beam";
-    internal const string ImageHash = "6740F088697BCF6285227B95D3B91ECFF38AE89ADF9A1B6976413CEC2AF7B806";
+    internal const string ImageHash = "BD92CC2DBE57A279E14777FAF72EE1D92582E5C5F9C05F8B55265EE9D7F180DB";
     internal const string RequestType = "Erlang.StatisticsTrapRequest";
     internal const string ForeignMessage = "statistics_trap_foreign_message";
     internal static readonly IReadOnlyList<string> ImageDependencies = Array.AsReadOnly<string>(

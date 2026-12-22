@@ -31,7 +31,7 @@ internal static class BeamSavedConsRecordFieldsChecks
         await BeamPassProbe.Verify(
             "beam_saved_cons_record_fields",
             source,
-            "cb319c2dcaa6fd34423df946424996b5b836ab4d2d02d7d94e25c4c70b174f35"
+            "afef9dca44e33728fd8286885139b20c846b899bd9e0f26bbc4f563e3d4b5700"
         );
     }
 }

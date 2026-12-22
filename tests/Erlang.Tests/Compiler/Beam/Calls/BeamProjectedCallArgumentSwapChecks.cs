@@ -25,7 +25,7 @@ internal static class BeamProjectedCallArgumentSwapChecks
         await BeamPassProbe.Verify(
             "beam_projected_call_argument_swap",
             source,
-            "10bd3e967a6f1be38dc98621e35e2b8bc2151f7518a0cebce0e93d4c7aa5da5b"
+            "19b1a97aa42e52aac3bb08b9a9c10ff8e92725e261053f89c2bfc3e13c0953e7"
         );
     }
 }

@@ -12,8 +12,8 @@ namespace Erlang.Tests;
 /// </summary>
 internal static class BeamCompilerOracle
 {
-    private const string Manifest = "Erlang.Tests.Compiler.PinnedOtp2911";
-    private const string Missing = "No independent OTP 29.1.1 compile:file result for ";
+    private const string Manifest = "Erlang.Tests.Compiler.PinnedOtp2921";
+    private const string Missing = "No independent OTP 29.2.1 compile:file result for ";
     private static readonly Lazy<FrozenDictionary<string, string>> Digests = new(ReadManifest);
 
     internal static byte[] CompileAndCompare(string source, string sourcePath)

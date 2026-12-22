@@ -11,8 +11,8 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-VERSION = '29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+VERSION = '29.2.1'
 TOOL = 'tools/Runtime/Erlang.ProcLibFormatOriginalObservations'
 MAX_ETF_BYTES = 16 * 1024 * 1024
 MODULES = ['proc_lib', 'io_lib', 'io_lib_pretty', 'io_lib_format', 'erl_error', 'string', 'unicode_util', 'io', 'file']

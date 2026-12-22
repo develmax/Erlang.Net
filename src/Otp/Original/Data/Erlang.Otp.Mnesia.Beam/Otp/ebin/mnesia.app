@@ -7,7 +7,7 @@
 %% %CopyrightEnd%
 {application, mnesia,
  [{description, "MNESIA  CXC 138 12"},
-  {vsn, "4.27"},
+  {vsn, "4.28"},
   {modules, [
 	     mnesia,
 	     mnesia_app,

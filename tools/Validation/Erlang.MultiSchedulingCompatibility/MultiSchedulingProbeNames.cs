@@ -44,7 +44,7 @@ internal static class MultiSchedulingProbeNames
     internal const string Repeated = "repeated-block-resume-preserves-queue-wakeups";
     internal const string Usage = "Usage: <new report.json>";
     internal const string ExistingReport = "Use a new report path";
-    internal const string Baseline = "OTP-29.1.1/ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Baseline = "OTP-29.2.1/6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(20);
     internal const int Lanes = 4;

@@ -26,7 +26,7 @@ internal static class BeamTupleTagScratchChecks
         await BeamPassProbe.Verify(
             "beam_tuple_tag_scratch",
             source,
-            "a62d4dc6c8b5e32a8380fd8284f968f5fbb74c52b378223ed05cfb868930ca4d"
+            "194779161e189d1b03e6b9f6e58bcb5ae9cc4859d10d67f7774da36907d64f4e"
         );
     }
 }

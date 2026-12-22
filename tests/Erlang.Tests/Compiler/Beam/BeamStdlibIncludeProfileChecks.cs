@@ -7,7 +7,7 @@ internal static class BeamStdlibIncludeProfileChecks
 {
     internal const string TestName = "compiler/beam/windows-stdlib-bootstrap-include-profile";
 
-    private const string Application = "stdlib-8.1";
+    private const string Application = "stdlib-8.1.3";
     private const string Module = "beam_stdlib_include_profile";
     private const string SourceFile = Module + ".erl";
     private const string Build = "/daily_build/otp_src/lib/stdlib/src";
@@ -32,7 +32,7 @@ internal static class BeamStdlibIncludeProfileChecks
     {
         string library = Path.Combine(root, "lib");
         string stdlib = Path.Combine(library, Application);
-        string kernel = Path.Combine(library, "kernel-11.0.4");
+        string kernel = Path.Combine(library, "kernel-11.0.6");
         string source = Path.Combine(stdlib, "src", SourceFile);
         Write(
             source,

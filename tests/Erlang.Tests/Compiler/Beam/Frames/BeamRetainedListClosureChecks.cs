@@ -24,7 +24,7 @@ internal static class BeamRetainedListClosureChecks
         await BeamPassProbe.Verify(
             "beam_retained_list_closure",
             source,
-            "29f2b5525d3814a5e59d866fe77ca45881ce45745ccae3fec0183263b1eb9fef"
+            "d9b2b88f1a464827398a759b3f17333de978b9e7347e3f725c7790aa8c0420b0"
         );
     }
 }

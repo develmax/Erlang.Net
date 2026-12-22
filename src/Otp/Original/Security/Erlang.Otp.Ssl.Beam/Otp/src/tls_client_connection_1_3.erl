@@ -534,7 +534,8 @@ downgrade(Type, Msg, State) ->
 %%--------------------------------------------------------------------
 maybe_send_early_data(#state{
                          handshake_env =
-                             #handshake_env{tls_handshake_history = {Hist, _}},
+                             #handshake_env{tls_handshake_history = {Hist, _},
+                                            auto_ticket_data = AutoTicketData},
                          protocol_specific = #{sender := _Sender},
                          ssl_options = #{versions := [?TLS_1_3|_],
                                          use_ticket := UseTicket,
@@ -546,8 +547,9 @@ maybe_send_early_data(#state{
     State1 = tls_gen_connection_1_3:maybe_queue_change_cipher_spec(State0, last),
     %% Early traffic secret
     EarlyDataSize = tls_handshake_1_3:early_data_size(EarlyData),
+    PreSharedKeyData = select_ticket_data(SessionTickets, UseTicket, AutoTicketData),
     case tls_handshake_1_3:get_pre_shared_key_early_data(SessionTickets,
-                                                         UseTicket) of
+                                                         PreSharedKeyData) of
         {ok, {PSK, Cipher, HKDF, MaxSize}} when EarlyDataSize =< MaxSize ->
             State2 =
                 tls_handshake_1_3:calculate_client_early_traffic_secret(Hist,
@@ -599,22 +601,43 @@ maybe_automatic_session_resumption(#state{ssl_options =
     AvailableCipherSuites = ssl_handshake:available_suites(UserSuites, Version),
     HashAlgos = cipher_hash_algos(AvailableCipherSuites),
     Ciphers = tls_handshake_1_3:ciphers_for_early_data(AvailableCipherSuites),
-    %% Find a pair of tickets KeyPair = {Ticket0, Ticket2} where
-    %% Ticket0 satisfies requirements for early_data and session
-    %% resumption while Ticket2 can only be used for session
-    %% resumption.
     EarlyDataSize = tls_handshake_1_3:early_data_size(EarlyData),
     KeyPair =
-        tls_client_ticket_store:find_ticket(self(), Ciphers, HashAlgos,
-                                            SNI, EarlyDataSize),
+        tls_client_ticket_store:find_ticket_candidates(self(), Ciphers, HashAlgos,
+                                                       SNI, EarlyDataSize),
     UseTicket = tls_handshake_1_3:choose_ticket(KeyPair, EarlyData),
-    tls_client_ticket_store:lock_tickets(self(), [UseTicket]),
-    State = State0#state{ssl_options = SslOpts0#{use_ticket => [UseTicket]}},
+    %% Reflect the chosen ticket in use_ticket so the rest of the handshake
+    %% (early-data send guard, ServerHello PSK validation) sees it, exactly as
+    %% for manual mode. When no suitable ticket was found UseTicket = undefined,
+    %% so use_ticket becomes [undefined] and the early-data path is correctly
+    %% skipped (a full handshake without early data is performed).
+    SslOpts = SslOpts0#{use_ticket => [UseTicket]},
+    HsEnv = State0#state.handshake_env,
+    State = State0#state{ssl_options = SslOpts,
+                         handshake_env =
+                             HsEnv#handshake_env{auto_ticket_data =
+                                                     take_resumption_ticket(UseTicket)}},
     {[UseTicket], State};
 maybe_automatic_session_resumption(#state{
                                       ssl_options = #{use_ticket := UseTicket}
                                      } = State) ->
     {UseTicket, State}.
+
+%% Take the chosen ticket out of the store. undefined (no ticket chosen) or a
+%% key already gone (taken by another connection meanwhile) yields undefined
+%% ticket data -> the connection performs a full handshake.
+take_resumption_ticket(undefined) ->
+    undefined;
+take_resumption_ticket(Key) ->
+    tls_client_ticket_store:take_ticket(self(), Key).
+
+%% Select the ticket data to validate the server's PSK selection against:
+%% for auto mode the data kept in the connection (already taken from the
+%% store), for manual mode the user-supplied use_ticket option.
+select_ticket_data(auto, _UseTicket, AutoTicketData) ->
+    AutoTicketData;
+select_ticket_data(_SessionTickets, UseTicket, _AutoTicketData) ->
+    UseTicket.
 
 maybe_resumption(#state{handshake_env =
                             #handshake_env{resumption = true}} = State) ->
@@ -664,7 +687,9 @@ do_handle_exlusive_1_3_hello_or_hello_retry_request(
                                   transport_cb = Transport,
                                   socket = Socket},
          handshake_env = #handshake_env{renegotiation = {Renegotiation, _},
-                                        stapling_state = StaplingState},
+                                        auto_ticket_data = AutoTicketData,
+                                        stapling_state = StaplingState,
+                                        key_share = OrigClientKeyShare},
          connection_env = #connection_env{negotiated_version =
                                               NegotiatedVersion},
          protocol_specific = PS,
@@ -695,7 +720,7 @@ do_handle_exlusive_1_3_hello_or_hello_retry_request(
         %% alert.
         case KeyShare of
             #key_share_hello_retry_request{} ->
-                OfferedKeyShareGroups = maps:get(psk_groups, SslOpts, [hd(ClientGroups)]),
+                OfferedKeyShareGroups = offered_key_share_groups(OrigClientKeyShare),
                 Maybe(validate_selected_group(SelectedGroup, ClientGroups,
                                               OfferedKeyShareGroups));
             _ ->
@@ -709,7 +734,9 @@ do_handle_exlusive_1_3_hello_or_hello_retry_request(
         %% of the triggering HelloRetryRequest.
         ClientKeyShare = generate_client_shares([SelectedGroup]),
         TicketData =
-            tls_handshake_1_3:get_ticket_data(self(), SessionTickets, UseTicket),
+            tls_handshake_1_3:get_ticket_data(
+              self(), SessionTickets,
+              select_ticket_data(SessionTickets, UseTicket, AutoTicketData)),
         OcspNonce = maps:get(ocsp_nonce, StaplingState, undefined),
         Hello0 = tls_handshake:client_hello(Host, Port,
                                             ConnectionStates0, SslOpts,
@@ -781,16 +808,16 @@ handle_server_hello(#server_hello{cipher_suite = SelectedCipherSuite,
                                   random = Random,
                                   session_id = SessionId,
                                   extensions = Extensions} = ServerHello,
-                    #state{handshake_env = #handshake_env{key_share = ClientKeyShare},
+                    #state{handshake_env = #handshake_env{key_share = ClientKeyShare,
+                                                          auto_ticket_data = AutoTicketData},
                            ssl_options = #{ciphers := ClientCiphers,
-                                           supported_groups := ClientGroups0,
                                            session_tickets := SessionTickets,
                                            use_ticket := UseTicket}} = State0) ->
+    %% For auto mode the ticket data is kept in the connection; for manual mode
+    %% it comes from the user-supplied use_ticket option.
+    PreSharedKeyData = select_ticket_data(SessionTickets, UseTicket, AutoTicketData),
     {Ref,Maybe} = tls_gen_connection_1_3:do_maybe(),
     try
-        ClientGroups =
-            Maybe(tls_handshake_1_3:get_supported_groups(ClientGroups0)),
-        ServerKeyShare = server_share(maps:get(key_share, Extensions)),
         ServerPreSharedKey = maps:get(pre_shared_key, Extensions, undefined),
 
         %% RFC 8446 §4.1.4: If the version in the second ServerHello
@@ -798,10 +825,22 @@ handle_server_hello(#server_hello{cipher_suite = SelectedCipherSuite,
         Maybe(validate_server_version(Extensions)),
 
         %% Go to state 'start' if server replies with 'HelloRetryRequest'.
+        %% Must happen before the (non-HRR) key_share extraction below:
+        %% an HRR carries a #key_share_hello_retry_request{} (selected_group
+        %% only), not a #key_share_server_hello{}, and is redirected here.
         Maybe(tls_handshake_1_3:maybe_hello_retry_request(ServerHello, State0)),
 
+        %% RFC 8446 §4.1.3: a (non-HRR) ServerHello MUST carry a
+        %% key_share_server_hello extension.
+        ServerKeyShare = Maybe(hello_server_key_share(Extensions)),
+
         Maybe(validate_cipher_suite(SelectedCipherSuite, ClientCiphers)),
-        Maybe(validate_server_key_share(ClientGroups, ServerKeyShare)),
+        %% RFC 8446 §4.2.8: the server's selected group MUST be one the
+        %% client actually offered a key_share for — not merely a member
+        %% of the supported_groups superset. Validate against the groups
+        %% present in the client's own key_share list.
+        OfferedGroups = offered_key_share_groups(ClientKeyShare),
+        Maybe(validate_server_key_share(OfferedGroups, ServerKeyShare)),
 
         %% Get server public key
         #key_share_entry{group = SelectedGroup,
@@ -825,7 +864,7 @@ handle_server_hello(#server_hello{cipher_suite = SelectedCipherSuite,
         #security_parameters{prf_algorithm = HKDFAlgo} = SecParamsR,
 
         PSK = Maybe(tls_handshake_1_3:get_pre_shared_key(SessionTickets,
-                                                         UseTicket,
+                                                         PreSharedKeyData,
                                                          HKDFAlgo,
                                                          ServerPreSharedKey)),
 
@@ -851,11 +890,14 @@ handle_server_hello(#server_hello{cipher_suite = SelectedCipherSuite,
             Alert
     end.
 
-handle_encrypted_extensions(Extensions, State0) ->
+handle_encrypted_extensions(Extensions, #state{ssl_options = SslOpts} = State0) ->
     {Ref, Maybe} = tls_gen_connection_1_3:do_maybe(),
     try
         ALPNProtocol0 = maps:get(alpn, Extensions, undefined),
         ALPNProtocol = Maybe(decode_alpn(ALPNProtocol0)),
+        AdvertisedALPN = maps:get(alpn_advertised_protocols, SslOpts, undefined),
+        Maybe(validate_alpn(ALPNProtocol, AdvertisedALPN)),
+
         EarlyDataIndication = maps:get(early_data, Extensions, undefined),
 
         %% RFC 6066: handle received/expected maximum fragment length
@@ -907,10 +949,15 @@ server_group(#key_share_server_hello{server_share = #key_share_entry{group = Gro
 server_group(#key_share_hello_retry_request{selected_group = Group}) ->
     Group.
 
-server_share(#key_share_server_hello{server_share = Share}) ->
-    Share;
-server_share(#key_share_hello_retry_request{selected_group = Share}) ->
-    Share.
+%% RFC 8446 §4.1.3: a (non-HRR) ServerHello MUST carry a key_share
+%% extension.
+hello_server_key_share(Extensions) ->
+    case maps:get(key_share, Extensions, undefined) of
+        #key_share_server_hello{server_share = Share} ->
+            {ok, Share};
+        _ ->
+            {error, ?ALERT_REC(?FATAL, ?MISSING_EXTENSION, missing_key_share)}
+    end.
 
 client_private_key(Group, ClientShares) ->
     case lists:keysearch(Group, 2, ClientShares) of
@@ -1046,6 +1093,24 @@ decode_alpn(Encoded) ->
             {ok, Decoded};
         _  ->
             {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, invalid_alpn)}
+    end.
+
+%% RFC 8446 §4.2.8: the groups the client actually offered a key_share
+%% for (distinct from the supported_groups superset).
+offered_key_share_groups(#key_share_client_hello{client_shares = Shares}) ->
+    [Group || #key_share_entry{group = Group} <- Shares].
+
+validate_alpn(undefined, _) ->
+    ok;
+validate_alpn(_, undefined) ->
+    %% Client did not send ALPN, but server did, see RFC 8446 Section 4.2
+    {error, ?ALERT_REC(?FATAL, ?UNSUPPORTED_EXTENSION, unexpected_alpn)};
+validate_alpn(Selected, Advertised) ->
+    case lists:member(Selected, Advertised) of
+        true  ->
+            ok;
+        false ->
+            {error, ?ALERT_REC(?FATAL, ?ILLEGAL_PARAMETER, not_advertised_alpn)}
     end.
 
 %% Verify that selected group is offered by the client.

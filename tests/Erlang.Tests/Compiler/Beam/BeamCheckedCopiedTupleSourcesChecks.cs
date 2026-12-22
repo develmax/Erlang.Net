@@ -28,7 +28,7 @@ internal static class BeamCheckedCopiedTupleSourcesChecks
         await BeamPassProbe.Verify(
             "beam_checked_copied_tuple_sources",
             source,
-            "f4804f3e00bef698418557c23f43ec9579b87b20657ab58e7e56475f3ec45c4a"
+            "b668ced0e7dabf3a05b169d64b0c3466c4190d2218c34111be948af73066ff5e"
         );
     }
 }

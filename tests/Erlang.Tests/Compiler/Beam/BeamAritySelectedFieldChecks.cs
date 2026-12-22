@@ -27,7 +27,7 @@ internal static class BeamAritySelectedFieldChecks
         await BeamPassProbe.Verify(
             "beam_arity_selected_field",
             source,
-            "0eb0cb13a6c50003544bdcc67c6562cb85d8e10bc1329c52a55b0089d3d6b4d5"
+            "e09aa6355d4352fdcb367e434b8a65240e5c85d3326e8496769c3cffc6304a86"
         );
     }
 }

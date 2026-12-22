@@ -54,7 +54,7 @@ internal static class BeamStackTupleHeapChecks
         await BeamPassProbe.Verify(
             "beam_stack_tuple_heap",
             source,
-            "e3cb1bb6d2f590ff5c03aee366d51134c0f1492de21338a8464dc177a09198a3"
+            "845f47870e0ab7f4f4d19e93cd26ab69095d5ee1503a4f16ae039b153705dc06"
         );
     }
 

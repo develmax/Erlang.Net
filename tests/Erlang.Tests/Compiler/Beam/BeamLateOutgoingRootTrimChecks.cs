@@ -54,7 +54,7 @@ internal static class BeamLateOutgoingRootTrimChecks
         await BeamPassProbe.Verify(
             "beam_late_outgoing_root_trim",
             source,
-            "c82dcf98e0fafd60be03df1287641d66e6009413b504f140eac7ec3eea5d46c4"
+            "585f45d1e27d56735b2b246374d42827873c4b5ad9293e06997624573894b3c0"
         );
     }
 

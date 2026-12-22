@@ -1,8 +1,12 @@
 # Next steps
 
-## Part 2642 - OTP candidate checks
+## Part 2643 - OTP 29.2.1 baseline
 
-Review the [accepted candidate](validation/part-2642/README.md) and the frozen backend variant before any baseline change. Keep the shipped and recompiled BEAM results separate.
+Check the fresh pull request workflow against the promotion commit. Keep the historical backend variant isolated. Extend behavior coverage of the new comparator and maintain the separate [compiler reproduction profiles](validation/part-2643/README.md) when updating the corpus.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [candidate review](validation/part-2642/README.md) covered the frozen backend variant. Keep the shipped and recompiled BEAM results separate.
 
 ## Part 2641 - Runtime selection and target compiler differences
 

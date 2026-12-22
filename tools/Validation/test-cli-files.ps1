@@ -47,7 +47,7 @@ ErlangModule_nested.Register(runtime.Modules);
 ErlangModule_library.Register(runtime.Modules);
 ErlangModule_conditional.Register(runtime.Modules);
 ErlangModule_quoted.Register(runtime.Modules);
-// Expected terms from compile:file and Module:value() on OTP 29.1.1.
+// Expected terms from compile:file and Module:value() on OTP 29.2.1.
 var process = runtime.Spawn(async context =>
 {
     foreach (var (module, expected) in new (string, Term)[] {

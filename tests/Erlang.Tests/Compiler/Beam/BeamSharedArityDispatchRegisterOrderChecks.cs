@@ -28,7 +28,7 @@ internal static class BeamSharedArityDispatchRegisterOrderChecks
         await BeamPassProbe.Verify(
             "beam_shared_arity_dispatch_register_order",
             source,
-            "4620ba028590e2bd08ceb57fd0b9d3ea3879262d0dcf72ad3d9602809b29bf73"
+            "403a26d34e862c08d9e7cfb56749b2369ccb89ded22f75282e311d0397ab8480"
         );
     }
 }

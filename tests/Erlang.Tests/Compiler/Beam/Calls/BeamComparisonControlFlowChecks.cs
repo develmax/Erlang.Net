@@ -57,7 +57,7 @@ internal static class BeamComparisonControlFlowChecks
         await BeamPassProbe.Verify(
             "beam_comparison_control_flow",
             source,
-            "9440108c937b5728253c0b39f9fce57271d157cc315a5a1b78e3ff34e6192828"
+            "49ad61cab6be6783eb8a333dd2be928b51949c39852db48afb518468fcfa7943"
         );
     }
 }

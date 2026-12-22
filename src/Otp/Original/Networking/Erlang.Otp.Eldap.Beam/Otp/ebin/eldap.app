@@ -8,7 +8,7 @@
 %% %CopyrightEnd%
 {application, eldap,
  [{description, "Ldap api"},
-  {vsn, "1.3.1"},
+  {vsn, "1.4"},
   {modules, [eldap, 'ELDAPv3']},
   {registered, []},
   {applications, [kernel, stdlib, asn1]},

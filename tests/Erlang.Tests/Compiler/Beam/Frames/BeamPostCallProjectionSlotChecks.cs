@@ -28,7 +28,7 @@ internal static class BeamPostCallProjectionSlotChecks
         await BeamPassProbe.Verify(
             "beam_post_call_projection_slot",
             source,
-            "73bfd4979f9e3ec72286874adb3459090c882d515ab59e9e0b952cb296010cd7"
+            "a24d2b7e9c19a9dfa89e07a89008ceea1c53a15d477e9ff711b2aac6af8d3777"
         );
     }
 }

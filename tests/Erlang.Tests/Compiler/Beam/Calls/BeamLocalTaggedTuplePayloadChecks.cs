@@ -44,7 +44,7 @@ internal static class BeamLocalTaggedTuplePayloadChecks
         await BeamPassProbe.Verify(
             "beam_local_tagged_tuple_payload",
             source,
-            "0147fcc5f071a21796a5f3d28ed739cd3fb7c514ca2efbc059a167f609c5b2c4"
+            "6b9b783f0ae159be1e3a879c610832dc4ff3b0546092dfc2ede3c46d2a58b8e0"
         );
     }
 }

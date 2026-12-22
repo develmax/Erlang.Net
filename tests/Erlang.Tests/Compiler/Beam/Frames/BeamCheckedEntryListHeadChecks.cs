@@ -25,7 +25,7 @@ internal static class BeamCheckedEntryListHeadChecks
         await BeamPassProbe.Verify(
             "beam_checked_entry_list_head",
             source,
-            "5a3530136fcef19ae11c2e74da281d919fdcb1207ce86c0ef9caa72824fa29f0"
+            "7a8af0600c9002187ec5ea267e39262dd96c0513ebe864ab2d451c257062719d"
         );
     }
 }

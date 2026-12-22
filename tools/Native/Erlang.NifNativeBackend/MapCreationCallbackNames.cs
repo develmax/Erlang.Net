@@ -7,7 +7,7 @@ internal static class MapCreationCallbackNames
     internal const string Module = "map_creation501";
     internal const string Admission = "PARENT_REVIEWED_MAP_CREATION501_ADMISSION";
     internal const string Build = "MAP_CREATION501_WINDOWS_BUILD_COMPLETE";
-    internal const string Pin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string Pin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string Broken = "Native map creation501 fixture provenance or execution failed.";
     internal const string Reviewed = "reviewed";
     internal const string Ordinary = "ordinary";

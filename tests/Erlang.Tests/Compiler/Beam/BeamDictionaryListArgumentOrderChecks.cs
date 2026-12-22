@@ -24,7 +24,7 @@ internal static class BeamDictionaryListArgumentOrderChecks
         await BeamPassProbe.Verify(
             "beam_dictionary_list_argument_order",
             source,
-            "7cd1a6f5bf8964068f7ada5622200c87f1210bb8a6b9711551c70f5ab4836a87"
+            "1fc0cc3b54926bd5de13d3898910647e8ca4a7ad8e9b482323099293f3b4d3af"
         );
     }
 }

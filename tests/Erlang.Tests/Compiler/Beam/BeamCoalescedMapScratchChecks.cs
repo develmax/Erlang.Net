@@ -27,7 +27,7 @@ internal static class BeamCoalescedMapScratchChecks
         await BeamPassProbe.Verify(
             "beam_coalesced_map_scratch",
             source,
-            "168dc3c243f3a63b9f4828dbac9882f03748c4ead9119498e2d0b69267dcb663"
+            "4b3a22669c41cfe0995d73a66a5969b84a99062fccfd12946f63dae413b55c0f"
         );
     }
 }

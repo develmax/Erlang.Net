@@ -6,10 +6,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$required = @('bin/erl.exe','bin/erlc.exe','erts-17.1/bin/erl.exe','erts-17.1/bin/beam.smp.dll','lib/compiler-10.0.6/ebin/compile.beam','lib/compiler-10.0.6/ebin/beam_validator.beam','lib/compiler-10.0.6/ebin/beam_opcodes.beam','lib/megaco-4.9.2/ebin/megaco_trans_sender.beam','lib/megaco-4.9.2/src/engine/megaco_trans_sender.erl')
+$required = @('bin/erl.exe','bin/erlc.exe','erts-17.1.4/bin/erl.exe','erts-17.1.4/bin/beam.smp.dll','lib/compiler-10.0.10/ebin/compile.beam','lib/compiler-10.0.10/ebin/beam_validator.beam','lib/compiler-10.0.10/ebin/beam_opcodes.beam','lib/megaco-4.9.2/ebin/megaco_trans_sender.beam','lib/megaco-4.9.2/src/engine/megaco_trans_sender.erl')
 $selected = @($files | Where-Object { $_.Path -cin $required })
 if ($selected.Count -ne $required.Count) { throw 'Original length execution/source bindings are incomplete' }
 function Confirm-OriginalBindings {

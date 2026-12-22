@@ -1,6 +1,6 @@
 """Pinned timer validation contracts; counts never imply universal compatibility."""
-PINNED_TAG = "OTP-29.1.1"
-PINNED_COMMIT = "ad05823719d77c8faee87348ea39513d4e2f99c5"
+PINNED_TAG = "OTP-29.2.1"
+PINNED_COMMIT = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 PINNED_SOURCE = "lib/stdlib/src/timer.erl"
 TIMER_EXPORT_COUNT = 36
 TIMER_IMPORT_COUNT = 37

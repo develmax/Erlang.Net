@@ -48,7 +48,7 @@ def main():
             require_normal_receipt(json.loads(p.read_bytes()))
             for key in ['Stdout','Stderr']:assert digest(p.parent/(row['Name']+'.'+key.lower()))==row[key+'Sha256']
         for row in build['InstalledFiles']:assert digest(runtime/row['Path'])==row['Sha256']
-        versions=list((runtime/'releases').glob('*/OTP_VERSION'));assert any(p.read_text().strip()=='29.1.1' for p in versions)
+        versions=list((runtime/'releases').glob('*/OTP_VERSION'));assert any(p.read_text().strip()=='29.2.1' for p in versions)
         proplists=list(runtime.glob('lib/stdlib-*/ebin/proplists.beam'));assert len(proplists)==1
         installed=proplists[0].resolve();installed_sha=digest(installed)
         pinned_proplists=next(row for row in before['TrackedFiles'] if row['Path']=='lib/stdlib/src/proplists.erl')

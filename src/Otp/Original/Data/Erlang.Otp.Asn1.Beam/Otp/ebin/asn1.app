@@ -6,8 +6,8 @@
 %%
 %% %CopyrightEnd%
 {application, asn1,
- [{description, "The Erlang ASN1 compiler version 5.5.2"},
-  {vsn, "5.5.2"},
+ [{description, "The Erlang ASN1 compiler version 5.5.3"},
+  {vsn, "5.5.3"},
   {modules, [
         asn1rt_nif
              ]},

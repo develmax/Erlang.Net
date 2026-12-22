@@ -12,12 +12,12 @@ parser.add_argument("--reference-checkout", help="Read-only checkout containing 
 args = parser.parse_args()
 repository = Path(__file__).resolve().parents[2]
 baseline = json.loads((repository / "reference-baseline.json").read_text(encoding="utf-8-sig"))
-if baseline["tag"] != "OTP-29.1.1" or baseline["commit"] != "ad05823719d77c8faee87348ea39513d4e2f99c5":
+if baseline["tag"] != "OTP-29.2.1" or baseline["commit"] != "6c3c93a67d57d665c2fe204fcf587cb22eaf328f":
     raise SystemExit("Unexpected code baseline")
 reference_checkout = Path(args.reference_checkout) if args.reference_checkout else repository.parent / "otp"
 source = subprocess.check_output([
     "git", "-C", str(reference_checkout), "show",
-    "OTP-29.1.1:lib/kernel/src/code.erl"
+    "OTP-29.2.1:lib/kernel/src/code.erl"
 ])
 text = source.decode("utf-8")
 exports = set()
@@ -64,7 +64,7 @@ inventory = {
     "Interpretation": "Complete API inventory; individual contract, boot, resource and platform acceptance remain separate."
 }
 (destination / "source-inventory.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
-lines = ["# code API inventory", "", "Pinned OTP 29.1.1; API presence is separate from semantic acceptance.", "",
+lines = ["# code API inventory", "", "Pinned OTP 29.2.1; API presence is separate from semantic acceptance.", "",
          "| Export | Implementation |", "| --- | --- |"]
 native = {"coverage_support", "get_coverage", "get_coverage_mode", "reset_coverage", "set_coverage_mode", "get_debug_info"}
 for name, arity in sorted(exports):

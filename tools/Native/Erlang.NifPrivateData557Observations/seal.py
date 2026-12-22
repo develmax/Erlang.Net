@@ -1,7 +1,7 @@
 """Seal exact committed-tool inputs; passive source hashing only."""
 import argparse,hashlib,json
 from pathlib import Path
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 REL='tools/Native/Erlang.NifPrivateData557Observations'
 EXCLUDE={'bin','obj','__pycache__'}
 SUFFIX={'.cs','.csproj','.props','.targets','.py','.c','.h','.erl'}

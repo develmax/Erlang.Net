@@ -49,7 +49,7 @@ inventory = load("compressed_mutations442_inventory", root / helpers["Inventory"
 etf = load("compressed_mutations442_etf", root / helpers["Etf"])
 environment = load("compressed_mutations442_environment", root / helpers["Environment"])
 admission = json.loads(args.admission.read_bytes())
-assert admission["SourceCommit"] == profile["Pin"] and admission["ReleaseTag"] == "OTP-29.1.1"
+assert admission["SourceCommit"] == profile["Pin"] and admission["ReleaseTag"] == "OTP-29.2.1"
 installed = Path(admission["InstalledOtpRoot"])
 execution_manifest = Path(admission["ExecutionManifestPath"])
 assert sha(execution_manifest) == admission["ExecutionManifestSha256"]

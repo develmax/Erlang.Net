@@ -43,7 +43,7 @@ internal static class BeamSendArgumentConstructionChecks
         await BeamPassProbe.Verify(
             "beam_send_argument_construction",
             source,
-            "129d0979a0cbfc2c4664be9b01b70521e4a5e7530e2fbb4f5a24e76db0aca531"
+            "f3d2374e0041f4b271629be536012b783f69ce2297ff79c186a95af4011541a3"
         );
     }
 

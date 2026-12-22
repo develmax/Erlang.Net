@@ -3610,6 +3610,15 @@
   },
   {
     "Module": "erts_internal",
+    "Function": "cmp_term",
+    "Arity": 4,
+    "Status": "Implemented",
+    "CompatibilityLedger": "mfa-compatibility.json",
+    "Evidence": "mfa/erts_internal:cmp_term/4",
+    "Limits": "Direct MFA and finite nested comparison cases only. Complete term ordering and scheduling review pending."
+  },
+  {
+    "Module": "erts_internal",
     "Function": "map_next",
     "Arity": 3,
     "Status": "Implemented",

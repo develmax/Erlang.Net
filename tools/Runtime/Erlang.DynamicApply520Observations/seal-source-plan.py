@@ -32,7 +32,7 @@ for path in paths:
 
 out = tool / 'source-plan.json'
 payload = dict(
-    Pin='ad05823719d77c8faee87348ea39513d4e2f99c5',
+    Pin='6c3c93a67d57d665c2fe204fcf587cb22eaf328f',
     State='SOURCE_ONLY_NOT_EXECUTED',
     Inputs=rows,
 )

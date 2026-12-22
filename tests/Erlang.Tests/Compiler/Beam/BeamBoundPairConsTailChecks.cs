@@ -24,7 +24,7 @@ internal static class BeamBoundPairConsTailChecks
         await BeamPassProbe.Verify(
             "beam_bound_pair_cons_tail",
             source,
-            "2ba2baf26b06da50165fd1dc95a2d4fd74dfc2978d4fbbc1793931f329ad28ea"
+            "08c357b345efcc6f7428466da9527cd7b8e0039ace7a3fc747474a959f3e5ac6"
         );
     }
 }

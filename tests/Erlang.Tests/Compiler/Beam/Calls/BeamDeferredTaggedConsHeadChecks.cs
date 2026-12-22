@@ -57,7 +57,7 @@ internal static class BeamDeferredTaggedConsHeadChecks
         await BeamPassProbe.Verify(
             "beam_deferred_tagged_cons_head",
             source,
-            "b6bfe5ac266f4812f60e9adbcce82a4146d833dad1a1730e0db32a46e23e6607"
+            "0f8128dff5cea15344340318f102a85f3bb258525ee7450c985508730c4b1421"
         );
     }
 

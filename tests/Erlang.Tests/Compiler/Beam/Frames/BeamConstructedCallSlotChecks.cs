@@ -29,7 +29,7 @@ internal static class BeamConstructedCallSlotChecks
         await BeamPassProbe.Verify(
             "beam_constructed_call_slot",
             source,
-            "1f24b4af8b476bce5b45eb2007bc1941a2a81c9eec767b4a6e9b514ca5ce6eb4"
+            "6818a6df49765cf6c9ef3d88591f6baffbecd8408d7e853b41b30beab27f3fd9"
         );
     }
 }

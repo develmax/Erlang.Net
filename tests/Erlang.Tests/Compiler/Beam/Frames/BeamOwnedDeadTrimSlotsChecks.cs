@@ -23,7 +23,7 @@ internal static class BeamOwnedDeadTrimSlotsChecks
         await BeamPassProbe.Verify(
             "beam_owned_dead_trim_slots",
             source,
-            "cbe1c6b1f4c965cbaffcd829b93472915f31ccc19a4d4de87ff32fcb1358ab6f"
+            "71b901f1691ef4f0141c68df64c9c1d0aaa3a4de6fb5d1e52c4b89d52da98cc9"
         );
     }
 }

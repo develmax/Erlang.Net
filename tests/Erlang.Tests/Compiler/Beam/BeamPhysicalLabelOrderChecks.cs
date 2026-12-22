@@ -81,7 +81,7 @@ internal static class BeamPhysicalLabelOrderChecks
         await BeamPassProbe.Verify(
             "beam_physical_label_order",
             source,
-            "99a7a0082f0c9359ecf3a7e16657fcf2cc38267f5637079550b5b287cac48680"
+            "5d095641aa54355783e0f51cf40da852e5da17b926861b1674071ae1bf998650"
         );
     }
 

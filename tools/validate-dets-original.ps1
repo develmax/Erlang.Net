@@ -11,8 +11,8 @@ $repository = Split-Path $PSScriptRoot -Parent
 Push-Location $repository
 try {
     $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-    if ($profile.ReleaseVersion -cne '29.1.1' -or
-        $profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or
+    if ($profile.ReleaseVersion -cne '29.2.1' -or
+        $profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or
         -not $profile.EveryExtractedFileMatchesArchive -or
         (Get-FileHash -LiteralPath $profile.ExecutionManifestPath).Hash -cne $profile.ExecutionManifestSha256) {
         throw 'DETS requires the admitted pinned OTP provider.'
@@ -22,7 +22,7 @@ try {
         $_.Path -eq 'bin/erl.exe' -or
         $_.Path -match '^erts-[^/]+/bin/(erl.exe|beam.smp.dll)$' -or
         ($Delete -and $_.Path -match '^lib/erts-[^/]+/(ebin|src)/prim_file\.(beam|erl)$') -or
-        $_.Path -match '^lib/stdlib-8.1/(ebin|src)/(dets|dets_v9|dets_utils|dets_server|dets_sup)\.(beam|erl)$'
+        $_.Path -match '^lib/stdlib-8.1.3/(ebin|src)/(dets|dets_v9|dets_utils|dets_server|dets_sup)\.(beam|erl)$'
     })
     if ($closure.Count -lt 13) { throw 'DETS reference closure is incomplete.' }
     if ($Delete -and @($closure | Where-Object { $_.Path -match '/prim_file\.(beam|erl)$' }).Count -lt 2) { throw 'prim_file reference closure is incomplete.' }

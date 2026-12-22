@@ -42,6 +42,12 @@
 %% Handshake decoding
 -export([get_dtls_handshake/4]).
 
+%% Smallest ClientHello body (RFC 6347 4.2.1): client_version (2) +
+%% random (32) + session_id length (1) + cookie length (1) +
+%% cipher_suites (2 + 2) + compression_methods (1 + 1). The
+%% HelloVerifyRequest that answers it is smaller.
+-define(MIN_CLIENT_HELLO_LENGTH, 42).
+
 -type dtls_handshake() :: #client_hello{} | #hello_verify_request{} |
 			  ssl_handshake:ssl_handshake().
 
@@ -159,11 +165,14 @@ encode_handshake(Handshake, Version, Seq) ->
 
 %%--------------------------------------------------------------------
 -spec get_dtls_handshake(ssl_record:ssl_version(), binary(), #protocol_buffers{}, ssl_options()) ->
-                                {[{dtls_handshake(), binary()}], #protocol_buffers{}}.                
+                                {[{dtls_handshake(), binary()} | peer_retransmission],
+                                 #protocol_buffers{}}.
 %%
 %% Description:  Given buffered and new data from dtls_record, collects
 %% and returns it as a list of handshake messages, also returns 
-%% possible leftover data in the new "protocol_buffers".
+%% possible leftover data in the new "protocol_buffers". The list
+%% contains the atom peer_retransmission if a complete copy of an
+%% already processed message was received.
 %%--------------------------------------------------------------------
 get_dtls_handshake(Version, Fragment, ProtocolBuffers, Options) ->
     handle_fragments(Version, Fragment, ProtocolBuffers, Options, []).
@@ -197,7 +206,7 @@ handle_client_hello(Version,
 	    {Type, #session{cipher_suite = CipherSuite,
                             own_certificates = [OwnCert |_]} = Session1}
 		= ssl_handshake:select_session(SugesstedId, CipherSuites,
-                                               AvailableHashSigns,
+                                               AvailableHashSigns, HelloExt,
 					       SessIdTracker, Session0#session{ecc = ECCCurve},
                                                TLSVersion, SslOpts, CertKeyPairs),
 	    case CipherSuite of
@@ -336,6 +345,11 @@ do_handle_fragments(Version, [Fragment | Fragments], Buffers0,
             {lists:reverse(Acc), Buffers};
         {more_data, Buffers} ->
             do_handle_fragments(Version, Fragments, Buffers, Options, Acc);
+        {peer_retransmission, Buffers} ->
+            %% Report at most once per call
+            do_handle_fragments(Version, Fragments, Buffers, Options,
+                                [peer_retransmission |
+                                 lists:delete(peer_retransmission, Acc)]);
         {{Handshake, _} = HsPacket, Buffers} ->
             ssl_logger:debug(LogLevel, inbound, 'handshake', Handshake),
             do_handle_fragments(Version, Fragments, Buffers, Options, [HsPacket | Acc])
@@ -352,17 +366,27 @@ decode_handshake(Version, <<?BYTE(Type), Bin/binary>>) ->
 decode_handshake(_, ?HELLO_REQUEST, <<>>) ->
     #hello_request{};
 decode_handshake(Version, ?CLIENT_HELLO, <<?UINT24(_), ?UINT16(_),
-					    ?UINT24(_),  ?UINT24(_), 
+                                           ?UINT24(_),  ?UINT24(_),
 					    ?BYTE(Major), ?BYTE(Minor), Random:32/binary,
 					    ?BYTE(SID_length), Session_ID:SID_length/binary,
 					    ?BYTE(CookieLength), Cookie:CookieLength/binary,
 					    ?UINT16(Cs_length), CipherSuites:Cs_length/binary,
                                             ?BYTE(Cm_length), _CompMethods:Cm_length/binary,
 					    Extensions/binary>>) ->
-    TLSVersion = dtls_v1:corresponding_tls_version(Version),
-    LegacyVersion = dtls_v1:corresponding_tls_version({Major, Minor}),
+    TLSHelloVersion = dtls_v1:corresponding_tls_version({Major, Minor}),
+    TLSVersion = case TLSHelloVersion of
+                     ?TLS_1_2 ->
+                         %% Decode as TLS-1.2 so that signature_algorithms
+                         %% schemes are handled correctly. DTLS-1.3 is not
+                         %% supported yet, but also DTLS-1.2 can support
+                         %% rsa_pss_rsae schemes.
+                         TLSHelloVersion;
+                     _ ->
+                        dtls_v1:corresponding_tls_version(Version) %% Legacy way
+                 end,
     Exts = ssl_handshake:decode_vector(Extensions),
-    DecodedExtensions = ssl_handshake:decode_hello_extensions(Exts, TLSVersion, LegacyVersion, client),
+    DecodedExtensions = ssl_handshake:decode_hello_extensions(Exts, TLSHelloVersion,
+                                                              TLSVersion, client_hello),
 
     #client_hello{
        client_version = {Major,Minor},
@@ -411,8 +435,9 @@ reassemble(Version,  #handshake_fragment{message_seq = Seq} = Fragment,
 	    {more_data,  Buffers0#protocol_buffers{dtls_handshake_next_fragments = Fragments}};
 	{raw, RawHandshake} ->
 	    Handshake = decode_handshake(Version, RawHandshake),
-	    {NextFragments, LaterFragments} = next_fragments(LaterFragments0),
-	    {{Handshake, RawHandshake}, Buffers0#protocol_buffers{dtls_handshake_next_seq = Seq + 1,
+            NextSeq = Seq + 1,
+            {NextFragments, LaterFragments} = next_fragments(NextSeq, LaterFragments0),
+            {{Handshake, RawHandshake}, Buffers0#protocol_buffers{dtls_handshake_next_seq = NextSeq,
 						  dtls_handshake_next_fragments = NextFragments,
 						  dtls_handshake_later_fragments = LaterFragments}}
     end;
@@ -422,12 +447,30 @@ reassemble(_,  #handshake_fragment{message_seq = FragSeq} = Fragment,
            = Buffers0) when FragSeq > Seq-> 
     {more_data,
      Buffers0#protocol_buffers{dtls_handshake_later_fragments = [Fragment | LaterFragments]}};
-reassemble(_, _, Buffers) -> 
-    %% Disregard fragments FragSeq < Seq
+reassemble(_, #handshake_fragment{type = ?CLIENT_HELLO,
+                                  message_seq = FragSeq,
+                                  fragment_offset = 0,
+                                  length = Length,
+                                  fragment_length = Length},
+           #protocol_buffers{dtls_handshake_next_seq = Seq} = Buffers)
+  when FragSeq < Seq, Length >= ?MIN_CLIENT_HELLO_LENGTH ->
+    %% A complete copy of an already processed ClientHello, that is the
+    %% client retransmitted its previous flight. Report it so that our
+    %% last flight can be resent if appropriate (RFC 6347 4.2.4). Only
+    %% the ClientHello can be answered while the server waits for the
+    %% cookie, and the minimum length ensures the answer
+    %% (a HelloVerifyRequest) is never larger than the request, so it
+    %% cannot be used for amplification (RFC 6347 4.2.1).
+    {peer_retransmission, Buffers};
+reassemble(_, _, Buffers) ->
+    %% Disregard other fragments with FragSeq < Seq
     {more_data, Buffers}.
 
-reassemble_fragments(Current, Fragments0) ->
-    [Frag1 | Frags] = lists:keysort(#handshake_fragment.fragment_offset, [Current | Fragments0]),
+reassemble_fragments(#handshake_fragment{message_seq = Seq} = Current, Fragments0) ->
+    %% Defence in depth: only ever merge fragments that belong to the same
+    %% handshake message (same message_seq).
+    SameSeq = [F || #handshake_fragment{message_seq = S} = F <- Fragments0, S =:= Seq],
+    [Frag1 | Frags] = lists:keysort(#handshake_fragment.fragment_offset, [Current | SameSeq]),
     [Fragment | _] = Fragments = merge_fragment(Frag1, Frags),
     case is_complete_handshake(Fragment) of
 	true ->
@@ -577,12 +620,18 @@ merge_fragments(#handshake_fragment{
 merge_fragments(Previous, Current) ->
     [Previous, Current].
 
-next_fragments(LaterFragments) ->
+%% Promote only the buffered fragments that belong to the message that is
+%% now expected (NextSeq).
+next_fragments(NextSeq, LaterFragments) ->
     case lists:keysort(#handshake_fragment.message_seq, LaterFragments) of
 	[] ->
-	    {[], []}; 
-	[#handshake_fragment{message_seq = Seq} | _] = Fragments ->
-	    split_frags(Fragments, Seq, [])
+            {[], []};
+        [#handshake_fragment{message_seq = NextSeq} | _] = Fragments ->
+            split_frags(Fragments, NextSeq, []);
+        [#handshake_fragment{} | _] ->
+            %% Lowest buffered message_seq is not the one expected next:
+            %% keep everything buffered as later fragments.
+            {[], LaterFragments}
     end.
 
 split_frags([#handshake_fragment{message_seq = Seq} = Frag | Rest], Seq, Acc) ->
@@ -594,8 +643,3 @@ is_complete_handshake(#handshake_fragment{length = Length, fragment_length = Len
     true;
 is_complete_handshake(_) ->
     false.
-
-
-
-
-	    

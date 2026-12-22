@@ -7,7 +7,7 @@
 %% %CopyrightEnd%
 {application, public_key,
   [{description, "Public key infrastructure"},
-   {vsn, "1.21.7"},
+   {vsn, "1.21.10"},
    {modules, [
               'AlgorithmInformation-2009',
               'AttributeCertificateVersion1-2009',

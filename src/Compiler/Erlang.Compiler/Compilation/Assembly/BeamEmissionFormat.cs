@@ -149,7 +149,7 @@ internal static class BeamEmissionFormat
     internal const byte ExtendedTypedRegisterOperand = 0x57;
     internal const string LiteralsChunk = "LitT";
     internal const string ClosureChunk = "FunT";
-    internal const string CompilerVersion = "10.0.6";
+    internal const string CompilerVersion = "10.0.10";
     internal const string DisplayFunction = "display";
     internal const string Unsupported = "The function or module uses a form outside the current BEAM emission profile.";
 

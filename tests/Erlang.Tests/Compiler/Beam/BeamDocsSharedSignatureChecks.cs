@@ -38,8 +38,8 @@ internal static class BeamDocsSharedSignatureChecks
 
         string[] expected =
         [
-            "plain(First, Second)", "callback_type(State, Event)",
-            "preferred(FromDoc, OtherDoc)", "collision(Left, Right)"
+            "plain(First, Second)", "callback_type(Key, Value)",
+            "preferred(FromDoc, OtherDoc)", "collision(Key, Value)"
         ];
         var signatures = Cons.Items(entries).Cast<TupleTerm>()
             .Where(entry => entry.Items[0] is TupleTerm { Items: [Atom { Name: "type" }, _, _] })

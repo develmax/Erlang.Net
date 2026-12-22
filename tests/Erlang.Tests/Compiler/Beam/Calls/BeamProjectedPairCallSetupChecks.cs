@@ -24,7 +24,7 @@ internal static class BeamProjectedPairCallSetupChecks
         await BeamPassProbe.Verify(
             "beam_projected_pair_call_setup",
             source,
-            "aafbe030d55259d7bd655d82d936a15c917f2bbacbe15f91df0351b77f305b38"
+            "a76749fb2d6130dd73ebf3fd655c9c7aa965320f7ad9f9c3e85487a9bb3c0ef2"
         );
     }
 }

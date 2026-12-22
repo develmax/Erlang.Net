@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "common_test",
-  "Version": "1.31.2",
+  "Version": "1.32",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "ct",
@@ -59,11 +58,11 @@
   "Files": [
     {
       "Path": "ebin/common_test.app",
-      "Sha256": "5EB349AE7444502DE52C1DF2F66D1BD74A36E2DE7FEC9919A7F0F114FA8000AA"
+      "Sha256": "685566F2D00552883E9073B10D21CDDAD584AA72CC09043B37E7FD8B19242055"
     },
     {
       "Path": "ebin/common_test.appup",
-      "Sha256": "1FE805BA97471F564817BC7135AFE1EB09AAFF2AB9929B7685E6F0A5BC109AA0"
+      "Sha256": "981B8A40378B0DE08F1AE0338DB3B10DBFB9FAAE70CB8F320FDA2B2724FAF51F"
     },
     {
       "Path": "ebin/ct.beam",
@@ -119,7 +118,7 @@
     },
     {
       "Path": "ebin/ct_hooks.beam",
-      "Sha256": "57DB65AC7F84F47FE9E7F8E386FD1E998390E32EB83A73CCA9B3BA5AC0AC2F78"
+      "Sha256": "5EC5F334330563F1000531C77C2AB95BC26C21ECAFFD4985885B35D06334E2B0"
     },
     {
       "Path": "ebin/ct_hooks_lock.beam",
@@ -151,7 +150,7 @@
     },
     {
       "Path": "ebin/ct_netconfc.beam",
-      "Sha256": "664CDCA98ED984B9BD132D263CD6D14B3FE0CA382BCAB1AD9183050CDE309444"
+      "Sha256": "70AFCB564FCE69979DB780D363E126EA17BFA298524C84C16E7DEC942BE97170"
     },
     {
       "Path": "ebin/ct_property_test.beam",
@@ -231,7 +230,7 @@
     },
     {
       "Path": "ebin/test_server_ctrl.beam",
-      "Sha256": "0FC387CF06550B66F255E5E3AA5375040CF5106D2CB09715FA789D674D477772"
+      "Sha256": "20915B2E80C6631619CAFE9AEAB5A045E20D2554CE0FC108BEC45003F5BC9436"
     },
     {
       "Path": "ebin/test_server_gl.beam",
@@ -307,7 +306,7 @@
     },
     {
       "Path": "src/ct_hooks.erl",
-      "Sha256": "FB6228B6F8F092BC0C6A53D918FFC0CA7749D6F06983B4B542FD619267F9F188"
+      "Sha256": "064687EB6CC4FF6FECC15B7A582EE369F0AF0C0F13D48646D0CB25FA80DF14DD"
     },
     {
       "Path": "src/ct_hooks_lock.erl",
@@ -427,7 +426,7 @@
     },
     {
       "Path": "src/test_server_ctrl.erl",
-      "Sha256": "9AFD96D36994E3EECFDEDC721909F258633D323478D8DD6E5B65C4F60FF998E5"
+      "Sha256": "2EC35E369A73925C254CE540A33B145200233A3DDB84511677795AAD4726F000"
     },
     {
       "Path": "src/test_server_gl.erl",
@@ -568,5 +567,6 @@
     "proper_ext/ct_proper_ext.beam",
     "proper_ext/ct_quickcheck_ext.beam"
   ],
-  "ExcludedNativeProducerFiles": []
+  "ExcludedNativeProducerFiles": [],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

@@ -25,7 +25,7 @@ internal static class BeamCheckedFramePeepholeChecks
         await BeamPassProbe.Verify(
             "beam_checked_frame_peephole",
             source,
-            "551f13dfaa76522c2c839dff1bfc1e37bad3b5cb5a4d21bc846ea63aa3282b82"
+            "8ddfe198be2b37f03b70310038c5312c57ef7101463849844544e33b684a91ea"
         );
     }
 
@@ -52,7 +52,7 @@ internal static class BeamCheckedFramePeepholeChecks
         await BeamPassProbe.Verify(
             "beam_checked_frame_peephole_heap",
             source,
-            "bce4202b5cbae22899641c627a250061634021e2f680bd512a52e2f4d396d3e3"
+            "19643045817041bd1b9e240d24b43a0860bb58aeaf9253adad7abbece9d2fe86"
         );
     }
 }

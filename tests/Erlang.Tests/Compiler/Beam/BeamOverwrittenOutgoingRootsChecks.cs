@@ -63,7 +63,7 @@ internal static class BeamOverwrittenOutgoingRootsChecks
         await BeamPassProbe.Verify(
             "beam_overwritten_outgoing_roots",
             source,
-            "f3e6c288a328f59290f560a4956962a38033e447b0ad5f7268cc2f64da0846c3"
+            "3d0f6df6b663f55de8639eb061de4656d169d0eaa36c292dbf4644f0a6a00e98"
         );
     }
 

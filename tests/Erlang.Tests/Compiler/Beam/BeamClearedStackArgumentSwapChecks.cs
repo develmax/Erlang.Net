@@ -24,7 +24,7 @@ internal static class BeamClearedStackArgumentSwapChecks
         await BeamPassProbe.Verify(
             "beam_cleared_stack_argument_swap",
             source,
-            "2d5ddd82eb7116597fa4a4bb5fa743dec6131b3479c2d203f238da94959b08fa"
+            "b71bef0d592f0be752414ef0e9fdb779e95c3eaf202f1281904348b1360bd6f8"
         );
     }
 }

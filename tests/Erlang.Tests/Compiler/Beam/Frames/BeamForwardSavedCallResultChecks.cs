@@ -25,7 +25,7 @@ internal static class BeamForwardSavedCallResultChecks
         await BeamPassProbe.Verify(
             "beam_forward_saved_call_result",
             source,
-            "3bc54b85e0efb3ea86029c1f00d5207ecad7fd21380d261d20012331e22bb3f2"
+            "1e0f763f3677892a25c7e1aab8bb7aa5635d9829946a1376ec077669414738fc"
         );
     }
 }

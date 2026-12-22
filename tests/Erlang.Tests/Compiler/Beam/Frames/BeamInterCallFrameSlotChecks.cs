@@ -45,7 +45,7 @@ internal static class BeamInterCallFrameSlotChecks
         await BeamPassProbe.Verify(
             "beam_inter_call_frame_slot",
             source,
-            "546c4a003d2ef6dcc0e38de1585ca221a0a45c7d932a7744533f4ee22729378d"
+            "a97210bc93b096ccab57fa9ea136149529cf85cc4d65f5975c557e69df01f6f1"
         );
 
         await CheckExecution();

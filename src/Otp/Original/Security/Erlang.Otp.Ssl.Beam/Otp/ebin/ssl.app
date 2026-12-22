@@ -7,7 +7,7 @@
 %% %CopyrightEnd%
 {application, ssl,
    [{description, "Erlang/OTP SSL application"},
-    {vsn, "11.7.7"},
+    {vsn, "11.8.1"},
     {modules, [
 	       %% TLS/SSL
                tls_client_connection_1_3,
@@ -101,6 +101,6 @@
     {applications, [crypto, public_key, kernel, stdlib]},
     {env, []},
     {mod, {ssl_app, []}},
-    {runtime_dependencies, ["stdlib-7.0","public_key-1.21.1","kernel-10.3",
+    {runtime_dependencies, ["stdlib-7.0","public_key-1.21.10","kernel-10.3",
                             "erts-16.0","crypto-5.8", "inets-5.10.7",
                             "runtime_tools-1.15.1"]}]}.

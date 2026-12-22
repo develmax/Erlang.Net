@@ -22,8 +22,8 @@
 %%
 
 {application, dialyzer,
- [{description, "DIscrepancy AnaLYZer of ERlang programs, version 6.0.3"},
-  {vsn, "6.0.3"},
+ [{description, "DIscrepancy AnaLYZer of ERlang programs, version 6.1"},
+  {vsn, "6.1"},
   {modules, [cerl_prettypr,
 	     dialyzer,
 	     dialyzer_analysis_callgraph,

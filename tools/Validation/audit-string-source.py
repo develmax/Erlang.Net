@@ -8,7 +8,7 @@ a = p.parse_args()
 reference = (root / a.reference).read_text(encoding='utf-8')
 official_source = subprocess.check_output([
     'git', '-C', str(root.parent / 'otp'), 'show',
-    'OTP-29.1.1:lib/stdlib/src/string.erl'])
+    'OTP-29.2.1:lib/stdlib/src/string.erl'])
 assert (root / a.reference).read_bytes() == official_source, 'Reference must be unchanged pinned string.erl'
 source_dir = root / 'src/Otp/Managed/Erlang.Otp.Stdlib/Text'
 names = dict(re.findall(r'const string (\w+) = "([^"]+)";', (source_dir/'StringFunctionNames.cs').read_text()))
@@ -137,7 +137,7 @@ for name, arity in exports:
         'CompatibilityStatus':'Needs verification'})
 output = root/a.output
 output.parent.mkdir(parents=True,exist_ok=True)
-output.write_text(json.dumps({'Baseline':'OTP-29.1.1','Commit':'ad05823719d77c8faee87348ea39513d4e2f99c5',
+output.write_text(json.dumps({'Baseline':'OTP-29.2.1','Commit':'6c3c93a67d57d665c2fe204fcf587cb22eaf328f',
     'ReferenceSha256':hashlib.sha256((root/a.reference).read_bytes()).hexdigest().upper(),
     'ExportCount':len(rows),'Method':'Source clauses, not documentation specs, determine acceptance. A catalog or case count does not certify compatibility.',
     'Apis':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

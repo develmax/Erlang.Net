@@ -1,6 +1,10 @@
 # Dependency and compatibility decisions
 
-## Part 2642 - OTP candidate checks
+## Part 2643 - OTP 29.2.1 baseline
+
+Use [OTP 29.2.1](../reference-baseline.json) at 6c3c93a67d57d665c2fe204fcf587cb22eaf328f for new builds and reference checks. Keep .NET SDK 10.0.400 and the existing license terms. Preserve dated fixtures and the [frozen backend evidence](validation/part-2642/README.md) with their original provenance.
+
+## Part 2642 - OTP candidate checks (before promotion)
 
 The [candidate](validation/part-2642/README.md) uses the admitted OTP provider and the existing .NET tools. PCRE2 continuation codes and serialization version require explicit review. No dependency or license change accompanies the updater work.
 

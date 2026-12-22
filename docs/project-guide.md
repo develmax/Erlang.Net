@@ -32,7 +32,7 @@ Expect `ETF g2Eq` twice. The host prints the Erlang External Term Format as Base
 
 The [CLI](../tools/Build/Erlang.Tool/Program.cs) calls the [compiler passes](../src/Compiler/Erlang.Compiler/Compilation/README.md) to preprocess source, transform forms and emit instructions and BEAM chunks. Use the OTP installation's `lib` directory for application headers. Put it before any code paths. For transform lookup, `-pa` prepends and `-pz` appends a directory. Keep the Windows x64 native zlib library alongside the compiler for compressed sections.
 
-Ordinary file compilation uses deterministic defaults. Reproducing release bytes also depends on the source tree, paths, options and metadata. Follow the [corpus instructions](../tools/Validation/Erlang.BeamCorpus/README.md) for that experiment. To check a single output independently with OTP 29.1.1 installed, run `erl -noshell -pa . -eval 'erlang:display(answer:value()), halt().'` from the directory containing `answer.beam`.
+Ordinary file compilation uses deterministic defaults. Reproducing release bytes also depends on the source tree, paths, options and metadata. Follow the [corpus instructions](../tools/Validation/Erlang.BeamCorpus/README.md) for that experiment. To check a single output independently with OTP 29.2.1 installed, run `erl -noshell -pa . -eval 'erlang:display(answer:value()), halt().'` from the directory containing `answer.beam`.
 
 ## BEAM on .NET
 
@@ -81,7 +81,7 @@ dotnet run --project tests/Erlang.Tests --no-build -- artifacts/tests.json
 dotnet run --project examples/HelloHybrid --no-build
 ```
 
-For the Windows [differential runner](../tools/Validation/differential/README.md), use Python 3.12, OTP 29.1.1 and locally packed tool and consumer packages from the same revision. Its [profiling companion](../tools/Validation/differential/profile/README.md) measures selected workloads separately.
+For the Windows [differential runner](../tools/Validation/differential/README.md), use Python 3.12, OTP 29.2.1 and locally packed tool and consumer packages from the same revision. Its [profiling companion](../tools/Validation/differential/profile/README.md) measures selected workloads separately.
 
 ## Validation scope
 
@@ -100,4 +100,4 @@ All 23 generated images matched the reference bytes. For example, `tinyapp` retu
 
 - **P2 — profiling.** The [repeat comparison](validation/part-2606/table.md) retained the same differences. The [profile](validation/part-2606/profile.md) measured three trials each for four matching zero-argument functions. Compilation, registration and calls have different costs. These samples do not establish general performance or direct native lowering.
 
-The larger [Windows OTP 29.1.1 comparison](validation/part-2593-compiler-passes/README.md) covers 1,366 complete BEAM files including metadata and padding. Its [managed runtime report](validation/part-2593-compiler-passes/managed/summary.json) records 1,365 prepared and 1,359 executed with explicit providers. Neither count establishes full semantic equivalence. Full-corpus C# validation, bidirectional interop and Visual Studio integration remain outside these results.
+The [Windows OTP 29.2.1 comparison](validation/part-2641/README.md) covers 1,366 complete BEAM files. The target compiler passes matched 1,201 shipped images. A separate reproduction profile matched all 1,366. The C# driver generated, compiled and initialized all 1,366 definitions and checked four direct calls. [Runtime coverage](validation/part-2643/README.md) is limited to the scenarios exercised. Bidirectional interop and Visual Studio integration remain outside these results.

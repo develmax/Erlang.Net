@@ -25,7 +25,7 @@ internal static class BeamSharedCheckedCallSpillChecks
         await BeamPassProbe.Verify(
             "beam_shared_checked_call_spill",
             source,
-            "91500844434fdd0201f87d00250187c31a88cfbab4dfa28df5d7dcae5f8aa3d7"
+            "4d65eee80db85201b89701c952651936eb9cf07963744b7a1e8fc1d9e7b6fe10"
         );
     }
 }

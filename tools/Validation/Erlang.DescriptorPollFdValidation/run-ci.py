@@ -10,8 +10,8 @@ import signal
 import subprocess
 import time
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
-VERSION = '29.1.1'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
+VERSION = '29.2.1'
 RUNTIME = '10.0.11'
 TOOL = pathlib.Path(__file__).resolve().parent
 ROOT = TOOL.parents[2]
@@ -98,7 +98,7 @@ def inventory(prefix):
 
 
 def admit_provider(prefix, receipt):
-    assert receipt['SourceCommit'] == PIN and receipt['SourceTag'] == 'OTP-29.1.1'
+    assert receipt['SourceCommit'] == PIN and receipt['SourceTag'] == 'OTP-29.2.1'
     assert receipt['SourceBuildCompleted'] is True and receipt['InstalledOtpVersion'] == VERSION
     assert receipt['InstalledPrefix'] == str(prefix), 'Receipt path differs; executable root relocation needs separate admission'
     assert receipt['InstalledFiles'] == inventory(prefix), 'Provider extracted bytes or membership changed'
@@ -121,7 +121,7 @@ def prepare_provider(args, out, rows, provider):
         source.parent.mkdir(parents=True, exist_ok=True)
         assert not source.exists() and not prefix.exists(), 'Fresh provider paths required; retain prior attempts'
         steps = [
-            ('provider-clone', ['git', 'clone', '--depth', '1', '--branch', 'OTP-29.1.1', 'https://github.com/erlang/otp.git', source], 900, ROOT),
+            ('provider-clone', ['git', 'clone', '--depth', '1', '--branch', 'OTP-29.2.1', 'https://github.com/erlang/otp.git', source], 900, ROOT),
         ]
         for label, command, seconds, cwd in steps:
             assert clean(run(out, rows, label, command, seconds, cwd)), label + ' failed'
@@ -132,7 +132,7 @@ def prepare_provider(args, out, rows, provider):
         for label, command, seconds in [('provider-configure', configure, 600), ('provider-make', ['make', '-j2'], 2400), ('provider-install', ['make', 'install'], 600)]:
             assert clean(run(out, rows, label, command, seconds, source)), label + ' failed; dependent provider preparation skipped'
         assert (prefix / 'lib/erlang/releases/29/OTP_VERSION').read_text().strip() == VERSION
-        receipt = {'SourceCommit': PIN, 'SourceTag': 'OTP-29.1.1', 'SourceBuildCompleted': True,
+        receipt = {'SourceCommit': PIN, 'SourceTag': 'OTP-29.2.1', 'SourceBuildCompleted': True,
                    'InstalledOtpVersion': VERSION, 'InstalledPrefix': str(prefix),
                    'HarnessHead': args.expected_head, 'RunId': os.environ.get('GITHUB_RUN_ID'),
                    'ConfigureOptions': configure[1:], 'InstalledFiles': inventory(prefix),

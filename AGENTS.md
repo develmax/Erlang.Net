@@ -46,7 +46,7 @@ Formatting: no blank lines at the start of a file; each enum member occupies its
 
 Work only in this repository. The sibling `../otp` is the official reference checkout and must remain unchanged. Read `CHANGELOG.md`, `docs/PROGRESS.md`, `docs/NEXT_STEPS.md`, `docs/COMPATIBILITY.md`, `docs/DECISIONS.md` and `reference-baseline.json` before implementing the next work unit.
 
-Baseline: OTP-29.1.1, commit ad05823719d77c8faee87348ea39513d4e2f99c5. Read reference files using `git -C ../otp show OTP-29.1.1:PATH`; its checked-out HEAD is newer. Never silently upgrade the baseline.
+Baseline: OTP-29.2.1, commit 6c3c93a67d57d665c2fe204fcf587cb22eaf328f. Read reference files using `git -C ../otp show OTP-29.2.1:PATH` regardless of the checked-out HEAD. Never silently upgrade the baseline.
 
 Implement runtime, native primitives, compiler, tooling and host integration in C#. Maintain the original Erlang and managed C# library backends under the architecture policy above. PowerShell validation is test infrastructure only. Preserve Erlang semantics: immutable terms, exact versus numeric equality, signed floating zero, codepoint atom order, exact map keys, single assignment, selective mailbox scanning, signal ordering and fault propagation. Do not substitute actor-framework default semantics without a source/contract audit.
 

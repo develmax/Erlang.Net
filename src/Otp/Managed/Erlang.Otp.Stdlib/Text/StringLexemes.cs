@@ -118,7 +118,7 @@ internal static class StringLexemes
                         StringSeparatorSource.NthNestedSkip
                     ))
                     {
-                        input = await Skip(context, next.Tail, separators);
+                        input = await Skip(context, input, separators);
                     }
                     number--;
                     await context.ReduceAsync();

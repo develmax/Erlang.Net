@@ -25,7 +25,7 @@ internal static class BeamRetiredConsClearChecks
         await BeamPassProbe.Verify(
             "beam_retired_cons_clear",
             source,
-            "0699aa37a6b70cb949a452e83410d2264b3e35910d59f2f5dbac7869e54ff8da"
+            "50f53f3a9a7070e4c7a86ee888ea81d8f124a6e3e2177de67e3b35bf359498ac"
         );
     }
 }

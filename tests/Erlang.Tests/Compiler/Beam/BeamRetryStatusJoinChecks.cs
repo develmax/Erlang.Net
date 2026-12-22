@@ -27,7 +27,7 @@ internal static class BeamRetryStatusJoinChecks
         await BeamPassProbe.Verify(
             "beam_retry_status_join",
             source,
-            "18dac5c9320081ef888a2b75734349a6ad94c3f159cbdd6c5e7e04a7623eae4d"
+            "7caa4042b47c03f2e5d0f9906cafec3ba492597f43caec08f62b757d77e84e23"
         );
     }
 }

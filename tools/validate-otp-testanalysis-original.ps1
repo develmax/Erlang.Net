@@ -6,10 +6,10 @@ param(
 . "$PSScriptRoot/project-layout.ps1"
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -eq 'bin/erl.exe' -or $_.Path -match '^erts-[^/]+/bin/(erl.exe|beam.smp.dll)$' -or $_.Path -match '^lib/(common_test-1.31.2/ebin/(ct_config|ct_groups)|dialyzer-6.0.3/ebin/(dialyzer_options|dialyzer_utils)|compiler-10.0.6/ebin/cerl|kernel-11.0.4/ebin/(file|file_server|code_server|code|os|logger)|erts-17.1/ebin/(init|erl_prim_loader|prim_file)|stdlib-8.1/ebin/(lists|ordsets|proplists|io_lib|io_lib_format|io_lib_pretty|string|unicode|unicode_util|filename|sets|sofs|epp|erl_scan|io|erl_features|gb_sets|gb_trees|gen|gen_server|proc_lib|sys))\.beam$' })
+$selected = @($files | Where-Object { $_.Path -eq 'bin/erl.exe' -or $_.Path -match '^erts-[^/]+/bin/(erl.exe|beam.smp.dll)$' -or $_.Path -match '^lib/(common_test-1.32/ebin/(ct_config|ct_groups)|dialyzer-6.1/ebin/(dialyzer_options|dialyzer_utils)|compiler-10.0.10/ebin/cerl|kernel-11.0.6/ebin/(file|file_server|code_server|code|os|logger)|erts-17.1.4/ebin/(init|erl_prim_loader|prim_file)|stdlib-8.1.3/ebin/(lists|ordsets|proplists|io_lib|io_lib_format|io_lib_pretty|string|unicode|unicode_util|filename|sets|sofs|epp|erl_scan|io|erl_features|gb_sets|gb_trees|gen|gen_server|proc_lib|sys))\.beam$' })
 if ($selected.Count -ne 39) { throw 'Original TestAnalysis execution bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }

@@ -22,7 +22,7 @@
 
 {application, snmp,
  [{description, "SNMP  CXC 138 13"},
-  {vsn, "5.20.5"},
+  {vsn, "5.20.7"},
   {modules, [
              %% Compiler modules (not in the runtime part of the app)
              snmpc,

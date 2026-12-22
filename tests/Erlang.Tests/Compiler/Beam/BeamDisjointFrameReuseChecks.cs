@@ -22,7 +22,7 @@ internal static class BeamDisjointFrameReuseChecks
         await BeamPassProbe.Verify(
             "beam_disjoint_frame_reuse",
             source,
-            "bfaa3a1bc778188b342fe567e6a1d7743c737d775de86ca677fed2b24db4ecd1"
+            "add3364caee1fa55000a4a38aacaed776fe287d5961343fb69d5b207c011a5fa"
         );
     }
 }

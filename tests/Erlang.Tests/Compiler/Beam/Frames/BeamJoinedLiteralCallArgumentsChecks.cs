@@ -30,7 +30,7 @@ internal static class BeamJoinedLiteralCallArgumentsChecks
         await BeamPassProbe.Verify(
             "beam_joined_literal_call_arguments",
             source,
-            "323c551e3fb0a818a23fcc2384d71fb16d8d85abd65174fcad9b15d5001a9a9e"
+            "20405e27e4b97d2dfa76baef51bed0b152d092aec58c152167af2086bd94b779"
         );
     }
 }

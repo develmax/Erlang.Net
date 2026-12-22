@@ -6,10 +6,10 @@ param(
 . "$PSScriptRoot/project-layout.ps1"
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1/bin/erl.exe','erts-17.1/bin/beam.smp.dll','lib/odbc-2.17.1/ebin/odbc.beam','lib/stdlib-8.1/ebin/lists.beam','lib/erts-17.1/ebin/erlang.beam','lib/erts-17.1/src/erlang.erl') })
+$selected = @($files | Where-Object { $_.Path -in @('bin/erl.exe','erts-17.1.4/bin/erl.exe','erts-17.1.4/bin/beam.smp.dll','lib/odbc-2.17.3/ebin/odbc.beam','lib/stdlib-8.1.3/ebin/lists.beam','lib/erts-17.1.4/ebin/erlang.beam','lib/erts-17.1.4/src/erlang.erl') })
 if ($selected.Count -ne 7) { throw 'Original apply execution bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }
@@ -18,8 +18,8 @@ $fixtureDirectory = (Resolve-Path 'tests/Erlang.Tests/Resources/ApplyOriginal477
 $fixture = Get-Content -LiteralPath (Join-Path $fixtureDirectory 'fixture.json') -Raw | ConvertFrom-Json
 if ($fixture.SourceCommit -cne $profile.SourceCommit -or $fixture.Outcomes -ne 115) { throw 'Observer provenance differs' }
 if ($fixture.Serialization -cne 'term_to_binary/2 deterministic; whole term') { throw 'Original observer serialization contract differs' }
-$applySource = Join-Path $profile.InstalledOtpRoot 'lib/erts-17.1/src/erlang.erl'
-if ((Get-FileHash -LiteralPath $applySource -Algorithm SHA256).Hash -cne $fixture.ApplyFunctionSource.Sha256 -or $fixture.ApplyFunctionSource.Line -ne 10558 -or [IO.File]::ReadAllLines($applySource)[10557] -cne '    erlang:apply(Fun, Args).') { throw 'Pinned apply/2 continuation source differs' }
+$applySource = Join-Path $profile.InstalledOtpRoot 'lib/erts-17.1.4/src/erlang.erl'
+if ((Get-FileHash -LiteralPath $applySource -Algorithm SHA256).Hash -cne $fixture.ApplyFunctionSource.Sha256 -or $fixture.ApplyFunctionSource.Line -ne 10577 -or [IO.File]::ReadAllLines($applySource)[10576] -cne '    erlang:apply(Fun, Args).') { throw 'Pinned apply/2 continuation source differs' }
 foreach ($include in $fixture.CompilerIncludes) {
     if ((Get-FileHash -LiteralPath (Resolve-OriginalFixturePath $include.Path) -Algorithm SHA256).Hash -cne $include.Sha256) { throw 'Original observer include differs' }
 }

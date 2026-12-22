@@ -1136,25 +1136,24 @@ big_binary_to_int(Bin0, Base)
     end.
 
 segmentize(Bin, Size, Base, LogRadix) ->
-    case Size rem LogRadix of
-        0 ->
-            segmentize_1(Bin, LogRadix, Base, []);
-        NumFirst ->
-            <<First:NumFirst/binary,T/binary>> = Bin,
-            case erts_internal:binary_to_integer(First, Base) of
-                FirstInt when erlang:is_integer(FirstInt) ->
-                    segmentize_1(T, LogRadix, Base, [FirstInt]);
-                badarg ->
-                    badarg
-            end
-    end.
+    First = case Size rem LogRadix of
+                0 -> LogRadix;
+                NumFirst -> NumFirst
+            end,
+    segmentize_1(Bin, First, LogRadix, Base, []).
 
-segmentize_1(Bin, LogRadix, Base, Acc) ->
+%% erts_internal:binary_to_integer/2 accepts a leading sign, but a sign
+%% is never valid at the start of a segment (the sign of the whole
+%% number has already been stripped by get_sign/1).
+segmentize_1(<<S:8,_/binary>>, _Len, _LogRadix, _Base, _Acc)
+  when S =:= $-; S =:= $+ ->
+    badarg;
+segmentize_1(Bin, Len, LogRadix, Base, Acc) ->
     case Bin of
-        <<B:LogRadix/binary,T/binary>> ->
+        <<B:Len/binary,T/binary>> ->
             case erts_internal:binary_to_integer(B, Base) of
                 Int when erlang:is_integer(Int) ->
-                    segmentize_1(T, LogRadix, Base, [Int|Acc]);
+                    segmentize_1(T, LogRadix, LogRadix, Base, [Int|Acc]);
                 badarg ->
                     badarg
             end;
@@ -1896,7 +1895,8 @@ Options:
       Bin :: binary(),
       Options :: [Opt],
       Opt :: {packet_size, non_neg_integer()}
-           | {line_length, non_neg_integer()},
+           | {line_length, non_neg_integer()}
+           | {line_delimiter, 0..255},
       Packet :: binary() | HttpPacket,
       Rest :: binary(),
       Length :: non_neg_integer() | undefined,
@@ -9267,19 +9267,38 @@ The possible flags are:
   active all the time between the two measurements.
 
   Another (probably more) useful value is to calculate total scheduler utilization
-  weighted against maximum amount of available CPU time:
+  weighted against the detected CPU capacity:
 
   ```erlang
-  > WeightedSchedulerUtilization = (TotalSchedulerUtilization
-                                    * (erlang:system_info(schedulers)
-                                       + erlang:system_info(dirty_cpu_schedulers)))
-                                   / erlang:system_info(logical_processors_available).
+  > CpuCapacity = case erlang:system_info(logical_processors_available) of
+        unknown -> unknown;
+        LPA ->
+            case erlang:system_info(cpu_quota) of
+                Quota when is_integer(Quota), Quota > 0 -> min(LPA, Quota);
+                _ -> LPA
+            end
+    end,
+    WeightedSchedulerUtilization = case CpuCapacity of
+        unknown -> unknown;
+        _ -> (TotalSchedulerUtilization
+              * (erlang:system_info(schedulers)
+                 + erlang:system_info(dirty_cpu_schedulers))) / CpuCapacity
+    end.
   0.9769136803764825
   ```
 
-  This weighted scheduler utilization will reach `1.0` when schedulers are active
-  the same amount of time as maximum available CPU time. If more schedulers exist
-  than available logical processors, this value may be greater than `1.0`.
+  This weighted scheduler utilization will reach `1.0` when scheduler active
+  wall time equals the time represented by the detected CPU capacity, using
+  the minimum of
+  `logical_processors_available` and a known `cpu_quota` as CPU capacity, or
+  `logical_processors_available` when the quota is unknown. The CPU quota is
+  reported as an integer and does not represent fractional CPU quotas exactly.
+  The value cannot be calculated when `logical_processors_available` is
+  `unknown`.
+
+  Scheduler active wall time includes time when an active scheduler thread is
+  not scheduled by the operating system. Weighted scheduler utilization is
+  therefore not a measurement of CPU execution time and may exceed `1.0`.
 
   As of ERTS version 9.0, the Erlang runtime system will as default have more
   schedulers than logical processors. This due to the dirty schedulers.

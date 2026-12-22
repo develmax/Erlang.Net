@@ -1,8 +1,12 @@
 # Compatibility overview
 
-## Part 2642 - OTP candidate checks
+## Part 2643 - OTP 29.2.1 baseline
 
-The [Windows audit](validation/part-2642/README.md) checks embedded code loading, missing DETS tables and selected text and I/O operations. Startup and direct calls do not certify full application behavior. The default pin remains OTP 29.1.1.
+[OTP 29.2.1](validation/part-2643/README.md) is the default reference. The [readiness report](MODULE_READINESS.md) lists 745 registered functions. Registration and selected calls alone cannot establish complete compatibility.
+
+## Part 2642 - OTP candidate checks (before promotion)
+
+The [Windows audit](validation/part-2642/README.md) checks embedded code loading, missing DETS tables and selected text and I/O operations. Startup and direct calls do not certify full application behavior. At this checkpoint the default pin was OTP 29.1.1.
 
 ## Part 2641 - Runtime selection and target compiler differences
 

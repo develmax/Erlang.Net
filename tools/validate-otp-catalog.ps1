@@ -5,11 +5,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP headers' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP headers' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
-$headers = Join-Path $profile.InstalledOtpRoot 'erts-17.1/include'
+$headers = Join-Path $profile.InstalledOtpRoot 'erts-17.1.4/include'
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$headerFiles = @($files | Where-Object { $_.Path.StartsWith('erts-17.1/include/', [StringComparison]::Ordinal) })
+$headerFiles = @($files | Where-Object { $_.Path.StartsWith('erts-17.1.4/include/', [StringComparison]::Ordinal) })
 if ($headerFiles.Count -eq 0) { throw 'Missing original headers' }
 function Confirm-CatalogHeaders {
     foreach ($file in $headerFiles) {

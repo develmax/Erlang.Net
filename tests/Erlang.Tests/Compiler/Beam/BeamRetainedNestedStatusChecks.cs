@@ -29,7 +29,7 @@ internal static class BeamRetainedNestedStatusChecks
         await BeamPassProbe.Verify(
             "beam_retained_nested_status",
             source,
-            "6d19c7dde68081de464c9237b63171d97f92f5285f79bae752292ae949b41852"
+            "c80cb53140abd34bd567ff1fd8d5c3df8b907a954690e5f9a278f388fbbc7155"
         );
     }
 }

@@ -4,8 +4,8 @@ export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/local/bin:$PATH"
 task_root=$(pwd)
 output="$task_root/artifacts/nif-bsd-native"
 mkdir -p "$output/headers"
-git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git "$output/otp"
-test "$(git -C "$output/otp" rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git "$output/otp"
+test "$(git -C "$output/otp" rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
 (cd "$output/otp" && MAKE=gmake ./configure --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-termcap --disable-jit)
 for header in erl_nif.h erl_nif_api_funcs.h erl_drv_nif.h; do
   git -C "$output/otp" show "HEAD:erts/emulator/beam/$header" > "$output/headers/$header"

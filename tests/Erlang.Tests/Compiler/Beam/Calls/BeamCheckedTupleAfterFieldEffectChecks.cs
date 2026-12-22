@@ -25,7 +25,7 @@ internal static class BeamCheckedTupleAfterFieldEffectChecks
         await BeamPassProbe.Verify(
             "beam_checked_tuple_after_field_effect",
             source,
-            "b8b9258a3967f7ca0ca3b151b5288b472147d725ff8f888b328a993dea5052fd"
+            "fca56fbac3fb4440fd6d4e1ff38d0336a86c9439c5e30d4565a6988fef48635c"
         );
     }
 }

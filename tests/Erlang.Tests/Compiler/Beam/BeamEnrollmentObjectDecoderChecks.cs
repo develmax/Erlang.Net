@@ -175,9 +175,9 @@ internal static class BeamEnrollmentObjectDecoderChecks
             }
         });
 
-        BeamOtpImageChecks.Require(image, "d9d8cde1ce69e26c79d3e8b7ed9ddd5496f989423a919e8ac145d0d29603b7ab");
-        BeamOtpImageChecks.Require(differentKey, "f5f8d87e931750532f92fbe263ea80cd40a11734a3c15d27259755a7de302dce");
-        BeamOtpImageChecks.Require(differentCatch, "ad035deed8b1322eb2a846814cd54aa8e4c3c5092ac38f811ba78973c43706f5");
+        BeamOtpImageChecks.Require(image, "b8b17c52c53afe411297f2717d8cc1b8bfd5934cca7f17c9b0a697a854a1b05d");
+        BeamOtpImageChecks.Require(differentKey, "55b4d4878f8034bbc840e4156fce1bb74c8cf8f422869f01dc2ab23cc5a03ed3");
+        BeamOtpImageChecks.Require(differentCatch, "467187280089ea2f0610672b45f5c9333e8292f250d09ca42d8b90cac8b765c8");
 
         var direct = ReadSchedule(image, "decode_direct");
         var protectedLayout = ReadSchedule(image, "decode_protected");

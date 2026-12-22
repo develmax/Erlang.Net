@@ -11,7 +11,7 @@ try:
     require(os.name=='nt','This genuine prebuilt MSVC DLL profile is Windows-only')
     paths=package(repo,here,a.source_plan_sha256)
     official=verified(a.official_admission,a.approved_official_admission_sha256);ad=json.loads(official.read_bytes())
-    require(ad['Provider']=='official-release' and ad['SourceCommit']==PIN and ad['ReleaseTag']=='OTP-29.1.1' and ad['EveryExtractedFileMatchesArchive'] is True and ad['ExecutionFileCount']==6427,'Official provider profile differs')
+    require(ad['Provider']=='official-release' and ad['SourceCommit']==PIN and ad['ReleaseTag']=='OTP-29.2.1' and ad['EveryExtractedFileMatchesArchive'] is True and ad['ExecutionFileCount']==6427,'Official provider profile differs')
     manifest=verified(ad['ExecutionManifestPath'],ad['ExecutionManifestSha256']);installed=Path(ad['InstalledOtpRoot']).resolve()
     expected={r['Path'].replace('\\','/'):r['Sha256'] for r in json.loads(manifest.read_bytes())};require(len(expected)==6427,'Provider inventory count differs')
     inventory=load('inventory557v2',repo/INVENTORY);owned=load('owned557v2',repo/OWNED)

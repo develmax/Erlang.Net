@@ -7,7 +7,7 @@ internal static class BeamKernelIncludeProfileChecks
 {
     internal const string TestName = "compiler/beam/windows-kernel-bootstrap-include-profile";
 
-    private const string Kernel = "kernel-11.0.4";
+    private const string Kernel = "kernel-11.0.6";
     private const string Module = "beam_kernel_include_profile";
     private const string SourceFile = Module + ".erl";
     private const string Bootstrap = "/daily_build/otp_src/bootstrap/lib/";
@@ -39,7 +39,7 @@ internal static class BeamKernelIncludeProfileChecks
         string source = Path.Combine(root, relativeSource);
         string library = Path.Combine(root, "lib");
         string kernel = Path.Combine(library, Kernel);
-        string stdlib = Path.Combine(library, "stdlib-8.1");
+        string stdlib = Path.Combine(library, "stdlib-8.1.3");
         string sourceHeaders = Path.Combine(root, "source-headers");
         Write(
             source,

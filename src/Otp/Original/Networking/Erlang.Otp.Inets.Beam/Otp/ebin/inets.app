@@ -22,7 +22,7 @@
 
 {application,inets,
  [{description, "INETS  CXC 138 49"},
-  {vsn, "9.8"},
+  {vsn, "9.8.3"},
   {modules,[
             inets,
             inets_sup,

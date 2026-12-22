@@ -32,7 +32,7 @@ internal static class BeamHeapArithmeticDestinationChecks
         await BeamPassProbe.Verify(
             "beam_heap_arithmetic_destination",
             source,
-            "37bfa9b68fcd5f61c783afd21a101b86b92a6297bbd90df5ce2ffb70309af651"
+            "d7e342786cce3f4d99e231435965f8ca5d53303ab7801ff8e5ae9e45b8b9cc56"
         );
 
         await CheckExecution();

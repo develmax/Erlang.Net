@@ -33,7 +33,7 @@ internal static class BeamOwnedCallProjectionSlotChecks
         await BeamPassProbe.Verify(
             "beam_owned_call_projection_slot",
             source,
-            "5ceb3509246ab0083d303a8c726326315a686db4fe124f46ddd8f0d3eea7b9b1"
+            "20a6162e1c6477ca43c69c4a89dadc27fd5302528c1e3350ff09c57a520ac70f"
         );
     }
 }

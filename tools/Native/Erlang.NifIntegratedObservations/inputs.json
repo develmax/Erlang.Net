@@ -1,6 +1,6 @@
 {
   "ReadyForRootReviewedExecution": true,
-  "Pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "ExpectedHeadMode": "exact-current-argument",
   "Inputs": [
     {
@@ -289,7 +289,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "924A65367832082C933497F025855582FDBF9C56C60FFB5F5176753E8D2C6D83"
+      "Sha256": "FEDA4B9E81D4A2FEC1F791C896F65D4018D3E80C336DC0589F68B5F8E527F712"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Native/Nif/Callbacks/NifReallocationHostChecks.cs",
@@ -365,7 +365,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifEntryOriginalObservations/common.py",
-      "Sha256": "655DE0072EF0833C34F5FB60497D80BD5ACF098B7A7E19D1D23356D144152CBE"
+      "Sha256": "FF9F4C7E64052C1628DCDD67B59AAAEADAF8DEBF41E0D9D434972F6A110C8884"
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressAdmission.cs",
@@ -373,7 +373,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressNames.cs",
-      "Sha256": "260DBF1945409F77DB59AA1D0516A0D8C8EAEE86AC6A761389C7EB7B1D0CE904"
+      "Sha256": "A55ED697C711DCBBC6697EDA1D9650F5B584F30CFBED313F862CAC4211667236"
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressObservation.cs",
@@ -429,15 +429,15 @@
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Observations/inputs.json",
-      "Sha256": "C5C711D44B0970D37D5B5B9F289B04BE900B73BF29588137D0D2AFC50F5BF02B"
+      "Sha256": "8F52A6FAD2E47754F9CE236C73F3E905690DD51F3EB9308F8451BE8271B66F9D"
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Observations/run-original.py",
-      "Sha256": "BD9C95D2AC8BF6FA8F898F9363A90950CEC1E473BFEBB43D9E8C80AB85917516"
+      "Sha256": "7429FFCFB29E0AFAA8A50F3CED7F5FBADEE91541C7F38545FF7279C44BE0AE2D"
     },
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/integrated.py",
-      "Sha256": "DE03913150C3DA303702849657DB5B2F9C9C2FE3F2F5E59D4091BC866F1C9A46"
+      "Sha256": "BA64E451C4F4AABC7D648580D5492ECB1B7943C1E0D1081103A77468C8868F2B"
     },
     {
       "Path": "tools/Native/Erlang.NifNativeBackend/NifNativeBoundIndependentHostChecks.cs",
@@ -501,15 +501,15 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/run-reviewed.py",
-      "Sha256": "FBF78E6A4187565D12CC9889E39EE001B59FABD318CA239EEDE33E7A44A0B0FF"
+      "Sha256": "1CB7BAC8658044FA62367EA019E1DE60BFC309B8C0AEAA273D62F0B2D9C68F03"
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/seal-source-plan.py",
-      "Sha256": "49D754F842A62FD356F0BCA4E6303ED63CAA583B1BA4A420847A2D04E3C6BB1B"
+      "Sha256": "B96254FF4AC17A1D2B0E55C379C46B593EDE5DDA571B2BF5ABABC9FFB67A41B4"
     },
     {
       "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
-      "Sha256": "4E8B439FD56A4FDCF01E4A634FF4CA96234DC775A732E124F80ED4187E90CA6C"
+      "Sha256": "E7361E1F7AE44DEDD7528DA86870F5D285769E69B83356083E82E009914FBE0A"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/README.md",
@@ -517,7 +517,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/build-inputs.json",
-      "Sha256": "64283C01D258C287FB0450795A1B7AFBA3837F978F68FA04F9B7FD77EC71BBDF"
+      "Sha256": "42F004D41C05CFE21A12CACB7CEF6BF3E9A3E2A36A1DCAEA01C3794FC8957A03"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/build-native.py",
@@ -529,7 +529,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/collect-managed.py",
-      "Sha256": "5CDB047EA3C9FE8616628322C6D7D321FB21F127BAD81989373FF574852D03BC"
+      "Sha256": "59742AC5E2357B161BDEAF5B013C074CB055AF2DF66D21C2C8EDCD10F9D27861"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/collect-original.py",
@@ -537,7 +537,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/common.py",
-      "Sha256": "2C18DDF34680DB41267F7C86B6803A94820EC6ADC7608187521609E19658CDC8"
+      "Sha256": "0E348443AE4E2A4B94AA6FE03647760A50CDEC7C849907AEF359C8525D254541"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/describe-current-runtime.py",
@@ -545,7 +545,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/driver/Names.cs",
-      "Sha256": "CDDBC619A6E93742ED966080BC24FD4E7FE638D87A3F2B3D3811D525C4D416E9"
+      "Sha256": "2DB02F15DE2971B6AB39C54EB7822CB7903FE863099D7455D0A0B3EDB1005607"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/driver/Program.cs",
@@ -569,7 +569,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/build-inputs.json",
-      "Sha256": "7559F54AFD09E956DEB068BD670B7263DD5FA998AD2B1EFE0AC6EC114D7649E2"
+      "Sha256": "5C2E3E3209CAEAB89854A6231D5778A8CA5952F760092C8DC027F788AA3C4E03"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/build-native.py",
@@ -593,7 +593,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/driver/Names.cs",
-      "Sha256": "049F16B408B850F1606878235860B9D566FD19119CE944E40D0730C8D27693C8"
+      "Sha256": "B8243157802B1A0B37B372CA5EC1C96160F374EA0BDD2A548A2B96F3257EDBF9"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/driver/Program.cs",
@@ -613,11 +613,11 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/managed-inputs.json",
-      "Sha256": "BEAA38E594A789BA0EF624D006F4720D3F4AC2A2883258C2A54176E243221884"
+      "Sha256": "A226862585FA4D22C75022CB7DFA8FC6682AEBEF8E31BFA8825F9443E2EAE098"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/original-inputs.json",
-      "Sha256": "A6C84AE7E0BD88FD215948CF76FA024EAA63AF5ECA1D4E95A35D82F81EBAF063"
+      "Sha256": "1429BE07E8382D6C42AC00F0073723AAD409D10F732F03F761065EAD8A0E444E"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/fixtures/nif_upgrade693.c",
@@ -633,7 +633,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/inputs.json",
-      "Sha256": "B81CE533E46C8C95D4AB0F8429B2A04D0C1C49808AB0174A22C06E3B13083D38"
+      "Sha256": "A222C879AC5A51B274AE49EDC0AD972C1F494D19B8592D056F1BACD4FDA57429"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/native-images.json",
@@ -641,7 +641,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/original-inputs.json",
-      "Sha256": "205C6039B6EB7D1C5A94E9F20872FF53ABC6B209F5FA4974175D2F3383A5CAB3"
+      "Sha256": "6DEB609983CBE543BF1AEDA761C3B574526DDCCE22C9C16B78D541AFC9AC3372"
     },
     {
       "Path": "tools/Native/Erlang.NifVersion651Observations/build-windows.py",
@@ -649,11 +649,11 @@
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/seal.py",
-      "Sha256": "75702489209CE5AE2A0BA0F51961CB167D786054A526EA14E268F6E7B7CFBC39"
+      "Sha256": "5E9FBFF836592994FB20E607E5EA3CB13A3F968CC976BB3A3BDEBD3B8148102A"
     },
     {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/source_inputs.py",
-      "Sha256": "28B06562E1621DF049D4C1B603B5AD7D9EBDA6C0BE616D21D54CCD4B03A34F45"
+      "Sha256": "96789E55FBA893F0E2DBD9190C5DC81ADFE22348180D1B4C83CFA49AFF15846A"
     },
     {
       "Path": "docs/validation/native-gc825/purge-outcome717-source.json",
@@ -719,47 +719,47 @@
   "PlanPins": {
     "ORIGINAL_PLAN": {
       "Path": "tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json",
-      "Sha256": "AEBBA0D2DCF97E1248CA38407E8EBE628EB08F9EA4D13F48EC0C83A7A0364E61"
+      "Sha256": "A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646"
     },
     "NATIVE_PLAN": {
       "Path": "tools/Native/Erlang.NifVersion651Observations/linux-build-inputs.json",
-      "Sha256": "366969AF71AEC6BB1C2989EDCDE00185C3B4C20765CD93E6CECA93D7821E205B"
+      "Sha256": "9A82ADBE5D2EAC9881A3C2205C924596C8ABD4B88410A4311707A775434A5B12"
     },
     "CAPTURE_PLAN": {
       "Path": "tools/Native/Erlang.NifVersion651Observations/linux-inputs.json",
-      "Sha256": "B8E1F94BF36A08749EA595F1D1190AE2D1407BB6C4152F22A4C6AD78461AE4A9"
+      "Sha256": "3B5C4CD22325200307EBE99F22965E6ADDC3D40E058528C2AFD8672C75E999CB"
     },
     "ACCEPTANCE_PLAN": {
       "Path": "tools/Native/Erlang.NifLinuxCallbackObservations/acceptance-inputs.json",
-      "Sha256": "CCE9894583E834768CD8E48EEB9C775138056613A2923D8C9669AAD3FC7F7B94"
+      "Sha256": "34EDB8AF09DF33591C8ABE85F84BEBA0269B9C4FF75DBDA8EFE111C8CB1ED88E"
     },
     "N2_NATIVE_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/build-inputs.json",
-      "Sha256": "64283C01D258C287FB0450795A1B7AFBA3837F978F68FA04F9B7FD77EC71BBDF"
+      "Sha256": "42F004D41C05CFE21A12CACB7CEF6BF3E9A3E2A36A1DCAEA01C3794FC8957A03"
     },
     "N2_ORIGINAL_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/original-inputs.json",
-      "Sha256": "205C6039B6EB7D1C5A94E9F20872FF53ABC6B209F5FA4974175D2F3383A5CAB3"
+      "Sha256": "6DEB609983CBE543BF1AEDA761C3B574526DDCCE22C9C16B78D541AFC9AC3372"
     },
     "N2_MANAGED_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/inputs.json",
-      "Sha256": "B81CE533E46C8C95D4AB0F8429B2A04D0C1C49808AB0174A22C06E3B13083D38"
+      "Sha256": "A222C879AC5A51B274AE49EDC0AD972C1F494D19B8592D056F1BACD4FDA57429"
     },
     "ENV709_NATIVE_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/build-inputs.json",
-      "Sha256": "7559F54AFD09E956DEB068BD670B7263DD5FA998AD2B1EFE0AC6EC114D7649E2"
+      "Sha256": "5C2E3E3209CAEAB89854A6231D5778A8CA5952F760092C8DC027F788AA3C4E03"
     },
     "ENV709_ORIGINAL_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/original-inputs.json",
-      "Sha256": "A6C84AE7E0BD88FD215948CF76FA024EAA63AF5ECA1D4E95A35D82F81EBAF063"
+      "Sha256": "1429BE07E8382D6C42AC00F0073723AAD409D10F732F03F761065EAD8A0E444E"
     },
     "ENV709_MANAGED_PLAN": {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/environments/managed-inputs.json",
-      "Sha256": "BEAA38E594A789BA0EF624D006F4720D3F4AC2A2883258C2A54176E243221884"
+      "Sha256": "A226862585FA4D22C75022CB7DFA8FC6682AEBEF8E31BFA8825F9443E2EAE098"
     },
     "INIT582_PLAN": {
       "Path": "tools/Native/Erlang.NifInitProgress582Observations/inputs.json",
-      "Sha256": "C5C711D44B0970D37D5B5B9F289B04BE900B73BF29588137D0D2AFC50F5BF02B"
+      "Sha256": "8F52A6FAD2E47754F9CE236C73F3E905690DD51F3EB9308F8451BE8271B66F9D"
     }
   },
   "DriverSources": [
@@ -769,7 +769,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressNames.cs",
-      "Sha256": "260DBF1945409F77DB59AA1D0516A0D8C8EAEE86AC6A761389C7EB7B1D0CE904"
+      "Sha256": "A55ED697C711DCBBC6697EDA1D9650F5B584F30CFBED313F862CAC4211667236"
     },
     {
       "Path": "tools/Native/Erlang.NifInitProgress582Managed/driver/InitProgressObservation.cs",

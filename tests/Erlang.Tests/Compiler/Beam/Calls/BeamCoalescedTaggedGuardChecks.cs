@@ -28,7 +28,7 @@ internal static class BeamCoalescedTaggedGuardChecks
         await BeamPassProbe.Verify(
             "beam_coalesced_tagged_guard",
             source,
-            "1e78a629fff7a61372775d3be04ee6bedab2e6c9180204bd6516b86de823f890"
+            "47f4a7eee85ae1029b727e5b3cc603c9155343be86a2e112a858386c3f8cbaac"
         );
     }
 }

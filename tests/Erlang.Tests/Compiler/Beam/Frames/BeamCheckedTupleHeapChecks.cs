@@ -25,7 +25,7 @@ internal static class BeamCheckedTupleHeapChecks
         await BeamPassProbe.Verify(
             "beam_checked_tuple_heap",
             source,
-            "88125219be544ea268dbd01d779762fab6cfd805c4ddc13b59f24acda4cb67ea"
+            "54501bb07659d043d5c9de7fafc5e076d56fb6a1b2bada632ad23f9f16ee89a1"
         );
     }
 }

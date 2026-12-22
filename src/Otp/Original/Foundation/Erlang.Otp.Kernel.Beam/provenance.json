@@ -1,12 +1,11 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Application": "kernel",
-  "ApplicationVersion": "11.0.4",
+  "ApplicationVersion": "11.0.6",
   "ProducerPlatform": "Windows x64 official release",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Files": [
     {
       "Path": "src/application.erl",
@@ -42,7 +41,7 @@
     },
     {
       "Path": "src/data_publisher.erl",
-      "Sha256": "30CD51DFFACEA6A886F1BBC91B81860C6DAAD206C35259D3EC1346076EE1E540"
+      "Sha256": "8CCF40599ECE6C0DF0FB332E7138964CFC9313C8978E7CD4A49757392FA4C7E9"
     },
     {
       "Path": "src/disk_log.erl",
@@ -158,7 +157,7 @@
     },
     {
       "Path": "src/gen_tcp_socket.erl",
-      "Sha256": "183B959B85DFA9E5E82ED96FFB30A9ED02E0B9950E5A1ECDD1A5E45AE1C8B1CC"
+      "Sha256": "263B152F3EFAFEC178BED5C5780F8CF59B4385E6608C77B143083F2D6B362F1D"
     },
     {
       "Path": "src/gen_udp.erl",
@@ -170,7 +169,7 @@
     },
     {
       "Path": "src/global.erl",
-      "Sha256": "E4A062D11FE1E1BA6BC3AE75AB318774121079ACA85F0237249391A17F3860B5"
+      "Sha256": "882F1C8C30436538AAA0BB291B17F0963CFF2EC860FF3C382DC92483619BC30B"
     },
     {
       "Path": "src/global_group.erl",
@@ -182,7 +181,7 @@
     },
     {
       "Path": "src/group.erl",
-      "Sha256": "47B2AAAE5F5E1856524DA58868E7F5EC7D50DD41FD5C602D056740A5006553C4"
+      "Sha256": "918A898983AFBBC6EEC52691BB413B2121BB3F3FE4AE461EBFF73052C7356749"
     },
     {
       "Path": "src/group_history.erl",
@@ -370,7 +369,7 @@
     },
     {
       "Path": "src/logger_server.erl",
-      "Sha256": "FD54BEFF1477BD830BC2324B626F8E636F28F23295A646C02A7F99843804F99B"
+      "Sha256": "17849E41DB9455B7ED6C363A87A705BF43FCF9A317E1C8CD46DFD51C1007522D"
     },
     {
       "Path": "src/logger_simple_h.erl",
@@ -426,7 +425,7 @@
     },
     {
       "Path": "src/raw_file_io_compressed.erl",
-      "Sha256": "8EFA1ECAFD302DCEBBCAB5E2DC22A6BB814CC24C4215384F3E3629407F1C9FAC"
+      "Sha256": "12C5A5556765CE95DEA9200ADD49117C56D7A2BAE2A7640AA61C4952BC09BAD6"
     },
     {
       "Path": "src/raw_file_io_deflate.erl",
@@ -434,7 +433,7 @@
     },
     {
       "Path": "src/raw_file_io_delayed.erl",
-      "Sha256": "F9886FB8329D5870D08FEB887FFF80435815D47476441F144131EEFDDD4B5917"
+      "Sha256": "A9602683799814A930708D410558460637335AB3AC7A92FEA4B9CFF2EC1A762C"
     },
     {
       "Path": "src/raw_file_io_inflate.erl",
@@ -466,7 +465,7 @@
     },
     {
       "Path": "src/user_drv.erl",
-      "Sha256": "5E91ACB3EA0B51A763A63574D3635C496803E2A6A5528C91A64C977DC7B9A664"
+      "Sha256": "27EFE51F44454295A79C59659296E4F0FEDEFD24673A482B2BA6555417A83988"
     },
     {
       "Path": "src/user_sup.erl",
@@ -506,7 +505,7 @@
     },
     {
       "Path": "ebin/data_publisher.beam",
-      "Sha256": "9F0D05763AAAB39412968AB92B625745F6354067AF029051D7A4F1359CB52342"
+      "Sha256": "5445E981FEC275AE66C651440C4B951516A923FFBDE3D851EBB6D5BABB7EF13E"
     },
     {
       "Path": "ebin/disk_log.beam",
@@ -610,7 +609,7 @@
     },
     {
       "Path": "ebin/gen_tcp_socket.beam",
-      "Sha256": "26AA6598B47F9331CF7A7F2F561BA3B23D6FD3C97D21CB5E2B77185ECAE96541"
+      "Sha256": "70EBAE3012AFBCC32AF11C87F5E07EB51136C33D34CEBE2047C741E268503327"
     },
     {
       "Path": "ebin/gen_udp.beam",
@@ -622,7 +621,7 @@
     },
     {
       "Path": "ebin/global.beam",
-      "Sha256": "77E89C9F883C7BCC7DDECF8B6860A5BFC9799928BE0F03ACF2AE04F8830CB6E8"
+      "Sha256": "5E22FB5359CD3DDCC133ED431D80542A9A9DDA9485CFE68D605CFAEACAFE2B5F"
     },
     {
       "Path": "ebin/global_group.beam",
@@ -634,7 +633,7 @@
     },
     {
       "Path": "ebin/group.beam",
-      "Sha256": "B2395573D6355B1E68D5FCF3F270E3F87BF65808BDBEEFA5379D69B1EB78AAF0"
+      "Sha256": "E9058CAEF75EC2C945664877B0A7A83A1B84157D7646F21D6C2BA6F4459FEAC5"
     },
     {
       "Path": "ebin/group_history.beam",
@@ -722,11 +721,11 @@
     },
     {
       "Path": "ebin/kernel.app",
-      "Sha256": "BB4431595EF2A2060B6EA70C7229C361B2F038EAAC1268C6ECE73CE63CB82E0C"
+      "Sha256": "AEB9A163D60B465537D40F0D7DA5527C4A9B460A28C9BA19A8EAC8C4A1D9FD43"
     },
     {
       "Path": "ebin/kernel.appup",
-      "Sha256": "32C7EFE274DC78E7E81CB88A1ACC8F5E4A11F2F0930AA06A398A9F119C6E3F43"
+      "Sha256": "9235C5DAA4D52580282A23C47969DF714B9694487B7D3047B53A0F0AB9B91E14"
     },
     {
       "Path": "ebin/kernel.beam",
@@ -794,7 +793,7 @@
     },
     {
       "Path": "ebin/logger_server.beam",
-      "Sha256": "314B10EE216B2FFEC5BEEE8249D0CA8E29EC35DA182EAEBDAFE8E42E3367D06B"
+      "Sha256": "D9EB6A8BA61C8B9B57047C13C066F0937199848B3BCFAD7A03D506A3D054AC77"
     },
     {
       "Path": "ebin/logger_simple_h.beam",
@@ -850,7 +849,7 @@
     },
     {
       "Path": "ebin/raw_file_io_compressed.beam",
-      "Sha256": "F5271C2C3BE69A791DA2CDD9F6595CBD67EE38B39C50BE1F993FCAB14009CA88"
+      "Sha256": "FF938617127F683B6E30F995AA9A80B01E68563012C4C0904F50736F065C84ED"
     },
     {
       "Path": "ebin/raw_file_io_deflate.beam",
@@ -858,7 +857,7 @@
     },
     {
       "Path": "ebin/raw_file_io_delayed.beam",
-      "Sha256": "CC0F7F1B05F90F7464AEFFECBA0180F0268275EFB46A573F3178A084862FB944"
+      "Sha256": "1BBE1DD588A08106E8187CF1A088FCC8CC7CAD03E59C0C3D08D90C9D23226470"
     },
     {
       "Path": "ebin/raw_file_io_inflate.beam",
@@ -890,7 +889,7 @@
     },
     {
       "Path": "ebin/user_drv.beam",
-      "Sha256": "CF6A4A32E2AA659F0AB57FA5594D843E7E46A7A55A35679CFE6F36D18CC7D8AB"
+      "Sha256": "151E3A5B73AD597F967FCECEE0FD3D98F651BD03544076B46DF0D4BE741D3DB4"
     },
     {
       "Path": "ebin/user_sup.beam",
@@ -932,5 +931,6 @@
       "Path": "include/net_address.hrl",
       "Sha256": "ED6DF3833D90BEC7852C3570998144850833FDB5BB9B6C99B2CBFE119C31F4F3"
     }
-  ]
+  ],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

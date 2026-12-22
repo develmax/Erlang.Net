@@ -28,7 +28,7 @@ internal static class BeamCheckedCallProjectionFrameChecks
         await BeamPassProbe.Verify(
             "beam_checked_call_projection_frame",
             source,
-            "ef99a4a252f56bfaabbec37c73ed2a59e2c7fafbf240e1cf34e9cca0108639ea"
+            "32264dbe2a9a5b015ae657d7cdd596451e99c9b4f1cfecea28b314bfd7ba8926"
         );
     }
 }

@@ -1,6 +1,6 @@
 # Original OTP library packaging
 
-Packaging progress counts module names in the admitted OTP29.1.1 application inventories, not compatible APIs. Original BEAM executes on our .NET runtime; existing C# alternatives remain separate libraries. No fallback or automatic selection of dependency backends is introduced.
+The [current baseline](../reference-baseline.json) is OTP 29.2.1. The historical packaging counts below measure module names in the OTP 29.1.1 application inventories. See the [provider audit](validation/part-2642/README.md) for current coverage. Original BEAM executes on our .NET runtime; existing C# alternatives remain separate libraries. No fallback or automatic selection of dependency backends is introduced.
 
 | Application | Original modules packaged in src | Admitted application modules | Packaging progress | Validation scope |
 | --- | ---: | ---: | ---: | --- |

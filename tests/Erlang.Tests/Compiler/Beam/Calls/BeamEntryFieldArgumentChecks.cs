@@ -24,7 +24,7 @@ internal static class BeamEntryFieldArgumentChecks
         await BeamPassProbe.Verify(
             "beam_entry_field_argument",
             source,
-            "a56b040c3c94c533784c3f8e29001978da77e137425703fd3685c91873253083"
+            "56e44e25aa336d8e5a725528870a757ff2769a36a4ee1f62db9c4e7773f26217"
         );
     }
 }

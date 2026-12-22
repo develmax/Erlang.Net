@@ -45,7 +45,7 @@ async Task SaveReport(bool complete, string? infrastructureError = null)
         JsonSerializer.Serialize(
             new
             {
-                Baseline = "OTP-29.1.1",
+                Baseline = "OTP-29.2.1",
                 VersionVerified = versionVerified,
                 Complete = complete,
                 Planned = investigate ? 0 : planned + OriginalOtpDefects.Comparable.Count + CompiledDiagnosticCases.All.Count,
@@ -137,7 +137,7 @@ async Task<OracleProcessOutput> RunOracleCaptured(string expression, Cancellatio
 try
 {
     string version = await RunOracle("{ok,V}=file:read_file(filename:join([code:root_dir(),\"releases\",erlang:system_info(otp_release),\"OTP_VERSION\"])), io:format(\"~s\",[V]), halt().");
-    if (version != "29.1.1")
+    if (version != "29.2.1")
         throw new InvalidOperationException(OracleDiagnostics.VersionMismatch(version));
     versionVerified = true;
     if (investigate)

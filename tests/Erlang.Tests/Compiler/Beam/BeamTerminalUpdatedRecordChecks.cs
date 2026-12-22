@@ -25,7 +25,7 @@ internal static class BeamTerminalUpdatedRecordChecks
         await BeamPassProbe.Verify(
             "beam_terminal_updated_record",
             source,
-            "f97fe92d349199c2a3407fda89dd13bf4455f63d7be1bbe10a314df559771957"
+            "cb4bfe427fa9d9c1a8d0e7caa0c87f80522c88218bc9f945c70f9b2b4b0ae723"
         );
     }
 }

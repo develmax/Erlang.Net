@@ -29,7 +29,7 @@ internal static class BeamSharedShortcutFallbackChecks
         await BeamPassProbe.Verify(
             "beam_shared_shortcut_fallback",
             source,
-            "85d474265319e7301537b23b281980af9380cc4a64495e07bed5e1db618602b7"
+            "005ce163c23c710a3e301f0d37ef9e2a991dd9d5dc6c1c60fb69e44b9187dea8"
         );
     }
 }

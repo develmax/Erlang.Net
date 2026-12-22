@@ -71,7 +71,7 @@ internal static class BeamCheckedTupleGuardProjectionChecks
         await BeamPassProbe.Verify(
             "beam_checked_tuple_guard_projection",
             source,
-            "d963b4695a36c8ea3ad11c2199e191cd59cb05653042401dc3936468903668af"
+            "a1f94068c83e0ab3c48c82ecce60499f901b2a03ddc42c1b7a65749ae12ac89f"
         );
     }
 

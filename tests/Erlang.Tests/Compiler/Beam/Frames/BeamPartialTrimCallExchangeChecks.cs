@@ -24,7 +24,7 @@ internal static class BeamPartialTrimCallExchangeChecks
         await BeamPassProbe.Verify(
             "beam_partial_trim_call_exchange",
             source,
-            "504126b55716939a1a1f4b0a5e80ea25436208198b57b94c97d42e07e5fcff36"
+            "b8d39ee4a97d7ce1b1dc4058e4947fad7df6df279dcaf8e05319f1b7750cdf5e"
         );
     }
 }

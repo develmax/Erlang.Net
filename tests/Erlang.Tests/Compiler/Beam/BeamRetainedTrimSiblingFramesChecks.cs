@@ -27,7 +27,7 @@ internal static class BeamRetainedTrimSiblingFramesChecks
         await BeamPassProbe.Verify(
             "beam_retained_trim_sibling_frames",
             source,
-            "538a0c8b417f030d206de21f5bfc11b4079e9de579fc6c80492e844769b1a898"
+            "fd71e31f604efa039e185a224cb5ac5a179956604e462248df9b6d301c53f247"
         );
     }
 }

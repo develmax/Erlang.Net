@@ -5,7 +5,7 @@ import re
 import sys
 
 report = json.loads(Path(sys.argv[1]).read_text())
-if report["otpRelease"] != "29.1.1" or report["roslyn"]["exit"]:
+if report["otpRelease"] != "29.2.1" or report["roslyn"]["exit"]:
     sys.exit("Wrong oracle or failed Roslyn build")
 here = Path(__file__).resolve().parent
 expected = {p.stem for d in [here, here.parent/"cli-files"] for p in d.glob("*.erl")}

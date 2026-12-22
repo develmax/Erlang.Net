@@ -7,9 +7,9 @@ param(
 )
 
 $GenEventContract = @{
-    Release = '29.1.1'
-    Baseline = 'OTP-29.1.1'
-    Commit = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+    Release = '29.2.1'
+    Baseline = 'OTP-29.2.1'
+    Commit = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
     StandardLibraryVersion = '8.1'
     EmulatorVersion = '17.1'
     OracleModules = @('gen_event','gen','proc_lib','sys','io_lib','io_lib_format','io_lib_pretty','unicode','unicode_util','code','epp','erl_scan','erl_features','string','init','erl_prim_loader','prim_file','os','filename','gb_sets','gb_trees','file','code_server','io')
@@ -27,7 +27,7 @@ try {
         $profile.SourceCommit -cne $GenEventContract.Commit -or
         -not $profile.EveryExtractedFileMatchesArchive -or
         (Get-FileHash -LiteralPath $profile.ExecutionManifestPath).Hash -cne $profile.ExecutionManifestSha256) {
-        throw 'gen_event requires the admitted official OTP 29.1.1 provider.'
+        throw 'gen_event requires the admitted official OTP 29.2.1 provider.'
     }
     $inventory = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
     $libraryPattern = '^lib/(stdlib-' + [regex]::Escape($GenEventContract.StandardLibraryVersion) + '|kernel-[^/]+|erts-' +

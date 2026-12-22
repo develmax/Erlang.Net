@@ -7911,6 +7911,8 @@ foreach (var export in exportRegistry.Exports.Where(export => Erlang.Tests.Funct
 
                 ("lists", "sum", 1) => ([Term.List(Term.I(1), new FloatTerm(2.5))], new FloatTerm(3.5)),
 
+                ("erts_internal", Erlang.Tests.LibraryRuntimePrimitiveNames.Compare, 4) => ([Term.I(1), new FloatTerm(1), Term.A("false"), Term.A("false")], Term.I(0)),
+
                 ("maps", "get", 2) => ([Term.A("k"), new MapTerm([new(Term.A("k"), Term.I(42))])], Term.I(42)),
 
                 ("maps", "iterator", 1) => ([new MapTerm([])], new Cons(Term.I(0), new MapTerm([]))),

@@ -26,7 +26,7 @@ internal static class BeamConsumedTupleCarrierChecks
         await BeamPassProbe.Verify(
             "beam_consumed_tuple_carrier",
             source,
-            "3bf907740f08a5b58d893bca150ff101a601d60df21e840aaa80015b5937f578"
+            "1dc589ffefb253961b5fece680f6341ad0fe7565ff84a15d02ed16b3635282a6"
         );
     }
 }

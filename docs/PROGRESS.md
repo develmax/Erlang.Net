@@ -1,6 +1,10 @@
 # Project progress
 
-## Part 2642 - OTP candidate checks
+## Part 2643 - OTP 29.2.1 baseline
+
+The default reference now points to OTP 29.2.1. The [promotion record](validation/part-2643/README.md) connects the compiler, boot image, original libraries, runtime checks and generated readiness reports to the reviewed candidate.
+
+## Part 2642 - OTP candidate checks (before promotion)
 
 The [upgrade audit](validation/part-2642/README.md) adds provider inventory checks, 16 behavior comparisons and a full Windows harness sweep with targeted retries. All 15 jobs passed on the separate CI candidate including the 10,746-test join.
 

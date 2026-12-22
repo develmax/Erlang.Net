@@ -43,7 +43,7 @@ internal static class BeamReleaseInputChecks
 
     private static void CheckErlangInputs(string root)
     {
-        const string preloaded = "erts-17.1";
+        const string preloaded = "erts-17.1.4";
         string certificates = OtpWindowsPublicKeyIncludePaths.Application;
         foreach (string application in new[] { preloaded, certificates })
         {
@@ -145,15 +145,15 @@ internal static class BeamReleaseInputChecks
             OtpWindowsReleaseProfiles.FindForSource(app, "lib/" + app + "/" + path)
                 ?? throw new InvalidOperationException(WrongRule);
 
-        var normal = Find("compiler-10.0.6", "src/renamed.erl");
-        var parser = Find("compiler-10.0.6", "src/core_parse.erl");
-        var assembler = Find("compiler-10.0.6", "src/beam_asm.erl");
-        var definitions = Find("kernel-11.0.4", "src/erl_epmd.erl").RecordedDefinitions;
+        var normal = Find("compiler-10.0.10", "src/renamed.erl");
+        var parser = Find("compiler-10.0.10", "src/core_parse.erl");
+        var assembler = Find("compiler-10.0.10", "src/beam_asm.erl");
+        var definitions = Find("kernel-11.0.6", "src/erl_epmd.erl").RecordedDefinitions;
         var moved = new OtpMakeTargets("VSN = 3.1\n$(EBIN)/renamed.$(EMULATOR): renamed.erl\n\t$(V_ERLC) $(subst +inline,,$(ERL_COMPILE_FLAGS)) -I../other -DA=1 -DVERSION='\"$(VSN)\"' $<")
             .Apply("renamed", normal);
         if (!normal.WarningOptions.Contains("inline") || parser.WarningOptions.Contains("inline")
             || normal.RecordedDefinitions is not null
-            || assembler.RecordedDefinitions?["COMPILER_VSN"].Equals(Term.String("10.0.6")) != true
+            || assembler.RecordedDefinitions?["COMPILER_VSN"].Equals(Term.String("10.0.10")) != true
             || definitions?.Count != 5 || definitions.Keys.First() != "erlang_daemon_port" || !definitions["epmd_port_no"].Equals(Term.I(4369))
             || moved.WarningOptions.Contains("inline")
             || moved.RecordedDefinitions?.Keys.First() != "VERSION"
@@ -163,7 +163,7 @@ internal static class BeamReleaseInputChecks
             throw new InvalidOperationException(WrongRule);
         }
 
-        const string application = "inets-9.8";
+        const string application = "inets-9.8.3";
         var server = Find(application, "src/http_server/renamed.erl");
         var client = Find(application, "src/http_client/renamed.erl");
         var unrelated = Find(application, "src/http_client/httpd_acceptor_sup.erl");
@@ -172,7 +172,7 @@ internal static class BeamReleaseInputChecks
             || unrelated.WorkingDirectory != client.WorkingDirectory
             || !unrelated.IncludeDirectories.SequenceEqual(client.IncludeDirectories)
             || OtpWindowsReleaseProfiles.FindForSource(application, "renamed.erl") is not null
-            || OtpWindowsReleaseProfiles.FindForSource(application, "lib/wx-2.7/src/renamed.erl") is not null)
+            || OtpWindowsReleaseProfiles.FindForSource(application, "lib/wx-2.7.1/src/renamed.erl") is not null)
         {
             throw new InvalidOperationException(WrongRule);
         }
@@ -186,7 +186,7 @@ internal static class BeamReleaseInputChecks
             throw new InvalidOperationException(WrongRule);
         }
 
-        const string wx = "wx-2.7";
+        const string wx = "wx-2.7.1";
         var rebuilt = Find(wx, "src/gen/gl.erl");
         var generated = Find(wx, "src/gen/glu.erl");
         var renamed = Find(wx, "src/gen/renamed.erl");
@@ -215,15 +215,15 @@ internal static class BeamReleaseInputChecks
         );
         string source = Path.Combine(target, Module + ".erl");
         string header = Path.ChangeExtension(source, ".hrl");
-        if (Hash(header) != "507ca6e69739830d376c677af54be6f46af0a9167e611f06e16c090141aa3d61"
-            || Hash(source) != "29dc34a8e70a25a40015446e3c08f8ea0b2aa1801b50bf5356f8b4540ab25614")
+        if (Hash(header) != "d0ddd206e13b6d399ae6eda8c255a1bbcdab82af409f536463d9b01d691e6739"
+            || Hash(source) != "2c18e275d99a4365c1e37acb53060d2e471ff409bb00d67d191fd6cb924eb449")
         {
             throw new InvalidOperationException(WrongRule);
         }
 
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamFile(source),
-            "0f729e151212a6a6432eb0eb43a3ce2b48d714036f664436d8abd0a2d85e0ba4"
+            "9b487f5adf9c509906d968213218cd61640501c39d1832e0c2309d3dc691603b"
         );
 
         static string Hash(string file) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(file)));
@@ -241,25 +241,25 @@ internal static class BeamReleaseInputChecks
         Verify(
             inputPacket,
             "Packet",
-            "ef23c59efe33ff3a227fac655e8454e92607fd734445048e2c4802e4702945c1",
+            "ff2a1c87e50c62a6588f50998a79e7edeac993b874ebbfc5f697852856e9ba4d",
             ["ber"]
         );
         Verify(
             inputPacket,
             "Packet",
-            "ec73a8170bb33b5f90b3da719abd695f86bb6a5c1bee480938be67cdd8b00b41",
+            "01a2556cfcacd26ad676fc1538cadaf856a7b28d5a6b8ebc918a1dac0ecf8383",
             ["per"]
         );
         Verify(
             inputPacket,
             "Packet",
-            "8be4c53b6272b9bcf200c639d8f17a6ab537acd902f09155e53fbc6fb9a07b68",
+            "7fac8977fb201cef4715de10c7361cb3a20f97b1746b408b754bc71b0762e633",
             ["uper"]
         );
         Verify(
             inputPacket,
             "Packet",
-            "fb9ded2a6ae27c387dc9299eaf2ec3cb88ea69c02d9e72828a98491e16b3af04",
+            "6ebffa6daa8c7ffebddcd42803cf569824a2b08d20510f3c73e8c1314323728d",
             ["jer"]
         );
 
@@ -276,10 +276,10 @@ internal static class BeamReleaseInputChecks
             BeamOtpImageChecks.Require(CodeGeneration.CompileBeamFile(Path.Combine(destination, "Packet.erl")), hash);
         }
 
-        CheckOptions("248204814c3e0b36c4d5e8e2eb71957ade3699f90195d4ef9a4b7dc75c38191f", "ber", "der");
-        CheckOptions("4f656eaac2c03dff9a83ef5e9ec9f41927eb2c57143ae2953cbb210948f958d6", "per", "maps");
+        CheckOptions("02a6b1f26496e2b840b342e123aa000b03db287132045ffe25892f7c1b4c47d7", "ber", "der");
+        CheckOptions("67310d15cca1beaf0d56bbc5f1dc28372aa9dba140126ba4a39966d251247cf1", "per", "maps");
         CheckOptions(
-            "23905a5cfa87d0753c36afaae38372981438d5b17f49c01ccb9dae59622f53a0",
+            "c461c1d5fabe2a2d251ff667797bd7275fb21be3178f35f7fbcb5db03b5304ad",
             "ber",
             "undec_rest",
             "no_ok_wrapper"
@@ -292,25 +292,25 @@ internal static class BeamReleaseInputChecks
         Verify(
             inputLabels,
             "Labels",
-            "f376c791a5bc2b3a47af9868ec12c1406892abc6932c946f905c5f1fe22da42f",
+            "615a7a985989bfc655737652e62c95201358817b9973bfac82d5817bf0ef0210",
             ["ber"]
         );
         Verify(
             inputLabels,
             "Labels",
-            "f8f6701313390d2a1b614973b288c57f5cffa0ba8aa0b735d5d40d014e29e9c8",
+            "9267d82aa3a474c8f9d8699a8d17b553d662c5f28949ce9764383968875a1670",
             ["per"]
         );
         Verify(
             inputLabels,
             "Labels",
-            "96c1c2042a008da38678da29963a9d7bed134a772db47940cd3495eda4c57d00",
+            "79a95fe938f196dce9f3172a270cb49bc95d1b981f4e27194b4505fa9096ebaf",
             ["uper"]
         );
         Verify(
             inputLabels,
             "Labels",
-            "5585630bea584a8396c65e00849de3db8d6674bf6b1c3cbf592be0332294c84d",
+            "a283fef1482c14cea731c00317ae50846e050dae9f9e6c90c53ab96756fb3e44",
             ["jer"]
         );
 
@@ -328,7 +328,7 @@ internal static class BeamReleaseInputChecks
         Verify(
             inputBundle,
             "Bundle",
-            "b7cbf19d2b3226f4c562d4a1a858cfaa301306821a3a7e5839970b31d52489e9",
+            "f3cde52c5c6a33d19684fa0a7c7686b78283bbe59908700195eaa1ccd16c46b8",
             ["ber"]
         );
         File.Delete(Path.Combine(schemas, "Base.asn1"));
@@ -360,7 +360,7 @@ internal static class BeamReleaseInputChecks
         );
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamFile(Path.Combine(outer, "Outer.erl")),
-            "893ad449be775506c20e63910f80b1e7a19432afded2e04eac0b4543a4e82277"
+            "1dde18e67a0916bc8f9e1d7daab01dd9fb2aed4c5c87cdc078088c7aad8f5612"
         );
 
         void Verify(
@@ -425,27 +425,27 @@ internal static class BeamReleaseInputChecks
         Compile(
             "Objects",
             "Objects DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nITEM ::= CLASS { &id INTEGER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }\nItems ITEM ::= { { INTEGER IDENTIFIED BY 1 } | { UTF8String IDENTIFIED BY 2 }, ... }\nMessage ::= SEQUENCE { key ITEM.&id({Items}), value ITEM.&Type({Items}{@key}) }\nEND\n",
-            "f7b14a7e2894024b618034f681e62bb6646358e26123f8d820a41d37095a495b"
+            "e6a876d392d0923fe85f4dcea1395b78cf2e5a0dd03616ce3fae0473ed0a17e8"
         );
         Compile(
             "Catalog",
             "Catalog DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nEntry {T} ::= SEQUENCE {id INTEGER (0..65535), payload T, ...}\nPage ::= SEQUENCE (SIZE(1..16)) OF Entry {UTF8String}\nFlag ::= BIT STRING {red(0),blue(1),green(7)} (SIZE (8))\nMessage ::= CHOICE { entries Page, flags Flag, ..., raw OCTET STRING }\nEND\n",
-            "d5185747506b6bcec280bbb367583e16c707fb9a65948bc773b6a89ae1a7e15f"
+            "0275945cbe6f41161c9d4be0034148ce0218bde93f08e1e69a4d68803ed4e550"
         );
         Compile(
             "Tree",
             "Tree DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nNode ::= SEQUENCE { key INTEGER, children SEQUENCE OF Node OPTIONAL, ..., version INTEGER DEFAULT 1 }\nEND\n",
-            "dbc5c81a4aa36488afe460ce4b408378752521188974b095aa9051d8be8fee51"
+            "72a032713de674cb9fa084ff84157bb0ccaf460ec74175755afd00a6c3d18879"
         );
         Compile(
             "Base",
             "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..100)\nEND\n",
-            "c9a4e70e70373521096223676660ee80cca8804fdc311a9e495197b825317843"
+            "e5be4de7e96250504d75b562d30307364bbe33fb08c73f0b4246a8387c8bd83e"
         );
         Compile(
             "Middle",
             "Middle DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Amount FROM Base;\nQuantity ::= SEQUENCE { count Amount }\nEND\n",
-            "7de75311a8b835f7434603b2a89f35b9b6d29012b6026d7fc598a65298caf23c"
+            "0ba7acd2cc8b40b31d9ca8e97921e99ee56d46577d908cf2289f0301cdb4c3e3"
         );
         var modified = DateTime.UnixEpoch.AddDays(1);
         sources["inc/Base.asn1"] = "Base DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nAmount ::= INTEGER (1..95)\nEND\n";
@@ -464,15 +464,15 @@ internal static class BeamReleaseInputChecks
                 times
             );
             string expected = fresh
-                ? "0ed21f84600720bc6587418e5eab31e4ffb83ad4d434e0aa3a4c32659cb24071"
-                : "fc01f4c335ffffd994d69ceccc054b0720315a5adfb857e2ad0d74f0df8b36be";
+                ? "9e8d53d772172124ec7ae1d10c6d14a9a01000870e52b175f37c7c39c69e2fcb"
+                : "4ecf83797d358876835eca2ef9c16623f75decd88e54ebf8b30b996f40ac8f61";
             BeamOtpImageChecks.Require(selected["Middle.erl"], expected);
         }
 
         Compile(
             "Outer",
             "Outer DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nIMPORTS Quantity FROM Middle;\nMessage ::= SEQUENCE { item Quantity }\nEND\n",
-            "893ad449be775506c20e63910f80b1e7a19432afded2e04eac0b4543a4e82277"
+            "1dde18e67a0916bc8f9e1d7daab01dd9fb2aed4c5c87cdc078088c7aad8f5612"
         );
 
         // Read-only disk_log accepts both OPENED and CLOSED headers.
@@ -487,7 +487,7 @@ internal static class BeamReleaseInputChecks
             databases,
             null
         );
-        BeamOtpImageChecks.Require(openResult["Outer.erl"], "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b");
+        BeamOtpImageChecks.Require(openResult["Outer.erl"], "73d2427f665a8586bd1e6cd4ec1441805089b7a7b3ecfd929e9c694183dcface");
         databases["inc/Middle.asn1db"] = original;
 
         // OTP file2tab/1 keeps Quantity when only the final, unrelated
@@ -500,7 +500,7 @@ internal static class BeamReleaseInputChecks
             databases,
             null
         );
-        BeamOtpImageChecks.Require(partial["Outer.erl"], "a807f27d5fedfcfd5727f24cd54f60194ab0de153f7fc1f608b1d59994321a3b");
+        BeamOtpImageChecks.Require(partial["Outer.erl"], "73d2427f665a8586bd1e6cd4ec1441805089b7a7b3ecfd929e9c694183dcface");
         databases["inc/Middle.asn1db"][0] ^= 1;
         try
         {
@@ -564,7 +564,7 @@ internal static class BeamReleaseInputChecks
             new Dictionary<string, byte[]>(),
             null
         );
-        BeamOtpImageChecks.Require(generated["Large.erl"], "62dc3c9efdcd8b96aebb4ab84bcd18e9b373ec7daa4106ca40a28511f1ee1c00");
+        BeamOtpImageChecks.Require(generated["Large.erl"], "1ecee05a668a39d8f47e4be6d2591c8bf70a4b35008615c99791187a14b965ae");
         var database = generated["Large.asn1db"];
         var inputs = new Dictionary<string, string>
         {
@@ -579,7 +579,7 @@ internal static class BeamReleaseInputChecks
             null
         )["Consumer.erl"];
 
-        BeamOtpImageChecks.Require(Import(), "cd1c27000d67367983399f1e23ac668c00214670fb5f0fc8f7137a9bcb4c8062");
+        BeamOtpImageChecks.Require(Import(), "e9948c1f946050aeefb03cc895cd541803d018e3d8b484373c79f86b5bbe2c8e");
 
         // The pinned OTP dump contains an 84632-byte States term. disk_log
         // protects its big-endian size, not the payload, with a digest.
@@ -623,7 +623,7 @@ internal static class BeamReleaseInputChecks
         );
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamFile(Path.Combine(directory, "Consumer.erl")),
-            "5ae40472f297a9d8f3bde2d97fca47c81c8b9b45d0a995efb0f68d9a46c42f5c"
+            "34a0421ca8c4e3cb187b40480a11046fd2eddae4f0179db18dd95de9c5f36e59"
         );
 
         inputs.Remove("Base.asn1");
@@ -646,44 +646,44 @@ internal static class BeamReleaseInputChecks
         Check(
             "Automatic",
             "Automatic DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nPacket ::= SEQUENCE { count INTEGER }\nEND",
-            "c2b2635f30403192998f6b48f6b459cac6d68f5f20849e6442bdb1bec3ef0ee1",
-            "624d417075ee98609e5bdd7d3d46a3deb2bad91ce21f0cb5c7e429b30b7e16a8",
-            "e051eb72bcd8bc85233355f43a3e0ab8877020f8e24b26cbc207d0ddf6a19405"
+            "2fab560ca64cadbb457805e3c3cf02b02000cf778083054e2059de671fe94425",
+            "0b39041ff0161de900d2b676dd651e0df0351c7d0b91cb9e2be752567827120c",
+            "cd2cf77f723058a5ff51bde4911aaea01d088b5c62bd0ee72755e3af5a2fac6e"
         );
         Check(
             "Bounded",
             "Bounded DEFINITIONS IMPLICIT TAGS ::= BEGIN\nPacket ::= SEQUENCE { count INTEGER (1..8) }\nEND",
-            "1dc804a7163e9602d912eaaa7bebdb72745e626e71542e344db59627aa0518d4",
-            "fe3a01d5d1ae3cc5da236b7a6089d404f214294733647c10f078e6c5ffafa15f",
-            "37594e14d5e5e7efe914746586962d00f12b8a8799924f57a2a84c5ed7265fc4"
+            "2ad7e3cff6a900c3debe27b706f8233cf858e404f2b1a76a84e5310e117eb253",
+            "6f5444dd5bcb583eb87f3bfa00a9f16cb5adb0f8bcfb3635683fa8a08da0449d",
+            "4d90e4d8742fd2df811eff423e95c574727e61d00d56d904cc9181a6980363dd"
         );
         Check(
             "Defaulted",
             "Defaulted DEFINITIONS IMPLICIT TAGS ::= BEGIN\nPacket ::= SEQUENCE { count INTEGER DEFAULT 3 }\nEND",
-            "cc4313fa65a82bc3458395f03ec77e4c3296f9862ac297b7d052bfc227835a40",
-            "d23c2e0d9378b66f0a04e547acf41aa14ee469d3c37a499186510a6b393eb08f",
-            "671850969b5044990a80265068684b62754bb182d903cb9d7a33a8582e9e3cac"
+            "a0f912197e05cc7e351b69afe63892b03bba83a29e8c54eaca70dbbeb78c3241",
+            "f3b3bc6e3c5ff3711ea5402d3e17676edcf06d5f71ebbe080adad677fb90a02e",
+            "fcdc28a5933662c7b12ae0529a944c8eb65baff995f1db9eb9f5660ff20e1dae"
         );
         Check(
             "Explicit",
             "Explicit DEFINITIONS EXPLICIT TAGS ::= BEGIN\nPacket ::= SEQUENCE { count INTEGER }\nEND",
-            "6a647d62f0ab8c389e5a7d9e0289bf79556ba9d8a57e48f5f4b61df7978f77a1",
-            "b8e0ba5f7054b7398ade706bd9154934f84a099e698b219e7613286257082c38",
-            "7c466562e5dd566b6fd92361e2746a46c505e9600a71363e0c2e0455d4107ea9"
+            "abe1c730465760e6d0b9133c0007b047ebf2f770d3f037d1962a7f289963ef45",
+            "9b1c0cabf635a4bb17828af1ef2f1856e7f3a13b7352dabea1c3a6aa2870b573",
+            "309b7076804c7a2433538574c4440dde96e775e9cad8a4bec1b0503b24c46912"
         );
         Check(
             "Ordinary",
             "Ordinary DEFINITIONS IMPLICIT TAGS ::= BEGIN\nPacket ::= SEQUENCE { count INTEGER, enabled BOOLEAN OPTIONAL }\nEND",
-            "7d767d633d4c89ff7b6555d3cfce0bc732cccc01f8a5e96b5f8aad8c49fe6187",
-            "37217acf254b6c4c36382a10f509f0819e9a0cc3547df3c53b28f4d35d51e111",
-            "04bc3859de1ce2d9e4ea0d5d6f463af7c4ab0fc33956ba95755d824e23dccdf3"
+            "0752971c9e1bde97cd382c31dc8afec9a3303ee3a569c3ca5004313048ebe5ca",
+            "82f253e39e3a6060bc535aff5d8f148e42eb9a3193159efff511889d4df68bc0",
+            "4eb4c8e9cb0a9af075e91303f13fe64ed2a8e4af1ed6bdd287b5b4e3701b6035"
         );
         Check(
             "Unordered",
             "Unordered DEFINITIONS IMPLICIT TAGS ::= BEGIN\nPacket ::= SET { count INTEGER, enabled BOOLEAN }\nEND",
-            "18f3f2eaacf0ea644a25ed3d2a5a71d5d3226a93989db01560c11a49ed75c941",
-            "da7c326f2142279a3b173934461040f327b2eba88ae700a021c9691463e45970",
-            "4cf8396ebd2e43bc472084f46fd3303c26fdadfa9fe2c6dc2021ca00bfa5187a"
+            "77a554ee97a6cf494ced596a05fd83b1f4f6869b0e56982cb7c90da93d0f205c",
+            "4a98e803c1b8e40bd9e408c993fd2c8460b6ae4df889252ff5015a2f70f91b80",
+            "3ede6638391f33a4fa1aa8272f2b6b3b2c78385e7911cf6127e5491059a6039b"
         );
 
         void Check(
@@ -711,7 +711,7 @@ internal static class BeamReleaseInputChecks
 
     private static void CheckSchema(string root)
     {
-        const string application = "eldap-1.3.1";
+        const string application = "eldap-1.4";
         string app = Path.Combine(root, application);
         string folder = Directory.CreateDirectory(Path.Combine(app, "asn1")).FullName;
         CheckOutput(root);

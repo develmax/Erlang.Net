@@ -6,10 +6,10 @@ param(
 . "$PSScriptRoot/project-layout.ps1"
 $ErrorActionPreference = 'Stop'
 $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-if ($profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
+if ($profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or -not $profile.EveryExtractedFileMatchesArchive) { throw 'Unadmitted original OTP provider' }
 if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath -Algorithm SHA256).Hash -cne $profile.ExecutionManifestSha256) { throw 'Original provider inventory changed' }
 $files = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-$selected = @($files | Where-Object { $_.Path -eq 'bin/erl.exe' -or $_.Path -match '^erts-[^/]+/bin/(erl.exe|beam.smp.dll)$' -or $_.Path -match '^lib/(diameter-2.7.2/ebin/(diameter_types|diameter_lib)|snmp-5.20.5/ebin/(snmp_pdus|snmp_pdus_basic|snmp_misc)|kernel-11.0.4/ebin/(inet_parse|inet)|stdlib-8.1/ebin/(lists|calendar|io_lib|io_lib_format|string|unicode|unicode_util|proplists))\.beam$' })
+$selected = @($files | Where-Object { $_.Path -eq 'bin/erl.exe' -or $_.Path -match '^erts-[^/]+/bin/(erl.exe|beam.smp.dll)$' -or $_.Path -match '^lib/(diameter-2.7.3/ebin/(diameter_types|diameter_lib)|snmp-5.20.7/ebin/(snmp_pdus|snmp_pdus_basic|snmp_misc)|kernel-11.0.6/ebin/(inet_parse|inet)|stdlib-8.1.3/ebin/(lists|calendar|io_lib|io_lib_format|string|unicode|unicode_util|proplists))\.beam$' })
 if ($selected.Count -ne 18) { throw 'Original Management execution bindings are incomplete' }
 foreach ($file in $selected) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $file.Path) -Algorithm SHA256).Hash -cne $file.Sha256) { throw "Original execution file changed: $($file.Path)" }
@@ -70,7 +70,7 @@ try {
 # Retain native-dependent reference contracts separately. They are not managed
 # compatibility passes and never substitute for the whole comparison above.
 if ($fixture.NativeDependentOriginalOnlyOutcomes -ne 18 -or $fixture.NativeDependentManagedAcceptance) { throw 'Native-dependent scope differs' }
-$nativeBindings = @($files | Where-Object { $_.Path -in @('lib/stdlib-8.1/ebin/re.beam', 'lib/asn1-5.5.2/ebin/asn1rt_nif.beam', 'lib/asn1-5.5.2/priv/lib/asn1rt_nif.dll') })
+$nativeBindings = @($files | Where-Object { $_.Path -in @('lib/stdlib-8.1.3/ebin/re.beam', 'lib/asn1-5.5.3/ebin/asn1rt_nif.beam', 'lib/asn1-5.5.3/priv/lib/asn1rt_nif.dll') })
 if ($nativeBindings.Count -ne 3) { throw 'Native-only original bindings are incomplete' }
 foreach ($binding in $nativeBindings) {
     if ((Get-FileHash -LiteralPath (Join-Path $profile.InstalledOtpRoot $binding.Path) -Algorithm SHA256).Hash -cne $binding.Sha256) { throw 'Native-only original binding differs' }

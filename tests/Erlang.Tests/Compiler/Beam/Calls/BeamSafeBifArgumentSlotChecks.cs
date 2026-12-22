@@ -26,7 +26,7 @@ internal static class BeamSafeBifArgumentSlotChecks
         await BeamPassProbe.Verify(
             "beam_safe_bif_argument_slot",
             source,
-            "959164873c294c4fae65bd9707e99950f1758abc08b613b8a72d24c2e4f7d920"
+            "344a08f0b27102cd8fb80a2240f0a97a6a268ecb037c3d53d2a891616c73f192"
         );
     }
 }

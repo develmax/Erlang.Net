@@ -27,7 +27,7 @@ internal static class BeamSharedStackCopyTailsChecks
         await BeamPassProbe.Verify(
             "beam_shared_stack_copy_tails",
             source,
-            "8f656e5fe6b50f505151deeef7204c8c9e1e34a9a07e2d75d126fa2ca69d1cb4"
+            "a145254ae273898212cf2e3a20940524d27173c4b17fd53ccba0dd5dba415048"
         );
     }
 }

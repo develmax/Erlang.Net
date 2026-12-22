@@ -24,7 +24,7 @@ internal static class BeamProjectedEntryCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_projected_entry_call_argument",
             source,
-            "2f87c788dff228860d44f5b1013567125ff5516e8868e1b2303cdb5c19657f17"
+            "e9994885245d31356c3e915029261008a639a7fb6c0e461767fc1b50f1926f38"
         );
     }
 }

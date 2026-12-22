@@ -1,11 +1,10 @@
 {
-  "ReleaseTag": "OTP-29.1.1",
-  "SourceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
-  "ArchiveSha256": "337480AF988ECA993C2E98B68850F00FC6724D366346565E38941AC0D1B7C56B",
-  "ExecutionManifestSha256": "AF5EA3DA317E2ABC8A0CF1874D4E6BFB93AC1A47E864A7B92BBE7A03D1607E99",
-  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.1.1/otp_win64_29.1.1.zip",
+  "ReleaseTag": "OTP-29.2.1",
+  "SourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ReleaseUrl": "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip",
   "Application": "dialyzer",
-  "Version": "6.0.3",
+  "Version": "6.1",
   "ProducerPlatform": "Windows x64 official release",
   "DescriptorModules": [
     "cerl_prettypr",
@@ -45,11 +44,11 @@
     },
     {
       "Path": "ebin/dialyzer.app",
-      "Sha256": "60D941C8207F9A51C57E9AA24AFC0C773C5E266B063BA455B31B7FEAEF74934D"
+      "Sha256": "7A54782C3A8F98FE1AB21269B9822DC96D89CFE76F483163B5CF2B585D00995C"
     },
     {
       "Path": "ebin/dialyzer.appup",
-      "Sha256": "E0A1AE414273ACE1392146BF099E3C88FEC9767147141615C141FCCC993E64BD"
+      "Sha256": "2944B790EFB0FE7A79EC5D8A513FB14EE41F71AEE22506212F1F2EB0D850073A"
     },
     {
       "Path": "ebin/dialyzer.beam",
@@ -73,7 +72,7 @@
     },
     {
       "Path": "ebin/dialyzer_cl_parse.beam",
-      "Sha256": "53D041EEB350D89F6D333D757791E7196D8A69193279D07CF7A69E66D171F68D"
+      "Sha256": "26DCD99111F10643E07422558DF6F0480DAC8301295C8236FE0578DAF4905333"
     },
     {
       "Path": "ebin/dialyzer_clean_core.beam",
@@ -93,7 +92,7 @@
     },
     {
       "Path": "ebin/dialyzer_cplt.beam",
-      "Sha256": "F5D516C0207E955909E6657E65856CAA9E9C15DC765721539D16B1CEDFA175D1"
+      "Sha256": "0D2FBA9071AC7C6910DDD5DDAD875CD658885794515ED802CAAC252D7E555A7F"
     },
     {
       "Path": "ebin/dialyzer_dataflow.beam",
@@ -113,7 +112,7 @@
     },
     {
       "Path": "ebin/dialyzer_iplt.beam",
-      "Sha256": "BAC58C12618B0F880B4F3C7D9AFA33323CA87CD55821AFAB14BDAE388137823E"
+      "Sha256": "B84F121A6D6622714B372A61CC1B3D72558695CDAAA5AFADB541E87246E4AB28"
     },
     {
       "Path": "ebin/dialyzer_options.beam",
@@ -121,7 +120,7 @@
     },
     {
       "Path": "ebin/dialyzer_plt.beam",
-      "Sha256": "9A2983A3439CD094D693AAFD4DE765336F1F9203DD0CD16D23BED6FD119D3C88"
+      "Sha256": "043BDAA79E3917D07B0B123A02ACD429D364C44331A0730D069743DEF9680439"
     },
     {
       "Path": "ebin/dialyzer_succ_typings.beam",
@@ -153,11 +152,11 @@
     },
     {
       "Path": "ebin/erl_types.beam",
-      "Sha256": "59DBF2725CD64937B5CD74BF2098FAB8D8D7111B483319DA9C4B51DEF2A7F411"
+      "Sha256": "D368435590486E630A52F9DB0D5F568995CE76AC09471ACBEAF45E77253B0D35"
     },
     {
       "Path": "ebin/typer.beam",
-      "Sha256": "7E17ECD1111578536CEC2F3CE7A5944E75CF8C6B792C9F7AB00FFB51EC00A209"
+      "Sha256": "04982FC2277BDEDF9AB746BC1E63E32A70CC1C30E2DA0D97AE0D293EF50E5C28"
     },
     {
       "Path": "ebin/typer_core.beam",
@@ -193,7 +192,7 @@
     },
     {
       "Path": "src/dialyzer_cl_parse.erl",
-      "Sha256": "1E71E79411D8250229D736855A6D3D5395886683598D18D1A8A485EAA4A2F420"
+      "Sha256": "A67C81B1E855784FAB93E4D0AB279B863C86CD1E183AF0D6AB5BCACF34F035D1"
     },
     {
       "Path": "src/dialyzer_clean_core.erl",
@@ -273,7 +272,7 @@
     },
     {
       "Path": "src/erl_types.erl",
-      "Sha256": "68E80606AF37C109AEFE3FE5D44D3207B6ED698B8D087D58F2034D0A10CB0062"
+      "Sha256": "ABFA550A3AEB3CBC2C6C2C09EA0ADCF8D74661BA6AC8ACB3D5359AC63571F7DA"
     },
     {
       "Path": "src/typer.erl",
@@ -321,5 +320,6 @@
   "PinnedSupportMatches": [],
   "GeneratedSupportFiles": [],
   "AdditionalInstalledImages": [],
-  "ExcludedNativeProducerFiles": []
+  "ExcludedNativeProducerFiles": [],
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0"
 }

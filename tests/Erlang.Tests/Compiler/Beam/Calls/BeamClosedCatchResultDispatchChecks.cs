@@ -30,7 +30,7 @@ internal static class BeamClosedCatchResultDispatchChecks
         await BeamPassProbe.Verify(
             "beam_closed_catch_result_dispatch",
             source,
-            "a9179b055cab4b2466ba179bfcabc8f3f2911a8c94f70cfbc2f85cd1b7c0949e"
+            "87ce426bd2d15e7a9e1b384797a31751ccbb8a456b8c93b62e1a00e851a87d9b"
         );
     }
 }

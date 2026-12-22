@@ -34,7 +34,7 @@ internal static class BeamSafeCallLineBifChecks
         await BeamPassProbe.Verify(
             "beam_safe_call_line_bif",
             source,
-            "92de3f7c5d28caeceedcde676545c6a1c4883c0c76f14d0822cd50632ca54269"
+            "3e913e011be2a8cedff03f5e98523b7f3427c015e2454aa5df4737bd83bc016b"
         );
     }
 }

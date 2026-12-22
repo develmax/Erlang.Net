@@ -18,7 +18,7 @@
 %% limitations under the License.
 %%
 %% %CopyrightEnd%
-{"9.8",
+{"9.8.3",
  [
   {<<"9\\..*">>,[{restart_application, inets}]},
   {<<"8\\..*">>,[{restart_application, inets}]},

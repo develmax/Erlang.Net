@@ -1,4 +1,4 @@
-"""Inventory/identity audit for the complete selectable OTP-29.1.1 gen_server port."""
+"""Inventory/identity audit for the complete selectable OTP-29.2.1 gen_server port."""
 import argparse
 import hashlib
 import json
@@ -11,8 +11,8 @@ parser.add_argument('--output', required=True)
 args = parser.parse_args()
 root = pathlib.Path(__file__).resolve().parents[2]
 baseline = json.loads((root / 'reference-baseline.json').read_text(encoding='utf-8-sig'))
-assert baseline['tag'] == 'OTP-29.1.1'
-assert baseline['commit'] == 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+assert baseline['tag'] == 'OTP-29.2.1'
+assert baseline['commit'] == '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 source = subprocess.check_output(['git', '-C', str(root.parent / 'otp'), 'show', baseline['tag'] + ':lib/stdlib/src/gen_server.erl'])
 suite = subprocess.check_output(['git', '-C', str(root.parent / 'otp'), 'show', baseline['tag'] + ':lib/stdlib/test/gen_server_SUITE.erl'])
 original = root / 'src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp'

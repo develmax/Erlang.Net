@@ -44,7 +44,7 @@ internal static class BeamEntryArgumentClobberChecks
         await BeamPassProbe.Verify(
             "beam_entry_argument_clobber",
             source,
-            "11ec726a357ee82e4c0e75940fa8b2226b7f209866a74d7fb7f755754c78133e"
+            "b62aa0a0dfa8aed4f679073f006b2d1c233b307b49f301491d5206abc79d8742"
         );
     }
 

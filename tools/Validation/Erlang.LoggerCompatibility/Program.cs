@@ -23,8 +23,8 @@ string Find(string module) => Directory.EnumerateFiles(original, module + ".beam
 string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
 using JsonDocument corpusManifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(directory, "corpus-manifest.json")));
 JsonElement manifest = corpusManifest.RootElement;
-if (manifest.GetProperty("Baseline").GetString() != "OTP-29.1.1"
-    || manifest.GetProperty("Commit").GetString() != "ad05823719d77c8faee87348ea39513d4e2f99c5")
+if (manifest.GetProperty("Baseline").GetString() != "OTP-29.2.1"
+    || manifest.GetProperty("Commit").GetString() != "6c3c93a67d57d665c2fe204fcf587cb22eaf328f")
 {
     throw new InvalidOperationException(InvalidBaseline);
 }

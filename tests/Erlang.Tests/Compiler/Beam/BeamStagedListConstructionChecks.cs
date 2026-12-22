@@ -72,7 +72,7 @@ internal static class BeamStagedListConstructionChecks
         await BeamPassProbe.Verify(
             "beam_staged_list_construction",
             source,
-            "5c91f91d536c59fb9247fd1941afae26e71a6b94c150f3abf8ff608bd0ae9a41"
+            "7b3fa1449168d342f2caa4f2e5d8b25e42aa5c3bd0b5c06ff7d24e624a348f3c"
         );
     }
 

@@ -29,7 +29,7 @@ internal static class BeamTerminalConstructorArgumentTrimChecks
         await BeamPassProbe.Verify(
             "beam_terminal_constructor_argument_trim",
             source,
-            "5abafe89991440673baaac7db6101a1ae38c7b4e5af06bab2e307a23ad559e08"
+            "4ecd312f17e343bb1d748050aef46f7dd49a4915f2b0035a0586f167cdc51508"
         );
     }
 }

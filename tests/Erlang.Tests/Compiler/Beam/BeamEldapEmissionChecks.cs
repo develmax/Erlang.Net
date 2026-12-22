@@ -10,7 +10,7 @@ internal static class BeamEldapEmissionChecks
     internal static void Check()
     {
         const string name = "ELDAPv3";
-        var profile = OtpWindowsReleaseProfiles.LegacyBer(name, "eldap-1.3.1");
+        var profile = OtpWindowsReleaseProfiles.LegacyBer(name, "eldap-1.4");
         string input = profile.WorkingDirectory + "/../asn1/" + name + ".asn1";
         var directory = Directory.CreateTempSubdirectory("erlang-beam-eldap-");
         try

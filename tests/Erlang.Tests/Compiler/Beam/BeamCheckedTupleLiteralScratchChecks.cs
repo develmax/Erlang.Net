@@ -26,7 +26,7 @@ internal static class BeamCheckedTupleLiteralScratchChecks
         await BeamPassProbe.Verify(
             "beam_checked_tuple_literal_scratch",
             source,
-            "fced54d39b3c1209d6e7ab42084b1da0e41f205ad30ea80b0644fea6f88a1165"
+            "6b46e2ec1338efe39f79bd01499eaebfb89326e794d95bb4e6c3d464ff325d5c"
         );
     }
 }

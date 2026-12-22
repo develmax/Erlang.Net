@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Native/Erlang.NifMapMaterialized505Observations'
 
 
@@ -104,7 +104,7 @@ def main():
     inventory = load('materialized505_inventory', root / plan['InventoryHelper'])
     decoder = load('materialized505_decoder', root / plan['Decoder'])
     provider = json.loads(args.provider_admission.read_bytes())
-    require(provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.1.1', 'provider pin')
+    require(provider['SourceCommit'] == PIN and provider['ReleaseTag'] == 'OTP-29.2.1', 'provider pin')
     installed = Path(provider['InstalledOtpRoot']).resolve()
     manifest = Path(provider['ExecutionManifestPath'])
     require(sha(manifest) == provider['ExecutionManifestSha256'], 'provider manifest seal')

@@ -44,7 +44,7 @@ internal static class BeamCallResultExchangeChecks
         await BeamPassProbe.Verify(
             "beam_call_result_exchange",
             source,
-            "04383a100f46798928fc6f98da609b883fa34d42d205797fb12eda6e9e16d49e"
+            "2f4eae6805d7c5d65283d0a04d1f30bf1cf6086dfff4d593a7dab82564b6450e"
         );
 
         await CheckExecution();

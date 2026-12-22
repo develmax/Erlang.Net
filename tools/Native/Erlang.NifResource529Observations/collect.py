@@ -4,7 +4,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT=Path(__file__).resolve().parents[3]
 TOOL=Path(__file__).resolve().parent
-PIN="ad05823719d77c8faee87348ea39513d4e2f99c5"
+PIN="6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
 def dependency_sha(row):
  mode=row.get('HashMode','Raw')
@@ -106,7 +106,7 @@ def main():
  dependency_errors=dependency_failures(plan['Dependencies'])
  if dependency_errors:raise RuntimeError('Source dependency admission failed: '+json.dumps(dependency_errors,sort_keys=True))
  admission=Path(x.provider_admission).resolve();assert sha(admission)==x.provider_sha256.upper()
- provider=json.loads(admission.read_bytes());assert provider['SourceCommit']==PIN and provider['ReleaseTag']=='OTP-29.1.1'
+ provider=json.loads(admission.read_bytes());assert provider['SourceCommit']==PIN and provider['ReleaseTag']=='OTP-29.2.1'
  installed=Path(provider['InstalledOtpRoot']).resolve();manifest=Path(provider['ExecutionManifestPath']);assert sha(manifest)==provider['ExecutionManifestSha256']
  helpers=ROOT/'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts';owned=load('owned529',helpers/'owned.py');inv=load('inv529',helpers/'bounded_inventory.py')
  expected={r['Path'].replace('\\','/'):r['Sha256'] for r in json.loads(manifest.read_bytes())};before=inv.inventory(installed);assert len(expected)==6427 and before==expected

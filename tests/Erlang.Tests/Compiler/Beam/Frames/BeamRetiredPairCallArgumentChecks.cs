@@ -24,7 +24,7 @@ internal static class BeamRetiredPairCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_retired_pair_call_argument",
             source,
-            "89756425ef72b88885c361dcf579fd3e1018336a35cf182fd410bc76824e2397"
+            "f1ca08982de0834776f3f30d3a561da371c3ada2b16a1e6672588041ff3fe796"
         );
     }
 }

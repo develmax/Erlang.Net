@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = $PSScriptRoot
 $root = (Resolve-Path "$project/../../..").Path
-$scope = "$root/docs/validation/part-2593-compiler-passes/corpus"
+$scope = "$root/tools/Validation/Erlang.BeamCorpus/Baseline"
 $pin = (Get-Content "$root/reference-baseline.json" -Raw | ConvertFrom-Json).commit
 $inputs = Get-Content "$scope/inputs.json" -Raw | ConvertFrom-Json -AsHashtable
 $headers = (New-Item -ItemType Directory -Path "$Work/headers").FullName

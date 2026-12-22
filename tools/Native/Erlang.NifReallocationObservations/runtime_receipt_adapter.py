@@ -1,6 +1,6 @@
 """Source-only adapter; never builds or executes OTP. Output needs independent approval."""
 import argparse,hashlib,json,os,pathlib,stat,subprocess,sys,platform
-PIN='ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN='6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 MAX_FILES=50000
 MAX_TOTAL_BYTES=4*1024**3
 MAX_FILE_BYTES=256*1024**2

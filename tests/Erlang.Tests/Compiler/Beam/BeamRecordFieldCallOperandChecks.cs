@@ -103,7 +103,7 @@ internal static class BeamRecordFieldCallOperandChecks
         DirectoryInfo temporary = Directory.CreateTempSubdirectory("erlang-record-entry-");
         try
         {
-            const string application = "xmerl-2.2";
+            const string application = "xmerl-2.2.1";
             string library = Path.Combine(temporary.FullName, "lib");
             string directory = Directory.CreateDirectory(Path.Combine(library, application, "src")).FullName;
             foreach (string file in new[] { source, module + ".hrl", "xmerl_internal.hrl" })

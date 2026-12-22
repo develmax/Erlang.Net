@@ -25,7 +25,7 @@ internal static class BeamOwnedFrameSuffixChecks
         await BeamPassProbe.Verify(
             "beam_owned_frame_suffix",
             source,
-            "8e985cdf504d68e1103ef371ed3916e830694ac8e4d8918fe77a67a3cdfc0999"
+            "98f02bc3c62fa27c0731205c00558b8d78c40434dfa57eb80fc274a2eb9b12f4"
         );
     }
 }

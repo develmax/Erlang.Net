@@ -24,7 +24,7 @@ internal static class BeamCompactCatchEntryChecks
         await BeamPassProbe.Verify(
             "beam_compact_catch_entry",
             source,
-            "ac923c2e32fe7ba3e3c8fa268736f679cde3084b370fc0fc19d0f9b6a27ff952"
+            "287bf14a7f02a84820f4f0e0db0abf5753526574e7a04f33c4de34041eca65a8"
         );
     }
 }

@@ -6,7 +6,7 @@ namespace Erlang.Tests;
 internal static class BeamCommonTestIncludeProfileChecks
 {
     internal const string TestName = "compiler/beam/windows-common-test-include-provenance";
-    private const string Application = "common_test-1.31.2";
+    private const string Application = "common_test-1.32";
     private const string FileName = "beam_common_test_includes.erl";
     private const string Build = "/daily_build/otp_src/";
     private const string Mismatch = "Common Test headers did not retain their winning source paths.";
@@ -44,10 +44,10 @@ internal static class BeamCommonTestIncludeProfileChecks
             ));
             Write(source, Source);
             WriteHeader(library, Application + "/include/ct_event.hrl", "% shared header");
-            WriteHeader(library, "snmp-5.20.5/include/snmp_types.hrl", "-define(SNMP, snmp).");
-            WriteHeader(library, "kernel-11.0.4/include/inet.hrl", "-define(INET, inet).");
-            WriteHeader(library, "kernel-11.0.4/include/logger.hrl", "-define(LOG, logger).");
-            WriteHeader(library, "xmerl-2.2/include/xmerl.hrl", "-define(XML, xml).");
+            WriteHeader(library, "snmp-5.20.7/include/snmp_types.hrl", "-define(SNMP, snmp).");
+            WriteHeader(library, "kernel-11.0.6/include/inet.hrl", "-define(INET, inet).");
+            WriteHeader(library, "kernel-11.0.6/include/logger.hrl", "-define(LOG, logger).");
+            WriteHeader(library, "xmerl-2.2.1/include/xmerl.hrl", "-define(XML, xml).");
             WriteHeader(headers, "lib/kernel/src/logger_internal.hrl", """-include_lib("kernel/include/logger.hrl").""");
             WriteHeader(headers, "lib/xmerl/inc/snmp_types.hrl", "-error(earlier_include_must_win).");
 

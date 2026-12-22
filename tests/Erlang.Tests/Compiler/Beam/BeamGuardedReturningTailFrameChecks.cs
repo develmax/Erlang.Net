@@ -27,7 +27,7 @@ internal static class BeamGuardedReturningTailFrameChecks
         await BeamPassProbe.Verify(
             "beam_guarded_returning_tail_frame",
             source,
-            "fa09f51cac12edfb4cff033885a17b5ef0c96f421771d7c8ccae527f9c46ba5f"
+            "08cffd429cb8ae4f4f32b73daf918951f6495b0fae0f4dacba45adb2004e643c"
         );
     }
 }

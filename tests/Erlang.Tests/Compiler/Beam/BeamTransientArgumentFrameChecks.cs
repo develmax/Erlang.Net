@@ -26,7 +26,7 @@ internal static class BeamTransientArgumentFrameChecks
         await BeamPassProbe.Verify(
             "beam_transient_argument_frame",
             source,
-            "c7f989337e1aa349ecd395034cc4660dd6f162f69e97929baa00d063535a8ada"
+            "d0684b038becad141faf28ccc54d7e7f28c5c9f99534d2eef16e3221684784a9"
         );
     }
 }

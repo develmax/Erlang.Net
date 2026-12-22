@@ -60,7 +60,7 @@ class ReleaseChecks(unittest.TestCase):
                     (reference / name).write_bytes(b"replacement")
                 status = "SourceRejected" if fault == "rejected" else "Equal"
                 (work / "report.json").write_text(json.dumps({
-                    "OtpVersion": "29.1.1", "Total": 1, "Counts": {"Equal": 1},
+                    "OtpVersion": "29.2.1", "Total": 1, "Counts": {"Equal": 1},
                     "Modules": [{"Beam": name, "Status": status}]
                 }))
                 if fault == "control":

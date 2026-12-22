@@ -27,7 +27,7 @@ internal static class BeamSharedCheckedRecordFrameOrderChecks
         await BeamPassProbe.Verify(
             "beam_shared_checked_record_frame_order",
             source,
-            "84b6dfe2e8516a66483d25d0ba98fe51d0a798b24c531675857678ae1bb98633"
+            "0f5a69d2c4b421ffb3cbf2689efb4e4e2d2223949edf0fca15d5032a8509e0e7"
         );
     }
 }

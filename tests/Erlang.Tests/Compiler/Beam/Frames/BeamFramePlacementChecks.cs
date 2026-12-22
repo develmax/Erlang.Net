@@ -409,7 +409,7 @@ internal static class BeamFramePlacementChecks
         await BeamPassProbe.Verify(
             "beam_frame_placement",
             source,
-            "3f09b6c1c8b9ad1ebfb685b33c6474ac59eb9174ef1008557f6336776b2f7b0c"
+            "269c354226164286a563bc1d6e5620489487a7efe2d67576570c51749a3928bf"
         );
     }
 }

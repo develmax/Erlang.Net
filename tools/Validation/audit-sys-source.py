@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import subprocess
 
-BASELINE_TAG = 'OTP-29.1.1'
-BASELINE_COMMIT = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+BASELINE_TAG = 'OTP-29.2.1'
+BASELINE_COMMIT = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 REFERENCE_SOURCE = 'lib/stdlib/src/sys.erl'
 MANAGED_SOURCE = 'src/Otp/Managed/Erlang.Otp.Stdlib/Processes/Sys'
 REPOSITORY = Path(__file__).resolve().parents[2]

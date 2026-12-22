@@ -22,7 +22,7 @@ internal static class BeamTailArgumentCopyChecks
         await BeamPassProbe.Verify(
             "beam_tail_argument_copy",
             source,
-            "326241dda1884ffe7c9081474ab4c174512457700615972f2d8524f68cbc3c8b"
+            "1b5359ea7b448718590b0a50b1175e4156ee6fa290aba22c01a1fe3e95d979ed"
         );
     }
 }

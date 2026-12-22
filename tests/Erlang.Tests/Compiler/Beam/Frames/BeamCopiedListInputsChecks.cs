@@ -23,7 +23,7 @@ internal static class BeamCopiedListInputsChecks
         await BeamPassProbe.Verify(
             "beam_copied_list_inputs",
             source,
-            "26047cba8381c957e5ba79b98b5722d8e216b77c7a681dc477af2f56004acc89"
+            "94dc0befeeef0102ae0cd253b9c074e68202f32eac297baa2d06696059f64746"
         );
     }
 }

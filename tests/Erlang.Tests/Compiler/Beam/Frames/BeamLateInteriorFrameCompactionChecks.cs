@@ -23,7 +23,7 @@ internal static class BeamLateInteriorFrameCompactionChecks
         await BeamPassProbe.Verify(
             "beam_late_interior_frame_compaction",
             source,
-            "12cf12ccd671abdac9da8e21f5f0b5b707494478130e608b635a368236cf5d9e"
+            "59a6d2aeeb566f6a27057980e65e9ad7860d8d3725ff9eb56de867c9d1e63f2a"
         );
     }
 }

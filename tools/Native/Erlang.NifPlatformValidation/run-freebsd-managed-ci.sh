@@ -34,8 +34,8 @@ cc -std=c11 -O2 -fPIC -Wall -Wextra -Werror -shared \
   src/Runtime/Erlang.Runtime.Core/Platform/Posix/FileSystemNative/filesystem.c \
   -o tools/Native/Erlang.NifPlatformValidation/bin/Debug/net10.0/libErlang.FileSystem.Native.so
 mkdir -p artifacts/nif-platform-ci
-git clone --depth 1 --branch OTP-29.1.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
-test "$(git -C artifacts/nif-platform-ci/otp rev-parse HEAD)" = ad05823719d77c8faee87348ea39513d4e2f99c5
+git clone --depth 1 --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/nif-platform-ci/otp
+test "$(git -C artifacts/nif-platform-ci/otp rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
 (cd artifacts/nif-platform-ci/otp && MAKE=gmake ./configure --prefix="$task_root/artifacts/nif-platform-ci/installed" --without-javac --without-wx --without-odbc --without-debugger --without-observer --without-et --without-ssl --without-termcap --disable-jit)
 python3.11 tools/Native/Erlang.NifPlatformValidation/prepare-configured-headers.py --repository . --otp-source artifacts/nif-platform-ci/otp --output artifacts/nif-platform-ci/headers
 python3.11 tools/Native/Erlang.NifNativeBackend/build-unix-bridge.py --repository . --otp-source artifacts/nif-platform-ci/otp --otp-include artifacts/nif-platform-ci/headers --output artifacts/nif-platform-ci/native --smoke-fixtures

@@ -8,14 +8,14 @@ $repository = Split-Path -Parent $PSScriptRoot
 Push-Location $repository
 try {
     $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-    if ($profile.ReleaseTag -ne 'OTP-29.1.1' -or $profile.SourceCommit -ne 'ad05823719d77c8faee87348ea39513d4e2f99c5') {
-        throw 'The math oracle must use the pinned OTP 29.1.1 release'
+    if ($profile.ReleaseTag -ne 'OTP-29.2.1' -or $profile.SourceCommit -ne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f') {
+        throw 'The math oracle must use the pinned OTP 29.2.1 release'
     }
     if ((Get-FileHash -LiteralPath $profile.ExecutionManifestPath).Hash -ne $profile.ExecutionManifestSha256) {
         throw 'Oracle execution manifest identity changed'
     }
     $manifest = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
-    $targets = @('bin/erl.exe', 'erts-17.1/bin/erl.exe', 'erts-17.1/bin/beam.smp.dll', 'lib/stdlib-8.1/ebin/math.beam')
+    $targets = @('bin/erl.exe', 'erts-17.1.4/bin/erl.exe', 'erts-17.1.4/bin/beam.smp.dll', 'lib/stdlib-8.1.3/ebin/math.beam')
     $selected = @($manifest | Where-Object Path -In $targets)
     if ($selected.Count -ne $targets.Count) {
         throw 'Incomplete oracle execution identity'

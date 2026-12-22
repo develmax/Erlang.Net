@@ -25,7 +25,7 @@ internal static class BeamOutgoingClosureRegisterChecks
         await BeamPassProbe.Verify(
             "beam_outgoing_closure_register",
             source,
-            "53f7865a748ac4c2dce2ba694bc0a3de53a7055abf1d76987c65b7e18ad9ddd5"
+            "0829bb0daeab4248447c837020f7bbc50469d1a27c28a70fdcb9b0b4406c1dc6"
         );
     }
 }

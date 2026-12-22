@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 OBSERVED_PLAN = 'B565EA20C36B326D98CE9F854556C432142F0E074D33077679F6BF482CDBCC54'
 TOOL = 'tools/Runtime/Erlang.AllocatorMemoryObservations'
 WORKFLOW = '.github/workflows/allocator-memory-original-observations.yml'

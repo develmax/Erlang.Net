@@ -1,6 +1,10 @@
 # Semantic differences
 
-## Part 2642 - OTP candidate checks
+## Part 2643 - OTP 29.2.1 baseline
+
+The target passes retain the OTP optimizer and documentation changes. [165 shipped images](validation/part-2641/README.md) differ from the target output. For the runtime, erts_internal:cmp_term/4 is the built-in and the exact two-argument interface remains callable through the wrapper.
+
+## Part 2642 - OTP candidate checks (before promotion)
 
 The [candidate checks](validation/part-2642/README.md) distinguish provider stack locations from frozen fixture locations, worker stacks from evaluator stacks and shipped prebuilds from output of the installed compiler.
 

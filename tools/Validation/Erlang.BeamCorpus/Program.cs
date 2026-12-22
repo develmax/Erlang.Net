@@ -58,7 +58,7 @@ bool recordProgress = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_PRO
 long setupStart = measure ? Stopwatch.GetTimestamp() : 0;
 args = options.Paths;
 
-const string otpVersion = "29.1.1";
+const string otpVersion = "29.2.1";
 string root = Path.GetFullPath(args[0]);
 string versionPath = Path.Combine(
     root,
@@ -68,7 +68,7 @@ string versionPath = Path.Combine(
 );
 if (!File.Exists(versionPath) || File.ReadAllText(versionPath).Trim() != otpVersion)
 {
-    Console.Error.WriteLine("The reference installation must be OTP 29.1.1.");
+    Console.Error.WriteLine("The reference installation must be OTP 29.2.1.");
 
     return 2;
 }

@@ -73,7 +73,7 @@ internal static class BeamTerminalCallResultArgumentChecks
         await BeamPassProbe.Verify(
             "beam_terminal_call_result_argument",
             source,
-            "08d40a40896154baaa4071b28dc1eea15b13156716862e894c3b902e23fa3d35"
+            "59d4535632f62f74f0a620dde071c45cb1b339d7a66830da7ad072b64e63151f"
         );
     }
 

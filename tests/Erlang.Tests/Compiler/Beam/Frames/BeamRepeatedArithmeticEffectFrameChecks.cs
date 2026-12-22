@@ -24,7 +24,7 @@ internal static class BeamRepeatedArithmeticEffectFrameChecks
         await BeamPassProbe.Verify(
             "beam_repeated_arithmetic_effect_frame",
             source,
-            "1a165f07efccc29d75f332f4db7bc6d1917568244ecfff49e43b196f7dcbad24"
+            "2550b246df419d0bc3ccb5433501c47ad01e05a3c3e472358ecdfe940ef770ba"
         );
     }
 }

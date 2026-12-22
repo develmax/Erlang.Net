@@ -26,7 +26,7 @@ internal static class BeamProtectedSendArgumentChecks
         await BeamPassProbe.Verify(
             "beam_protected_send_argument",
             source,
-            "50c6c40c3547717a0dac16cda25525c7cea924606f310e14420a9325973effc9"
+            "64cad88cee638ad539e06ef001be70e04be94d0b7e05b428e76590a561143c9c"
         );
     }
 }

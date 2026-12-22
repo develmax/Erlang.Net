@@ -6,7 +6,7 @@ internal static class MonitorOriginalNames
 {
     internal const string Case = "runtime/monitor645/original-public-role-whole-outcomes";
     internal const string Schema = "monitor641/public-role-observer-v1";
-    internal const string OriginalPin = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string OriginalPin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal const string ObserverSha256 = "A5204669630446B4451BA726EA6A86F186469D9F748EEDDB35922B53061C6745";
     internal const string Module = "monitor_original645";
     internal const string SourceFile = "monitor_original645.erl";

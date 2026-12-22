@@ -34,7 +34,7 @@ internal static class IoCompatibilityNames
     internal const string ExportFailure = "I/O export inventory differs from OTP";
     internal const string OwnerFailure = "I/O backend owner differs from the requested selection";
     internal const string ProvenanceFailure = "I/O corpus/source identity changed";
-    internal const string BaselineCommit = "ad05823719d77c8faee87348ea39513d4e2f99c5";
+    internal const string BaselineCommit = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(20);
     internal static readonly string[] SuiteDependencies = ["ct", "test_server", "error_info_lib"];
     internal static readonly string[] Helpers =

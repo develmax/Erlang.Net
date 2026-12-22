@@ -7,7 +7,7 @@
 %% %CopyrightEnd%
 {application, tftp,
  [{description, "TFTP application"},
-  {vsn, "1.3"},
+  {vsn, "1.4"},
   {registered, []},
   {mod, { tftp_app, []}},
   {applications,

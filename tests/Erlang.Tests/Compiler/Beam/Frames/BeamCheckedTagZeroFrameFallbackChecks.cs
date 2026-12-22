@@ -24,7 +24,7 @@ internal static class BeamCheckedTagZeroFrameFallbackChecks
         await BeamPassProbe.Verify(
             "beam_checked_tag_zero_frame_fallback",
             source,
-            "ea64b907d2beed15a4d9579dc5f969a2556478c46d327a6abe2a8f42a9a5c469"
+            "9b2afefc421419459d65972c2451c4103e4ce36f5e463917835fe69f7167a1f9"
         );
     }
 }

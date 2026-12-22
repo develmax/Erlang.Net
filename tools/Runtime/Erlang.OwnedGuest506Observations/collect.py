@@ -11,7 +11,7 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-PIN = 'ad05823719d77c8faee87348ea39513d4e2f99c5'
+PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Runtime/Erlang.OwnedGuest506Observations'
 HELPERS = 'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts'
 
@@ -75,7 +75,7 @@ def provider(args, repo):
     related = []
     if args.official_admission:
         require(os.name == 'nt', 'Official Windows admission requires Windows')
-        require(admission['SourceCommit'] == PIN and admission['ReleaseTag'] == 'OTP-29.1.1', 'Original release pin')
+        require(admission['SourceCommit'] == PIN and admission['ReleaseTag'] == 'OTP-29.2.1', 'Original release pin')
         require(admission['EveryExtractedFileMatchesArchive'], 'Missing archive closure admission')
         installed = Path(admission['InstalledOtpRoot']).resolve()
         index = Path(admission['ExecutionManifestPath']).resolve()

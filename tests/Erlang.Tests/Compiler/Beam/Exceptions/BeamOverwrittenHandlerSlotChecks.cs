@@ -26,7 +26,7 @@ internal static class BeamOverwrittenHandlerSlotChecks
         await BeamPassProbe.Verify(
             "beam_overwritten_handler_slot",
             source,
-            "611fb89aa00faa820ad54d89da0984b0cfd0cbe858c58607c7431daf513600f8"
+            "a6eb8b3365624b9f8fc10cf8de09f327101853910ae080e645a572e099cf3055"
         );
     }
 }

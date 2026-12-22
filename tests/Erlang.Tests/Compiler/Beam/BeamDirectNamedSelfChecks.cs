@@ -15,7 +15,7 @@ internal static class BeamDirectNamedSelfChecks
     {
         string source = Encoding.UTF8.GetString(BeamModuleEmissionChecks.Read(Fixture));
         byte[] image = CodeGeneration.CompileBeamModule(source, Fixture);
-        BeamOtpImageChecks.Require(image, "194d72bc3feaf82a100c2cba0196243df7287bdf838ae8861cf68aa2a350c397");
+        BeamOtpImageChecks.Require(image, "0ab1be9affd0dede291c71826bc1d09c26eceb10acb27f661168ff048161ce04");
         BeamLinkedCode code = BeamLinkedCodeReader.ReadUnbound(image);
         var lambdas = code.Lambdas.ToArray();
         string[] direct = ["direct", "captured", "outer_shadow", "nested_shadow", "protected"];

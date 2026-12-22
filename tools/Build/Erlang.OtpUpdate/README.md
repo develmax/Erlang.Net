@@ -4,6 +4,8 @@ Run from the Erlang.Net root with Git and the SDK in global.json. Choose a fresh
 
 ## Compare releases
 
+The commands below reproduce the 29.1.1 to 29.2.1 transition. For this regression, use a clean checkout of Erlang.Net commit `3291e3f703da496991f76972db85201c579d2978` for the entire procedure, including test-update.ps1. The promoted tree already pins 29.2.1 and rejects that target as the current baseline. For a subsequent upgrade, start from the promoted tree and substitute the newer release, its archives and its installed paths throughout. Review the release-specific assertions separately.
+
 ```powershell
 dotnet run --project tools/Build/Erlang.OtpUpdate -- analyze 29.2.1 C:/otp-git C:/work/otp-plan
 ```

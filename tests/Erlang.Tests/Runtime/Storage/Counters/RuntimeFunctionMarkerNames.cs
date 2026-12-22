@@ -10,7 +10,7 @@ internal static class RuntimeFunctionMarkerNames
     internal const string BeamModule = "beam_fixture_closure";
     internal const string BeamSuffix = ".beam";
     internal const string Separator = ".";
-    internal const string BeamHash = "99A54BA32C5BD185F23550303E7036F451D52609376D8A738CF19EA3BBDD76F9";
+    internal const string BeamHash = "FD49A3886DB38D91D5C65D92C16C03A637E5F12F8BDA5239F9DDAB907111C82C";
     internal const string Failure = "Genuine source/BEAM descriptor transfer or opaque Host metadata distinction failed.";
     internal const string Refused = "A local function has no admitted source or BEAM reconstruction descriptor.";
     internal const int Seed = 5;

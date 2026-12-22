@@ -25,7 +25,7 @@ internal static class BeamTerminalEmptyStackThrowChecks
         await BeamPassProbe.Verify(
             "beam_terminal_empty_stack_throw",
             source,
-            "beeca0be980c6f33ef2aa7ef79f565b16a69a7e622e78cc611619aea825d66ec"
+            "5350b4702be7fc8976dabcbf2d681b84ba7cc85b60258da7cf54df2cd32dc444"
         );
     }
 }

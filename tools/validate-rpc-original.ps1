@@ -11,11 +11,11 @@ $repository = Split-Path $PSScriptRoot -Parent
 Push-Location $repository
 try {
     $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Json
-    if ($profile.ReleaseVersion -cne '29.1.1' -or
-        $profile.SourceCommit -cne 'ad05823719d77c8faee87348ea39513d4e2f99c5' -or
+    if ($profile.ReleaseVersion -cne '29.2.1' -or
+        $profile.SourceCommit -cne '6c3c93a67d57d665c2fe204fcf587cb22eaf328f' -or
         -not $profile.EveryExtractedFileMatchesArchive -or
         (Get-FileHash -LiteralPath $profile.ExecutionManifestPath).Hash -cne $profile.ExecutionManifestSha256) {
-        throw 'RPC oracle provider is not admitted as pinned OTP-29.1.1'
+        throw 'RPC oracle provider is not admitted as pinned OTP-29.2.1'
     }
     $inventory = Get-Content -LiteralPath $profile.ExecutionManifestPath -Raw | ConvertFrom-Json
     $closure = @($inventory | Where-Object {
@@ -40,12 +40,12 @@ try {
     if ($relative.Contains('"') -or $relative.Contains("`n")) { throw 'Invalid RPC output path' }
     $suite = 'tools/Validation/Erlang.RpcCompatibility/Reference/rpc_SUITE.erl'
     $source = 'tools/Validation/Erlang.RpcCompatibility/rpc_port_cases.erl'
-    $expectedSuite = git -C $OtpSource rev-parse OTP-29.1.1:lib/kernel/test/rpc_SUITE.erl
+    $expectedSuite = git -C $OtpSource rev-parse OTP-29.2.1:lib/kernel/test/rpc_SUITE.erl
     if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the pinned upstream RPC suite' }
     $actualSuite = git hash-object --no-filters $suite
     if ($LASTEXITCODE -ne 0 -or $actualSuite -cne $expectedSuite) { throw 'Upstream RPC suite bytes changed' }
     $retainedSource = 'src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/src/rpc.erl'
-    $expectedSource = git -C $OtpSource rev-parse OTP-29.1.1:lib/kernel/src/rpc.erl
+    $expectedSource = git -C $OtpSource rev-parse OTP-29.2.1:lib/kernel/src/rpc.erl
     if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the pinned rpc source' }
     $actualSource = git hash-object --no-filters $retainedSource
     if ($LASTEXITCODE -ne 0 -or $actualSource -cne $expectedSource) { throw 'Retained rpc source differs from the baseline' }

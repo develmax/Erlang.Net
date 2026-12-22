@@ -24,7 +24,7 @@ internal static class BeamTerminalTryLandingCopiesChecks
         await BeamPassProbe.Verify(
             "beam_terminal_try_landing_copies",
             source,
-            "3f78468f01d78a70f46be5c707ff6226abfa3bba7f1b07f9c0271f146c9cf402"
+            "4e8cc35685476b286e9a8fab4269d58ef67588eef3db43e9da86c02830e806d1"
         );
     }
 }

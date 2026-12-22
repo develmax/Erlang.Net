@@ -28,7 +28,7 @@ internal static class BeamEntryLiteralRematerializationChecks
         await BeamPassProbe.Verify(
             "beam_entry_literal_rematerialization",
             source,
-            "251922c2597cae41f564dfef43ace46f2d15da91e370a2a17738de37038a7cd4"
+            "9620fa76f8b42282f8e8a182bb07973074fa48a253e31559616a5ebfcc089113"
         );
     }
 }

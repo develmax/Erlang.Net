@@ -21,7 +21,7 @@
 
 {application, common_test,
  [{description, "The OTP Common Test application"},
-  {vsn, "1.31.2"},
+  {vsn, "1.32"},
   {modules, [ct_cover,
 	     ct,
 	     ct_doctest,

@@ -25,7 +25,7 @@ internal static class BeamGcBifCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_gc_bif_call_argument",
             source,
-            "a53247921ff0e1b9a80a57c000a46f64ea2ad08571115234b1b8fa79dc46a73f"
+            "d984aedf4006f65967a419cdefe2fe87c91c03286f19801326f971f7157b61da"
         );
     }
 }
