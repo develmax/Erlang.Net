@@ -62,7 +62,7 @@ internal static class BeamInheritedResultCaseChecks
         await BeamPassProbe.Verify(
             "beam_inherited_result_case",
             source,
-            "c6747ce27b79951c9b961f26c15ceeec576af2cff2b027c6614027002c417a52"
+            "6c6e04f81401d6c035e6f1d4f9eb4bd678e2b9f92b5ae1e944e250410739ed48"
         );
     }
 

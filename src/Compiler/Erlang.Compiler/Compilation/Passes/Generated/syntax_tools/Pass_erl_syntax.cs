@@ -36,6 +36,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_syntax
 {
     // erl_syntax:type/1
@@ -49,406 +50,412 @@ internal static partial class Pass_erl_syntax
         {
             return tuple3[1];
         }
-            object temp4 = arg0;
-            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "atom")
-            {
-                return "atom";
-            }
-            if (temp4 is object[] { Length: 3 } tuple7 && tuple7[0] is "char")
-            {
-                return "char";
-            }
-            if (temp4 is object[] { Length: 3 } tuple8 && tuple8[0] is "float")
-            {
-                return "float";
-            }
-            if (temp4 is object[] { Length: 3 } tuple9 && tuple9[0] is "integer")
-            {
-                return "integer";
-            }
-            if (temp4 is object[] { Length: 2 } tuple10 && tuple10[0] is "nil")
-            {
-                return "nil";
-            }
-            if (temp4 is object[] { Length: 3 } tuple11 && tuple11[0] is "string")
-            {
-                return "string";
-            }
-            if (temp4 is object[] { Length: 3 } tuple12 && tuple12[0] is "var")
-            {
-                if (Guard(() =>
-                {
-                    return Binary("=:=", tuple12[2], "_");
-                }))
-                {
-                    return "underscore";
-                }
-                if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    return "variable";
-                }
-                throw Failure("if_clause");
-            }
-            if (temp4 is object[] { Length: 2 } tuple14 && tuple14[0] is "error")
-            {
-                return "error_marker";
-            }
-            if (temp4 is object[] { Length: 2 } tuple15 && tuple15[0] is "warning")
-            {
-                return "warning_marker";
-            }
-            if (temp4 is object[] { Length: 2 } tuple16 && tuple16[0] is "eof")
-            {
-                return "eof_marker";
-            }
-            if (temp4 is object[] { Length: 4 } tuple17 && tuple17[0] is "case")
-            {
-                return "case_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple18 && tuple18[0] is "catch")
-            {
-                return "catch_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple19 && tuple19[0] is "fun" && tuple19[2] is object[] { Length: 2 } tuple20 && tuple20[0] is "clauses")
-            {
-                return "fun_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple21 && tuple21[0] is "named_fun")
-            {
-                return "named_fun_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple22 && tuple22[0] is "fun" && tuple22[2] is object[] { Length: 3 } tuple23 && tuple23[0] is "function")
-            {
-                return "implicit_fun";
-            }
-            if (temp4 is object[] { Length: 3 } tuple24 && tuple24[0] is "fun" && tuple24[2] is object[] { Length: 4 } tuple25 && tuple25[0] is "function")
-            {
-                return "implicit_fun";
-            }
-            if (temp4 is object[] { Length: 3 } tuple26 && tuple26[0] is "if")
-            {
-                return "if_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple27 && tuple27[0] is "maybe")
-            {
-                return "maybe_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple28 && tuple28[0] is "maybe")
-            {
-                return "maybe_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple29 && tuple29[0] is "else")
-            {
-                return "else_expr";
-            }
-            if (temp4 is object[] { Length: 5 } tuple30 && tuple30[0] is "receive")
-            {
-                return "receive_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple31 && tuple31[0] is "receive")
-            {
-                return "receive_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple32 && tuple32[0] is "attribute")
-            {
-                return "attribute";
-            }
-            if (temp4 is object[] { Length: 3 } tuple33 && tuple33[0] is "bin")
-            {
-                return "binary";
-            }
-            if (temp4 is object[] { Length: 5 } tuple34 && tuple34[0] is "bin_element")
-            {
-                return "binary_field";
-            }
-            if (temp4 is object[] { Length: 3 } tuple35 && tuple35[0] is "block")
-            {
-                return "block_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple36 && tuple36[0] is "call")
-            {
-                return "application";
-            }
-            if (temp4 is object[] { Length: 5 } tuple37 && tuple37[0] is "clause")
-            {
-                return "clause";
-            }
-            if (temp4 is object[] { Length: 4 } tuple38 && tuple38[0] is "cons")
-            {
-                return "list";
-            }
-            if (temp4 is object[] { Length: 5 } tuple39 && tuple39[0] is "function")
-            {
-                return "function";
-            }
-            if (temp4 is object[] { Length: 4 } tuple40 && tuple40[0] is "b_generate")
-            {
-                return "binary_generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple41 && tuple41[0] is "b_generate_strict")
-            {
-                return "strict_binary_generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple42 && tuple42[0] is "generate")
-            {
-                return "generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple43 && tuple43[0] is "generate_strict")
-            {
-                return "strict_generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple44 && tuple44[0] is "m_generate")
-            {
-                return "map_generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple45 && tuple45[0] is "m_generate_strict")
-            {
-                return "strict_map_generator";
-            }
-            if (temp4 is object[] { Length: 3 } tuple46 && tuple46[0] is "zip")
-            {
-                return "zip_generator";
-            }
-            if (temp4 is object[] { Length: 4 } tuple47 && tuple47[0] is "lc")
-            {
-                return "list_comp";
-            }
-            if (temp4 is object[] { Length: 4 } tuple48 && tuple48[0] is "bc")
-            {
-                return "binary_comp";
-            }
-            if (temp4 is object[] { Length: 4 } tuple49 && tuple49[0] is "mc")
-            {
-                return "map_comp";
-            }
-            if (temp4 is object[] { Length: 4 } tuple50 && tuple50[0] is "match")
-            {
-                return "match_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple51 && tuple51[0] is "map")
-            {
-                return "map_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple52 && tuple52[0] is "map")
-            {
-                return "map_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple53 && tuple53[0] is "map_field_assoc")
-            {
-                return "map_field_assoc";
-            }
-            if (temp4 is object[] { Length: 4 } tuple54 && tuple54[0] is "map_field_exact")
-            {
-                return "map_field_exact";
-            }
-            if (temp4 is object[] { Length: 4 } tuple55 && tuple55[0] is "maybe_match")
-            {
-                return "maybe_match_expr";
-            }
-            if (temp4 is object[] { Length: 5 } tuple56 && tuple56[0] is "op")
-            {
-                return "infix_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple57 && tuple57[0] is "op")
-            {
-                return "prefix_expr";
-            }
-            if (temp4 is object[] { Length: 5 } tuple58 && tuple58[0] is "record")
-            {
-                return "record_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple59 && tuple59[0] is "record")
-            {
-                return "record_expr";
-            }
-            if (temp4 is object[] { Length: 5 } tuple60 && tuple60[0] is "record_field")
-            {
-                return "record_access";
-            }
-            if (temp4 is object[] { Length: 4 } tuple61 && tuple61[0] is "record_index")
-            {
-                return "record_index_expr";
-            }
-            if (temp4 is object[] { Length: 4 } tuple62 && tuple62[0] is "remote")
-            {
-                return "module_qualifier";
-            }
-            if (temp4 is object[] { Length: 6 } tuple63 && tuple63[0] is "try")
-            {
-                return "try_expr";
-            }
-            if (temp4 is object[] { Length: 3 } tuple64 && tuple64[0] is "tuple")
-            {
-                return "tuple";
-            }
-            if (temp4 is object[] { Length: 3 } tuple65 && tuple65[0] is "ann_type")
-            {
-                return "annotated_type";
-            }
-            if (temp4 is object[] { Length: 3 } tuple66 && tuple66[0] is "remote_type")
-            {
-                return "type_application";
-            }
-            if (temp4 is object[] { Length: 4 } tuple67 && tuple67[0] is "type" && tuple67[2] is "binary" && tuple67[3] is Link cons68 && cons68.Tail is Link cons69 && ReferenceEquals(cons69.Tail, Empty))
-            {
-                return "bitstring_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple70 && tuple70[0] is "type" && tuple70[2] is "bounded_fun" && tuple70[3] is Link cons71 && cons71.Tail is Link cons72 && ReferenceEquals(cons72.Tail, Empty))
-            {
-                return "constrained_function_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple73 && tuple73[0] is "type" && tuple73[2] is "constraint" && tuple73[3] is Link cons74 && cons74.Tail is Link cons75 && ReferenceEquals(cons75.Tail, Empty))
-            {
-                return "constraint";
-            }
-            if (temp4 is object[] { Length: 4 } tuple76 && tuple76[0] is "type" && tuple76[2] is "fun" && ReferenceEquals(tuple76[3], Empty))
-            {
-                return "fun_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple77 && tuple77[0] is "type" && tuple77[2] is "fun" && tuple77[3] is Link cons78 && cons78.Tail is Link cons79 && ReferenceEquals(cons79.Tail, Empty))
-            {
-                return "function_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple80 && tuple80[0] is "type" && tuple80[2] is "map")
-            {
-                return "map_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple81 && tuple81[0] is "type" && tuple81[2] is "map_field_assoc")
-            {
-                return "map_type_assoc";
-            }
-            if (temp4 is object[] { Length: 4 } tuple82 && tuple82[0] is "type" && tuple82[2] is "map_field_exact")
-            {
-                return "map_type_exact";
-            }
-            if (temp4 is object[] { Length: 4 } tuple83 && tuple83[0] is "type" && tuple83[2] is "record")
-            {
-                return "record_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple84 && tuple84[0] is "type" && tuple84[2] is "field_type")
-            {
-                return "record_type_field";
-            }
-            if (temp4 is object[] { Length: 4 } tuple85 && tuple85[0] is "type" && tuple85[2] is "range")
-            {
-                return "integer_range_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple86 && tuple86[0] is "type" && tuple86[2] is "tuple")
-            {
-                return "tuple_type";
-            }
-            if (temp4 is object[] { Length: 4 } tuple87 && tuple87[0] is "type" && tuple87[2] is "union")
-            {
-                return "type_union";
-            }
-            if (temp4 is object[] { Length: 4 } tuple88 && tuple88[0] is "type")
-            {
-                return "type_application";
-            }
-            if (temp4 is object[] { Length: 4 } tuple89 && tuple89[0] is "user_type")
-            {
-                return "user_type_application";
-            }
-                object temp90 = new object[] { "badarg", arg0 };
-                return Builtin("erlang", "error", new object[] { temp90 });
+        object temp4 = arg0;
+        if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "atom")
+        {
+            return "atom";
+        }
+        if (temp4 is object[] { Length: 3 } tuple7 && tuple7[0] is "char")
+        {
+            return "char";
+        }
+        if (temp4 is object[] { Length: 3 } tuple8 && tuple8[0] is "float")
+        {
+            return "float";
+        }
+        if (temp4 is object[] { Length: 3 } tuple9 && tuple9[0] is "integer")
+        {
+            return "integer";
+        }
+        if (temp4 is object[] { Length: 2 } tuple10 && tuple10[0] is "nil")
+        {
+            return "nil";
+        }
+        if (temp4 is object[] { Length: 3 } tuple11 && tuple11[0] is "string")
+        {
+            return "string";
+        }
+        if (temp4 is object[] { Length: 3 } tuple12 && tuple12[0] is "var")
+        {
+            if (Guard(() =>
+            {
+                return Binary("=:=", tuple12[2], "_");
+            }))
+            {
+                return "underscore";
+            }
+            if (Guard(() =>
+            {
+                return "true";
+            }))
+            {
+                return "variable";
+            }
+            throw Failure("if_clause");
+        }
+        if (temp4 is object[] { Length: 2 } tuple14 && tuple14[0] is "error")
+        {
+            return "error_marker";
+        }
+        if (temp4 is object[] { Length: 2 } tuple15 && tuple15[0] is "warning")
+        {
+            return "warning_marker";
+        }
+        if (temp4 is object[] { Length: 2 } tuple16 && tuple16[0] is "eof")
+        {
+            return "eof_marker";
+        }
+        if (temp4 is object[] { Length: 4 } tuple17 && tuple17[0] is "case")
+        {
+            return "case_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple18 && tuple18[0] is "catch")
+        {
+            return "catch_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple19 && tuple19[0] is "fun" && tuple19[2] is object[] { Length: 2 } tuple20 && tuple20[0] is "clauses")
+        {
+            return "fun_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple21 && tuple21[0] is "named_fun")
+        {
+            return "named_fun_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple22 && tuple22[0] is "fun" && tuple22[2] is object[] { Length: 3 } tuple23 && tuple23[0] is "function")
+        {
+            return "implicit_fun";
+        }
+        if (temp4 is object[] { Length: 3 } tuple24 && tuple24[0] is "fun" && tuple24[2] is object[] { Length: 4 } tuple25 && tuple25[0] is "function")
+        {
+            return "implicit_fun";
+        }
+        if (temp4 is object[] { Length: 3 } tuple26 && tuple26[0] is "if")
+        {
+            return "if_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple27 && tuple27[0] is "maybe")
+        {
+            return "maybe_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple28 && tuple28[0] is "maybe")
+        {
+            return "maybe_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple29 && tuple29[0] is "else")
+        {
+            return "else_expr";
+        }
+        if (temp4 is object[] { Length: 5 } tuple30 && tuple30[0] is "receive")
+        {
+            return "receive_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple31 && tuple31[0] is "receive")
+        {
+            return "receive_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple32 && tuple32[0] is "attribute")
+        {
+            return "attribute";
+        }
+        if (temp4 is object[] { Length: 3 } tuple33 && tuple33[0] is "bin")
+        {
+            return "binary";
+        }
+        if (temp4 is object[] { Length: 5 } tuple34 && tuple34[0] is "bin_element")
+        {
+            return "binary_field";
+        }
+        if (temp4 is object[] { Length: 3 } tuple35 && tuple35[0] is "block")
+        {
+            return "block_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple36 && tuple36[0] is "call")
+        {
+            return "application";
+        }
+        if (temp4 is object[] { Length: 5 } tuple37 && tuple37[0] is "clause")
+        {
+            return "clause";
+        }
+        if (temp4 is object[] { Length: 4 } tuple38 && tuple38[0] is "cons")
+        {
+            return "list";
+        }
+        if (temp4 is object[] { Length: 5 } tuple39 && tuple39[0] is "function")
+        {
+            return "function";
+        }
+        if (temp4 is object[] { Length: 4 } tuple40 && tuple40[0] is "b_generate")
+        {
+            return "binary_generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple41 && tuple41[0] is "b_generate_strict")
+        {
+            return "strict_binary_generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple42 && tuple42[0] is "generate")
+        {
+            return "generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple43 && tuple43[0] is "generate_strict")
+        {
+            return "strict_generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple44 && tuple44[0] is "m_generate")
+        {
+            return "map_generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple45 && tuple45[0] is "m_generate_strict")
+        {
+            return "strict_map_generator";
+        }
+        if (temp4 is object[] { Length: 3 } tuple46 && tuple46[0] is "zip")
+        {
+            return "zip_generator";
+        }
+        if (temp4 is object[] { Length: 4 } tuple47 && tuple47[0] is "lc")
+        {
+            return "list_comp";
+        }
+        if (temp4 is object[] { Length: 4 } tuple48 && tuple48[0] is "bc")
+        {
+            return "binary_comp";
+        }
+        if (temp4 is object[] { Length: 4 } tuple49 && tuple49[0] is "mc")
+        {
+            return "map_comp";
+        }
+        if (temp4 is object[] { Length: 4 } tuple50 && tuple50[0] is "match")
+        {
+            return "match_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple51 && tuple51[0] is "map")
+        {
+            return "map_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple52 && tuple52[0] is "map")
+        {
+            return "map_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple53 && tuple53[0] is "map_field_assoc")
+        {
+            return "map_field_assoc";
+        }
+        if (temp4 is object[] { Length: 4 } tuple54 && tuple54[0] is "map_field_exact")
+        {
+            return "map_field_exact";
+        }
+        if (temp4 is object[] { Length: 4 } tuple55 && tuple55[0] is "maybe_match")
+        {
+            return "maybe_match_expr";
+        }
+        if (temp4 is object[] { Length: 5 } tuple56 && tuple56[0] is "op")
+        {
+            return "infix_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple57 && tuple57[0] is "op")
+        {
+            return "prefix_expr";
+        }
+        if (temp4 is object[] { Length: 5 } tuple58 && tuple58[0] is "record")
+        {
+            return "record_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple59 && tuple59[0] is "record")
+        {
+            return "record_expr";
+        }
+        if (temp4 is object[] { Length: 5 } tuple60 && tuple60[0] is "record_field")
+        {
+            return "record_access";
+        }
+        if (temp4 is object[] { Length: 4 } tuple61 && tuple61[0] is "record_index")
+        {
+            return "record_index_expr";
+        }
+        if (temp4 is object[] { Length: 4 } tuple62 && tuple62[0] is "remote")
+        {
+            return "module_qualifier";
+        }
+        if (temp4 is object[] { Length: 6 } tuple63 && tuple63[0] is "try")
+        {
+            return "try_expr";
+        }
+        if (temp4 is object[] { Length: 3 } tuple64 && tuple64[0] is "tuple")
+        {
+            return "tuple";
+        }
+        if (temp4 is object[] { Length: 3 } tuple65 && tuple65[0] is "ann_type")
+        {
+            return "annotated_type";
+        }
+        if (temp4 is object[] { Length: 3 } tuple66 && tuple66[0] is "remote_type")
+        {
+            return "type_application";
+        }
+        if (temp4 is object[] { Length: 4 } tuple67 && tuple67[0] is "type" && tuple67[2] is "binary" && tuple67[3] is Link cons68 && cons68.Tail is Link cons69 && ReferenceEquals(cons69.Tail, Empty))
+        {
+            return "bitstring_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple70 && tuple70[0] is "type" && tuple70[2] is "bounded_fun" && tuple70[3] is Link cons71 && cons71.Tail is Link cons72 && ReferenceEquals(cons72.Tail, Empty))
+        {
+            return "constrained_function_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple73 && tuple73[0] is "type" && tuple73[2] is "constraint" && tuple73[3] is Link cons74 && cons74.Tail is Link cons75 && ReferenceEquals(cons75.Tail, Empty))
+        {
+            return "constraint";
+        }
+        if (temp4 is object[] { Length: 4 } tuple76 && tuple76[0] is "type" && tuple76[2] is "fun" && ReferenceEquals(tuple76[3], Empty))
+        {
+            return "fun_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple77 && tuple77[0] is "type" && tuple77[2] is "fun" && tuple77[3] is Link cons78 && cons78.Tail is Link cons79 && ReferenceEquals(cons79.Tail, Empty))
+        {
+            return "function_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple80 && tuple80[0] is "type" && tuple80[2] is "map")
+        {
+            return "map_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple81 && tuple81[0] is "type" && tuple81[2] is "map_field_assoc")
+        {
+            return "map_type_assoc";
+        }
+        if (temp4 is object[] { Length: 4 } tuple82 && tuple82[0] is "type" && tuple82[2] is "map_field_exact")
+        {
+            return "map_type_exact";
+        }
+        if (temp4 is object[] { Length: 4 } tuple83 && tuple83[0] is "type" && tuple83[2] is "record")
+        {
+            return "record_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple84 && tuple84[0] is "type" && tuple84[2] is "field_type")
+        {
+            return "record_type_field";
+        }
+        if (temp4 is object[] { Length: 4 } tuple85 && tuple85[0] is "type" && tuple85[2] is "range")
+        {
+            return "integer_range_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple86 && tuple86[0] is "type" && tuple86[2] is "tuple")
+        {
+            return "tuple_type";
+        }
+        if (temp4 is object[] { Length: 4 } tuple87 && tuple87[0] is "type" && tuple87[2] is "union")
+        {
+            return "type_union";
+        }
+        if (temp4 is object[] { Length: 4 } tuple88 && tuple88[0] is "type")
+        {
+            return "type_application";
+        }
+        if (temp4 is object[] { Length: 4 } tuple89 && tuple89[0] is "user_type")
+        {
+            return "user_type_application";
+        }
+        object temp90 = new object[] { "badarg", arg0 };
+
+        return Builtin("erlang", "error", new object[] { temp90 });
     }
 
     // erl_syntax:is_leaf/1
     internal static object Run_is_leaf_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg0);
-            if (temp2 is "atom")
+        object temp2 = Pass_erl_syntax.Run_type_1(arg0);
+        if (temp2 is "atom")
+        {
+            return "true";
+        }
+        if (temp2 is "char")
+        {
+            return "true";
+        }
+        if (temp2 is "comment")
+        {
+            return "true";
+        }
+        if (temp2 is "eof_marker")
+        {
+            return "true";
+        }
+        if (temp2 is "error_marker")
+        {
+            return "true";
+        }
+        if (temp2 is "float")
+        {
+            return "true";
+        }
+        if (temp2 is "fun_type")
+        {
+            return "true";
+        }
+        if (temp2 is "integer")
+        {
+            return "true";
+        }
+        if (temp2 is "nil")
+        {
+            return "true";
+        }
+        if (temp2 is "operator")
+        {
+            return "true";
+        }
+        if (temp2 is "string")
+        {
+            return "true";
+        }
+        if (temp2 is "text")
+        {
+            return "true";
+        }
+        if (temp2 is "map_expr")
+        {
+            object temp4 = Pass_erl_syntax.Run_map_expr_fields_1(arg0);
+            object temp5 = ListOn(Empty, new object[] { });
+            object temp6 = Binary("=:=", temp4, temp5);
+            if (!Truth(temp6))
             {
-                return "true";
+                return temp6;
             }
-            if (temp2 is "char")
-            {
-                return "true";
-            }
-            if (temp2 is "comment")
-            {
-                return "true";
-            }
-            if (temp2 is "eof_marker")
-            {
-                return "true";
-            }
-            if (temp2 is "error_marker")
-            {
-                return "true";
-            }
-            if (temp2 is "float")
-            {
-                return "true";
-            }
-            if (temp2 is "fun_type")
-            {
-                return "true";
-            }
-            if (temp2 is "integer")
-            {
-                return "true";
-            }
-            if (temp2 is "nil")
-            {
-                return "true";
-            }
-            if (temp2 is "operator")
-            {
-                return "true";
-            }
-            if (temp2 is "string")
-            {
-                return "true";
-            }
-            if (temp2 is "text")
-            {
-                return "true";
-            }
-            if (temp2 is "map_expr")
-            {
-                object temp4 = Pass_erl_syntax.Run_map_expr_fields_1(arg0);
-                object temp5 = ListOn(Empty, new object[] {  });
-                object temp6 = Binary("=:=", temp4, temp5);
-                if (!Truth(temp6))
-                {
-                    return temp6;
-                }
-                object temp7 = Pass_erl_syntax.Run_map_expr_argument_1(arg0);
-                return Binary("=:=", temp7, "none");
-            }
-            if (temp2 is "map_type")
-            {
-                object temp8 = Pass_erl_syntax.Run_map_type_fields_1(arg0);
-                return Binary("=:=", temp8, "any_size");
-            }
-            if (temp2 is "tuple")
-            {
-                object temp9 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
-                object temp10 = ListOn(Empty, new object[] {  });
-                return Binary("=:=", temp9, temp10);
-            }
-            if (temp2 is "tuple_type")
-            {
-                object temp11 = Pass_erl_syntax.Run_tuple_type_elements_1(arg0);
-                return Binary("=:=", temp11, "any_size");
-            }
-            if (temp2 is "underscore")
-            {
-                return "true";
-            }
-            if (temp2 is "variable")
-            {
-                return "true";
-            }
-            if (temp2 is "warning_marker")
-            {
-                return "true";
-            }
-                return "false";
+            object temp7 = Pass_erl_syntax.Run_map_expr_argument_1(arg0);
+
+            return Binary("=:=", temp7, "none");
+        }
+        if (temp2 is "map_type")
+        {
+            object temp8 = Pass_erl_syntax.Run_map_type_fields_1(arg0);
+
+            return Binary("=:=", temp8, "any_size");
+        }
+        if (temp2 is "tuple")
+        {
+            object temp9 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
+            object temp10 = ListOn(Empty, new object[] { });
+
+            return Binary("=:=", temp9, temp10);
+        }
+        if (temp2 is "tuple_type")
+        {
+            object temp11 = Pass_erl_syntax.Run_tuple_type_elements_1(arg0);
+
+            return Binary("=:=", temp11, "any_size");
+        }
+        if (temp2 is "underscore")
+        {
+            return "true";
+        }
+        if (temp2 is "variable")
+        {
+            return "true";
+        }
+        if (temp2 is "warning_marker")
+        {
+            return "true";
+        }
+
+        return "false";
     }
 
     // erl_syntax:get_pos/1
@@ -470,7 +477,8 @@ internal static partial class Pass_erl_syntax
         {
             return tuple7[0];
         }
-            return Builtin("erlang", "element", new object[] { 2L, arg0 });
+
+        return Builtin("erlang", "element", new object[] { 2L, arg0 });
     }
 
     // erl_syntax:set_pos/2
@@ -490,6 +498,7 @@ internal static partial class Pass_erl_syntax
                 object temp8 = record7;
                 var record9 = (object[])Record(temp5, "tree", 4).Clone();
                 record9[2] = temp8;
+
                 return record9;
             }
             if (temp2 is object[] { Length: 4 } tuple10 && tuple10[0] is "wrapper")
@@ -501,12 +510,13 @@ internal static partial class Pass_erl_syntax
                 object temp14 = record13;
                 var record15 = (object[])Record(temp11, "wrapper", 4).Clone();
                 record15[2] = temp14;
+
                 return record15;
             }
-                object temp16 = Pass_erl_syntax.Run_wrap_1(arg0);
-                next0 = temp16;
-                next1 = arg1;
-                continue;
+            object temp16 = Pass_erl_syntax.Run_wrap_1(arg0);
+            next0 = temp16;
+            next1 = arg1;
+            continue;
         }
     }
 
@@ -521,7 +531,8 @@ internal static partial class Pass_erl_syntax
         {
             return Record(tuple3[2], "attr", 4)[3];
         }
-            return "none";
+
+        return "none";
     }
 
     // erl_syntax:set_com/2
@@ -541,6 +552,7 @@ internal static partial class Pass_erl_syntax
                 object temp8 = record7;
                 var record9 = (object[])Record(temp5, "tree", 4).Clone();
                 record9[2] = temp8;
+
                 return record9;
             }
             if (temp2 is object[] { Length: 4 } tuple10 && tuple10[0] is "wrapper")
@@ -552,12 +564,13 @@ internal static partial class Pass_erl_syntax
                 object temp14 = record13;
                 var record15 = (object[])Record(temp11, "wrapper", 4).Clone();
                 record15[2] = temp14;
+
                 return record15;
             }
-                object temp16 = Pass_erl_syntax.Run_wrap_1(arg0);
-                next0 = temp16;
-                next1 = arg1;
-                continue;
+            object temp16 = Pass_erl_syntax.Run_wrap_1(arg0);
+            next0 = temp16;
+            next1 = arg1;
+            continue;
         }
     }
 
@@ -575,6 +588,7 @@ internal static partial class Pass_erl_syntax
                 object temp6 = Pass_erl_syntax.Run_add_precomments_1_2(arg0, tuple4[2]);
                 var record7 = (object[])Record(temp5, "tree", 4).Clone();
                 record7[2] = temp6;
+
                 return record7;
             }
             if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "wrapper")
@@ -583,12 +597,13 @@ internal static partial class Pass_erl_syntax
                 object temp10 = Pass_erl_syntax.Run_add_precomments_1_2(arg0, tuple8[2]);
                 var record11 = (object[])Record(temp9, "wrapper", 4).Clone();
                 record11[2] = temp10;
+
                 return record11;
             }
-                object temp12 = Pass_erl_syntax.Run_wrap_1(arg1);
-                next0 = arg0;
-                next1 = temp12;
-                continue;
+            object temp12 = Pass_erl_syntax.Run_wrap_1(arg1);
+            next0 = arg0;
+            next1 = temp12;
+            continue;
         }
     }
 
@@ -598,10 +613,11 @@ internal static partial class Pass_erl_syntax
         if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "attr" && tuple2[3] is "none")
         {
             object temp3 = arg1;
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = new object[] { "com", arg0, temp4 };
             var record6 = (object[])Record(temp3, "attr", 4).Clone();
             record6[3] = temp5;
+
             return record6;
         }
         if (arg1 is object[] { Length: 4 } tuple7 && tuple7[0] is "attr")
@@ -615,6 +631,7 @@ internal static partial class Pass_erl_syntax
             object temp13 = record12;
             var record14 = (object[])Record(temp8, "attr", 4).Clone();
             record14[3] = temp13;
+
             return record14;
         }
         throw NoClause("erl_syntax", "add_precomments_1", new object[] { arg0, arg1 });
@@ -634,6 +651,7 @@ internal static partial class Pass_erl_syntax
                 object temp6 = Pass_erl_syntax.Run_add_postcomments_1_2(arg0, tuple4[2]);
                 var record7 = (object[])Record(temp5, "tree", 4).Clone();
                 record7[2] = temp6;
+
                 return record7;
             }
             if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "wrapper")
@@ -642,12 +660,13 @@ internal static partial class Pass_erl_syntax
                 object temp10 = Pass_erl_syntax.Run_add_postcomments_1_2(arg0, tuple8[2]);
                 var record11 = (object[])Record(temp9, "wrapper", 4).Clone();
                 record11[2] = temp10;
+
                 return record11;
             }
-                object temp12 = Pass_erl_syntax.Run_wrap_1(arg1);
-                next0 = arg0;
-                next1 = temp12;
-                continue;
+            object temp12 = Pass_erl_syntax.Run_wrap_1(arg1);
+            next0 = arg0;
+            next1 = temp12;
+            continue;
         }
     }
 
@@ -657,10 +676,11 @@ internal static partial class Pass_erl_syntax
         if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "attr" && tuple2[3] is "none")
         {
             object temp3 = arg1;
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = new object[] { "com", temp4, arg0 };
             var record6 = (object[])Record(temp3, "attr", 4).Clone();
             record6[3] = temp5;
+
             return record6;
         }
         if (arg1 is object[] { Length: 4 } tuple7 && tuple7[0] is "attr")
@@ -674,6 +694,7 @@ internal static partial class Pass_erl_syntax
             object temp13 = record12;
             var record14 = (object[])Record(temp8, "attr", 4).Clone();
             record14[3] = temp13;
+
             return record14;
         }
         throw NoClause("erl_syntax", "add_postcomments_1", new object[] { arg0, arg1 });
@@ -682,8 +703,9 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:copy_comments/2
     internal static object Run_copy_comments_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_syntax.Run_get_com_1(arg0);
-            return Pass_erl_syntax.Run_set_com_2(arg1, temp2);
+        object temp2 = Pass_erl_syntax.Run_get_com_1(arg0);
+
+        return Pass_erl_syntax.Run_set_com_2(arg1, temp2);
     }
 
     // erl_syntax:get_ann/1
@@ -697,7 +719,8 @@ internal static partial class Pass_erl_syntax
         {
             return Record(tuple3[2], "attr", 4)[2];
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // erl_syntax:get_attrs/1
@@ -711,10 +734,11 @@ internal static partial class Pass_erl_syntax
         {
             return tuple3[2];
         }
-            object temp4 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            object temp5 = Pass_erl_syntax.Run_get_ann_1(arg0);
-            object temp6 = Pass_erl_syntax.Run_get_com_1(arg0);
-            return new object[] { "attr", temp4, temp5, temp6 };
+        object temp4 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        object temp5 = Pass_erl_syntax.Run_get_ann_1(arg0);
+        object temp6 = Pass_erl_syntax.Run_get_com_1(arg0);
+
+        return new object[] { "attr", temp4, temp5, temp6 };
     }
 
     // erl_syntax:set_attrs/2
@@ -730,6 +754,7 @@ internal static partial class Pass_erl_syntax
                 object temp5 = arg0;
                 var record6 = (object[])Record(temp5, "tree", 4).Clone();
                 record6[2] = arg1;
+
                 return record6;
             }
             if (temp2 is object[] { Length: 4 } tuple7 && tuple7[0] is "wrapper")
@@ -737,52 +762,56 @@ internal static partial class Pass_erl_syntax
                 object temp8 = arg0;
                 var record9 = (object[])Record(temp8, "wrapper", 4).Clone();
                 record9[2] = arg1;
+
                 return record9;
             }
-                object temp10 = Pass_erl_syntax.Run_wrap_1(arg0);
-                next0 = temp10;
-                next1 = arg1;
-                continue;
+            object temp10 = Pass_erl_syntax.Run_wrap_1(arg0);
+            next0 = temp10;
+            next1 = arg1;
+            continue;
         }
     }
 
     // erl_syntax:copy_attrs/2
     internal static object Run_copy_attrs_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_syntax.Run_get_attrs_1(arg0);
-            return Pass_erl_syntax.Run_set_attrs_2(arg1, temp2);
+        object temp2 = Pass_erl_syntax.Run_get_attrs_1(arg0);
+
+        return Pass_erl_syntax.Run_set_attrs_2(arg1, temp2);
     }
 
     // erl_syntax:comment/2
     internal static object Run_comment_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "comment", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("comment", temp2);
+        object temp2 = new object[] { "comment", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("comment", temp2);
     }
 
     // erl_syntax:form_list/1
     internal static object Run_form_list_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("form_list", arg0);
+        return Pass_erl_syntax.Run_tree_2("form_list", arg0);
     }
 
     // erl_syntax:form_list_elements/1
     internal static object Run_form_list_elements_1(object arg0)
     {
-            return Pass_erl_syntax.Run_data_1(arg0);
+        return Pass_erl_syntax.Run_data_1(arg0);
     }
 
     // erl_syntax:flatten_form_list/1
     internal static object Run_flatten_form_list_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_form_list_elements_1(arg0);
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_erl_syntax.Run_flatten_form_list_1_2(temp2, temp3);
-            object temp5 = Builtin("lists", "reverse", new object[] { temp4 });
-            _ = temp5;
-            object temp6 = Pass_erl_syntax.Run_form_list_1(temp5);
-            return Pass_erl_syntax.Run_copy_attrs_2(arg0, temp6);
+        object temp2 = Pass_erl_syntax.Run_form_list_elements_1(arg0);
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = Pass_erl_syntax.Run_flatten_form_list_1_2(temp2, temp3);
+        object temp5 = Builtin("lists", "reverse", new object[] { temp4 });
+        _ = temp5;
+        object temp6 = Pass_erl_syntax.Run_form_list_1(temp5);
+
+        return Pass_erl_syntax.Run_copy_attrs_2(arg0, temp6);
     }
 
     // erl_syntax:flatten_form_list_1/2
@@ -792,35 +821,35 @@ internal static partial class Pass_erl_syntax
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_erl_syntax.Run_type_1(cons2.Head);
-            if (temp3 is "form_list")
+            if (arg0 is Link cons2)
             {
-                object temp5 = Pass_erl_syntax.Run_form_list_elements_1(cons2.Head);
-                object temp6 = Pass_erl_syntax.Run_flatten_form_list_1_2(temp5, arg1);
-                _ = temp6;
-                next0 = cons2.Tail;
-                next1 = temp6;
-                continue;
-            }
+                object temp3 = Pass_erl_syntax.Run_type_1(cons2.Head);
+                if (temp3 is "form_list")
+                {
+                    object temp5 = Pass_erl_syntax.Run_form_list_elements_1(cons2.Head);
+                    object temp6 = Pass_erl_syntax.Run_flatten_form_list_1_2(temp5, arg1);
+                    _ = temp6;
+                    next0 = cons2.Tail;
+                    next1 = temp6;
+                    continue;
+                }
                 object temp7 = new Link(cons2.Head, arg1);
                 next0 = cons2.Tail;
                 next1 = temp7;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_syntax", "flatten_form_list_1", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_syntax", "flatten_form_list_1", new object[] { arg0, arg1 });
         }
     }
 
     // erl_syntax:text_string/1
     internal static object Run_text_string_1(object arg0)
     {
-            return Pass_erl_syntax.Run_data_1(arg0);
+        return Pass_erl_syntax.Run_data_1(arg0);
     }
 
     // erl_syntax:variable/1
@@ -833,147 +862,160 @@ internal static partial class Pass_erl_syntax
         {
             return Pass_erl_syntax.Run_tree_2("variable", arg0);
         }
-            object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
-            return Pass_erl_syntax.Run_tree_2("variable", temp2);
+        object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
+
+        return Pass_erl_syntax.Run_tree_2("variable", temp2);
     }
 
     // erl_syntax:revert_variable/1
     internal static object Run_revert_variable_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_variable_name_1(arg0);
-            _ = temp3;
-            return new object[] { "var", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_variable_name_1(arg0);
+        _ = temp3;
+
+        return new object[] { "var", temp2, temp3 };
     }
 
     // erl_syntax:variable_name/1
     internal static object Run_variable_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "var")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "var")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:variable_literal/1
     internal static object Run_variable_literal_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "var")
-            {
-                return Builtin("erlang", "atom_to_list", new object[] { tuple4[2] });
-            }
-                object temp5 = Pass_erl_syntax.Run_data_1(temp2);
-                return Builtin("erlang", "atom_to_list", new object[] { temp5 });
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "var")
+        {
+            return Builtin("erlang", "atom_to_list", new object[] { tuple4[2] });
+        }
+        object temp5 = Pass_erl_syntax.Run_data_1(temp2);
+
+        return Builtin("erlang", "atom_to_list", new object[] { temp5 });
     }
 
     // erl_syntax:revert_underscore/1
     internal static object Run_revert_underscore_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            return new object[] { "var", temp2, "_" };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+
+        return new object[] { "var", temp2, "_" };
     }
 
     // erl_syntax:integer/1
     internal static object Run_integer_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("integer", arg0);
+        return Pass_erl_syntax.Run_tree_2("integer", arg0);
     }
 
     // erl_syntax:revert_integer/1
     internal static object Run_revert_integer_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_integer_value_1(arg0);
-            return new object[] { "integer", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_integer_value_1(arg0);
+
+        return new object[] { "integer", temp2, temp3 };
     }
 
     // erl_syntax:integer_value/1
     internal static object Run_integer_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "integer")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "integer")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:make_float/1
     internal static object Run_make_float_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("float", arg0);
+        return Pass_erl_syntax.Run_tree_2("float", arg0);
     }
 
     // erl_syntax:revert_float/1
     internal static object Run_revert_float_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_float_value_1(arg0);
-            return new object[] { "float", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_float_value_1(arg0);
+
+        return new object[] { "float", temp2, temp3 };
     }
 
     // erl_syntax:float_value/1
     internal static object Run_float_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "float")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "float")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:revert_char/1
     internal static object Run_revert_char_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_char_value_1(arg0);
-            return new object[] { "char", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_char_value_1(arg0);
+
+        return new object[] { "char", temp2, temp3 };
     }
 
     // erl_syntax:char_value/1
     internal static object Run_char_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "char")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "char")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:string/1
     internal static object Run_string_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("string", arg0);
+        return Pass_erl_syntax.Run_tree_2("string", arg0);
     }
 
     // erl_syntax:revert_string/1
     internal static object Run_revert_string_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_string_value_1(arg0);
-            return new object[] { "string", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_string_value_1(arg0);
+
+        return new object[] { "string", temp2, temp3 };
     }
 
     // erl_syntax:string_value/1
     internal static object Run_string_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "string")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "string")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:atom/1
@@ -986,209 +1028,227 @@ internal static partial class Pass_erl_syntax
         {
             return Pass_erl_syntax.Run_tree_2("atom", arg0);
         }
-            object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
-            return Pass_erl_syntax.Run_tree_2("atom", temp2);
+        object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
+
+        return Pass_erl_syntax.Run_tree_2("atom", temp2);
     }
 
     // erl_syntax:revert_atom/1
     internal static object Run_revert_atom_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_atom_value_1(arg0);
-            return new object[] { "atom", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_atom_value_1(arg0);
+
+        return new object[] { "atom", temp2, temp3 };
     }
 
     // erl_syntax:atom_value/1
     internal static object Run_atom_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:atom_name/1
     internal static object Run_atom_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_atom_value_1(arg0);
-            return Builtin("erlang", "atom_to_list", new object[] { temp2 });
+        object temp2 = Pass_erl_syntax.Run_atom_value_1(arg0);
+
+        return Builtin("erlang", "atom_to_list", new object[] { temp2 });
     }
 
     // erl_syntax:map_expr/1
     internal static object Run_map_expr_1(object arg0)
     {
-            return Pass_erl_syntax.Run_map_expr_2("none", arg0);
+        return Pass_erl_syntax.Run_map_expr_2("none", arg0);
     }
 
     // erl_syntax:map_expr/2
     internal static object Run_map_expr_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_expr", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_expr", temp2);
+        object temp2 = new object[] { "map_expr", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_expr", temp2);
     }
 
     // erl_syntax:revert_map_expr/1
     internal static object Run_revert_map_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_expr_argument_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_expr_fields_1(arg0);
-            _ = temp4;
-            object temp5 = temp3;
-            if (temp5 is "none")
-            {
-                return new object[] { "map", temp2, temp4 };
-            }
-                return new object[] { "map", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_expr_argument_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_expr_fields_1(arg0);
+        _ = temp4;
+        object temp5 = temp3;
+        if (temp5 is "none")
+        {
+            return new object[] { "map", temp2, temp4 };
+        }
+
+        return new object[] { "map", temp2, temp3, temp4 };
     }
 
     // erl_syntax:map_expr_argument/1
     internal static object Run_map_expr_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "map")
-            {
-                return "none";
-            }
-            if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "map")
-            {
-                return tuple5[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_expr", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "map")
+        {
+            return "none";
+        }
+        if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "map")
+        {
+            return tuple5[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_expr", 3)[1];
     }
 
     // erl_syntax:map_expr_fields/1
     internal static object Run_map_expr_fields_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "map")
-            {
-                return tuple4[2];
-            }
-            if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "map")
-            {
-                return tuple5[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_expr", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "map")
+        {
+            return tuple4[2];
+        }
+        if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "map")
+        {
+            return tuple5[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_expr", 3)[2];
     }
 
     // erl_syntax:map_field_assoc/2
     internal static object Run_map_field_assoc_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_field_assoc", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_field_assoc", temp2);
+        object temp2 = new object[] { "map_field_assoc", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_field_assoc", temp2);
     }
 
     // erl_syntax:revert_map_field_assoc/1
     internal static object Run_revert_map_field_assoc_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_field_assoc_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_field_assoc_value_1(arg0);
-            _ = temp4;
-            return new object[] { "map_field_assoc", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_field_assoc_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_field_assoc_value_1(arg0);
+        _ = temp4;
+
+        return new object[] { "map_field_assoc", temp2, temp3, temp4 };
     }
 
     // erl_syntax:map_field_assoc_name/1
     internal static object Run_map_field_assoc_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_assoc")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_assoc", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_assoc")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_assoc", 3)[1];
     }
 
     // erl_syntax:map_field_assoc_value/1
     internal static object Run_map_field_assoc_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_assoc")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_assoc", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_assoc")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_assoc", 3)[2];
     }
 
     // erl_syntax:map_field_exact/2
     internal static object Run_map_field_exact_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_field_exact", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_field_exact", temp2);
+        object temp2 = new object[] { "map_field_exact", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_field_exact", temp2);
     }
 
     // erl_syntax:revert_map_field_exact/1
     internal static object Run_revert_map_field_exact_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_field_exact_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_field_exact_value_1(arg0);
-            _ = temp4;
-            return new object[] { "map_field_exact", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_field_exact_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_field_exact_value_1(arg0);
+        _ = temp4;
+
+        return new object[] { "map_field_exact", temp2, temp3, temp4 };
     }
 
     // erl_syntax:map_field_exact_name/1
     internal static object Run_map_field_exact_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_exact")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_exact", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_exact")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_exact", 3)[1];
     }
 
     // erl_syntax:map_field_exact_value/1
     internal static object Run_map_field_exact_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_exact")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_exact", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "map_field_exact")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_field_exact", 3)[2];
     }
 
     // erl_syntax:tuple/1
     internal static object Run_tuple_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("tuple", arg0);
+        return Pass_erl_syntax.Run_tree_2("tuple", arg0);
     }
 
     // erl_syntax:revert_tuple/1
     internal static object Run_revert_tuple_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
-            return new object[] { "tuple", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
+
+        return new object[] { "tuple", temp2, temp3 };
     }
 
     // erl_syntax:tuple_elements/1
     internal static object Run_tuple_elements_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "tuple")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "tuple")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:list/1
     internal static object Run_list_1(object arg0)
     {
-            return Pass_erl_syntax.Run_list_2(arg0, "none");
+        return Pass_erl_syntax.Run_list_2(arg0, "none");
     }
 
     // erl_syntax:list/2
@@ -1200,11 +1260,13 @@ internal static partial class Pass_erl_syntax
         }
         if (Guard(() =>
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
+
             return Binary("=/=", arg0, temp2);
         }))
         {
             object temp3 = new object[] { "list", arg0, arg1 };
+
             return Pass_erl_syntax.Run_tree_2("list", temp3);
         }
         throw NoClause("erl_syntax", "list", new object[] { arg0, arg1 });
@@ -1213,95 +1275,103 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:revert_list/1
     internal static object Run_revert_list_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_list_prefix_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_list_suffix_1(arg0);
-            object result5;
-            if (temp4 is "none")
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_list_prefix_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_list_suffix_1(arg0);
+        object result5;
+        if (temp4 is "none")
+        {
+            object temp6 = Pass_erl_anno.Run_end_location_1(temp2);
+            object result7;
+            if (temp6 is "undefined")
             {
-                object temp6 = Pass_erl_anno.Run_end_location_1(temp2);
-                object result7;
-                if (temp6 is "undefined")
+                object temp8 = Builtin("lists", "last", new object[] { temp3 });
+                object temp9 = Pass_erl_syntax.Run_get_pos_1(temp8);
+                _ = temp9;
+                object temp10 = Pass_erl_anno.Run_end_location_1(temp9);
+                object result11;
+                if (temp10 is "undefined")
                 {
-                    object temp8 = Builtin("lists", "last", new object[] { temp3 });
-                    object temp9 = Pass_erl_syntax.Run_get_pos_1(temp8);
-                    _ = temp9;
-                    object temp10 = Pass_erl_anno.Run_end_location_1(temp9);
-                    object result11;
-                    if (temp10 is "undefined")
-                    {
-                        object temp12 = Pass_erl_anno.Run_new_1(0L);
-                        result11 = new object[] { "nil", temp12 };
-                    }
-                    else
-                    {
-                        object temp13 = Pass_erl_anno.Run_new_1(temp10);
-                        object temp14 = Pass_erl_anno.Run_set_end_location_2(temp10, temp13);
-                        result11 = new object[] { "nil", temp14 };
-                    }
-                    result7 = result11;
+                    object temp12 = Pass_erl_anno.Run_new_1(0L);
+                    result11 = new object[] { "nil", temp12 };
                 }
                 else
                 {
-                    object temp15 = Pass_erl_anno.Run_new_1(temp6);
-                    object temp16 = Pass_erl_anno.Run_set_end_location_2(temp6, temp15);
-                    result7 = new object[] { "nil", temp16 };
+                    object temp13 = Pass_erl_anno.Run_new_1(temp10);
+                    object temp14 = Pass_erl_anno.Run_set_end_location_2(temp10, temp13);
+                    result11 = new object[] { "nil", temp14 };
                 }
-                result5 = result7;
+                result7 = result11;
             }
             else
             {
-                result5 = temp4;
+                object temp15 = Pass_erl_anno.Run_new_1(temp6);
+                object temp16 = Pass_erl_anno.Run_set_end_location_2(temp6, temp15);
+                result7 = new object[] { "nil", temp16 };
             }
-            object temp17 = result5;
-            _ = temp17;
-            object temp27 = new Closure(2, args18 =>
-            {
-                object result20;
-                object merged_Head_24;
-                object merged_Tail_25;
-                object merged_HeadLoc_26;
-                    object temp21 = Pass_erl_syntax.Run_get_pos_1(args18[0]);
-                    object temp22 = Pass_erl_anno.Run_location_1(temp21);
-                    _ = temp22;
-                    object temp23 = Pass_erl_anno.Run_new_1(temp22);
-                    result20 = new object[] { "cons", temp23, args18[0], args18[1] };
-                merged_Head_24 = args18[0];
-                merged_Tail_25 = args18[1];
-                merged_HeadLoc_26 = temp22;
-                return result20;
-            });
-            _ = temp27;
-            object temp28 = Builtin("lists", "foldr", new object[] { temp27, temp17, temp3 });
-            return Builtin("erlang", "setelement", new object[] { 2L, temp28, temp2 });
+            result5 = result7;
+        }
+        else
+        {
+            result5 = temp4;
+        }
+        object temp17 = result5;
+        _ = temp17;
+        object temp27 = new Closure(
+            2,
+            args18 =>
+        {
+            object result20;
+            object merged_Head_24;
+            object merged_Tail_25;
+            object merged_HeadLoc_26;
+            object temp21 = Pass_erl_syntax.Run_get_pos_1(args18[0]);
+            object temp22 = Pass_erl_anno.Run_location_1(temp21);
+            _ = temp22;
+            object temp23 = Pass_erl_anno.Run_new_1(temp22);
+            result20 = new object[] { "cons", temp23, args18[0], args18[1] };
+            merged_Head_24 = args18[0];
+            merged_Tail_25 = args18[1];
+            merged_HeadLoc_26 = temp22;
+
+            return result20;
+        }
+        );
+        _ = temp27;
+        object temp28 = Builtin("lists", "foldr", new object[] { temp27, temp17, temp3 });
+
+        return Builtin("erlang", "setelement", new object[] { 2L, temp28, temp2 });
     }
 
     // erl_syntax:nil/0
     internal static object Run_nil_0()
     {
-            return Pass_erl_syntax.Run_tree_1("nil");
+        return Pass_erl_syntax.Run_tree_1("nil");
     }
 
     // erl_syntax:revert_nil/1
     internal static object Run_revert_nil_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            return new object[] { "nil", temp2 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+
+        return new object[] { "nil", temp2 };
     }
 
     // erl_syntax:list_prefix/1
     internal static object Run_list_prefix_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "cons")
-            {
-                object temp5 = Pass_erl_syntax.Run_cons_prefix_1(tuple4[3]);
-                return new Link(tuple4[2], temp5);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "list", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "cons")
+        {
+            object temp5 = Pass_erl_syntax.Run_cons_prefix_1(tuple4[3]);
+
+            return new Link(tuple4[2], temp5);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "list", 3)[1];
     }
 
     // erl_syntax:cons_prefix/1
@@ -1315,25 +1385,29 @@ internal static partial class Pass_erl_syntax
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons")
         {
             object temp3 = tuple2[2];
+
             return TransferCons(temp3, () => Pass_erl_syntax.Step_Run_cons_prefix_1(tuple2[3]));
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // erl_syntax:list_suffix/1
     internal static object Run_list_suffix_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "cons")
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "cons")
+        {
+            object temp5 = Pass_erl_syntax.Run_cons_suffix_1(tuple4[3]);
+            if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "nil")
             {
-                object temp5 = Pass_erl_syntax.Run_cons_suffix_1(tuple4[3]);
-                if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "nil")
-                {
-                    return "none";
-                }
-                    return temp5;
+                return "none";
             }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "list", 3)[2];
+
+            return temp5;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "list", 3)[2];
     }
 
     // erl_syntax:cons_suffix/1
@@ -1342,11 +1416,12 @@ internal static partial class Pass_erl_syntax
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons")
-        {
-            next0 = tuple2[3];
-            continue;
-        }
+            if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "cons")
+            {
+                next0 = tuple2[3];
+                continue;
+            }
+
             return arg0;
         }
     }
@@ -1354,73 +1429,79 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:cons/2
     internal static object Run_cons_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg1);
-            if (temp2 is "list")
-            {
-                object temp4 = Pass_erl_syntax.Run_list_prefix_1(arg1);
-                object temp5 = new Link(arg0, temp4);
-                object temp6 = Pass_erl_syntax.Run_list_suffix_1(arg1);
-                object temp7 = Pass_erl_syntax.Run_list_2(temp5, temp6);
-                return Pass_erl_syntax.Run_copy_comments_2(arg1, temp7);
-            }
-            if (temp2 is "nil")
-            {
-                object temp8 = new Link(arg0, Empty);
-                object temp9 = Pass_erl_syntax.Run_list_1(temp8);
-                return Pass_erl_syntax.Run_copy_comments_2(arg1, temp9);
-            }
-                object temp10 = new Link(arg0, Empty);
-                return Pass_erl_syntax.Run_list_2(temp10, arg1);
+        object temp2 = Pass_erl_syntax.Run_type_1(arg1);
+        if (temp2 is "list")
+        {
+            object temp4 = Pass_erl_syntax.Run_list_prefix_1(arg1);
+            object temp5 = new Link(arg0, temp4);
+            object temp6 = Pass_erl_syntax.Run_list_suffix_1(arg1);
+            object temp7 = Pass_erl_syntax.Run_list_2(temp5, temp6);
+
+            return Pass_erl_syntax.Run_copy_comments_2(arg1, temp7);
+        }
+        if (temp2 is "nil")
+        {
+            object temp8 = new Link(arg0, Empty);
+            object temp9 = Pass_erl_syntax.Run_list_1(temp8);
+
+            return Pass_erl_syntax.Run_copy_comments_2(arg1, temp9);
+        }
+        object temp10 = new Link(arg0, Empty);
+
+        return Pass_erl_syntax.Run_list_2(temp10, arg1);
     }
 
     // erl_syntax:list_head/1
     internal static object Run_list_head_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_list_prefix_1(arg0);
-            return Builtin("erlang", "hd", new object[] { temp2 });
+        object temp2 = Pass_erl_syntax.Run_list_prefix_1(arg0);
+
+        return Builtin("erlang", "hd", new object[] { temp2 });
     }
 
     // erl_syntax:list_tail/1
     internal static object Run_list_tail_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_list_suffix_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_list_prefix_1(arg0);
-            object temp4 = Builtin("erlang", "tl", new object[] { temp3 });
-            if (ReferenceEquals(temp4, Empty))
+        object temp2 = Pass_erl_syntax.Run_list_suffix_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_list_prefix_1(arg0);
+        object temp4 = Builtin("erlang", "tl", new object[] { temp3 });
+        if (ReferenceEquals(temp4, Empty))
+        {
+            if (Guard(() =>
             {
-                if (Guard(() =>
-                {
-                    return Binary("=:=", temp2, "none");
-                }))
-                {
-                    return Pass_erl_syntax.Run_nil_0();
-                }
-                if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    return temp2;
-                }
-                throw Failure("if_clause");
+                return Binary("=:=", temp2, "none");
+            }))
+            {
+                return Pass_erl_syntax.Run_nil_0();
             }
-                return Pass_erl_syntax.Run_list_2(temp4, temp2);
+            if (Guard(() =>
+            {
+                return "true";
+            }))
+            {
+                return temp2;
+            }
+            throw Failure("if_clause");
+        }
+
+        return Pass_erl_syntax.Run_list_2(temp4, temp2);
     }
 
     // erl_syntax:is_list_skeleton/1
     internal static object Run_is_list_skeleton_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg0);
-            if (temp2 is "list")
-            {
-                return "true";
-            }
-            if (temp2 is "nil")
-            {
-                return "true";
-            }
-                return "false";
+        object temp2 = Pass_erl_syntax.Run_type_1(arg0);
+        if (temp2 is "list")
+        {
+            return "true";
+        }
+        if (temp2 is "nil")
+        {
+            return "true";
+        }
+
+        return "false";
     }
 
     // erl_syntax:is_proper_list/1
@@ -1437,23 +1518,25 @@ internal static partial class Pass_erl_syntax
                 {
                     return "true";
                 }
-                    next0 = temp4;
-                    continue;
+                next0 = temp4;
+                continue;
             }
             if (temp2 is "nil")
             {
                 return "true";
             }
-                return "false";
+
+            return "false";
         }
     }
 
     // erl_syntax:list_elements/1
     internal static object Run_list_elements_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_erl_syntax.Run_list_elements_2(arg0, temp2);
-            return Builtin("lists", "reverse", new object[] { temp3 });
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_erl_syntax.Run_list_elements_2(arg0, temp2);
+
+        return Builtin("lists", "reverse", new object[] { temp3 });
     }
 
     // erl_syntax:list_elements/2
@@ -1475,9 +1558,9 @@ internal static partial class Pass_erl_syntax
                 {
                     return temp6;
                 }
-                    next0 = temp7;
-                    next1 = temp6;
-                    continue;
+                next0 = temp7;
+                next1 = temp6;
+                continue;
             }
             if (temp2 is "nil")
             {
@@ -1490,34 +1573,37 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:binary/1
     internal static object Run_binary_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("binary", arg0);
+        return Pass_erl_syntax.Run_tree_2("binary", arg0);
     }
 
     // erl_syntax:revert_binary/1
     internal static object Run_revert_binary_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_binary_fields_1(arg0);
-            return new object[] { "bin", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_binary_fields_1(arg0);
+
+        return new object[] { "bin", temp2, temp3 };
     }
 
     // erl_syntax:binary_fields/1
     internal static object Run_binary_fields_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "bin")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "bin")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:binary_field/1
     internal static object Run_binary_field_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_erl_syntax.Run_binary_field_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_syntax.Run_binary_field_2(arg0, temp2);
     }
 
     // erl_syntax:binary_field/3
@@ -1527,203 +1613,227 @@ internal static partial class Pass_erl_syntax
         {
             return Pass_erl_syntax.Run_binary_field_2(arg0, arg2);
         }
-            object temp2 = Pass_erl_syntax.Run_size_qualifier_2(arg0, arg1);
-            return Pass_erl_syntax.Run_binary_field_2(temp2, arg2);
+        object temp2 = Pass_erl_syntax.Run_size_qualifier_2(arg0, arg1);
+
+        return Pass_erl_syntax.Run_binary_field_2(temp2, arg2);
     }
 
     // erl_syntax:binary_field/2
     internal static object Run_binary_field_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "binary_field", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("binary_field", temp2);
+        object temp2 = new object[] { "binary_field", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("binary_field", temp2);
     }
 
     // erl_syntax:revert_binary_field/1
     internal static object Run_revert_binary_field_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_binary_field_body_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_type_1(temp3);
-            object result5;
-            if (temp4 is "size_qualifier")
-            {
-                object temp6 = Pass_erl_syntax.Run_size_qualifier_body_1(temp3);
-                object temp7 = Pass_erl_syntax.Run_size_qualifier_argument_1(temp3);
-                result5 = new object[] { temp6, temp7 };
-            }
-            else
-            {
-                result5 = new object[] { temp3, "default" };
-            }
-            object temp8 = result5;
-            if (!(temp8 is object[] { Length: 2 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = Pass_erl_syntax.Run_binary_field_types_1(arg0);
-            object result11;
-            if (ReferenceEquals(temp10, Empty))
-            {
-                result11 = "default";
-            }
-            else
-            {
-                result11 = Pass_erl_syntax.Run_fold_binary_field_types_1(temp10);
-            }
-            object temp12 = result11;
-            _ = temp12;
-            return new object[] { "bin_element", temp2, tuple9[0], tuple9[1], temp12 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_binary_field_body_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_type_1(temp3);
+        object result5;
+        if (temp4 is "size_qualifier")
+        {
+            object temp6 = Pass_erl_syntax.Run_size_qualifier_body_1(temp3);
+            object temp7 = Pass_erl_syntax.Run_size_qualifier_argument_1(temp3);
+            result5 = new object[] { temp6, temp7 };
+        }
+        else
+        {
+            result5 = new object[] { temp3, "default" };
+        }
+        object temp8 = result5;
+        if (!(temp8 is object[] { Length: 2 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = Pass_erl_syntax.Run_binary_field_types_1(arg0);
+        object result11;
+        if (ReferenceEquals(temp10, Empty))
+        {
+            result11 = "default";
+        }
+        else
+        {
+            result11 = Pass_erl_syntax.Run_fold_binary_field_types_1(temp10);
+        }
+        object temp12 = result11;
+        _ = temp12;
+
+        return new object[] { "bin_element", temp2, tuple9[0], tuple9[1], temp12 };
     }
 
     // erl_syntax:binary_field_body/1
     internal static object Run_binary_field_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "bin_element")
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "bin_element")
+        {
+            if (Guard(() =>
             {
-                if (Guard(() =>
-                {
-                    return Binary("=:=", tuple4[3], "default");
-                }))
-                {
-                    return tuple4[2];
-                }
-                if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    return Pass_erl_syntax.Run_size_qualifier_2(tuple4[2], tuple4[3]);
-                }
-                throw Failure("if_clause");
+                return Binary("=:=", tuple4[3], "default");
+            }))
+            {
+                return tuple4[2];
             }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_field", 3)[1];
+            if (Guard(() =>
+            {
+                return "true";
+            }))
+            {
+                return Pass_erl_syntax.Run_size_qualifier_2(tuple4[2], tuple4[3]);
+            }
+            throw Failure("if_clause");
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_field", 3)[1];
     }
 
     // erl_syntax:binary_field_types/1
     internal static object Run_binary_field_types_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "bin_element")
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "bin_element")
+        {
+            if (Guard(() =>
             {
-                if (Guard(() =>
-                {
-                    return Binary("=:=", tuple4[4], "default");
-                }))
-                {
-                    return ListOn(Empty, new object[] {  });
-                }
-                if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    return Pass_erl_syntax.Run_unfold_binary_field_types_2(tuple4[4], tuple4[1]);
-                }
-                throw Failure("if_clause");
+                return Binary("=:=", tuple4[4], "default");
+            }))
+            {
+                return ListOn(Empty, new object[] { });
             }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_field", 3)[2];
+            if (Guard(() =>
+            {
+                return "true";
+            }))
+            {
+                return Pass_erl_syntax.Run_unfold_binary_field_types_2(tuple4[4], tuple4[1]);
+            }
+            throw Failure("if_clause");
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_field", 3)[2];
     }
 
     // erl_syntax:size_qualifier/2
     internal static object Run_size_qualifier_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "size_qualifier", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("size_qualifier", temp2);
+        object temp2 = new object[] { "size_qualifier", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("size_qualifier", temp2);
     }
 
     // erl_syntax:size_qualifier_body/1
     internal static object Run_size_qualifier_body_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "size_qualifier", 3)[1];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "size_qualifier", 3)[1];
     }
 
     // erl_syntax:size_qualifier_argument/1
     internal static object Run_size_qualifier_argument_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "size_qualifier", 3)[2];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "size_qualifier", 3)[2];
     }
 
     // erl_syntax:revert_error_marker/1
     internal static object Run_revert_error_marker_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_error_marker_info_1(arg0);
-            return new object[] { "error", temp2 };
+        object temp2 = Pass_erl_syntax.Run_error_marker_info_1(arg0);
+
+        return new object[] { "error", temp2 };
     }
 
     // erl_syntax:error_marker_info/1
     internal static object Run_error_marker_info_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "error")
-            {
-                return tuple4[1];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "error")
+        {
+            return tuple4[1];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:revert_warning_marker/1
     internal static object Run_revert_warning_marker_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_warning_marker_info_1(arg0);
-            return new object[] { "warning", temp2 };
+        object temp2 = Pass_erl_syntax.Run_warning_marker_info_1(arg0);
+
+        return new object[] { "warning", temp2 };
     }
 
     // erl_syntax:warning_marker_info/1
     internal static object Run_warning_marker_info_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "warning")
-            {
-                return tuple4[1];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "warning")
+        {
+            return tuple4[1];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:revert_eof_marker/1
     internal static object Run_revert_eof_marker_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            return new object[] { "eof", temp2 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+
+        return new object[] { "eof", temp2 };
     }
 
     // erl_syntax:attribute/1
     internal static object Run_attribute_1(object arg0)
     {
-            return Pass_erl_syntax.Run_attribute_2(arg0, "none");
+        return Pass_erl_syntax.Run_attribute_2(arg0, "none");
     }
 
     // erl_syntax:attribute/2
     internal static object Run_attribute_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "attribute", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("attribute", temp2);
+        object temp2 = new object[] { "attribute", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("attribute", temp2);
     }
 
     // erl_syntax:revert_attribute/1
     internal static object Run_revert_attribute_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_attribute_name_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_attribute_arguments_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_type_1(temp2);
-            if (temp5 is "atom")
-            {
-                object temp7 = Pass_erl_syntax.Run_atom_value_1(temp2);
-                return Pass_erl_syntax.Run_revert_attribute_1_4(temp7, temp3, temp4, arg0);
-            }
-                return arg0;
+        object temp2 = Pass_erl_syntax.Run_attribute_name_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_attribute_arguments_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_type_1(temp2);
+        if (temp5 is "atom")
+        {
+            object temp7 = Pass_erl_syntax.Run_atom_value_1(temp2);
+
+            return Pass_erl_syntax.Run_revert_attribute_1_4(
+                temp7,
+                temp3,
+                temp4,
+                arg0
+            );
+        }
+
+        return arg0;
     }
 
     // erl_syntax:revert_attribute_1/4
-    internal static object Run_revert_attribute_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_revert_attribute_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is "module" && arg1 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
@@ -1775,6 +1885,7 @@ internal static partial class Pass_erl_syntax
             if (temp14 is object[] { Length: 2 } tuple16 && tuple16[0] is "ok")
             {
                 object temp17 = new object[] { tuple16[1], temp13 };
+
                 return new object[] { "attribute", arg2, "module", temp17 };
             }
             if (temp14 is "error")
@@ -1794,6 +1905,7 @@ internal static partial class Pass_erl_syntax
                     object temp23 = Pass_erl_syntax.Run_list_elements_1(cons18.Head);
                     object temp24 = Pass_erl_syntax.Run_fold_function_names_1(temp23);
                     _ = temp24;
+
                     return new object[] { "attribute", arg2, "export", temp24 };
                 }
                 if (temp21 is "false")
@@ -1836,6 +1948,7 @@ internal static partial class Pass_erl_syntax
                         object temp39 = Pass_erl_syntax.Run_fold_function_names_1(temp38);
                         _ = temp39;
                         object temp40 = new object[] { tuple33[1], temp39 };
+
                         return new object[] { "attribute", arg2, "import", temp40 };
                     }
                     if (temp36 is "false")
@@ -1867,11 +1980,14 @@ internal static partial class Pass_erl_syntax
                     object temp47 = Pass_erl_syntax.Run_concrete_1(cons41.Head);
                     object temp48 = Pass_erl_syntax.Run_concrete_1(cons42.Head);
                     object temp49 = new object[] { temp47, temp48 };
+
                     return new object[] { "attribute", arg2, "file", temp49 };
                 }
-                    return arg3;
-            }
+
                 return arg3;
+            }
+
+            return arg3;
         }
         if (arg0 is "record" && arg1 is Link cons50 && cons50.Tail is Link cons51 && ReferenceEquals(cons51.Tail, Empty))
         {
@@ -1886,11 +2002,14 @@ internal static partial class Pass_erl_syntax
                     _ = temp57;
                     object temp58 = Pass_erl_syntax.Run_concrete_1(cons50.Head);
                     object temp59 = new object[] { temp58, temp57 };
+
                     return new object[] { "attribute", arg2, "record", temp59 };
                 }
-                    return arg3;
-            }
+
                 return arg3;
+            }
+
+            return arg3;
         }
         if (arg0 is "native_record" && arg1 is Link cons60 && cons60.Tail is Link cons61 && ReferenceEquals(cons61.Tail, Empty))
         {
@@ -1902,9 +2021,11 @@ internal static partial class Pass_erl_syntax
                 _ = temp65;
                 object temp66 = Pass_erl_syntax.Run_concrete_1(cons60.Head);
                 object temp67 = new object[] { temp66, temp65 };
+
                 return new object[] { "attribute", arg2, "native_record", temp67 };
             }
-                return arg3;
+
+            return arg3;
         }
         if (arg0 is "import_record" && arg1 is Link cons68 && cons68.Tail is Link cons69 && ReferenceEquals(cons69.Tail, Empty))
         {
@@ -1926,6 +2047,7 @@ internal static partial class Pass_erl_syntax
                         object temp80 = From(items77);
                         _ = temp80;
                         object temp81 = new object[] { tuple72[1], temp80 };
+
                         return new object[] { "attribute", arg2, "import_record", temp81 };
                     }
                     if (temp75 is "false")
@@ -1949,336 +2071,364 @@ internal static partial class Pass_erl_syntax
         if (arg1 is Link cons82 && ReferenceEquals(cons82.Tail, Empty))
         {
             object temp83 = Pass_erl_syntax.Run_concrete_1(cons82.Head);
+
             return new object[] { "attribute", arg2, arg0, temp83 };
         }
-            return arg3;
+
+        return arg3;
     }
 
     // erl_syntax:revert_module_name/1
     internal static object Run_revert_module_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg0);
-            if (temp2 is "atom")
-            {
-                object temp4 = Pass_erl_syntax.Run_concrete_1(arg0);
-                return new object[] { "ok", temp4 };
-            }
-                return "error";
+        object temp2 = Pass_erl_syntax.Run_type_1(arg0);
+        if (temp2 is "atom")
+        {
+            object temp4 = Pass_erl_syntax.Run_concrete_1(arg0);
+
+            return new object[] { "ok", temp4 };
+        }
+
+        return "error";
     }
 
     // erl_syntax:attribute_name/1
     internal static object Run_attribute_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute")
-            {
-                object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "attribute", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute")
+        {
+            object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "attribute", 3)[1];
     }
 
     // erl_syntax:attribute_arguments/1
     internal static object Run_attribute_arguments_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute")
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute")
+        {
+            object temp5 = tuple4[2];
+            if (temp5 is "module")
             {
-                object temp5 = tuple4[2];
-                if (temp5 is "module")
+                object temp7 = tuple4[3];
+                object result8;
+                object merged_M0_11;
+                if (temp7 is object[] { Length: 2 } tuple9)
                 {
-                    object temp7 = tuple4[3];
-                    object result8;
-                    object merged_M0_11;
-                    if (temp7 is object[] { Length: 2 } tuple9)
-                    {
-                        object temp10 = Pass_erl_syntax.Run_unfold_variable_names_2(tuple9[1], tuple4[1]);
-                        result8 = new object[] { tuple9[0], temp10 };
-                        merged_M0_11 = tuple9[0];
-                    }
-                    else
-                    {
-                        result8 = new object[] { temp7, "none" };
-                        merged_M0_11 = temp7;
-                    }
-                    object temp12 = result8;
-                    if (!(temp12 is object[] { Length: 2 } tuple13))
-                    {
-                        throw Failure("badmatch", temp12);
-                    }
-                    _ = temp12;
-                    object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[0]);
-                    _ = temp14;
-                    object temp15 = Pass_erl_syntax.Run_set_pos_2(temp14, tuple4[1]);
-                    _ = temp15;
-                    if (Guard(() =>
-                    {
-                        return Binary("==", tuple13[1], "none");
-                    }))
-                    {
-                        return new Link(temp15, Empty);
-                    }
-                    if (Guard(() =>
-                    {
-                        return "true";
-                    }))
-                    {
-                        object temp17 = Pass_erl_syntax.Run_list_1(tuple13[1]);
-                        object temp18 = Pass_erl_syntax.Run_set_pos_2(temp17, tuple4[1]);
-                        return ListOn(Empty, new object[] { temp15, temp18 });
-                    }
-                    throw Failure("if_clause");
+                    object temp10 = Pass_erl_syntax.Run_unfold_variable_names_2(tuple9[1], tuple4[1]);
+                    result8 = new object[] { tuple9[0], temp10 };
+                    merged_M0_11 = tuple9[0];
                 }
-                if (temp5 is "export")
+                else
                 {
-                    object temp19 = Pass_erl_syntax.Run_unfold_function_names_2(tuple4[3], tuple4[1]);
-                    object temp20 = Pass_erl_syntax.Run_list_1(temp19);
-                    object temp21 = Pass_erl_syntax.Run_set_pos_2(temp20, tuple4[1]);
-                    return new Link(temp21, Empty);
+                    result8 = new object[] { temp7, "none" };
+                    merged_M0_11 = temp7;
                 }
-                if (temp5 is "import")
+                object temp12 = result8;
+                if (!(temp12 is object[] { Length: 2 } tuple13))
                 {
-                    object temp22 = tuple4[3];
-                    if (!(temp22 is object[] { Length: 2 } tuple23))
-                    {
-                        throw Failure("badmatch", temp22);
-                    }
-                    _ = temp22;
-                    object temp24 = Pass_erl_syntax.Run_atom_1(tuple23[0]);
-                    object temp25 = Pass_erl_syntax.Run_set_pos_2(temp24, tuple4[1]);
-                    object temp26 = Pass_erl_syntax.Run_unfold_function_names_2(tuple23[1], tuple4[1]);
-                    object temp27 = Pass_erl_syntax.Run_list_1(temp26);
-                    object temp28 = Pass_erl_syntax.Run_set_pos_2(temp27, tuple4[1]);
-                    return ListOn(Empty, new object[] { temp25, temp28 });
+                    throw Failure("badmatch", temp12);
                 }
-                if (temp5 is "import_record")
+                _ = temp12;
+                object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[0]);
+                _ = temp14;
+                object temp15 = Pass_erl_syntax.Run_set_pos_2(temp14, tuple4[1]);
+                _ = temp15;
+                if (Guard(() =>
                 {
-                    object temp29 = tuple4[3];
-                    if (!(temp29 is object[] { Length: 2 } tuple30))
-                    {
-                        throw Failure("badmatch", temp29);
-                    }
-                    _ = temp29;
-                    var items31 = new List<object>();
-                    object temp32 = tuple30[1];
-                    foreach (object item33 in Each(temp32))
-                    {
-                        object temp34 = Pass_erl_syntax.Run_atom_1(item33);
-                        items31.Add(Pass_erl_syntax.Run_set_pos_2(temp34, tuple4[1]));
-                    }
-                    object temp35 = From(items31);
-                    _ = temp35;
-                    object temp36 = Pass_erl_syntax.Run_atom_1(tuple30[0]);
-                    object temp37 = Pass_erl_syntax.Run_set_pos_2(temp36, tuple4[1]);
-                    object temp38 = Pass_erl_syntax.Run_list_1(temp35);
-                    object temp39 = Pass_erl_syntax.Run_set_pos_2(temp38, tuple4[1]);
-                    return ListOn(Empty, new object[] { temp37, temp39 });
-                }
-                if (temp5 is "file")
+                    return Binary("==", tuple13[1], "none");
+                }))
                 {
-                    object temp40 = tuple4[3];
-                    if (!(temp40 is object[] { Length: 2 } tuple41))
-                    {
-                        throw Failure("badmatch", temp40);
-                    }
-                    _ = temp40;
-                    object temp42 = Pass_erl_syntax.Run_string_1(tuple41[0]);
-                    object temp43 = Pass_erl_syntax.Run_set_pos_2(temp42, tuple4[1]);
-                    object temp44 = Pass_erl_syntax.Run_integer_1(tuple41[1]);
-                    object temp45 = Pass_erl_syntax.Run_set_pos_2(temp44, tuple4[1]);
-                    return ListOn(Empty, new object[] { temp43, temp45 });
+                    return new Link(temp15, Empty);
                 }
-                if (temp5 is "record")
+                if (Guard(() =>
                 {
-                    object temp46 = tuple4[3];
-                    if (!(temp46 is object[] { Length: 2 } tuple47))
-                    {
-                        throw Failure("badmatch", temp46);
-                    }
-                    _ = temp46;
-                    object temp48 = Pass_erl_syntax.Run_atom_1(tuple47[0]);
-                    object temp49 = Pass_erl_syntax.Run_set_pos_2(temp48, tuple4[1]);
-                    object temp50 = Pass_erl_syntax.Run_unfold_record_fields_1(tuple47[1]);
-                    object temp51 = Pass_erl_syntax.Run_tuple_1(temp50);
-                    object temp52 = Pass_erl_syntax.Run_set_pos_2(temp51, tuple4[1]);
-                    return ListOn(Empty, new object[] { temp49, temp52 });
-                }
-                if (temp5 is "native_record")
+                    return "true";
+                }))
                 {
-                    object temp53 = tuple4[3];
-                    if (!(temp53 is object[] { Length: 2 } tuple54))
-                    {
-                        throw Failure("badmatch", temp53);
-                    }
-                    _ = temp53;
-                    object temp55 = Pass_erl_syntax.Run_atom_1(tuple54[0]);
-                    object temp56 = Pass_erl_syntax.Run_set_pos_2(temp55, tuple4[1]);
-                    object temp57 = Pass_erl_syntax.Run_unfold_record_fields_1(tuple54[1]);
-                    object temp58 = Pass_erl_syntax.Run_tuple_1(temp57);
-                    object temp59 = Pass_erl_syntax.Run_set_pos_2(temp58, tuple4[1]);
-                    return ListOn(Empty, new object[] { temp56, temp59 });
+                    object temp17 = Pass_erl_syntax.Run_list_1(tuple13[1]);
+                    object temp18 = Pass_erl_syntax.Run_set_pos_2(temp17, tuple4[1]);
+
+                    return ListOn(Empty, new object[] { temp15, temp18 });
                 }
-                    object temp60 = Pass_erl_syntax.Run_abstract_1(tuple4[3]);
-                    object temp61 = Pass_erl_syntax.Run_set_pos_2(temp60, tuple4[1]);
-                    return new Link(temp61, Empty);
+                throw Failure("if_clause");
             }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "attribute", 3)[2];
+            if (temp5 is "export")
+            {
+                object temp19 = Pass_erl_syntax.Run_unfold_function_names_2(tuple4[3], tuple4[1]);
+                object temp20 = Pass_erl_syntax.Run_list_1(temp19);
+                object temp21 = Pass_erl_syntax.Run_set_pos_2(temp20, tuple4[1]);
+
+                return new Link(temp21, Empty);
+            }
+            if (temp5 is "import")
+            {
+                object temp22 = tuple4[3];
+                if (!(temp22 is object[] { Length: 2 } tuple23))
+                {
+                    throw Failure("badmatch", temp22);
+                }
+                _ = temp22;
+                object temp24 = Pass_erl_syntax.Run_atom_1(tuple23[0]);
+                object temp25 = Pass_erl_syntax.Run_set_pos_2(temp24, tuple4[1]);
+                object temp26 = Pass_erl_syntax.Run_unfold_function_names_2(tuple23[1], tuple4[1]);
+                object temp27 = Pass_erl_syntax.Run_list_1(temp26);
+                object temp28 = Pass_erl_syntax.Run_set_pos_2(temp27, tuple4[1]);
+
+                return ListOn(Empty, new object[] { temp25, temp28 });
+            }
+            if (temp5 is "import_record")
+            {
+                object temp29 = tuple4[3];
+                if (!(temp29 is object[] { Length: 2 } tuple30))
+                {
+                    throw Failure("badmatch", temp29);
+                }
+                _ = temp29;
+                var items31 = new List<object>();
+                object temp32 = tuple30[1];
+                foreach (object item33 in Each(temp32))
+                {
+                    object temp34 = Pass_erl_syntax.Run_atom_1(item33);
+                    items31.Add(Pass_erl_syntax.Run_set_pos_2(temp34, tuple4[1]));
+                }
+                object temp35 = From(items31);
+                _ = temp35;
+                object temp36 = Pass_erl_syntax.Run_atom_1(tuple30[0]);
+                object temp37 = Pass_erl_syntax.Run_set_pos_2(temp36, tuple4[1]);
+                object temp38 = Pass_erl_syntax.Run_list_1(temp35);
+                object temp39 = Pass_erl_syntax.Run_set_pos_2(temp38, tuple4[1]);
+
+                return ListOn(Empty, new object[] { temp37, temp39 });
+            }
+            if (temp5 is "file")
+            {
+                object temp40 = tuple4[3];
+                if (!(temp40 is object[] { Length: 2 } tuple41))
+                {
+                    throw Failure("badmatch", temp40);
+                }
+                _ = temp40;
+                object temp42 = Pass_erl_syntax.Run_string_1(tuple41[0]);
+                object temp43 = Pass_erl_syntax.Run_set_pos_2(temp42, tuple4[1]);
+                object temp44 = Pass_erl_syntax.Run_integer_1(tuple41[1]);
+                object temp45 = Pass_erl_syntax.Run_set_pos_2(temp44, tuple4[1]);
+
+                return ListOn(Empty, new object[] { temp43, temp45 });
+            }
+            if (temp5 is "record")
+            {
+                object temp46 = tuple4[3];
+                if (!(temp46 is object[] { Length: 2 } tuple47))
+                {
+                    throw Failure("badmatch", temp46);
+                }
+                _ = temp46;
+                object temp48 = Pass_erl_syntax.Run_atom_1(tuple47[0]);
+                object temp49 = Pass_erl_syntax.Run_set_pos_2(temp48, tuple4[1]);
+                object temp50 = Pass_erl_syntax.Run_unfold_record_fields_1(tuple47[1]);
+                object temp51 = Pass_erl_syntax.Run_tuple_1(temp50);
+                object temp52 = Pass_erl_syntax.Run_set_pos_2(temp51, tuple4[1]);
+
+                return ListOn(Empty, new object[] { temp49, temp52 });
+            }
+            if (temp5 is "native_record")
+            {
+                object temp53 = tuple4[3];
+                if (!(temp53 is object[] { Length: 2 } tuple54))
+                {
+                    throw Failure("badmatch", temp53);
+                }
+                _ = temp53;
+                object temp55 = Pass_erl_syntax.Run_atom_1(tuple54[0]);
+                object temp56 = Pass_erl_syntax.Run_set_pos_2(temp55, tuple4[1]);
+                object temp57 = Pass_erl_syntax.Run_unfold_record_fields_1(tuple54[1]);
+                object temp58 = Pass_erl_syntax.Run_tuple_1(temp57);
+                object temp59 = Pass_erl_syntax.Run_set_pos_2(temp58, tuple4[1]);
+
+                return ListOn(Empty, new object[] { temp56, temp59 });
+            }
+            object temp60 = Pass_erl_syntax.Run_abstract_1(tuple4[3]);
+            object temp61 = Pass_erl_syntax.Run_set_pos_2(temp60, tuple4[1]);
+
+            return new Link(temp61, Empty);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "attribute", 3)[2];
     }
 
     // erl_syntax:arity_qualifier/2
     internal static object Run_arity_qualifier_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "arity_qualifier", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("arity_qualifier", temp2);
+        object temp2 = new object[] { "arity_qualifier", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("arity_qualifier", temp2);
     }
 
     // erl_syntax:arity_qualifier_body/1
     internal static object Run_arity_qualifier_body_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "arity_qualifier", 3)[1];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "arity_qualifier", 3)[1];
     }
 
     // erl_syntax:arity_qualifier_argument/1
     internal static object Run_arity_qualifier_argument_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "arity_qualifier", 3)[2];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "arity_qualifier", 3)[2];
     }
 
     // erl_syntax:module_qualifier/2
     internal static object Run_module_qualifier_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "module_qualifier", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("module_qualifier", temp2);
+        object temp2 = new object[] { "module_qualifier", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("module_qualifier", temp2);
     }
 
     // erl_syntax:revert_module_qualifier/1
     internal static object Run_revert_module_qualifier_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_module_qualifier_argument_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_module_qualifier_body_1(arg0);
-            _ = temp4;
-            return new object[] { "remote", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_module_qualifier_argument_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_module_qualifier_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "remote", temp2, temp3, temp4 };
     }
 
     // erl_syntax:module_qualifier_argument/1
     internal static object Run_module_qualifier_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "remote")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "module_qualifier", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "remote")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "module_qualifier", 3)[1];
     }
 
     // erl_syntax:module_qualifier_body/1
     internal static object Run_module_qualifier_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "remote")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "module_qualifier", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "remote")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "module_qualifier", 3)[2];
     }
 
     // erl_syntax:function/2
     internal static object Run_function_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "func", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("function", temp2);
+        object temp2 = new object[] { "func", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("function", temp2);
     }
 
     // erl_syntax:revert_function/1
     internal static object Run_revert_function_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_function_name_1(arg0);
-            _ = temp2;
-            var items3 = new List<object>();
-            object temp4 = Pass_erl_syntax.Run_function_clauses_1(arg0);
-            foreach (object item5 in Each(temp4))
-            {
-                items3.Add(Pass_erl_syntax.Run_revert_clause_1(item5));
-            }
-            object temp6 = From(items3);
-            _ = temp6;
-            object temp7 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp7;
-            object temp8 = Pass_erl_syntax.Run_type_1(temp2);
-            if (temp8 is "atom")
-            {
-                object temp10 = Pass_erl_syntax.Run_function_arity_1(arg0);
-                _ = temp10;
-                object temp11 = Pass_erl_syntax.Run_concrete_1(temp2);
-                return new object[] { "function", temp7, temp11, temp10, temp6 };
-            }
-                return arg0;
+        object temp2 = Pass_erl_syntax.Run_function_name_1(arg0);
+        _ = temp2;
+        var items3 = new List<object>();
+        object temp4 = Pass_erl_syntax.Run_function_clauses_1(arg0);
+        foreach (object item5 in Each(temp4))
+        {
+            items3.Add(Pass_erl_syntax.Run_revert_clause_1(item5));
+        }
+        object temp6 = From(items3);
+        _ = temp6;
+        object temp7 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp7;
+        object temp8 = Pass_erl_syntax.Run_type_1(temp2);
+        if (temp8 is "atom")
+        {
+            object temp10 = Pass_erl_syntax.Run_function_arity_1(arg0);
+            _ = temp10;
+            object temp11 = Pass_erl_syntax.Run_concrete_1(temp2);
+
+            return new object[] { "function", temp7, temp11, temp10, temp6 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:function_name/1
     internal static object Run_function_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "function")
-            {
-                object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "func", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "function")
+        {
+            object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "func", 3)[1];
     }
 
     // erl_syntax:function_clauses/1
     internal static object Run_function_clauses_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "function")
-            {
-                return tuple4[4];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "func", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "function")
+        {
+            return tuple4[4];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "func", 3)[2];
     }
 
     // erl_syntax:function_arity/1
     internal static object Run_function_arity_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_function_clauses_1(arg0);
-            object temp3 = Builtin("erlang", "hd", new object[] { temp2 });
-            object temp4 = Pass_erl_syntax.Run_clause_patterns_1(temp3);
-            return Builtin("erlang", "length", new object[] { temp4 });
+        object temp2 = Pass_erl_syntax.Run_function_clauses_1(arg0);
+        object temp3 = Builtin("erlang", "hd", new object[] { temp2 });
+        object temp4 = Pass_erl_syntax.Run_clause_patterns_1(temp3);
+
+        return Builtin("erlang", "length", new object[] { temp4 });
     }
 
     // erl_syntax:clause/3
     internal static object Run_clause_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg1;
-            object result3;
-            if (ReferenceEquals(temp2, Empty))
-            {
-                result3 = "none";
-            }
-            else if (temp2 is Link cons4 && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { cons4.Head });
-            }))
-            {
-                object temp5 = Pass_erl_syntax.Run_conjunction_list_1(arg1);
-                result3 = Pass_erl_syntax.Run_disjunction_1(temp5);
-            }
-            else if (temp2 is Link cons6)
-            {
-                result3 = Pass_erl_syntax.Run_conjunction_1(arg1);
-            }
-            else
-            {
-                result3 = arg1;
-            }
-            object temp7 = result3;
-            _ = temp7;
-            object temp8 = new object[] { "clause", arg0, temp7, arg2 };
-            return Pass_erl_syntax.Run_tree_2("clause", temp8);
+        object temp2 = arg1;
+        object result3;
+        if (ReferenceEquals(temp2, Empty))
+        {
+            result3 = "none";
+        }
+        else if (temp2 is Link cons4 && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { cons4.Head });
+        }))
+        {
+            object temp5 = Pass_erl_syntax.Run_conjunction_list_1(arg1);
+            result3 = Pass_erl_syntax.Run_disjunction_1(temp5);
+        }
+        else if (temp2 is Link cons6)
+        {
+            result3 = Pass_erl_syntax.Run_conjunction_1(arg1);
+        }
+        else
+        {
+            result3 = arg1;
+        }
+        object temp7 = result3;
+        _ = temp7;
+        object temp8 = new object[] { "clause", arg0, temp7, arg2 };
+
+        return Pass_erl_syntax.Run_tree_2("clause", temp8);
     }
 
     // erl_syntax:conjunction_list/1
@@ -2292,11 +2442,12 @@ internal static partial class Pass_erl_syntax
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_erl_syntax.Run_conjunction_1(cons2.Head);
+
             return TransferCons(temp3, () => Pass_erl_syntax.Step_Run_conjunction_list_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("erl_syntax", "conjunction_list", new object[] { arg0 });
     }
@@ -2304,68 +2455,71 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:revert_clause/1
     internal static object Run_revert_clause_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_clause_guard_1(arg0);
-            object result4;
-            if (temp3 is "none")
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_clause_guard_1(arg0);
+        object result4;
+        if (temp3 is "none")
+        {
+            result4 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            object temp5 = Pass_erl_syntax.Run_type_1(temp3);
+            object result6;
+            if (temp5 is "disjunction")
             {
-                result4 = ListOn(Empty, new object[] {  });
+                result6 = Pass_erl_syntax.Run_revert_clause_disjunction_1(temp3);
+            }
+            else if (temp5 is "conjunction")
+            {
+                object temp7 = Pass_erl_syntax.Run_conjunction_body_1(temp3);
+                result6 = new Link(temp7, Empty);
             }
             else
             {
-                object temp5 = Pass_erl_syntax.Run_type_1(temp3);
-                object result6;
-                if (temp5 is "disjunction")
-                {
-                    result6 = Pass_erl_syntax.Run_revert_clause_disjunction_1(temp3);
-                }
-                else if (temp5 is "conjunction")
-                {
-                    object temp7 = Pass_erl_syntax.Run_conjunction_body_1(temp3);
-                    result6 = new Link(temp7, Empty);
-                }
-                else
-                {
-                    object temp8 = new Link(temp3, Empty);
-                    result6 = new Link(temp8, Empty);
-                }
-                result4 = result6;
+                object temp8 = new Link(temp3, Empty);
+                result6 = new Link(temp8, Empty);
             }
-            object temp9 = result4;
-            _ = temp9;
-            object temp10 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
-            object temp11 = Pass_erl_syntax.Run_clause_body_1(arg0);
-            return new object[] { "clause", temp2, temp10, temp9, temp11 };
+            result4 = result6;
+        }
+        object temp9 = result4;
+        _ = temp9;
+        object temp10 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
+        object temp11 = Pass_erl_syntax.Run_clause_body_1(arg0);
+
+        return new object[] { "clause", temp2, temp10, temp9, temp11 };
     }
 
     // erl_syntax:revert_clause_disjunction/1
     internal static object Run_revert_clause_disjunction_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = Pass_erl_syntax.Run_disjunction_body_1(arg0);
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = Pass_erl_syntax.Run_disjunction_body_1(arg0);
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_erl_syntax.Run_type_1(item4);
+            object result6;
+            if (temp5 is "conjunction")
             {
-                object temp5 = Pass_erl_syntax.Run_type_1(item4);
-                object result6;
-                if (temp5 is "conjunction")
-                {
-                    result6 = Pass_erl_syntax.Run_conjunction_body_1(item4);
-                }
-                else
-                {
-                    result6 = new Link(item4, Empty);
-                }
-                items2.Add(result6);
+                result6 = Pass_erl_syntax.Run_conjunction_body_1(item4);
             }
-            return From(items2);
+            else
+            {
+                result6 = new Link(item4, Empty);
+            }
+            items2.Add(result6);
+        }
+
+        return From(items2);
     }
 
     // erl_syntax:revert_try_clause/1
     internal static object Run_revert_try_clause_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_revert_clause_1(arg0);
-            return Pass_erl_syntax.Run_fold_try_clause_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_revert_clause_1(arg0);
+
+        return Pass_erl_syntax.Run_fold_try_clause_1(temp2);
     }
 
     // erl_syntax:fold_try_clause/1
@@ -2393,6 +2547,7 @@ internal static partial class Pass_erl_syntax
             object temp13 = result5;
             _ = temp13;
             object temp14 = new Link(temp13, Empty);
+
             return new object[] { "clause", tuple2[1], temp14, tuple2[3], tuple2[4] };
         }
         throw NoClause("erl_syntax", "fold_try_clause", new object[] { arg0 });
@@ -2401,13 +2556,14 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:unfold_try_clauses/1
     internal static object Run_unfold_try_clauses_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_erl_syntax.Run_unfold_try_clause_1(item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_erl_syntax.Run_unfold_try_clause_1(item4));
+        }
+
+        return From(items2);
     }
 
     // erl_syntax:unfold_try_clause/1
@@ -2416,12 +2572,14 @@ internal static partial class Pass_erl_syntax
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "clause" && tuple2[2] is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4 && tuple4[0] is "tuple" && tuple4[2] is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "atom" && tuple6[2] is "throw" && cons5.Tail is Link cons7 && cons7.Tail is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "var" && tuple9[2] is "_" && ReferenceEquals(cons8.Tail, Empty) && ReferenceEquals(cons3.Tail, Empty))
         {
             object temp10 = new Link(cons7.Head, Empty);
+
             return new object[] { "clause", tuple2[1], temp10, tuple2[3], tuple2[4] };
         }
         if (arg0 is object[] { Length: 5 } tuple11 && tuple11[0] is "clause" && tuple11[2] is Link cons12 && cons12.Head is object[] { Length: 3 } tuple13 && tuple13[0] is "tuple" && tuple13[2] is Link cons14 && cons14.Tail is Link cons15 && cons15.Tail is Link cons16 && ReferenceEquals(cons16.Tail, Empty) && ReferenceEquals(cons12.Tail, Empty))
         {
             object temp17 = Pass_erl_syntax.Run_class_qualifier_3(cons14.Head, cons15.Head, cons16.Head);
             object temp18 = new Link(temp17, Empty);
+
             return new object[] { "clause", tuple11[1], temp18, tuple11[3], tuple11[4] };
         }
         throw NoClause("erl_syntax", "unfold_try_clause", new object[] { arg0 });
@@ -2430,184 +2588,198 @@ internal static partial class Pass_erl_syntax
     // erl_syntax:clause_patterns/1
     internal static object Run_clause_patterns_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[1];
     }
 
     // erl_syntax:clause_guard/1
     internal static object Run_clause_guard_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
+        {
+            object temp5 = tuple4[3];
+            if (ReferenceEquals(temp5, Empty))
             {
-                object temp5 = tuple4[3];
-                if (ReferenceEquals(temp5, Empty))
-                {
-                    return "none";
-                }
-                if (temp5 is Link cons7 && Guard(() =>
-                {
-                    return Builtin("erlang", "is_list", new object[] { cons7.Head });
-                }))
-                {
-                    object temp8 = Pass_erl_syntax.Run_conjunction_list_1(tuple4[3]);
-                    return Pass_erl_syntax.Run_disjunction_1(temp8);
-                }
-                if (temp5 is Link cons9)
-                {
-                    return Pass_erl_syntax.Run_conjunction_1(tuple4[3]);
-                }
-                throw Failure("case_clause", temp5);
+                return "none";
             }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[2];
+            if (temp5 is Link cons7 && Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { cons7.Head });
+            }))
+            {
+                object temp8 = Pass_erl_syntax.Run_conjunction_list_1(tuple4[3]);
+
+                return Pass_erl_syntax.Run_disjunction_1(temp8);
+            }
+            if (temp5 is Link cons9)
+            {
+                return Pass_erl_syntax.Run_conjunction_1(tuple4[3]);
+            }
+            throw Failure("case_clause", temp5);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[2];
     }
 
     // erl_syntax:clause_body/1
     internal static object Run_clause_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
-            {
-                return tuple4[4];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[3];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "clause")
+        {
+            return tuple4[4];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "clause", 4)[3];
     }
 
     // erl_syntax:disjunction/1
     internal static object Run_disjunction_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("disjunction", arg0);
+        return Pass_erl_syntax.Run_tree_2("disjunction", arg0);
     }
 
     // erl_syntax:disjunction_body/1
     internal static object Run_disjunction_body_1(object arg0)
     {
-            return Pass_erl_syntax.Run_data_1(arg0);
+        return Pass_erl_syntax.Run_data_1(arg0);
     }
 
     // erl_syntax:conjunction/1
     internal static object Run_conjunction_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("conjunction", arg0);
+        return Pass_erl_syntax.Run_tree_2("conjunction", arg0);
     }
 
     // erl_syntax:conjunction_body/1
     internal static object Run_conjunction_body_1(object arg0)
     {
-            return Pass_erl_syntax.Run_data_1(arg0);
+        return Pass_erl_syntax.Run_data_1(arg0);
     }
 
     // erl_syntax:catch_expr/1
     internal static object Run_catch_expr_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("catch_expr", arg0);
+        return Pass_erl_syntax.Run_tree_2("catch_expr", arg0);
     }
 
     // erl_syntax:revert_catch_expr/1
     internal static object Run_revert_catch_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_catch_expr_body_1(arg0);
-            _ = temp3;
-            return new object[] { "catch", temp2, temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_catch_expr_body_1(arg0);
+        _ = temp3;
+
+        return new object[] { "catch", temp2, temp3 };
     }
 
     // erl_syntax:catch_expr_body/1
     internal static object Run_catch_expr_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "catch")
-            {
-                return tuple4[2];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "catch")
+        {
+            return tuple4[2];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:match_expr/2
     internal static object Run_match_expr_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "match_expr", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("match_expr", temp2);
+        object temp2 = new object[] { "match_expr", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("match_expr", temp2);
     }
 
     // erl_syntax:revert_match_expr/1
     internal static object Run_revert_match_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_match_expr_pattern_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_match_expr_body_1(arg0);
-            _ = temp4;
-            return new object[] { "match", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_match_expr_pattern_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_match_expr_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "match", temp2, temp3, temp4 };
     }
 
     // erl_syntax:match_expr_pattern/1
     internal static object Run_match_expr_pattern_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "match")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "match_expr", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "match")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "match_expr", 3)[1];
     }
 
     // erl_syntax:match_expr_body/1
     internal static object Run_match_expr_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "match")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "match_expr", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "match")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "match_expr", 3)[2];
     }
 
     // erl_syntax:maybe_match_expr/2
     internal static object Run_maybe_match_expr_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "maybe_match_expr", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("maybe_match_expr", temp2);
+        object temp2 = new object[] { "maybe_match_expr", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("maybe_match_expr", temp2);
     }
 
     // erl_syntax:revert_maybe_match_expr/1
     internal static object Run_revert_maybe_match_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_maybe_match_expr_pattern_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_maybe_match_expr_body_1(arg0);
-            _ = temp4;
-            return new object[] { "maybe_match", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_maybe_match_expr_pattern_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_maybe_match_expr_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "maybe_match", temp2, temp3, temp4 };
     }
 
     // erl_syntax:maybe_match_expr_pattern/1
     internal static object Run_maybe_match_expr_pattern_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "maybe_match")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "maybe_match_expr", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "maybe_match")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "maybe_match_expr", 3)[1];
     }
 
     // erl_syntax:maybe_match_expr_body/1
     internal static object Run_maybe_match_expr_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "maybe_match")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "maybe_match_expr", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "maybe_match")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "maybe_match_expr", 3)[2];
     }
 
     // erl_syntax:operator/1
@@ -2620,448 +2792,496 @@ internal static partial class Pass_erl_syntax
         {
             return Pass_erl_syntax.Run_tree_2("operator", arg0);
         }
-            object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
-            return Pass_erl_syntax.Run_tree_2("operator", temp2);
+        object temp2 = Builtin("erlang", "list_to_atom", new object[] { arg0 });
+
+        return Pass_erl_syntax.Run_tree_2("operator", temp2);
     }
 
     // erl_syntax:operator_name/1
     internal static object Run_operator_name_1(object arg0)
     {
-            return Pass_erl_syntax.Run_data_1(arg0);
+        return Pass_erl_syntax.Run_data_1(arg0);
     }
 
     // erl_syntax:infix_expr/3
     internal static object Run_infix_expr_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = new object[] { "infix_expr", arg1, arg0, arg2 };
-            return Pass_erl_syntax.Run_tree_2("infix_expr", temp2);
+        object temp2 = new object[] { "infix_expr", arg1, arg0, arg2 };
+
+        return Pass_erl_syntax.Run_tree_2("infix_expr", temp2);
     }
 
     // erl_syntax:revert_infix_expr/1
     internal static object Run_revert_infix_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_infix_expr_operator_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_infix_expr_left_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_infix_expr_right_1(arg0);
-            _ = temp5;
-            object temp6 = Pass_erl_syntax.Run_type_1(temp3);
-            if (temp6 is "operator")
-            {
-                object temp8 = Pass_erl_syntax.Run_operator_name_1(temp3);
-                return new object[] { "op", temp2, temp8, temp4, temp5 };
-            }
-                return arg0;
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_infix_expr_operator_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_infix_expr_left_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_infix_expr_right_1(arg0);
+        _ = temp5;
+        object temp6 = Pass_erl_syntax.Run_type_1(temp3);
+        if (temp6 is "operator")
+        {
+            object temp8 = Pass_erl_syntax.Run_operator_name_1(temp3);
+
+            return new object[] { "op", temp2, temp8, temp4, temp5 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:infix_expr_left/1
     internal static object Run_infix_expr_left_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[2];
     }
 
     // erl_syntax:infix_expr_operator/1
     internal static object Run_infix_expr_operator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
-            {
-                object temp5 = Pass_erl_syntax.Run_operator_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
+        {
+            object temp5 = Pass_erl_syntax.Run_operator_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[1];
     }
 
     // erl_syntax:infix_expr_right/1
     internal static object Run_infix_expr_right_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
-            {
-                return tuple4[4];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[3];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "op")
+        {
+            return tuple4[4];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "infix_expr", 4)[3];
     }
 
     // erl_syntax:prefix_expr/2
     internal static object Run_prefix_expr_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "prefix_expr", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("prefix_expr", temp2);
+        object temp2 = new object[] { "prefix_expr", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("prefix_expr", temp2);
     }
 
     // erl_syntax:revert_prefix_expr/1
     internal static object Run_revert_prefix_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_prefix_expr_operator_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_prefix_expr_argument_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_type_1(temp3);
-            if (temp5 is "operator")
-            {
-                object temp7 = Pass_erl_syntax.Run_operator_name_1(temp3);
-                return new object[] { "op", temp2, temp7, temp4 };
-            }
-                return arg0;
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_prefix_expr_operator_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_prefix_expr_argument_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_type_1(temp3);
+        if (temp5 is "operator")
+        {
+            object temp7 = Pass_erl_syntax.Run_operator_name_1(temp3);
+
+            return new object[] { "op", temp2, temp7, temp4 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:prefix_expr_operator/1
     internal static object Run_prefix_expr_operator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "op")
-            {
-                object temp5 = Pass_erl_syntax.Run_operator_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "prefix_expr", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "op")
+        {
+            object temp5 = Pass_erl_syntax.Run_operator_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "prefix_expr", 3)[1];
     }
 
     // erl_syntax:prefix_expr_argument/1
     internal static object Run_prefix_expr_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "op")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "prefix_expr", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "op")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "prefix_expr", 3)[2];
     }
 
     // erl_syntax:record_field/1
     internal static object Run_record_field_1(object arg0)
     {
-            return Pass_erl_syntax.Run_record_field_2(arg0, "none");
+        return Pass_erl_syntax.Run_record_field_2(arg0, "none");
     }
 
     // erl_syntax:record_field/2
     internal static object Run_record_field_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "record_field", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("record_field", temp2);
+        object temp2 = new object[] { "record_field", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("record_field", temp2);
     }
 
     // erl_syntax:record_field_name/1
     internal static object Run_record_field_name_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "record_field", 3)[1];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "record_field", 3)[1];
     }
 
     // erl_syntax:record_field_value/1
     internal static object Run_record_field_value_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "record_field", 3)[2];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "record_field", 3)[2];
     }
 
     // erl_syntax:record_index_expr/2
     internal static object Run_record_index_expr_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "record_index_expr", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("record_index_expr", temp2);
+        object temp2 = new object[] { "record_index_expr", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("record_index_expr", temp2);
     }
 
     // erl_syntax:revert_record_index_expr/1
     internal static object Run_revert_record_index_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_record_index_expr_type_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_record_index_expr_field_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_type_1(temp3);
-            if (temp5 is "atom")
-            {
-                object temp7 = Pass_erl_syntax.Run_concrete_1(temp3);
-                return new object[] { "record_index", temp2, temp7, temp4 };
-            }
-                return arg0;
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_record_index_expr_type_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_record_index_expr_field_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_type_1(temp3);
+        if (temp5 is "atom")
+        {
+            object temp7 = Pass_erl_syntax.Run_concrete_1(temp3);
+
+            return new object[] { "record_index", temp2, temp7, temp4 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:record_index_expr_type/1
     internal static object Run_record_index_expr_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record_index")
-            {
-                object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_index_expr", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record_index")
+        {
+            object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_index_expr", 3)[1];
     }
 
     // erl_syntax:record_index_expr_field/1
     internal static object Run_record_index_expr_field_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record_index")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_index_expr", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record_index")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_index_expr", 3)[2];
     }
 
     // erl_syntax:record_access/3
     internal static object Run_record_access_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = new object[] { "record_access", arg0, arg1, arg2 };
-            return Pass_erl_syntax.Run_tree_2("record_access", temp2);
+        object temp2 = new object[] { "record_access", arg0, arg1, arg2 };
+
+        return Pass_erl_syntax.Run_tree_2("record_access", temp2);
     }
 
     // erl_syntax:revert_record_access/1
     internal static object Run_revert_record_access_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_record_access_argument_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_record_access_type_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_record_access_field_1(arg0);
-            _ = temp5;
-            object temp6 = Pass_erl_syntax.Run_type_1(temp4);
-            if (temp6 is "atom")
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_record_access_argument_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_record_access_type_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_record_access_field_1(arg0);
+        _ = temp5;
+        object temp6 = Pass_erl_syntax.Run_type_1(temp4);
+        if (temp6 is "atom")
+        {
+            object temp8 = Pass_erl_syntax.Run_concrete_1(temp4);
+            if (temp8 is "_")
             {
-                object temp8 = Pass_erl_syntax.Run_concrete_1(temp4);
-                if (temp8 is "_")
-                {
-                    object temp10 = ListOn(Empty, new object[] {  });
-                    return new object[] { "record_field", temp2, temp3, temp10, temp5 };
-                }
-                    return new object[] { "record_field", temp2, temp3, temp8, temp5 };
+                object temp10 = ListOn(Empty, new object[] { });
+
+                return new object[] { "record_field", temp2, temp3, temp10, temp5 };
             }
-            if (temp6 is "list")
+
+            return new object[] { "record_field", temp2, temp3, temp8, temp5 };
+        }
+        if (temp6 is "list")
+        {
+            object temp11 = Pass_erl_syntax.Run_list_elements_1(temp4);
+            if (!(temp11 is Link cons12 && cons12.Tail is Link cons13 && ReferenceEquals(cons13.Tail, Empty)))
             {
-                object temp11 = Pass_erl_syntax.Run_list_elements_1(temp4);
-                if (!(temp11 is Link cons12 && cons12.Tail is Link cons13 && ReferenceEquals(cons13.Tail, Empty)))
-                {
-                    throw Failure("badmatch", temp11);
-                }
-                _ = temp11;
-                object temp14 = Pass_erl_syntax.Run_concrete_1(cons12.Head);
-                object temp15 = Pass_erl_syntax.Run_concrete_1(cons13.Head);
-                object temp16 = new object[] { temp14, temp15 };
-                return new object[] { "record_field", temp2, temp3, temp16, temp5 };
+                throw Failure("badmatch", temp11);
             }
-                return arg0;
+            _ = temp11;
+            object temp14 = Pass_erl_syntax.Run_concrete_1(cons12.Head);
+            object temp15 = Pass_erl_syntax.Run_concrete_1(cons13.Head);
+            object temp16 = new object[] { temp14, temp15 };
+
+            return new object[] { "record_field", temp2, temp3, temp16, temp5 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:record_access_argument/1
     internal static object Run_record_access_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[1];
     }
 
     // erl_syntax:record_access_type/1
     internal static object Run_record_access_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field" && tuple4[3] is object[] { Length: 2 } tuple5)
-            {
-                object temp6 = Pass_erl_syntax.Run_atom_1(tuple5[0]);
-                object temp7 = Pass_erl_syntax.Run_set_pos_2(temp6, tuple4[1]);
-                object temp8 = Pass_erl_syntax.Run_atom_1(tuple5[1]);
-                object temp9 = Pass_erl_syntax.Run_set_pos_2(temp8, tuple4[1]);
-                object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
-                return Pass_erl_syntax.Run_list_1(temp10);
-            }
-            if (temp2 is object[] { Length: 5 } tuple11 && tuple11[0] is "record_field" && ReferenceEquals(tuple11[3], Empty))
-            {
-                object temp12 = Pass_erl_syntax.Run_atom_1("_");
-                return Pass_erl_syntax.Run_set_pos_2(temp12, tuple11[1]);
-            }
-            if (temp2 is object[] { Length: 5 } tuple13 && tuple13[0] is "record_field")
-            {
-                object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[3]);
-                return Pass_erl_syntax.Run_set_pos_2(temp14, tuple13[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field" && tuple4[3] is object[] { Length: 2 } tuple5)
+        {
+            object temp6 = Pass_erl_syntax.Run_atom_1(tuple5[0]);
+            object temp7 = Pass_erl_syntax.Run_set_pos_2(temp6, tuple4[1]);
+            object temp8 = Pass_erl_syntax.Run_atom_1(tuple5[1]);
+            object temp9 = Pass_erl_syntax.Run_set_pos_2(temp8, tuple4[1]);
+            object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
+
+            return Pass_erl_syntax.Run_list_1(temp10);
+        }
+        if (temp2 is object[] { Length: 5 } tuple11 && tuple11[0] is "record_field" && ReferenceEquals(tuple11[3], Empty))
+        {
+            object temp12 = Pass_erl_syntax.Run_atom_1("_");
+
+            return Pass_erl_syntax.Run_set_pos_2(temp12, tuple11[1]);
+        }
+        if (temp2 is object[] { Length: 5 } tuple13 && tuple13[0] is "record_field")
+        {
+            object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[3]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp14, tuple13[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[2];
     }
 
     // erl_syntax:record_access_field/1
     internal static object Run_record_access_field_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field")
-            {
-                return tuple4[4];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[3];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "record_field")
+        {
+            return tuple4[4];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_access", 4)[3];
     }
 
     // erl_syntax:record_expr/2
     internal static object Run_record_expr_2(object arg0, object arg1)
     {
-            return Pass_erl_syntax.Run_record_expr_3("none", arg0, arg1);
+        return Pass_erl_syntax.Run_record_expr_3("none", arg0, arg1);
     }
 
     // erl_syntax:record_expr/3
     internal static object Run_record_expr_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg1;
-            if (temp2 is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
-            {
-                object temp6 = Pass_erl_syntax.Run_list_1(arg1);
-                object temp7 = new object[] { "record_expr", arg0, temp6, arg2 };
-                return Pass_erl_syntax.Run_tree_2("record_expr", temp7);
-            }
-                object temp8 = new object[] { "record_expr", arg0, arg1, arg2 };
-                return Pass_erl_syntax.Run_tree_2("record_expr", temp8);
+        object temp2 = arg1;
+        if (temp2 is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
+        {
+            object temp6 = Pass_erl_syntax.Run_list_1(arg1);
+            object temp7 = new object[] { "record_expr", arg0, temp6, arg2 };
+
+            return Pass_erl_syntax.Run_tree_2("record_expr", temp7);
+        }
+        object temp8 = new object[] { "record_expr", arg0, arg1, arg2 };
+
+        return Pass_erl_syntax.Run_tree_2("record_expr", temp8);
     }
 
     // erl_syntax:revert_record_expr/1
     internal static object Run_revert_record_expr_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_record_expr_argument_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
-            _ = temp5;
-            object temp6 = Pass_erl_syntax.Run_fold_record_fields_1(temp5);
-            _ = temp6;
-            object temp7 = Pass_erl_syntax.Run_type_1(temp4);
-            if (temp7 is "atom")
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_record_expr_argument_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
+        _ = temp5;
+        object temp6 = Pass_erl_syntax.Run_fold_record_fields_1(temp5);
+        _ = temp6;
+        object temp7 = Pass_erl_syntax.Run_type_1(temp4);
+        if (temp7 is "atom")
+        {
+            object temp9 = Pass_erl_syntax.Run_concrete_1(temp4);
+            object result10;
+            if (temp9 is "_")
             {
-                object temp9 = Pass_erl_syntax.Run_concrete_1(temp4);
-                object result10;
-                if (temp9 is "_")
-                {
-                    result10 = ListOn(Empty, new object[] {  });
-                }
-                else
-                {
-                    result10 = temp9;
-                }
-                object temp11 = result10;
-                _ = temp11;
-                object temp12 = temp3;
-                if (temp12 is "none")
-                {
-                    return new object[] { "record", temp2, temp11, temp6 };
-                }
-                    return new object[] { "record", temp2, temp3, temp11, temp6 };
+                result10 = ListOn(Empty, new object[] { });
             }
-            if (temp7 is "list")
+            else
             {
-                object temp14 = Pass_erl_syntax.Run_list_elements_1(temp4);
-                if (!(temp14 is Link cons15 && cons15.Tail is Link cons16 && ReferenceEquals(cons16.Tail, Empty)))
-                {
-                    throw Failure("badmatch", temp14);
-                }
-                _ = temp14;
-                object temp17 = temp3;
-                if (temp17 is "none")
-                {
-                    object temp19 = Pass_erl_syntax.Run_concrete_1(cons15.Head);
-                    object temp20 = Pass_erl_syntax.Run_concrete_1(cons16.Head);
-                    object temp21 = new object[] { temp19, temp20 };
-                    return new object[] { "record", temp2, temp21, temp6 };
-                }
-                    object temp22 = Pass_erl_syntax.Run_concrete_1(cons15.Head);
-                    object temp23 = Pass_erl_syntax.Run_concrete_1(cons16.Head);
-                    object temp24 = new object[] { temp22, temp23 };
-                    return new object[] { "record", temp2, temp3, temp24, temp6 };
+                result10 = temp9;
             }
-                return arg0;
+            object temp11 = result10;
+            _ = temp11;
+            object temp12 = temp3;
+            if (temp12 is "none")
+            {
+                return new object[] { "record", temp2, temp11, temp6 };
+            }
+
+            return new object[] { "record", temp2, temp3, temp11, temp6 };
+        }
+        if (temp7 is "list")
+        {
+            object temp14 = Pass_erl_syntax.Run_list_elements_1(temp4);
+            if (!(temp14 is Link cons15 && cons15.Tail is Link cons16 && ReferenceEquals(cons16.Tail, Empty)))
+            {
+                throw Failure("badmatch", temp14);
+            }
+            _ = temp14;
+            object temp17 = temp3;
+            if (temp17 is "none")
+            {
+                object temp19 = Pass_erl_syntax.Run_concrete_1(cons15.Head);
+                object temp20 = Pass_erl_syntax.Run_concrete_1(cons16.Head);
+                object temp21 = new object[] { temp19, temp20 };
+
+                return new object[] { "record", temp2, temp21, temp6 };
+            }
+            object temp22 = Pass_erl_syntax.Run_concrete_1(cons15.Head);
+            object temp23 = Pass_erl_syntax.Run_concrete_1(cons16.Head);
+            object temp24 = new object[] { temp22, temp23 };
+
+            return new object[] { "record", temp2, temp3, temp24, temp6 };
+        }
+
+        return arg0;
     }
 
     // erl_syntax:record_expr_argument/1
     internal static object Run_record_expr_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record")
-            {
-                return "none";
-            }
-            if (temp2 is object[] { Length: 5 } tuple5 && tuple5[0] is "record")
-            {
-                return tuple5[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record")
+        {
+            return "none";
+        }
+        if (temp2 is object[] { Length: 5 } tuple5 && tuple5[0] is "record")
+        {
+            return tuple5[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[1];
     }
 
     // erl_syntax:record_expr_type/1
     internal static object Run_record_expr_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record" && tuple4[2] is object[] { Length: 2 } tuple5)
-            {
-                object temp6 = Pass_erl_syntax.Run_atom_1(tuple5[0]);
-                object temp7 = Pass_erl_syntax.Run_set_pos_2(temp6, tuple4[1]);
-                object temp8 = Pass_erl_syntax.Run_atom_1(tuple5[1]);
-                object temp9 = Pass_erl_syntax.Run_set_pos_2(temp8, tuple4[1]);
-                object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
-                return Pass_erl_syntax.Run_list_1(temp10);
-            }
-            if (temp2 is object[] { Length: 4 } tuple11 && tuple11[0] is "record" && ReferenceEquals(tuple11[2], Empty))
-            {
-                object temp12 = Pass_erl_syntax.Run_atom_1("_");
-                return Pass_erl_syntax.Run_set_pos_2(temp12, tuple11[1]);
-            }
-            if (temp2 is object[] { Length: 5 } tuple13 && tuple13[0] is "record_field")
-            {
-                object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[3]);
-                return Pass_erl_syntax.Run_set_pos_2(temp14, tuple13[1]);
-            }
-            if (temp2 is object[] { Length: 4 } tuple15 && tuple15[0] is "record")
-            {
-                object temp16 = Pass_erl_syntax.Run_atom_1(tuple15[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp16, tuple15[1]);
-            }
-            if (temp2 is object[] { Length: 5 } tuple17 && tuple17[0] is "record" && tuple17[3] is object[] { Length: 2 } tuple18)
-            {
-                object temp19 = Pass_erl_syntax.Run_atom_1(tuple18[0]);
-                object temp20 = Pass_erl_syntax.Run_set_pos_2(temp19, tuple17[1]);
-                object temp21 = Pass_erl_syntax.Run_atom_1(tuple18[1]);
-                object temp22 = Pass_erl_syntax.Run_set_pos_2(temp21, tuple17[1]);
-                object temp23 = ListOn(Empty, new object[] { temp20, temp22 });
-                return Pass_erl_syntax.Run_list_1(temp23);
-            }
-            if (temp2 is object[] { Length: 5 } tuple24 && tuple24[0] is "record" && ReferenceEquals(tuple24[3], Empty))
-            {
-                object temp25 = Pass_erl_syntax.Run_atom_1("_");
-                return Pass_erl_syntax.Run_set_pos_2(temp25, tuple24[1]);
-            }
-            if (temp2 is object[] { Length: 5 } tuple26 && tuple26[0] is "record")
-            {
-                object temp27 = Pass_erl_syntax.Run_atom_1(tuple26[3]);
-                return Pass_erl_syntax.Run_set_pos_2(temp27, tuple26[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record" && tuple4[2] is object[] { Length: 2 } tuple5)
+        {
+            object temp6 = Pass_erl_syntax.Run_atom_1(tuple5[0]);
+            object temp7 = Pass_erl_syntax.Run_set_pos_2(temp6, tuple4[1]);
+            object temp8 = Pass_erl_syntax.Run_atom_1(tuple5[1]);
+            object temp9 = Pass_erl_syntax.Run_set_pos_2(temp8, tuple4[1]);
+            object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
+
+            return Pass_erl_syntax.Run_list_1(temp10);
+        }
+        if (temp2 is object[] { Length: 4 } tuple11 && tuple11[0] is "record" && ReferenceEquals(tuple11[2], Empty))
+        {
+            object temp12 = Pass_erl_syntax.Run_atom_1("_");
+
+            return Pass_erl_syntax.Run_set_pos_2(temp12, tuple11[1]);
+        }
+        if (temp2 is object[] { Length: 5 } tuple13 && tuple13[0] is "record_field")
+        {
+            object temp14 = Pass_erl_syntax.Run_atom_1(tuple13[3]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp14, tuple13[1]);
+        }
+        if (temp2 is object[] { Length: 4 } tuple15 && tuple15[0] is "record")
+        {
+            object temp16 = Pass_erl_syntax.Run_atom_1(tuple15[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp16, tuple15[1]);
+        }
+        if (temp2 is object[] { Length: 5 } tuple17 && tuple17[0] is "record" && tuple17[3] is object[] { Length: 2 } tuple18)
+        {
+            object temp19 = Pass_erl_syntax.Run_atom_1(tuple18[0]);
+            object temp20 = Pass_erl_syntax.Run_set_pos_2(temp19, tuple17[1]);
+            object temp21 = Pass_erl_syntax.Run_atom_1(tuple18[1]);
+            object temp22 = Pass_erl_syntax.Run_set_pos_2(temp21, tuple17[1]);
+            object temp23 = ListOn(Empty, new object[] { temp20, temp22 });
+
+            return Pass_erl_syntax.Run_list_1(temp23);
+        }
+        if (temp2 is object[] { Length: 5 } tuple24 && tuple24[0] is "record" && ReferenceEquals(tuple24[3], Empty))
+        {
+            object temp25 = Pass_erl_syntax.Run_atom_1("_");
+
+            return Pass_erl_syntax.Run_set_pos_2(temp25, tuple24[1]);
+        }
+        if (temp2 is object[] { Length: 5 } tuple26 && tuple26[0] is "record")
+        {
+            object temp27 = Pass_erl_syntax.Run_atom_1(tuple26[3]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp27, tuple26[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[2];
     }
 
     // erl_syntax:record_expr_fields/1
     internal static object Run_record_expr_fields_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record")
-            {
-                return Pass_erl_syntax.Run_unfold_record_fields_1(tuple4[3]);
-            }
-            if (temp2 is object[] { Length: 5 } tuple5 && tuple5[0] is "record")
-            {
-                return Pass_erl_syntax.Run_unfold_record_fields_1(tuple5[4]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[3];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "record")
+        {
+            return Pass_erl_syntax.Run_unfold_record_fields_1(tuple4[3]);
+        }
+        if (temp2 is object[] { Length: 5 } tuple5 && tuple5[0] is "record")
+        {
+            return Pass_erl_syntax.Run_unfold_record_fields_1(tuple5[4]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_expr", 4)[3];
     }
 
     // erl_syntax:application/3
@@ -3071,973 +3291,1062 @@ internal static partial class Pass_erl_syntax
         {
             return Pass_erl_syntax.Run_application_2(arg1, arg2);
         }
-            object temp2 = Pass_erl_syntax.Run_module_qualifier_2(arg0, arg1);
-            return Pass_erl_syntax.Run_application_2(temp2, arg2);
+        object temp2 = Pass_erl_syntax.Run_module_qualifier_2(arg0, arg1);
+
+        return Pass_erl_syntax.Run_application_2(temp2, arg2);
     }
 
     // erl_syntax:application/2
     internal static object Run_application_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "application", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("application", temp2);
+        object temp2 = new object[] { "application", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("application", temp2);
     }
 
     // erl_syntax:revert_application/1
     internal static object Run_revert_application_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_application_operator_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_application_arguments_1(arg0);
-            _ = temp4;
-            return new object[] { "call", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_application_operator_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_application_arguments_1(arg0);
+        _ = temp4;
+
+        return new object[] { "call", temp2, temp3, temp4 };
     }
 
     // erl_syntax:application_operator/1
     internal static object Run_application_operator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "call")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "application", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "call")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "application", 3)[1];
     }
 
     // erl_syntax:application_arguments/1
     internal static object Run_application_arguments_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "call")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "application", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "call")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "application", 3)[2];
     }
 
     // erl_syntax:annotated_type/2
     internal static object Run_annotated_type_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "annotated_type", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("annotated_type", temp2);
+        object temp2 = new object[] { "annotated_type", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("annotated_type", temp2);
     }
 
     // erl_syntax:revert_annotated_type/1
     internal static object Run_revert_annotated_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_annotated_type_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_annotated_type_body_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "ann_type", temp2, temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_annotated_type_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_annotated_type_body_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "ann_type", temp2, temp5 };
     }
 
     // erl_syntax:annotated_type_name/1
     internal static object Run_annotated_type_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ann_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "annotated_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ann_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "annotated_type", 3)[1];
     }
 
     // erl_syntax:annotated_type_body/1
     internal static object Run_annotated_type_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ann_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "annotated_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ann_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "annotated_type", 3)[2];
     }
 
     // erl_syntax:revert_fun_type/1
     internal static object Run_revert_fun_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            return new object[] { "type", temp2, "fun", temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return new object[] { "type", temp2, "fun", temp3 };
     }
 
     // erl_syntax:type_application/2
     internal static object Run_type_application_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "type_application", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("type_application", temp2);
+        object temp2 = new object[] { "type_application", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("type_application", temp2);
     }
 
     // erl_syntax:revert_type_application/1
     internal static object Run_revert_type_application_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_type_application_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_type_application_arguments_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_type_1(temp3);
-            if (temp5 is "module_qualifier")
-            {
-                object temp7 = Pass_erl_syntax.Run_module_qualifier_argument_1(temp3);
-                _ = temp7;
-                object temp8 = Pass_erl_syntax.Run_module_qualifier_body_1(temp3);
-                _ = temp8;
-                object temp9 = ListOn(Empty, new object[] { temp7, temp8, temp4 });
-                return new object[] { "remote_type", temp2, temp9 };
-            }
-            if (temp5 is "atom")
-            {
-                object temp10 = Pass_erl_syntax.Run_atom_value_1(temp3);
-                return new object[] { "type", temp2, temp10, temp4 };
-            }
-            throw Failure("case_clause", temp5);
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_type_application_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_type_application_arguments_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_type_1(temp3);
+        if (temp5 is "module_qualifier")
+        {
+            object temp7 = Pass_erl_syntax.Run_module_qualifier_argument_1(temp3);
+            _ = temp7;
+            object temp8 = Pass_erl_syntax.Run_module_qualifier_body_1(temp3);
+            _ = temp8;
+            object temp9 = ListOn(Empty, new object[] { temp7, temp8, temp4 });
+
+            return new object[] { "remote_type", temp2, temp9 };
+        }
+        if (temp5 is "atom")
+        {
+            object temp10 = Pass_erl_syntax.Run_atom_value_1(temp3);
+
+            return new object[] { "type", temp2, temp10, temp4 };
+        }
+        throw Failure("case_clause", temp5);
     }
 
     // erl_syntax:type_application_name/1
     internal static object Run_type_application_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "remote_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
-            {
-                return Pass_erl_syntax.Run_module_qualifier_2(cons5.Head, cons6.Head);
-            }
-            if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type")
-            {
-                object temp9 = Pass_erl_syntax.Run_atom_1(tuple8[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp9, tuple8[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "type_application", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "remote_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
+        {
+            return Pass_erl_syntax.Run_module_qualifier_2(cons5.Head, cons6.Head);
+        }
+        if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type")
+        {
+            object temp9 = Pass_erl_syntax.Run_atom_1(tuple8[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp9, tuple8[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "type_application", 3)[1];
     }
 
     // erl_syntax:type_application_arguments/1
     internal static object Run_type_application_arguments_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "remote_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
-            {
-                return cons7.Head;
-            }
-            if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type")
-            {
-                return tuple8[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "type_application", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "remote_type" && tuple4[2] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
+        {
+            return cons7.Head;
+        }
+        if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type")
+        {
+            return tuple8[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "type_application", 3)[2];
     }
 
     // erl_syntax:bitstring_type/2
     internal static object Run_bitstring_type_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "bitstring_type", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("bitstring_type", temp2);
+        object temp2 = new object[] { "bitstring_type", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("bitstring_type", temp2);
     }
 
     // erl_syntax:revert_bitstring_type/1
     internal static object Run_revert_bitstring_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_bitstring_type_m_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_bitstring_type_n_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "binary", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_bitstring_type_m_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_bitstring_type_n_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "binary", temp5 };
     }
 
     // erl_syntax:bitstring_type_m/1
     internal static object Run_bitstring_type_m_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "binary" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "bitstring_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "binary" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "bitstring_type", 3)[1];
     }
 
     // erl_syntax:bitstring_type_n/1
     internal static object Run_bitstring_type_n_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "binary" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "bitstring_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "binary" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "bitstring_type", 3)[2];
     }
 
     // erl_syntax:constrained_function_type/2
     internal static object Run_constrained_function_type_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_syntax.Run_conjunction_1(arg1);
-            _ = temp2;
-            object temp3 = new object[] { "constrained_function_type", arg0, temp2 };
-            return Pass_erl_syntax.Run_tree_2("constrained_function_type", temp3);
+        object temp2 = Pass_erl_syntax.Run_conjunction_1(arg1);
+        _ = temp2;
+        object temp3 = new object[] { "constrained_function_type", arg0, temp2 };
+
+        return Pass_erl_syntax.Run_tree_2("constrained_function_type", temp3);
     }
 
     // erl_syntax:revert_constrained_function_type/1
     internal static object Run_revert_constrained_function_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_constrained_function_type_body_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_constrained_function_type_argument_1(arg0);
-            object temp5 = Pass_erl_syntax.Run_conjunction_body_1(temp4);
-            _ = temp5;
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            return new object[] { "type", temp2, "bounded_fun", temp6 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_constrained_function_type_body_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_constrained_function_type_argument_1(arg0);
+        object temp5 = Pass_erl_syntax.Run_conjunction_body_1(temp4);
+        _ = temp5;
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+
+        return new object[] { "type", temp2, "bounded_fun", temp6 };
     }
 
     // erl_syntax:constrained_function_type_body/1
     internal static object Run_constrained_function_type_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "bounded_fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "constrained_function_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "bounded_fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "constrained_function_type", 3)[1];
     }
 
     // erl_syntax:constrained_function_type_argument/1
     internal static object Run_constrained_function_type_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "bounded_fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return Pass_erl_syntax.Run_conjunction_1(cons6.Head);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "constrained_function_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "bounded_fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return Pass_erl_syntax.Run_conjunction_1(cons6.Head);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "constrained_function_type", 3)[2];
     }
 
     // erl_syntax:function_type/1
     internal static object Run_function_type_1(object arg0)
     {
-            return Pass_erl_syntax.Run_function_type_2("any_arity", arg0);
+        return Pass_erl_syntax.Run_function_type_2("any_arity", arg0);
     }
 
     // erl_syntax:function_type/2
     internal static object Run_function_type_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "function_type", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("function_type", temp2);
+        object temp2 = new object[] { "function_type", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("function_type", temp2);
     }
 
     // erl_syntax:revert_function_type/1
     internal static object Run_revert_function_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_function_type_return_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_function_type_arguments_1(arg0);
-            if (temp4 is "any_arity")
-            {
-                object temp6 = new object[] { "type", temp2, "any" };
-                object temp7 = ListOn(Empty, new object[] { temp6, temp3 });
-                return new object[] { "type", temp2, "fun", temp7 };
-            }
-                object temp8 = new object[] { "type", temp2, "product", temp4 };
-                object temp9 = ListOn(Empty, new object[] { temp8, temp3 });
-                return new object[] { "type", temp2, "fun", temp9 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_function_type_return_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_function_type_arguments_1(arg0);
+        if (temp4 is "any_arity")
+        {
+            object temp6 = new object[] { "type", temp2, "any" };
+            object temp7 = ListOn(Empty, new object[] { temp6, temp3 });
+
+            return new object[] { "type", temp2, "fun", temp7 };
+        }
+        object temp8 = new object[] { "type", temp2, "product", temp4 };
+        object temp9 = ListOn(Empty, new object[] { temp8, temp3 });
+
+        return new object[] { "type", temp2, "fun", temp9 };
     }
 
     // erl_syntax:function_type_arguments/1
     internal static object Run_function_type_arguments_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "fun" && tuple4[3] is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "type" && tuple6[2] is "any" && cons5.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
-            {
-                return "any_arity";
-            }
-            if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type" && tuple8[2] is "fun" && tuple8[3] is Link cons9 && cons9.Head is object[] { Length: 4 } tuple10 && tuple10[0] is "type" && tuple10[2] is "product" && cons9.Tail is Link cons11 && ReferenceEquals(cons11.Tail, Empty))
-            {
-                return tuple10[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "function_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "fun" && tuple4[3] is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "type" && tuple6[2] is "any" && cons5.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
+        {
+            return "any_arity";
+        }
+        if (temp2 is object[] { Length: 4 } tuple8 && tuple8[0] is "type" && tuple8[2] is "fun" && tuple8[3] is Link cons9 && cons9.Head is object[] { Length: 4 } tuple10 && tuple10[0] is "type" && tuple10[2] is "product" && cons9.Tail is Link cons11 && ReferenceEquals(cons11.Tail, Empty))
+        {
+            return tuple10[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "function_type", 3)[1];
     }
 
     // erl_syntax:function_type_return/1
     internal static object Run_function_type_return_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "function_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "fun" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "function_type", 3)[2];
     }
 
     // erl_syntax:constraint/2
     internal static object Run_constraint_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "constraint", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("constraint", temp2);
+        object temp2 = new object[] { "constraint", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("constraint", temp2);
     }
 
     // erl_syntax:revert_constraint/1
     internal static object Run_revert_constraint_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_constraint_argument_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_constraint_body_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "constraint", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_constraint_argument_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_constraint_body_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "constraint", temp5 };
     }
 
     // erl_syntax:constraint_argument/1
     internal static object Run_constraint_argument_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "constraint" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "constraint", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "constraint" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "constraint", 3)[1];
     }
 
     // erl_syntax:constraint_body/1
     internal static object Run_constraint_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "constraint" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "constraint", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "constraint" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "constraint", 3)[2];
     }
 
     // erl_syntax:map_type_assoc/2
     internal static object Run_map_type_assoc_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_type_assoc", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_type_assoc", temp2);
+        object temp2 = new object[] { "map_type_assoc", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_type_assoc", temp2);
     }
 
     // erl_syntax:revert_map_type_assoc/1
     internal static object Run_revert_map_type_assoc_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_type_assoc_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_type_assoc_value_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "map_field_assoc", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_type_assoc_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_type_assoc_value_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "map_field_assoc", temp5 };
     }
 
     // erl_syntax:map_type_assoc_name/1
     internal static object Run_map_type_assoc_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_assoc" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_assoc", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_assoc" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_assoc", 3)[1];
     }
 
     // erl_syntax:map_type_assoc_value/1
     internal static object Run_map_type_assoc_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_assoc" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_assoc", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_assoc" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_assoc", 3)[2];
     }
 
     // erl_syntax:map_type_exact/2
     internal static object Run_map_type_exact_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_type_exact", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_type_exact", temp2);
+        object temp2 = new object[] { "map_type_exact", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_type_exact", temp2);
     }
 
     // erl_syntax:revert_map_type_exact/1
     internal static object Run_revert_map_type_exact_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_type_exact_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_type_exact_value_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "map_field_exact", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_type_exact_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_type_exact_value_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "map_field_exact", temp5 };
     }
 
     // erl_syntax:map_type_exact_name/1
     internal static object Run_map_type_exact_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_exact" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_exact", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_exact" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_exact", 3)[1];
     }
 
     // erl_syntax:map_type_exact_value/1
     internal static object Run_map_type_exact_value_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_exact" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_exact", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map_field_exact" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_type_exact", 3)[2];
     }
 
     // erl_syntax:map_type/1
     internal static object Run_map_type_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("map_type", arg0);
+        return Pass_erl_syntax.Run_tree_2("map_type", arg0);
     }
 
     // erl_syntax:revert_map_type/1
     internal static object Run_revert_map_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_type_fields_1(arg0);
-            if (temp3 is "any_size")
-            {
-                return new object[] { "type", temp2, "map", "any" };
-            }
-                return new object[] { "type", temp2, "map", temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_type_fields_1(arg0);
+        if (temp3 is "any_size")
+        {
+            return new object[] { "type", temp2, "map", "any" };
+        }
+
+        return new object[] { "type", temp2, "map", temp3 };
     }
 
     // erl_syntax:map_type_fields/1
     internal static object Run_map_type_fields_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map" && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { tuple4[3] });
-            }))
-            {
-                return tuple4[3];
-            }
-            if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "type" && tuple5[2] is "map" && tuple5[3] is "any")
-            {
-                return "any_size";
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "map" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple4[3] });
+        }))
+        {
+            return tuple4[3];
+        }
+        if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "type" && tuple5[2] is "map" && tuple5[3] is "any")
+        {
+            return "any_size";
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:integer_range_type/2
     internal static object Run_integer_range_type_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "integer_range_type", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("integer_range_type", temp2);
+        object temp2 = new object[] { "integer_range_type", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("integer_range_type", temp2);
     }
 
     // erl_syntax:revert_integer_range_type/1
     internal static object Run_revert_integer_range_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_integer_range_type_low_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_integer_range_type_high_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "range", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_integer_range_type_low_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_integer_range_type_high_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "range", temp5 };
     }
 
     // erl_syntax:integer_range_type_low/1
     internal static object Run_integer_range_type_low_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "range" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "integer_range_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "range" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "integer_range_type", 3)[1];
     }
 
     // erl_syntax:integer_range_type_high/1
     internal static object Run_integer_range_type_high_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "range" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "integer_range_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "range" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "integer_range_type", 3)[2];
     }
 
     // erl_syntax:record_type/2
     internal static object Run_record_type_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "record_type", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("record_type", temp2);
+        object temp2 = new object[] { "record_type", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("record_type", temp2);
     }
 
     // erl_syntax:revert_record_type/1
     internal static object Run_revert_record_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_record_type_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_record_type_fields_1(arg0);
-            _ = temp4;
-            object temp5 = new Link(temp3, temp4);
-            return new object[] { "type", temp2, "record", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_record_type_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_record_type_fields_1(arg0);
+        _ = temp4;
+        object temp5 = new Link(temp3, temp4);
+
+        return new object[] { "type", temp2, "record", temp5 };
     }
 
     // erl_syntax:record_type_name/1
     internal static object Run_record_type_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "record" && tuple4[3] is Link cons5)
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "record" && tuple4[3] is Link cons5)
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type", 3)[1];
     }
 
     // erl_syntax:record_type_fields/1
     internal static object Run_record_type_fields_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "record" && tuple4[3] is Link cons5)
-            {
-                return cons5.Tail;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "record" && tuple4[3] is Link cons5)
+        {
+            return cons5.Tail;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type", 3)[2];
     }
 
     // erl_syntax:record_type_field/2
     internal static object Run_record_type_field_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "record_type_field", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("record_type_field", temp2);
+        object temp2 = new object[] { "record_type_field", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("record_type_field", temp2);
     }
 
     // erl_syntax:revert_record_type_field/1
     internal static object Run_revert_record_type_field_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_record_type_field_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_record_type_field_type_1(arg0);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
-            return new object[] { "type", temp2, "field_type", temp5 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_record_type_field_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_record_type_field_type_1(arg0);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { temp3, temp4 });
+
+        return new object[] { "type", temp2, "field_type", temp5 };
     }
 
     // erl_syntax:record_type_field_name/1
     internal static object Run_record_type_field_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "field_type" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons5.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type_field", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "field_type" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons5.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type_field", 3)[1];
     }
 
     // erl_syntax:record_type_field_type/1
     internal static object Run_record_type_field_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "field_type" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                return cons6.Head;
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type_field", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "field_type" && tuple4[3] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            return cons6.Head;
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "record_type_field", 3)[2];
     }
 
     // erl_syntax:tuple_type/1
     internal static object Run_tuple_type_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("tuple_type", arg0);
+        return Pass_erl_syntax.Run_tree_2("tuple_type", arg0);
     }
 
     // erl_syntax:revert_tuple_type/1
     internal static object Run_revert_tuple_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_tuple_type_elements_1(arg0);
-            if (temp3 is "any_size")
-            {
-                return new object[] { "type", temp2, "tuple", "any" };
-            }
-                return new object[] { "type", temp2, "tuple", temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_tuple_type_elements_1(arg0);
+        if (temp3 is "any_size")
+        {
+            return new object[] { "type", temp2, "tuple", "any" };
+        }
+
+        return new object[] { "type", temp2, "tuple", temp3 };
     }
 
     // erl_syntax:tuple_type_elements/1
     internal static object Run_tuple_type_elements_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "tuple" && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { tuple4[3] });
-            }))
-            {
-                return tuple4[3];
-            }
-            if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "type" && tuple5[2] is "tuple" && tuple5[3] is "any")
-            {
-                return "any_size";
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "tuple" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple4[3] });
+        }))
+        {
+            return tuple4[3];
+        }
+        if (temp2 is object[] { Length: 4 } tuple5 && tuple5[0] is "type" && tuple5[2] is "tuple" && tuple5[3] is "any")
+        {
+            return "any_size";
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:type_union/1
     internal static object Run_type_union_1(object arg0)
     {
-            return Pass_erl_syntax.Run_tree_2("type_union", arg0);
+        return Pass_erl_syntax.Run_tree_2("type_union", arg0);
     }
 
     // erl_syntax:revert_type_union/1
     internal static object Run_revert_type_union_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_type_union_types_1(arg0);
-            return new object[] { "type", temp2, "union", temp3 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_type_union_types_1(arg0);
+
+        return new object[] { "type", temp2, "union", temp3 };
     }
 
     // erl_syntax:type_union_types/1
     internal static object Run_type_union_types_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "union" && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { tuple4[3] });
-            }))
-            {
-                return tuple4[3];
-            }
-                return Pass_erl_syntax.Run_data_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "type" && tuple4[2] is "union" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple4[3] });
+        }))
+        {
+            return tuple4[3];
+        }
+
+        return Pass_erl_syntax.Run_data_1(temp2);
     }
 
     // erl_syntax:user_type_application/2
     internal static object Run_user_type_application_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "user_type_application", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("user_type_application", temp2);
+        object temp2 = new object[] { "user_type_application", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("user_type_application", temp2);
     }
 
     // erl_syntax:revert_user_type_application/1
     internal static object Run_revert_user_type_application_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_user_type_application_name_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_user_type_application_arguments_1(arg0);
-            _ = temp4;
-            object temp5 = Pass_erl_syntax.Run_atom_value_1(temp3);
-            return new object[] { "user_type", temp2, temp5, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_user_type_application_name_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_user_type_application_arguments_1(arg0);
+        _ = temp4;
+        object temp5 = Pass_erl_syntax.Run_atom_value_1(temp3);
+
+        return new object[] { "user_type", temp2, temp5, temp4 };
     }
 
     // erl_syntax:user_type_application_name/1
     internal static object Run_user_type_application_name_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "user_type")
-            {
-                object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
-                return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "user_type_application", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "user_type")
+        {
+            object temp5 = Pass_erl_syntax.Run_atom_1(tuple4[2]);
+
+            return Pass_erl_syntax.Run_set_pos_2(temp5, tuple4[1]);
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "user_type_application", 3)[1];
     }
 
     // erl_syntax:user_type_application_arguments/1
     internal static object Run_user_type_application_arguments_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "user_type")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "user_type_application", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "user_type")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "user_type_application", 3)[2];
     }
 
     // erl_syntax:typed_record_field/2
     internal static object Run_typed_record_field_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "typed_record_field", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("typed_record_field", temp2);
+        object temp2 = new object[] { "typed_record_field", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("typed_record_field", temp2);
     }
 
     // erl_syntax:typed_record_field_body/1
     internal static object Run_typed_record_field_body_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "typed_record_field", 3)[1];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "typed_record_field", 3)[1];
     }
 
     // erl_syntax:typed_record_field_type/1
     internal static object Run_typed_record_field_type_1(object arg0)
     {
-            return Record(Pass_erl_syntax.Run_data_1(arg0), "typed_record_field", 3)[2];
+        return Record(Pass_erl_syntax.Run_data_1(arg0), "typed_record_field", 3)[2];
     }
 
     // erl_syntax:list_comp/2
     internal static object Run_list_comp_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "list_comp", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("list_comp", temp2);
+        object temp2 = new object[] { "list_comp", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("list_comp", temp2);
     }
 
     // erl_syntax:revert_list_comp/1
     internal static object Run_revert_list_comp_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_list_comp_template_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_list_comp_body_1(arg0);
-            _ = temp4;
-            return new object[] { "lc", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_list_comp_template_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_list_comp_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "lc", temp2, temp3, temp4 };
     }
 
     // erl_syntax:list_comp_template/1
     internal static object Run_list_comp_template_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "lc")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "list_comp", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "lc")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "list_comp", 3)[1];
     }
 
     // erl_syntax:list_comp_body/1
     internal static object Run_list_comp_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "lc")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "list_comp", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "lc")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "list_comp", 3)[2];
     }
 
     // erl_syntax:binary_comp/2
     internal static object Run_binary_comp_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "binary_comp", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("binary_comp", temp2);
+        object temp2 = new object[] { "binary_comp", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("binary_comp", temp2);
     }
 
     // erl_syntax:revert_binary_comp/1
     internal static object Run_revert_binary_comp_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_binary_comp_template_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_binary_comp_body_1(arg0);
-            _ = temp4;
-            return new object[] { "bc", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_binary_comp_template_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_binary_comp_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "bc", temp2, temp3, temp4 };
     }
 
     // erl_syntax:binary_comp_template/1
     internal static object Run_binary_comp_template_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "bc")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_comp", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "bc")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_comp", 3)[1];
     }
 
     // erl_syntax:binary_comp_body/1
     internal static object Run_binary_comp_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "bc")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_comp", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "bc")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_comp", 3)[2];
     }
 
     // erl_syntax:map_comp/2
     internal static object Run_map_comp_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "map_comp", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("map_comp", temp2);
+        object temp2 = new object[] { "map_comp", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("map_comp", temp2);
     }
 
     // erl_syntax:revert_map_comp/1
     internal static object Run_revert_map_comp_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_map_comp_template_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_map_comp_body_1(arg0);
-            _ = temp4;
-            return new object[] { "mc", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_map_comp_template_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_map_comp_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "mc", temp2, temp3, temp4 };
     }
 
     // erl_syntax:map_comp_template/1
     internal static object Run_map_comp_template_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "mc")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_comp", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "mc")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_comp", 3)[1];
     }
 
     // erl_syntax:map_comp_body/1
     internal static object Run_map_comp_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "mc")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "map_comp", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "mc")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "map_comp", 3)[2];
     }
 
     // erl_syntax:generator/2
     internal static object Run_generator_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "generator", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("generator", temp2);
+        object temp2 = new object[] { "generator", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("generator", temp2);
     }
 
     // erl_syntax:revert_generator/1
     internal static object Run_revert_generator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_generator_pattern_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_generator_body_1(arg0);
-            _ = temp4;
-            return new object[] { "generate", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_generator_pattern_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_generator_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "generate", temp2, temp3, temp4 };
     }
 
     // erl_syntax:generator_pattern/1
     internal static object Run_generator_pattern_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "generator", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "generator", 3)[1];
     }
 
     // erl_syntax:generator_body/1
     internal static object Run_generator_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "generator", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "generator", 3)[2];
     }
 
     // erl_syntax:strict_generator/2
     internal static object Run_strict_generator_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "strict_generator", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("strict_generator", temp2);
+        object temp2 = new object[] { "strict_generator", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("strict_generator", temp2);
     }
 
     // erl_syntax:revert_strict_generator/1
     internal static object Run_revert_strict_generator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_strict_generator_pattern_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_strict_generator_body_1(arg0);
-            _ = temp4;
-            return new object[] { "generate_strict", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_strict_generator_pattern_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_strict_generator_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "generate_strict", temp2, temp3, temp4 };
     }
 
     // erl_syntax:strict_generator_pattern/1
     internal static object Run_strict_generator_pattern_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate_strict")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "strict_generator", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate_strict")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "strict_generator", 3)[1];
     }
 
     // erl_syntax:strict_generator_body/1
     internal static object Run_strict_generator_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate_strict")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "strict_generator", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "generate_strict")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "strict_generator", 3)[2];
     }
 
     // erl_syntax:binary_generator/2
     internal static object Run_binary_generator_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "binary_generator", arg0, arg1 };
-            return Pass_erl_syntax.Run_tree_2("binary_generator", temp2);
+        object temp2 = new object[] { "binary_generator", arg0, arg1 };
+
+        return Pass_erl_syntax.Run_tree_2("binary_generator", temp2);
     }
 
     // erl_syntax:revert_binary_generator/1
     internal static object Run_revert_binary_generator_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_syntax.Run_binary_generator_pattern_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_erl_syntax.Run_binary_generator_body_1(arg0);
-            _ = temp4;
-            return new object[] { "b_generate", temp2, temp3, temp4 };
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_syntax.Run_binary_generator_pattern_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_erl_syntax.Run_binary_generator_body_1(arg0);
+        _ = temp4;
+
+        return new object[] { "b_generate", temp2, temp3, temp4 };
     }
 
     // erl_syntax:binary_generator_pattern/1
     internal static object Run_binary_generator_pattern_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "b_generate")
-            {
-                return tuple4[2];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_generator", 3)[1];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "b_generate")
+        {
+            return tuple4[2];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_generator", 3)[1];
     }
 
     // erl_syntax:binary_generator_body/1
     internal static object Run_binary_generator_body_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "b_generate")
-            {
-                return tuple4[3];
-            }
-                return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_generator", 3)[2];
+        object temp2 = Pass_erl_syntax.Run_unwrap_1(arg0);
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "b_generate")
+        {
+            return tuple4[3];
+        }
+
+        return Record(Pass_erl_syntax.Run_data_1(temp2), "binary_generator", 3)[2];
     }
 
 }

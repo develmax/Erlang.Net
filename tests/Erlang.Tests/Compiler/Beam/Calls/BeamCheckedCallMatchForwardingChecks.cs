@@ -28,7 +28,7 @@ internal static class BeamCheckedCallMatchForwardingChecks
         await BeamPassProbe.Verify(
             "beam_checked_call_match_forwarding",
             source,
-            "bdf3150b56f6c35056e54642be8b1650bb20f422d3f0c8487738178f1f9b7cae"
+            "f1cd71851f587f46091e5c5404b99f45784569b47ac68f8b4c1bd78b86e0bc92"
         );
     }
 }

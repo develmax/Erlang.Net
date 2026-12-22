@@ -66,7 +66,7 @@ internal static class BeamTerminalMixedCaseChecks
         await BeamPassProbe.Verify(
             "beam_terminal_mixed_case",
             source,
-            "5444871cb8c8d8a3e29ff3ade5bb317c182d90703d2e41c13652154e98f4a804"
+            "e4aa28e7526c7b6c52c9574ca46c5d3c32aeb8b2c470fab4dfe7f9380a1494c9"
         );
     }
 

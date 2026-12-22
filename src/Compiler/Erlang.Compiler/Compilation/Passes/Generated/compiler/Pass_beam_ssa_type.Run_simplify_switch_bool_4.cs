@@ -25,15 +25,31 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_ssa_type
 {
     // beam_ssa_type:simplify_switch_bool/4
-    internal static object Run_simplify_switch_bool_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_switch_bool_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_simplify_switch_bool_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_simplify_switch_bool_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_simplify_switch_bool_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_simplify_switch_bool_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "b_switch")
         {
@@ -61,18 +77,39 @@ internal static partial class Pass_beam_ssa_type
             object temp13 = Table.Empty;
             object temp14 = new object[] { "b_br", temp13, tuple2[2], tuple12[1], tuple10[1] };
             _ = temp14;
-            return Transfer(() => Pass_beam_ssa_type.Step_Run_simplify_terminator_4(temp14, arg1, arg2, arg3));
+
+            return Transfer(() => Pass_beam_ssa_type.Step_Run_simplify_terminator_4(
+                temp14,
+                arg1,
+                arg2,
+                arg3
+            ));
         }
         throw NoClause("beam_ssa_type", "simplify_switch_bool", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // beam_ssa_type:simplify_not/4
-    internal static object Run_simplify_not_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_not_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_simplify_not_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_simplify_not_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_simplify_not_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_simplify_not_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "b_br" && tuple2[2] is object[] { Length: 2 } tuple3 && tuple3[0] is "b_var")
         {
@@ -90,7 +127,13 @@ internal static partial class Pass_beam_ssa_type
                     record15[4] = tuple2[3];
                     object temp16 = record15;
                     _ = temp16;
-                    return Transfer(() => Pass_beam_ssa_type.Step_Run_simplify_terminator_4(temp16, arg1, arg2, arg3));
+
+                    return Transfer(() => Pass_beam_ssa_type.Step_Run_simplify_terminator_4(
+                        temp16,
+                        arg1,
+                        arg2,
+                        arg3
+                    ));
                 }
                 if (temp12 is "false")
                 {
@@ -112,7 +155,13 @@ internal static partial class Pass_beam_ssa_type
     }
 
     // beam_ssa_type:simplify_phi_args/5
-    internal static object Run_simplify_phi_args_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_simplify_phi_args_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -121,49 +170,50 @@ internal static partial class Pass_beam_ssa_type
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = arg1;
-            if (temp4 is Table map6 && map6.Find(tuple3[1], out var entry7))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp8 = entry7;
-                if (!(temp8 is object[] { Length: 2 } tuple9 && tuple9[0] is "outgoing"))
+                object temp4 = arg1;
+                if (temp4 is Table map6 && map6.Find(tuple3[1], out var entry7))
                 {
-                    throw Failure("badmatch", temp8);
+                    object temp8 = entry7;
+                    if (!(temp8 is object[] { Length: 2 } tuple9 && tuple9[0] is "outgoing"))
+                    {
+                        throw Failure("badmatch", temp8);
+                    }
+                    _ = temp8;
+                    object temp10 = Pass_beam_ssa_type.Run_simplify_arg_3(tuple3[0], tuple9[1], arg2);
+                    _ = temp10;
+                    object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(temp10, tuple9[1]);
+                    object temp12 = Pass_beam_types.Run_join_2(temp11, arg3);
+                    _ = temp12;
+                    object temp13 = new object[] { temp10, tuple3[1] };
+                    _ = temp13;
+                    object temp14 = new Link(temp13, arg4);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp12;
+                    next4 = temp14;
+                    continue;
                 }
-                _ = temp8;
-                object temp10 = Pass_beam_ssa_type.Run_simplify_arg_3(tuple3[0], tuple9[1], arg2);
-                _ = temp10;
-                object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(temp10, tuple9[1]);
-                object temp12 = Pass_beam_types.Run_join_2(temp11, arg3);
-                _ = temp12;
-                object temp13 = new object[] { temp10, tuple3[1] };
-                _ = temp13;
-                object temp14 = new Link(temp13, arg4);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = temp12;
-                next4 = temp14;
-                continue;
+                if (temp4 is Table map15)
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is Table map15)
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                continue;
+                object temp16 = Builtin("lists", "reverse", new object[] { arg4 });
+
+                return new object[] { arg3, temp16 };
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp16 = Builtin("lists", "reverse", new object[] { arg4 });
-            return new object[] { arg3, temp16 };
-        }
-        throw NoClause("beam_ssa_type", "simplify_phi_args", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("beam_ssa_type", "simplify_phi_args", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
@@ -184,27 +234,35 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Same(arg1, tuple3[0]))
-        {
-            next0 = cons2.Tail;
-            next1 = tuple3[0];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Same(arg1, tuple3[0]))
+            {
+                next0 = cons2.Tail;
+                next1 = tuple3[0];
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
 
     // beam_ssa_type:simplify_remote_call/5
-    internal static object Run_simplify_remote_call_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_simplify_remote_call_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is "erlang" && arg1 is "throw" && arg2 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
         {
             object temp3 = Pass_beam_ssa_type.Run_normalized_type_2(cons2.Head, arg3);
             _ = temp3;
+
             return Pass_beam_ssa.Run_add_anno_3("thrown_type", temp3, arg4);
         }
         if (arg0 is "erlang" && arg1 is "\u002B\u002B" && arg2 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "b_literal" && ReferenceEquals(tuple5[1], Empty) && cons4.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
@@ -223,63 +281,81 @@ internal static partial class Pass_beam_ssa_type
                 var record16 = (object[])Record(temp15, "b_set", 5).Clone();
                 record16[3] = "put_map";
                 record16[4] = temp14;
+
                 return record16;
             }
-                object temp17 = ListOn(Empty, new object[] { cons7.Head, cons8.Head, cons9.Head });
-                return Pass_beam_ssa_type.Run_simplify_pure_call_4(arg0, arg1, temp17, arg4);
+            object temp17 = ListOn(Empty, new object[] { cons7.Head, cons8.Head, cons9.Head });
+
+            return Pass_beam_ssa_type.Run_simplify_pure_call_4(
+                arg0,
+                arg1,
+                temp17,
+                arg4
+            );
         }
-            object temp18 = Builtin("erlang", "length", new object[] { arg2 });
-            object temp19 = Pass_erl_bifs.Run_is_pure_3(arg0, arg1, temp18);
-            if (temp19 is "true")
-            {
-                return Pass_beam_ssa_type.Run_simplify_pure_call_4(arg0, arg1, arg2, arg4);
-            }
-            if (temp19 is "false")
-            {
-                return arg4;
-            }
-            throw Failure("case_clause", temp19);
+        object temp18 = Builtin("erlang", "length", new object[] { arg2 });
+        object temp19 = Pass_erl_bifs.Run_is_pure_3(arg0, arg1, temp18);
+        if (temp19 is "true")
+        {
+            return Pass_beam_ssa_type.Run_simplify_pure_call_4(
+                arg0,
+                arg1,
+                arg2,
+                arg4
+            );
+        }
+        if (temp19 is "false")
+        {
+            return arg4;
+        }
+        throw Failure("case_clause", temp19);
     }
 
     // beam_ssa_type:simplify_pure_call/4
-    internal static object Run_simplify_pure_call_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_pure_call_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_beam_ssa_type.Run_make_literal_list_1(arg2);
-            if (temp2 is "none")
+        object temp2 = Pass_beam_ssa_type.Run_make_literal_list_1(arg2);
+        if (temp2 is "none")
+        {
+            return arg3;
+        }
+        object tried4;
+        try
+        {
+            tried4 = Builtin("erlang", "apply", new object[] { arg0, arg1, temp2 });
+        }
+        catch (Fault exc5)
+        {
+            object temp6 = exc5.Triple;
+            if (temp6 is object[] { Length: 3 } tuple8)
             {
                 return arg3;
             }
-                object tried4;
-                try
-                {
-                    tried4 = Builtin("erlang", "apply", new object[] { arg0, arg1, temp2 });
-                }
-                catch (Fault exc5)
-                {
-                    object temp6 = exc5.Triple;
-                    if (temp6 is object[] { Length: 3 } tuple8)
-                    {
-                        return arg3;
-                    }
-                    throw;
-                }
-                    object temp10 = Pass_cerl.Run_is_literal_term_1(tried4);
-                    if (temp10 is "true")
-                    {
-                        return new object[] { "b_literal", tried4 };
-                    }
-                    if (temp10 is "false")
-                    {
-                        return arg3;
-                    }
-                    throw Failure("case_clause", temp10);
+            throw;
+        }
+        object temp10 = Pass_cerl.Run_is_literal_term_1(tried4);
+        if (temp10 is "true")
+        {
+            return new object[] { "b_literal", tried4 };
+        }
+        if (temp10 is "false")
+        {
+            return arg3;
+        }
+        throw Failure("case_clause", temp10);
     }
 
     // beam_ssa_type:number_type/2
     internal static object Run_number_type_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
-            return Pass_beam_ssa_type.Run_number_type_1_1(temp2);
+        object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
+
+        return Pass_beam_ssa_type.Run_number_type_1_1(temp2);
     }
 
     // beam_ssa_type:number_type_1/1
@@ -289,120 +365,123 @@ internal static partial class Pass_beam_ssa_type
         {
             return new object[] { "t_number", "any" };
         }
-            object temp2 = new object[] { "t_number", "any" };
-            object temp3 = Pass_beam_types.Run_meet_2(arg0, temp2);
-            _ = temp3;
-            object temp4 = new object[] { "t_list", "any", "any" };
-            object temp5 = Pass_beam_types.Run_meet_2(arg0, temp4);
-            object result6;
-            if (temp5 is object[] { Length: 3 } tuple7 && tuple7[0] is "t_cons")
+        object temp2 = new object[] { "t_number", "any" };
+        object temp3 = Pass_beam_types.Run_meet_2(arg0, temp2);
+        _ = temp3;
+        object temp4 = new object[] { "t_list", "any", "any" };
+        object temp5 = Pass_beam_types.Run_meet_2(arg0, temp4);
+        object result6;
+        if (temp5 is object[] { Length: 3 } tuple7 && tuple7[0] is "t_cons")
+        {
+            object temp8 = Pass_beam_ssa_type.Run_number_type_1_1(tuple7[1]);
+            object temp9 = Pass_beam_ssa_type.Run_number_type_1_1(tuple7[2]);
+            result6 = Pass_beam_types.Run_join_2(temp8, temp9);
+        }
+        else if (temp5 is object[] { Length: 3 } tuple10 && tuple10[0] is "t_list")
+        {
+            object temp11 = Pass_beam_ssa_type.Run_number_type_1_1(tuple10[1]);
+            object temp12 = Pass_beam_ssa_type.Run_number_type_1_1(tuple10[2]);
+            result6 = Pass_beam_types.Run_join_2(temp11, temp12);
+        }
+        else if (temp5 is "nil")
+        {
+            result6 = "none";
+        }
+        else if (temp5 is "none")
+        {
+            result6 = "none";
+        }
+        else
+        {
+            throw Failure("case_clause", temp5);
+        }
+        object temp13 = result6;
+        _ = temp13;
+        object temp14 = Table.Empty;
+        object temp15 = new object[] { "t_tuple", 0L, "false", temp14 };
+        object temp16 = Pass_beam_types.Run_meet_2(arg0, temp15);
+        object result17;
+        if (temp16 is object[] { Length: 4 } tuple18 && tuple18[0] is "t_tuple" && tuple18[2] is "true" && Guard(() =>
+        {
+            object temp19 = Builtin("erlang", "map_size", new object[] { tuple18[3] });
+
+            return Binary("=:=", temp19, tuple18[1]);
+        }))
+        {
+            var items20 = new List<object>();
+            object temp21 = Builtin("maps", "values", new object[] { tuple18[3] });
+            foreach (object item22 in Each(temp21))
             {
-                object temp8 = Pass_beam_ssa_type.Run_number_type_1_1(tuple7[1]);
-                object temp9 = Pass_beam_ssa_type.Run_number_type_1_1(tuple7[2]);
-                result6 = Pass_beam_types.Run_join_2(temp8, temp9);
+                items20.Add(Pass_beam_ssa_type.Run_number_type_1_1(item22));
             }
-            else if (temp5 is object[] { Length: 3 } tuple10 && tuple10[0] is "t_list")
-            {
-                object temp11 = Pass_beam_ssa_type.Run_number_type_1_1(tuple10[1]);
-                object temp12 = Pass_beam_ssa_type.Run_number_type_1_1(tuple10[2]);
-                result6 = Pass_beam_types.Run_join_2(temp11, temp12);
-            }
-            else if (temp5 is "nil")
-            {
-                result6 = "none";
-            }
-            else if (temp5 is "none")
-            {
-                result6 = "none";
-            }
-            else
-            {
-                throw Failure("case_clause", temp5);
-            }
-            object temp13 = result6;
-            _ = temp13;
-            object temp14 = Table.Empty;
-            object temp15 = new object[] { "t_tuple", 0L, "false", temp14 };
-            object temp16 = Pass_beam_types.Run_meet_2(arg0, temp15);
-            object result17;
-            if (temp16 is object[] { Length: 4 } tuple18 && tuple18[0] is "t_tuple" && tuple18[2] is "true" && Guard(() =>
-            {
-                object temp19 = Builtin("erlang", "map_size", new object[] { tuple18[3] });
-                return Binary("=:=", temp19, tuple18[1]);
-            }))
-            {
-                var items20 = new List<object>();
-                object temp21 = Builtin("maps", "values", new object[] { tuple18[3] });
-                foreach (object item22 in Each(temp21))
-                {
-                    items20.Add(Pass_beam_ssa_type.Run_number_type_1_1(item22));
-                }
-                object temp23 = From(items20);
-                object temp24 = new Link("none", Empty);
-                object temp25 = Binary("\u002B\u002B", temp23, temp24);
-                result17 = Pass_beam_types.Run_join_1(temp25);
-            }
-            else if (temp16 is object[] { Length: 4 } tuple26 && tuple26[0] is "t_tuple")
-            {
-                result17 = new object[] { "t_number", "any" };
-            }
-            else if (temp16 is object[] { Length: 7 } tuple27 && tuple27[0] is "t_union")
-            {
-                result17 = new object[] { "t_number", "any" };
-            }
-            else if (temp16 is "none")
-            {
-                result17 = "none";
-            }
-            else
-            {
-                throw Failure("case_clause", temp16);
-            }
-            object temp28 = result17;
-            _ = temp28;
-            object temp29 = new object[] { "t_map", "any", "any" };
-            object temp30 = Pass_beam_types.Run_meet_2(arg0, temp29);
-            object result31;
-            if (temp30 is object[] { Length: 3 } tuple32 && tuple32[0] is "t_map")
-            {
-                result31 = tuple32[2];
-            }
-            else if (temp30 is "none")
-            {
-                result31 = "none";
-            }
-            else
-            {
-                throw Failure("case_clause", temp30);
-            }
-            object temp33 = result31;
-            _ = temp33;
-            object temp34 = new object[] { "t_fun", "any", "any", "any" };
-            object temp35 = Pass_beam_types.Run_meet_2(arg0, temp34);
-            object result36;
-            if (temp35 is object[] { Length: 4 } tuple37 && tuple37[0] is "t_fun")
-            {
-                result36 = new object[] { "t_number", "any" };
-            }
-            else if (temp35 is "none")
-            {
-                result36 = "none";
-            }
-            else
-            {
-                throw Failure("case_clause", temp35);
-            }
-            object temp38 = result36;
-            _ = temp38;
-            object temp39 = ListOn(Empty, new object[] { temp3, temp13, temp28, temp33, temp38 });
-            return Pass_beam_types.Run_join_1(temp39);
+            object temp23 = From(items20);
+            object temp24 = new Link("none", Empty);
+            object temp25 = Binary("\u002B\u002B", temp23, temp24);
+            result17 = Pass_beam_types.Run_join_1(temp25);
+        }
+        else if (temp16 is object[] { Length: 4 } tuple26 && tuple26[0] is "t_tuple")
+        {
+            result17 = new object[] { "t_number", "any" };
+        }
+        else if (temp16 is object[] { Length: 7 } tuple27 && tuple27[0] is "t_union")
+        {
+            result17 = new object[] { "t_number", "any" };
+        }
+        else if (temp16 is "none")
+        {
+            result17 = "none";
+        }
+        else
+        {
+            throw Failure("case_clause", temp16);
+        }
+        object temp28 = result17;
+        _ = temp28;
+        object temp29 = new object[] { "t_map", "any", "any" };
+        object temp30 = Pass_beam_types.Run_meet_2(arg0, temp29);
+        object result31;
+        if (temp30 is object[] { Length: 3 } tuple32 && tuple32[0] is "t_map")
+        {
+            result31 = tuple32[2];
+        }
+        else if (temp30 is "none")
+        {
+            result31 = "none";
+        }
+        else
+        {
+            throw Failure("case_clause", temp30);
+        }
+        object temp33 = result31;
+        _ = temp33;
+        object temp34 = new object[] { "t_fun", "any", "any", "any" };
+        object temp35 = Pass_beam_types.Run_meet_2(arg0, temp34);
+        object result36;
+        if (temp35 is object[] { Length: 4 } tuple37 && tuple37[0] is "t_fun")
+        {
+            result36 = new object[] { "t_number", "any" };
+        }
+        else if (temp35 is "none")
+        {
+            result36 = "none";
+        }
+        else
+        {
+            throw Failure("case_clause", temp35);
+        }
+        object temp38 = result36;
+        _ = temp38;
+        object temp39 = ListOn(Empty, new object[] { temp3, temp13, temp28, temp33, temp38 });
+
+        return Pass_beam_types.Run_join_1(temp39);
     }
 
     // beam_ssa_type:make_literal_list/1
     internal static object Run_make_literal_list_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_ssa_type.Run_make_literal_list_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_ssa_type.Run_make_literal_list_2(arg0, temp2);
     }
 
     // beam_ssa_type:make_literal_list/2
@@ -412,22 +491,22 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal")
-        {
-            object temp4 = new Link(tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            return "none";
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_ssa_type", "make_literal_list", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal")
+            {
+                object temp4 = new Link(tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                return "none";
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("beam_ssa_type", "make_literal_list", new object[] { arg0, arg1 });
         }
     }
 
@@ -445,6 +524,7 @@ internal static partial class Pass_beam_ssa_type
             {
                 return temp6;
             }
+
             return Pass_beam_types.Run_is_boolean_type_1(temp5);
         }
         throw NoClause("beam_ssa_type", "is_safe_bool_op", new object[] { arg0, arg1 });
@@ -467,23 +547,29 @@ internal static partial class Pass_beam_ssa_type
                 object temp7 = Pass_beam_ssa_type.Run_make_literal_list_1(tuple2[4]);
                 if (temp7 is "none")
                 {
-                    return Pass_beam_ssa_type.Run_eval_bif_1_4(arg0, tuple3[1], arg1, arg2);
+                    return Pass_beam_ssa_type.Run_eval_bif_1_4(
+                        arg0,
+                        tuple3[1],
+                        arg1,
+                        arg2
+                    );
                 }
-                    object tried9;
-                    try
+                object tried9;
+                try
+                {
+                    tried9 = Builtin("erlang", "apply", new object[] { "erlang", tuple3[1], temp7 });
+                }
+                catch (Fault exc10)
+                {
+                    object temp11 = exc10.Triple;
+                    if (temp11 is object[] { Length: 3 } tuple13 && tuple13[0] is "error")
                     {
-                        tried9 = Builtin("erlang", "apply", new object[] { "erlang", tuple3[1], temp7 });
+                        return arg0;
                     }
-                    catch (Fault exc10)
-                    {
-                        object temp11 = exc10.Triple;
-                        if (temp11 is object[] { Length: 3 } tuple13 && tuple13[0] is "error")
-                        {
-                            return arg0;
-                        }
-                        throw;
-                    }
-                        return new object[] { "b_literal", tried9 };
+                    throw;
+                }
+
+                return new object[] { "b_literal", tried9 };
             }
             throw Failure("case_clause", temp5);
         }
@@ -491,7 +577,12 @@ internal static partial class Pass_beam_ssa_type
     }
 
     // beam_ssa_type:eval_bif_1/4
-    internal static object Run_eval_bif_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_eval_bif_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "b_set")
         {
@@ -513,6 +604,7 @@ internal static partial class Pass_beam_ssa_type
                     throw Failure("badmatch", temp10);
                 }
                 _ = temp10;
+
                 return cons12.Head;
             }
             if (temp3 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "t_integer" && cons14.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "t_integer" && tuple17[1] is object[] { Length: 2 } tuple18 && Same(tuple18[0], 0L) && Same(tuple18[1], 0L) && ReferenceEquals(cons16.Tail, Empty) && (Guard(() =>
@@ -539,6 +631,7 @@ internal static partial class Pass_beam_ssa_type
                         throw Failure("badmatch", temp25);
                     }
                     _ = temp25;
+
                     return cons27.Head;
                 }
                 if (temp23 is "false")
@@ -564,6 +657,7 @@ internal static partial class Pass_beam_ssa_type
                         throw Failure("badmatch", temp35);
                     }
                     _ = temp35;
+
                     return cons37.Head;
                 }
                 if (temp33 is "false")
@@ -576,7 +670,8 @@ internal static partial class Pass_beam_ssa_type
             {
                 return Pass_beam_ssa_type.Run_reassociate_3(arg0, arg2, arg3);
             }
-                return arg0;
+
+            return arg0;
         }
         throw NoClause("beam_ssa_type", "eval_bif_1", new object[] { arg0, arg1, arg2, arg3 });
     }
@@ -621,6 +716,7 @@ internal static partial class Pass_beam_ssa_type
                     var record27 = (object[])Record(temp22, "b_set", 5).Clone();
                     record27[3] = temp23;
                     record27[4] = temp26;
+
                     return record27;
                 }
                 if (Guard(() =>
@@ -635,6 +731,7 @@ internal static partial class Pass_beam_ssa_type
                     var record32 = (object[])Record(temp28, "b_set", 5).Clone();
                     record32[3] = temp29;
                     record32[4] = temp31;
+
                     return record32;
                 }
                 throw Failure("case_clause", temp20);
@@ -645,19 +742,21 @@ internal static partial class Pass_beam_ssa_type
             }
             throw Failure("case_clause", temp8);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // beam_ssa_type:simplify_args/3
     internal static object Run_simplify_args_3(object arg0, object arg1, object arg2)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_ssa_type.Run_simplify_arg_3(item4, arg1, arg2));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_ssa_type.Run_simplify_arg_3(item4, arg1, arg2));
+        }
+
+        return From(items2);
     }
 
     // beam_ssa_type:simplify_arg/3
@@ -694,9 +793,11 @@ internal static partial class Pass_beam_ssa_type
             var record15 = (object[])Record(temp12, "b_remote", 4).Clone();
             record15[1] = temp13;
             record15[2] = temp14;
+
             return record15;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // beam_ssa_type:sub_arg/2
@@ -737,7 +838,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return Pass_beam_ssa_type.Run_is_float_op_1_1(arg0);
         }
-            return "false";
+
+        return "false";
     }
 
     // beam_ssa_type:is_float_op_1/1
@@ -755,7 +857,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // beam_ssa_type:anno_float_arg/1
@@ -765,21 +868,33 @@ internal static partial class Pass_beam_ssa_type
         {
             return "float";
         }
-            return "convert";
+
+        return "convert";
     }
 
     // beam_ssa_type:return_type/2
     internal static object Run_return_type_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_beam_ssa_type.Run_st_filter_reachable_4(arg0, arg1, temp2, temp3);
-            _ = temp4;
-            return Pass_beam_ssa_type.Run_st_join_return_types_2(temp4, "none");
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = Pass_beam_ssa_type.Run_st_filter_reachable_4(
+            arg0,
+            arg1,
+            temp2,
+            temp3
+        );
+        _ = temp4;
+
+        return Pass_beam_ssa_type.Run_st_join_return_types_2(temp4, "none");
     }
 
     // beam_ssa_type:st_filter_reachable/4
-    internal static object Run_st_filter_reachable_4(object next0, object next1, object next2, object next3)
+    internal static object Run_st_filter_reachable_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -787,71 +902,72 @@ internal static partial class Pass_beam_ssa_type
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "call_self")
-        {
-            object temp5 = Pass_beam_ssa_type.Run_st_is_reachable_2(tuple3[0], arg1);
-            if (temp5 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "call_self")
             {
-                object temp7 = Pass_beam_ssa_type.Run_parallel_join_2(tuple4[1], arg1);
-                _ = temp7;
-                next0 = cons2.Tail;
-                next1 = temp7;
-                next2 = arg2;
-                next3 = arg3;
-                continue;
-            }
-            if (temp5 is "false")
-            {
-                object temp8 = new Link(cons2.Head, arg2);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp8;
-                next3 = arg3;
-                continue;
-            }
-            throw Failure("case_clause", temp5);
-        }
-        if (arg0 is Link cons9)
-        {
-            object temp10 = new Link(cons9.Head, arg3);
-            next0 = cons9.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = temp10;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp11 = Pass_beam_ssa_type.Run_st_any_reachable_2(arg2, arg1);
-            if (temp11 is "true")
-            {
-                object temp13 = ListOn(Empty, new object[] {  });
-                next0 = arg2;
-                next1 = arg1;
-                next2 = temp13;
-                next3 = arg3;
-                continue;
-            }
-            if (temp11 is "false")
-            {
-                var items14 = new List<object>();
-                object temp15 = arg3;
-                foreach (object item16 in Each(temp15))
+                object temp5 = Pass_beam_ssa_type.Run_st_is_reachable_2(tuple3[0], arg1);
+                if (temp5 is "true")
                 {
-                    if (!(item16 is object[] { Length: 2 } tuple17))
-                    {
-                        throw Failure("badmatch", item16);
-                    }
-                    if (Truth(Pass_beam_ssa_type.Run_st_is_reachable_2(tuple17[0], arg1)))
-                    {
-                        items14.Add(item16);
-                    }
+                    object temp7 = Pass_beam_ssa_type.Run_parallel_join_2(tuple4[1], arg1);
+                    _ = temp7;
+                    next0 = cons2.Tail;
+                    next1 = temp7;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
                 }
-                return From(items14);
+                if (temp5 is "false")
+                {
+                    object temp8 = new Link(cons2.Head, arg2);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp8;
+                    next3 = arg3;
+                    continue;
+                }
+                throw Failure("case_clause", temp5);
             }
-            throw Failure("case_clause", temp11);
-        }
-        throw NoClause("beam_ssa_type", "st_filter_reachable", new object[] { arg0, arg1, arg2, arg3 });
+            if (arg0 is Link cons9)
+            {
+                object temp10 = new Link(cons9.Head, arg3);
+                next0 = cons9.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = temp10;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp11 = Pass_beam_ssa_type.Run_st_any_reachable_2(arg2, arg1);
+                if (temp11 is "true")
+                {
+                    object temp13 = ListOn(Empty, new object[] { });
+                    next0 = arg2;
+                    next1 = arg1;
+                    next2 = temp13;
+                    next3 = arg3;
+                    continue;
+                }
+                if (temp11 is "false")
+                {
+                    var items14 = new List<object>();
+                    object temp15 = arg3;
+                    foreach (object item16 in Each(temp15))
+                    {
+                        if (!(item16 is object[] { Length: 2 } tuple17))
+                        {
+                            throw Failure("badmatch", item16);
+                        }
+                        if (Truth(Pass_beam_ssa_type.Run_st_is_reachable_2(tuple17[0], arg1)))
+                        {
+                            items14.Add(item16);
+                        }
+                    }
+
+                    return From(items14);
+                }
+                throw Failure("case_clause", temp11);
+            }
+            throw NoClause("beam_ssa_type", "st_filter_reachable", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -862,18 +978,18 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_beam_types.Run_join_2(tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_ssa_type", "st_join_return_types", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = Pass_beam_types.Run_join_2(tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_ssa_type", "st_join_return_types", new object[] { arg0, arg1 });
         }
     }
 
@@ -884,26 +1000,26 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_beam_ssa_type.Run_st_is_reachable_2(tuple3[0], arg1);
-            if (temp4 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                return "true";
+                object temp4 = Pass_beam_ssa_type.Run_st_is_reachable_2(tuple3[0], arg1);
+                if (temp4 is "true")
+                {
+                    return "true";
+                }
+                if (temp4 is "false")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                continue;
+                return "false";
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("beam_ssa_type", "st_any_reachable", new object[] { arg0, arg1 });
+            throw NoClause("beam_ssa_type", "st_any_reachable", new object[] { arg0, arg1 });
         }
     }
 
@@ -914,27 +1030,33 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_beam_types.Run_meet_2(cons2.Head, cons3.Head);
-            if (temp4 is "none")
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                return "false";
-            }
+                object temp4 = Pass_beam_types.Run_meet_2(cons2.Head, cons3.Head);
+                if (temp4 is "none")
+                {
+                    return "false";
+                }
                 next0 = cons2.Tail;
                 next1 = cons3.Tail;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("beam_ssa_type", "st_is_reachable", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return "true";
+            }
+            throw NoClause("beam_ssa_type", "st_is_reachable", new object[] { arg0, arg1 });
         }
     }
 
     // beam_ssa_type:update_success_types/5
-    internal static object Run_update_success_types_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_update_success_types_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "b_ret")
         {
@@ -974,7 +1096,8 @@ internal static partial class Pass_beam_ssa_type
             }
             throw Failure("case_clause", temp15);
         }
-            return arg4;
+
+        return arg4;
     }
 
     // beam_ssa_type:ust_limited/3
@@ -984,9 +1107,11 @@ internal static partial class Pass_beam_ssa_type
         {
             object temp3 = Pass_beam_ssa_type.Run_parallel_join_2(arg1, tuple2[1]);
             _ = temp3;
+
             return Pass_beam_ssa_type.Run_ust_limited_1_3(arg0, temp3, "none");
         }
-            return Pass_beam_ssa_type.Run_ust_limited_1_3(arg0, arg1, arg2);
+
+        return Pass_beam_ssa_type.Run_ust_limited_1_3(arg0, arg1, arg2);
     }
 
     // beam_ssa_type:ust_limited_1/3
@@ -995,6 +1120,7 @@ internal static partial class Pass_beam_ssa_type
         if (ReferenceEquals(arg0, Empty))
         {
             object temp2 = new object[] { arg1, arg2 };
+
             return new Link(temp2, Empty);
         }
         if (arg0 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && ReferenceEquals(cons3.Tail, Empty))
@@ -1004,6 +1130,7 @@ internal static partial class Pass_beam_ssa_type
             object temp6 = Pass_beam_types.Run_join_2(tuple4[1], arg2);
             _ = temp6;
             object temp7 = new object[] { temp5, temp6 };
+
             return new Link(temp7, Empty);
         }
         throw NoClause("beam_ssa_type", "ust_limited_1", new object[] { arg0, arg1, arg2 });
@@ -1028,35 +1155,50 @@ internal static partial class Pass_beam_ssa_type
         if (arg0 is Link cons4)
         {
             object temp5 = cons4.Head;
+
             return TransferCons(temp5, () => Pass_beam_ssa_type.Step_Run_ust_unlimited_3(cons4.Tail, arg1, arg2));
         }
         if (ReferenceEquals(arg0, Empty))
         {
             object temp6 = new object[] { arg1, arg2 };
+
             return new Link(temp6, Empty);
         }
         throw NoClause("beam_ssa_type", "ust_unlimited", new object[] { arg0, arg1, arg2 });
     }
 
     // beam_ssa_type:update_successors/5
-    internal static object Run_update_successors_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_update_successors_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "b_br" && tuple2[2] is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && tuple3[1] is "true")
         {
             object temp4 = Pass_beam_ssa_type.Run_update_successor_3(tuple2[3], arg1, arg3);
+
             return new object[] { arg0, temp4 };
         }
         if (arg0 is object[] { Length: 5 } tuple5 && tuple5[0] is "b_br" && tuple5[2] is object[] { Length: 2 } tuple6 && tuple6[0] is "b_var")
         {
             object temp7 = Builtin("erlang", "is_map_key", new object[] { tuple5[2], arg4 });
             _ = temp7;
-            object temp8 = Pass_beam_ssa_type.Run_infer_types_br_4(tuple5[2], arg1, temp7, arg2);
+            object temp8 = Pass_beam_ssa_type.Run_infer_types_br_4(
+                tuple5[2],
+                arg1,
+                temp7,
+                arg2
+            );
             if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is Table map11 && tuple10[1] is Table map12)
             {
                 object temp13 = Pass_beam_ssa_type.Run_update_successor_3(tuple5[3], tuple10[0], arg3);
                 _ = temp13;
                 object temp14 = Pass_beam_ssa_type.Run_update_successor_3(tuple5[4], tuple10[1], temp13);
                 _ = temp14;
+
                 return new object[] { arg0, temp14 };
             }
             if (temp8 is object[] { Length: 2 } tuple15 && tuple15[0] is Table map16 && tuple15[1] is "none")
@@ -1069,6 +1211,7 @@ internal static partial class Pass_beam_ssa_type
                 object temp20 = record19;
                 _ = temp20;
                 object temp21 = Pass_beam_ssa_type.Run_update_successor_3(tuple5[3], tuple15[0], arg3);
+
                 return new object[] { temp20, temp21 };
             }
             if (temp8 is object[] { Length: 2 } tuple22 && tuple22[0] is "none" && tuple22[1] is Table map23)
@@ -1081,6 +1224,7 @@ internal static partial class Pass_beam_ssa_type
                 object temp27 = record26;
                 _ = temp27;
                 object temp28 = Pass_beam_ssa_type.Run_update_successor_3(tuple5[4], tuple22[1], arg3);
+
                 return new object[] { temp27, temp28 };
             }
             throw Failure("case_clause", temp8);
@@ -1090,8 +1234,17 @@ internal static partial class Pass_beam_ssa_type
             object temp31 = Builtin("erlang", "is_map_key", new object[] { tuple29[2], arg4 });
             _ = temp31;
             object temp32 = Pass_beam_ssa_type.Run_concrete_type_2(tuple29[2], arg1);
-            object temp33 = ListOn(Empty, new object[] {  });
-            object temp34 = Pass_beam_ssa_type.Run_update_switch_8(tuple29[4], tuple29[2], temp32, arg1, arg2, arg3, temp31, temp33);
+            object temp33 = ListOn(Empty, new object[] { });
+            object temp34 = Pass_beam_ssa_type.Run_update_switch_8(
+                tuple29[4],
+                tuple29[2],
+                temp32,
+                arg1,
+                arg2,
+                arg3,
+                temp31,
+                temp33
+            );
             if (!(temp34 is object[] { Length: 3 } tuple35))
             {
                 throw Failure("badmatch", temp34);
@@ -1117,6 +1270,7 @@ internal static partial class Pass_beam_ssa_type
                     record50[4] = tuple46[0];
                     object temp51 = record50;
                     _ = temp51;
+
                     return new object[] { temp51, tuple35[2] };
                 }
                 if (temp38 is Link cons52 && cons52.Head is object[] { Length: 2 } tuple53)
@@ -1127,6 +1281,7 @@ internal static partial class Pass_beam_ssa_type
                     record55[4] = cons52.Tail;
                     object temp56 = record55;
                     _ = temp56;
+
                     return new object[] { temp56, tuple35[2] };
                 }
                 throw Failure("case_clause", temp38);
@@ -1140,6 +1295,7 @@ internal static partial class Pass_beam_ssa_type
                 record60[4] = tuple35[0];
                 object temp61 = record60;
                 _ = temp61;
+
                 return new object[] { temp61, temp58 };
             }
             throw Failure("case_clause", temp36);
@@ -1152,7 +1308,16 @@ internal static partial class Pass_beam_ssa_type
     }
 
     // beam_ssa_type:update_switch/8
-    internal static object Run_update_switch_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_update_switch_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -1164,39 +1329,45 @@ internal static partial class Pass_beam_ssa_type
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg3);
-            _ = temp4;
-            object temp5 = Pass_beam_types.Run_is_singleton_type_1(temp4);
-            object result6;
-            if (temp5 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                result6 = Pass_beam_types.Run_subtract_2(arg2, temp4);
-            }
-            else if (temp5 is "false")
-            {
-                result6 = arg2;
-            }
-            else
-            {
-                throw Failure("case_clause", temp5);
-            }
-            object temp7 = result6;
-            _ = temp7;
-            object temp8 = Pass_beam_ssa_type.Run_infer_types_switch_5(arg1, tuple3[0], arg3, arg6, arg4);
-            if (temp8 is "none")
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp7;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = arg7;
-                continue;
-            }
+                object temp4 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg3);
+                _ = temp4;
+                object temp5 = Pass_beam_types.Run_is_singleton_type_1(temp4);
+                object result6;
+                if (temp5 is "true")
+                {
+                    result6 = Pass_beam_types.Run_subtract_2(arg2, temp4);
+                }
+                else if (temp5 is "false")
+                {
+                    result6 = arg2;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp5);
+                }
+                object temp7 = result6;
+                _ = temp7;
+                object temp8 = Pass_beam_ssa_type.Run_infer_types_switch_5(
+                    arg1,
+                    tuple3[0],
+                    arg3,
+                    arg6,
+                    arg4
+                );
+                if (temp8 is "none")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp7;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = arg7;
+                    continue;
+                }
                 object temp10 = Pass_beam_ssa_type.Run_update_successor_3(tuple3[1], temp8, arg5);
                 _ = temp10;
                 object temp11 = new Link(cons2.Head, arg7);
@@ -1209,63 +1380,71 @@ internal static partial class Pass_beam_ssa_type
                 next6 = arg6;
                 next7 = temp11;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is "none")
-        {
-            object temp12 = Builtin("lists", "reverse", new object[] { arg7 });
-            return new object[] { temp12, "none", arg5 };
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp13 = Pass_beam_types.Run_get_singleton_value_1(arg2);
-            object result14;
-            if (temp13 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok")
-            {
-                object temp16 = new object[] { "b_literal", tuple15[1] };
-                _ = temp16;
-                result14 = Pass_beam_ssa_type.Run_infer_types_switch_5(arg1, temp16, arg3, arg6, arg4);
             }
-            else if (temp13 is "error")
+            if (ReferenceEquals(arg0, Empty) && arg2 is "none")
             {
-                object temp17 = arg4;
-                if (!(temp17 is Table map18 && map18.Find(arg1, out var entry19)))
+                object temp12 = Builtin("lists", "reverse", new object[] { arg7 });
+
+                return new object[] { temp12, "none", arg5 };
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp13 = Pass_beam_types.Run_get_singleton_value_1(arg2);
+                object result14;
+                if (temp13 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok")
                 {
-                    throw Failure("badmatch", temp17);
+                    object temp16 = new object[] { "b_literal", tuple15[1] };
+                    _ = temp16;
+                    result14 = Pass_beam_ssa_type.Run_infer_types_switch_5(
+                        arg1,
+                        temp16,
+                        arg3,
+                        arg6,
+                        arg4
+                    );
                 }
-                _ = temp17;
-                object temp20 = new object[] { arg1, arg2 };
-                object temp21 = Pass_beam_ssa_type.Run_infer_eq_type_2(entry19, arg2);
-                object temp22 = new Link(temp20, temp21);
-                _ = temp22;
-                object temp23 = Pass_beam_ssa_type.Run_meet_types_2(temp22, arg3);
-                object result24;
-                if (temp23 is "none")
+                else if (temp13 is "error")
                 {
-                    result24 = "none";
-                }
-                else if (Guard(() =>
-                {
-                    return arg6;
-                }))
-                {
-                    result24 = Pass_beam_ssa_type.Run_ts_remove_var_2(arg1, temp23);
+                    object temp17 = arg4;
+                    if (!(temp17 is Table map18 && map18.Find(arg1, out var entry19)))
+                    {
+                        throw Failure("badmatch", temp17);
+                    }
+                    _ = temp17;
+                    object temp20 = new object[] { arg1, arg2 };
+                    object temp21 = Pass_beam_ssa_type.Run_infer_eq_type_2(entry19, arg2);
+                    object temp22 = new Link(temp20, temp21);
+                    _ = temp22;
+                    object temp23 = Pass_beam_ssa_type.Run_meet_types_2(temp22, arg3);
+                    object result24;
+                    if (temp23 is "none")
+                    {
+                        result24 = "none";
+                    }
+                    else if (Guard(() =>
+                    {
+                        return arg6;
+                    }))
+                    {
+                        result24 = Pass_beam_ssa_type.Run_ts_remove_var_2(arg1, temp23);
+                    }
+                    else
+                    {
+                        result24 = temp23;
+                    }
+                    result14 = result24;
                 }
                 else
                 {
-                    result24 = temp23;
+                    throw Failure("case_clause", temp13);
                 }
-                result14 = result24;
+                object temp25 = result14;
+                _ = temp25;
+                object temp26 = Builtin("lists", "reverse", new object[] { arg7 });
+
+                return new object[] { temp26, temp25, arg5 };
             }
-            else
-            {
-                throw Failure("case_clause", temp13);
-            }
-            object temp25 = result14;
-            _ = temp25;
-            object temp26 = Builtin("lists", "reverse", new object[] { arg7 });
-            return new object[] { temp26, temp25, arg5 };
-        }
-        throw NoClause("beam_ssa_type", "update_switch", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
+            throw NoClause("beam_ssa_type", "update_switch", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
         }
     }
 
@@ -1276,26 +1455,28 @@ internal static partial class Pass_beam_ssa_type
         {
             return arg2;
         }
-            object temp2 = arg2;
-            if (temp2 is Table map4 && map4.Find(arg0, out var entry5) && entry5 is object[] { Length: 2 } tuple6 && tuple6[0] is "outgoing")
-            {
-                return arg2;
-            }
-            if (temp2 is Table map7 && map7.Find(arg0, out var entry8) && entry8 is object[] { Length: 2 } tuple9 && tuple9[0] is "incoming")
-            {
-                object temp10 = Pass_beam_ssa_type.Run_join_types_2(arg1, tuple9[1]);
-                _ = temp10;
-                object temp11 = arg2;
-                object temp12 = new object[] { "incoming", temp10 };
-                return ExpectMap(temp11).Set(arg0, temp12, true);
-            }
-            if (temp2 is Table map13)
-            {
-                object temp14 = arg2;
-                object temp15 = new object[] { "incoming", arg1 };
-                return ExpectMap(temp14).Set(arg0, temp15, false);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = arg2;
+        if (temp2 is Table map4 && map4.Find(arg0, out var entry5) && entry5 is object[] { Length: 2 } tuple6 && tuple6[0] is "outgoing")
+        {
+            return arg2;
+        }
+        if (temp2 is Table map7 && map7.Find(arg0, out var entry8) && entry8 is object[] { Length: 2 } tuple9 && tuple9[0] is "incoming")
+        {
+            object temp10 = Pass_beam_ssa_type.Run_join_types_2(arg1, tuple9[1]);
+            _ = temp10;
+            object temp11 = arg2;
+            object temp12 = new object[] { "incoming", temp10 };
+
+            return ExpectMap(temp11).Set(arg0, temp12, true);
+        }
+        if (temp2 is Table map13)
+        {
+            object temp14 = arg2;
+            object temp15 = new object[] { "incoming", arg1 };
+
+            return ExpectMap(temp14).Set(arg0, temp15, false);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_ssa_type:update_types/3
@@ -1303,16 +1484,29 @@ internal static partial class Pass_beam_ssa_type
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "b_set")
         {
-            object temp3 = Pass_beam_ssa_type.Run_type_5(tuple2[3], tuple2[4], tuple2[1], arg1, arg2);
+            object temp3 = Pass_beam_ssa_type.Run_type_5(
+                tuple2[3],
+                tuple2[4],
+                tuple2[1],
+                arg1,
+                arg2
+            );
             _ = temp3;
             object temp4 = arg1;
+
             return ExpectMap(temp4).Set(tuple2[2], temp3, false);
         }
         throw NoClause("beam_ssa_type", "update_types", new object[] { arg0, arg1, arg2 });
     }
 
     // beam_ssa_type:type/5
-    internal static object Run_type_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_type_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "bif")
         {
@@ -1325,6 +1519,7 @@ internal static partial class Pass_beam_ssa_type
                 if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "element" && tuple9[1] is Link cons10 && cons10.Tail is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "b_literal" && ReferenceEquals(cons11.Tail, Empty) && Guard(() =>
                 {
                     object temp13 = Builtin("erlang", "tuple_size", new object[] { tuple12[1] });
+
                     return Binary("\u003E", temp13, 0L);
                 }))
                 {
@@ -1376,6 +1571,7 @@ internal static partial class Pass_beam_ssa_type
             }
             object temp30 = result18;
             _ = temp30;
+
             return new object[] { "t_bitstring", temp16, temp30 };
         }
         if (arg0 is "bs_extract" && arg1 is Link cons31 && ReferenceEquals(cons31.Tail, Empty))
@@ -1386,6 +1582,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp32);
             }
             _ = temp32;
+
             return Pass_beam_ssa_type.Run_bs_match_type_3(tuple35[1], cons36.Tail, arg3);
         }
         if (arg0 is "bs_start_match" && arg1 is Link cons37 && cons37.Tail is Link cons38 && ReferenceEquals(cons38.Tail, Empty))
@@ -1397,9 +1594,10 @@ internal static partial class Pass_beam_ssa_type
             {
                 return "none";
             }
-                object temp43 = Pass_beam_types.Run_get_bs_matchable_unit_1(temp41);
-                _ = temp43;
-                return new object[] { "t_bs_context", temp43 };
+            object temp43 = Pass_beam_types.Run_get_bs_matchable_unit_1(temp41);
+            _ = temp43;
+
+            return new object[] { "t_bs_context", temp43 };
         }
         if (arg0 is "bs_match" && arg1 is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45 && tuple45[0] is "b_literal" && tuple45[1] is "binary" && cons44.Tail is Link cons46 && cons46.Tail is Link cons47 && cons47.Tail is Link cons48 && cons48.Head is object[] { Length: 2 } tuple49 && tuple49[0] is "b_literal" && tuple49[1] is "all" && cons48.Tail is Link cons50 && cons50.Head is object[] { Length: 2 } tuple51 && tuple51[0] is "b_literal" && ReferenceEquals(cons50.Tail, Empty))
         {
@@ -1407,6 +1605,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp52;
             object temp53 = new object[] { "t_bs_context", tuple51[1] };
             _ = temp53;
+
             return Pass_beam_types.Run_meet_2(temp52, temp53);
         }
         if (arg0 is "bs_match")
@@ -1422,16 +1621,17 @@ internal static partial class Pass_beam_ssa_type
             {
                 return "none";
             }
-                object temp60 = Pass_beam_ssa_type.Run_concrete_type_2(cons57.Head, arg3);
-                if (!(temp60 is object[] { Length: 2 } tuple61 && tuple61[0] is "t_bs_context"))
-                {
-                    throw Failure("badmatch", temp60);
-                }
-                _ = temp60;
-                object temp62 = Pass_beam_ssa_type.Run_bs_match_stride_3(tuple56[1], cons57.Tail, arg3);
-                _ = temp62;
-                object temp63 = Pass_beam_ssa_type.Run_gcd_2(temp62, tuple61[1]);
-                return new object[] { "t_bs_context", temp63 };
+            object temp60 = Pass_beam_ssa_type.Run_concrete_type_2(cons57.Head, arg3);
+            if (!(temp60 is object[] { Length: 2 } tuple61 && tuple61[0] is "t_bs_context"))
+            {
+                throw Failure("badmatch", temp60);
+            }
+            _ = temp60;
+            object temp62 = Pass_beam_ssa_type.Run_bs_match_stride_3(tuple56[1], cons57.Tail, arg3);
+            _ = temp62;
+            object temp63 = Pass_beam_ssa_type.Run_gcd_2(temp62, tuple61[1]);
+
+            return new object[] { "t_bs_context", temp63 };
         }
         if (arg0 is "bs_get_tail" && arg1 is Link cons64 && ReferenceEquals(cons64.Tail, Empty))
         {
@@ -1441,11 +1641,13 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp65);
             }
             _ = temp65;
+
             return new object[] { "t_bitstring", tuple66[1], "false" };
         }
         if (arg0 is "call" && arg1 is Link cons67 && cons67.Head is object[] { Length: 4 } tuple68 && tuple68[0] is "b_remote" && tuple68[1] is object[] { Length: 2 } tuple69 && tuple69[0] is "b_literal" && tuple68[2] is object[] { Length: 2 } tuple70 && tuple70[0] is "b_literal" && Guard(() =>
         {
             object temp71 = Builtin("erlang", "is_atom", new object[] { tuple69[1] });
+
             return (Truth(temp71) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_atom", new object[] { tuple70[1] });
@@ -1460,6 +1662,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp73);
             }
             _ = temp73;
+
             return tuple74[0];
         }
         if (arg0 is "call" && arg1 is Link cons75 && cons75.Head is object[] { Length: 4 } tuple76 && tuple76[0] is "b_remote")
@@ -1545,6 +1748,7 @@ internal static partial class Pass_beam_ssa_type
             }))
             {
                 object temp123 = ListOn(Empty, new object[] { "error", "exit", "throw" });
+
                 return new object[] { "t_atom", temp123 };
             }
             if (temp120 is object[] { Length: 5 } tuple124 && tuple124[0] is "b_set" && tuple124[3] is "landingpad" && Guard(() =>
@@ -1579,6 +1783,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp131);
             }
             _ = temp131;
+
             return tuple132[0];
         }
         if (arg0 is "get_tl" && arg1 is Link cons133 && ReferenceEquals(cons133.Tail, Empty))
@@ -1597,6 +1802,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp138);
             }
             _ = temp138;
+
             return tuple139[0];
         }
         if (arg0 is "get_map_element" && arg1 is Link cons140 && cons140.Tail is Link cons141 && ReferenceEquals(cons141.Tail, Empty))
@@ -1612,6 +1818,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp145);
             }
             _ = temp145;
+
             return tuple146[0];
         }
         if (arg0 is "get_tuple_element" && arg1 is Link cons147 && cons147.Tail is Link cons148 && ReferenceEquals(cons148.Tail, Empty))
@@ -1624,30 +1831,35 @@ internal static partial class Pass_beam_ssa_type
             _ = temp149;
             object temp151 = Binary("\u002B", tuple150[1], 1L);
             _ = temp151;
-            return new Closure(1, args152 =>
+
+            return new Closure(
+                1,
+                args152 =>
             {
                 object result154;
                 object merged_Ts_158;
                 object merged_Size_159;
                 object merged_Es_160;
-                    object temp155 = Pass_beam_ssa_type.Run_normalized_type_2(cons147.Head, args152[0]);
-                    if (!(temp155 is object[] { Length: 4 } tuple156 && tuple156[0] is "t_tuple"))
-                    {
-                        throw Failure("badmatch", temp155);
-                    }
-                    _ = temp155;
-                    object temp157 = Binary("=\u003C", temp151, tuple156[1]);
-                    if (!(temp157 is "true"))
-                    {
-                        throw Failure("badmatch", temp157);
-                    }
-                    _ = temp157;
-                    result154 = Pass_beam_types.Run_get_tuple_element_2(temp151, tuple156[3]);
+                object temp155 = Pass_beam_ssa_type.Run_normalized_type_2(cons147.Head, args152[0]);
+                if (!(temp155 is object[] { Length: 4 } tuple156 && tuple156[0] is "t_tuple"))
+                {
+                    throw Failure("badmatch", temp155);
+                }
+                _ = temp155;
+                object temp157 = Binary("=\u003C", temp151, tuple156[1]);
+                if (!(temp157 is "true"))
+                {
+                    throw Failure("badmatch", temp157);
+                }
+                _ = temp157;
+                result154 = Pass_beam_types.Run_get_tuple_element_2(temp151, tuple156[3]);
                 merged_Ts_158 = args152[0];
                 merged_Size_159 = tuple156[1];
                 merged_Es_160 = tuple156[3];
+
                 return result154;
-            });
+            }
+            );
         }
         if (arg0 is "has_map_field" && arg1 is Link cons161 && cons161.Tail is Link cons162 && ReferenceEquals(cons162.Tail, Empty))
         {
@@ -1668,6 +1880,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp168);
             }
             _ = temp168;
+
             return tuple167[0];
         }
         if (arg0 is "is_nonempty_list" && arg1 is Link cons169 && ReferenceEquals(cons169.Tail, Empty))
@@ -1706,6 +1919,7 @@ internal static partial class Pass_beam_ssa_type
             object temp186 = Binary("-", tuple183[2], temp185);
             _ = temp186;
             object temp187 = new object[] { tuple184[1], tuple183[2] };
+
             return new object[] { "t_fun", temp186, temp187, temp180 };
         }
         if (arg0 is "match_fail")
@@ -1722,6 +1936,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp192;
             object temp193 = Pass_beam_ssa_type.Run_concrete_type_2(cons191.Head, arg3);
             _ = temp193;
+
             return Pass_beam_types.Run_make_cons_2(temp192, temp193);
         }
         if (arg0 is "put_record")
@@ -1730,7 +1945,9 @@ internal static partial class Pass_beam_ssa_type
         }
         if (arg0 is "put_tuple")
         {
-            object temp206 = new Closure(2, args194 =>
+            object temp206 = new Closure(
+                2,
+                args194 =>
             {
                 object result196;
                 object merged_Arg_201;
@@ -1756,8 +1973,10 @@ internal static partial class Pass_beam_ssa_type
                 {
                     throw Failure("function_clause");
                 }
+
                 return result196;
-            });
+            }
+            );
             object temp207 = Table.Empty;
             object temp208 = new object[] { temp207, 1L };
             object temp209 = Builtin("lists", "foldl", new object[] { temp206, temp208, arg1 });
@@ -1767,6 +1986,7 @@ internal static partial class Pass_beam_ssa_type
             }
             _ = temp209;
             object temp211 = Builtin("erlang", "length", new object[] { arg1 });
+
             return new object[] { "t_tuple", temp211, "true", tuple210[0] };
         }
         if (arg0 is "raw_raise" && arg1 is Link cons212 && cons212.Tail is Link cons213 && cons213.Tail is Link cons214 && ReferenceEquals(cons214.Tail, Empty))
@@ -1780,7 +2000,8 @@ internal static partial class Pass_beam_ssa_type
             {
                 return "none";
             }
-                return Pass_beam_types.Run_make_atom_1("badarg");
+
+            return Pass_beam_types.Run_make_atom_1("badarg");
         }
         if (arg0 is "resume" && arg1 is Link cons220 && cons220.Tail is Link cons221 && ReferenceEquals(cons221.Tail, Empty))
         {
@@ -1801,9 +2022,11 @@ internal static partial class Pass_beam_ssa_type
         if (arg0 is "bs_init_writable" && arg1 is Link cons228 && ReferenceEquals(cons228.Tail, Empty))
         {
             object temp229 = new BitString(Convert.FromBase64String(""), 0);
+
             return Pass_beam_types.Run_make_type_from_value_1(temp229);
         }
-            return "any";
+
+        return "any";
     }
 
     // beam_ssa_type:update_tuple_type/3
@@ -1814,6 +2037,7 @@ internal static partial class Pass_beam_ssa_type
             object temp3 = Pass_beam_ssa_type.Run_update_tuple_type_1_2(arg0, arg2);
             _ = temp3;
             object temp4 = Pass_beam_ssa_type.Run_concrete_type_2(arg1, arg2);
+
             return Pass_beam_types.Run_update_tuple_2(temp4, temp3);
         }
         throw NoClause("beam_ssa_type", "update_tuple_type", new object[] { arg0, arg1, arg2 });
@@ -1831,11 +2055,12 @@ internal static partial class Pass_beam_ssa_type
         {
             object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons4.Head, arg1);
             object temp6 = new object[] { tuple3[1], temp5 };
+
             return TransferCons(temp6, () => Pass_beam_ssa_type.Step_Run_update_tuple_type_1_2(cons4.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_ssa_type", "update_tuple_type_1", new object[] { arg0, arg1 });
     }
@@ -1847,32 +2072,34 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
-        {
-            object temp5 = Builtin("erlang", "max", new object[] { tuple3[1], arg1 });
-            next0 = cons4.Tail;
-            next1 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp6 = Binary("\u003E=", arg1, 1L);
-            if (!(temp6 is "true"))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
             {
-                throw Failure("badmatch", temp6);
+                object temp5 = Builtin("erlang", "max", new object[] { tuple3[1], arg1 });
+                next0 = cons4.Tail;
+                next1 = temp5;
+                continue;
             }
-            _ = temp6;
-            return arg1;
-        }
-        throw NoClause("beam_ssa_type", "update_tuple_highest_index", new object[] { arg0, arg1 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp6 = Binary("\u003E=", arg1, 1L);
+                if (!(temp6 is "true"))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+
+                return arg1;
+            }
+            throw NoClause("beam_ssa_type", "update_tuple_highest_index", new object[] { arg0, arg1 });
         }
     }
 
     // beam_ssa_type:join_tuple_elements/1
     internal static object Run_join_tuple_elements_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            return Pass_beam_ssa_type.Run_join_tuple_elements_3(temp2, arg0, "none");
+        object temp2 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
+        return Pass_beam_ssa_type.Run_join_tuple_elements_3(temp2, arg0, "none");
     }
 
     // beam_ssa_type:join_tuple_elements/3
@@ -1883,10 +2110,10 @@ internal static partial class Pass_beam_ssa_type
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Same(arg0, 0L))
-        {
-            return arg2;
-        }
+            if (Same(arg0, 0L))
+            {
+                return arg2;
+            }
             object temp2 = Builtin("erlang", "element", new object[] { arg0, arg1 });
             object temp3 = Pass_beam_types.Run_make_type_from_value_1(temp2);
             _ = temp3;
@@ -1903,72 +2130,75 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:put_record_type/3
     internal static object Run_put_record_type_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg0;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        object temp2 = arg0;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = cons3.Head;
+        object result6;
+        if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "b_literal" && tuple7[1] is "empty")
+        {
+            result6 = Builtin("erlang", "map_get", new object[] { "record_defaults", arg1 });
+        }
+        else if (temp5 is object[] { Length: 2 } tuple8 && tuple8[0] is "b_var")
+        {
+            object temp9 = arg2;
+            object result10;
+            if (temp9 is Table map11 && map11.Find(temp5, out var entry12) && entry12 is object[] { Length: 3 } tuple13 && tuple13[0] is "t_record")
             {
-                throw Failure("badmatch", temp2);
+                result10 = tuple13[2];
             }
-            _ = temp2;
-            object temp5 = cons3.Head;
-            object result6;
-            if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "b_literal" && tuple7[1] is "empty")
+            else if (temp9 is Table map14)
             {
-                result6 = Builtin("erlang", "map_get", new object[] { "record_defaults", arg1 });
-            }
-            else if (temp5 is object[] { Length: 2 } tuple8 && tuple8[0] is "b_var")
-            {
-                object temp9 = arg2;
-                object result10;
-                if (temp9 is Table map11 && map11.Find(temp5, out var entry12) && entry12 is object[] { Length: 3 } tuple13 && tuple13[0] is "t_record")
-                {
-                    result10 = tuple13[2];
-                }
-                else if (temp9 is Table map14)
-                {
-                    result10 = Table.Empty;
-                }
-                else
-                {
-                    throw Failure("case_clause", temp9);
-                }
-                result6 = result10;
+                result10 = Table.Empty;
             }
             else
             {
-                throw Failure("case_clause", temp5);
+                throw Failure("case_clause", temp9);
             }
-            object temp15 = result6;
-            _ = temp15;
-            object temp16 = Pass_beam_ssa_type.Run_record_field_types_3(cons4.Tail, arg2, temp15);
-            _ = temp16;
-            object temp17 = cons4.Head;
-            if (temp17 is object[] { Length: 2 } tuple19 && tuple19[0] is "b_literal" && tuple19[1] is object[] { Length: 2 } tuple20 && Guard(() =>
+            result6 = result10;
+        }
+        else
+        {
+            throw Failure("case_clause", temp5);
+        }
+        object temp15 = result6;
+        _ = temp15;
+        object temp16 = Pass_beam_ssa_type.Run_record_field_types_3(cons4.Tail, arg2, temp15);
+        _ = temp16;
+        object temp17 = cons4.Head;
+        if (temp17 is object[] { Length: 2 } tuple19 && tuple19[0] is "b_literal" && tuple19[1] is object[] { Length: 2 } tuple20 && Guard(() =>
+        {
+            object temp21 = Builtin("erlang", "is_atom", new object[] { tuple20[0] });
+
+            return (Truth(temp21) ? Evaluate(() =>
             {
-                object temp21 = Builtin("erlang", "is_atom", new object[] { tuple20[0] });
-                return (Truth(temp21) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_atom", new object[] { tuple20[1] });
-                }) : "false");
-            }))
-            {
-                object temp22 = new object[] { tuple20[0], tuple20[1] };
-                return new object[] { "t_record", temp22, temp16 };
-            }
-            if (temp17 is object[] { Length: 2 } tuple23 && tuple23[0] is "b_literal" && tuple23[1] is "_")
-            {
-                return new object[] { "t_record", "nil", temp16 };
-            }
-            if (temp17 is object[] { Length: 2 } tuple24 && tuple24[0] is "b_literal" && Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { tuple24[1] });
-            }))
-            {
-                object temp25 = Builtin("erlang", "map_get", new object[] { "record_module", arg1 });
-                _ = temp25;
-                object temp26 = new object[] { temp25, tuple24[1] };
-                return new object[] { "t_record", temp26, temp16 };
-            }
-            throw Failure("case_clause", temp17);
+                return Builtin("erlang", "is_atom", new object[] { tuple20[1] });
+            }) : "false");
+        }))
+        {
+            object temp22 = new object[] { tuple20[0], tuple20[1] };
+
+            return new object[] { "t_record", temp22, temp16 };
+        }
+        if (temp17 is object[] { Length: 2 } tuple23 && tuple23[0] is "b_literal" && tuple23[1] is "_")
+        {
+            return new object[] { "t_record", "nil", temp16 };
+        }
+        if (temp17 is object[] { Length: 2 } tuple24 && tuple24[0] is "b_literal" && Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { tuple24[1] });
+        }))
+        {
+            object temp25 = Builtin("erlang", "map_get", new object[] { "record_module", arg1 });
+            _ = temp25;
+            object temp26 = new object[] { temp25, tuple24[1] };
+
+            return new object[] { "t_record", temp26, temp16 };
+        }
+        throw Failure("case_clause", temp17);
     }
 
     // beam_ssa_type:record_field_types/3
@@ -1979,31 +2209,32 @@ internal static partial class Pass_beam_ssa_type
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
-        {
-            object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons4.Head, arg1);
-            _ = temp5;
-            object temp6 = arg2;
-            object temp7 = new object[] { "present", temp5 };
-            object temp8 = ExpectMap(temp6).Set(tuple3[1], temp7, false);
-            next0 = cons4.Tail;
-            next1 = arg1;
-            next2 = temp8;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("beam_ssa_type", "record_field_types", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4)
+            {
+                object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons4.Head, arg1);
+                _ = temp5;
+                object temp6 = arg2;
+                object temp7 = new object[] { "present", temp5 };
+                object temp8 = ExpectMap(temp6).Set(tuple3[1], temp7, false);
+                next0 = cons4.Tail;
+                next1 = arg1;
+                next2 = temp8;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("beam_ssa_type", "record_field_types", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_ssa_type:put_map_type/3
     internal static object Run_put_map_type_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg2);
-            return Pass_beam_ssa_type.Run_pmt_1_3(arg1, arg2, temp2);
+        object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg2);
+
+        return Pass_beam_ssa_type.Run_pmt_1_3(arg1, arg2, temp2);
     }
 
     // beam_ssa_type:pmt_1/3
@@ -2014,40 +2245,50 @@ internal static partial class Pass_beam_ssa_type
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Tail is Link cons3)
-        {
-            object temp4 = Pass_beam_ssa_type.Run_concrete_type_2(cons2.Head, arg1);
-            _ = temp4;
-            object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons3.Head, arg1);
-            _ = temp5;
-            object temp6 = ListOn(Empty, new object[] { temp4, temp5, arg2 });
-            object temp7 = Pass_beam_call_types.Run_types_3("maps", "put", temp6);
-            if (!(temp7 is object[] { Length: 3 } tuple8))
+            if (arg0 is Link cons2 && cons2.Tail is Link cons3)
             {
-                throw Failure("badmatch", temp7);
+                object temp4 = Pass_beam_ssa_type.Run_concrete_type_2(cons2.Head, arg1);
+                _ = temp4;
+                object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(cons3.Head, arg1);
+                _ = temp5;
+                object temp6 = ListOn(Empty, new object[] { temp4, temp5, arg2 });
+                object temp7 = Pass_beam_call_types.Run_types_3("maps", "put", temp6);
+                if (!(temp7 is object[] { Length: 3 } tuple8))
+                {
+                    throw Failure("badmatch", temp7);
+                }
+                _ = temp7;
+                next0 = cons3.Tail;
+                next1 = arg1;
+                next2 = tuple8[0];
+                continue;
             }
-            _ = temp7;
-            next0 = cons3.Tail;
-            next1 = arg1;
-            next2 = tuple8[0];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("beam_ssa_type", "pmt_1", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("beam_ssa_type", "pmt_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_ssa_type:bs_size_unit/2
     internal static object Run_bs_size_unit_2(object arg0, object arg1)
     {
-            return Pass_beam_ssa_type.Run_bs_size_unit_4(arg0, arg1, 0L, 256L);
+        return Pass_beam_ssa_type.Run_bs_size_unit_4(
+            arg0,
+            arg1,
+            0L,
+            256L
+        );
     }
 
     // beam_ssa_type:bs_size_unit/4
-    internal static object Run_bs_size_unit_4(object next0, object next1, object next2, object next3)
+    internal static object Run_bs_size_unit_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2055,124 +2296,125 @@ internal static partial class Pass_beam_ssa_type
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "b_literal" && tuple5[1] is Link cons6 && cons4.Tail is Link cons7 && cons7.Tail is Link cons8)
-        {
-            object temp9 = new object[] { tuple3[1], cons7.Head, cons8.Head };
-            if (temp9 is object[] { Length: 3 } tuple11 && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is "b_literal" && tuple11[2] is object[] { Length: 2 } tuple13 && tuple13[0] is "b_literal" && tuple13[1] is "all" && Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "b_literal" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "b_literal" && tuple5[1] is Link cons6 && cons4.Tail is Link cons7 && cons7.Tail is Link cons8)
             {
-                return Builtin("erlang", "is_bitstring", new object[] { tuple12[1] });
-            }))
-            {
-                object temp14 = Builtin("erlang", "bit_size", new object[] { tuple12[1] });
-                object temp15 = Binary("\u002B", temp14, arg2);
-                _ = temp15;
-                next0 = cons8.Tail;
-                next1 = arg1;
-                next2 = temp15;
-                next3 = arg3;
-                continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple16 && tuple16[2] is object[] { Length: 2 } tuple17 && tuple17[0] is "b_literal" && tuple17[1] is "all")
-            {
-                object temp18 = Pass_beam_ssa_type.Run_concrete_type_2(cons7.Head, arg1);
-                if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "t_bitstring")
+                object temp9 = new object[] { tuple3[1], cons7.Head, cons8.Head };
+                if (temp9 is object[] { Length: 3 } tuple11 && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is "b_literal" && tuple11[2] is object[] { Length: 2 } tuple13 && tuple13[0] is "b_literal" && tuple13[1] is "all" && Guard(() =>
                 {
-                    object temp21 = Builtin("erlang", "max", new object[] { cons6.Head, tuple20[1] });
-                    _ = temp21;
-                    object temp22 = Pass_beam_ssa_type.Run_gcd_2(temp21, arg3);
+                    return Builtin("erlang", "is_bitstring", new object[] { tuple12[1] });
+                }))
+                {
+                    object temp14 = Builtin("erlang", "bit_size", new object[] { tuple12[1] });
+                    object temp15 = Binary("\u002B", temp14, arg2);
+                    _ = temp15;
                     next0 = cons8.Tail;
                     next1 = arg1;
-                    next2 = arg2;
-                    next3 = temp22;
+                    next2 = temp15;
+                    next3 = arg3;
                     continue;
                 }
+                if (temp9 is object[] { Length: 3 } tuple16 && tuple16[2] is object[] { Length: 2 } tuple17 && tuple17[0] is "b_literal" && tuple17[1] is "all")
+                {
+                    object temp18 = Pass_beam_ssa_type.Run_concrete_type_2(cons7.Head, arg1);
+                    if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "t_bitstring")
+                    {
+                        object temp21 = Builtin("erlang", "max", new object[] { cons6.Head, tuple20[1] });
+                        _ = temp21;
+                        object temp22 = Pass_beam_ssa_type.Run_gcd_2(temp21, arg3);
+                        next0 = cons8.Tail;
+                        next1 = arg1;
+                        next2 = arg2;
+                        next3 = temp22;
+                        continue;
+                    }
                     object temp23 = Pass_beam_ssa_type.Run_gcd_2(cons6.Head, arg3);
                     next0 = cons8.Tail;
                     next1 = arg1;
                     next2 = arg2;
                     next3 = temp23;
                     continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple24 && tuple24[0] is "utf8")
-            {
-                object temp25 = Binary("\u002B", 8L, arg2);
-                object temp26 = Pass_beam_ssa_type.Run_gcd_2(8L, arg3);
-                next0 = cons8.Tail;
-                next1 = arg1;
-                next2 = temp25;
-                next3 = temp26;
-                continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple27 && tuple27[0] is "utf16")
-            {
-                object temp28 = Binary("\u002B", 16L, arg2);
-                object temp29 = Pass_beam_ssa_type.Run_gcd_2(16L, arg3);
-                next0 = cons8.Tail;
-                next1 = arg1;
-                next2 = temp28;
-                next3 = temp29;
-                continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple30 && tuple30[0] is "utf32")
-            {
-                object temp31 = Binary("\u002B", 32L, arg2);
-                next0 = cons8.Tail;
-                next1 = arg1;
-                next2 = temp31;
-                next3 = arg3;
-                continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple32)
-            {
-                object temp33 = Pass_beam_ssa_type.Run_concrete_type_2(cons8.Head, arg1);
-                if (temp33 is object[] { Length: 2 } tuple35 && tuple35[0] is "t_integer" && tuple35[1] is object[] { Length: 2 } tuple36 && Same(tuple36[1], tuple36[0]) && Guard(() =>
+                }
+                if (temp9 is object[] { Length: 3 } tuple24 && tuple24[0] is "utf8")
                 {
-                    object temp37 = Builtin("erlang", "is_integer", new object[] { tuple36[0] });
-                    object temp38 = (Truth(temp37) ? Evaluate(() =>
-                    {
-                        return Builtin("erlang", "is_integer", new object[] { cons6.Head });
-                    }) : "false");
-                    return (Truth(temp38) ? Evaluate(() =>
-                    {
-                        return Binary("\u003E=", tuple36[0], 0L);
-                    }) : "false");
-                }))
-                {
-                    object temp39 = Binary("*", tuple36[0], cons6.Head);
-                    _ = temp39;
-                    object temp40 = Binary("\u002B", temp39, arg2);
+                    object temp25 = Binary("\u002B", 8L, arg2);
+                    object temp26 = Pass_beam_ssa_type.Run_gcd_2(8L, arg3);
                     next0 = cons8.Tail;
                     next1 = arg1;
-                    next2 = temp40;
+                    next2 = temp25;
+                    next3 = temp26;
+                    continue;
+                }
+                if (temp9 is object[] { Length: 3 } tuple27 && tuple27[0] is "utf16")
+                {
+                    object temp28 = Binary("\u002B", 16L, arg2);
+                    object temp29 = Pass_beam_ssa_type.Run_gcd_2(16L, arg3);
+                    next0 = cons8.Tail;
+                    next1 = arg1;
+                    next2 = temp28;
+                    next3 = temp29;
+                    continue;
+                }
+                if (temp9 is object[] { Length: 3 } tuple30 && tuple30[0] is "utf32")
+                {
+                    object temp31 = Binary("\u002B", 32L, arg2);
+                    next0 = cons8.Tail;
+                    next1 = arg1;
+                    next2 = temp31;
                     next3 = arg3;
                     continue;
                 }
-                if (Guard(() =>
+                if (temp9 is object[] { Length: 3 } tuple32)
                 {
-                    return Builtin("erlang", "is_integer", new object[] { cons6.Head });
-                }))
-                {
-                    object temp41 = Pass_beam_ssa_type.Run_gcd_2(cons6.Head, arg3);
-                    next0 = cons8.Tail;
-                    next1 = arg1;
-                    next2 = arg2;
-                    next3 = temp41;
-                    continue;
-                }
+                    object temp33 = Pass_beam_ssa_type.Run_concrete_type_2(cons8.Head, arg1);
+                    if (temp33 is object[] { Length: 2 } tuple35 && tuple35[0] is "t_integer" && tuple35[1] is object[] { Length: 2 } tuple36 && Same(tuple36[1], tuple36[0]) && Guard(() =>
+                    {
+                        object temp37 = Builtin("erlang", "is_integer", new object[] { tuple36[0] });
+                        object temp38 = (Truth(temp37) ? Evaluate(() =>
+                        {
+                            return Builtin("erlang", "is_integer", new object[] { cons6.Head });
+                        }) : "false");
+
+                        return (Truth(temp38) ? Evaluate(() =>
+                        {
+                            return Binary("\u003E=", tuple36[0], 0L);
+                        }) : "false");
+                    }))
+                    {
+                        object temp39 = Binary("*", tuple36[0], cons6.Head);
+                        _ = temp39;
+                        object temp40 = Binary("\u002B", temp39, arg2);
+                        next0 = cons8.Tail;
+                        next1 = arg1;
+                        next2 = temp40;
+                        next3 = arg3;
+                        continue;
+                    }
+                    if (Guard(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { cons6.Head });
+                    }))
+                    {
+                        object temp41 = Pass_beam_ssa_type.Run_gcd_2(cons6.Head, arg3);
+                        next0 = cons8.Tail;
+                        next1 = arg1;
+                        next2 = arg2;
+                        next3 = temp41;
+                        continue;
+                    }
                     object temp42 = Pass_beam_ssa_type.Run_gcd_2(1L, arg3);
                     next0 = cons8.Tail;
                     next1 = arg1;
                     next2 = arg2;
                     next3 = temp42;
                     continue;
+                }
+                throw Failure("case_clause", temp9);
             }
-            throw Failure("case_clause", temp9);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Pass_beam_ssa_type.Run_gcd_2(arg2, arg3);
-        }
-        throw NoClause("beam_ssa_type", "bs_size_unit", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Pass_beam_ssa_type.Run_gcd_2(arg2, arg3);
+            }
+            throw NoClause("beam_ssa_type", "bs_size_unit", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -2189,7 +2431,8 @@ internal static partial class Pass_beam_ssa_type
             {
                 return Binary("*", tuple9[0], tuple5[1]);
             }
-                return tuple5[1];
+
+            return tuple5[1];
         }
         if (arg0 is "string" && arg1 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "b_literal" && ReferenceEquals(cons10.Tail, Empty))
         {
@@ -2207,7 +2450,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return 32L;
         }
-            return 1L;
+
+        return 1L;
     }
 
     // beam_ssa_type:bs_match_type/3
@@ -2221,6 +2465,7 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp2);
             }
             _ = temp2;
+
             return new object[] { "t_bitstring", tuple6[1], "false" };
         }
         if (arg0 is "float")
@@ -2249,6 +2494,7 @@ internal static partial class Pass_beam_ssa_type
                     {
                         return Binary("\u003E=", tuple21[1], 1L);
                     }) : "false");
+
                     return (Truth(temp23) ? Evaluate(() =>
                     {
                         return Binary("=\u003C", tuple21[1], 64L);
@@ -2261,6 +2507,7 @@ internal static partial class Pass_beam_ssa_type
                         object temp26 = Binary("bsl", 1L, tuple21[1]);
                         object temp27 = Binary("-", temp26, 1L);
                         _ = temp27;
+
                         return Pass_beam_types.Run_make_integer_2(0L, temp27);
                     }
                     if (temp24 is "false")
@@ -2271,6 +2518,7 @@ internal static partial class Pass_beam_ssa_type
                         _ = temp30;
                         object temp31 = Unary("-", Binary("\u002B", temp30, 1L));
                         _ = temp31;
+
                         return Pass_beam_types.Run_make_integer_2(temp31, temp30);
                     }
                     throw Failure("case_clause", temp24);
@@ -2279,17 +2527,18 @@ internal static partial class Pass_beam_ssa_type
                 {
                     return Pass_beam_types.Run_make_integer_1(0L);
                 }
-                    object temp33 = Builtin("lists", "member", new object[] { "unsigned", tuple9[1] });
-                    if (temp33 is "true")
-                    {
-                        object temp35 = new object[] { 0L, "\u002Binf" };
-                        return new object[] { "t_integer", temp35 };
-                    }
-                    if (temp33 is "false")
-                    {
-                        return new object[] { "t_integer", "any" };
-                    }
-                    throw Failure("case_clause", temp33);
+                object temp33 = Builtin("lists", "member", new object[] { "unsigned", tuple9[1] });
+                if (temp33 is "true")
+                {
+                    object temp35 = new object[] { 0L, "\u002Binf" };
+
+                    return new object[] { "t_integer", temp35 };
+                }
+                if (temp33 is "false")
+                {
+                    return new object[] { "t_integer", "any" };
+                }
+                throw Failure("case_clause", temp33);
             }
             if (temp15 is "none")
             {
@@ -2319,51 +2568,56 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:normalized_types/2
     internal static object Run_normalized_types_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_ssa_type.Run_normalized_type_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_ssa_type.Run_normalized_type_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // beam_ssa_type:normalized_type/2
     internal static object Run_normalized_type_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
-            return Pass_beam_types.Run_normalize_1(temp2);
+        object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
+
+        return Pass_beam_types.Run_normalize_1(temp2);
     }
 
     // beam_ssa_type:argument_types/2
     internal static object Run_argument_types_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_ssa_type.Run_argument_type_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_ssa_type.Run_argument_type_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // beam_ssa_type:argument_type/2
     internal static object Run_argument_type_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
-            return Pass_beam_types.Run_limit_depth_1(temp2);
+        object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
+
+        return Pass_beam_types.Run_limit_depth_1(temp2);
     }
 
     // beam_ssa_type:concrete_types/2
     internal static object Run_concrete_types_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_ssa_type.Run_concrete_type_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_ssa_type.Run_concrete_type_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // beam_ssa_type:concrete_type/2
@@ -2385,6 +2639,7 @@ internal static partial class Pass_beam_ssa_type
             if (temp7 is "true")
             {
                 object temp9 = entry6;
+
                 return Apply(temp9, new object[] { arg1 });
             }
             if (temp7 is "false")
@@ -2397,7 +2652,12 @@ internal static partial class Pass_beam_ssa_type
     }
 
     // beam_ssa_type:infer_types_br/4
-    internal static object Run_infer_types_br_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_infer_types_br_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "b_var")
         {
@@ -2414,6 +2674,7 @@ internal static partial class Pass_beam_ssa_type
                 _ = temp7;
                 object temp8 = Pass_beam_ssa_type.Run_ts_remove_var_2(arg0, tuple4[1]);
                 _ = temp8;
+
                 return new object[] { temp7, temp8 };
             }
             if (temp5 is "false")
@@ -2422,6 +2683,7 @@ internal static partial class Pass_beam_ssa_type
                 _ = temp9;
                 object temp10 = Pass_beam_ssa_type.Run_infer_br_value_3(arg0, "false", tuple4[1]);
                 _ = temp10;
+
                 return new object[] { temp9, temp10 };
             }
             throw Failure("case_clause", temp5);
@@ -2432,92 +2694,118 @@ internal static partial class Pass_beam_ssa_type
     // beam_ssa_type:infer_types_br_1/3
     internal static object Run_infer_types_br_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg2;
-            if (!(temp2 is Table map3 && map3.Find(arg0, out var entry4) && entry4 is object[] { Length: 5 } tuple5 && tuple5[0] is "b_set"))
+        object temp2 = arg2;
+        if (!(temp2 is Table map3 && map3.Find(arg0, out var entry4) && entry4 is object[] { Length: 5 } tuple5 && tuple5[0] is "b_set"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_beam_ssa_type.Run_inv_relop_1(tuple5[3]);
+        if (temp6 is "none")
+        {
+            object temp8 = Pass_beam_ssa_type.Run_infer_type_4(
+                tuple5[3],
+                tuple5[4],
+                arg1,
+                arg2
+            );
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp6 = Pass_beam_ssa_type.Run_inv_relop_1(tuple5[3]);
-            if (temp6 is "none")
+            _ = temp8;
+            object temp10 = Pass_beam_ssa_type.Run_meet_types_2(tuple9[0], arg1);
+            _ = temp10;
+            object temp11 = Pass_beam_ssa_type.Run_subtract_types_2(tuple9[1], arg1);
+            _ = temp11;
+
+            return new object[] { temp10, temp11 };
+        }
+        object temp12 = tuple5[3];
+        if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[0] is "bif"))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = Pass_beam_ssa_type.Run_concrete_types_2(tuple5[4], arg1);
+        _ = temp14;
+        object temp15 = Pass_beam_ssa_type.Run_infer_relop_4(
+            tuple13[1],
+            tuple5[4],
+            temp14,
+            arg2
+        );
+        if (!(temp15 is object[] { Length: 2 } tuple16))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp20 = Evaluate(() =>
+        {
+            object temp17 = Pass_beam_ssa_type.Run_meet_types_2(tuple16[0], arg1);
+            if (!(temp17 is Table map18))
             {
-                object temp8 = Pass_beam_ssa_type.Run_infer_type_4(tuple5[3], tuple5[4], arg1, arg2);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
+                object result19;
+                if (temp17 is "none")
                 {
-                    throw Failure("badmatch", temp8);
+                    result19 = "none";
                 }
-                _ = temp8;
-                object temp10 = Pass_beam_ssa_type.Run_meet_types_2(tuple9[0], arg1);
-                _ = temp10;
-                object temp11 = Pass_beam_ssa_type.Run_subtract_types_2(tuple9[1], arg1);
-                _ = temp11;
-                return new object[] { temp10, temp11 };
+                else
+                {
+                    throw Failure("else_clause", temp17);
+                }
+
+                return result19;
             }
-                object temp12 = tuple5[3];
-                if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[0] is "bif"))
+            _ = temp17;
+
+            return Pass_beam_ssa_type.Run_subtract_types_2(tuple16[1], temp17);
+        });
+        _ = temp20;
+        object temp21 = Pass_beam_ssa_type.Run_infer_relop_4(
+            temp6,
+            tuple5[4],
+            temp14,
+            arg2
+        );
+        if (!(temp21 is object[] { Length: 2 } tuple22))
+        {
+            throw Failure("badmatch", temp21);
+        }
+        _ = temp21;
+        object temp26 = Evaluate(() =>
+        {
+            object temp23 = Pass_beam_ssa_type.Run_meet_types_2(tuple22[0], arg1);
+            if (!(temp23 is Table map24))
+            {
+                object result25;
+                if (temp23 is "none")
                 {
-                    throw Failure("badmatch", temp12);
+                    result25 = "none";
                 }
-                _ = temp12;
-                object temp14 = Pass_beam_ssa_type.Run_concrete_types_2(tuple5[4], arg1);
-                _ = temp14;
-                object temp15 = Pass_beam_ssa_type.Run_infer_relop_4(tuple13[1], tuple5[4], temp14, arg2);
-                if (!(temp15 is object[] { Length: 2 } tuple16))
+                else
                 {
-                    throw Failure("badmatch", temp15);
+                    throw Failure("else_clause", temp23);
                 }
-                _ = temp15;
-                object temp20 = Evaluate(() =>
-                {
-                    object temp17 = Pass_beam_ssa_type.Run_meet_types_2(tuple16[0], arg1);
-                    if (!(temp17 is Table map18))
-                    {
-                        object result19;
-                        if (temp17 is "none")
-                        {
-                            result19 = "none";
-                        }
-                        else
-                        {
-                            throw Failure("else_clause", temp17);
-                        }
-                        return result19;
-                    }
-                    _ = temp17;
-                    return Pass_beam_ssa_type.Run_subtract_types_2(tuple16[1], temp17);
-                });
-                _ = temp20;
-                object temp21 = Pass_beam_ssa_type.Run_infer_relop_4(temp6, tuple5[4], temp14, arg2);
-                if (!(temp21 is object[] { Length: 2 } tuple22))
-                {
-                    throw Failure("badmatch", temp21);
-                }
-                _ = temp21;
-                object temp26 = Evaluate(() =>
-                {
-                    object temp23 = Pass_beam_ssa_type.Run_meet_types_2(tuple22[0], arg1);
-                    if (!(temp23 is Table map24))
-                    {
-                        object result25;
-                        if (temp23 is "none")
-                        {
-                            result25 = "none";
-                        }
-                        else
-                        {
-                            throw Failure("else_clause", temp23);
-                        }
-                        return result25;
-                    }
-                    _ = temp23;
-                    return Pass_beam_ssa_type.Run_subtract_types_2(tuple22[1], temp23);
-                });
-                _ = temp26;
-                return new object[] { temp20, temp26 };
+
+                return result25;
+            }
+            _ = temp23;
+
+            return Pass_beam_ssa_type.Run_subtract_types_2(tuple22[1], temp23);
+        });
+        _ = temp26;
+
+        return new object[] { temp20, temp26 };
     }
 
     // beam_ssa_type:infer_relop/4
-    internal static object Run_infer_relop_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_infer_relop_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is "=:=" && arg1 is Link cons2 && cons2.Tail is Link cons3 && ReferenceEquals(cons3.Tail, Empty) && arg2 is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "t_bitstring" && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "t_bitstring" && ReferenceEquals(cons6.Tail, Empty) && (Guard(() =>
         {
@@ -2537,7 +2825,12 @@ internal static partial class Pass_beam_ssa_type
             record13[2] = "false";
             object temp14 = record13;
             object temp15 = ListOn(Empty, new object[] { temp11, temp14 });
-            object temp16 = Pass_beam_ssa_type.Run_infer_relop_4("=:=", temp8, temp15, arg3);
+            object temp16 = Pass_beam_ssa_type.Run_infer_relop_4(
+                "=:=",
+                temp8,
+                temp15,
+                arg3
+            );
             if (!(temp16 is object[] { Length: 2 } tuple17 && tuple17[0] is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && Same(tuple19[0], cons2.Head) && cons18.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && Same(tuple21[0], cons3.Head) && ReferenceEquals(tuple17[1], Empty)))
             {
                 throw Failure("badmatch", temp16);
@@ -2554,7 +2847,8 @@ internal static partial class Pass_beam_ssa_type
             object temp28 = record27;
             object temp29 = new object[] { cons3.Head, temp28 };
             object temp30 = ListOn(cons20.Tail, new object[] { temp25, temp29 });
-            object temp31 = ListOn(Empty, new object[] {  });
+            object temp31 = ListOn(Empty, new object[] { });
+
             return new object[] { temp30, temp31 };
         }
         if (arg0 is "=:=" && arg1 is Link cons32 && cons32.Tail is Link cons33 && ReferenceEquals(cons33.Tail, Empty) && arg2 is Link cons34 && cons34.Tail is Link cons35 && ReferenceEquals(cons35.Tail, Empty))
@@ -2568,7 +2862,8 @@ internal static partial class Pass_beam_ssa_type
             object temp40 = new object[] { cons33.Head, temp38 };
             object temp41 = ListOn(Empty, new object[] { temp39, temp40 });
             object temp42 = Binary("\u002B\u002B", temp41, temp37);
-            object temp43 = ListOn(Empty, new object[] {  });
+            object temp43 = ListOn(Empty, new object[] { });
+
             return new object[] { temp42, temp43 };
         }
         if (arg0 is "=/=" && arg1 is Link cons44 && cons44.Tail is Link cons45 && ReferenceEquals(cons45.Tail, Empty) && arg2 is Link cons46 && cons46.Tail is Link cons47 && ReferenceEquals(cons47.Tail, Empty))
@@ -2593,11 +2888,13 @@ internal static partial class Pass_beam_ssa_type
                 }
             }
             object temp57 = From(items50);
+
             return new object[] { temp57, temp49 };
         }
-            object temp58 = Pass_beam_ssa_type.Run_infer_relop_3(arg0, arg1, arg2);
-            object temp59 = ListOn(Empty, new object[] {  });
-            return new object[] { temp58, temp59 };
+        object temp58 = Pass_beam_ssa_type.Run_infer_relop_3(arg0, arg1, arg2);
+        object temp59 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp58, temp59 };
     }
 
     // beam_ssa_type:infer_relop/3
@@ -2608,12 +2905,13 @@ internal static partial class Pass_beam_ssa_type
             object temp4 = Pass_beam_ssa_type.Run_infer_relop_2(arg0, arg2);
             if (temp4 is "any")
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             if (temp4 is object[] { Length: 2 } tuple6)
             {
                 object temp7 = new object[] { cons2.Head, tuple6[0] };
                 object temp8 = new object[] { cons3.Head, tuple6[1] };
+
                 return ListOn(Empty, new object[] { temp7, temp8 });
             }
             throw Failure("case_clause", temp4);
@@ -2631,6 +2929,7 @@ internal static partial class Pass_beam_ssa_type
             {
                 object temp9 = new object[] { "t_integer", tuple8[0] };
                 object temp10 = new object[] { "t_integer", tuple8[1] };
+
                 return new object[] { temp9, temp10 };
             }
             if (temp6 is "none")
@@ -2683,6 +2982,7 @@ internal static partial class Pass_beam_ssa_type
                 {
                     object temp27 = new object[] { "t_number", tuple26[0] };
                     object temp28 = new object[] { "t_number", tuple26[1] };
+
                     return new object[] { temp27, temp28 };
                 }
                 if (temp24 is "none")
@@ -2706,23 +3006,27 @@ internal static partial class Pass_beam_ssa_type
         if (arg0 is "=\u003C" && arg1 is object[] { Length: 2 } tuple2 && tuple2[0] is "unknown" && tuple2[1] is "any")
         {
             object temp3 = new object[] { "t_number", "any" };
+
             return new object[] { temp3, "any" };
         }
         if (arg0 is "=\u003C" && arg1 is object[] { Length: 2 } tuple4 && tuple4[0] is "unknown" && tuple4[1] is object[] { Length: 2 } tuple5)
         {
             object temp6 = new object[] { "-inf", tuple5[1] };
             object temp7 = Pass_beam_ssa_type.Run_make_number_1(temp6);
+
             return new object[] { temp7, "any" };
         }
         if (arg0 is "\u003E=" && arg1 is object[] { Length: 2 } tuple8 && tuple8[0] is "any" && tuple8[1] is "unknown")
         {
             object temp9 = new object[] { "t_number", "any" };
+
             return new object[] { "any", temp9 };
         }
         if (arg0 is "\u003E=" && arg1 is object[] { Length: 2 } tuple10 && tuple10[0] is object[] { Length: 2 } tuple11 && tuple10[1] is "unknown")
         {
             object temp12 = new object[] { "-inf", tuple11[1] };
             object temp13 = Pass_beam_ssa_type.Run_make_number_1(temp12);
+
             return new object[] { "any", temp13 };
         }
         if (arg0 is "\u003E=" && arg1 is object[] { Length: 2 } tuple14 && tuple14[0] is "unknown" && tuple14[1] is object[] { Length: 2 } tuple15 && Guard(() =>
@@ -2734,6 +3038,7 @@ internal static partial class Pass_beam_ssa_type
             object temp17 = new object[] { "t_number", temp16 };
             _ = temp17;
             object temp18 = Pass_beam_types.Run_subtract_2("any", temp17);
+
             return new object[] { temp18, "any" };
         }
         if (arg0 is "=\u003C" && arg1 is object[] { Length: 2 } tuple19 && tuple19[0] is object[] { Length: 2 } tuple20 && tuple19[1] is "unknown" && Guard(() =>
@@ -2745,9 +3050,11 @@ internal static partial class Pass_beam_ssa_type
             object temp22 = new object[] { "t_number", temp21 };
             _ = temp22;
             object temp23 = Pass_beam_types.Run_subtract_2("any", temp22);
+
             return new object[] { "any", temp23 };
         }
-            return "any";
+
+        return "any";
     }
 
     // beam_ssa_type:make_number/1
@@ -2778,6 +3085,7 @@ internal static partial class Pass_beam_ssa_type
         if (arg0 is object[] { Length: 2 } tuple4 && Guard(() =>
         {
             object temp5 = Builtin("erlang", "is_integer", new object[] { tuple4[0] });
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 return Binary("=\u003C", tuple4[0], tuple4[1]);
@@ -2786,7 +3094,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return new object[] { "t_integer", arg0 };
         }
-            return new object[] { "t_integer", "any" };
+
+        return new object[] { "t_integer", "any" };
     }
 
     // beam_ssa_type:inv_relop/1
@@ -2796,7 +3105,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return Pass_beam_ssa_type.Run_inv_relop_1_1(tuple2[1]);
         }
-            return "none";
+
+        return "none";
     }
 
     // beam_ssa_type:inv_relop_1/1
@@ -2826,7 +3136,8 @@ internal static partial class Pass_beam_ssa_type
         {
             return "=:=";
         }
-            return "none";
+
+        return "none";
     }
 
     // beam_ssa_type:infer_get_range/1
@@ -2840,18 +3151,20 @@ internal static partial class Pass_beam_ssa_type
         {
             return tuple3[1];
         }
-            return "unknown";
+
+        return "unknown";
     }
 
     // beam_ssa_type:infer_integer_get_range/2
     internal static object Run_infer_integer_get_range_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "t_integer" && tuple4[1] is object[] { Length: 2 } tuple5)
-            {
-                return tuple4[1];
-            }
-                return new object[] { "-inf", "\u002Binf" };
+        object temp2 = Pass_beam_ssa_type.Run_concrete_type_2(arg0, arg1);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "t_integer" && tuple4[1] is object[] { Length: 2 } tuple5)
+        {
+            return tuple4[1];
+        }
+
+        return new object[] { "-inf", "\u002Binf" };
     }
 
     // beam_ssa_type:infer_br_value/3
@@ -2861,69 +3174,83 @@ internal static partial class Pass_beam_ssa_type
         {
             return "none";
         }
-            object temp2 = arg2;
-            if (!(temp2 is Table map3 && map3.Find(arg0, out var entry4)))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_beam_types.Run_is_boolean_type_1(entry4);
-            if (temp5 is "true")
-            {
-                object temp7 = arg2;
-                object temp8 = Pass_beam_types.Run_make_atom_1(arg1);
-                return ExpectMap(temp7).Set(arg0, temp8, true);
-            }
-            if (temp5 is "false")
-            {
-                return arg2;
-            }
-            throw Failure("case_clause", temp5);
+        object temp2 = arg2;
+        if (!(temp2 is Table map3 && map3.Find(arg0, out var entry4)))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_beam_types.Run_is_boolean_type_1(entry4);
+        if (temp5 is "true")
+        {
+            object temp7 = arg2;
+            object temp8 = Pass_beam_types.Run_make_atom_1(arg1);
+
+            return ExpectMap(temp7).Set(arg0, temp8, true);
+        }
+        if (temp5 is "false")
+        {
+            return arg2;
+        }
+        throw Failure("case_clause", temp5);
     }
 
     // beam_ssa_type:infer_types_switch/5
-    internal static object Run_infer_types_switch_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_infer_types_switch_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = ListOn(Empty, new object[] { arg0, arg1 });
-            _ = temp2;
-            object temp3 = Pass_beam_ssa_type.Run_concrete_types_2(temp2, arg2);
-            _ = temp3;
-            object temp4 = Pass_beam_ssa_type.Run_infer_relop_4("=:=", temp2, temp3, arg4);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+        object temp2 = ListOn(Empty, new object[] { arg0, arg1 });
+        _ = temp2;
+        object temp3 = Pass_beam_ssa_type.Run_concrete_types_2(temp2, arg2);
+        _ = temp3;
+        object temp4 = Pass_beam_ssa_type.Run_infer_relop_4(
+            "=:=",
+            temp2,
+            temp3,
+            arg4
+        );
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp9 = Evaluate(() =>
+        {
+            object temp6 = Pass_beam_ssa_type.Run_meet_types_2(tuple5[0], arg2);
+            if (!(temp6 is Table map7))
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp9 = Evaluate(() =>
-            {
-                object temp6 = Pass_beam_ssa_type.Run_meet_types_2(tuple5[0], arg2);
-                if (!(temp6 is Table map7))
+                object result8;
+                if (temp6 is "none")
                 {
-                    object result8;
-                    if (temp6 is "none")
-                    {
-                        result8 = "none";
-                    }
-                    else
-                    {
-                        throw Failure("else_clause", temp6);
-                    }
-                    return result8;
+                    result8 = "none";
                 }
-                _ = temp6;
-                return Pass_beam_ssa_type.Run_subtract_types_2(tuple5[1], temp6);
-            });
-            _ = temp9;
-            object temp10 = arg3;
-            if (temp10 is "true")
-            {
-                return Pass_beam_ssa_type.Run_ts_remove_var_2(arg0, temp9);
+                else
+                {
+                    throw Failure("else_clause", temp6);
+                }
+
+                return result8;
             }
-            if (temp10 is "false")
-            {
-                return temp9;
-            }
-            throw Failure("case_clause", temp10);
+            _ = temp6;
+
+            return Pass_beam_ssa_type.Run_subtract_types_2(tuple5[1], temp6);
+        });
+        _ = temp9;
+        object temp10 = arg3;
+        if (temp10 is "true")
+        {
+            return Pass_beam_ssa_type.Run_ts_remove_var_2(arg0, temp9);
+        }
+        if (temp10 is "false")
+        {
+            return temp9;
+        }
+        throw Failure("case_clause", temp10);
     }
 
     // beam_ssa_type:ts_remove_var/2
@@ -2933,11 +3260,17 @@ internal static partial class Pass_beam_ssa_type
         {
             return "none";
         }
-            return Builtin("maps", "remove", new object[] { arg0, arg1 });
+
+        return Builtin("maps", "remove", new object[] { arg0, arg1 });
     }
 
     // beam_ssa_type:infer_type/4
-    internal static object Run_infer_type_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_infer_type_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "succeeded" && arg1 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && tuple4[0] is "b_var" && ReferenceEquals(cons3.Tail, Empty))
         {
@@ -2947,7 +3280,13 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp5);
             }
             _ = temp5;
-            return Pass_beam_ssa_type.Run_infer_success_type_4(tuple6[3], tuple6[4], arg2, arg3);
+
+            return Pass_beam_ssa_type.Run_infer_success_type_4(
+                tuple6[3],
+                tuple6[4],
+                arg2,
+                arg3
+            );
         }
         if (arg0 is "is_tagged_tuple" && arg1 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "b_var" && cons7.Tail is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "b_literal" && cons9.Tail is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "b_literal" && ReferenceEquals(cons11.Tail, Empty))
         {
@@ -2961,6 +3300,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp18;
             object temp19 = new Link(temp18, Empty);
             object temp20 = new Link(temp18, Empty);
+
             return new object[] { temp19, temp20 };
         }
         if (arg0 is "is_nonempty_list" && arg1 is Link cons21 && cons21.Head is object[] { Length: 2 } tuple22 && tuple22[0] is "b_var" && ReferenceEquals(cons21.Tail, Empty))
@@ -2970,6 +3310,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp24;
             object temp25 = new Link(temp24, Empty);
             object temp26 = new Link(temp24, Empty);
+
             return new object[] { temp25, temp26 };
         }
         if (arg0 is object[] { Length: 2 } tuple27 && tuple27[0] is "bif" && tuple27[1] is "is_atom" && arg1 is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "b_var" && ReferenceEquals(cons28.Tail, Empty))
@@ -2979,6 +3320,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp31;
             object temp32 = new Link(temp31, Empty);
             object temp33 = new Link(temp31, Empty);
+
             return new object[] { temp32, temp33 };
         }
         if (arg0 is object[] { Length: 2 } tuple34 && tuple34[0] is "bif" && tuple34[1] is "is_binary" && arg1 is Link cons35 && cons35.Head is object[] { Length: 2 } tuple36 && tuple36[0] is "b_var" && ReferenceEquals(cons35.Tail, Empty))
@@ -2988,6 +3330,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp38;
             object temp39 = new Link(temp38, Empty);
             object temp40 = new Link(temp38, Empty);
+
             return new object[] { temp39, temp40 };
         }
         if (arg0 is object[] { Length: 2 } tuple41 && tuple41[0] is "bif" && tuple41[1] is "is_bitstring" && arg1 is Link cons42 && cons42.Head is object[] { Length: 2 } tuple43 && tuple43[0] is "b_var" && ReferenceEquals(cons42.Tail, Empty))
@@ -2999,6 +3342,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp47;
             object temp48 = new Link(temp47, Empty);
             object temp49 = new Link(temp47, Empty);
+
             return new object[] { temp48, temp49 };
         }
         if (arg0 is object[] { Length: 2 } tuple50 && tuple50[0] is "bif" && tuple50[1] is "is_boolean" && arg1 is Link cons51 && cons51.Head is object[] { Length: 2 } tuple52 && tuple52[0] is "b_var" && ReferenceEquals(cons51.Tail, Empty))
@@ -3008,6 +3352,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp54;
             object temp55 = new Link(temp54, Empty);
             object temp56 = new Link(temp54, Empty);
+
             return new object[] { temp55, temp56 };
         }
         if (arg0 is object[] { Length: 2 } tuple57 && tuple57[0] is "bif" && tuple57[1] is "is_float" && arg1 is Link cons58 && cons58.Head is object[] { Length: 2 } tuple59 && tuple59[0] is "b_var" && ReferenceEquals(cons58.Tail, Empty))
@@ -3017,6 +3362,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp61;
             object temp62 = new Link(temp61, Empty);
             object temp63 = new Link(temp61, Empty);
+
             return new object[] { temp62, temp63 };
         }
         if (arg0 is object[] { Length: 2 } tuple64 && tuple64[0] is "bif" && tuple64[1] is "is_function" && arg1 is Link cons65 && cons65.Head is object[] { Length: 2 } tuple66 && tuple66[0] is "b_var" && ReferenceEquals(cons65.Tail, Empty))
@@ -3026,6 +3372,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp68;
             object temp69 = new Link(temp68, Empty);
             object temp70 = new Link(temp68, Empty);
+
             return new object[] { temp69, temp70 };
         }
         if (arg0 is object[] { Length: 2 } tuple71 && tuple71[0] is "bif" && tuple71[1] is "is_function" && arg1 is Link cons72 && cons72.Head is object[] { Length: 2 } tuple73 && tuple73[0] is "b_var" && cons72.Tail is Link cons74 && ReferenceEquals(cons74.Tail, Empty))
@@ -3038,6 +3385,7 @@ internal static partial class Pass_beam_ssa_type
                 {
                     return Binary("\u003E=", tuple77[1], 0L);
                 }) : "false");
+
                 return (Truth(temp79) ? Evaluate(() =>
                 {
                     return Binary("=\u003C", tuple77[1], 255L);
@@ -3049,14 +3397,16 @@ internal static partial class Pass_beam_ssa_type
                 _ = temp81;
                 object temp82 = new Link(temp81, Empty);
                 object temp83 = new Link(temp81, Empty);
+
                 return new object[] { temp82, temp83 };
             }
-                object temp84 = new object[] { "t_fun", "any", "any", "any" };
-                object temp85 = new object[] { cons72.Head, temp84 };
-                _ = temp85;
-                object temp86 = new Link(temp85, Empty);
-                object temp87 = ListOn(Empty, new object[] {  });
-                return new object[] { temp86, temp87 };
+            object temp84 = new object[] { "t_fun", "any", "any", "any" };
+            object temp85 = new object[] { cons72.Head, temp84 };
+            _ = temp85;
+            object temp86 = new Link(temp85, Empty);
+            object temp87 = ListOn(Empty, new object[] { });
+
+            return new object[] { temp86, temp87 };
         }
         if (arg0 is object[] { Length: 2 } tuple88 && tuple88[0] is "bif" && tuple88[1] is "is_integer" && arg1 is Link cons89 && cons89.Head is object[] { Length: 2 } tuple90 && tuple90[0] is "b_var" && ReferenceEquals(cons89.Tail, Empty))
         {
@@ -3065,6 +3415,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp92;
             object temp93 = new Link(temp92, Empty);
             object temp94 = new Link(temp92, Empty);
+
             return new object[] { temp93, temp94 };
         }
         if (arg0 is object[] { Length: 2 } tuple95 && tuple95[0] is "bif" && tuple95[1] is "is_integer" && arg1 is Link cons96 && cons96.Head is object[] { Length: 2 } tuple97 && tuple97[0] is "b_var" && cons96.Tail is Link cons98 && cons98.Head is object[] { Length: 2 } tuple99 && tuple99[0] is "b_literal" && cons98.Tail is Link cons100 && cons100.Head is object[] { Length: 2 } tuple101 && tuple101[0] is "b_literal" && ReferenceEquals(cons100.Tail, Empty) && Guard(() =>
@@ -3077,6 +3428,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp103;
             object temp104 = new Link(temp103, Empty);
             object temp105 = new Link(temp103, Empty);
+
             return new object[] { temp104, temp105 };
         }
         if (arg0 is object[] { Length: 2 } tuple106 && tuple106[0] is "bif" && tuple106[1] is "is_integer" && arg1 is Link cons107 && cons107.Head is object[] { Length: 2 } tuple108 && tuple108[0] is "b_var" && cons107.Tail is Link cons109 && cons109.Tail is Link cons110 && ReferenceEquals(cons110.Tail, Empty))
@@ -3098,7 +3450,8 @@ internal static partial class Pass_beam_ssa_type
             object temp117 = new object[] { cons107.Head, temp116 };
             _ = temp117;
             object temp118 = new Link(temp117, Empty);
-            object temp119 = ListOn(Empty, new object[] {  });
+            object temp119 = ListOn(Empty, new object[] { });
+
             return new object[] { temp118, temp119 };
         }
         if (arg0 is object[] { Length: 2 } tuple120 && tuple120[0] is "bif" && tuple120[1] is "is_list" && arg1 is Link cons121 && cons121.Head is object[] { Length: 2 } tuple122 && tuple122[0] is "b_var" && ReferenceEquals(cons121.Tail, Empty))
@@ -3108,6 +3461,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp124;
             object temp125 = new Link(temp124, Empty);
             object temp126 = new Link(temp124, Empty);
+
             return new object[] { temp125, temp126 };
         }
         if (arg0 is object[] { Length: 2 } tuple127 && tuple127[0] is "bif" && tuple127[1] is "is_map" && arg1 is Link cons128 && cons128.Head is object[] { Length: 2 } tuple129 && tuple129[0] is "b_var" && ReferenceEquals(cons128.Tail, Empty))
@@ -3117,6 +3471,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp131;
             object temp132 = new Link(temp131, Empty);
             object temp133 = new Link(temp131, Empty);
+
             return new object[] { temp132, temp133 };
         }
         if (arg0 is object[] { Length: 2 } tuple134 && tuple134[0] is "bif" && tuple134[1] is "is_number" && arg1 is Link cons135 && cons135.Head is object[] { Length: 2 } tuple136 && tuple136[0] is "b_var" && ReferenceEquals(cons135.Tail, Empty))
@@ -3126,6 +3481,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp138;
             object temp139 = new Link(temp138, Empty);
             object temp140 = new Link(temp138, Empty);
+
             return new object[] { temp139, temp140 };
         }
         if (arg0 is object[] { Length: 2 } tuple141 && tuple141[0] is "bif" && tuple141[1] is "is_pid" && arg1 is Link cons142 && cons142.Head is object[] { Length: 2 } tuple143 && tuple143[0] is "b_var" && ReferenceEquals(cons142.Tail, Empty))
@@ -3134,6 +3490,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp144;
             object temp145 = new Link(temp144, Empty);
             object temp146 = new Link(temp144, Empty);
+
             return new object[] { temp145, temp146 };
         }
         if (arg0 is object[] { Length: 2 } tuple147 && tuple147[0] is "bif" && tuple147[1] is "is_port" && arg1 is Link cons148 && cons148.Head is object[] { Length: 2 } tuple149 && tuple149[0] is "b_var" && ReferenceEquals(cons148.Tail, Empty))
@@ -3142,6 +3499,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp150;
             object temp151 = new Link(temp150, Empty);
             object temp152 = new Link(temp150, Empty);
+
             return new object[] { temp151, temp152 };
         }
         if (arg0 is object[] { Length: 2 } tuple153 && tuple153[0] is "bif" && tuple153[1] is "is_reference" && arg1 is Link cons154 && cons154.Head is object[] { Length: 2 } tuple155 && tuple155[0] is "b_var" && ReferenceEquals(cons154.Tail, Empty))
@@ -3150,6 +3508,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp156;
             object temp157 = new Link(temp156, Empty);
             object temp158 = new Link(temp156, Empty);
+
             return new object[] { temp157, temp158 };
         }
         if (arg0 is object[] { Length: 2 } tuple159 && tuple159[0] is "bif" && tuple159[1] is "is_tuple" && arg1 is Link cons160 && cons160.Head is object[] { Length: 2 } tuple161 && tuple161[0] is "b_var" && ReferenceEquals(cons160.Tail, Empty))
@@ -3160,6 +3519,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp164;
             object temp165 = new Link(temp164, Empty);
             object temp166 = new Link(temp164, Empty);
+
             return new object[] { temp165, temp166 };
         }
         if (arg0 is object[] { Length: 2 } tuple167 && tuple167[0] is "bif" && tuple167[1] is "is_record" && arg1 is Link cons168 && cons168.Head is object[] { Length: 2 } tuple169 && tuple169[0] is "b_var" && ReferenceEquals(cons168.Tail, Empty))
@@ -3170,6 +3530,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp172;
             object temp173 = new Link(temp172, Empty);
             object temp174 = new Link(temp172, Empty);
+
             return new object[] { temp173, temp174 };
         }
         if (arg0 is object[] { Length: 2 } tuple175 && tuple175[0] is "bif" && tuple175[1] is "is_record" && arg1 is Link cons176 && cons176.Head is object[] { Length: 2 } tuple177 && tuple177[0] is "b_var" && cons176.Tail is Link cons178 && cons178.Head is object[] { Length: 2 } tuple179 && tuple179[0] is "b_literal" && cons178.Tail is Link cons180 && cons180.Head is object[] { Length: 2 } tuple181 && tuple181[0] is "b_literal" && ReferenceEquals(cons180.Tail, Empty))
@@ -3181,6 +3542,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp185;
             object temp186 = new Link(temp185, Empty);
             object temp187 = new Link(temp185, Empty);
+
             return new object[] { temp186, temp187 };
         }
         if (arg0 is object[] { Length: 2 } tuple188 && tuple188[0] is "bif" && tuple188[1] is "and" && arg1 is Link cons189 && cons189.Head is object[] { Length: 2 } tuple190 && tuple190[0] is "b_var" && cons189.Tail is Link cons191 && cons191.Head is object[] { Length: 2 } tuple192 && tuple192[0] is "b_var" && ReferenceEquals(cons191.Tail, Empty))
@@ -3191,13 +3553,23 @@ internal static partial class Pass_beam_ssa_type
                 throw Failure("badmatch", temp193);
             }
             _ = temp193;
-            object temp199 = Pass_beam_ssa_type.Run_infer_and_type_4(tuple196[3], tuple196[4], arg2, arg3);
+            object temp199 = Pass_beam_ssa_type.Run_infer_and_type_4(
+                tuple196[3],
+                tuple196[4],
+                arg2,
+                arg3
+            );
             if (!(temp199 is object[] { Length: 2 } tuple200))
             {
                 throw Failure("badmatch", temp199);
             }
             _ = temp199;
-            object temp201 = Pass_beam_ssa_type.Run_infer_and_type_4(tuple198[3], tuple198[4], arg2, arg3);
+            object temp201 = Pass_beam_ssa_type.Run_infer_and_type_4(
+                tuple198[3],
+                tuple198[4],
+                arg2,
+                arg3
+            );
             if (!(temp201 is object[] { Length: 2 } tuple202))
             {
                 throw Failure("badmatch", temp201);
@@ -3210,16 +3582,23 @@ internal static partial class Pass_beam_ssa_type
             object temp206 = ListOn(Empty, new object[] { temp204, temp205 });
             object temp207 = Binary("\u002B\u002B", tuple200[0], tuple202[0]);
             object temp208 = Binary("\u002B\u002B", temp206, temp207);
-            object temp209 = ListOn(Empty, new object[] {  });
+            object temp209 = ListOn(Empty, new object[] { });
+
             return new object[] { temp208, temp209 };
         }
-            object temp210 = ListOn(Empty, new object[] {  });
-            object temp211 = ListOn(Empty, new object[] {  });
-            return new object[] { temp210, temp211 };
+        object temp210 = ListOn(Empty, new object[] { });
+        object temp211 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp210, temp211 };
     }
 
     // beam_ssa_type:infer_success_type/4
-    internal static object Run_infer_success_type_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_infer_success_type_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "bif")
         {
@@ -3240,7 +3619,8 @@ internal static partial class Pass_beam_ssa_type
             }
             if (temp7 is "false")
             {
-                object temp9 = ListOn(Empty, new object[] {  });
+                object temp9 = ListOn(Empty, new object[] { });
+
                 return new object[] { temp6, temp9 };
             }
             throw Failure("case_clause", temp7);
@@ -3252,7 +3632,8 @@ internal static partial class Pass_beam_ssa_type
             object temp14 = new object[] { cons10.Head, temp13 };
             _ = temp14;
             object temp15 = new Link(temp14, Empty);
-            object temp16 = ListOn(Empty, new object[] {  });
+            object temp16 = ListOn(Empty, new object[] { });
+
             return new object[] { temp15, temp16 };
         }
         if (arg0 is "bs_start_match" && arg1 is Link cons17 && cons17.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "b_var" && ReferenceEquals(cons18.Tail, Empty))
@@ -3262,6 +3643,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp21;
             object temp22 = new Link(temp21, Empty);
             object temp23 = new Link(temp21, Empty);
+
             return new object[] { temp22, temp23 };
         }
         if (arg0 is "bs_match" && arg1 is Link cons24 && cons24.Head is object[] { Length: 2 } tuple25 && tuple25[0] is "b_literal" && tuple25[1] is "binary" && cons24.Tail is Link cons26 && cons26.Tail is Link cons27 && cons27.Tail is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "b_literal" && tuple29[1] is "all" && cons28.Tail is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "b_literal" && ReferenceEquals(cons30.Tail, Empty))
@@ -3271,6 +3653,7 @@ internal static partial class Pass_beam_ssa_type
             _ = temp33;
             object temp34 = new Link(temp33, Empty);
             object temp35 = new Link(temp33, Empty);
+
             return new object[] { temp34, temp35 };
         }
         if (arg0 is "get_record_element" && arg1 is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[0] is "b_var" && cons36.Tail is Link cons38 && cons38.Head is object[] { Length: 2 } tuple39 && tuple39[0] is "b_literal" && ReferenceEquals(cons38.Tail, Empty))
@@ -3278,23 +3661,26 @@ internal static partial class Pass_beam_ssa_type
             object temp40 = Pass_beam_ssa_type.Run_concrete_type_2(cons36.Head, arg2);
             if (temp40 is object[] { Length: 3 } tuple42 && tuple42[0] is "t_record" && tuple42[2] is Table map43 && map43.Find(tuple39[1], out var entry44) && entry44 is object[] { Length: 2 } tuple45 && tuple45[0] is "present")
             {
-                object temp46 = ListOn(Empty, new object[] {  });
-                object temp47 = ListOn(Empty, new object[] {  });
+                object temp46 = ListOn(Empty, new object[] { });
+                object temp47 = ListOn(Empty, new object[] { });
+
                 return new object[] { temp46, temp47 };
             }
-                object temp48 = new object[] { "present", "any" };
-                object temp49 = Table.Empty.Set(tuple39[1], temp48, false);
-                _ = temp49;
-                object temp50 = new object[] { "t_record", "nil", temp49 };
-                object temp51 = new object[] { cons36.Head, temp50 };
-                _ = temp51;
-                object temp52 = new Link(temp51, Empty);
-                object temp53 = ListOn(Empty, new object[] {  });
-                return new object[] { temp52, temp53 };
+            object temp48 = new object[] { "present", "any" };
+            object temp49 = Table.Empty.Set(tuple39[1], temp48, false);
+            _ = temp49;
+            object temp50 = new object[] { "t_record", "nil", temp49 };
+            object temp51 = new object[] { cons36.Head, temp50 };
+            _ = temp51;
+            object temp52 = new Link(temp51, Empty);
+            object temp53 = ListOn(Empty, new object[] { });
+
+            return new object[] { temp52, temp53 };
         }
-            object temp54 = ListOn(Empty, new object[] {  });
-            object temp55 = ListOn(Empty, new object[] {  });
-            return new object[] { temp54, temp55 };
+        object temp54 = ListOn(Empty, new object[] { });
+        object temp55 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp54, temp55 };
     }
 
     // beam_ssa_type:infer_eq_type/2
@@ -3305,6 +3691,7 @@ internal static partial class Pass_beam_ssa_type
             object temp8 = Table.Empty;
             object temp9 = new object[] { "t_tuple", tuple7[0], "true", temp8 };
             object temp10 = new object[] { cons4.Head, temp9 };
+
             return new Link(temp10, Empty);
         }
         if (arg0 is object[] { Length: 5 } tuple11 && tuple11[0] is "b_set" && tuple11[3] is "get_tuple_element" && tuple11[4] is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "b_var" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "b_literal" && ReferenceEquals(cons14.Tail, Empty))
@@ -3317,15 +3704,17 @@ internal static partial class Pass_beam_ssa_type
             {
                 object temp22 = new object[] { "t_tuple", temp16, "false", temp18 };
                 object temp23 = new object[] { cons12.Head, temp22 };
+
                 return new Link(temp23, Empty);
             }
             if (temp18 is Table map24)
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             throw Failure("case_clause", temp18);
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // beam_ssa_type:infer_ne_type/2
@@ -3336,6 +3725,7 @@ internal static partial class Pass_beam_ssa_type
             object temp8 = Table.Empty;
             object temp9 = new object[] { "t_tuple", tuple7[0], "true", temp8 };
             object temp10 = new object[] { cons4.Head, temp9 };
+
             return new Link(temp10, Empty);
         }
         if (arg0 is object[] { Length: 5 } tuple11 && tuple11[0] is "b_set" && tuple11[3] is "get_tuple_element" && tuple11[4] is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "b_var" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "b_literal" && ReferenceEquals(cons14.Tail, Empty))
@@ -3350,33 +3740,51 @@ internal static partial class Pass_beam_ssa_type
             {
                 object temp25 = new object[] { "t_tuple", temp16, "false", tuple22[1] };
                 object temp26 = new object[] { cons12.Head, temp25 };
+
                 return new Link(temp26, Empty);
             }
             if (temp20 is object[] { Length: 2 } tuple27 && tuple27[1] is Table map28)
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             throw Failure("case_clause", temp20);
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // beam_ssa_type:infer_and_type/4
-    internal static object Run_infer_and_type_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_infer_and_type_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_beam_ssa_type.Run_inv_relop_1(arg0);
-            if (temp2 is "none")
-            {
-                return Pass_beam_ssa_type.Run_infer_type_4(arg0, arg1, arg2, arg3);
-            }
-                object temp4 = arg0;
-                if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[0] is "bif"))
-                {
-                    throw Failure("badmatch", temp4);
-                }
-                _ = temp4;
-                object temp6 = Pass_beam_ssa_type.Run_concrete_types_2(arg1, arg2);
-                return Pass_beam_ssa_type.Run_infer_relop_4(tuple5[1], arg1, temp6, arg3);
+        object temp2 = Pass_beam_ssa_type.Run_inv_relop_1(arg0);
+        if (temp2 is "none")
+        {
+            return Pass_beam_ssa_type.Run_infer_type_4(
+                arg0,
+                arg1,
+                arg2,
+                arg3
+            );
+        }
+        object temp4 = arg0;
+        if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[0] is "bif"))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = Pass_beam_ssa_type.Run_concrete_types_2(arg1, arg2);
+
+        return Pass_beam_ssa_type.Run_infer_relop_4(
+            tuple5[1],
+            arg1,
+            temp6,
+            arg3
+        );
     }
 
     // beam_ssa_type:join_types/2
@@ -3386,27 +3794,30 @@ internal static partial class Pass_beam_ssa_type
         {
             return arg0;
         }
-            if (Guard(() =>
-            {
-                object temp3 = Builtin("erlang", "map_size", new object[] { arg0 });
-                object temp4 = Builtin("erlang", "map_size", new object[] { arg1 });
-                return Binary("\u003C", temp3, temp4);
-            }))
-            {
-                object temp5 = Builtin("maps", "iterator", new object[] { arg0 });
-                object temp6 = Builtin("maps", "next", new object[] { temp5 });
-                return Pass_beam_ssa_type.Run_join_types_1_3(temp6, arg1, arg0);
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp7 = Builtin("maps", "iterator", new object[] { arg1 });
-                object temp8 = Builtin("maps", "next", new object[] { temp7 });
-                return Pass_beam_ssa_type.Run_join_types_1_3(temp8, arg0, arg1);
-            }
-            throw Failure("if_clause");
+        if (Guard(() =>
+        {
+            object temp3 = Builtin("erlang", "map_size", new object[] { arg0 });
+            object temp4 = Builtin("erlang", "map_size", new object[] { arg1 });
+
+            return Binary("\u003C", temp3, temp4);
+        }))
+        {
+            object temp5 = Builtin("maps", "iterator", new object[] { arg0 });
+            object temp6 = Builtin("maps", "next", new object[] { temp5 });
+
+            return Pass_beam_ssa_type.Run_join_types_1_3(temp6, arg1, arg0);
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            object temp7 = Builtin("maps", "iterator", new object[] { arg1 });
+            object temp8 = Builtin("maps", "next", new object[] { temp7 });
+
+            return Pass_beam_ssa_type.Run_join_types_1_3(temp8, arg0, arg1);
+        }
+        throw Failure("if_clause");
     }
 
     // beam_ssa_type:join_types_1/3
@@ -3417,78 +3828,78 @@ internal static partial class Pass_beam_ssa_type
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is object[] { Length: 3 } tuple2)
-        {
-            object temp3 = Builtin("maps", "next", new object[] { tuple2[2] });
-            _ = temp3;
-            object temp4 = arg1;
-            if (temp4 is Table map6 && map6.Find(tuple2[0], out var entry7) && Same(entry7, tuple2[1]))
+            if (arg0 is object[] { Length: 3 } tuple2)
             {
-                next0 = temp3;
-                next1 = arg1;
-                next2 = arg2;
-                continue;
+                object temp3 = Builtin("maps", "next", new object[] { tuple2[2] });
+                _ = temp3;
+                object temp4 = arg1;
+                if (temp4 is Table map6 && map6.Find(tuple2[0], out var entry7) && Same(entry7, tuple2[1]))
+                {
+                    next0 = temp3;
+                    next1 = arg1;
+                    next2 = arg2;
+                    continue;
+                }
+                if (temp4 is Table map8 && map8.Find(tuple2[0], out var entry9))
+                {
+                    object temp10 = Builtin("erlang", "is_function", new object[] { entry9 });
+                    object result11;
+                    if (temp10 is "true")
+                    {
+                        object temp12 = entry9;
+                        result11 = Apply(temp12, new object[] { arg1 });
+                    }
+                    else if (temp10 is "false")
+                    {
+                        result11 = entry9;
+                    }
+                    else
+                    {
+                        throw Failure("case_clause", temp10);
+                    }
+                    object temp13 = result11;
+                    _ = temp13;
+                    object temp14 = Builtin("erlang", "is_function", new object[] { tuple2[1] });
+                    object result15;
+                    if (temp14 is "true")
+                    {
+                        object temp16 = tuple2[1];
+                        result15 = Apply(temp16, new object[] { arg2 });
+                    }
+                    else if (temp14 is "false")
+                    {
+                        result15 = tuple2[1];
+                    }
+                    else
+                    {
+                        throw Failure("case_clause", temp14);
+                    }
+                    object temp17 = result15;
+                    _ = temp17;
+                    object temp18 = Pass_beam_types.Run_join_2(temp13, temp17);
+                    _ = temp18;
+                    object temp19 = arg2;
+                    object temp20 = ExpectMap(temp19).Set(tuple2[0], temp18, true);
+                    next0 = temp3;
+                    next1 = arg1;
+                    next2 = temp20;
+                    continue;
+                }
+                if (temp4 is Table map21)
+                {
+                    object temp22 = Builtin("maps", "remove", new object[] { tuple2[0], arg2 });
+                    next0 = temp3;
+                    next1 = arg1;
+                    next2 = temp22;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is Table map8 && map8.Find(tuple2[0], out var entry9))
+            if (arg0 is "none")
             {
-                object temp10 = Builtin("erlang", "is_function", new object[] { entry9 });
-                object result11;
-                if (temp10 is "true")
-                {
-                    object temp12 = entry9;
-                    result11 = Apply(temp12, new object[] { arg1 });
-                }
-                else if (temp10 is "false")
-                {
-                    result11 = entry9;
-                }
-                else
-                {
-                    throw Failure("case_clause", temp10);
-                }
-                object temp13 = result11;
-                _ = temp13;
-                object temp14 = Builtin("erlang", "is_function", new object[] { tuple2[1] });
-                object result15;
-                if (temp14 is "true")
-                {
-                    object temp16 = tuple2[1];
-                    result15 = Apply(temp16, new object[] { arg2 });
-                }
-                else if (temp14 is "false")
-                {
-                    result15 = tuple2[1];
-                }
-                else
-                {
-                    throw Failure("case_clause", temp14);
-                }
-                object temp17 = result15;
-                _ = temp17;
-                object temp18 = Pass_beam_types.Run_join_2(temp13, temp17);
-                _ = temp18;
-                object temp19 = arg2;
-                object temp20 = ExpectMap(temp19).Set(tuple2[0], temp18, true);
-                next0 = temp3;
-                next1 = arg1;
-                next2 = temp20;
-                continue;
+                return arg2;
             }
-            if (temp4 is Table map21)
-            {
-                object temp22 = Builtin("maps", "remove", new object[] { tuple2[0], arg2 });
-                next0 = temp3;
-                next1 = arg1;
-                next2 = temp22;
-                continue;
-            }
-            throw Failure("case_clause", temp4);
-        }
-        if (arg0 is "none")
-        {
-            return arg2;
-        }
-        throw NoClause("beam_ssa_type", "join_types_1", new object[] { arg0, arg1, arg2 });
+            throw NoClause("beam_ssa_type", "join_types_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -3499,45 +3910,45 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is object[] { Length: 2 } tuple4 && tuple4[0] is "b_literal")
-        {
-            object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg1);
-            _ = temp5;
-            object temp6 = Pass_beam_types.Run_meet_2(tuple3[1], temp5);
-            if (temp6 is "none")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is object[] { Length: 2 } tuple4 && tuple4[0] is "b_literal")
             {
-                return "none";
-            }
+                object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg1);
+                _ = temp5;
+                object temp6 = Pass_beam_types.Run_meet_2(tuple3[1], temp5);
+                if (temp6 is "none")
+                {
+                    return "none";
+                }
                 next0 = cons2.Tail;
                 next1 = arg1;
                 continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is object[] { Length: 2 } tuple10 && tuple10[0] is "b_var")
-        {
-            object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(tuple9[0], arg1);
-            _ = temp11;
-            object temp12 = Pass_beam_types.Run_meet_2(tuple9[1], temp11);
-            if (temp12 is "none")
-            {
-                return "none";
             }
-            if (Same(temp12, temp11))
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is object[] { Length: 2 } tuple10 && tuple10[0] is "b_var")
             {
-                next0 = cons8.Tail;
-                next1 = arg1;
-                continue;
-            }
+                object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(tuple9[0], arg1);
+                _ = temp11;
+                object temp12 = Pass_beam_types.Run_meet_2(tuple9[1], temp11);
+                if (temp12 is "none")
+                {
+                    return "none";
+                }
+                if (Same(temp12, temp11))
+                {
+                    next0 = cons8.Tail;
+                    next1 = arg1;
+                    continue;
+                }
                 object temp14 = arg1;
                 object temp15 = ExpectMap(temp14).Set(tuple9[0], temp12, true);
                 next0 = cons8.Tail;
                 next1 = temp15;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_ssa_type", "meet_types", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_ssa_type", "meet_types", new object[] { arg0, arg1 });
         }
     }
 
@@ -3548,45 +3959,45 @@ internal static partial class Pass_beam_ssa_type
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is object[] { Length: 2 } tuple4 && tuple4[0] is "b_literal")
-        {
-            object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg1);
-            _ = temp5;
-            object temp6 = Pass_beam_types.Run_subtract_2(tuple3[1], temp5);
-            if (temp6 is "none")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is object[] { Length: 2 } tuple4 && tuple4[0] is "b_literal")
             {
-                return "none";
-            }
+                object temp5 = Pass_beam_ssa_type.Run_concrete_type_2(tuple3[0], arg1);
+                _ = temp5;
+                object temp6 = Pass_beam_types.Run_subtract_2(tuple3[1], temp5);
+                if (temp6 is "none")
+                {
+                    return "none";
+                }
                 next0 = cons2.Tail;
                 next1 = arg1;
                 continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is object[] { Length: 2 } tuple10 && tuple10[0] is "b_var")
-        {
-            object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(tuple9[0], arg1);
-            _ = temp11;
-            object temp12 = Pass_beam_types.Run_subtract_2(temp11, tuple9[1]);
-            if (temp12 is "none")
-            {
-                return "none";
             }
-            if (Same(temp12, temp11))
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is object[] { Length: 2 } tuple10 && tuple10[0] is "b_var")
             {
-                next0 = cons8.Tail;
-                next1 = arg1;
-                continue;
-            }
+                object temp11 = Pass_beam_ssa_type.Run_concrete_type_2(tuple9[0], arg1);
+                _ = temp11;
+                object temp12 = Pass_beam_types.Run_subtract_2(temp11, tuple9[1]);
+                if (temp12 is "none")
+                {
+                    return "none";
+                }
+                if (Same(temp12, temp11))
+                {
+                    next0 = cons8.Tail;
+                    next1 = arg1;
+                    continue;
+                }
                 object temp14 = arg1;
                 object temp15 = ExpectMap(temp14).Set(tuple9[0], temp12, true);
                 next0 = cons8.Tail;
                 next1 = temp15;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_ssa_type", "subtract_types", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_ssa_type", "subtract_types", new object[] { arg0, arg1 });
         }
     }
 

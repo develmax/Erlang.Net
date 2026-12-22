@@ -26,7 +26,7 @@ internal static class BeamProjectedFrameInitializationChecks
         await BeamPassProbe.Verify(
             "beam_projected_frame_initialization",
             source,
-            "11c237fe005b053483e058fce80778ea8f8836108e4111847678eb1193155a6b"
+            "d49e7644eddab629d99fbdfb25f810bb04b7664df5d618a49267f3e2e9e29537"
         );
     }
 }

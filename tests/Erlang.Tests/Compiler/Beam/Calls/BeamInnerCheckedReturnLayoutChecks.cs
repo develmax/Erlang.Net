@@ -30,7 +30,7 @@ internal static class BeamInnerCheckedReturnLayoutChecks
         await BeamPassProbe.Verify(
             "beam_inner_checked_return_layout",
             source,
-            "8f2b353e3363bcffd6f8b49acdb762d7ee8ebf9539768b7b37dae9666bc472fa"
+            "b0af7ad7687be57152ae31c17aea6ccfc2ec96b92196561351cb80f3c26a38f4"
         );
     }
 }

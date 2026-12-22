@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_sys_core_fold
 {
     // sys_core_fold:eval_case_warn/1
@@ -40,80 +41,101 @@ internal static partial class Pass_sys_core_fold
             if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "eval_failure" && tuple7[1] is "badmap")
             {
                 object temp8 = new object[] { "failed", "bad_map_update" };
+
                 return Pass_sys_core_fold.Run_add_warning_2(arg0, temp8);
             }
             if (temp5 is object[] { Length: 2 } tuple9 && tuple9[0] is "eval_failure" && tuple9[1] is "badrecord")
             {
                 object temp10 = new object[] { "failed", "bad_record_update" };
+
                 return Pass_sys_core_fold.Run_add_warning_2(arg0, temp10);
             }
             throw Failure("case_clause", temp5);
         }
-            return "ok";
+
+        return "ok";
     }
 
     // sys_core_fold:case_opt/3
     internal static object Run_case_opt_3(object arg0, object arg1, object arg2)
     {
-            var items2 = new List<object>();
-            object temp3 = arg1;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_cerl.Run_clause_pats_1(item4);
+            object temp6 = ListOn(Empty, new object[] { });
+            object temp7 = ListOn(Empty, new object[] { });
+            items2.Add(new object[] { temp5, item4, temp6, temp7 });
+        }
+        object temp8 = From(items2);
+        _ = temp8;
+        object temp9 = Pass_cerl.Run_is_c_values_1(arg0);
+        object result10;
+        if (temp9 is "false")
+        {
+            result10 = new Link(arg0, Empty);
+        }
+        else if (temp9 is "true")
+        {
+            result10 = Pass_cerl.Run_values_es_1(arg0);
+        }
+        else
+        {
+            throw Failure("case_clause", temp9);
+        }
+        object temp11 = result10;
+        _ = temp11;
+        object temp12 = Pass_cerl.Run_is_literal_1(arg0);
+        _ = temp12;
+        object temp13 = ListOn(Empty, new object[] { });
+        object temp14 = Pass_sys_core_fold.Run_case_opt_args_5(
+            temp11,
+            temp8,
+            arg2,
+            temp12,
+            temp13
+        );
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        var items16 = new List<object>();
+        object temp17 = tuple15[1];
+        foreach (object item18 in Each(temp17))
+        {
+            if (!(item18 is object[] { Length: 4 } tuple19 && ReferenceEquals(tuple19[0], Empty)))
             {
-                object temp5 = Pass_cerl.Run_clause_pats_1(item4);
-                object temp6 = ListOn(Empty, new object[] {  });
-                object temp7 = ListOn(Empty, new object[] {  });
-                items2.Add(new object[] { temp5, item4, temp6, temp7 });
+                throw Failure("badmatch", item18);
             }
-            object temp8 = From(items2);
-            _ = temp8;
-            object temp9 = Pass_cerl.Run_is_c_values_1(arg0);
-            object result10;
-            if (temp9 is "false")
-            {
-                result10 = new Link(arg0, Empty);
-            }
-            else if (temp9 is "true")
-            {
-                result10 = Pass_cerl.Run_values_es_1(arg0);
-            }
-            else
-            {
-                throw Failure("case_clause", temp9);
-            }
-            object temp11 = result10;
-            _ = temp11;
-            object temp12 = Pass_cerl.Run_is_literal_1(arg0);
-            _ = temp12;
-            object temp13 = ListOn(Empty, new object[] {  });
-            object temp14 = Pass_sys_core_fold.Run_case_opt_args_5(temp11, temp8, arg2, temp12, temp13);
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            var items16 = new List<object>();
-            object temp17 = tuple15[1];
-            foreach (object item18 in Each(temp17))
-            {
-                if (!(item18 is object[] { Length: 4 } tuple19 && ReferenceEquals(tuple19[0], Empty)))
-                {
-                    throw Failure("badmatch", item18);
-                }
-                object temp20 = Builtin("lists", "reverse", new object[] { tuple19[2] });
-                object temp21 = Pass_cerl.Run_clause_guard_1(tuple19[1]);
-                object temp22 = Pass_sys_core_fold.Run_letify_2(tuple19[3], temp21);
-                object temp23 = Pass_cerl.Run_clause_body_1(tuple19[1]);
-                object temp24 = Pass_sys_core_fold.Run_letify_2(tuple19[3], temp23);
-                items16.Add(Pass_cerl.Run_update_c_clause_4(tuple19[1], temp20, temp22, temp24));
-            }
-            object temp25 = From(items16);
-            _ = temp25;
-            object temp26 = Pass_core_lib.Run_make_values_1(tuple15[0]);
-            return new object[] { temp26, temp25 };
+            object temp20 = Builtin("lists", "reverse", new object[] { tuple19[2] });
+            object temp21 = Pass_cerl.Run_clause_guard_1(tuple19[1]);
+            object temp22 = Pass_sys_core_fold.Run_letify_2(tuple19[3], temp21);
+            object temp23 = Pass_cerl.Run_clause_body_1(tuple19[1]);
+            object temp24 = Pass_sys_core_fold.Run_letify_2(tuple19[3], temp23);
+            items16.Add(Pass_cerl.Run_update_c_clause_4(
+                tuple19[1],
+                temp20,
+                temp22,
+                temp24
+            ));
+        }
+        object temp25 = From(items16);
+        _ = temp25;
+        object temp26 = Pass_core_lib.Run_make_values_1(tuple15[0]);
+
+        return new object[] { temp26, temp25 };
     }
 
     // sys_core_fold:case_opt_args/5
-    internal static object Run_case_opt_args_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_case_opt_args_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -122,179 +144,207 @@ internal static partial class Pass_sys_core_fold
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sys_core_fold.Run_case_opt_arg_4(cons2.Head, arg2, arg1, arg3);
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "error")
+            if (arg0 is Link cons2)
             {
-                var items6 = new List<object>();
-                object temp7 = tuple5[1];
-                foreach (object item8 in Each(temp7))
+                object temp3 = Pass_sys_core_fold.Run_case_opt_arg_4(
+                    cons2.Head,
+                    arg2,
+                    arg1,
+                    arg3
+                );
+                if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "error")
                 {
-                    if (!(item8 is object[] { Length: 4 } tuple9 && tuple9[0] is Link cons10))
+                    var items6 = new List<object>();
+                    object temp7 = tuple5[1];
+                    foreach (object item8 in Each(temp7))
                     {
-                        throw Failure("badmatch", item8);
+                        if (!(item8 is object[] { Length: 4 } tuple9 && tuple9[0] is Link cons10))
+                        {
+                            throw Failure("badmatch", item8);
+                        }
+                        object temp11 = new Link(cons10.Head, tuple9[2]);
+                        items6.Add(new object[] { cons10.Tail, tuple9[1], temp11, tuple9[3] });
                     }
-                    object temp11 = new Link(cons10.Head, tuple9[2]);
-                    items6.Add(new object[] { cons10.Tail, tuple9[1], temp11, tuple9[3] });
+                    object temp12 = From(items6);
+                    _ = temp12;
+                    object temp13 = new Link(cons2.Head, arg4);
+                    next0 = cons2.Tail;
+                    next1 = temp12;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = temp13;
+                    continue;
                 }
-                object temp12 = From(items6);
-                _ = temp12;
-                object temp13 = new Link(cons2.Head, arg4);
-                next0 = cons2.Tail;
-                next1 = temp12;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = temp13;
-                continue;
+                if (temp3 is object[] { Length: 3 } tuple14 && tuple14[0] is "ok")
+                {
+                    object temp15 = Binary("\u002B\u002B", tuple14[1], cons2.Tail);
+                    next0 = temp15;
+                    next1 = tuple14[2];
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is object[] { Length: 3 } tuple14 && tuple14[0] is "ok")
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp15 = Binary("\u002B\u002B", tuple14[1], cons2.Tail);
-                next0 = temp15;
-                next1 = tuple14[2];
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                continue;
+                object temp16 = Builtin("lists", "reverse", new object[] { arg4 });
+
+                return new object[] { temp16, arg1 };
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp16 = Builtin("lists", "reverse", new object[] { arg4 });
-            return new object[] { temp16, arg1 };
-        }
-        throw NoClause("sys_core_fold", "case_opt_args", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("sys_core_fold", "case_opt_args", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // sys_core_fold:case_opt_arg/4
-    internal static object Run_case_opt_arg_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_case_opt_arg_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_cerl.Run_is_c_var_1(arg0);
-            if (temp2 is "false")
+        object temp2 = Pass_cerl.Run_is_c_var_1(arg0);
+        if (temp2 is "false")
+        {
+            return Pass_sys_core_fold.Run_case_opt_arg_1_3(arg0, arg2, arg3);
+        }
+        if (temp2 is "true")
+        {
+            object temp4 = Pass_sys_core_fold.Run_case_will_var_match_1(arg2);
+            if (temp4 is "true")
             {
-                return Pass_sys_core_fold.Run_case_opt_arg_1_3(arg0, arg2, arg3);
+                return new object[] { "error", arg2 };
             }
-            if (temp2 is "true")
+            if (temp4 is "false")
             {
-                object temp4 = Pass_sys_core_fold.Run_case_will_var_match_1(arg2);
-                if (temp4 is "true")
-                {
-                    return new object[] { "error", arg2 };
-                }
-                if (temp4 is "false")
-                {
-                    object temp6 = Pass_sys_core_fold.Run_case_expand_var_2(arg0, arg1);
-                    _ = temp6;
-                    return Pass_sys_core_fold.Run_case_opt_arg_1_3(temp6, arg2, arg3);
-                }
-                throw Failure("case_clause", temp4);
+                object temp6 = Pass_sys_core_fold.Run_case_expand_var_2(arg0, arg1);
+                _ = temp6;
+
+                return Pass_sys_core_fold.Run_case_opt_arg_1_3(temp6, arg2, arg3);
             }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp4);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // sys_core_fold:case_opt_arg_1/3
     internal static object Run_case_opt_arg_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl.Run_is_data_1(arg0);
-            if (temp2 is "false")
+        object temp2 = Pass_cerl.Run_is_data_1(arg0);
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_sys_core_fold.Run_case_opt_nomatch_3(arg0, arg1, arg2);
+
+            return new object[] { "error", temp4 };
+        }
+        if (temp2 is "true")
+        {
+            object temp5 = Pass_sys_core_fold.Run_case_opt_compiler_generated_1(arg0);
+            _ = temp5;
+            object temp6 = Pass_sys_core_fold.Run_case_opt_nomatch_3(temp5, arg1, arg2);
+            _ = temp6;
+            object temp7 = Pass_cerl.Run_is_literal_1(temp5);
+            if (temp7 is "true")
             {
-                object temp4 = Pass_sys_core_fold.Run_case_opt_nomatch_3(arg0, arg1, arg2);
-                return new object[] { "error", temp4 };
+                return Pass_sys_core_fold.Run_case_opt_lit_2(temp5, temp6);
             }
-            if (temp2 is "true")
+            if (temp7 is "false")
             {
-                object temp5 = Pass_sys_core_fold.Run_case_opt_compiler_generated_1(arg0);
-                _ = temp5;
-                object temp6 = Pass_sys_core_fold.Run_case_opt_nomatch_3(temp5, arg1, arg2);
-                _ = temp6;
-                object temp7 = Pass_cerl.Run_is_literal_1(temp5);
-                if (temp7 is "true")
-                {
-                    return Pass_sys_core_fold.Run_case_opt_lit_2(temp5, temp6);
-                }
-                if (temp7 is "false")
-                {
-                    return Pass_sys_core_fold.Run_case_opt_data_2(temp5, temp6);
-                }
-                throw Failure("case_clause", temp7);
+                return Pass_sys_core_fold.Run_case_opt_data_2(temp5, temp6);
             }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp7);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // sys_core_fold:case_will_var_match/1
     internal static object Run_case_will_var_match_1(object arg0)
     {
-            object temp11 = new Closure(1, args2 =>
+        object temp11 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_P_10;
+            if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is Link cons6)
             {
-                object result4;
-                object merged_P_10;
-                if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is Link cons6)
+                object temp7 = Pass_cerl_clauses.Run_match_2(cons6.Head, "any");
+                object result8;
+                if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "true")
                 {
-                    object temp7 = Pass_cerl_clauses.Run_match_2(cons6.Head, "any");
-                    object result8;
-                    if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "true")
-                    {
-                        result8 = "true";
-                    }
-                    else
-                    {
-                        result8 = "false";
-                    }
-                    result4 = result8;
-                    merged_P_10 = cons6.Head;
+                    result8 = "true";
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    result8 = "false";
                 }
-                return result4;
-            });
-            return Builtin("lists", "all", new object[] { temp11, arg0 });
+                result4 = result8;
+                merged_P_10 = cons6.Head;
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+
+        return Builtin("lists", "all", new object[] { temp11, arg0 });
     }
 
     // sys_core_fold:case_opt_compiler_generated/1
     internal static object Run_case_opt_compiler_generated_1(object arg0)
     {
-            object temp14 = new Closure(1, args2 =>
+        object temp14 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_C_13;
+            object temp5 = Pass_cerl.Run_type_1(args2[0]);
+            object result6;
+            if (temp5 is "alias")
             {
-                object result4;
-                object merged_C_13;
-                    object temp5 = Pass_cerl.Run_type_1(args2[0]);
-                    object result6;
-                    if (temp5 is "alias")
-                    {
-                        result6 = args2[0];
-                    }
-                    else if (temp5 is "var")
-                    {
-                        result6 = args2[0];
-                    }
-                    else if (temp5 is "record")
-                    {
-                        object temp7 = Pass_cerl.Run_record_arg_1(args2[0]);
-                        _ = temp7;
-                        object temp8 = Pass_cerl.Run_record_id_1(args2[0]);
-                        object temp9 = ListOn(Empty, new object[] {  });
-                        object temp10 = Pass_cerl.Run_set_ann_2(temp8, temp9);
-                        _ = temp10;
-                        object temp11 = Pass_cerl.Run_record_es_1(args2[0]);
-                        _ = temp11;
-                        result6 = Pass_cerl.Run_update_c_record_4(args2[0], temp7, temp10, temp11);
-                    }
-                    else
-                    {
-                        object temp12 = new Link("compiler_generated", Empty);
-                        result6 = Pass_cerl.Run_set_ann_2(args2[0], temp12);
-                    }
-                    result4 = result6;
-                merged_C_13 = args2[0];
-                return result4;
-            });
-            _ = temp14;
-            return Pass_cerl_trees.Run_map_2(temp14, arg0);
+                result6 = args2[0];
+            }
+            else if (temp5 is "var")
+            {
+                result6 = args2[0];
+            }
+            else if (temp5 is "record")
+            {
+                object temp7 = Pass_cerl.Run_record_arg_1(args2[0]);
+                _ = temp7;
+                object temp8 = Pass_cerl.Run_record_id_1(args2[0]);
+                object temp9 = ListOn(Empty, new object[] { });
+                object temp10 = Pass_cerl.Run_set_ann_2(temp8, temp9);
+                _ = temp10;
+                object temp11 = Pass_cerl.Run_record_es_1(args2[0]);
+                _ = temp11;
+                result6 = Pass_cerl.Run_update_c_record_4(
+                    args2[0],
+                    temp7,
+                    temp10,
+                    temp11
+                );
+            }
+            else
+            {
+                object temp12 = new Link("compiler_generated", Empty);
+                result6 = Pass_cerl.Run_set_ann_2(args2[0], temp12);
+            }
+            result4 = result6;
+            merged_C_13 = args2[0];
+
+            return result4;
+        }
+        );
+        _ = temp14;
+
+        return Pass_cerl_trees.Run_map_2(temp14, arg0);
     }
 
     // sys_core_fold:case_expand_var/2
@@ -309,7 +359,8 @@ internal static partial class Pass_sys_core_fold
             {
                 return entry7;
             }
-                return arg0;
+
+            return arg0;
         }
         throw NoClause("sys_core_fold", "case_expand_var", new object[] { arg0, arg1 });
     }
@@ -327,62 +378,64 @@ internal static partial class Pass_sys_core_fold
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is Link cons4)
-        {
-            object temp5 = Pass_cerl_clauses.Run_match_2(cons4.Head, arg0);
-            if (temp5 is "none")
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is Link cons4)
             {
-                object temp7 = arg2;
-                object result8;
-                if (temp7 is "false")
+                object temp5 = Pass_cerl_clauses.Run_match_2(cons4.Head, arg0);
+                if (temp5 is "none")
                 {
-                    object temp9 = new object[] { "nomatch", "clause_type" };
-                    result8 = Pass_sys_core_fold.Run_add_warning_2(tuple3[1], temp9);
+                    object temp7 = arg2;
+                    object result8;
+                    if (temp7 is "false")
+                    {
+                        object temp9 = new object[] { "nomatch", "clause_type" };
+                        result8 = Pass_sys_core_fold.Run_add_warning_2(tuple3[1], temp9);
+                    }
+                    else if (temp7 is "true")
+                    {
+                        result8 = "ok";
+                    }
+                    else
+                    {
+                        throw Failure("case_clause", temp7);
+                    }
+                    _ = result8;
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = arg2;
+                    continue;
                 }
-                else if (temp7 is "true")
-                {
-                    result8 = "ok";
-                }
-                else
-                {
-                    throw Failure("case_clause", temp7);
-                }
-                _ = result8;
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = arg2;
-                continue;
-            }
                 object temp10 = cons2.Head;
+
                 return TransferCons(temp10, () => Pass_sys_core_fold.Step_Run_case_opt_nomatch_3(arg0, cons2.Tail, arg2));
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("sys_core_fold", "case_opt_nomatch", new object[] { arg0, arg1, arg2 });
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("sys_core_fold", "case_opt_nomatch", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // sys_core_fold:case_opt_lit/2
     internal static object Run_case_opt_lit_2(object arg0, object arg1)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sys_core_fold.Run_case_opt_lit_1_2(arg0, arg1);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
             {
-                tried2 = Pass_sys_core_fold.Run_case_opt_lit_1_2(arg0, arg1);
+                return new object[] { "error", arg1 };
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
-                {
-                    return new object[] { "error", arg1 };
-                }
-                throw;
-            }
-                object temp8 = ListOn(Empty, new object[] {  });
-                return new object[] { "ok", temp8, tried2 };
+            throw;
+        }
+        object temp8 = ListOn(Empty, new object[] { });
+
+        return new object[] { "ok", temp8, tried2 };
     }
 
     // sys_core_fold:case_opt_lit_1/2
@@ -400,6 +453,7 @@ internal static partial class Pass_sys_core_fold
             {
                 object temp8 = Binary("\u002B\u002B", tuple7[1], tuple3[3]);
                 object temp9 = new object[] { cons4.Tail, tuple3[1], tuple3[2], temp8 };
+
                 return TransferCons(temp9, () => Pass_sys_core_fold.Step_Run_case_opt_lit_1_2(arg0, cons2.Tail));
             }
             if (temp5 is object[] { Length: 2 } tuple10 && tuple10[0] is "false")
@@ -410,7 +464,7 @@ internal static partial class Pass_sys_core_fold
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("sys_core_fold", "case_opt_lit_1", new object[] { arg0, arg1 });
     }
@@ -418,27 +472,28 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:case_opt_data/2
     internal static object Run_case_opt_data_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl.Run_data_type_1(arg0);
-            object temp3 = Pass_cerl.Run_data_arity_1(arg0);
-            object temp4 = new object[] { temp2, temp3 };
-            _ = temp4;
-            object tried5;
-            try
+        object temp2 = Pass_cerl.Run_data_type_1(arg0);
+        object temp3 = Pass_cerl.Run_data_arity_1(arg0);
+        object temp4 = new object[] { temp2, temp3 };
+        _ = temp4;
+        object tried5;
+        try
+        {
+            tried5 = Pass_sys_core_fold.Run_case_opt_data_1_2(arg1, temp4);
+        }
+        catch (Fault exc6)
+        {
+            object temp7 = exc6.Triple;
+            if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "impossible")
             {
-                tried5 = Pass_sys_core_fold.Run_case_opt_data_1_2(arg1, temp4);
+                return new object[] { "error", arg1 };
             }
-            catch (Fault exc6)
-            {
-                object temp7 = exc6.Triple;
-                if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "impossible")
-                {
-                    return new object[] { "error", arg1 };
-                }
-                throw;
-            }
-                object temp11 = Pass_cerl.Run_data_es_1(arg0);
-                _ = temp11;
-                return new object[] { "ok", temp11, tried5 };
+            throw;
+        }
+        object temp11 = Pass_cerl.Run_data_es_1(arg0);
+        _ = temp11;
+
+        return new object[] { "ok", temp11, tried5 };
     }
 
     // sys_core_fold:case_opt_data_1/2
@@ -461,11 +516,12 @@ internal static partial class Pass_sys_core_fold
             _ = temp6;
             object temp8 = Binary("\u002B\u002B", tuple7[0], cons4.Tail);
             object temp9 = new object[] { temp8, tuple3[1], tuple3[2], tuple7[1] };
+
             return TransferCons(temp9, () => Pass_sys_core_fold.Step_Run_case_opt_data_1_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("sys_core_fold", "case_opt_data_1", new object[] { arg0, arg1 });
     }
@@ -473,100 +529,105 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:case_opt_data_2/3
     internal static object Run_case_opt_data_2_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg1;
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = arg1;
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+        object temp6 = (Truth(temp4) ? Evaluate(() =>
+        {
+            object temp5 = Binary("=\u003C", 0L, tuple3[1]);
+
+            return (Truth(temp5) ? Evaluate(() =>
             {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
-            object temp6 = (Truth(temp4) ? Evaluate(() =>
-            {
-                object temp5 = Binary("=\u003C", 0L, tuple3[1]);
-                return (Truth(temp5) ? Evaluate(() =>
-                {
-                    return Binary("=\u003C", tuple3[1], 255L);
-                }) : "false");
+                return Binary("=\u003C", tuple3[1], 255L);
             }) : "false");
-            object result7;
-            if (temp6 is "true")
+        }) : "false");
+        object result7;
+        if (temp6 is "true")
+        {
+            result7 = "ok";
+        }
+        else if (temp6 is "false")
+        {
+            result7 = Builtin("erlang", "throw", new object[] { "impossible" });
+        }
+        else
+        {
+            throw Failure("case_clause", temp6);
+        }
+        _ = result7;
+        object temp8 = Pass_sys_core_fold.Run_case_analyze_pat_1(arg0);
+        if (temp8 is object[] { Length: 2 } tuple10 && ReferenceEquals(tuple10[0], Empty) && Guard(() =>
+        {
+            return Binary("=/=", tuple10[1], "none");
+        }))
+        {
+            object temp11 = Pass_cerl.Run_data_es_1(arg0);
+            _ = temp11;
+
+            return new object[] { temp11, arg2 };
+        }
+        if (temp8 is object[] { Length: 2 } tuple12 && tuple12[0] is Link cons13 && tuple12[1] is "none")
+        {
+            object temp14 = new Link("compiler_generated", Empty);
+            _ = temp14;
+            object temp15 = Pass_sys_core_fold.Run_make_vars_2(temp14, tuple3[1]);
+            _ = temp15;
+            object temp16 = Pass_cerl.Run_ann_make_data_3(temp14, tuple3[0], temp15);
+            _ = temp16;
+            object temp17 = new object[] { cons13.Head, temp16 };
+            var items18 = new List<object>();
+            object temp19 = cons13.Tail;
+            foreach (object item20 in Each(temp19))
             {
-                result7 = "ok";
+                items18.Add(new object[] { item20, cons13.Head });
             }
-            else if (temp6 is "false")
+            object temp21 = From(items18);
+            object temp22 = Binary("\u002B\u002B", temp21, arg2);
+            object temp23 = new Link(temp17, temp22);
+            _ = temp23;
+
+            return new object[] { temp15, temp23 };
+        }
+        if (temp8 is object[] { Length: 2 } tuple24 && tuple24[0] is Link cons25 && Guard(() =>
+        {
+            return Binary("=/=", tuple24[1], "none");
+        }))
+        {
+            object temp26 = Pass_cerl.Run_data_es_1(tuple24[1]);
+            _ = temp26;
+            object temp27 = Pass_sys_core_fold.Run_pat_to_expr_list_1(temp26);
+            _ = temp27;
+            object temp28 = new Link("compiler_generated", Empty);
+            _ = temp28;
+            object temp29 = Pass_cerl.Run_ann_make_data_3(temp28, tuple3[0], temp27);
+            _ = temp29;
+            object temp30 = new object[] { cons25.Head, temp29 };
+            var items31 = new List<object>();
+            object temp32 = cons25.Tail;
+            foreach (object item33 in Each(temp32))
             {
-                result7 = Builtin("erlang", "throw", new object[] { "impossible" });
+                items31.Add(new object[] { item33, cons25.Head });
             }
-            else
-            {
-                throw Failure("case_clause", temp6);
-            }
-            _ = result7;
-            object temp8 = Pass_sys_core_fold.Run_case_analyze_pat_1(arg0);
-            if (temp8 is object[] { Length: 2 } tuple10 && ReferenceEquals(tuple10[0], Empty) && Guard(() =>
-            {
-                return Binary("=/=", tuple10[1], "none");
-            }))
-            {
-                object temp11 = Pass_cerl.Run_data_es_1(arg0);
-                _ = temp11;
-                return new object[] { temp11, arg2 };
-            }
-            if (temp8 is object[] { Length: 2 } tuple12 && tuple12[0] is Link cons13 && tuple12[1] is "none")
-            {
-                object temp14 = new Link("compiler_generated", Empty);
-                _ = temp14;
-                object temp15 = Pass_sys_core_fold.Run_make_vars_2(temp14, tuple3[1]);
-                _ = temp15;
-                object temp16 = Pass_cerl.Run_ann_make_data_3(temp14, tuple3[0], temp15);
-                _ = temp16;
-                object temp17 = new object[] { cons13.Head, temp16 };
-                var items18 = new List<object>();
-                object temp19 = cons13.Tail;
-                foreach (object item20 in Each(temp19))
-                {
-                    items18.Add(new object[] { item20, cons13.Head });
-                }
-                object temp21 = From(items18);
-                object temp22 = Binary("\u002B\u002B", temp21, arg2);
-                object temp23 = new Link(temp17, temp22);
-                _ = temp23;
-                return new object[] { temp15, temp23 };
-            }
-            if (temp8 is object[] { Length: 2 } tuple24 && tuple24[0] is Link cons25 && Guard(() =>
-            {
-                return Binary("=/=", tuple24[1], "none");
-            }))
-            {
-                object temp26 = Pass_cerl.Run_data_es_1(tuple24[1]);
-                _ = temp26;
-                object temp27 = Pass_sys_core_fold.Run_pat_to_expr_list_1(temp26);
-                _ = temp27;
-                object temp28 = new Link("compiler_generated", Empty);
-                _ = temp28;
-                object temp29 = Pass_cerl.Run_ann_make_data_3(temp28, tuple3[0], temp27);
-                _ = temp29;
-                object temp30 = new object[] { cons25.Head, temp29 };
-                var items31 = new List<object>();
-                object temp32 = cons25.Tail;
-                foreach (object item33 in Each(temp32))
-                {
-                    items31.Add(new object[] { item33, cons25.Head });
-                }
-                object temp34 = From(items31);
-                object temp35 = Binary("\u002B\u002B", temp34, arg2);
-                object temp36 = new Link(temp30, temp35);
-                _ = temp36;
-                return new object[] { temp26, temp36 };
-            }
-            throw Failure("case_clause", temp8);
+            object temp34 = From(items31);
+            object temp35 = Binary("\u002B\u002B", temp34, arg2);
+            object temp36 = new Link(temp30, temp35);
+            _ = temp36;
+
+            return new object[] { temp26, temp36 };
+        }
+        throw Failure("case_clause", temp8);
     }
 
     // sys_core_fold:case_analyze_pat/1
     internal static object Run_case_analyze_pat_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_sys_core_fold.Run_case_analyze_pat_1_3(arg0, temp2, "none");
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_sys_core_fold.Run_case_analyze_pat_1_3(arg0, temp2, "none");
     }
 
     // sys_core_fold:case_analyze_pat_1/3
@@ -593,50 +654,54 @@ internal static partial class Pass_sys_core_fold
             if (temp2 is "var")
             {
                 object temp7 = new Link(arg0, arg1);
+
                 return new object[] { temp7, arg2 };
             }
-                return new object[] { arg1, arg0 };
+
+            return new object[] { arg1, arg0 };
         }
     }
 
     // sys_core_fold:pat_to_expr/1
     internal static object Run_pat_to_expr_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_type_1(arg0);
-            if (temp2 is "alias")
-            {
-                return Pass_cerl.Run_alias_var_1(arg0);
-            }
-            if (temp2 is "var")
-            {
-                return arg0;
-            }
-                object temp4 = Pass_cerl.Run_is_data_1(arg0);
-                if (temp4 is "false")
-                {
-                    return Builtin("erlang", "throw", new object[] { "impossible" });
-                }
-                if (temp4 is "true")
-                {
-                    object temp6 = Pass_cerl.Run_data_es_1(arg0);
-                    object temp7 = Pass_sys_core_fold.Run_pat_to_expr_list_1(temp6);
-                    _ = temp7;
-                    object temp8 = Pass_cerl.Run_data_type_1(arg0);
-                    return Pass_cerl.Run_update_data_3(arg0, temp8, temp7);
-                }
-                throw Failure("case_clause", temp4);
+        object temp2 = Pass_cerl.Run_type_1(arg0);
+        if (temp2 is "alias")
+        {
+            return Pass_cerl.Run_alias_var_1(arg0);
+        }
+        if (temp2 is "var")
+        {
+            return arg0;
+        }
+        object temp4 = Pass_cerl.Run_is_data_1(arg0);
+        if (temp4 is "false")
+        {
+            return Builtin("erlang", "throw", new object[] { "impossible" });
+        }
+        if (temp4 is "true")
+        {
+            object temp6 = Pass_cerl.Run_data_es_1(arg0);
+            object temp7 = Pass_sys_core_fold.Run_pat_to_expr_list_1(temp6);
+            _ = temp7;
+            object temp8 = Pass_cerl.Run_data_type_1(arg0);
+
+            return Pass_cerl.Run_update_data_3(arg0, temp8, temp7);
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // sys_core_fold:pat_to_expr_list/1
     internal static object Run_pat_to_expr_list_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_sys_core_fold.Run_pat_to_expr_1(item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_sys_core_fold.Run_pat_to_expr_1(item4));
+        }
+
+        return From(items2);
     }
 
     // sys_core_fold:make_vars/2
@@ -645,9 +710,11 @@ internal static partial class Pass_sys_core_fold
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 object temp3 = Binary("=\u003C", 0L, arg1);
+
                 return (Truth(temp3) ? Evaluate(() =>
                 {
                     return Binary("=\u003C", arg1, 255L);
@@ -675,54 +742,68 @@ internal static partial class Pass_sys_core_fold
         {
             object temp2 = Pass_sys_core_fold.Run_make_var_1(arg0);
             object temp3 = Binary("\u002B", arg1, 1L);
+
             return TransferCons(temp2, () => Pass_sys_core_fold.Step_Run_make_vars_3(arg0, temp3, arg2));
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // sys_core_fold:make_var/1
     internal static object Run_make_var_1(object arg0)
     {
-            object temp2 = Pass_sys_core_fold.Run_make_var_name_0();
-            return new object[] { "c_var", arg0, temp2 };
+        object temp2 = Pass_sys_core_fold.Run_make_var_name_0();
+
+        return new object[] { "c_var", arg0, temp2 };
     }
 
     // sys_core_fold:make_var_name/0
     internal static object Run_make_var_name_0()
     {
-            object temp2 = Builtin("erlang", "get", new object[] { "new_var_num" });
-            _ = temp2;
-            object temp3 = Binary("\u002B", temp2, 1L);
-            _ = Builtin("erlang", "put", new object[] { "new_var_num", temp3 });
-            return temp2;
+        object temp2 = Builtin("erlang", "get", new object[] { "new_var_num" });
+        _ = temp2;
+        object temp3 = Binary("\u002B", temp2, 1L);
+        _ = Builtin("erlang", "put", new object[] { "new_var_num", temp3 });
+
+        return temp2;
     }
 
     // sys_core_fold:letify/2
     internal static object Run_letify_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl.Run_get_ann_1(arg1);
-            _ = temp2;
-            object temp11 = new Closure(2, args3 =>
+        object temp2 = Pass_cerl.Run_get_ann_1(arg1);
+        _ = temp2;
+        object temp11 = new Closure(
+            2,
+            args3 =>
+        {
+            object result5;
+            object merged_V_8;
+            object merged_Val_9;
+            object merged_B_10;
+            if (args3[0] is object[] { Length: 2 } tuple6)
             {
-                object result5;
-                object merged_V_8;
-                object merged_Val_9;
-                object merged_B_10;
-                if (args3[0] is object[] { Length: 2 } tuple6)
-                {
-                    object temp7 = new Link(tuple6[0], Empty);
-                    result5 = Pass_cerl.Run_ann_c_let_4(temp2, temp7, tuple6[1], args3[1]);
-                    merged_V_8 = tuple6[0];
-                    merged_Val_9 = tuple6[1];
-                    merged_B_10 = args3[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result5;
-            });
-            return Builtin("lists", "foldr", new object[] { temp11, arg1, arg0 });
+                object temp7 = new Link(tuple6[0], Empty);
+                result5 = Pass_cerl.Run_ann_c_let_4(
+                    temp2,
+                    temp7,
+                    tuple6[1],
+                    args3[1]
+                );
+                merged_V_8 = tuple6[0];
+                merged_Val_9 = tuple6[1];
+                merged_B_10 = args3[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result5;
+        }
+        );
+
+        return Builtin("lists", "foldr", new object[] { temp11, arg1, arg0 });
     }
 
     // sys_core_fold:opt_not_in_let/1
@@ -742,11 +823,13 @@ internal static partial class Pass_sys_core_fold
                 record10[2] = tuple8[0];
                 record10[3] = tuple8[1];
                 record10[4] = tuple8[2];
+
                 return record10;
             }
             throw Failure("case_clause", temp4);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // sys_core_fold:opt_not_in_let_0/3
@@ -764,10 +847,11 @@ internal static partial class Pass_sys_core_fold
                 }
                 if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "yes")
                 {
-                    object temp9 = ListOn(Empty, new object[] {  });
-                    object temp10 = ListOn(Empty, new object[] {  });
-                    object temp11 = ListOn(Empty, new object[] {  });
+                    object temp9 = ListOn(Empty, new object[] { });
+                    object temp10 = ListOn(Empty, new object[] { });
+                    object temp11 = ListOn(Empty, new object[] { });
                     object temp12 = new object[] { "c_values", temp10, temp11 };
+
                     return new object[] { temp9, temp12, tuple8[1] };
                 }
                 throw Failure("case_clause", temp6);
@@ -794,13 +878,15 @@ internal static partial class Pass_sys_core_fold
                     {
                         object temp20 = Pass_cerl.Run_let_vars_1(arg2);
                         _ = temp20;
+
                         return new object[] { temp20, tuple16[1], temp17 };
                     }
                     throw Failure("case_clause", temp18);
                 }
                 throw Failure("case_clause", temp14);
             }
-                return new object[] { arg0, arg1, arg2 };
+
+            return new object[] { arg0, arg1, arg2 };
         }
         throw NoClause("sys_core_fold", "opt_not_in_let_0", new object[] { arg0, arg1, arg2 });
     }
@@ -808,12 +894,13 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:opt_not_in_let_1/3
     internal static object Run_opt_not_in_let_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg1;
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "c_call" && tuple4[2] is object[] { Length: 3 } tuple5 && tuple5[0] is "c_literal" && tuple5[2] is "erlang" && tuple4[3] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_literal" && tuple6[2] is "not" && tuple4[4] is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8 && tuple8[0] is "c_var" && Same(tuple8[2], arg0) && ReferenceEquals(cons7.Tail, Empty))
-            {
-                return Pass_sys_core_fold.Run_opt_not_in_let_2_2(arg2, arg1);
-            }
-                return "no";
+        object temp2 = arg1;
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "c_call" && tuple4[2] is object[] { Length: 3 } tuple5 && tuple5[0] is "c_literal" && tuple5[2] is "erlang" && tuple4[3] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_literal" && tuple6[2] is "not" && tuple4[4] is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8 && tuple8[0] is "c_var" && Same(tuple8[2], arg0) && ReferenceEquals(cons7.Tail, Empty))
+        {
+            return Pass_sys_core_fold.Run_opt_not_in_let_2_2(arg2, arg1);
+        }
+
+        return "no";
     }
 
     // sys_core_fold:opt_not_in_let_2/2
@@ -821,7 +908,7 @@ internal static partial class Pass_sys_core_fold
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_case")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
             object temp4 = Pass_sys_core_fold.Run_make_vars_2(temp3, 1L);
             _ = temp4;
             object temp5 = arg1;
@@ -837,7 +924,7 @@ internal static partial class Pass_sys_core_fold
                 {
                     throw Failure("badmatch", item10);
                 }
-                object temp12 = ListOn(Empty, new object[] {  });
+                object temp12 = ListOn(Empty, new object[] { });
                 object temp13 = new object[] { "c_let", temp12, temp4, tuple11[4], temp7 };
                 _ = temp13;
                 object temp14 = item10;
@@ -852,13 +939,15 @@ internal static partial class Pass_sys_core_fold
             var record19 = (object[])Record(temp18, "c_case", 4).Clone();
             record19[3] = temp17;
             object temp20 = record19;
+
             return new object[] { "yes", temp20 };
         }
         if (arg0 is object[] { Length: 5 } tuple21 && tuple21[0] is "c_call")
         {
             return Pass_sys_core_fold.Run_invert_call_1(arg0);
         }
-            return "no";
+
+        return "no";
     }
 
     // sys_core_fold:invert_call/1
@@ -871,13 +960,14 @@ internal static partial class Pass_sys_core_fold
             {
                 return "no";
             }
-                object temp9 = arg0;
-                object temp10 = ListOn(Empty, new object[] {  });
-                object temp11 = new object[] { "c_literal", temp10, temp7 };
-                var record12 = (object[])Record(temp9, "c_call", 5).Clone();
-                record12[3] = temp11;
-                object temp13 = record12;
-                return new object[] { "yes", temp13 };
+            object temp9 = arg0;
+            object temp10 = ListOn(Empty, new object[] { });
+            object temp11 = new object[] { "c_literal", temp10, temp7 };
+            var record12 = (object[])Record(temp9, "c_call", 5).Clone();
+            record12[3] = temp11;
+            object temp13 = record12;
+
+            return new object[] { "yes", temp13 };
         }
         if (arg0 is object[] { Length: 5 } tuple14 && tuple14[0] is "c_call")
         {
@@ -921,7 +1011,8 @@ internal static partial class Pass_sys_core_fold
         {
             return "\u003E";
         }
-            return "no";
+
+        return "no";
     }
 
     // sys_core_fold:opt_bool_case_in_let/2
@@ -929,13 +1020,25 @@ internal static partial class Pass_sys_core_fold
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_let")
         {
-            return Pass_sys_core_fold.Run_opt_bool_case_in_let_1_5(tuple2[2], tuple2[3], tuple2[4], arg0, arg1);
+            return Pass_sys_core_fold.Run_opt_bool_case_in_let_1_5(
+                tuple2[2],
+                tuple2[3],
+                tuple2[4],
+                arg0,
+                arg1
+            );
         }
         throw NoClause("sys_core_fold", "opt_bool_case_in_let", new object[] { arg0, arg1 });
     }
 
     // sys_core_fold:opt_bool_case_in_let_1/5
-    internal static object Run_opt_bool_case_in_let_1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_opt_bool_case_in_let_1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_var" && ReferenceEquals(cons2.Tail, Empty) && arg2 is object[] { Length: 4 } tuple4 && tuple4[0] is "c_case" && tuple4[2] is object[] { Length: 3 } tuple5 && tuple5[0] is "c_var" && Same(tuple5[2], tuple3[2]))
         {
@@ -965,60 +1068,66 @@ internal static partial class Pass_sys_core_fold
             }
             throw Failure("case_clause", temp6);
         }
-            return arg3;
+
+        return arg3;
     }
 
     // sys_core_fold:opt_lc/1
     internal static object Run_opt_lc_1(object arg0)
     {
-            return Evaluate(() =>
+        return Evaluate(() =>
+        {
+            object temp2 = arg0;
+            if (!(temp2 is object[] { Length: 4 } tuple3 && tuple3[0] is "c_letrec" && tuple3[2] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && ReferenceEquals(cons4.Tail, Empty)))
             {
-                object temp2 = arg0;
-                if (!(temp2 is object[] { Length: 4 } tuple3 && tuple3[0] is "c_letrec" && tuple3[2] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && ReferenceEquals(cons4.Tail, Empty)))
-                {
-                    object result6;
-                        result6 = arg0;
-                    return result6;
-                }
-                _ = temp2;
-                object temp7 = Builtin("lists", "member", new object[] { "list_comprehension", tuple3[1] });
-                if (!(temp7 is "true"))
-                {
-                    object result8;
-                        result8 = arg0;
-                    return result8;
-                }
-                _ = temp7;
-                object temp9 = Pass_sys_core_fold.Run_opt_lc_body_3(tuple3[3], tuple5[0], tuple5[1]);
-                if (!(temp9 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok"))
-                {
-                    object result11;
-                        result11 = arg0;
-                    return result11;
-                }
-                _ = temp9;
-                return tuple10[1];
-            });
+                object result6;
+                result6 = arg0;
+
+                return result6;
+            }
+            _ = temp2;
+            object temp7 = Builtin("lists", "member", new object[] { "list_comprehension", tuple3[1] });
+            if (!(temp7 is "true"))
+            {
+                object result8;
+                result8 = arg0;
+
+                return result8;
+            }
+            _ = temp7;
+            object temp9 = Pass_sys_core_fold.Run_opt_lc_body_3(tuple3[3], tuple5[0], tuple5[1]);
+            if (!(temp9 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok"))
+            {
+                object result11;
+                result11 = arg0;
+
+                return result11;
+            }
+            _ = temp9;
+
+            return tuple10[1];
+        });
     }
 
     // sys_core_fold:opt_lc_body/3
     internal static object Run_opt_lc_body_3(object arg0, object arg1, object arg2)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sys_core_fold.Run_opt_lc_body_1_3(arg0, arg1, arg2);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
             {
-                tried2 = Pass_sys_core_fold.Run_opt_lc_body_1_3(arg0, arg1, arg2);
+                return "impossible";
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
-                {
-                    return "impossible";
-                }
-                throw;
-            }
-                return new object[] { "ok", tried2 };
+            throw;
+        }
+
+        return new object[] { "ok", tried2 };
     }
 
     // sys_core_fold:opt_lc_body_1/3
@@ -1031,6 +1140,7 @@ internal static partial class Pass_sys_core_fold
             object temp4 = arg0;
             var record5 = (object[])Record(temp4, "c_let", 5).Clone();
             record5[4] = temp3;
+
             return record5;
         }
         if (arg1 is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var")
@@ -1041,7 +1151,8 @@ internal static partial class Pass_sys_core_fold
                 if (!(temp7 is object[] { Length: 4 } tuple8 && tuple8[0] is "c_apply" && tuple8[2] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_var" && Same(tuple9[2], tuple6[2]) && tuple8[3] is Link cons10 && ReferenceEquals(cons10.Tail, Empty)))
                 {
                     object result11;
-                        result11 = Builtin("erlang", "throw", new object[] { "impossible" });
+                    result11 = Builtin("erlang", "throw", new object[] { "impossible" });
+
                     return result11;
                 }
                 _ = temp7;
@@ -1049,26 +1160,29 @@ internal static partial class Pass_sys_core_fold
                 object temp14 = (Truth(temp12) ? Evaluate(() =>
                 {
                     object temp13 = Pass_cerl.Run_list_length_1(cons10.Head);
+
                     return Binary("=:=", temp13, 1L);
                 }) : "false");
                 if (!(temp14 is "true"))
                 {
                     object result15;
-                        result15 = Builtin("erlang", "throw", new object[] { "impossible" });
+                    result15 = Builtin("erlang", "throw", new object[] { "impossible" });
+
                     return result15;
                 }
                 _ = temp14;
                 object temp16 = Pass_sys_core_fold.Run_opt_lc_definition_2(arg2, tuple6[2]);
                 _ = temp16;
-                object temp17 = ListOn(Empty, new object[] {  });
+                object temp17 = ListOn(Empty, new object[] { });
                 object temp18 = Pass_sys_core_fold.Run_make_var_1(temp17);
                 _ = temp18;
-                object temp19 = ListOn(Empty, new object[] {  });
+                object temp19 = ListOn(Empty, new object[] { });
                 object temp20 = new Link(temp18, Empty);
                 object temp21 = arg0;
                 var record22 = (object[])Record(temp21, "c_apply", 4).Clone();
                 record22[2] = temp18;
                 object temp23 = record22;
+
                 return new object[] { "c_let", temp19, temp20, temp16, temp23 };
             });
         }
@@ -1086,7 +1200,8 @@ internal static partial class Pass_sys_core_fold
                 if (!(temp3 is object[] { Length: 4 } tuple4 && tuple4[0] is "c_case"))
                 {
                     object result5;
-                        result5 = Builtin("erlang", "throw", new object[] { "impossible" });
+                    result5 = Builtin("erlang", "throw", new object[] { "impossible" });
+
                     return result5;
                 }
                 _ = temp3;
@@ -1094,7 +1209,8 @@ internal static partial class Pass_sys_core_fold
                 if (!(temp6 is Link cons7 && cons7.Head is object[] { Length: 5 } tuple8 && tuple8[0] is "c_clause" && tuple8[2] is Link cons9 && cons9.Head is object[] { Length: 4 } tuple10 && tuple10[0] is "c_cons" && ReferenceEquals(cons9.Tail, Empty) && cons7.Tail is Link cons11 && cons11.Head is object[] { Length: 5 } tuple12 && tuple12[0] is "c_clause" && tuple12[2] is Link cons13 && cons13.Head is object[] { Length: 4 } tuple14 && tuple14[0] is "c_cons" && Same(tuple14[3], tuple10[3]) && ReferenceEquals(cons13.Tail, Empty) && tuple12[3] is object[] { Length: 3 } tuple15 && tuple15[0] is "c_literal" && tuple15[2] is "true" && tuple12[4] is object[] { Length: 4 } tuple16 && tuple16[0] is "c_apply" && tuple16[2] is object[] { Length: 3 } tuple17 && tuple17[0] is "c_var" && Same(tuple17[2], arg1) && tuple16[3] is Link cons18 && Same(cons18.Head, tuple10[3]) && cons11.Tail is Link cons19 && cons19.Head is object[] { Length: 5 } tuple20 && tuple20[0] is "c_clause" && tuple20[2] is Link cons21 && cons21.Head is object[] { Length: 3 } tuple22 && tuple22[0] is "c_literal" && ReferenceEquals(tuple22[2], Empty) && ReferenceEquals(cons21.Tail, Empty)))
                 {
                     object result23;
-                        result23 = Builtin("erlang", "throw", new object[] { "impossible" });
+                    result23 = Builtin("erlang", "throw", new object[] { "impossible" });
+
                     return result23;
                 }
                 _ = temp6;
@@ -1117,6 +1233,7 @@ internal static partial class Pass_sys_core_fold
                 object temp35 = record34;
                 var record36 = (object[])Record(temp32, "c_fun", 4).Clone();
                 record36[3] = temp35;
+
                 return record36;
             });
         }
@@ -1126,23 +1243,28 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:opt_lc_fun_body/3
     internal static object Run_opt_lc_fun_body_3(object arg0, object arg1, object arg2)
     {
-            object temp7 = new Closure(1, args2 =>
+        object temp7 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "c_apply" && tuple5[2] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && Guard(() =>
             {
-                object result4;
-                if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "c_apply" && tuple5[2] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && Guard(() =>
-                {
-                    return Binary("=:=", tuple6[2], arg1);
-                }))
-                {
-                    result4 = arg2;
-                }
-                else
-                {
-                    result4 = args2[0];
-                }
-                return result4;
-            });
-            return Pass_cerl_trees.Run_map_2(temp7, arg0);
+                return Binary("=:=", tuple6[2], arg1);
+            }))
+            {
+                result4 = arg2;
+            }
+            else
+            {
+                result4 = args2[0];
+            }
+
+            return result4;
+        }
+        );
+
+        return Pass_cerl_trees.Run_map_2(temp7, arg0);
     }
 
     // sys_core_fold:is_simple_case_arg/1
@@ -1164,7 +1286,8 @@ internal static partial class Pass_sys_core_fold
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // sys_core_fold:is_bool_expr/1
@@ -1173,48 +1296,50 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_call" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "c_literal" && tuple3[2] is "erlang" && tuple2[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple4[2] });
-        }))
-        {
-            object temp5 = Builtin("erlang", "length", new object[] { tuple2[4] });
-            _ = temp5;
-            object temp6 = Pass_erl_internal.Run_comp_op_2(tuple4[2], temp5);
-            if (Truth(temp6))
+            if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_call" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "c_literal" && tuple3[2] is "erlang" && tuple2[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal" && Guard(() =>
             {
-                return temp6;
-            }
-            object temp7 = Pass_erl_internal.Run_new_type_test_2(tuple4[2], temp5);
-            if (Truth(temp7))
+                return Builtin("erlang", "is_atom", new object[] { tuple4[2] });
+            }))
             {
-                return temp7;
+                object temp5 = Builtin("erlang", "length", new object[] { tuple2[4] });
+                _ = temp5;
+                object temp6 = Pass_erl_internal.Run_comp_op_2(tuple4[2], temp5);
+                if (Truth(temp6))
+                {
+                    return temp6;
+                }
+                object temp7 = Pass_erl_internal.Run_new_type_test_2(tuple4[2], temp5);
+                if (Truth(temp7))
+                {
+                    return temp7;
+                }
+
+                return Pass_erl_internal.Run_bool_op_2(tuple4[2], temp5);
             }
-            return Pass_erl_internal.Run_bool_op_2(tuple4[2], temp5);
-        }
-        if (arg0 is object[] { Length: 7 } tuple8 && tuple8[0] is "c_try" && tuple8[3] is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "c_var" && ReferenceEquals(cons9.Tail, Empty) && tuple8[4] is object[] { Length: 3 } tuple11 && tuple11[0] is "c_var" && Same(tuple11[2], tuple10[2]) && tuple8[6] is object[] { Length: 3 } tuple12 && tuple12[0] is "c_literal" && tuple12[2] is "false")
-        {
-            next0 = tuple8[2];
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple13 && tuple13[0] is "c_case")
-        {
-            return Pass_sys_core_fold.Run_is_bool_expr_list_1(tuple13[3]);
-        }
-        if (arg0 is object[] { Length: 5 } tuple14 && tuple14[0] is "c_clause")
-        {
-            next0 = tuple14[4];
-            continue;
-        }
-        if (arg0 is object[] { Length: 5 } tuple15 && tuple15[0] is "c_let")
-        {
-            next0 = tuple15[4];
-            continue;
-        }
-        if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "c_literal")
-        {
-            return Builtin("erlang", "is_boolean", new object[] { tuple16[2] });
-        }
+            if (arg0 is object[] { Length: 7 } tuple8 && tuple8[0] is "c_try" && tuple8[3] is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "c_var" && ReferenceEquals(cons9.Tail, Empty) && tuple8[4] is object[] { Length: 3 } tuple11 && tuple11[0] is "c_var" && Same(tuple11[2], tuple10[2]) && tuple8[6] is object[] { Length: 3 } tuple12 && tuple12[0] is "c_literal" && tuple12[2] is "false")
+            {
+                next0 = tuple8[2];
+                continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple13 && tuple13[0] is "c_case")
+            {
+                return Pass_sys_core_fold.Run_is_bool_expr_list_1(tuple13[3]);
+            }
+            if (arg0 is object[] { Length: 5 } tuple14 && tuple14[0] is "c_clause")
+            {
+                next0 = tuple14[4];
+                continue;
+            }
+            if (arg0 is object[] { Length: 5 } tuple15 && tuple15[0] is "c_let")
+            {
+                next0 = tuple15[4];
+                continue;
+            }
+            if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "c_literal")
+            {
+                return Builtin("erlang", "is_boolean", new object[] { tuple16[2] });
+            }
+
             return "false";
         }
     }
@@ -1225,29 +1350,30 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sys_core_fold.Run_is_bool_expr_1(cons2.Head);
-            if (!Truth(temp3))
+            if (arg0 is Link cons2)
             {
-                return temp3;
+                object temp3 = Pass_sys_core_fold.Run_is_bool_expr_1(cons2.Head);
+                if (!Truth(temp3))
+                {
+                    return temp3;
+                }
+                next0 = cons2.Tail;
+                continue;
             }
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("sys_core_fold", "is_bool_expr_list", new object[] { arg0 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+            throw NoClause("sys_core_fold", "is_bool_expr_list", new object[] { arg0 });
         }
     }
 
     // sys_core_fold:is_safe_bool_expr/1
     internal static object Run_is_safe_bool_expr_1(object arg0)
     {
-            object temp2 = Pass_sets.Run_new_0();
-            return Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(arg0, temp2);
+        object temp2 = Pass_sets.Run_new_0();
+
+        return Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(arg0, temp2);
     }
 
     // sys_core_fold:is_safe_bool_expr_1/2
@@ -1257,85 +1383,88 @@ internal static partial class Pass_sys_core_fold
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_call" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "c_literal" && tuple3[2] is "erlang" && tuple2[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal" && tuple4[2] is "is_function" && tuple2[4] is Link cons5 && cons5.Tail is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "c_literal" && ReferenceEquals(cons6.Tail, Empty) && Guard(() =>
-        {
-            object temp8 = Builtin("erlang", "is_integer", new object[] { tuple7[2] });
-            return (Truth(temp8) ? Evaluate(() =>
+            if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_call" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "c_literal" && tuple3[2] is "erlang" && tuple2[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "c_literal" && tuple4[2] is "is_function" && tuple2[4] is Link cons5 && cons5.Tail is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "c_literal" && ReferenceEquals(cons6.Tail, Empty) && Guard(() =>
             {
-                return Binary("\u003E=", tuple7[2], 0L);
-            }) : "false");
-        }))
-        {
-            return Pass_sys_core_fold.Run_is_safe_simple_1(cons5.Head);
-        }
-        if (arg0 is object[] { Length: 5 } tuple9 && tuple9[0] is "c_call" && tuple9[2] is object[] { Length: 3 } tuple10 && tuple10[0] is "c_literal" && tuple10[2] is "erlang" && tuple9[3] is object[] { Length: 3 } tuple11 && tuple11[0] is "c_literal" && tuple11[2] is "is_function")
-        {
-            return "false";
-        }
-        if (arg0 is object[] { Length: 5 } tuple12 && tuple12[0] is "c_call" && tuple12[2] is object[] { Length: 3 } tuple13 && tuple13[0] is "c_literal" && tuple13[2] is "erlang" && tuple12[3] is object[] { Length: 3 } tuple14 && tuple14[0] is "c_literal")
-        {
-            object temp15 = Builtin("erlang", "length", new object[] { tuple12[4] });
-            _ = temp15;
-            object temp16 = Pass_erl_internal.Run_comp_op_2(tuple14[2], temp15);
-            object temp17 = (Truth(temp16) ? "true" : Evaluate(() =>
-            {
-                return Pass_erl_internal.Run_new_type_test_2(tuple14[2], temp15);
-            }));
-            object temp18 = (Truth(temp17) ? Evaluate(() =>
-            {
-                return Pass_sys_core_fold.Run_is_safe_simple_list_1(tuple12[4]);
-            }) : "false");
-            if (temp18 is "true")
-            {
-                return "true";
-            }
-            if (temp18 is "false")
-            {
-                object temp20 = Pass_erl_internal.Run_bool_op_2(tuple14[2], temp15);
-                if (!Truth(temp20))
+                object temp8 = Builtin("erlang", "is_integer", new object[] { tuple7[2] });
+
+                return (Truth(temp8) ? Evaluate(() =>
                 {
-                    return temp20;
-                }
-                return Pass_sys_core_fold.Run_is_safe_bool_expr_list_2(tuple12[4], arg1);
-            }
-            throw Failure("case_clause", temp18);
-        }
-        if (arg0 is object[] { Length: 5 } tuple21 && tuple21[0] is "c_let")
-        {
-            object temp22 = Pass_sys_core_fold.Run_is_safe_simple_1(tuple21[3]);
-            if (temp22 is "true")
+                    return Binary("\u003E=", tuple7[2], 0L);
+                }) : "false");
+            }))
             {
-                object temp24 = Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(tuple21[3], arg1);
-                object temp25 = new object[] { temp24, tuple21[2] };
-                if (temp25 is object[] { Length: 2 } tuple27 && tuple27[0] is "true" && tuple27[1] is Link cons28 && cons28.Head is object[] { Length: 3 } tuple29 && tuple29[0] is "c_var" && ReferenceEquals(cons28.Tail, Empty))
-                {
-                    object temp30 = Pass_sets.Run_add_element_2(tuple29[2], arg1);
-                    next0 = tuple21[4];
-                    next1 = temp30;
-                    continue;
-                }
-                if (temp25 is object[] { Length: 2 } tuple31 && tuple31[0] is "false")
-                {
-                    next0 = tuple21[4];
-                    next1 = arg1;
-                    continue;
-                }
-                throw Failure("case_clause", temp25);
+                return Pass_sys_core_fold.Run_is_safe_simple_1(cons5.Head);
             }
-            if (temp22 is "false")
+            if (arg0 is object[] { Length: 5 } tuple9 && tuple9[0] is "c_call" && tuple9[2] is object[] { Length: 3 } tuple10 && tuple10[0] is "c_literal" && tuple10[2] is "erlang" && tuple9[3] is object[] { Length: 3 } tuple11 && tuple11[0] is "c_literal" && tuple11[2] is "is_function")
             {
                 return "false";
             }
-            throw Failure("case_clause", temp22);
-        }
-        if (arg0 is object[] { Length: 3 } tuple32 && tuple32[0] is "c_literal")
-        {
-            return Builtin("erlang", "is_boolean", new object[] { tuple32[2] });
-        }
-        if (arg0 is object[] { Length: 3 } tuple33 && tuple33[0] is "c_var")
-        {
-            return Pass_sets.Run_is_element_2(tuple33[2], arg1);
-        }
+            if (arg0 is object[] { Length: 5 } tuple12 && tuple12[0] is "c_call" && tuple12[2] is object[] { Length: 3 } tuple13 && tuple13[0] is "c_literal" && tuple13[2] is "erlang" && tuple12[3] is object[] { Length: 3 } tuple14 && tuple14[0] is "c_literal")
+            {
+                object temp15 = Builtin("erlang", "length", new object[] { tuple12[4] });
+                _ = temp15;
+                object temp16 = Pass_erl_internal.Run_comp_op_2(tuple14[2], temp15);
+                object temp17 = (Truth(temp16) ? "true" : Evaluate(() =>
+                {
+                    return Pass_erl_internal.Run_new_type_test_2(tuple14[2], temp15);
+                }));
+                object temp18 = (Truth(temp17) ? Evaluate(() =>
+                {
+                    return Pass_sys_core_fold.Run_is_safe_simple_list_1(tuple12[4]);
+                }) : "false");
+                if (temp18 is "true")
+                {
+                    return "true";
+                }
+                if (temp18 is "false")
+                {
+                    object temp20 = Pass_erl_internal.Run_bool_op_2(tuple14[2], temp15);
+                    if (!Truth(temp20))
+                    {
+                        return temp20;
+                    }
+
+                    return Pass_sys_core_fold.Run_is_safe_bool_expr_list_2(tuple12[4], arg1);
+                }
+                throw Failure("case_clause", temp18);
+            }
+            if (arg0 is object[] { Length: 5 } tuple21 && tuple21[0] is "c_let")
+            {
+                object temp22 = Pass_sys_core_fold.Run_is_safe_simple_1(tuple21[3]);
+                if (temp22 is "true")
+                {
+                    object temp24 = Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(tuple21[3], arg1);
+                    object temp25 = new object[] { temp24, tuple21[2] };
+                    if (temp25 is object[] { Length: 2 } tuple27 && tuple27[0] is "true" && tuple27[1] is Link cons28 && cons28.Head is object[] { Length: 3 } tuple29 && tuple29[0] is "c_var" && ReferenceEquals(cons28.Tail, Empty))
+                    {
+                        object temp30 = Pass_sets.Run_add_element_2(tuple29[2], arg1);
+                        next0 = tuple21[4];
+                        next1 = temp30;
+                        continue;
+                    }
+                    if (temp25 is object[] { Length: 2 } tuple31 && tuple31[0] is "false")
+                    {
+                        next0 = tuple21[4];
+                        next1 = arg1;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp25);
+                }
+                if (temp22 is "false")
+                {
+                    return "false";
+                }
+                throw Failure("case_clause", temp22);
+            }
+            if (arg0 is object[] { Length: 3 } tuple32 && tuple32[0] is "c_literal")
+            {
+                return Builtin("erlang", "is_boolean", new object[] { tuple32[2] });
+            }
+            if (arg0 is object[] { Length: 3 } tuple33 && tuple33[0] is "c_var")
+            {
+                return Pass_sets.Run_is_element_2(tuple33[2], arg1);
+            }
+
             return "false";
         }
     }
@@ -1347,26 +1476,26 @@ internal static partial class Pass_sys_core_fold
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(cons2.Head, arg1);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                continue;
+                object temp3 = Pass_sys_core_fold.Run_is_safe_bool_expr_1_2(cons2.Head, arg1);
+                if (temp3 is "true")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    continue;
+                }
+                if (temp3 is "false")
+                {
+                    return "false";
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                return "false";
+                return "true";
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("sys_core_fold", "is_safe_bool_expr_list", new object[] { arg0, arg1 });
+            throw NoClause("sys_core_fold", "is_safe_bool_expr_list", new object[] { arg0, arg1 });
         }
     }
 
@@ -1393,9 +1522,11 @@ internal static partial class Pass_sys_core_fold
             {
                 return arg0;
             }
-                return tried6;
+
+            return tried6;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // sys_core_fold:do_opt_fun_call/3
@@ -1405,18 +1536,30 @@ internal static partial class Pass_sys_core_fold
         {
             object temp4 = Pass_core_lib.Run_make_values_1(tuple2[3]);
             _ = temp4;
-            return Pass_sys_core_fold.Run_simplify_fun_call_4(arg0, temp4, arg1, tuple2[3]);
+
+            return Pass_sys_core_fold.Run_simplify_fun_call_4(
+                arg0,
+                temp4,
+                arg1,
+                tuple2[3]
+            );
         }
         if (arg2 is object[] { Length: 5 } tuple5 && tuple5[0] is "c_let" && tuple5[3] is object[] { Length: 4 } tuple6 && tuple6[0] is "c_apply" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "c_var" && Same(tuple7[2], arg0))
         {
             object temp8 = new Link(tuple5[4], tuple6[3]);
             object temp9 = Pass_core_lib.Run_make_values_1(temp8);
             _ = temp9;
-            object temp10 = Pass_sys_core_fold.Run_simplify_fun_call_4(arg0, temp9, arg1, tuple6[3]);
+            object temp10 = Pass_sys_core_fold.Run_simplify_fun_call_4(
+                arg0,
+                temp9,
+                arg1,
+                tuple6[3]
+            );
             _ = temp10;
             object temp11 = arg2;
             var record12 = (object[])Record(temp11, "c_let", 5).Clone();
             record12[3] = temp10;
+
             return record12;
         }
         if (arg2 is object[] { Length: 4 } tuple13 && tuple13[0] is "c_seq" && tuple13[2] is object[] { Length: 4 } tuple14 && tuple14[0] is "c_apply" && tuple14[2] is object[] { Length: 3 } tuple15 && tuple15[0] is "c_var" && Same(tuple15[2], arg0))
@@ -1424,18 +1567,30 @@ internal static partial class Pass_sys_core_fold
             object temp16 = new Link(tuple13[3], tuple14[3]);
             object temp17 = Pass_core_lib.Run_make_values_1(temp16);
             _ = temp17;
-            object temp18 = Pass_sys_core_fold.Run_simplify_fun_call_4(arg0, temp17, arg1, tuple14[3]);
+            object temp18 = Pass_sys_core_fold.Run_simplify_fun_call_4(
+                arg0,
+                temp17,
+                arg1,
+                tuple14[3]
+            );
             _ = temp18;
             object temp19 = arg2;
             var record20 = (object[])Record(temp19, "c_seq", 4).Clone();
             record20[2] = temp18;
+
             return record20;
         }
-            return "impossible";
+
+        return "impossible";
     }
 
     // sys_core_fold:simplify_fun_call/4
-    internal static object Run_simplify_fun_call_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_fun_call_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg2 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_fun")
         {
@@ -1444,12 +1599,14 @@ internal static partial class Pass_sys_core_fold
             {
                 object temp4 = Builtin("erlang", "length", new object[] { tuple2[2] });
                 object temp5 = Builtin("erlang", "length", new object[] { arg3 });
+
                 return Binary("=:=", temp4, temp5);
             }) : "false");
             if (temp6 is "true")
             {
-                object temp8 = ListOn(Empty, new object[] {  });
+                object temp8 = ListOn(Empty, new object[] { });
                 object temp9 = Pass_core_lib.Run_make_values_1(arg3);
+
                 return new object[] { "c_let", temp8, tuple2[2], temp9, tuple2[3] };
             }
             if (temp6 is "false")
@@ -1479,7 +1636,7 @@ internal static partial class Pass_sys_core_fold
             object temp8 = tuple2[4];
             if (temp8 is object[] { Length: 5 } tuple10 && tuple10[0] is "c_call" && tuple10[2] is object[] { Length: 3 } tuple11 && tuple11[0] is "c_literal" && tuple11[2] is "erlang" && tuple10[3] is object[] { Length: 3 } tuple12 && tuple12[0] is "c_literal" && tuple12[2] is "raise" && tuple10[4] is Link cons13 && cons13.Tail is Link cons14 && cons14.Tail is Link cons15 && cons15.Head is object[] { Length: 3 } tuple16 && tuple16[0] is "c_var" && Same(tuple16[2], tuple4[2]) && ReferenceEquals(cons15.Tail, Empty))
             {
-                object temp17 = ListOn(Empty, new object[] {  });
+                object temp17 = ListOn(Empty, new object[] { });
                 object temp18 = new object[] { "c_cons", temp17, cons13.Head, cons14.Head };
                 object temp19 = Pass_core_lib.Run_is_var_used_2(tuple4[2], temp18);
                 if (temp19 is "true")
@@ -1488,10 +1645,11 @@ internal static partial class Pass_sys_core_fold
                 }
                 if (temp19 is "false")
                 {
-                    object temp21 = ListOn(Empty, new object[] {  });
-                    object temp22 = ListOn(Empty, new object[] {  });
+                    object temp21 = ListOn(Empty, new object[] { });
+                    object temp22 = ListOn(Empty, new object[] { });
                     object temp23 = new object[] { "c_literal", temp22, "raw_raise" };
                     object temp24 = ListOn(Empty, new object[] { cons13.Head, cons14.Head, cons7.Head });
+
                     return new object[] { "c_primop", temp21, temp23, temp24 };
                 }
                 throw Failure("case_clause", temp19);
@@ -1513,6 +1671,7 @@ internal static partial class Pass_sys_core_fold
                     object temp34 = tuple2[4];
                     var record35 = (object[])Record(temp34, "c_let", 5).Clone();
                     record35[4] = temp33;
+
                     return record35;
                 }
                 if (temp28 is "true")
@@ -1535,6 +1694,7 @@ internal static partial class Pass_sys_core_fold
                     object temp43 = tuple2[4];
                     var record44 = (object[])Record(temp43, "c_seq", 4).Clone();
                     record44[3] = temp42;
+
                     return record44;
                 }
                 if (temp37 is "true")
@@ -1545,8 +1705,8 @@ internal static partial class Pass_sys_core_fold
             }
             if (temp8 is object[] { Length: 4 } tuple45 && tuple45[0] is "c_case")
             {
-                object temp46 = ListOn(Empty, new object[] {  });
-                object temp47 = ListOn(Empty, new object[] {  });
+                object temp46 = ListOn(Empty, new object[] { });
+                object temp47 = ListOn(Empty, new object[] { });
                 object temp48 = new object[] { "c_literal", temp46, temp47 };
                 _ = temp48;
                 var items49 = new List<object>();
@@ -1592,6 +1752,7 @@ internal static partial class Pass_sys_core_fold
                     object temp71 = tuple2[4];
                     var record72 = (object[])Record(temp71, "c_case", 4).Clone();
                     record72[3] = temp70;
+
                     return record72;
                 }
                 if (temp58 is "true")
@@ -1600,9 +1761,11 @@ internal static partial class Pass_sys_core_fold
                 }
                 throw Failure("case_clause", temp58);
             }
-                return arg0;
-        }
+
             return arg0;
+        }
+
+        return arg0;
     }
 
     // sys_core_fold:opt_case_in_let/1
@@ -1630,6 +1793,7 @@ internal static partial class Pass_sys_core_fold
                     record13[2] = tuple8[1];
                     record13[3] = tuple8[2];
                     record13[4] = temp11;
+
                     return record13;
                 }
                 throw Failure("case_clause", temp6);
@@ -1660,13 +1824,15 @@ internal static partial class Pass_sys_core_fold
                 {
                     return "no";
                 }
-                    object temp14 = Pass_cerl.Run_data_arity_1(cons8.Head);
-                    object temp15 = new object[] { temp11, temp14 };
-                    return new object[] { "yes", temp15 };
+                object temp14 = Pass_cerl.Run_data_arity_1(cons8.Head);
+                object temp15 = new object[] { temp11, temp14 };
+
+                return new object[] { "yes", temp15 };
             }
             throw Failure("case_clause", temp9);
         }
-            return "no";
+
+        return "no";
     }
 
     // sys_core_fold:delay_build/2
@@ -1678,14 +1844,19 @@ internal static partial class Pass_sys_core_fold
             object temp6 = (Truth(temp3) ? "true" : Evaluate(() =>
             {
                 object temp4 = Builtin("erlang", "is_integer", new object[] { tuple2[1] });
-                return Unary("not", (Truth(temp4) ? Evaluate(() =>
+
+                return Unary(
+                    "not",
+                    (Truth(temp4) ? Evaluate(() =>
                 {
                     object temp5 = Binary("=\u003C", 0L, tuple2[1]);
+
                     return (Truth(temp5) ? Evaluate(() =>
                     {
                         return Binary("=\u003C", tuple2[1], 255L);
                     }) : "false");
-                }) : "false"));
+                }) : "false")
+                );
             }));
             if (temp6 is "true")
             {
@@ -1703,33 +1874,34 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:delay_build_1/2
     internal static object Run_delay_build_1_2(object arg0, object arg1)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sys_core_fold.Run_delay_build_expr_2(arg0, arg1);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
             {
-                tried2 = Pass_sys_core_fold.Run_delay_build_expr_2(arg0, arg1);
+                return "no";
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "impossible")
-                {
-                    return "no";
-                }
-                throw;
-            }
-                object temp8 = arg1;
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = new Link("compiler_generated", Empty);
-                _ = temp10;
-                object temp11 = Pass_sys_core_fold.Run_make_vars_2(temp10, tuple9[1]);
-                _ = temp11;
-                object temp12 = Pass_cerl.Run_ann_make_data_3(temp10, tuple9[0], temp11);
-                _ = temp12;
-                return new object[] { "yes", temp11, tried2, temp12 };
+            throw;
+        }
+        object temp8 = arg1;
+        if (!(temp8 is object[] { Length: 2 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = new Link("compiler_generated", Empty);
+        _ = temp10;
+        object temp11 = Pass_sys_core_fold.Run_make_vars_2(temp10, tuple9[1]);
+        _ = temp11;
+        object temp12 = Pass_cerl.Run_ann_make_data_3(temp10, tuple9[0], temp11);
+        _ = temp12;
+
+        return new object[] { "yes", temp11, tried2, temp12 };
     }
 
     // sys_core_fold:delay_build_cs/2
@@ -1750,11 +1922,12 @@ internal static partial class Pass_sys_core_fold
             object temp7 = record6;
             _ = temp7;
             object temp8 = temp7;
+
             return TransferCons(temp8, () => Pass_sys_core_fold.Step_Run_delay_build_cs_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("sys_core_fold", "delay_build_cs", new object[] { arg0, arg1 });
     }
@@ -1777,6 +1950,7 @@ internal static partial class Pass_sys_core_fold
                 if (temp7 is object[] { Length: 2 } tuple9 && Same(tuple9[0], tuple2[0]) && Same(tuple9[1], tuple2[1]))
                 {
                     object temp10 = Pass_cerl.Run_data_es_1(arg0);
+
                     return Pass_core_lib.Run_make_values_1(temp10);
                 }
                 if (temp7 is object[] { Length: 2 } tuple11)
@@ -1800,6 +1974,7 @@ internal static partial class Pass_sys_core_fold
             object temp4 = arg0;
             var record5 = (object[])Record(temp4, "c_case", 4).Clone();
             record5[3] = temp3;
+
             return record5;
         }
         if (arg0 is object[] { Length: 5 } tuple6 && tuple6[0] is "c_let")
@@ -1809,6 +1984,7 @@ internal static partial class Pass_sys_core_fold
             object temp8 = arg0;
             var record9 = (object[])Record(temp8, "c_let", 5).Clone();
             record9[4] = temp7;
+
             return record9;
         }
         if (arg0 is object[] { Length: 4 } tuple10 && tuple10[0] is "c_seq")
@@ -1818,29 +1994,31 @@ internal static partial class Pass_sys_core_fold
             object temp12 = arg0;
             var record13 = (object[])Record(temp12, "c_seq", 4).Clone();
             record13[3] = temp11;
+
             return record13;
         }
-            object temp14 = Pass_sys_core_fold.Run_will_fail_1(arg0);
-            if (temp14 is "true")
-            {
-                return arg0;
-            }
-            if (temp14 is "false")
-            {
-                return Builtin("erlang", "throw", new object[] { "impossible" });
-            }
-            throw Failure("case_clause", temp14);
+        object temp14 = Pass_sys_core_fold.Run_will_fail_1(arg0);
+        if (temp14 is "true")
+        {
+            return arg0;
+        }
+        if (temp14 is "false")
+        {
+            return Builtin("erlang", "throw", new object[] { "impossible" });
+        }
+        throw Failure("case_clause", temp14);
     }
 
     // sys_core_fold:opt_let/3
     internal static object Run_opt_let_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_sys_core_fold.Run_opt_not_in_let_1(arg0);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "c_let")
-            {
-                return Pass_sys_core_fold.Run_opt_let_0_3(temp2, arg1, arg2);
-            }
-                return Pass_sys_core_fold.Run_expr_3(temp2, arg1, arg2);
+        object temp2 = Pass_sys_core_fold.Run_opt_not_in_let_1(arg0);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "c_let")
+        {
+            return Pass_sys_core_fold.Run_opt_let_0_3(temp2, arg1, arg2);
+        }
+
+        return Pass_sys_core_fold.Run_expr_3(temp2, arg1, arg2);
     }
 
     // sys_core_fold:opt_let_0/3
@@ -1857,7 +2035,12 @@ internal static partial class Pass_sys_core_fold
             }
             if (temp4 is "false")
             {
-                return Pass_sys_core_fold.Run_opt_let_1_4(arg0, temp3, arg1, arg2);
+                return Pass_sys_core_fold.Run_opt_let_1_4(
+                    arg0,
+                    temp3,
+                    arg1,
+                    arg2
+                );
             }
             throw Failure("case_clause", temp4);
         }
@@ -1865,7 +2048,12 @@ internal static partial class Pass_sys_core_fold
     }
 
     // sys_core_fold:opt_let_1/4
-    internal static object Run_opt_let_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_opt_let_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "c_let")
         {
@@ -1878,7 +2066,7 @@ internal static partial class Pass_sys_core_fold
             object temp5 = Pass_sys_core_fold.Run_update_let_types_3(tuple4[0], tuple4[1], tuple4[2]);
             _ = temp5;
             object temp6 = tuple4[2];
-            object temp7 = ListOn(Empty, new object[] {  });
+            object temp7 = ListOn(Empty, new object[] { });
             object temp8 = Pass_sets.Run_new_0();
             var record9 = (object[])Record(temp6, "sub", 6).Clone();
             record9[1] = temp7;
@@ -1889,66 +2077,85 @@ internal static partial class Pass_sys_core_fold
             _ = temp11;
             object temp12 = Pass_core_lib.Run_make_values_1(tuple4[1]);
             _ = temp12;
-            return Pass_sys_core_fold.Run_opt_let_2_6(arg0, tuple4[0], temp12, temp11, tuple2[4], temp10);
+
+            return Pass_sys_core_fold.Run_opt_let_2_6(
+                arg0,
+                tuple4[0],
+                temp12,
+                temp11,
+                tuple2[4],
+                temp10
+            );
         }
         throw NoClause("sys_core_fold", "opt_let_1", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // sys_core_fold:opt_let_2/6
-    internal static object Run_opt_let_2_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_opt_let_2_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = new object[] { arg1, arg2, arg3 };
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && ReferenceEquals(cons5.Tail, Empty) && tuple4[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "c_var" && Same(tuple7[2], tuple6[2]))
+        object temp2 = new object[] { arg1, arg2, arg3 };
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && ReferenceEquals(cons5.Tail, Empty) && tuple4[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "c_var" && Same(tuple7[2], tuple6[2]))
+        {
+            return tuple4[1];
+        }
+        if (temp2 is object[] { Length: 3 } tuple8 && ReferenceEquals(tuple8[0], Empty) && tuple8[1] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_values" && ReferenceEquals(tuple9[2], Empty))
+        {
+            return arg3;
+        }
+        if (temp2 is object[] { Length: 3 } tuple10 && tuple10[0] is Link cons11 && cons11.Head is object[] { Length: 3 } tuple12 && tuple12[0] is "c_var" && ReferenceEquals(cons11.Tail, Empty) && Same(tuple10[2], arg3))
+        {
+            object temp13 = Pass_core_lib.Run_is_var_used_2(tuple12[2], arg3);
+            if (temp13 is "false")
             {
-                return tuple4[1];
+                object temp15 = Pass_sys_core_fold.Run_maybe_suppress_warnings_3(tuple10[1], cons11.Head, arg4);
+                _ = temp15;
+                object temp16 = ListOn(Empty, new object[] { });
+
+                return new object[] { "c_seq", temp16, temp15, arg3 };
             }
-            if (temp2 is object[] { Length: 3 } tuple8 && ReferenceEquals(tuple8[0], Empty) && tuple8[1] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_values" && ReferenceEquals(tuple9[2], Empty))
+            if (temp13 is "true")
             {
-                return arg3;
+                object temp17 = arg0;
+                var record18 = (object[])Record(temp17, "c_let", 5).Clone();
+                record18[2] = tuple10[0];
+                record18[3] = tuple10[1];
+                record18[4] = arg3;
+                object temp19 = record18;
+                _ = temp19;
+
+                return Pass_sys_core_fold.Run_post_opt_let_2(temp19, arg5);
             }
-            if (temp2 is object[] { Length: 3 } tuple10 && tuple10[0] is Link cons11 && cons11.Head is object[] { Length: 3 } tuple12 && tuple12[0] is "c_var" && ReferenceEquals(cons11.Tail, Empty) && Same(tuple10[2], arg3))
-            {
-                object temp13 = Pass_core_lib.Run_is_var_used_2(tuple12[2], arg3);
-                if (temp13 is "false")
-                {
-                    object temp15 = Pass_sys_core_fold.Run_maybe_suppress_warnings_3(tuple10[1], cons11.Head, arg4);
-                    _ = temp15;
-                    object temp16 = ListOn(Empty, new object[] {  });
-                    return new object[] { "c_seq", temp16, temp15, arg3 };
-                }
-                if (temp13 is "true")
-                {
-                    object temp17 = arg0;
-                    var record18 = (object[])Record(temp17, "c_let", 5).Clone();
-                    record18[2] = tuple10[0];
-                    record18[3] = tuple10[1];
-                    record18[4] = arg3;
-                    object temp19 = record18;
-                    _ = temp19;
-                    return Pass_sys_core_fold.Run_post_opt_let_2(temp19, arg5);
-                }
-                throw Failure("case_clause", temp13);
-            }
-            if (temp2 is object[] { Length: 3 } tuple20)
-            {
-                object temp21 = arg0;
-                var record22 = (object[])Record(temp21, "c_let", 5).Clone();
-                record22[2] = arg1;
-                record22[3] = arg2;
-                record22[4] = arg3;
-                object temp23 = record22;
-                _ = temp23;
-                return Pass_sys_core_fold.Run_post_opt_let_2(temp23, arg5);
-            }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp13);
+        }
+        if (temp2 is object[] { Length: 3 } tuple20)
+        {
+            object temp21 = arg0;
+            var record22 = (object[])Record(temp21, "c_let", 5).Clone();
+            record22[2] = arg1;
+            record22[3] = arg2;
+            record22[4] = arg3;
+            object temp23 = record22;
+            _ = temp23;
+
+            return Pass_sys_core_fold.Run_post_opt_let_2(temp23, arg5);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // sys_core_fold:post_opt_let/2
     internal static object Run_post_opt_let_2(object arg0, object arg1)
     {
-            object temp2 = Pass_sys_core_fold.Run_opt_bool_case_in_let_2(arg0, arg1);
-            _ = temp2;
-            return Pass_sys_core_fold.Run_opt_build_stacktrace_1(temp2);
+        object temp2 = Pass_sys_core_fold.Run_opt_bool_case_in_let_2(arg0, arg1);
+        _ = temp2;
+
+        return Pass_sys_core_fold.Run_opt_build_stacktrace_1(temp2);
     }
 
     // sys_core_fold:maybe_suppress_warnings/3
@@ -1967,6 +2174,7 @@ internal static partial class Pass_sys_core_fold
                 if (temp5 is "true")
                 {
                     object temp7 = new Link(arg0, Empty);
+
                     return Pass_sys_core_fold.Run_suppress_warning_1(temp7);
                 }
                 if (temp5 is "false")
@@ -1986,47 +2194,48 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl.Run_is_literal_1(cons2.Head);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                next0 = cons2.Tail;
-                continue;
-            }
-            if (temp3 is "false")
-            {
-                object temp5 = Pass_cerl.Run_is_data_1(cons2.Head);
-                if (temp5 is "true")
+                object temp3 = Pass_cerl.Run_is_literal_1(cons2.Head);
+                if (temp3 is "true")
                 {
-                    object temp7 = Pass_cerl.Run_data_es_1(cons2.Head);
-                    object temp8 = Binary("\u002B\u002B", temp7, cons2.Tail);
-                    next0 = temp8;
+                    next0 = cons2.Tail;
                     continue;
                 }
-                if (temp5 is "false")
+                if (temp3 is "false")
                 {
-                    object temp9 = cons2.Tail;
-                    if (ReferenceEquals(temp9, Empty))
+                    object temp5 = Pass_cerl.Run_is_data_1(cons2.Head);
+                    if (temp5 is "true")
                     {
-                        return cons2.Head;
+                        object temp7 = Pass_cerl.Run_data_es_1(cons2.Head);
+                        object temp8 = Binary("\u002B\u002B", temp7, cons2.Tail);
+                        next0 = temp8;
+                        continue;
                     }
-                    if (temp9 is Link cons11)
+                    if (temp5 is "false")
                     {
-                        object temp12 = Pass_sys_core_fold.Run_suppress_warning_1(cons2.Tail);
-                        return Pass_cerl.Run_c_seq_2(cons2.Head, temp12);
+                        object temp9 = cons2.Tail;
+                        if (ReferenceEquals(temp9, Empty))
+                        {
+                            return cons2.Head;
+                        }
+                        if (temp9 is Link cons11)
+                        {
+                            object temp12 = Pass_sys_core_fold.Run_suppress_warning_1(cons2.Tail);
+
+                            return Pass_cerl.Run_c_seq_2(cons2.Head, temp12);
+                        }
+                        throw Failure("case_clause", temp9);
                     }
-                    throw Failure("case_clause", temp9);
+                    throw Failure("case_clause", temp5);
                 }
-                throw Failure("case_clause", temp5);
+                throw Failure("case_clause", temp3);
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Pass_sys_core_fold.Run_void_0();
-        }
-        throw NoClause("sys_core_fold", "suppress_warning", new object[] { arg0 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Pass_sys_core_fold.Run_void_0();
+            }
+            throw NoClause("sys_core_fold", "suppress_warning", new object[] { arg0 });
         }
     }
 
@@ -2060,6 +2269,7 @@ internal static partial class Pass_sys_core_fold
             record16[2] = tuple10[0];
             record16[3] = tuple3[3];
             record16[4] = temp15;
+
             return record16;
         }
         if (arg0 is object[] { Length: 4 } tuple17 && tuple17[0] is "c_case" && tuple17[2] is object[] { Length: 4 } tuple18 && tuple18[0] is "c_case" && tuple18[3] is Link cons19 && cons19.Tail is Link cons20 && ReferenceEquals(cons20.Tail, Empty))
@@ -2108,6 +2318,7 @@ internal static partial class Pass_sys_core_fold
                 var record42 = (object[])Record(temp40, "c_case", 4).Clone();
                 record42[2] = tuple18[2];
                 record42[3] = temp41;
+
                 return record42;
             }
             if (temp21 is "false")
@@ -2127,9 +2338,11 @@ internal static partial class Pass_sys_core_fold
             var record49 = (object[])Record(temp45, "c_seq", 4).Clone();
             record49[2] = tuple44[2];
             record49[3] = temp48;
+
             return record49;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // sys_core_fold:update_let_types/3
@@ -2142,7 +2355,8 @@ internal static partial class Pass_sys_core_fold
         {
             return Pass_sys_core_fold.Run_update_let_types_1_3(arg0, arg1, arg2);
         }
-            return arg2;
+
+        return arg2;
     }
 
     // sys_core_fold:update_let_types_1/3
@@ -2153,20 +2367,20 @@ internal static partial class Pass_sys_core_fold
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_var" && arg1 is Link cons4)
-        {
-            object temp5 = Pass_sys_core_fold.Run_update_types_3(tuple3[2], cons4.Head, arg2);
-            _ = temp5;
-            next0 = cons2.Tail;
-            next1 = cons4.Tail;
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("sys_core_fold", "update_let_types_1", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_var" && arg1 is Link cons4)
+            {
+                object temp5 = Pass_sys_core_fold.Run_update_types_3(tuple3[2], cons4.Head, arg2);
+                _ = temp5;
+                next0 = cons2.Tail;
+                next1 = cons4.Tail;
+                next2 = temp5;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("sys_core_fold", "update_let_types_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2180,31 +2394,34 @@ internal static partial class Pass_sys_core_fold
             object temp6 = ExpectMap(temp5).Set(arg0, arg1, false);
             var record7 = (object[])Record(temp4, "sub", 6).Clone();
             record7[3] = temp6;
+
             return record7;
         }
-            return arg2;
+
+        return arg2;
     }
 
     // sys_core_fold:kill_types/2
     internal static object Run_kill_types_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg1;
-            foreach (object item4 in MapItems(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in MapItems(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5))
+                continue;
+            }
+            if (Truth(Binary("=/=", tuple5[0], arg0)))
+            {
+                if (Truth(Unary("not", Pass_core_lib.Run_is_var_used_2(arg0, tuple5[1]))))
                 {
-                    continue;
-                }
-                if (Truth(Binary("=/=", tuple5[0], arg0)))
-                {
-                    if (Truth(Unary("not", Pass_core_lib.Run_is_var_used_2(arg0, tuple5[1]))))
-                    {
-                        items2.Add(new object[] { tuple5[0], tuple5[1] });
-                    }
+                    items2.Add(new object[] { tuple5[0], tuple5[1] });
                 }
             }
-            return MapFromPairs(items2);
+        }
+
+        return MapFromPairs(items2);
     }
 
     // sys_core_fold:copy_type/3
@@ -2216,18 +2433,22 @@ internal static partial class Pass_sys_core_fold
             if (temp3 is Table map5 && map5.Find(tuple2[2], out var entry6))
             {
                 object temp7 = arg2;
+
                 return ExpectMap(temp7).Set(arg0, entry6, false);
             }
-                return arg2;
-        }
+
             return arg2;
+        }
+
+        return arg2;
     }
 
     // sys_core_fold:void/0
     internal static object Run_void_0()
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return new object[] { "c_literal", temp2, "ok" };
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return new object[] { "c_literal", temp2, "ok" };
     }
 
     // sys_core_fold:descend/2
@@ -2249,6 +2470,7 @@ internal static partial class Pass_sys_core_fold
                 object temp6 = arg1;
                 var record7 = (object[])Record(temp6, "sub", 6).Clone();
                 record7[5] = "false";
+
                 return record7;
             }
             throw Failure("case_clause", temp4);
@@ -2265,6 +2487,7 @@ internal static partial class Pass_sys_core_fold
             if (temp3 is "true")
             {
                 object temp5 = new object[] { "ignored", "useless_building" };
+
                 return Pass_sys_core_fold.Run_add_warning_2(arg0, temp5);
             }
             if (temp3 is "false")
@@ -2279,41 +2502,43 @@ internal static partial class Pass_sys_core_fold
     // sys_core_fold:init_warnings/0
     internal static object Run_init_warnings_0()
     {
-            object temp2 = new object[] { "sys_core_fold", "warnings" };
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Builtin("erlang", "put", new object[] { temp2, temp3 });
+        object temp2 = new object[] { "sys_core_fold", "warnings" };
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Builtin("erlang", "put", new object[] { temp2, temp3 });
     }
 
     // sys_core_fold:add_warning/2
     internal static object Run_add_warning_2(object arg0, object arg1)
     {
-            object temp2 = Pass_sys_core_fold.Run_should_suppress_warning_1(arg0);
-            if (temp2 is "true")
+        object temp2 = Pass_sys_core_fold.Run_should_suppress_warning_1(arg0);
+        if (temp2 is "true")
+        {
+            return "ok";
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_cerl.Run_get_ann_1(arg0);
+            _ = temp4;
+            object temp5 = Pass_sys_core_fold.Run_get_location_1(temp4);
+            _ = temp5;
+            object temp6 = Pass_sys_core_fold.Run_get_file_1(temp4);
+            _ = temp6;
+            object temp7 = new object[] { "sys_core_fold", "warnings" };
+            _ = temp7;
+            object temp8 = Builtin("erlang", "get", new object[] { temp7 });
+            if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Same(tuple11[0], temp6) && tuple11[1] is Link cons12 && cons12.Head is object[] { Length: 3 } tuple13 && Same(tuple13[0], temp5) && tuple13[1] is "sys_core_fold" && Same(tuple13[2], arg1) && ReferenceEquals(cons12.Tail, Empty))
             {
                 return "ok";
             }
-            if (temp2 is "false")
-            {
-                object temp4 = Pass_cerl.Run_get_ann_1(arg0);
-                _ = temp4;
-                object temp5 = Pass_sys_core_fold.Run_get_location_1(temp4);
-                _ = temp5;
-                object temp6 = Pass_sys_core_fold.Run_get_file_1(temp4);
-                _ = temp6;
-                object temp7 = new object[] { "sys_core_fold", "warnings" };
-                _ = temp7;
-                object temp8 = Builtin("erlang", "get", new object[] { temp7 });
-                if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Same(tuple11[0], temp6) && tuple11[1] is Link cons12 && cons12.Head is object[] { Length: 3 } tuple13 && Same(tuple13[0], temp5) && tuple13[1] is "sys_core_fold" && Same(tuple13[2], arg1) && ReferenceEquals(cons12.Tail, Empty))
-                {
-                    return "ok";
-                }
-                    object temp14 = new object[] { temp5, "sys_core_fold", arg1 };
-                    object temp15 = new Link(temp14, Empty);
-                    object temp16 = new object[] { temp6, temp15 };
-                    object temp17 = new Link(temp16, temp8);
-                    return Builtin("erlang", "put", new object[] { temp7, temp17 });
-            }
-            throw Failure("case_clause", temp2);
+            object temp14 = new object[] { temp5, "sys_core_fold", arg1 };
+            object temp15 = new Link(temp14, Empty);
+            object temp16 = new object[] { temp6, temp15 };
+            object temp17 = new Link(temp16, temp8);
+
+            return Builtin("erlang", "put", new object[] { temp7, temp17 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // sys_core_fold:get_line/1
@@ -2322,30 +2547,30 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            return cons2.Head;
-        }
-        if (arg0 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { tuple4[0] });
-        }))
-        {
-            return tuple4[0];
-        }
-        if (arg0 is Link cons5)
-        {
-            next0 = cons5.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "none";
-        }
-        throw NoClause("sys_core_fold", "get_line", new object[] { arg0 });
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                return cons2.Head;
+            }
+            if (arg0 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { tuple4[0] });
+            }))
+            {
+                return tuple4[0];
+            }
+            if (arg0 is Link cons5)
+            {
+                next0 = cons5.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "none";
+            }
+            throw NoClause("sys_core_fold", "get_line", new object[] { arg0 });
         }
     }
 
@@ -2355,34 +2580,35 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            return cons2.Head;
-        }
-        if (arg0 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && Guard(() =>
-        {
-            object temp5 = Builtin("erlang", "is_integer", new object[] { tuple4[0] });
-            return (Truth(temp5) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                return Builtin("erlang", "is_integer", new object[] { tuple4[1] });
-            }) : "false");
-        }))
-        {
-            return new object[] { tuple4[0], tuple4[1] };
-        }
-        if (arg0 is Link cons6)
-        {
-            next0 = cons6.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "none";
-        }
-        throw NoClause("sys_core_fold", "get_location", new object[] { arg0 });
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                return cons2.Head;
+            }
+            if (arg0 is Link cons3 && cons3.Head is object[] { Length: 2 } tuple4 && Guard(() =>
+            {
+                object temp5 = Builtin("erlang", "is_integer", new object[] { tuple4[0] });
+
+                return (Truth(temp5) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { tuple4[1] });
+                }) : "false");
+            }))
+            {
+                return new object[] { tuple4[0], tuple4[1] };
+            }
+            if (arg0 is Link cons6)
+            {
+                next0 = cons6.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "none";
+            }
+            throw NoClause("sys_core_fold", "get_location", new object[] { arg0 });
         }
     }
 
@@ -2392,70 +2618,75 @@ internal static partial class Pass_sys_core_fold
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "file")
-        {
-            return tuple3[1];
-        }
-        if (arg0 is Link cons4)
-        {
-            next0 = cons4.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Text("no_file");
-        }
-        throw NoClause("sys_core_fold", "get_file", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "file")
+            {
+                return tuple3[1];
+            }
+            if (arg0 is Link cons4)
+            {
+                next0 = cons4.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Text("no_file");
+            }
+            throw NoClause("sys_core_fold", "get_file", new object[] { arg0 });
         }
     }
 
     // sys_core_fold:should_suppress_warning/1
     internal static object Run_should_suppress_warning_1(object arg0)
     {
-            object temp2 = Pass_sys_core_fold.Run_is_compiler_generated_1(arg0);
-            if (Truth(temp2))
-            {
-                return temp2;
-            }
-            return Pass_sys_core_fold.Run_is_result_unwanted_1(arg0);
+        object temp2 = Pass_sys_core_fold.Run_is_compiler_generated_1(arg0);
+        if (Truth(temp2))
+        {
+            return temp2;
+        }
+
+        return Pass_sys_core_fold.Run_is_result_unwanted_1(arg0);
     }
 
     // sys_core_fold:is_compiler_generated/1
     internal static object Run_is_compiler_generated_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_get_ann_1(arg0);
-            _ = temp2;
-            return Builtin("lists", "member", new object[] { "compiler_generated", temp2 });
+        object temp2 = Pass_cerl.Run_get_ann_1(arg0);
+        _ = temp2;
+
+        return Builtin("lists", "member", new object[] { "compiler_generated", temp2 });
     }
 
     // sys_core_fold:is_result_unwanted/1
     internal static object Run_is_result_unwanted_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_get_ann_1(arg0);
-            _ = temp2;
-            return Builtin("lists", "member", new object[] { "result_not_wanted", temp2 });
+        object temp2 = Pass_cerl.Run_get_ann_1(arg0);
+        _ = temp2;
+
+        return Builtin("lists", "member", new object[] { "result_not_wanted", temp2 });
     }
 
     // sys_core_fold:get_warnings/0
     internal static object Run_get_warnings_0()
     {
-            object temp2 = new object[] { "sys_core_fold", "warnings" };
-            object temp3 = Builtin("erlang", "erase", new object[] { temp2 });
-            return Pass_ordsets.Run_from_list_1(temp3);
+        object temp2 = new object[] { "sys_core_fold", "warnings" };
+        object temp3 = Builtin("erlang", "erase", new object[] { temp2 });
+
+        return Pass_ordsets.Run_from_list_1(temp3);
     }
 
     // sys_core_fold:classify_call/1
     internal static object Run_classify_call_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_call_module_1(arg0);
-            object temp3 = Pass_cerl.Run_concrete_1(temp2);
-            _ = temp3;
-            object temp4 = Pass_cerl.Run_call_name_1(arg0);
-            object temp5 = Pass_cerl.Run_concrete_1(temp4);
-            _ = temp5;
-            object temp6 = Pass_cerl.Run_call_arity_1(arg0);
-            _ = temp6;
-            return new object[] { temp3, temp5, temp6 };
+        object temp2 = Pass_cerl.Run_call_module_1(arg0);
+        object temp3 = Pass_cerl.Run_concrete_1(temp2);
+        _ = temp3;
+        object temp4 = Pass_cerl.Run_call_name_1(arg0);
+        object temp5 = Pass_cerl.Run_concrete_1(temp4);
+        _ = temp5;
+        object temp6 = Pass_cerl.Run_call_arity_1(arg0);
+        _ = temp6;
+
+        return new object[] { temp3, temp5, temp6 };
     }
 
 }

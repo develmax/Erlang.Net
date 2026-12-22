@@ -25,138 +25,176 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_asm
 {
     // beam_asm:module/4
-    internal static object Run_module_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_module_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = arg0;
-            if (!(temp2 is object[] { Length: 6 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_beam_dict.Run_new_0();
-            object temp5 = Pass_beam_dict.Run_atom_2(tuple3[0], temp4);
-            if (!(temp5 is object[] { Length: 2 } tuple6 && Same(tuple6[0], 1L)))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = Builtin("erlang", "atom_to_list", new object[] { tuple3[0] });
-            object temp8 = Binary("\u002B\u002B", temp7, Text(".erl"));
-            object temp9 = Pass_beam_dict.Run_fname_2(temp8, tuple6[1]);
-            if (!(temp9 is object[] { Length: 2 } tuple10 && Same(tuple10[0], 0L)))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = Pass_beam_dict.Run_type_2("any", tuple10[1]);
-            if (!(temp11 is object[] { Length: 2 } tuple12 && Same(tuple12[0], 0L)))
-            {
-                throw Failure("badmatch", temp11);
-            }
-            _ = temp11;
-            object temp13 = Pass_beam_asm.Run_reject_unsupported_versions_1(tuple12[1]);
-            _ = temp13;
-            object temp14 = Builtin("erlang", "length", new object[] { tuple3[4] });
-            _ = temp14;
-            object temp15 = Pass_beam_asm.Run_on_load_2(tuple3[4], tuple3[2]);
-            if (!(temp15 is object[] { Length: 2 } tuple16))
-            {
-                throw Failure("badmatch", temp15);
-            }
-            _ = temp15;
-            object temp17 = Pass_sets.Run_from_list_1(tuple3[1]);
-            _ = temp17;
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = Pass_beam_asm.Run_assemble_4(tuple16[0], temp17, temp13, temp18);
-            if (!(temp19 is object[] { Length: 2 } tuple20))
-            {
-                throw Failure("badmatch", temp19);
-            }
-            _ = temp19;
-            object temp21 = Pass_beam_asm.Run_build_file_9(tuple20[0], tuple16[1], tuple3[3], tuple20[1], tuple3[5], temp14, arg1, arg2, arg3);
-            _ = temp21;
-            return new object[] { "ok", temp21 };
+        object temp2 = arg0;
+        if (!(temp2 is object[] { Length: 6 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_beam_dict.Run_new_0();
+        object temp5 = Pass_beam_dict.Run_atom_2(tuple3[0], temp4);
+        if (!(temp5 is object[] { Length: 2 } tuple6 && Same(tuple6[0], 1L)))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Builtin("erlang", "atom_to_list", new object[] { tuple3[0] });
+        object temp8 = Binary("\u002B\u002B", temp7, Text(".erl"));
+        object temp9 = Pass_beam_dict.Run_fname_2(temp8, tuple6[1]);
+        if (!(temp9 is object[] { Length: 2 } tuple10 && Same(tuple10[0], 0L)))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = Pass_beam_dict.Run_type_2("any", tuple10[1]);
+        if (!(temp11 is object[] { Length: 2 } tuple12 && Same(tuple12[0], 0L)))
+        {
+            throw Failure("badmatch", temp11);
+        }
+        _ = temp11;
+        object temp13 = Pass_beam_asm.Run_reject_unsupported_versions_1(tuple12[1]);
+        _ = temp13;
+        object temp14 = Builtin("erlang", "length", new object[] { tuple3[4] });
+        _ = temp14;
+        object temp15 = Pass_beam_asm.Run_on_load_2(tuple3[4], tuple3[2]);
+        if (!(temp15 is object[] { Length: 2 } tuple16))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp17 = Pass_sets.Run_from_list_1(tuple3[1]);
+        _ = temp17;
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = Pass_beam_asm.Run_assemble_4(
+            tuple16[0],
+            temp17,
+            temp13,
+            temp18
+        );
+        if (!(temp19 is object[] { Length: 2 } tuple20))
+        {
+            throw Failure("badmatch", temp19);
+        }
+        _ = temp19;
+        object temp21 = Pass_beam_asm.Run_build_file_9(
+            tuple20[0],
+            tuple16[1],
+            tuple3[3],
+            tuple20[1],
+            tuple3[5],
+            temp14,
+            arg1,
+            arg2,
+            arg3
+        );
+        _ = temp21;
+
+        return new object[] { "ok", temp21 };
     }
 
     // beam_asm:reject_unsupported_versions/1
     internal static object Run_reject_unsupported_versions_1(object arg0)
     {
-            object temp2 = Pass_beam_opcodes.Run_opcode_2("update_record", 5L);
-            _ = temp2;
-            return Pass_beam_dict.Run_opcode_2(temp2, arg0);
+        object temp2 = Pass_beam_opcodes.Run_opcode_2("update_record", 5L);
+        _ = temp2;
+
+        return Pass_beam_dict.Run_opcode_2(temp2, arg0);
     }
 
     // beam_asm:on_load/2
     internal static object Run_on_load_2(object arg0, object arg1)
     {
-            object temp2 = Pass_proplists.Run_get_value_2("on_load", arg1);
-            if (temp2 is "undefined")
+        object temp2 = Pass_proplists.Run_get_value_2("on_load", arg1);
+        if (temp2 is "undefined")
+        {
+            return new object[] { arg0, arg1 };
+        }
+        if (temp2 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Same(tuple5[1], 0L) && ReferenceEquals(cons4.Tail, Empty))
+        {
+            object temp11 = new Closure(
+                1,
+                args6 =>
             {
-                return new object[] { arg0, arg1 };
-            }
-            if (temp2 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Same(tuple5[1], 0L) && ReferenceEquals(cons4.Tail, Empty))
-            {
-                object temp11 = new Closure(1, args6 =>
+                object result8;
+                if (args6[0] is object[] { Length: 5 } tuple9 && tuple9[0] is "function" && Same(tuple9[2], 0L) && Guard(() =>
                 {
-                    object result8;
-                    if (args6[0] is object[] { Length: 5 } tuple9 && tuple9[0] is "function" && Same(tuple9[2], 0L) && Guard(() =>
-                    {
-                        return Binary("=:=", tuple9[1], tuple5[0]);
-                    }))
-                    {
-                        object temp10 = Pass_beam_asm.Run_insert_on_load_instruction_2(tuple9[4], tuple9[3]);
-                        _ = temp10;
-                        result8 = new object[] { "function", tuple9[1], 0L, tuple9[3], temp10 };
-                    }
-                    else
-                    {
-                        result8 = args6[0];
-                    }
-                    return result8;
-                });
-                object temp12 = Builtin("lists", "map", new object[] { temp11, arg0 });
-                _ = temp12;
-                object temp13 = Pass_proplists.Run_delete_2("on_load", arg1);
-                _ = temp13;
-                return new object[] { temp12, temp13 };
+                    return Binary("=:=", tuple9[1], tuple5[0]);
+                }))
+                {
+                    object temp10 = Pass_beam_asm.Run_insert_on_load_instruction_2(tuple9[4], tuple9[3]);
+                    _ = temp10;
+                    result8 = new object[] { "function", tuple9[1], 0L, tuple9[3], temp10 };
+                }
+                else
+                {
+                    result8 = args6[0];
+                }
+
+                return result8;
             }
-            throw Failure("case_clause", temp2);
+            );
+            object temp12 = Builtin("lists", "map", new object[] { temp11, arg0 });
+            _ = temp12;
+            object temp13 = Pass_proplists.Run_delete_2("on_load", arg1);
+            _ = temp13;
+
+            return new object[] { temp12, temp13 };
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:insert_on_load_instruction/2
     internal static object Run_insert_on_load_instruction_2(object arg0, object arg1)
     {
-            object temp6 = new Closure(1, args2 =>
+        object temp6 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is "label" && Guard(() =>
             {
-                object result4;
-                if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is "label" && Guard(() =>
-                {
-                    return Binary("=:=", tuple5[1], arg1);
-                }))
-                {
-                    result4 = "false";
-                }
-                else
-                {
-                    result4 = "true";
-                }
-                return result4;
-            });
-            object temp7 = Builtin("lists", "splitwith", new object[] { temp6, arg0 });
-            if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[1] is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "label" && Same(tuple10[1], arg1)))
+                return Binary("=:=", tuple5[1], arg1);
+            }))
             {
-                throw Failure("badmatch", temp7);
+                result4 = "false";
             }
-            _ = temp7;
-            object temp11 = ListOn(cons9.Tail, new object[] { cons9.Head, "on_load" });
-            return Binary("\u002B\u002B", tuple8[0], temp11);
+            else
+            {
+                result4 = "true";
+            }
+
+            return result4;
+        }
+        );
+        object temp7 = Builtin("lists", "splitwith", new object[] { temp6, arg0 });
+        if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[1] is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "label" && Same(tuple10[1], arg1)))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp11 = ListOn(cons9.Tail, new object[] { cons9.Head, "on_load" });
+
+        return Binary("\u002B\u002B", tuple8[0], temp11);
     }
 
     // beam_asm:assemble/4
-    internal static object Run_assemble_4(object next0, object next1, object next2, object next3)
+    internal static object Run_assemble_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -164,51 +202,62 @@ internal static partial class Pass_beam_asm
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function")
-        {
-            object temp4 = new object[] { tuple3[1], tuple3[2] };
-            object temp5 = Pass_sets.Run_is_element_2(temp4, arg1);
-            object result6;
-            if (temp5 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function")
             {
-                result6 = Pass_beam_dict.Run_export_4(tuple3[1], tuple3[2], tuple3[3], arg2);
+                object temp4 = new object[] { tuple3[1], tuple3[2] };
+                object temp5 = Pass_sets.Run_is_element_2(temp4, arg1);
+                object result6;
+                if (temp5 is "true")
+                {
+                    result6 = Pass_beam_dict.Run_export_4(
+                        tuple3[1],
+                        tuple3[2],
+                        tuple3[3],
+                        arg2
+                    );
+                }
+                else if (temp5 is "false")
+                {
+                    result6 = Pass_beam_dict.Run_local_4(
+                        tuple3[1],
+                        tuple3[2],
+                        tuple3[3],
+                        arg2
+                    );
+                }
+                else
+                {
+                    throw Failure("case_clause", temp5);
+                }
+                object temp7 = result6;
+                _ = temp7;
+                object temp8 = Pass_beam_asm.Run_assemble_function_3(tuple3[4], arg3, temp7);
+                if (!(temp8 is object[] { Length: 2 } tuple9))
+                {
+                    throw Failure("badmatch", temp8);
+                }
+                _ = temp8;
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = tuple9[1];
+                next3 = tuple9[0];
+                continue;
             }
-            else if (temp5 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                result6 = Pass_beam_dict.Run_local_4(tuple3[1], tuple3[2], tuple3[3], arg2);
+                object temp10 = Pass_beam_asm.Run_make_op_2("int_code_end", arg2);
+                if (!(temp10 is object[] { Length: 2 } tuple11))
+                {
+                    throw Failure("badmatch", temp10);
+                }
+                _ = temp10;
+                object temp12 = new Link(tuple11[0], Empty);
+                object temp13 = Builtin("lists", "reverse", new object[] { arg3, temp12 });
+                object temp14 = Builtin("erlang", "list_to_binary", new object[] { temp13 });
+
+                return new object[] { temp14, tuple11[1] };
             }
-            else
-            {
-                throw Failure("case_clause", temp5);
-            }
-            object temp7 = result6;
-            _ = temp7;
-            object temp8 = Pass_beam_asm.Run_assemble_function_3(tuple3[4], arg3, temp7);
-            if (!(temp8 is object[] { Length: 2 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = tuple9[1];
-            next3 = tuple9[0];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp10 = Pass_beam_asm.Run_make_op_2("int_code_end", arg2);
-            if (!(temp10 is object[] { Length: 2 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            object temp12 = new Link(tuple11[0], Empty);
-            object temp13 = Builtin("lists", "reverse", new object[] { arg3, temp12 });
-            object temp14 = Builtin("erlang", "list_to_binary", new object[] { temp13 });
-            return new object[] { temp14, tuple11[1] };
-        }
-        throw NoClause("beam_asm", "assemble", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("beam_asm", "assemble", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -220,251 +269,423 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_beam_asm.Run_make_op_2(cons2.Head, arg2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_beam_asm.Run_make_op_2(cons2.Head, arg2);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[0], arg1);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                next2 = tuple4[1];
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[0], arg1);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            next2 = tuple4[1];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg1, arg2 };
-        }
-        throw NoClause("beam_asm", "assemble_function", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg1, arg2 };
+            }
+            throw NoClause("beam_asm", "assemble_function", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_asm:build_file/9
-    internal static object Run_build_file_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Run_build_file_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
-            object temp2 = new BitString(Convert.FromBase64String("Q29kZQ=="), 32);
-            object temp3 = 16L;
-            object temp4 = Pass_beam_opcodes.Run_format_number_0();
-            object temp5 = Pass_beam_dict.Run_highest_opcode_1(arg3);
-            object temp6 = arg4;
-            object temp7 = arg5;
-            object temp8 = BuildBits(new BitString[] { Segment(temp3, "integer", 32L, 1, "big", false, false), Segment(temp4, "integer", 32L, 1, "big", false, false), Segment(temp5, "integer", 32L, 1, "big", false, false), Segment(temp6, "integer", 32L, 1, "big", false, false), Segment(temp7, "integer", 32L, 1, "big", false, false) });
-            object temp9 = Pass_beam_asm.Run_chunk_3(temp2, temp8, arg0);
-            _ = temp9;
-            object temp10 = Pass_beam_asm.Run_build_beam_debug_info_2(arg8, arg3);
-            if (!(temp10 is object[] { Length: 2 } tuple11))
+        object temp2 = new BitString(Convert.FromBase64String("Q29kZQ=="), 32);
+        object temp3 = 16L;
+        object temp4 = Pass_beam_opcodes.Run_format_number_0();
+        object temp5 = Pass_beam_dict.Run_highest_opcode_1(arg3);
+        object temp6 = arg4;
+        object temp7 = arg5;
+        object temp8 = BuildBits(new BitString[] { Segment(
+            temp3,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp4,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp5,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp6,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp7,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ) });
+        object temp9 = Pass_beam_asm.Run_chunk_3(temp2, temp8, arg0);
+        _ = temp9;
+        object temp10 = Pass_beam_asm.Run_build_beam_debug_info_2(arg8, arg3);
+        if (!(temp10 is object[] { Length: 2 } tuple11))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        object temp12 = Pass_beam_asm.Run_build_record_chunk_2(arg2, tuple11[1]);
+        if (!(temp12 is object[] { Length: 2 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = Pass_beam_asm.Run_build_atom_table_2(arg8, tuple13[1]);
+        _ = temp14;
+        object temp15 = Pass_beam_dict.Run_import_table_1(tuple13[1]);
+        if (!(temp15 is object[] { Length: 2 } tuple16))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp17 = Pass_beam_asm.Run_flatten_imports_1(tuple16[1]);
+        _ = temp17;
+        object temp18 = new BitString(Convert.FromBase64String("SW1wVA=="), 32);
+        object temp19 = tuple16[0];
+        object temp20 = BuildBits(new BitString[] { Segment(
+            temp19,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ) });
+        object temp21 = Pass_beam_asm.Run_chunk_3(temp18, temp20, temp17);
+        _ = temp21;
+        object temp22 = Pass_beam_dict.Run_export_table_1(tuple13[1]);
+        if (!(temp22 is object[] { Length: 2 } tuple23))
+        {
+            throw Failure("badmatch", temp22);
+        }
+        _ = temp22;
+        object temp24 = Pass_beam_asm.Run_flatten_exports_1(tuple23[1]);
+        _ = temp24;
+        object temp25 = new BitString(Convert.FromBase64String("RXhwVA=="), 32);
+        object temp26 = tuple23[0];
+        object temp27 = BuildBits(new BitString[] { Segment(
+            temp26,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ) });
+        object temp28 = Pass_beam_asm.Run_chunk_3(temp25, temp27, temp24);
+        _ = temp28;
+        object temp29 = Pass_beam_dict.Run_local_table_1(tuple13[1]);
+        if (!(temp29 is object[] { Length: 2 } tuple30))
+        {
+            throw Failure("badmatch", temp29);
+        }
+        _ = temp29;
+        object temp31 = Pass_beam_asm.Run_flatten_exports_1(tuple30[1]);
+        _ = temp31;
+        object temp32 = new BitString(Convert.FromBase64String("TG9jVA=="), 32);
+        object temp33 = tuple30[0];
+        object temp34 = BuildBits(new BitString[] { Segment(
+            temp33,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ) });
+        object temp35 = Pass_beam_asm.Run_chunk_3(temp32, temp34, temp31);
+        _ = temp35;
+        object temp36 = Pass_beam_dict.Run_string_table_1(tuple13[1]);
+        if (!(temp36 is object[] { Length: 2 } tuple37))
+        {
+            throw Failure("badmatch", temp36);
+        }
+        _ = temp36;
+        object temp38 = new BitString(Convert.FromBase64String("U3RyVA=="), 32);
+        object temp39 = Pass_beam_asm.Run_chunk_2(temp38, tuple37[1]);
+        _ = temp39;
+        object temp40 = Pass_beam_dict.Run_lambda_table_1(tuple13[1]);
+        object result41;
+        if (temp40 is object[] { Length: 2 } tuple42 && Same(tuple42[0], 0L) && ReferenceEquals(tuple42[1], Empty))
+        {
+            result41 = ListOn(Empty, new object[] { });
+        }
+        else if (temp40 is object[] { Length: 2 } tuple43)
+        {
+            object temp44 = new BitString(Convert.FromBase64String("RnVuVA=="), 32);
+            object temp45 = tuple43[0];
+            object temp46 = BuildBits(new BitString[] { Segment(
+                temp45,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ) });
+            result41 = Pass_beam_asm.Run_chunk_3(temp44, temp46, tuple43[1]);
+        }
+        else
+        {
+            throw Failure("case_clause", temp40);
+        }
+        object temp47 = result41;
+        _ = temp47;
+        object temp48 = Pass_beam_asm.Run_build_literal_chunk_2(arg8, tuple13[1]);
+        _ = temp48;
+        object temp49 = new BitString(Convert.FromBase64String("TGluZQ=="), 32);
+        object temp50 = Pass_beam_asm.Run_build_line_table_2(tuple13[1], arg8);
+        object temp51 = Pass_beam_asm.Run_chunk_2(temp49, temp50);
+        _ = temp51;
+        object temp52 = Pass_beam_dict.Run_type_table_1(tuple13[1]);
+        if (!(temp52 is object[] { Length: 2 } tuple53))
+        {
+            throw Failure("badmatch", temp52);
+        }
+        _ = temp52;
+        object temp54 = new BitString(Convert.FromBase64String("VHlwZQ=="), 32);
+        object temp55 = 4L;
+        object temp56 = tuple53[0];
+        object temp57 = BuildBits(new BitString[] { Segment(
+            temp55,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp56,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ) });
+        object temp58 = Pass_beam_asm.Run_chunk_3(temp54, temp57, tuple53[1]);
+        _ = temp58;
+        object temp59 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
+        object temp60 = Pass_proplists.Run_get_value_3(temp59, arg6, "empty");
+        _ = temp60;
+        object temp61 = temp60;
+        object result62;
+        if (temp61 is "empty")
+        {
+            result62 = ListOn(Empty, new object[] { });
+        }
+        else if (Same(temp61, temp60))
+        {
+            object temp63 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
+            result62 = Pass_beam_asm.Run_chunk_2(temp63, temp60);
+        }
+        else
+        {
+            throw Failure("case_clause", temp61);
+        }
+        object temp64 = result62;
+        _ = temp64;
+        object temp65 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
+        object temp66 = new object[] { temp65, temp60 };
+        object temp67 = new Link(temp66, Empty);
+        object temp68 = Binary("--", arg6, temp67);
+        _ = temp68;
+        object temp69 = ListOn(tuple11[0], new object[] { temp14, temp9, temp39, temp21, temp28, temp47, temp48, temp64, tuple13[0] });
+        _ = temp69;
+        var items70 = new List<object>();
+        object temp71 = temp69;
+        foreach (object item72 in Each(temp71))
+        {
+            items70.Add(Builtin("erlang", "iolist_to_binary", new object[] { item72 }));
+        }
+        object temp73 = From(items70);
+        _ = temp73;
+        object temp74 = Pass_beam_asm.Run_module_md5_1(temp73);
+        _ = temp74;
+        object temp75 = Pass_beam_asm.Run_finalize_fun_table_2(temp73, temp74);
+        _ = temp75;
+        object temp76 = Pass_beam_asm.Run_build_attributes_3(arg1, arg7, temp74);
+        if (!(temp76 is object[] { Length: 2 } tuple77))
+        {
+            throw Failure("badmatch", temp76);
+        }
+        _ = temp76;
+        object temp78 = new BitString(Convert.FromBase64String("QXR0cg=="), 32);
+        object temp79 = Pass_beam_asm.Run_chunk_2(temp78, tuple77[0]);
+        _ = temp79;
+        object temp80 = new BitString(Convert.FromBase64String("Q0luZg=="), 32);
+        object temp81 = Pass_beam_asm.Run_chunk_2(temp80, tuple77[1]);
+        _ = temp81;
+        var items82 = new List<object>();
+        object temp83 = temp68;
+        foreach (object item84 in Each(temp83))
+        {
+            if (!(item84 is object[] { Length: 2 } tuple85))
             {
-                throw Failure("badmatch", temp10);
+                throw Failure("badmatch", item84);
             }
-            _ = temp10;
-            object temp12 = Pass_beam_asm.Run_build_record_chunk_2(arg2, tuple11[1]);
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = Pass_beam_asm.Run_build_atom_table_2(arg8, tuple13[1]);
-            _ = temp14;
-            object temp15 = Pass_beam_dict.Run_import_table_1(tuple13[1]);
-            if (!(temp15 is object[] { Length: 2 } tuple16))
-            {
-                throw Failure("badmatch", temp15);
-            }
-            _ = temp15;
-            object temp17 = Pass_beam_asm.Run_flatten_imports_1(tuple16[1]);
-            _ = temp17;
-            object temp18 = new BitString(Convert.FromBase64String("SW1wVA=="), 32);
-            object temp19 = tuple16[0];
-            object temp20 = BuildBits(new BitString[] { Segment(temp19, "integer", 32L, 1, "big", false, false) });
-            object temp21 = Pass_beam_asm.Run_chunk_3(temp18, temp20, temp17);
-            _ = temp21;
-            object temp22 = Pass_beam_dict.Run_export_table_1(tuple13[1]);
-            if (!(temp22 is object[] { Length: 2 } tuple23))
-            {
-                throw Failure("badmatch", temp22);
-            }
-            _ = temp22;
-            object temp24 = Pass_beam_asm.Run_flatten_exports_1(tuple23[1]);
-            _ = temp24;
-            object temp25 = new BitString(Convert.FromBase64String("RXhwVA=="), 32);
-            object temp26 = tuple23[0];
-            object temp27 = BuildBits(new BitString[] { Segment(temp26, "integer", 32L, 1, "big", false, false) });
-            object temp28 = Pass_beam_asm.Run_chunk_3(temp25, temp27, temp24);
-            _ = temp28;
-            object temp29 = Pass_beam_dict.Run_local_table_1(tuple13[1]);
-            if (!(temp29 is object[] { Length: 2 } tuple30))
-            {
-                throw Failure("badmatch", temp29);
-            }
-            _ = temp29;
-            object temp31 = Pass_beam_asm.Run_flatten_exports_1(tuple30[1]);
-            _ = temp31;
-            object temp32 = new BitString(Convert.FromBase64String("TG9jVA=="), 32);
-            object temp33 = tuple30[0];
-            object temp34 = BuildBits(new BitString[] { Segment(temp33, "integer", 32L, 1, "big", false, false) });
-            object temp35 = Pass_beam_asm.Run_chunk_3(temp32, temp34, temp31);
-            _ = temp35;
-            object temp36 = Pass_beam_dict.Run_string_table_1(tuple13[1]);
-            if (!(temp36 is object[] { Length: 2 } tuple37))
-            {
-                throw Failure("badmatch", temp36);
-            }
-            _ = temp36;
-            object temp38 = new BitString(Convert.FromBase64String("U3RyVA=="), 32);
-            object temp39 = Pass_beam_asm.Run_chunk_2(temp38, tuple37[1]);
-            _ = temp39;
-            object temp40 = Pass_beam_dict.Run_lambda_table_1(tuple13[1]);
-            object result41;
-            if (temp40 is object[] { Length: 2 } tuple42 && Same(tuple42[0], 0L) && ReferenceEquals(tuple42[1], Empty))
-            {
-                result41 = ListOn(Empty, new object[] {  });
-            }
-            else if (temp40 is object[] { Length: 2 } tuple43)
-            {
-                object temp44 = new BitString(Convert.FromBase64String("RnVuVA=="), 32);
-                object temp45 = tuple43[0];
-                object temp46 = BuildBits(new BitString[] { Segment(temp45, "integer", 32L, 1, "big", false, false) });
-                result41 = Pass_beam_asm.Run_chunk_3(temp44, temp46, tuple43[1]);
-            }
-            else
-            {
-                throw Failure("case_clause", temp40);
-            }
-            object temp47 = result41;
-            _ = temp47;
-            object temp48 = Pass_beam_asm.Run_build_literal_chunk_2(arg8, tuple13[1]);
-            _ = temp48;
-            object temp49 = new BitString(Convert.FromBase64String("TGluZQ=="), 32);
-            object temp50 = Pass_beam_asm.Run_build_line_table_2(tuple13[1], arg8);
-            object temp51 = Pass_beam_asm.Run_chunk_2(temp49, temp50);
-            _ = temp51;
-            object temp52 = Pass_beam_dict.Run_type_table_1(tuple13[1]);
-            if (!(temp52 is object[] { Length: 2 } tuple53))
-            {
-                throw Failure("badmatch", temp52);
-            }
-            _ = temp52;
-            object temp54 = new BitString(Convert.FromBase64String("VHlwZQ=="), 32);
-            object temp55 = 4L;
-            object temp56 = tuple53[0];
-            object temp57 = BuildBits(new BitString[] { Segment(temp55, "integer", 32L, 1, "big", false, false), Segment(temp56, "integer", 32L, 1, "big", false, false) });
-            object temp58 = Pass_beam_asm.Run_chunk_3(temp54, temp57, tuple53[1]);
-            _ = temp58;
-            object temp59 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
-            object temp60 = Pass_proplists.Run_get_value_3(temp59, arg6, "empty");
-            _ = temp60;
-            object temp61 = temp60;
-            object result62;
-            if (temp61 is "empty")
-            {
-                result62 = ListOn(Empty, new object[] {  });
-            }
-            else if (Same(temp61, temp60))
-            {
-                object temp63 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
-                result62 = Pass_beam_asm.Run_chunk_2(temp63, temp60);
-            }
-            else
-            {
-                throw Failure("case_clause", temp61);
-            }
-            object temp64 = result62;
-            _ = temp64;
-            object temp65 = new BitString(Convert.FromBase64String("TWV0YQ=="), 32);
-            object temp66 = new object[] { temp65, temp60 };
-            object temp67 = new Link(temp66, Empty);
-            object temp68 = Binary("--", arg6, temp67);
-            _ = temp68;
-            object temp69 = ListOn(tuple11[0], new object[] { temp14, temp9, temp39, temp21, temp28, temp47, temp48, temp64, tuple13[0] });
-            _ = temp69;
-            var items70 = new List<object>();
-            object temp71 = temp69;
-            foreach (object item72 in Each(temp71))
-            {
-                items70.Add(Builtin("erlang", "iolist_to_binary", new object[] { item72 }));
-            }
-            object temp73 = From(items70);
-            _ = temp73;
-            object temp74 = Pass_beam_asm.Run_module_md5_1(temp73);
-            _ = temp74;
-            object temp75 = Pass_beam_asm.Run_finalize_fun_table_2(temp73, temp74);
-            _ = temp75;
-            object temp76 = Pass_beam_asm.Run_build_attributes_3(arg1, arg7, temp74);
-            if (!(temp76 is object[] { Length: 2 } tuple77))
-            {
-                throw Failure("badmatch", temp76);
-            }
-            _ = temp76;
-            object temp78 = new BitString(Convert.FromBase64String("QXR0cg=="), 32);
-            object temp79 = Pass_beam_asm.Run_chunk_2(temp78, tuple77[0]);
-            _ = temp79;
-            object temp80 = new BitString(Convert.FromBase64String("Q0luZg=="), 32);
-            object temp81 = Pass_beam_asm.Run_chunk_2(temp80, tuple77[1]);
-            _ = temp81;
-            var items82 = new List<object>();
-            object temp83 = temp68;
-            foreach (object item84 in Each(temp83))
-            {
-                if (!(item84 is object[] { Length: 2 } tuple85))
-                {
-                    throw Failure("badmatch", item84);
-                }
-                items82.Add(Pass_beam_asm.Run_chunk_2(tuple85[0], tuple85[1]));
-            }
-            object temp86 = From(items82);
-            _ = temp86;
-            object temp87 = Builtin("lists", "member", new object[] { "slim", arg8 });
-            object result88;
-            if (temp87 is "true" && Guard(() =>
-            {
-                return Binary("\u003E", tuple53[0], 0L);
-            }))
-            {
-                result88 = ListOn(Empty, new object[] { temp75, temp79, temp58 });
-            }
-            else if (temp87 is "true" && Guard(() =>
-            {
-                return Binary("=:=", tuple53[0], 0L);
-            }))
-            {
-                result88 = ListOn(Empty, new object[] { temp75, temp79 });
-            }
-            else if (temp87 is "false")
-            {
-                result88 = ListOn(Empty, new object[] { temp75, temp35, temp79, temp81, temp86, temp51, temp58 });
-            }
-            else
-            {
-                throw Failure("case_clause", temp87);
-            }
-            object temp89 = result88;
-            _ = temp89;
-            object temp90 = new BitString(Convert.FromBase64String("QkVBTQ=="), 32);
-            return Pass_beam_asm.Run_build_form_2(temp90, temp89);
+            items82.Add(Pass_beam_asm.Run_chunk_2(tuple85[0], tuple85[1]));
+        }
+        object temp86 = From(items82);
+        _ = temp86;
+        object temp87 = Builtin("lists", "member", new object[] { "slim", arg8 });
+        object result88;
+        if (temp87 is "true" && Guard(() =>
+        {
+            return Binary("\u003E", tuple53[0], 0L);
+        }))
+        {
+            result88 = ListOn(Empty, new object[] { temp75, temp79, temp58 });
+        }
+        else if (temp87 is "true" && Guard(() =>
+        {
+            return Binary("=:=", tuple53[0], 0L);
+        }))
+        {
+            result88 = ListOn(Empty, new object[] { temp75, temp79 });
+        }
+        else if (temp87 is "false")
+        {
+            result88 = ListOn(Empty, new object[] { temp75, temp35, temp79, temp81, temp86, temp51, temp58 });
+        }
+        else
+        {
+            throw Failure("case_clause", temp87);
+        }
+        object temp89 = result88;
+        _ = temp89;
+        object temp90 = new BitString(Convert.FromBase64String("QkVBTQ=="), 32);
+
+        return Pass_beam_asm.Run_build_form_2(temp90, temp89);
     }
 
     // beam_asm:finalize_fun_table/2
     internal static object Run_finalize_fun_table_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_asm.Run_finalize_fun_table_1_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_asm.Run_finalize_fun_table_1_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // beam_asm:finalize_fun_table_1/2
     internal static object Run_finalize_fun_table_1_2(object arg0, object arg1)
     {
-        if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(bits2, ref offset3, "integer", null, 1, "big", false, out var field4) && Same(field4, 70L) && ReadBits(bits2, ref offset3, "integer", null, 1, "big", false, out var field5) && Same(field5, 117L) && ReadBits(bits2, ref offset3, "integer", null, 1, "big", false, out var field6) && Same(field6, 110L) && ReadBits(bits2, ref offset3, "integer", null, 1, "big", false, out var field7) && Same(field7, 84L) && ReadBits(bits2, ref offset3, "binary", 8L, 8, "big", false, out var field8) && ReadBits(bits2, ref offset3, "binary", null, 8, "big", false, out var field9) && offset3 == bits2.BitLength)
+        if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(
+            bits2,
+            ref offset3,
+            "integer",
+            null,
+            1,
+            "big",
+            false,
+            out var field4
+        ) && Same(field4, 70L) && ReadBits(
+            bits2,
+            ref offset3,
+            "integer",
+            null,
+            1,
+            "big",
+            false,
+            out var field5
+        ) && Same(field5, 117L) && ReadBits(
+            bits2,
+            ref offset3,
+            "integer",
+            null,
+            1,
+            "big",
+            false,
+            out var field6
+        ) && Same(field6, 110L) && ReadBits(
+            bits2,
+            ref offset3,
+            "integer",
+            null,
+            1,
+            "big",
+            false,
+            out var field7
+        ) && Same(field7, 84L) && ReadBits(
+            bits2,
+            ref offset3,
+            "binary",
+            8L,
+            8,
+            "big",
+            false,
+            out var field8
+        ) && ReadBits(
+            bits2,
+            ref offset3,
+            "binary",
+            null,
+            8,
+            "big",
+            false,
+            out var field9
+        ) && offset3 == bits2.BitLength)
         {
             object temp10 = arg1;
-            if (!(temp10 is BitString bits11 && StartBits(out var offset12) && ReadBits(bits11, ref offset12, "integer", 27L, 1, "big", false, out var field13) && ReadBits(bits11, ref offset12, "binary", 101L, 1, "big", false, out var field14) && offset12 == bits11.BitLength))
+            if (!(temp10 is BitString bits11 && StartBits(out var offset12) && ReadBits(
+                bits11,
+                ref offset12,
+                "integer",
+                27L,
+                1,
+                "big",
+                false,
+                out var field13
+            ) && ReadBits(
+                bits11,
+                ref offset12,
+                "binary",
+                101L,
+                1,
+                "big",
+                false,
+                out var field14
+            ) && offset12 == bits11.BitLength))
             {
                 throw Failure("badmatch", temp10);
             }
@@ -478,9 +699,59 @@ internal static partial class Pass_beam_asm
             object temp20 = 84L;
             object temp21 = field8;
             object temp22 = temp16;
-            return BuildBits(new BitString[] { Segment(temp17, "integer", null, 1, "big", false, false), Segment(temp18, "integer", null, 1, "big", false, false), Segment(temp19, "integer", null, 1, "big", false, false), Segment(temp20, "integer", null, 1, "big", false, false), Segment(temp21, "binary", null, 8, "big", false, false), Segment(temp22, "binary", null, 8, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp17,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp18,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp19,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp20,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp21,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp22,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ) });
         }
-            return arg0;
+
+        return arg0;
     }
 
     // beam_asm:finalize_fun_table_2/3
@@ -491,22 +762,73 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(bits2, ref offset3, "binary", 20L, 8, "big", false, out var field4) && ReadBits(bits2, ref offset3, "integer", 32L, 1, "big", false, out var field5) && Same(field5, 0L) && ReadBits(bits2, ref offset3, "binary", null, 8, "big", false, out var field6) && offset3 == bits2.BitLength)
-        {
-            object temp7 = arg2;
-            object temp8 = field4;
-            object temp9 = arg1;
-            object temp10 = BuildBits(new BitString[] { Segment(temp7, "binary", null, 8, "big", false, false), Segment(temp8, "binary", null, 8, "big", false, false), Segment(temp9, "integer", 32L, 1, "big", false, false) });
-            next0 = field6;
-            next1 = arg1;
-            next2 = temp10;
-            continue;
-        }
-        if (arg0 is BitString bits11 && StartBits(out var offset12) && offset12 == bits11.BitLength)
-        {
-            return arg2;
-        }
-        throw NoClause("beam_asm", "finalize_fun_table_2", new object[] { arg0, arg1, arg2 });
+            if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(
+                bits2,
+                ref offset3,
+                "binary",
+                20L,
+                8,
+                "big",
+                false,
+                out var field4
+            ) && ReadBits(
+                bits2,
+                ref offset3,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                out var field5
+            ) && Same(field5, 0L) && ReadBits(
+                bits2,
+                ref offset3,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field6
+            ) && offset3 == bits2.BitLength)
+            {
+                object temp7 = arg2;
+                object temp8 = field4;
+                object temp9 = arg1;
+                object temp10 = BuildBits(new BitString[] { Segment(
+                    temp7,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp8,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp9,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+                next0 = field6;
+                next1 = arg1;
+                next2 = temp10;
+                continue;
+            }
+            if (arg0 is BitString bits11 && StartBits(out var offset12) && offset12 == bits11.BitLength)
+            {
+                return arg2;
+            }
+            throw NoClause("beam_asm", "finalize_fun_table_2", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -517,6 +839,7 @@ internal static partial class Pass_beam_asm
         {
             object temp2 = Builtin("erlang", "byte_size", new object[] { arg0 });
             object temp3 = Binary("=:=", temp2, 4L);
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_list", new object[] { arg1 });
@@ -540,7 +863,64 @@ internal static partial class Pass_beam_asm
             object temp11 = Binary("\u002B", temp5, 4L);
             object temp12 = arg0;
             object temp13 = temp4;
-            return BuildBits(new BitString[] { Segment(temp7, "integer", null, 1, "big", false, false), Segment(temp8, "integer", null, 1, "big", false, false), Segment(temp9, "integer", null, 1, "big", false, false), Segment(temp10, "integer", null, 1, "big", false, false), Segment(temp11, "integer", 32L, 1, "big", false, false), Segment(temp12, "binary", null, 8, "big", false, false), Segment(temp13, "binary", null, 8, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp7,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp8,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp9,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp10,
+                "integer",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp11,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp12,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp13,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ) });
         }
         throw NoClause("beam_asm", "build_form", new object[] { arg0, arg1 });
     }
@@ -552,6 +932,7 @@ internal static partial class Pass_beam_asm
         {
             object temp2 = Builtin("erlang", "byte_size", new object[] { arg0 });
             object temp3 = Binary("=:=", temp2, 4L);
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_binary", new object[] { arg1 });
@@ -562,8 +943,25 @@ internal static partial class Pass_beam_asm
             _ = temp4;
             object temp5 = arg0;
             object temp6 = temp4;
-            object temp7 = BuildBits(new BitString[] { Segment(temp5, "binary", null, 8, "big", false, false), Segment(temp6, "integer", 32L, 1, "big", false, false) });
+            object temp7 = BuildBits(new BitString[] { Segment(
+                temp5,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp6,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ) });
             object temp8 = Pass_beam_asm.Run_pad_1(temp4);
+
             return ListOn(temp8, new object[] { temp7, arg1 });
         }
         throw NoClause("beam_asm", "chunk", new object[] { arg0, arg1 });
@@ -577,242 +975,419 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Guard(() =>
-        {
-            object temp2 = Builtin("erlang", "byte_size", new object[] { arg0 });
-            object temp3 = Binary("=:=", temp2, 4L);
-            object temp4 = (Truth(temp3) ? Evaluate(() =>
+            if (Guard(() =>
             {
-                return Builtin("erlang", "is_binary", new object[] { arg1 });
-            }) : "false");
-            return (Truth(temp4) ? Evaluate(() =>
+                object temp2 = Builtin("erlang", "byte_size", new object[] { arg0 });
+                object temp3 = Binary("=:=", temp2, 4L);
+                object temp4 = (Truth(temp3) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_binary", new object[] { arg1 });
+                }) : "false");
+
+                return (Truth(temp4) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_binary", new object[] { arg2 });
+                }) : "false");
+            }))
             {
-                return Builtin("erlang", "is_binary", new object[] { arg2 });
-            }) : "false");
-        }))
-        {
-            object temp5 = Builtin("erlang", "byte_size", new object[] { arg1 });
-            object temp6 = Builtin("erlang", "byte_size", new object[] { arg2 });
-            object temp7 = Binary("\u002B", temp5, temp6);
-            _ = temp7;
-            object temp8 = arg0;
-            object temp9 = temp7;
-            object temp10 = arg1;
-            object temp11 = BuildBits(new BitString[] { Segment(temp8, "binary", null, 8, "big", false, false), Segment(temp9, "integer", 32L, 1, "big", false, false), Segment(temp10, "binary", null, 8, "big", false, false) });
-            object temp12 = Pass_beam_asm.Run_pad_1(temp7);
-            return ListOn(temp12, new object[] { temp11, arg2 });
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg2 });
-        }))
-        {
-            object temp13 = Builtin("erlang", "list_to_binary", new object[] { arg2 });
-            next0 = arg0;
-            next1 = arg1;
-            next2 = temp13;
-            continue;
-        }
-        throw NoClause("beam_asm", "chunk", new object[] { arg0, arg1, arg2 });
+                object temp5 = Builtin("erlang", "byte_size", new object[] { arg1 });
+                object temp6 = Builtin("erlang", "byte_size", new object[] { arg2 });
+                object temp7 = Binary("\u002B", temp5, temp6);
+                _ = temp7;
+                object temp8 = arg0;
+                object temp9 = temp7;
+                object temp10 = arg1;
+                object temp11 = BuildBits(new BitString[] { Segment(
+                    temp8,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp9,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp10,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    false
+                ) });
+                object temp12 = Pass_beam_asm.Run_pad_1(temp7);
+
+                return ListOn(temp12, new object[] { temp11, arg2 });
+            }
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { arg2 });
+            }))
+            {
+                object temp13 = Builtin("erlang", "list_to_binary", new object[] { arg2 });
+                next0 = arg0;
+                next1 = arg1;
+                next2 = temp13;
+                continue;
+            }
+            throw NoClause("beam_asm", "chunk", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_asm:pad/1
     internal static object Run_pad_1(object arg0)
     {
-            object temp2 = Binary("rem", arg0, 4L);
-            if (Same(temp2, 0L))
-            {
-                return ListOn(Empty, new object[] {  });
-            }
-                object temp4 = Binary("-", 4L, temp2);
-                return Builtin("lists", "duplicate", new object[] { temp4, 0L });
+        object temp2 = Binary("rem", arg0, 4L);
+        if (Same(temp2, 0L))
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        object temp4 = Binary("-", 4L, temp2);
+
+        return Builtin("lists", "duplicate", new object[] { temp4, 0L });
     }
 
     // beam_asm:flatten_exports/1
     internal static object Run_flatten_exports_1(object arg0)
     {
-            object temp12 = new Closure(1, args2 =>
+        object temp12 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_F_9;
+            object merged_A_10;
+            object merged_L_11;
+            if (args2[0] is object[] { Length: 3 } tuple5)
             {
-                object result4;
-                object merged_F_9;
-                object merged_A_10;
-                object merged_L_11;
-                if (args2[0] is object[] { Length: 3 } tuple5)
-                {
-                    object temp6 = tuple5[0];
-                    object temp7 = tuple5[1];
-                    object temp8 = tuple5[2];
-                    result4 = BuildBits(new BitString[] { Segment(temp6, "integer", 32L, 1, "big", false, false), Segment(temp7, "integer", 32L, 1, "big", false, false), Segment(temp8, "integer", 32L, 1, "big", false, false) });
-                    merged_F_9 = tuple5[0];
-                    merged_A_10 = tuple5[1];
-                    merged_L_11 = tuple5[2];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp13 = Builtin("lists", "map", new object[] { temp12, arg0 });
-            return Builtin("erlang", "list_to_binary", new object[] { temp13 });
+                object temp6 = tuple5[0];
+                object temp7 = tuple5[1];
+                object temp8 = tuple5[2];
+                result4 = BuildBits(new BitString[] { Segment(
+                    temp6,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp7,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp8,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+                merged_F_9 = tuple5[0];
+                merged_A_10 = tuple5[1];
+                merged_L_11 = tuple5[2];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp13 = Builtin("lists", "map", new object[] { temp12, arg0 });
+
+        return Builtin("erlang", "list_to_binary", new object[] { temp13 });
     }
 
     // beam_asm:flatten_imports/1
     internal static object Run_flatten_imports_1(object arg0)
     {
-            object temp12 = new Closure(1, args2 =>
+        object temp12 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_M_9;
+            object merged_F_10;
+            object merged_A_11;
+            if (args2[0] is object[] { Length: 3 } tuple5)
             {
-                object result4;
-                object merged_M_9;
-                object merged_F_10;
-                object merged_A_11;
-                if (args2[0] is object[] { Length: 3 } tuple5)
-                {
-                    object temp6 = tuple5[0];
-                    object temp7 = tuple5[1];
-                    object temp8 = tuple5[2];
-                    result4 = BuildBits(new BitString[] { Segment(temp6, "integer", 32L, 1, "big", false, false), Segment(temp7, "integer", 32L, 1, "big", false, false), Segment(temp8, "integer", 32L, 1, "big", false, false) });
-                    merged_M_9 = tuple5[0];
-                    merged_F_10 = tuple5[1];
-                    merged_A_11 = tuple5[2];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp13 = Builtin("lists", "map", new object[] { temp12, arg0 });
-            return Builtin("erlang", "list_to_binary", new object[] { temp13 });
+                object temp6 = tuple5[0];
+                object temp7 = tuple5[1];
+                object temp8 = tuple5[2];
+                result4 = BuildBits(new BitString[] { Segment(
+                    temp6,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp7,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp8,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+                merged_M_9 = tuple5[0];
+                merged_F_10 = tuple5[1];
+                merged_A_11 = tuple5[2];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp13 = Builtin("lists", "map", new object[] { temp12, arg0 });
+
+        return Builtin("erlang", "list_to_binary", new object[] { temp13 });
     }
 
     // beam_asm:build_attributes/3
     internal static object Run_build_attributes_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_beam_asm.Run_set_vsn_attribute_2(arg0, arg2);
-            object temp3 = Builtin("erlang", "term_to_binary", new object[] { temp2 });
-            _ = temp3;
-            object temp4 = new object[] { "version", Text(CompilerBuildVersion) };
-            object temp5 = new Link(temp4, arg1);
-            object temp6 = Builtin("erlang", "term_to_binary", new object[] { temp5 });
-            _ = temp6;
-            return new object[] { temp3, temp6 };
+        object temp2 = Pass_beam_asm.Run_set_vsn_attribute_2(arg0, arg2);
+        object temp3 = Builtin("erlang", "term_to_binary", new object[] { temp2 });
+        _ = temp3;
+        object temp4 = new object[] { "version", Text(CompilerBuildVersion) };
+        object temp5 = new Link(temp4, arg1);
+        object temp6 = Builtin("erlang", "term_to_binary", new object[] { temp5 });
+        _ = temp6;
+
+        return new object[] { temp3, temp6 };
     }
 
     // beam_asm:build_atom_table/2
     internal static object Run_build_atom_table_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_dict.Run_atom_table_1(arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_beam_dict.Run_atom_table_1(arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Builtin("lists", "member", new object[] { "no_long_atoms", arg0 });
+        if (temp4 is "false")
+        {
+            var items6 = new List<object>();
+            object temp7 = tuple3[1];
+            foreach (object item8 in Each(temp7))
             {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Builtin("lists", "member", new object[] { "no_long_atoms", arg0 });
-            if (temp4 is "false")
-            {
-                var items6 = new List<object>();
-                object temp7 = tuple3[1];
-                foreach (object item8 in Each(temp7))
+                if (!(item8 is Link cons9 && cons9.Tail is Link cons10 && ReferenceEquals(cons10.Tail, Empty)))
                 {
-                    if (!(item8 is Link cons9 && cons9.Tail is Link cons10 && ReferenceEquals(cons10.Tail, Empty)))
-                    {
-                        throw Failure("badmatch", item8);
-                    }
-                    object temp11 = Pass_beam_asm.Run_encode_2(0L, cons9.Head);
-                    items6.Add(ListOn(Empty, new object[] { temp11, cons10.Head }));
+                    throw Failure("badmatch", item8);
                 }
-                object temp12 = From(items6);
-                _ = temp12;
-                object temp13 = new BitString(Convert.FromBase64String("QXRVOA=="), 32);
-                object temp14 = Unary("-", tuple3[0]);
-                object temp15 = BuildBits(new BitString[] { Segment(temp14, "integer", 32L, 1, "big", false, false) });
-                return Pass_beam_asm.Run_chunk_3(temp13, temp15, temp12);
+                object temp11 = Pass_beam_asm.Run_encode_2(0L, cons9.Head);
+                items6.Add(ListOn(Empty, new object[] { temp11, cons10.Head }));
             }
-            if (temp4 is "true")
-            {
-                object temp16 = new BitString(Convert.FromBase64String("QXRVOA=="), 32);
-                object temp17 = tuple3[0];
-                object temp18 = BuildBits(new BitString[] { Segment(temp17, "integer", 32L, 1, "big", false, false) });
-                return Pass_beam_asm.Run_chunk_3(temp16, temp18, tuple3[1]);
-            }
-            throw Failure("case_clause", temp4);
+            object temp12 = From(items6);
+            _ = temp12;
+            object temp13 = new BitString(Convert.FromBase64String("QXRVOA=="), 32);
+            object temp14 = Unary("-", tuple3[0]);
+            object temp15 = BuildBits(new BitString[] { Segment(
+                temp14,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ) });
+
+            return Pass_beam_asm.Run_chunk_3(temp13, temp15, temp12);
+        }
+        if (temp4 is "true")
+        {
+            object temp16 = new BitString(Convert.FromBase64String("QXRVOA=="), 32);
+            object temp17 = tuple3[0];
+            object temp18 = BuildBits(new BitString[] { Segment(
+                temp17,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ) });
+
+            return Pass_beam_asm.Run_chunk_3(temp16, temp18, tuple3[1]);
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // beam_asm:build_line_table/2
     internal static object Run_build_line_table_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_dict.Run_line_table_1(arg0);
-            if (!(temp2 is object[] { Length: 6 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Binary("-", tuple3[1], 1L);
-            _ = temp4;
-            object temp5 = tuple3[2];
-            if (!(temp5 is Link cons6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            var items7 = new List<object>();
-            object temp8 = cons6.Tail;
-            foreach (object item9 in Each(temp8))
-            {
-                items7.Add(Builtin("unicode", "characters_to_binary", new object[] { item9 }));
-            }
-            object temp10 = From(items7);
-            _ = temp10;
-            var items11 = new List<object>();
-            object temp12 = temp10;
-            foreach (object item13 in Each(temp12))
-            {
-                object temp14 = Builtin("erlang", "byte_size", new object[] { item13 });
-                object temp15 = item13;
-                items11.Add(BuildBits(new BitString[] { Segment(temp14, "integer", 16L, 1, "big", false, false), Segment(temp15, "binary", null, 8, "big", false, false) }));
-            }
-            object temp16 = BuildBits(items11.Cast<BitString>().ToArray());
-            _ = temp16;
-            object temp17 = Pass_beam_asm.Run_encode_line_items_2(tuple3[4], 0L);
-            _ = temp17;
-            object temp18 = Builtin("erlang", "iolist_to_binary", new object[] { temp17 });
-            _ = temp18;
-            object temp19 = 0L;
-            _ = temp19;
-            object temp20 = Pass_beam_asm.Run_line_bits_2(tuple3[5], arg1);
-            _ = temp20;
-            object temp21 = temp19;
-            object temp22 = temp20;
-            object temp23 = tuple3[0];
-            object temp24 = tuple3[3];
-            object temp25 = temp4;
-            object temp26 = temp18;
-            object temp27 = temp16;
-            return BuildBits(new BitString[] { Segment(temp21, "integer", 32L, 1, "big", false, false), Segment(temp22, "integer", 32L, 1, "big", false, false), Segment(temp23, "integer", 32L, 1, "big", false, false), Segment(temp24, "integer", 32L, 1, "big", false, false), Segment(temp25, "integer", 32L, 1, "big", false, false), Segment(temp26, "binary", null, 8, "big", false, false), Segment(temp27, "binary", null, 8, "big", false, false) });
+        object temp2 = Pass_beam_dict.Run_line_table_1(arg0);
+        if (!(temp2 is object[] { Length: 6 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Binary("-", tuple3[1], 1L);
+        _ = temp4;
+        object temp5 = tuple3[2];
+        if (!(temp5 is Link cons6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        var items7 = new List<object>();
+        object temp8 = cons6.Tail;
+        foreach (object item9 in Each(temp8))
+        {
+            items7.Add(Builtin("unicode", "characters_to_binary", new object[] { item9 }));
+        }
+        object temp10 = From(items7);
+        _ = temp10;
+        var items11 = new List<object>();
+        object temp12 = temp10;
+        foreach (object item13 in Each(temp12))
+        {
+            object temp14 = Builtin("erlang", "byte_size", new object[] { item13 });
+            object temp15 = item13;
+            items11.Add(BuildBits(new BitString[] { Segment(
+                temp14,
+                "integer",
+                16L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp15,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ) }));
+        }
+        object temp16 = BuildBits(items11.Cast<BitString>().ToArray());
+        _ = temp16;
+        object temp17 = Pass_beam_asm.Run_encode_line_items_2(tuple3[4], 0L);
+        _ = temp17;
+        object temp18 = Builtin("erlang", "iolist_to_binary", new object[] { temp17 });
+        _ = temp18;
+        object temp19 = 0L;
+        _ = temp19;
+        object temp20 = Pass_beam_asm.Run_line_bits_2(tuple3[5], arg1);
+        _ = temp20;
+        object temp21 = temp19;
+        object temp22 = temp20;
+        object temp23 = tuple3[0];
+        object temp24 = tuple3[3];
+        object temp25 = temp4;
+        object temp26 = temp18;
+        object temp27 = temp16;
+
+        return BuildBits(new BitString[] { Segment(
+            temp21,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp22,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp23,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp24,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp25,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp26,
+            "binary",
+            null,
+            8,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp27,
+            "binary",
+            null,
+            8,
+            "big",
+            false,
+            false
+        ) });
     }
 
     // beam_asm:line_bits/2
     internal static object Run_line_bits_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("lists", "member", new object[] { "force_line_counters", arg1 });
-            if (temp2 is "true")
-            {
-                return Binary("bor", 2L, 1L);
-            }
-            if (temp2 is "false" && Guard(() =>
-            {
-                return Binary("=:=", arg0, "true");
-            }))
-            {
-                return 1L;
-            }
-            if (temp2 is "false")
-            {
-                return 0L;
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Builtin("lists", "member", new object[] { "force_line_counters", arg1 });
+        if (temp2 is "true")
+        {
+            return Binary("bor", 2L, 1L);
+        }
+        if (temp2 is "false" && Guard(() =>
+        {
+            return Binary("=:=", arg0, "true");
+        }))
+        {
+            return 1L;
+        }
+        if (temp2 is "false")
+        {
+            return 0L;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:encode_line_items/2
@@ -826,17 +1401,19 @@ internal static partial class Pass_beam_asm
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Same(arg1, tuple3[0]))
         {
             object temp4 = Pass_beam_asm.Run_encode_2(1L, tuple3[1]);
+
             return TransferCons(temp4, () => Pass_beam_asm.Step_Run_encode_line_items_2(cons2.Tail, tuple3[0]));
         }
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6)
         {
             object temp7 = Pass_beam_asm.Run_encode_2(2L, tuple6[0]);
             object temp8 = Pass_beam_asm.Run_encode_2(1L, tuple6[1]);
+
             return TransferCons(temp7, () => TransferCons(temp8, () => Pass_beam_asm.Step_Run_encode_line_items_2(cons5.Tail, tuple6[0])));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_asm", "encode_line_items", new object[] { arg0, arg1 });
     }
@@ -844,68 +1421,105 @@ internal static partial class Pass_beam_asm
     // beam_asm:build_literal_chunk/2
     internal static object Run_build_literal_chunk_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_dict.Run_literal_table_1(arg1);
-            if (temp2 is object[] { Length: 2 } tuple4 && Same(tuple4[0], 0L) && ReferenceEquals(tuple4[1], Empty))
+        object temp2 = Pass_beam_dict.Run_literal_table_1(arg1);
+        if (temp2 is object[] { Length: 2 } tuple4 && Same(tuple4[0], 0L) && ReferenceEquals(tuple4[1], Empty))
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        if (temp2 is object[] { Length: 2 } tuple5)
+        {
+            object temp6 = tuple5[0];
+            object temp7 = BuildBits(new BitString[] { Segment(
+                temp6,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ) });
+            object temp8 = ListOn(Empty, new object[] { temp7, tuple5[1] });
+            _ = temp8;
+            object temp9 = Builtin("lists", "member", new object[] { "compressed_literals", arg0 });
+            if (temp9 is "true")
             {
-                return ListOn(Empty, new object[] {  });
+                object temp11 = Builtin("zlib", "compress", new object[] { temp8 });
+                _ = temp11;
+                object temp12 = new BitString(Convert.FromBase64String("TGl0VA=="), 32);
+                object temp13 = Builtin("erlang", "iolist_size", new object[] { temp8 });
+                object temp14 = BuildBits(new BitString[] { Segment(
+                    temp13,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+
+                return Pass_beam_asm.Run_chunk_3(temp12, temp14, temp11);
             }
-            if (temp2 is object[] { Length: 2 } tuple5)
+            if (temp9 is "false")
             {
-                object temp6 = tuple5[0];
-                object temp7 = BuildBits(new BitString[] { Segment(temp6, "integer", 32L, 1, "big", false, false) });
-                object temp8 = ListOn(Empty, new object[] { temp7, tuple5[1] });
-                _ = temp8;
-                object temp9 = Builtin("lists", "member", new object[] { "compressed_literals", arg0 });
-                if (temp9 is "true")
-                {
-                    object temp11 = Builtin("zlib", "compress", new object[] { temp8 });
-                    _ = temp11;
-                    object temp12 = new BitString(Convert.FromBase64String("TGl0VA=="), 32);
-                    object temp13 = Builtin("erlang", "iolist_size", new object[] { temp8 });
-                    object temp14 = BuildBits(new BitString[] { Segment(temp13, "integer", 32L, 1, "big", false, false) });
-                    return Pass_beam_asm.Run_chunk_3(temp12, temp14, temp11);
-                }
-                if (temp9 is "false")
-                {
-                    object temp15 = new BitString(Convert.FromBase64String("TGl0VA=="), 32);
-                    object temp16 = 0L;
-                    object temp17 = BuildBits(new BitString[] { Segment(temp16, "integer", 32L, 1, "big", false, false) });
-                    return Pass_beam_asm.Run_chunk_3(temp15, temp17, temp8);
-                }
-                throw Failure("case_clause", temp9);
+                object temp15 = new BitString(Convert.FromBase64String("TGl0VA=="), 32);
+                object temp16 = 0L;
+                object temp17 = BuildBits(new BitString[] { Segment(
+                    temp16,
+                    "integer",
+                    32L,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+
+                return Pass_beam_asm.Run_chunk_3(temp15, temp17, temp8);
             }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp9);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:set_vsn_attribute/2
     internal static object Run_set_vsn_attribute_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("lists", "keymember", new object[] { "vsn", 1L, arg0 });
-            if (temp2 is "true")
+        object temp2 = Builtin("lists", "keymember", new object[] { "vsn", 1L, arg0 });
+        if (temp2 is "true")
+        {
+            return arg0;
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = arg1;
+            if (!(temp4 is BitString bits5 && StartBits(out var offset6) && ReadBits(
+                bits5,
+                ref offset6,
+                "integer",
+                128L,
+                1,
+                "big",
+                false,
+                out var field7
+            ) && offset6 == bits5.BitLength))
             {
-                return arg0;
+                throw Failure("badmatch", temp4);
             }
-            if (temp2 is "false")
-            {
-                object temp4 = arg1;
-                if (!(temp4 is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "integer", 128L, 1, "big", false, out var field7) && offset6 == bits5.BitLength))
-                {
-                    throw Failure("badmatch", temp4);
-                }
-                _ = temp4;
-                object temp8 = new Link(field7, Empty);
-                object temp9 = new object[] { "vsn", temp8 };
-                return new Link(temp9, arg0);
-            }
-            throw Failure("case_clause", temp2);
+            _ = temp4;
+            object temp8 = new Link(field7, Empty);
+            object temp9 = new object[] { "vsn", temp8 };
+
+            return new Link(temp9, arg0);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:module_md5/1
     internal static object Run_module_md5_1(object arg0)
     {
-            object temp2 = Pass_beam_asm.Run_filter_essentials_1(arg0);
-            _ = temp2;
-            return Builtin("erlang", "md5", new object[] { temp2 });
+        object temp2 = Pass_beam_asm.Run_filter_essentials_1(arg0);
+        _ = temp2;
+
+        return Builtin("erlang", "md5", new object[] { temp2 });
     }
 
     // beam_asm:filter_essentials/1
@@ -919,143 +1533,219 @@ internal static partial class Pass_beam_asm
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is BitString bits3 && StartBits(out var offset4) && ReadBits(bits3, ref offset4, "binary", 4L, 8, "big", false, out var field5) && ReadBits(bits3, ref offset4, "integer", 32L, 1, "big", false, out var field6) && ReadBits(bits3, ref offset4, "binary", field6, 8, "big", false, out var field7) && ReadBits(bits3, ref offset4, "binary", null, 8, "big", false, out var field8) && offset4 == bits3.BitLength)
-        {
-            object temp9 = field7;
-            return TransferCons(temp9, () => Pass_beam_asm.Step_Run_filter_essentials_1(cons2.Tail));
-        }
-        if (arg0 is Link cons10 && cons10.Head is BitString bits11 && StartBits(out var offset12) && offset12 == bits11.BitLength)
-        {
-            next0 = cons10.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("beam_asm", "filter_essentials", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is BitString bits3 && StartBits(out var offset4) && ReadBits(
+                bits3,
+                ref offset4,
+                "binary",
+                4L,
+                8,
+                "big",
+                false,
+                out var field5
+            ) && ReadBits(
+                bits3,
+                ref offset4,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                out var field6
+            ) && ReadBits(
+                bits3,
+                ref offset4,
+                "binary",
+                field6,
+                8,
+                "big",
+                false,
+                out var field7
+            ) && ReadBits(
+                bits3,
+                ref offset4,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field8
+            ) && offset4 == bits3.BitLength)
+            {
+                object temp9 = field7;
+
+                return TransferCons(temp9, () => Pass_beam_asm.Step_Run_filter_essentials_1(cons2.Tail));
+            }
+            if (arg0 is Link cons10 && cons10.Head is BitString bits11 && StartBits(out var offset12) && offset12 == bits11.BitLength)
+            {
+                next0 = cons10.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("beam_asm", "filter_essentials", new object[] { arg0 });
         }
     }
 
     // beam_asm:build_beam_debug_info/2
     internal static object Run_build_beam_debug_info_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("lists", "member", new object[] { "beam_debug_info", arg0 });
-            if (temp2 is "true")
-            {
-                return Pass_beam_asm.Run_build_beam_debug_info_1_1(arg1);
-            }
-            if (temp2 is "false")
-            {
-                object temp4 = ListOn(Empty, new object[] {  });
-                return new object[] { temp4, arg1 };
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Builtin("lists", "member", new object[] { "beam_debug_info", arg0 });
+        if (temp2 is "true")
+        {
+            return Pass_beam_asm.Run_build_beam_debug_info_1_1(arg1);
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = ListOn(Empty, new object[] { });
+
+            return new object[] { temp4, arg1 };
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:build_beam_debug_info_1/1
     internal static object Run_build_beam_debug_info_1_1(object arg0)
     {
-            object temp2 = Pass_beam_dict.Run_debug_table_1(arg0);
-            _ = temp2;
-            var items3 = new List<object>();
-            object temp4 = Builtin("maps", "iterator", new object[] { temp2, "ordered" });
-            foreach (object item5 in MapItems(temp4))
+        object temp2 = Pass_beam_dict.Run_debug_table_1(arg0);
+        _ = temp2;
+        var items3 = new List<object>();
+        object temp4 = Builtin("maps", "iterator", new object[] { temp2, "ordered" });
+        foreach (object item5 in MapItems(temp4))
+        {
+            if (!(item5 is object[] { Length: 2 } tuple6))
             {
-                if (!(item5 is object[] { Length: 2 } tuple6))
+                continue;
+            }
+            items3.Add(new object[] { tuple6[0], tuple6[1] });
+        }
+        object temp7 = From(items3);
+        _ = temp7;
+        object temp8 = temp7;
+        object result9;
+        if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Same(tuple11[0], 1L))
+        {
+            result9 = temp7;
+        }
+        else if (temp8 is Link cons12)
+        {
+            object temp13 = ListOn(Empty, new object[] { });
+            object temp14 = Table.Empty.Set("frame_size", "none", false).Set("vars", temp13, false);
+            object temp15 = new object[] { 1L, temp14 };
+            result9 = new Link(temp15, temp7);
+        }
+        else if (ReferenceEquals(temp8, Empty))
+        {
+            result9 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            throw Failure("case_clause", temp8);
+        }
+        object temp16 = result9;
+        _ = temp16;
+        object temp17 = Pass_beam_asm.Run_build_bdi_fill_holes_1(temp16);
+        _ = temp17;
+        object temp18 = Builtin("erlang", "length", new object[] { temp17 });
+        _ = temp18;
+        var items19 = new List<object>();
+        object temp20 = temp17;
+        foreach (object item21 in Each(temp20))
+        {
+            object temp22 = Pass_beam_asm.Run_build_bdi_instrs_1(item21);
+            foreach (object item23 in Each(temp22))
+            {
+                if (Truth(Binary("/=", item23, "none")))
                 {
-                    continue;
-                }
-                items3.Add(new object[] { tuple6[0], tuple6[1] });
-            }
-            object temp7 = From(items3);
-            _ = temp7;
-            object temp8 = temp7;
-            object result9;
-            if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Same(tuple11[0], 1L))
-            {
-                result9 = temp7;
-            }
-            else if (temp8 is Link cons12)
-            {
-                object temp13 = ListOn(Empty, new object[] {  });
-                object temp14 = Table.Empty.Set("frame_size", "none", false).Set("vars", temp13, false);
-                object temp15 = new object[] { 1L, temp14 };
-                result9 = new Link(temp15, temp7);
-            }
-            else if (ReferenceEquals(temp8, Empty))
-            {
-                result9 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                throw Failure("case_clause", temp8);
-            }
-            object temp16 = result9;
-            _ = temp16;
-            object temp17 = Pass_beam_asm.Run_build_bdi_fill_holes_1(temp16);
-            _ = temp17;
-            object temp18 = Builtin("erlang", "length", new object[] { temp17 });
-            _ = temp18;
-            var items19 = new List<object>();
-            object temp20 = temp17;
-            foreach (object item21 in Each(temp20))
-            {
-                object temp22 = Pass_beam_asm.Run_build_bdi_instrs_1(item21);
-                foreach (object item23 in Each(temp22))
-                {
-                    if (Truth(Binary("/=", item23, "none")))
-                    {
-                        items19.Add(item23);
-                    }
+                    items19.Add(item23);
                 }
             }
-            object temp24 = From(items19);
-            _ = temp24;
-            var items25 = new List<object>();
-            object temp26 = temp24;
-            foreach (object item27 in Each(temp26))
+        }
+        object temp24 = From(items19);
+        _ = temp24;
+        var items25 = new List<object>();
+        object temp26 = temp24;
+        foreach (object item27 in Each(temp26))
+        {
+            if (!(item27 is object[] { Length: 3 } tuple28 && tuple28[2] is object[] { Length: 2 } tuple29 && tuple29[0] is "list"))
             {
-                if (!(item27 is object[] { Length: 3 } tuple28 && tuple28[2] is object[] { Length: 2 } tuple29 && tuple29[0] is "list"))
-                {
-                    continue;
-                }
-                items25.Add(Builtin("erlang", "length", new object[] { tuple29[1] }));
+                continue;
             }
-            object temp30 = From(items25);
-            object temp31 = Builtin("lists", "sum", new object[] { temp30 });
-            _ = temp31;
-            object temp33 = new Closure(2, args32 => Pass_beam_asm.Run_make_op_2(args32[0], args32[1]), "beam_asm", "make_op");
-            object temp34 = Builtin("lists", "mapfoldl", new object[] { temp33, arg0, temp24 });
-            if (!(temp34 is object[] { Length: 2 } tuple35))
-            {
-                throw Failure("badmatch", temp34);
-            }
-            _ = temp34;
-            object temp36 = Builtin("erlang", "iolist_to_binary", new object[] { tuple35[0] });
-            _ = temp36;
-            object temp37 = Binary("bsr", temp18, 31L);
-            if (!(Same(temp37, 0L)))
-            {
-                throw Failure("badmatch", temp37);
-            }
-            _ = temp37;
-            object temp38 = Binary("bsr", temp31, 31L);
-            if (!(Same(temp38, 0L)))
-            {
-                throw Failure("badmatch", temp38);
-            }
-            _ = temp38;
-            object temp39 = 1L;
-            object temp40 = temp18;
-            object temp41 = temp31;
-            object temp42 = temp36;
-            object temp43 = BuildBits(new BitString[] { Segment(temp39, "integer", 32L, 1, "big", false, false), Segment(temp40, "integer", 32L, 1, "big", false, false), Segment(temp41, "integer", 32L, 1, "big", false, false), Segment(temp42, "binary", null, 8, "big", false, false) });
-            _ = temp43;
-            object temp44 = new BitString(Convert.FromBase64String("RGJnQg=="), 32);
-            object temp45 = Pass_beam_asm.Run_chunk_2(temp44, temp43);
-            object temp46 = new Link(temp45, Empty);
-            return new object[] { temp46, tuple35[1] };
+            items25.Add(Builtin("erlang", "length", new object[] { tuple29[1] }));
+        }
+        object temp30 = From(items25);
+        object temp31 = Builtin("lists", "sum", new object[] { temp30 });
+        _ = temp31;
+        object temp33 = new Closure(
+            2,
+            args32 => Pass_beam_asm.Run_make_op_2(args32[0], args32[1]),
+            "beam_asm",
+            "make_op"
+        );
+        object temp34 = Builtin("lists", "mapfoldl", new object[] { temp33, arg0, temp24 });
+        if (!(temp34 is object[] { Length: 2 } tuple35))
+        {
+            throw Failure("badmatch", temp34);
+        }
+        _ = temp34;
+        object temp36 = Builtin("erlang", "iolist_to_binary", new object[] { tuple35[0] });
+        _ = temp36;
+        object temp37 = Binary("bsr", temp18, 31L);
+        if (!(Same(temp37, 0L)))
+        {
+            throw Failure("badmatch", temp37);
+        }
+        _ = temp37;
+        object temp38 = Binary("bsr", temp31, 31L);
+        if (!(Same(temp38, 0L)))
+        {
+            throw Failure("badmatch", temp38);
+        }
+        _ = temp38;
+        object temp39 = 1L;
+        object temp40 = temp18;
+        object temp41 = temp31;
+        object temp42 = temp36;
+        object temp43 = BuildBits(new BitString[] { Segment(
+            temp39,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp40,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp41,
+            "integer",
+            32L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp42,
+            "binary",
+            null,
+            8,
+            "big",
+            false,
+            false
+        ) });
+        _ = temp43;
+        object temp44 = new BitString(Convert.FromBase64String("RGJnQg=="), 32);
+        object temp45 = Pass_beam_asm.Run_chunk_2(temp44, temp43);
+        object temp46 = new Link(temp45, Empty);
+
+        return new object[] { temp46, tuple35[1] };
     }
 
     // beam_asm:build_bdi_fill_holes/1
@@ -1068,7 +1758,7 @@ internal static partial class Pass_beam_asm
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && ReferenceEquals(cons2.Tail, Empty))
         {
@@ -1080,15 +1770,17 @@ internal static partial class Pass_beam_asm
             if (Same(temp8, tuple7[0]))
             {
                 object temp10 = tuple5[1];
+
                 return TransferCons(temp10, () => Pass_beam_asm.Step_Run_build_bdi_fill_holes_1(cons4.Tail));
             }
-                object temp11 = ListOn(Empty, new object[] {  });
-                object temp12 = Table.Empty.Set("frame_size", "none", false).Set("vars", temp11, false);
-                object temp13 = new object[] { temp8, temp12 };
-                _ = temp13;
-                object temp14 = tuple5[1];
-                object temp15 = new Link(temp13, cons4.Tail);
-                return TransferCons(temp14, () => Pass_beam_asm.Step_Run_build_bdi_fill_holes_1(temp15));
+            object temp11 = ListOn(Empty, new object[] { });
+            object temp12 = Table.Empty.Set("frame_size", "none", false).Set("vars", temp11, false);
+            object temp13 = new object[] { temp8, temp12 };
+            _ = temp13;
+            object temp14 = tuple5[1];
+            object temp15 = new Link(temp13, cons4.Tail);
+
+            return TransferCons(temp14, () => Pass_beam_asm.Step_Run_build_bdi_fill_holes_1(temp15));
         }
         throw NoClause("beam_asm", "build_bdi_fill_holes", new object[] { arg0 });
     }
@@ -1166,7 +1858,7 @@ internal static partial class Pass_beam_asm
             }
             object temp30 = result10;
             _ = temp30;
-            object temp31 = ListOn(Empty, new object[] {  });
+            object temp31 = ListOn(Empty, new object[] { });
             object temp32 = Builtin("maps", "get", new object[] { "calls", arg0, temp31 });
             object result33;
             if (ReferenceEquals(temp32, Empty))
@@ -1181,6 +1873,7 @@ internal static partial class Pass_beam_asm
             }
             object temp36 = result33;
             _ = temp36;
+
             return ListOn(Empty, new object[] { temp8, temp30, temp36 });
         }
         throw NoClause("beam_asm", "build_bdi_instrs", new object[] { arg0 });
@@ -1202,6 +1895,7 @@ internal static partial class Pass_beam_asm
         }))
         {
             object temp2 = Builtin("erlang", "atom_to_binary", new object[] { arg0 });
+
             return new object[] { "literal", temp2 };
         }
         throw NoClause("beam_asm", "bdi_name_to_term", new object[] { arg0 });
@@ -1218,6 +1912,7 @@ internal static partial class Pass_beam_asm
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "remote" && Guard(() =>
         {
             object temp4 = Binary("\u003E=", tuple3[3], 0L);
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Binary("=\u003C", tuple3[3], 255L);
@@ -1228,11 +1923,13 @@ internal static partial class Pass_beam_asm
             _ = temp5;
             object temp6 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(tuple3[2]);
             _ = temp6;
+
             return TransferCons(tuple3[3], () => TransferCons(temp5, () => TransferCons(temp6, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons2.Tail))));
         }
         if (arg0 is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8 && tuple8[0] is "local" && Guard(() =>
         {
             object temp9 = Binary("\u003E=", tuple8[2], 0L);
+
             return (Truth(temp9) ? Evaluate(() =>
             {
                 return Binary("=\u003C", tuple8[2], 255L);
@@ -1244,6 +1941,7 @@ internal static partial class Pass_beam_asm
             _ = temp11;
             object temp12 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(tuple8[1]);
             _ = temp12;
+
             return TransferCons(temp11, () => TransferCons(temp12, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons7.Tail)));
         }
         if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "var")
@@ -1251,11 +1949,12 @@ internal static partial class Pass_beam_asm
             object temp15 = Pass_beam_asm.Run_bdi_encode_var_or_atom_1(cons13.Head);
             _ = temp15;
             object temp16 = temp15;
+
             return TransferCons(temp16, () => Pass_beam_asm.Step_Run_bdi_encode_calls_1(cons13.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_asm", "bdi_encode_calls", new object[] { arg0 });
     }
@@ -1283,53 +1982,87 @@ internal static partial class Pass_beam_asm
     // beam_asm:build_record_chunk/2
     internal static object Run_build_record_chunk_2(object arg0, object arg1)
     {
-            object temp2 = arg0;
-            if (temp2 is Table map4 && map4.Find("records", out var entry5) && entry5 is Link cons6)
+        object temp2 = arg0;
+        if (temp2 is Table map4 && map4.Find("records", out var entry5) && entry5 is Link cons6)
+        {
+            object temp7 = Pass_beam_asm.Run_build_record_def_2(entry5, arg1);
+            if (!(temp7 is object[] { Length: 2 } tuple8))
             {
-                object temp7 = Pass_beam_asm.Run_build_record_def_2(entry5, arg1);
-                if (!(temp7 is object[] { Length: 2 } tuple8))
-                {
-                    throw Failure("badmatch", temp7);
-                }
-                _ = temp7;
-                var items9 = new List<object>();
-                object temp10 = entry5;
-                foreach (object item11 in Each(temp10))
-                {
-                    if (!(item11 is object[] { Length: 3 } tuple12))
-                    {
-                        throw Failure("badmatch", item11);
-                    }
-                    items9.Add(Builtin("erlang", "length", new object[] { tuple12[2] }));
-                }
-                object temp13 = From(items9);
-                object temp14 = Builtin("lists", "sum", new object[] { temp13 });
-                _ = temp14;
-                object temp15 = Builtin("erlang", "length", new object[] { tuple8[0] });
-                _ = temp15;
-                object temp16 = Binary("bsr", temp15, 31L);
-                if (!(Same(temp16, 0L)))
-                {
-                    throw Failure("badmatch", temp16);
-                }
-                _ = temp16;
-                object temp17 = 0L;
-                object temp18 = temp15;
-                object temp19 = temp14;
-                object temp20 = Builtin("erlang", "iolist_to_binary", new object[] { tuple8[0] });
-                object temp21 = BuildBits(new BitString[] { Segment(temp17, "integer", 32L, 1, "big", false, false), Segment(temp18, "integer", 32L, 1, "big", false, false), Segment(temp19, "integer", 32L, 1, "big", false, false), Segment(temp20, "binary", null, 8, "big", false, false) });
-                _ = temp21;
-                object temp22 = new BitString(Convert.FromBase64String("UmVjcw=="), 32);
-                object temp23 = Pass_beam_asm.Run_chunk_2(temp22, temp21);
-                _ = temp23;
-                return new object[] { temp23, tuple8[1] };
+                throw Failure("badmatch", temp7);
             }
-            if (temp2 is Table map24)
+            _ = temp7;
+            var items9 = new List<object>();
+            object temp10 = entry5;
+            foreach (object item11 in Each(temp10))
             {
-                object temp25 = ListOn(Empty, new object[] {  });
-                return new object[] { temp25, arg1 };
+                if (!(item11 is object[] { Length: 3 } tuple12))
+                {
+                    throw Failure("badmatch", item11);
+                }
+                items9.Add(Builtin("erlang", "length", new object[] { tuple12[2] }));
             }
-            throw Failure("case_clause", temp2);
+            object temp13 = From(items9);
+            object temp14 = Builtin("lists", "sum", new object[] { temp13 });
+            _ = temp14;
+            object temp15 = Builtin("erlang", "length", new object[] { tuple8[0] });
+            _ = temp15;
+            object temp16 = Binary("bsr", temp15, 31L);
+            if (!(Same(temp16, 0L)))
+            {
+                throw Failure("badmatch", temp16);
+            }
+            _ = temp16;
+            object temp17 = 0L;
+            object temp18 = temp15;
+            object temp19 = temp14;
+            object temp20 = Builtin("erlang", "iolist_to_binary", new object[] { tuple8[0] });
+            object temp21 = BuildBits(new BitString[] { Segment(
+                temp17,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp18,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp19,
+                "integer",
+                32L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp20,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                false
+            ) });
+            _ = temp21;
+            object temp22 = new BitString(Convert.FromBase64String("UmVjcw=="), 32);
+            object temp23 = Pass_beam_asm.Run_chunk_2(temp22, temp21);
+            _ = temp23;
+
+            return new object[] { temp23, tuple8[1] };
+        }
+        if (temp2 is Table map24)
+        {
+            object temp25 = ListOn(Empty, new object[] { });
+
+            return new object[] { temp25, arg1 };
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:build_record_def/2
@@ -1357,11 +2090,13 @@ internal static partial class Pass_beam_asm
             }
             _ = temp11;
             object temp13 = new Link(tuple10[0], tuple12[0]);
+
             return new object[] { temp13, tuple12[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp14 = ListOn(Empty, new object[] {  });
+            object temp14 = ListOn(Empty, new object[] { });
+
             return new object[] { temp14, arg1 };
         }
         throw NoClause("beam_asm", "build_record_def", new object[] { arg0, arg1 });
@@ -1382,6 +2117,7 @@ internal static partial class Pass_beam_asm
         {
             object temp4 = new object[] { "atom", tuple3[0] };
             object temp5 = new object[] { "literal", tuple3[1] };
+
             return TransferCons(temp4, () => TransferCons(temp5, () => Pass_beam_asm.Step_Run_build_record_def_fs_1(cons2.Tail)));
         }
         if (arg0 is Link cons6 && Guard(() =>
@@ -1390,11 +2126,12 @@ internal static partial class Pass_beam_asm
         }))
         {
             object temp7 = new object[] { "atom", cons6.Head };
+
             return TransferCons(temp7, () => TransferCons(0L, () => Pass_beam_asm.Step_Run_build_record_def_fs_1(cons6.Tail)));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_asm", "build_record_def_fs", new object[] { arg0 });
     }
@@ -1448,217 +2185,234 @@ internal static partial class Pass_beam_asm
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "%")
-        {
-            object temp3 = ListOn(Empty, new object[] {  });
-            return new object[] { temp3, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple4 && tuple4[0] is "line")
-        {
-            object temp5 = Pass_beam_dict.Run_line_3(tuple4[1], arg1, tuple4[0]);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
+            if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "%")
             {
-                throw Failure("badmatch", temp5);
+                object temp3 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp3, arg1 };
             }
-            _ = temp5;
-            object temp7 = new Link(tuple6[0], Empty);
-            return Pass_beam_asm.Run_encode_op_3("line", temp7, tuple6[1]);
-        }
-        if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "executable_line")
-        {
-            object temp9 = Pass_beam_dict.Run_line_3(tuple8[1], arg1, tuple8[0]);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
+            if (arg0 is object[] { Length: 2 } tuple4 && tuple4[0] is "line")
             {
-                throw Failure("badmatch", temp9);
+                object temp5 = Pass_beam_dict.Run_line_3(tuple4[1], arg1, tuple4[0]);
+                if (!(temp5 is object[] { Length: 2 } tuple6))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                object temp7 = new Link(tuple6[0], Empty);
+
+                return Pass_beam_asm.Run_encode_op_3("line", temp7, tuple6[1]);
             }
-            _ = temp9;
-            object temp11 = ListOn(Empty, new object[] { tuple10[0], tuple8[2] });
-            return Pass_beam_asm.Run_encode_op_3("executable_line", temp11, tuple10[1]);
-        }
-        if (arg0 is object[] { Length: 6 } tuple12 && tuple12[0] is "debug_line")
-        {
-            object temp13 = Pass_beam_dict.Run_line_3(tuple12[2], arg1, tuple12[0]);
-            if (!(temp13 is object[] { Length: 2 } tuple14))
+            if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "executable_line")
             {
-                throw Failure("badmatch", temp13);
+                object temp9 = Pass_beam_dict.Run_line_3(tuple8[1], arg1, tuple8[0]);
+                if (!(temp9 is object[] { Length: 2 } tuple10))
+                {
+                    throw Failure("badmatch", temp9);
+                }
+                _ = temp9;
+                object temp11 = ListOn(Empty, new object[] { tuple10[0], tuple8[2] });
+
+                return Pass_beam_asm.Run_encode_op_3("executable_line", temp11, tuple10[1]);
             }
-            _ = temp13;
-            object temp15 = Pass_beam_dict.Run_debug_info_3(tuple12[3], tuple12[5], tuple14[1]);
-            _ = temp15;
-            object temp16 = ListOn(Empty, new object[] { tuple12[1], tuple14[0], tuple12[3], tuple12[4] });
-            return Pass_beam_asm.Run_encode_op_3("debug_line", temp16, temp15);
-        }
-        if (arg0 is object[] { Length: 5 } tuple17 && tuple17[0] is "bif" && tuple17[2] is object[] { Length: 2 } tuple18 && tuple18[0] is "f" && ReferenceEquals(tuple17[3], Empty))
-        {
-            object temp19 = new object[] { "extfunc", "erlang", tuple17[1], 0L };
-            object temp20 = ListOn(Empty, new object[] { temp19, tuple17[4] });
-            return Pass_beam_asm.Run_encode_op_3("bif0", temp20, arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple21 && tuple21[0] is "bif" && tuple21[1] is "raise" && tuple21[3] is Link cons22 && cons22.Tail is Link cons23 && ReferenceEquals(cons23.Tail, Empty))
-        {
-            return Pass_beam_asm.Run_encode_op_3("raise", tuple21[3], arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple24 && tuple24[0] is "bif")
-        {
-            object temp25 = Builtin("erlang", "length", new object[] { tuple24[3] });
-            _ = temp25;
-            object temp26 = Pass_beam_asm.Run_bif_type_2(tuple24[1], temp25);
-            if (temp26 is object[] { Length: 2 } tuple28 && tuple28[0] is "op")
+            if (arg0 is object[] { Length: 6 } tuple12 && tuple12[0] is "debug_line")
             {
-                object temp29 = new Link(tuple24[4], Empty);
-                object temp30 = Binary("\u002B\u002B", tuple24[3], temp29);
-                object temp31 = ListOn(temp30, new object[] { tuple28[1], tuple24[2] });
-                object temp32 = Builtin("erlang", "list_to_tuple", new object[] { temp31 });
-                next0 = temp32;
-                next1 = arg1;
+                object temp13 = Pass_beam_dict.Run_line_3(tuple12[2], arg1, tuple12[0]);
+                if (!(temp13 is object[] { Length: 2 } tuple14))
+                {
+                    throw Failure("badmatch", temp13);
+                }
+                _ = temp13;
+                object temp15 = Pass_beam_dict.Run_debug_info_3(tuple12[3], tuple12[5], tuple14[1]);
+                _ = temp15;
+                object temp16 = ListOn(Empty, new object[] { tuple12[1], tuple14[0], tuple12[3], tuple12[4] });
+
+                return Pass_beam_asm.Run_encode_op_3("debug_line", temp16, temp15);
+            }
+            if (arg0 is object[] { Length: 5 } tuple17 && tuple17[0] is "bif" && tuple17[2] is object[] { Length: 2 } tuple18 && tuple18[0] is "f" && ReferenceEquals(tuple17[3], Empty))
+            {
+                object temp19 = new object[] { "extfunc", "erlang", tuple17[1], 0L };
+                object temp20 = ListOn(Empty, new object[] { temp19, tuple17[4] });
+
+                return Pass_beam_asm.Run_encode_op_3("bif0", temp20, arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple21 && tuple21[0] is "bif" && tuple21[1] is "raise" && tuple21[3] is Link cons22 && cons22.Tail is Link cons23 && ReferenceEquals(cons23.Tail, Empty))
+            {
+                return Pass_beam_asm.Run_encode_op_3("raise", tuple21[3], arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple24 && tuple24[0] is "bif")
+            {
+                object temp25 = Builtin("erlang", "length", new object[] { tuple24[3] });
+                _ = temp25;
+                object temp26 = Pass_beam_asm.Run_bif_type_2(tuple24[1], temp25);
+                if (temp26 is object[] { Length: 2 } tuple28 && tuple28[0] is "op")
+                {
+                    object temp29 = new Link(tuple24[4], Empty);
+                    object temp30 = Binary("\u002B\u002B", tuple24[3], temp29);
+                    object temp31 = ListOn(temp30, new object[] { tuple28[1], tuple24[2] });
+                    object temp32 = Builtin("erlang", "list_to_tuple", new object[] { temp31 });
+                    next0 = temp32;
+                    next1 = arg1;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_atom", new object[] { temp26 });
+                }))
+                {
+                    object temp33 = new object[] { "extfunc", "erlang", tuple24[1], temp25 };
+                    object temp34 = new Link(tuple24[4], Empty);
+                    object temp35 = Binary("\u002B\u002B", tuple24[3], temp34);
+                    object temp36 = ListOn(temp35, new object[] { tuple24[2], temp33 });
+
+                    return Pass_beam_asm.Run_encode_op_3(temp26, temp36, arg1);
+                }
+                throw Failure("case_clause", temp26);
+            }
+            if (arg0 is object[] { Length: 6 } tuple37 && tuple37[0] is "gc_bif")
+            {
+                object temp38 = Builtin("erlang", "length", new object[] { tuple37[4] });
+                _ = temp38;
+                object temp39 = temp38;
+                object result40;
+                if (Same(temp39, 1L))
+                {
+                    result40 = "gc_bif1";
+                }
+                else if (Same(temp39, 2L))
+                {
+                    result40 = "gc_bif2";
+                }
+                else if (Same(temp39, 3L))
+                {
+                    result40 = "gc_bif3";
+                }
+                else
+                {
+                    throw Failure("case_clause", temp39);
+                }
+                object temp41 = result40;
+                _ = temp41;
+                object temp42 = new object[] { "extfunc", "erlang", tuple37[1], temp38 };
+                object temp43 = new Link(tuple37[5], Empty);
+                object temp44 = Binary("\u002B\u002B", tuple37[4], temp43);
+                object temp45 = ListOn(temp44, new object[] { tuple37[2], tuple37[3], temp42 });
+
+                return Pass_beam_asm.Run_encode_op_3(temp41, temp45, arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple46 && tuple46[0] is "test" && tuple46[4] is object[] { Length: 2 } tuple47 && tuple47[0] is "list")
+            {
+                object temp48 = ListOn(Empty, new object[] { tuple46[2], tuple46[3], tuple46[4] });
+
+                return Pass_beam_asm.Run_encode_op_3(tuple46[1], temp48, arg1);
+            }
+            if (arg0 is object[] { Length: 4 } tuple49 && tuple49[0] is "test" && Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { tuple49[3] });
+            }))
+            {
+                object temp50 = new Link(tuple49[2], tuple49[3]);
+
+                return Pass_beam_asm.Run_encode_op_3(tuple49[1], temp50, arg1);
+            }
+            if (arg0 is object[] { Length: 6 } tuple51 && tuple51[0] is "test" && tuple51[4] is Link cons52 && Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { cons52.Tail });
+            }))
+            {
+                object temp53 = new Link(tuple51[5], Empty);
+                object temp54 = Binary("\u002B\u002B", cons52.Tail, temp53);
+                object temp55 = ListOn(temp54, new object[] { tuple51[2], cons52.Head, tuple51[3] });
+
+                return Pass_beam_asm.Run_encode_op_3(tuple51[1], temp55, arg1);
+            }
+            if (arg0 is object[] { Length: 6 } tuple56 && tuple56[0] is "make_fun3" && tuple56[1] is object[] { Length: 2 } tuple57 && tuple57[0] is "f" && tuple56[5] is object[] { Length: 2 } tuple58 && tuple58[0] is "list")
+            {
+                object temp59 = Builtin("erlang", "length", new object[] { tuple58[1] });
+                _ = temp59;
+                object temp60 = Pass_beam_dict.Run_lambda_3(tuple57[1], temp59, arg1);
+                if (!(temp60 is object[] { Length: 2 } tuple61))
+                {
+                    throw Failure("badmatch", temp60);
+                }
+                _ = temp60;
+                object temp62 = new object[] { "list", tuple58[1] };
+                object temp63 = new object[] { "make_fun3", tuple61[0], tuple56[4], temp62 };
+                next0 = temp63;
+                next1 = tuple61[1];
                 continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple64 && tuple64[0] is "call_fun2" && tuple64[1] is object[] { Length: 2 } tuple65 && tuple65[0] is "f")
+            {
+                object temp66 = tuple64[3];
+                if (!(temp66 is object[] { Length: 3 } tuple67 && tuple67[0] is "tr" && tuple67[2] is object[] { Length: 4 } tuple68 && tuple68[0] is "t_fun" && tuple68[2] is object[] { Length: 2 } tuple69))
+                {
+                    throw Failure("badmatch", temp66);
+                }
+                _ = temp66;
+                object temp70 = Binary("-", tuple69[1], tuple64[2]);
+                _ = temp70;
+                object temp71 = Pass_beam_dict.Run_lambda_3(tuple65[1], temp70, arg1);
+                if (!(temp71 is object[] { Length: 2 } tuple72))
+                {
+                    throw Failure("badmatch", temp71);
+                }
+                _ = temp71;
+                object temp73 = new object[] { "call_fun2", tuple72[0], tuple64[2], tuple64[3] };
+                next0 = temp73;
+                next1 = tuple72[1];
+                continue;
+            }
+            if (arg0 is object[] { Length: 2 } tuple74)
+            {
+                object temp75 = new Link(tuple74[1], Empty);
+
+                return Pass_beam_asm.Run_encode_op_3(tuple74[0], temp75, arg1);
+            }
+            if (arg0 is object[] { Length: 3 } tuple76)
+            {
+                object temp77 = ListOn(Empty, new object[] { tuple76[1], tuple76[2] });
+
+                return Pass_beam_asm.Run_encode_op_3(tuple76[0], temp77, arg1);
+            }
+            if (arg0 is object[] { Length: 4 } tuple78)
+            {
+                object temp79 = ListOn(Empty, new object[] { tuple78[1], tuple78[2], tuple78[3] });
+
+                return Pass_beam_asm.Run_encode_op_3(tuple78[0], temp79, arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple80)
+            {
+                object temp81 = ListOn(Empty, new object[] { tuple80[1], tuple80[2], tuple80[3], tuple80[4] });
+
+                return Pass_beam_asm.Run_encode_op_3(tuple80[0], temp81, arg1);
             }
             if (Guard(() =>
             {
-                return Builtin("erlang", "is_atom", new object[] { temp26 });
+                object temp82 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
+                return Binary("\u003E=", temp82, 6L);
             }))
             {
-                object temp33 = new object[] { "extfunc", "erlang", tuple24[1], temp25 };
-                object temp34 = new Link(tuple24[4], Empty);
-                object temp35 = Binary("\u002B\u002B", tuple24[3], temp34);
-                object temp36 = ListOn(temp35, new object[] { tuple24[2], temp33 });
-                return Pass_beam_asm.Run_encode_op_3(temp26, temp36, arg1);
+                object temp83 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
+                if (!(temp83 is Link cons84))
+                {
+                    throw Failure("badmatch", temp83);
+                }
+                _ = temp83;
+
+                return Pass_beam_asm.Run_encode_op_3(cons84.Head, cons84.Tail, arg1);
             }
-            throw Failure("case_clause", temp26);
-        }
-        if (arg0 is object[] { Length: 6 } tuple37 && tuple37[0] is "gc_bif")
-        {
-            object temp38 = Builtin("erlang", "length", new object[] { tuple37[4] });
-            _ = temp38;
-            object temp39 = temp38;
-            object result40;
-            if (Same(temp39, 1L))
+            if (Guard(() =>
             {
-                result40 = "gc_bif1";
-            }
-            else if (Same(temp39, 2L))
+                return Builtin("erlang", "is_atom", new object[] { arg0 });
+            }))
             {
-                result40 = "gc_bif2";
+                object temp85 = ListOn(Empty, new object[] { });
+
+                return Pass_beam_asm.Run_encode_op_3(arg0, temp85, arg1);
             }
-            else if (Same(temp39, 3L))
-            {
-                result40 = "gc_bif3";
-            }
-            else
-            {
-                throw Failure("case_clause", temp39);
-            }
-            object temp41 = result40;
-            _ = temp41;
-            object temp42 = new object[] { "extfunc", "erlang", tuple37[1], temp38 };
-            object temp43 = new Link(tuple37[5], Empty);
-            object temp44 = Binary("\u002B\u002B", tuple37[4], temp43);
-            object temp45 = ListOn(temp44, new object[] { tuple37[2], tuple37[3], temp42 });
-            return Pass_beam_asm.Run_encode_op_3(temp41, temp45, arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple46 && tuple46[0] is "test" && tuple46[4] is object[] { Length: 2 } tuple47 && tuple47[0] is "list")
-        {
-            object temp48 = ListOn(Empty, new object[] { tuple46[2], tuple46[3], tuple46[4] });
-            return Pass_beam_asm.Run_encode_op_3(tuple46[1], temp48, arg1);
-        }
-        if (arg0 is object[] { Length: 4 } tuple49 && tuple49[0] is "test" && Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { tuple49[3] });
-        }))
-        {
-            object temp50 = new Link(tuple49[2], tuple49[3]);
-            return Pass_beam_asm.Run_encode_op_3(tuple49[1], temp50, arg1);
-        }
-        if (arg0 is object[] { Length: 6 } tuple51 && tuple51[0] is "test" && tuple51[4] is Link cons52 && Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { cons52.Tail });
-        }))
-        {
-            object temp53 = new Link(tuple51[5], Empty);
-            object temp54 = Binary("\u002B\u002B", cons52.Tail, temp53);
-            object temp55 = ListOn(temp54, new object[] { tuple51[2], cons52.Head, tuple51[3] });
-            return Pass_beam_asm.Run_encode_op_3(tuple51[1], temp55, arg1);
-        }
-        if (arg0 is object[] { Length: 6 } tuple56 && tuple56[0] is "make_fun3" && tuple56[1] is object[] { Length: 2 } tuple57 && tuple57[0] is "f" && tuple56[5] is object[] { Length: 2 } tuple58 && tuple58[0] is "list")
-        {
-            object temp59 = Builtin("erlang", "length", new object[] { tuple58[1] });
-            _ = temp59;
-            object temp60 = Pass_beam_dict.Run_lambda_3(tuple57[1], temp59, arg1);
-            if (!(temp60 is object[] { Length: 2 } tuple61))
-            {
-                throw Failure("badmatch", temp60);
-            }
-            _ = temp60;
-            object temp62 = new object[] { "list", tuple58[1] };
-            object temp63 = new object[] { "make_fun3", tuple61[0], tuple56[4], temp62 };
-            next0 = temp63;
-            next1 = tuple61[1];
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple64 && tuple64[0] is "call_fun2" && tuple64[1] is object[] { Length: 2 } tuple65 && tuple65[0] is "f")
-        {
-            object temp66 = tuple64[3];
-            if (!(temp66 is object[] { Length: 3 } tuple67 && tuple67[0] is "tr" && tuple67[2] is object[] { Length: 4 } tuple68 && tuple68[0] is "t_fun" && tuple68[2] is object[] { Length: 2 } tuple69))
-            {
-                throw Failure("badmatch", temp66);
-            }
-            _ = temp66;
-            object temp70 = Binary("-", tuple69[1], tuple64[2]);
-            _ = temp70;
-            object temp71 = Pass_beam_dict.Run_lambda_3(tuple65[1], temp70, arg1);
-            if (!(temp71 is object[] { Length: 2 } tuple72))
-            {
-                throw Failure("badmatch", temp71);
-            }
-            _ = temp71;
-            object temp73 = new object[] { "call_fun2", tuple72[0], tuple64[2], tuple64[3] };
-            next0 = temp73;
-            next1 = tuple72[1];
-            continue;
-        }
-        if (arg0 is object[] { Length: 2 } tuple74)
-        {
-            object temp75 = new Link(tuple74[1], Empty);
-            return Pass_beam_asm.Run_encode_op_3(tuple74[0], temp75, arg1);
-        }
-        if (arg0 is object[] { Length: 3 } tuple76)
-        {
-            object temp77 = ListOn(Empty, new object[] { tuple76[1], tuple76[2] });
-            return Pass_beam_asm.Run_encode_op_3(tuple76[0], temp77, arg1);
-        }
-        if (arg0 is object[] { Length: 4 } tuple78)
-        {
-            object temp79 = ListOn(Empty, new object[] { tuple78[1], tuple78[2], tuple78[3] });
-            return Pass_beam_asm.Run_encode_op_3(tuple78[0], temp79, arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple80)
-        {
-            object temp81 = ListOn(Empty, new object[] { tuple80[1], tuple80[2], tuple80[3], tuple80[4] });
-            return Pass_beam_asm.Run_encode_op_3(tuple80[0], temp81, arg1);
-        }
-        if (Guard(() =>
-        {
-            object temp82 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            return Binary("\u003E=", temp82, 6L);
-        }))
-        {
-            object temp83 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
-            if (!(temp83 is Link cons84))
-            {
-                throw Failure("badmatch", temp83);
-            }
-            _ = temp83;
-            return Pass_beam_asm.Run_encode_op_3(cons84.Head, cons84.Tail, arg1);
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { arg0 });
-        }))
-        {
-            object temp85 = ListOn(Empty, new object[] {  });
-            return Pass_beam_asm.Run_encode_op_3(arg0, temp85, arg1);
-        }
-        throw NoClause("beam_asm", "make_op", new object[] { arg0, arg1 });
+            throw NoClause("beam_asm", "make_op", new object[] { arg0, arg1 });
         }
     }
 
@@ -1675,6 +2429,7 @@ internal static partial class Pass_beam_asm
             _ = temp3;
             object temp4 = Pass_beam_dict.Run_opcode_2(temp3, arg2);
             _ = temp4;
+
             return Pass_beam_asm.Run_encode_op_1_3(arg1, temp4, temp3);
         }
         throw NoClause("beam_asm", "encode_op", new object[] { arg0, arg1, arg2 });
@@ -1688,25 +2443,25 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_beam_asm.Run_encode_arg_2(cons2.Head, arg1);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_beam_asm.Run_encode_arg_2(cons2.Head, arg1);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = ListOn(Empty, new object[] { arg2, tuple4[0] });
+                next0 = cons2.Tail;
+                next1 = tuple4[1];
+                next2 = temp5;
+                continue;
             }
-            _ = temp3;
-            object temp5 = ListOn(Empty, new object[] { arg2, tuple4[0] });
-            next0 = cons2.Tail;
-            next1 = tuple4[1];
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg2, arg1 };
-        }
-        throw NoClause("beam_asm", "encode_op_1", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg2, arg1 };
+            }
+            throw NoClause("beam_asm", "encode_op_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -1717,298 +2472,329 @@ internal static partial class Pass_beam_asm
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "tr" && tuple2[1] is object[] { Length: 2 } tuple3 && tuple3[0] is "x" && Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
-            return (Truth(temp4) ? Evaluate(() =>
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "tr" && tuple2[1] is object[] { Length: 2 } tuple3 && tuple3[0] is "x" && Guard(() =>
             {
-                return Binary("\u003E=", tuple3[1], 0L);
-            }) : "false");
-        }))
-        {
-            object temp5 = Pass_beam_opcodes.Run_opcode_2("call_fun2", 3L);
-            _ = temp5;
-            object temp6 = Pass_beam_dict.Run_opcode_2(temp5, arg1);
-            object temp7 = Pass_beam_dict.Run_type_2(tuple2[2], temp6);
-            if (!(temp7 is object[] { Length: 2 } tuple8))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = Pass_beam_asm.Run_encode_2(7L, 5L);
-            object temp10 = Pass_beam_asm.Run_encode_2(3L, tuple3[1]);
-            object temp11 = Pass_beam_asm.Run_encode_2(0L, tuple8[0]);
-            object temp12 = ListOn(Empty, new object[] { temp9, temp10, temp11 });
-            _ = temp12;
-            return new object[] { temp12, tuple8[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "tr" && tuple13[1] is object[] { Length: 2 } tuple14 && tuple14[0] is "y" && Guard(() =>
-        {
-            object temp15 = Builtin("erlang", "is_integer", new object[] { tuple14[1] });
-            return (Truth(temp15) ? Evaluate(() =>
-            {
-                return Binary("\u003E=", tuple14[1], 0L);
-            }) : "false");
-        }))
-        {
-            object temp16 = Pass_beam_opcodes.Run_opcode_2("call_fun2", 3L);
-            _ = temp16;
-            object temp17 = Pass_beam_dict.Run_opcode_2(temp16, arg1);
-            object temp18 = Pass_beam_dict.Run_type_2(tuple13[2], temp17);
-            if (!(temp18 is object[] { Length: 2 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = Pass_beam_asm.Run_encode_2(7L, 5L);
-            object temp21 = Pass_beam_asm.Run_encode_2(4L, tuple14[1]);
-            object temp22 = Pass_beam_asm.Run_encode_2(0L, tuple19[0]);
-            object temp23 = ListOn(Empty, new object[] { temp20, temp21, temp22 });
-            _ = temp23;
-            return new object[] { temp23, tuple19[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple24 && tuple24[0] is "x" && Guard(() =>
-        {
-            object temp25 = Builtin("erlang", "is_integer", new object[] { tuple24[1] });
-            return (Truth(temp25) ? Evaluate(() =>
-            {
-                return Binary("\u003E=", tuple24[1], 0L);
-            }) : "false");
-        }))
-        {
-            object temp26 = Pass_beam_asm.Run_encode_2(3L, tuple24[1]);
-            return new object[] { temp26, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple27 && tuple27[0] is "y" && Guard(() =>
-        {
-            object temp28 = Builtin("erlang", "is_integer", new object[] { tuple27[1] });
-            return (Truth(temp28) ? Evaluate(() =>
-            {
-                return Binary("\u003E=", tuple27[1], 0L);
-            }) : "false");
-        }))
-        {
-            object temp29 = Pass_beam_asm.Run_encode_2(4L, tuple27[1]);
-            return new object[] { temp29, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple30 && tuple30[0] is "atom" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple30[1] });
-        }))
-        {
-            object temp31 = Pass_beam_dict.Run_atom_2(tuple30[1], arg1);
-            if (!(temp31 is object[] { Length: 2 } tuple32))
-            {
-                throw Failure("badmatch", temp31);
-            }
-            _ = temp31;
-            object temp33 = Pass_beam_asm.Run_encode_2(2L, tuple32[0]);
-            return new object[] { temp33, tuple32[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple34 && tuple34[0] is "integer")
-        {
-            if (Guard(() =>
-            {
-                object temp36 = Binary("bsl", 1L, 128L);
-                return Binary("\u003E=", tuple34[1], temp36);
-            }))
-            {
-                return Pass_beam_asm.Run_encode_literal_2(tuple34[1], arg1);
-            }
-            if (Guard(() =>
-            {
-                object temp37 = Unary("-", Binary("bsl", 1L, 128L));
-                return Binary("=\u003C", tuple34[1], temp37);
-            }))
-            {
-                return Pass_beam_asm.Run_encode_literal_2(tuple34[1], arg1);
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp38 = Pass_beam_asm.Run_encode_2(1L, tuple34[1]);
-                return new object[] { temp38, arg1 };
-            }
-            throw Failure("if_clause");
-        }
-        if (arg0 is "nil")
-        {
-            object temp39 = Pass_beam_asm.Run_encode_2(2L, 0L);
-            return new object[] { temp39, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple40 && tuple40[0] is "f")
-        {
-            object temp41 = Pass_beam_asm.Run_encode_2(5L, tuple40[1]);
-            return new object[] { temp41, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple42 && tuple42[0] is "string" && Guard(() =>
-        {
-            return Builtin("erlang", "is_binary", new object[] { tuple42[1] });
-        }))
-        {
-            object temp43 = Pass_beam_dict.Run_string_2(tuple42[1], arg1);
-            if (!(temp43 is object[] { Length: 2 } tuple44))
-            {
-                throw Failure("badmatch", temp43);
-            }
-            _ = temp43;
-            object temp45 = Pass_beam_asm.Run_encode_2(0L, tuple44[0]);
-            return new object[] { temp45, tuple44[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple46 && tuple46[0] is "extfunc")
-        {
-            object temp47 = Pass_beam_dict.Run_import_4(tuple46[1], tuple46[2], tuple46[3], arg1);
-            if (!(temp47 is object[] { Length: 2 } tuple48))
-            {
-                throw Failure("badmatch", temp47);
-            }
-            _ = temp47;
-            object temp49 = Pass_beam_asm.Run_encode_2(0L, tuple48[0]);
-            return new object[] { temp49, tuple48[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple50 && tuple50[0] is "list")
-        {
-            object temp51 = ListOn(Empty, new object[] {  });
-            object temp52 = Pass_beam_asm.Run_encode_list_3(tuple50[1], arg1, temp51);
-            if (!(temp52 is object[] { Length: 2 } tuple53))
-            {
-                throw Failure("badmatch", temp52);
-            }
-            _ = temp52;
-            object temp54 = Pass_beam_asm.Run_encode_2(7L, 1L);
-            object temp55 = Builtin("erlang", "length", new object[] { tuple50[1] });
-            object temp56 = Pass_beam_asm.Run_encode_2(0L, temp55);
-            object temp57 = ListOn(tuple53[0], new object[] { temp54, temp56 });
-            return new object[] { temp57, tuple53[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple58 && tuple58[0] is "commands")
-        {
-            var items59 = new List<object>();
-            object temp60 = tuple58[1];
-            foreach (object item61 in Each(temp60))
-            {
-                object temp62 = Builtin("erlang", "tuple_to_list", new object[] { item61 });
-                if (!(temp62 is Link cons63))
+                object temp4 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
+                return (Truth(temp4) ? Evaluate(() =>
                 {
-                    throw Failure("badmatch", temp62);
-                }
-                _ = temp62;
-                object temp64 = new object[] { "atom", cons63.Head };
-                items59.Add(new Link(temp64, cons63.Tail));
-            }
-            object temp65 = From(items59);
-            _ = temp65;
-            object temp66 = Builtin("lists", "append", new object[] { temp65 });
-            _ = temp66;
-            object temp67 = new object[] { "list", temp66 };
-            next0 = temp67;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is object[] { Length: 2 } tuple68 && tuple68[0] is "float" && Guard(() =>
-        {
-            return Builtin("erlang", "is_float", new object[] { tuple68[1] });
-        }))
-        {
-            return Pass_beam_asm.Run_encode_literal_2(tuple68[1], arg1);
-        }
-        if (arg0 is object[] { Length: 2 } tuple69 && tuple69[0] is "fr")
-        {
-            object temp70 = Pass_beam_asm.Run_encode_2(7L, 2L);
-            object temp71 = Pass_beam_asm.Run_encode_2(0L, tuple69[1]);
-            object temp72 = ListOn(Empty, new object[] { temp70, temp71 });
-            return new object[] { temp72, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple73 && tuple73[0] is "field_flags")
-        {
-            object temp80 = new Closure(2, args74 =>
+                    return Binary("\u003E=", tuple3[1], 0L);
+                }) : "false");
+            }))
             {
-                object result76;
-                object merged_F_78;
-                object merged_S_79;
+                object temp5 = Pass_beam_opcodes.Run_opcode_2("call_fun2", 3L);
+                _ = temp5;
+                object temp6 = Pass_beam_dict.Run_opcode_2(temp5, arg1);
+                object temp7 = Pass_beam_dict.Run_type_2(tuple2[2], temp6);
+                if (!(temp7 is object[] { Length: 2 } tuple8))
+                {
+                    throw Failure("badmatch", temp7);
+                }
+                _ = temp7;
+                object temp9 = Pass_beam_asm.Run_encode_2(7L, 5L);
+                object temp10 = Pass_beam_asm.Run_encode_2(3L, tuple3[1]);
+                object temp11 = Pass_beam_asm.Run_encode_2(0L, tuple8[0]);
+                object temp12 = ListOn(Empty, new object[] { temp9, temp10, temp11 });
+                _ = temp12;
+
+                return new object[] { temp12, tuple8[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "tr" && tuple13[1] is object[] { Length: 2 } tuple14 && tuple14[0] is "y" && Guard(() =>
+            {
+                object temp15 = Builtin("erlang", "is_integer", new object[] { tuple14[1] });
+
+                return (Truth(temp15) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", tuple14[1], 0L);
+                }) : "false");
+            }))
+            {
+                object temp16 = Pass_beam_opcodes.Run_opcode_2("call_fun2", 3L);
+                _ = temp16;
+                object temp17 = Pass_beam_dict.Run_opcode_2(temp16, arg1);
+                object temp18 = Pass_beam_dict.Run_type_2(tuple13[2], temp17);
+                if (!(temp18 is object[] { Length: 2 } tuple19))
+                {
+                    throw Failure("badmatch", temp18);
+                }
+                _ = temp18;
+                object temp20 = Pass_beam_asm.Run_encode_2(7L, 5L);
+                object temp21 = Pass_beam_asm.Run_encode_2(4L, tuple14[1]);
+                object temp22 = Pass_beam_asm.Run_encode_2(0L, tuple19[0]);
+                object temp23 = ListOn(Empty, new object[] { temp20, temp21, temp22 });
+                _ = temp23;
+
+                return new object[] { temp23, tuple19[1] };
+            }
+            if (arg0 is object[] { Length: 2 } tuple24 && tuple24[0] is "x" && Guard(() =>
+            {
+                object temp25 = Builtin("erlang", "is_integer", new object[] { tuple24[1] });
+
+                return (Truth(temp25) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", tuple24[1], 0L);
+                }) : "false");
+            }))
+            {
+                object temp26 = Pass_beam_asm.Run_encode_2(3L, tuple24[1]);
+
+                return new object[] { temp26, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple27 && tuple27[0] is "y" && Guard(() =>
+            {
+                object temp28 = Builtin("erlang", "is_integer", new object[] { tuple27[1] });
+
+                return (Truth(temp28) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", tuple27[1], 0L);
+                }) : "false");
+            }))
+            {
+                object temp29 = Pass_beam_asm.Run_encode_2(4L, tuple27[1]);
+
+                return new object[] { temp29, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple30 && tuple30[0] is "atom" && Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { tuple30[1] });
+            }))
+            {
+                object temp31 = Pass_beam_dict.Run_atom_2(tuple30[1], arg1);
+                if (!(temp31 is object[] { Length: 2 } tuple32))
+                {
+                    throw Failure("badmatch", temp31);
+                }
+                _ = temp31;
+                object temp33 = Pass_beam_asm.Run_encode_2(2L, tuple32[0]);
+
+                return new object[] { temp33, tuple32[1] };
+            }
+            if (arg0 is object[] { Length: 2 } tuple34 && tuple34[0] is "integer")
+            {
+                if (Guard(() =>
+                {
+                    object temp36 = Binary("bsl", 1L, 128L);
+
+                    return Binary("\u003E=", tuple34[1], temp36);
+                }))
+                {
+                    return Pass_beam_asm.Run_encode_literal_2(tuple34[1], arg1);
+                }
+                if (Guard(() =>
+                {
+                    object temp37 = Unary("-", Binary("bsl", 1L, 128L));
+
+                    return Binary("=\u003C", tuple34[1], temp37);
+                }))
+                {
+                    return Pass_beam_asm.Run_encode_literal_2(tuple34[1], arg1);
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp38 = Pass_beam_asm.Run_encode_2(1L, tuple34[1]);
+
+                    return new object[] { temp38, arg1 };
+                }
+                throw Failure("if_clause");
+            }
+            if (arg0 is "nil")
+            {
+                object temp39 = Pass_beam_asm.Run_encode_2(2L, 0L);
+
+                return new object[] { temp39, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple40 && tuple40[0] is "f")
+            {
+                object temp41 = Pass_beam_asm.Run_encode_2(5L, tuple40[1]);
+
+                return new object[] { temp41, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple42 && tuple42[0] is "string" && Guard(() =>
+            {
+                return Builtin("erlang", "is_binary", new object[] { tuple42[1] });
+            }))
+            {
+                object temp43 = Pass_beam_dict.Run_string_2(tuple42[1], arg1);
+                if (!(temp43 is object[] { Length: 2 } tuple44))
+                {
+                    throw Failure("badmatch", temp43);
+                }
+                _ = temp43;
+                object temp45 = Pass_beam_asm.Run_encode_2(0L, tuple44[0]);
+
+                return new object[] { temp45, tuple44[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple46 && tuple46[0] is "extfunc")
+            {
+                object temp47 = Pass_beam_dict.Run_import_4(
+                    tuple46[1],
+                    tuple46[2],
+                    tuple46[3],
+                    arg1
+                );
+                if (!(temp47 is object[] { Length: 2 } tuple48))
+                {
+                    throw Failure("badmatch", temp47);
+                }
+                _ = temp47;
+                object temp49 = Pass_beam_asm.Run_encode_2(0L, tuple48[0]);
+
+                return new object[] { temp49, tuple48[1] };
+            }
+            if (arg0 is object[] { Length: 2 } tuple50 && tuple50[0] is "list")
+            {
+                object temp51 = ListOn(Empty, new object[] { });
+                object temp52 = Pass_beam_asm.Run_encode_list_3(tuple50[1], arg1, temp51);
+                if (!(temp52 is object[] { Length: 2 } tuple53))
+                {
+                    throw Failure("badmatch", temp52);
+                }
+                _ = temp52;
+                object temp54 = Pass_beam_asm.Run_encode_2(7L, 1L);
+                object temp55 = Builtin("erlang", "length", new object[] { tuple50[1] });
+                object temp56 = Pass_beam_asm.Run_encode_2(0L, temp55);
+                object temp57 = ListOn(tuple53[0], new object[] { temp54, temp56 });
+
+                return new object[] { temp57, tuple53[1] };
+            }
+            if (arg0 is object[] { Length: 2 } tuple58 && tuple58[0] is "commands")
+            {
+                var items59 = new List<object>();
+                object temp60 = tuple58[1];
+                foreach (object item61 in Each(temp60))
+                {
+                    object temp62 = Builtin("erlang", "tuple_to_list", new object[] { item61 });
+                    if (!(temp62 is Link cons63))
+                    {
+                        throw Failure("badmatch", temp62);
+                    }
+                    _ = temp62;
+                    object temp64 = new object[] { "atom", cons63.Head };
+                    items59.Add(new Link(temp64, cons63.Tail));
+                }
+                object temp65 = From(items59);
+                _ = temp65;
+                object temp66 = Builtin("lists", "append", new object[] { temp65 });
+                _ = temp66;
+                object temp67 = new object[] { "list", temp66 };
+                next0 = temp67;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is object[] { Length: 2 } tuple68 && tuple68[0] is "float" && Guard(() =>
+            {
+                return Builtin("erlang", "is_float", new object[] { tuple68[1] });
+            }))
+            {
+                return Pass_beam_asm.Run_encode_literal_2(tuple68[1], arg1);
+            }
+            if (arg0 is object[] { Length: 2 } tuple69 && tuple69[0] is "fr")
+            {
+                object temp70 = Pass_beam_asm.Run_encode_2(7L, 2L);
+                object temp71 = Pass_beam_asm.Run_encode_2(0L, tuple69[1]);
+                object temp72 = ListOn(Empty, new object[] { temp70, temp71 });
+
+                return new object[] { temp72, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple73 && tuple73[0] is "field_flags")
+            {
+                object temp80 = new Closure(
+                    2,
+                    args74 =>
+                {
+                    object result76;
+                    object merged_F_78;
+                    object merged_S_79;
                     object temp77 = Pass_beam_asm.Run_flag_to_bit_1(args74[0]);
                     result76 = Binary("bor", args74[1], temp77);
-                merged_F_78 = args74[0];
-                merged_S_79 = args74[1];
-                return result76;
-            });
-            object temp81 = Builtin("lists", "foldl", new object[] { temp80, 0L, tuple73[1] });
-            _ = temp81;
-            object temp82 = Pass_beam_asm.Run_encode_2(0L, temp81);
-            return new object[] { temp82, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple83 && tuple83[0] is "alloc")
-        {
-            return Pass_beam_asm.Run_encode_alloc_list_2(tuple83[1], arg1);
-        }
-        if (arg0 is object[] { Length: 2 } tuple84 && tuple84[0] is "literal")
-        {
-            if (Guard(() =>
+                    merged_F_78 = args74[0];
+                    merged_S_79 = args74[1];
+
+                    return result76;
+                }
+                );
+                object temp81 = Builtin("lists", "foldl", new object[] { temp80, 0L, tuple73[1] });
+                _ = temp81;
+                object temp82 = Pass_beam_asm.Run_encode_2(0L, temp81);
+
+                return new object[] { temp82, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple83 && tuple83[0] is "alloc")
             {
-                object temp86 = ListOn(Empty, new object[] {  });
-                return Binary("=:=", tuple84[1], temp86);
-            }))
+                return Pass_beam_asm.Run_encode_alloc_list_2(tuple83[1], arg1);
+            }
+            if (arg0 is object[] { Length: 2 } tuple84 && tuple84[0] is "literal")
             {
-                next0 = "nil";
-                next1 = arg1;
-                continue;
+                if (Guard(() =>
+                {
+                    object temp86 = ListOn(Empty, new object[] { });
+
+                    return Binary("=:=", tuple84[1], temp86);
+                }))
+                {
+                    next0 = "nil";
+                    next1 = arg1;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_atom", new object[] { tuple84[1] });
+                }))
+                {
+                    object temp87 = new object[] { "atom", tuple84[1] };
+                    next0 = temp87;
+                    next1 = arg1;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { tuple84[1] });
+                }))
+                {
+                    object temp88 = new object[] { "integer", tuple84[1] };
+                    next0 = temp88;
+                    next1 = arg1;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    return Pass_beam_asm.Run_encode_literal_2(tuple84[1], arg1);
+                }
+                throw Failure("if_clause");
             }
             if (Guard(() =>
             {
-                return Builtin("erlang", "is_atom", new object[] { tuple84[1] });
+                return Builtin("erlang", "is_integer", new object[] { arg0 });
             }))
             {
-                object temp87 = new object[] { "atom", tuple84[1] };
-                next0 = temp87;
-                next1 = arg1;
-                continue;
+                object temp89 = Pass_beam_asm.Run_encode_2(0L, arg0);
+
+                return new object[] { temp89, arg1 };
             }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_integer", new object[] { tuple84[1] });
-            }))
-            {
-                object temp88 = new object[] { "integer", tuple84[1] };
-                next0 = temp88;
-                next1 = arg1;
-                continue;
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return Pass_beam_asm.Run_encode_literal_2(tuple84[1], arg1);
-            }
-            throw Failure("if_clause");
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { arg0 });
-        }))
-        {
-            object temp89 = Pass_beam_asm.Run_encode_2(0L, arg0);
-            return new object[] { temp89, arg1 };
-        }
-        throw NoClause("beam_asm", "encode_arg", new object[] { arg0, arg1 });
+            throw NoClause("beam_asm", "encode_arg", new object[] { arg0, arg1 });
         }
     }
 
     // beam_asm:encode_literal/2
     internal static object Run_encode_literal_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_dict.Run_literal_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_beam_asm.Run_encode_2(7L, 4L);
-            object temp5 = Pass_beam_asm.Run_encode_2(0L, tuple3[0]);
-            object temp6 = ListOn(Empty, new object[] { temp4, temp5 });
-            return new object[] { temp6, tuple3[1] };
+        object temp2 = Pass_beam_dict.Run_literal_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_beam_asm.Run_encode_2(7L, 4L);
+        object temp5 = Pass_beam_asm.Run_encode_2(0L, tuple3[0]);
+        object temp6 = ListOn(Empty, new object[] { temp4, temp5 });
+
+        return new object[] { temp6, tuple3[1] };
     }
 
     // beam_asm:flag_to_bit/1
@@ -2049,46 +2835,47 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Unary("not", Builtin("erlang", "is_list", new object[] { cons2.Head }));
-        }))
-        {
-            object temp3 = Pass_beam_asm.Run_encode_arg_2(cons2.Head, arg1);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                throw Failure("badmatch", temp3);
+                return Unary("not", Builtin("erlang", "is_list", new object[] { cons2.Head }));
+            }))
+            {
+                object temp3 = Pass_beam_asm.Run_encode_arg_2(cons2.Head, arg1);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = ListOn(Empty, new object[] { arg2, tuple4[0] });
+                next0 = cons2.Tail;
+                next1 = tuple4[1];
+                next2 = temp5;
+                continue;
             }
-            _ = temp3;
-            object temp5 = ListOn(Empty, new object[] { arg2, tuple4[0] });
-            next0 = cons2.Tail;
-            next1 = tuple4[1];
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg2, arg1 };
-        }
-        throw NoClause("beam_asm", "encode_list", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg2, arg1 };
+            }
+            throw NoClause("beam_asm", "encode_list", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_asm:encode_alloc_list/2
     internal static object Run_encode_alloc_list_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_beam_asm.Run_encode_alloc_list_1_3(arg0, arg1, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_beam_asm.Run_encode_2(7L, 3L);
-            object temp6 = Builtin("erlang", "length", new object[] { arg0 });
-            object temp7 = Pass_beam_asm.Run_encode_2(0L, temp6);
-            object temp8 = ListOn(Empty, new object[] { temp5, temp7, tuple4[0] });
-            return new object[] { temp8, tuple4[1] };
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_beam_asm.Run_encode_alloc_list_1_3(arg0, arg1, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_beam_asm.Run_encode_2(7L, 3L);
+        object temp6 = Builtin("erlang", "length", new object[] { arg0 });
+        object temp7 = Pass_beam_asm.Run_encode_2(0L, temp6);
+        object temp8 = ListOn(Empty, new object[] { temp5, temp7, tuple4[0] });
+
+        return new object[] { temp8, tuple4[1] };
     }
 
     // beam_asm:encode_alloc_list_1/3
@@ -2099,45 +2886,46 @@ internal static partial class Pass_beam_asm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "words")
-        {
-            object temp4 = Pass_beam_asm.Run_encode_2(0L, 0L);
-            object temp5 = Pass_beam_asm.Run_encode_2(0L, tuple3[1]);
-            object temp6 = ListOn(Empty, new object[] { arg2, temp4, temp5 });
-            _ = temp6;
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp6;
-            continue;
-        }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "floats")
-        {
-            object temp9 = Pass_beam_asm.Run_encode_2(0L, 1L);
-            object temp10 = Pass_beam_asm.Run_encode_2(0L, tuple8[1]);
-            object temp11 = ListOn(Empty, new object[] { arg2, temp9, temp10 });
-            _ = temp11;
-            next0 = cons7.Tail;
-            next1 = arg1;
-            next2 = temp11;
-            continue;
-        }
-        if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "funs")
-        {
-            object temp14 = Pass_beam_asm.Run_encode_2(0L, 2L);
-            object temp15 = Pass_beam_asm.Run_encode_2(0L, tuple13[1]);
-            object temp16 = ListOn(Empty, new object[] { arg2, temp14, temp15 });
-            _ = temp16;
-            next0 = cons12.Tail;
-            next1 = arg1;
-            next2 = temp16;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp17 = Builtin("erlang", "iolist_to_binary", new object[] { arg2 });
-            return new object[] { temp17, arg1 };
-        }
-        throw NoClause("beam_asm", "encode_alloc_list_1", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "words")
+            {
+                object temp4 = Pass_beam_asm.Run_encode_2(0L, 0L);
+                object temp5 = Pass_beam_asm.Run_encode_2(0L, tuple3[1]);
+                object temp6 = ListOn(Empty, new object[] { arg2, temp4, temp5 });
+                _ = temp6;
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp6;
+                continue;
+            }
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "floats")
+            {
+                object temp9 = Pass_beam_asm.Run_encode_2(0L, 1L);
+                object temp10 = Pass_beam_asm.Run_encode_2(0L, tuple8[1]);
+                object temp11 = ListOn(Empty, new object[] { arg2, temp9, temp10 });
+                _ = temp11;
+                next0 = cons7.Tail;
+                next1 = arg1;
+                next2 = temp11;
+                continue;
+            }
+            if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "funs")
+            {
+                object temp14 = Pass_beam_asm.Run_encode_2(0L, 2L);
+                object temp15 = Pass_beam_asm.Run_encode_2(0L, tuple13[1]);
+                object temp16 = ListOn(Empty, new object[] { arg2, temp14, temp15 });
+                _ = temp16;
+                next0 = cons12.Tail;
+                next1 = arg1;
+                next2 = temp16;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp17 = Builtin("erlang", "iolist_to_binary", new object[] { arg2 });
+
+                return new object[] { temp17, arg1 };
+            }
+            throw NoClause("beam_asm", "encode_alloc_list_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2147,6 +2935,7 @@ internal static partial class Pass_beam_asm
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003C", arg1, 0L);
@@ -2154,11 +2943,13 @@ internal static partial class Pass_beam_asm
         }))
         {
             object temp3 = Pass_beam_asm.Run_negative_to_bytes_1(arg1);
+
             return Pass_beam_asm.Run_encode1_2(arg0, temp3);
         }
         if (Guard(() =>
         {
             object temp4 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Binary("\u003C", arg1, 16L);
@@ -2166,11 +2957,13 @@ internal static partial class Pass_beam_asm
         }))
         {
             object temp5 = Binary("bsl", arg1, 4L);
+
             return Binary("bor", temp5, arg0);
         }
         if (Guard(() =>
         {
             object temp6 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp6) ? Evaluate(() =>
             {
                 return Binary("\u003C", arg1, 2048L);
@@ -2182,6 +2975,7 @@ internal static partial class Pass_beam_asm
             object temp9 = Binary("bor", temp8, arg0);
             object temp10 = Binary("bor", temp9, 8L);
             object temp11 = Binary("band", arg1, 255L);
+
             return ListOn(Empty, new object[] { temp10, temp11 });
         }
         if (Guard(() =>
@@ -2190,6 +2984,7 @@ internal static partial class Pass_beam_asm
         }))
         {
             object temp12 = Pass_beam_asm.Run_to_bytes_1(arg1);
+
             return Pass_beam_asm.Run_encode1_2(arg0, temp12);
         }
         throw NoClause("beam_asm", "encode", new object[] { arg0, arg1 });
@@ -2198,50 +2993,89 @@ internal static partial class Pass_beam_asm
     // beam_asm:encode1/2
     internal static object Run_encode1_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("erlang", "iolist_size", new object[] { arg1 });
-            if (Guard(() =>
+        object temp2 = Builtin("erlang", "iolist_size", new object[] { arg1 });
+        if (Guard(() =>
+        {
+            object temp4 = Binary("=\u003C", 2L, temp2);
+
+            return (Truth(temp4) ? Evaluate(() =>
             {
-                object temp4 = Binary("=\u003C", 2L, temp2);
-                return (Truth(temp4) ? Evaluate(() =>
-                {
-                    return Binary("=\u003C", temp2, 8L);
-                }) : "false");
-            }))
-            {
-                object temp5 = Binary("-", temp2, 2L);
-                object temp6 = Binary("bsl", temp5, 5L);
-                object temp7 = Binary("bor", temp6, 24L);
-                object temp8 = Binary("bor", temp7, arg0);
-                return new Link(temp8, arg1);
-            }
-            if (Guard(() =>
-            {
-                return Binary("\u003C", 8L, temp2);
-            }))
-            {
-                object temp9 = Binary("bor", 248L, arg0);
-                object temp10 = Binary("-", temp2, 9L);
-                object temp11 = Pass_beam_asm.Run_encode_2(0L, temp10);
-                return ListOn(arg1, new object[] { temp9, temp11 });
-            }
-            throw Failure("case_clause", temp2);
+                return Binary("=\u003C", temp2, 8L);
+            }) : "false");
+        }))
+        {
+            object temp5 = Binary("-", temp2, 2L);
+            object temp6 = Binary("bsl", temp5, 5L);
+            object temp7 = Binary("bor", temp6, 24L);
+            object temp8 = Binary("bor", temp7, arg0);
+
+            return new Link(temp8, arg1);
+        }
+        if (Guard(() =>
+        {
+            return Binary("\u003C", 8L, temp2);
+        }))
+        {
+            object temp9 = Binary("bor", 248L, arg0);
+            object temp10 = Binary("-", temp2, 9L);
+            object temp11 = Pass_beam_asm.Run_encode_2(0L, temp10);
+
+            return ListOn(arg1, new object[] { temp9, temp11 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // beam_asm:to_bytes/1
     internal static object Run_to_bytes_1(object arg0)
     {
-            object temp2 = Builtin("binary", "encode_unsigned", new object[] { arg0 });
-            _ = temp2;
-            object temp3 = temp2;
-            if (temp3 is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "integer", 1L, 1, "big", false, out var field7) && Same(field7, 0L) && ReadBits(bits5, ref offset6, "binary", null, 1, "big", false, out var field8) && offset6 == bits5.BitLength)
-            {
-                return temp2;
-            }
-            if (temp3 is BitString bits9 && StartBits(out var offset10) && ReadBits(bits9, ref offset10, "integer", 1L, 1, "big", false, out var field11) && Same(field11, 1L) && ReadBits(bits9, ref offset10, "binary", null, 1, "big", false, out var field12) && offset10 == bits9.BitLength)
-            {
-                return ListOn(Empty, new object[] { 0L, temp2 });
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = Builtin("binary", "encode_unsigned", new object[] { arg0 });
+        _ = temp2;
+        object temp3 = temp2;
+        if (temp3 is BitString bits5 && StartBits(out var offset6) && ReadBits(
+            bits5,
+            ref offset6,
+            "integer",
+            1L,
+            1,
+            "big",
+            false,
+            out var field7
+        ) && Same(field7, 0L) && ReadBits(
+            bits5,
+            ref offset6,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field8
+        ) && offset6 == bits5.BitLength)
+        {
+            return temp2;
+        }
+        if (temp3 is BitString bits9 && StartBits(out var offset10) && ReadBits(
+            bits9,
+            ref offset10,
+            "integer",
+            1L,
+            1,
+            "big",
+            false,
+            out var field11
+        ) && Same(field11, 1L) && ReadBits(
+            bits9,
+            ref offset10,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field12
+        ) && offset10 == bits9.BitLength)
+        {
+            return ListOn(Empty, new object[] { 0L, temp2 });
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // beam_asm:negative_to_bytes/1
@@ -2250,29 +3084,83 @@ internal static partial class Pass_beam_asm
         if (Guard(() =>
         {
             object temp2 = Unary("-", 32768L);
+
             return Binary("\u003E=", arg0, temp2);
         }))
         {
             object temp3 = arg0;
-            return BuildBits(new BitString[] { Segment(temp3, "integer", 16L, 1, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp3,
+                "integer",
+                16L,
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
-            object temp4 = Unary("-", arg0);
-            object temp5 = Builtin("binary", "encode_unsigned", new object[] { temp4 });
-            object temp6 = Builtin("erlang", "byte_size", new object[] { temp5 });
-            _ = temp6;
-            object temp7 = arg0;
-            object temp8 = BuildBits(new BitString[] { Segment(temp7, "integer", temp6, 8, "big", false, false) });
-            _ = temp8;
-            object temp9 = temp8;
-            if (temp9 is BitString bits11 && StartBits(out var offset12) && ReadBits(bits11, ref offset12, "integer", 1L, 1, "big", false, out var field13) && Same(field13, 0L) && ReadBits(bits11, ref offset12, "binary", null, 1, "big", false, out var field14) && offset12 == bits11.BitLength)
-            {
-                return ListOn(Empty, new object[] { 255L, temp8 });
-            }
-            if (temp9 is BitString bits15 && StartBits(out var offset16) && ReadBits(bits15, ref offset16, "integer", 1L, 1, "big", false, out var field17) && Same(field17, 1L) && ReadBits(bits15, ref offset16, "binary", null, 1, "big", false, out var field18) && offset16 == bits15.BitLength)
-            {
-                return temp8;
-            }
-            throw Failure("case_clause", temp9);
+        object temp4 = Unary("-", arg0);
+        object temp5 = Builtin("binary", "encode_unsigned", new object[] { temp4 });
+        object temp6 = Builtin("erlang", "byte_size", new object[] { temp5 });
+        _ = temp6;
+        object temp7 = arg0;
+        object temp8 = BuildBits(new BitString[] { Segment(
+            temp7,
+            "integer",
+            temp6,
+            8,
+            "big",
+            false,
+            false
+        ) });
+        _ = temp8;
+        object temp9 = temp8;
+        if (temp9 is BitString bits11 && StartBits(out var offset12) && ReadBits(
+            bits11,
+            ref offset12,
+            "integer",
+            1L,
+            1,
+            "big",
+            false,
+            out var field13
+        ) && Same(field13, 0L) && ReadBits(
+            bits11,
+            ref offset12,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field14
+        ) && offset12 == bits11.BitLength)
+        {
+            return ListOn(Empty, new object[] { 255L, temp8 });
+        }
+        if (temp9 is BitString bits15 && StartBits(out var offset16) && ReadBits(
+            bits15,
+            ref offset16,
+            "integer",
+            1L,
+            1,
+            "big",
+            false,
+            out var field17
+        ) && Same(field17, 1L) && ReadBits(
+            bits15,
+            ref offset16,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field18
+        ) && offset16 == bits15.BitLength)
+        {
+            return temp8;
+        }
+        throw Failure("case_clause", temp9);
     }
 
 }

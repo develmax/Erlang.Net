@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_core_to_ssa
 {
     // beam_core_to_ssa:fix_phis_1/3
@@ -40,109 +41,115 @@ internal static partial class Pass_beam_core_to_ssa
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "cg_phi")
-        {
-            object temp6 = arg2;
-            if (temp6 is Table map8 && map8.Find(tuple3[1], out var entry9))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "cg_phi")
             {
-                object temp10 = Pass_beam_core_to_ssa.Run_gen_phis_2(tuple5[1], entry9);
-                _ = temp10;
-                object temp11 = Builtin("maps", "remove", new object[] { tuple3[1], arg2 });
-                _ = temp11;
-                object temp12 = new object[] { "label", tuple3[1] };
-                object temp13 = new Link(temp12, Empty);
-                object temp14 = Pass_beam_core_to_ssa.Run_fix_phis_1_3(cons4.Tail, tuple3[1], temp11);
-                object temp15 = Binary("\u002B\u002B", temp10, temp14);
-                return Binary("\u002B\u002B", temp13, temp15);
+                object temp6 = arg2;
+                if (temp6 is Table map8 && map8.Find(tuple3[1], out var entry9))
+                {
+                    object temp10 = Pass_beam_core_to_ssa.Run_gen_phis_2(tuple5[1], entry9);
+                    _ = temp10;
+                    object temp11 = Builtin("maps", "remove", new object[] { tuple3[1], arg2 });
+                    _ = temp11;
+                    object temp12 = new object[] { "label", tuple3[1] };
+                    object temp13 = new Link(temp12, Empty);
+                    object temp14 = Pass_beam_core_to_ssa.Run_fix_phis_1_3(cons4.Tail, tuple3[1], temp11);
+                    object temp15 = Binary("\u002B\u002B", temp10, temp14);
+
+                    return Binary("\u002B\u002B", temp13, temp15);
+                }
+                if (temp6 is Table map16)
+                {
+                    object temp17 = Pass_beam_core_to_ssa.Run_drop_upto_label_1(cons4.Tail);
+                    _ = temp17;
+                    next0 = temp17;
+                    next1 = "none";
+                    next2 = arg2;
+                    continue;
+                }
+                throw Failure("case_clause", temp6);
             }
-            if (temp6 is Table map16)
+            if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "label")
             {
-                object temp17 = Pass_beam_core_to_ssa.Run_drop_upto_label_1(cons4.Tail);
-                _ = temp17;
-                next0 = temp17;
+                object temp20 = cons18.Head;
+
+                return TransferCons(temp20, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons18.Tail, tuple19[1], arg2));
+            }
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 1 } tuple22 && tuple22[0] is "cg_unreachable")
+            {
+                object temp23 = Pass_beam_core_to_ssa.Run_drop_upto_label_1(cons21.Tail);
+                _ = temp23;
+                next0 = temp23;
                 next1 = "none";
                 next2 = arg2;
                 continue;
             }
-            throw Failure("case_clause", temp6);
-        }
-        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "label")
-        {
-            object temp20 = cons18.Head;
-            return TransferCons(temp20, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons18.Tail, tuple19[1], arg2));
-        }
-        if (arg0 is Link cons21 && cons21.Head is object[] { Length: 1 } tuple22 && tuple22[0] is "cg_unreachable")
-        {
-            object temp23 = Pass_beam_core_to_ssa.Run_drop_upto_label_1(cons21.Tail);
-            _ = temp23;
-            next0 = temp23;
-            next1 = "none";
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is Link cons24 && cons24.Head is object[] { Length: 3 } tuple25 && tuple25[0] is "cg_break" && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { arg1 });
-        }))
-        {
-            object temp26 = arg2;
-            object result27;
-            if (temp26 is Table map28 && map28.Find(tuple25[2], out var entry29))
+            if (arg0 is Link cons24 && cons24.Head is object[] { Length: 3 } tuple25 && tuple25[0] is "cg_break" && Guard(() =>
             {
-                result27 = entry29;
-            }
-            else if (temp26 is Table map30)
+                return Builtin("erlang", "is_integer", new object[] { arg1 });
+            }))
             {
-                result27 = ListOn(Empty, new object[] {  });
+                object temp26 = arg2;
+                object result27;
+                if (temp26 is Table map28 && map28.Find(tuple25[2], out var entry29))
+                {
+                    result27 = entry29;
+                }
+                else if (temp26 is Table map30)
+                {
+                    result27 = ListOn(Empty, new object[] { });
+                }
+                else
+                {
+                    throw Failure("case_clause", temp26);
+                }
+                object temp31 = result27;
+                _ = temp31;
+                var items32 = new List<object>();
+                object temp33 = tuple25[1];
+                foreach (object item34 in Each(temp33))
+                {
+                    items32.Add(new object[] { item34, arg1 });
+                }
+                object temp35 = From(items32);
+                object temp36 = new Link(temp35, temp31);
+                _ = temp36;
+                object temp37 = Pass_beam_core_to_ssa.Run_make_uncond_branch_1(tuple25[2]);
+                _ = temp37;
+                object temp38 = temp37;
+                object temp39 = arg2;
+                object temp40 = ExpectMap(temp39).Set(tuple25[2], temp36, false);
+
+                return TransferCons(temp38, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons24.Tail, "none", temp40));
             }
-            else
+            if (arg0 is Link cons41 && cons41.Head is object[] { Length: 5 } tuple42 && tuple42[0] is "b_set" && tuple42[3] is "remove_message" && cons41.Tail is Link cons43 && cons43.Head is object[] { Length: 3 } tuple44 && tuple44[0] is "b_ret" && Same(tuple44[2], tuple42[2]))
             {
-                throw Failure("case_clause", temp26);
+                object temp45 = cons43.Head;
+                object temp46 = new object[] { "b_literal", "ok" };
+                var record47 = (object[])Record(temp45, "b_ret", 3).Clone();
+                record47[2] = temp46;
+                object temp48 = record47;
+                _ = temp48;
+
+                return TransferCons(cons41.Head, () => TransferCons(temp48, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons43.Tail, arg1, arg2)));
             }
-            object temp31 = result27;
-            _ = temp31;
-            var items32 = new List<object>();
-            object temp33 = tuple25[1];
-            foreach (object item34 in Each(temp33))
+            if (arg0 is Link cons49)
             {
-                items32.Add(new object[] { item34, arg1 });
+                object temp50 = cons49.Head;
+
+                return TransferCons(temp50, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons49.Tail, arg1, arg2));
             }
-            object temp35 = From(items32);
-            object temp36 = new Link(temp35, temp31);
-            _ = temp36;
-            object temp37 = Pass_beam_core_to_ssa.Run_make_uncond_branch_1(tuple25[2]);
-            _ = temp37;
-            object temp38 = temp37;
-            object temp39 = arg2;
-            object temp40 = ExpectMap(temp39).Set(tuple25[2], temp36, false);
-            return TransferCons(temp38, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons24.Tail, "none", temp40));
-        }
-        if (arg0 is Link cons41 && cons41.Head is object[] { Length: 5 } tuple42 && tuple42[0] is "b_set" && tuple42[3] is "remove_message" && cons41.Tail is Link cons43 && cons43.Head is object[] { Length: 3 } tuple44 && tuple44[0] is "b_ret" && Same(tuple44[2], tuple42[2]))
-        {
-            object temp45 = cons43.Head;
-            object temp46 = new object[] { "b_literal", "ok" };
-            var record47 = (object[])Record(temp45, "b_ret", 3).Clone();
-            record47[2] = temp46;
-            object temp48 = record47;
-            _ = temp48;
-            return TransferCons(cons41.Head, () => TransferCons(temp48, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons43.Tail, arg1, arg2)));
-        }
-        if (arg0 is Link cons49)
-        {
-            object temp50 = cons49.Head;
-            return TransferCons(temp50, () => Pass_beam_core_to_ssa.Step_Run_fix_phis_1_3(cons49.Tail, arg1, arg2));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp51 = Builtin("erlang", "map_size", new object[] { arg2 });
-            if (!(Same(temp51, 0L)))
+            if (ReferenceEquals(arg0, Empty))
             {
-                throw Failure("badmatch", temp51);
+                object temp51 = Builtin("erlang", "map_size", new object[] { arg2 });
+                if (!(Same(temp51, 0L)))
+                {
+                    throw Failure("badmatch", temp51);
+                }
+                _ = temp51;
+
+                return ListOn(Empty, new object[] { });
             }
-            _ = temp51;
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("beam_core_to_ssa", "fix_phis_1", new object[] { arg0, arg1, arg2 });
+            throw NoClause("beam_core_to_ssa", "fix_phis_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -156,8 +163,8 @@ internal static partial class Pass_beam_core_to_ssa
     {
         if (arg0 is Link cons2)
         {
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = Pass_beam_core_to_ssa.Run_collect_predecessors_3(arg1, temp3, temp4);
             if (!(temp5 is object[] { Length: 2 } tuple6))
             {
@@ -172,11 +179,12 @@ internal static partial class Pass_beam_core_to_ssa
             _ = temp7;
             object temp9 = Table.Empty;
             object temp10 = new object[] { "b_set", temp9, cons2.Head, "phi", tuple6[0] };
+
             return TransferCons(temp10, () => Pass_beam_core_to_ssa.Step_Run_gen_phis_2(cons2.Tail, tuple6[1]));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_core_to_ssa", "gen_phis", new object[] { arg0, arg1 });
     }
@@ -189,21 +197,22 @@ internal static partial class Pass_beam_core_to_ssa
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is Link cons3)
-        {
-            object temp4 = new Link(cons3.Head, arg1);
-            object temp5 = new Link(cons3.Tail, arg2);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp6 = Builtin("lists", "keysort", new object[] { 2L, arg1 });
-            return new object[] { temp6, arg2 };
-        }
-        throw NoClause("beam_core_to_ssa", "collect_predecessors", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is Link cons3)
+            {
+                object temp4 = new Link(cons3.Head, arg1);
+                object temp5 = new Link(cons3.Tail, arg2);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                next2 = temp5;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp6 = Builtin("lists", "keysort", new object[] { 2L, arg1 });
+
+                return new object[] { temp6, arg2 };
+            }
+            throw NoClause("beam_core_to_ssa", "collect_predecessors", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -213,29 +222,30 @@ internal static partial class Pass_beam_core_to_ssa
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label")
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons4)
-        {
-            next0 = cons4.Tail;
-            continue;
-        }
-        throw NoClause("beam_core_to_ssa", "drop_upto_label", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label")
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons4)
+            {
+                next0 = cons4.Tail;
+                continue;
+            }
+            throw NoClause("beam_core_to_ssa", "drop_upto_label", new object[] { arg0 });
         }
     }
 
     // beam_core_to_ssa:build_map/1
     internal static object Run_build_map_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_beam_core_to_ssa.Run_build_graph_1_3(arg0, temp2, temp3);
-            _ = temp4;
-            object temp5 = Pass_beam_ssa.Run_trim_unreachable_1(temp4);
-            _ = temp5;
-            return Builtin("maps", "from_list", new object[] { temp5 });
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = Pass_beam_core_to_ssa.Run_build_graph_1_3(arg0, temp2, temp3);
+        _ = temp4;
+        object temp5 = Pass_beam_ssa.Run_trim_unreachable_1(temp4);
+        _ = temp5;
+
+        return Builtin("maps", "from_list", new object[] { temp5 });
     }
 
     // beam_core_to_ssa:build_graph_1/3
@@ -246,36 +256,37 @@ internal static partial class Pass_beam_core_to_ssa
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label" && ReferenceEquals(arg2, Empty))
-        {
-            object temp4 = new Link(tuple3[1], arg1);
-            object temp5 = ListOn(Empty, new object[] {  });
-            next0 = cons2.Tail;
-            next1 = temp4;
-            next2 = temp5;
-            continue;
-        }
-        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "label" && arg2 is Link cons8)
-        {
-            object temp9 = Pass_beam_core_to_ssa.Run_make_blocks_2(arg1, arg2);
-            object temp10 = new Link(tuple7[1], Empty);
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp12 = Pass_beam_core_to_ssa.Run_build_graph_1_3(cons6.Tail, temp10, temp11);
-            return Binary("\u002B\u002B", temp9, temp12);
-        }
-        if (arg0 is Link cons13)
-        {
-            object temp14 = new Link(cons13.Head, arg2);
-            next0 = cons13.Tail;
-            next1 = arg1;
-            next2 = temp14;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Pass_beam_core_to_ssa.Run_make_blocks_2(arg1, arg2);
-        }
-        throw NoClause("beam_core_to_ssa", "build_graph_1", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label" && ReferenceEquals(arg2, Empty))
+            {
+                object temp4 = new Link(tuple3[1], arg1);
+                object temp5 = ListOn(Empty, new object[] { });
+                next0 = cons2.Tail;
+                next1 = temp4;
+                next2 = temp5;
+                continue;
+            }
+            if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "label" && arg2 is Link cons8)
+            {
+                object temp9 = Pass_beam_core_to_ssa.Run_make_blocks_2(arg1, arg2);
+                object temp10 = new Link(tuple7[1], Empty);
+                object temp11 = ListOn(Empty, new object[] { });
+                object temp12 = Pass_beam_core_to_ssa.Run_build_graph_1_3(cons6.Tail, temp10, temp11);
+
+                return Binary("\u002B\u002B", temp9, temp12);
+            }
+            if (arg0 is Link cons13)
+            {
+                object temp14 = new Link(cons13.Head, arg2);
+                next0 = cons13.Tail;
+                next1 = arg1;
+                next2 = temp14;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Pass_beam_core_to_ssa.Run_make_blocks_2(arg1, arg2);
+            }
+            throw NoClause("beam_core_to_ssa", "build_graph_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -297,6 +308,7 @@ internal static partial class Pass_beam_core_to_ssa
             {
                 items7.Add(new object[] { item9, temp6 });
             }
+
             return From(items7);
         }
         throw NoClause("beam_core_to_ssa", "make_blocks", new object[] { arg0, arg1 });

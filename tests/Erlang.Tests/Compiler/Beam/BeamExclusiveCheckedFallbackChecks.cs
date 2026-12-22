@@ -81,7 +81,7 @@ internal static class BeamExclusiveCheckedFallbackChecks
         await BeamPassProbe.Verify(
             "beam_exclusive_checked_fallback",
             source,
-            "8a39fab18b2dcb369c8ff00c4fd5cdb14db5cd09f7087837b41c63ecb85426fd"
+            "bb35373e025b429e9ba5da7866bd913e6827cdf5cda5667a9f882e38d7fd1411"
         );
     }
 

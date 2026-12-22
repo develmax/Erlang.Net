@@ -33,7 +33,7 @@ internal static class BeamColdBooleanCaseLineChecks
         await BeamPassProbe.Verify(
             "beam_cold_boolean_case_line",
             source,
-            "3502ed2a93f5c528737db5b25f3dd6fd352b40c5b3f6e930840ac4b55dc6fdf2"
+            "09394a88e8e958261c2d8c4ba75e3722a9748246422103c306194c4af7b0bef9"
         );
     }
 }

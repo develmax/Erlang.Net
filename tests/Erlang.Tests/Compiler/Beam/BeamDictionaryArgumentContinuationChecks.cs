@@ -66,7 +66,7 @@ internal static class BeamDictionaryArgumentContinuationChecks
         await BeamPassProbe.Verify(
             "beam_dictionary_argument_continuation",
             source,
-            "1c86332cab91483ba48e88f56225eecd747843df6aa24a9ef045f101c34ae960"
+            "fb10e6ee2209f6b8443d8894cbb2f599dce452dbcec3c32fc1a70f0300b411fd"
         );
     }
 

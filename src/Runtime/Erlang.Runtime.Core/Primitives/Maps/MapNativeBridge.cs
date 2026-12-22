@@ -8,9 +8,19 @@ internal static class MapNativeBridge
             => ValueTask.FromResult<Term>(Term.I(Math.Sign(TermOrder.Compare(arguments[0], arguments[1], true))));
 
         if (StatisticsTrapResource.HasComparisonFlags)
-            registry.RegisterIntrinsic(MapNativeBridgeNames.Module, MapNativeBridgeNames.Compare, 2, Compare);
+            registry.RegisterIntrinsic(
+                MapNativeBridgeNames.Module,
+                MapNativeBridgeNames.Compare,
+                2,
+                Compare
+            );
         else
-            registry.Register(MapNativeBridgeNames.Module, MapNativeBridgeNames.Compare, 2, Compare);
+            registry.Register(
+                MapNativeBridgeNames.Module,
+                MapNativeBridgeNames.Compare,
+                2,
+                Compare
+            );
         if (StatisticsTrapResource.HasComparisonFlags)
         {
             registry.Register(

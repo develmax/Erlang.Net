@@ -24,7 +24,7 @@ internal static class BeamAdjacentFrameInitializationChecks
         await BeamPassProbe.Verify(
             "beam_adjacent_frame_initialization",
             source,
-            "59112ca7b30a327591da718f4df563e27bad5d02ee51e36735c7b04c51a615ec"
+            "dbf276bfd1a874f10c436cd60f2cd610be4d565e41570e1c4478af4a01aec051"
         );
     }
 }

@@ -24,7 +24,7 @@ internal static class BeamRetainedConstructorAliasChecks
         await BeamPassProbe.Verify(
             "beam_retained_constructor_alias",
             source,
-            "47f84a5640fdfdd73b8e2275594b87f7ef5fd31ccc9f141dd08816c18269c234"
+            "e1c0bf95d22eaa9fd752cf53c92b99e425039eb0414bf2105e63f2e54ab8eaa3"
         );
     }
 }

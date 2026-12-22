@@ -25,7 +25,7 @@ internal static class BeamPartialTrimListTailChecks
         await BeamPassProbe.Verify(
             "beam_partial_trim_list_tail",
             source,
-            "81ce2f78230d9b50d40898835fa9d4fc1ed8e76d340c8f30f176014f3a056648"
+            "29beaee71226c39232d0774782b180ffce6a15bb64d25ee2673a3e889c8c6a9a"
         );
     }
 }

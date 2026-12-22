@@ -25,48 +25,59 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_records
 {
     // records:get/2
     internal static object Run_get_2(object arg0, object arg1)
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:get_module/1
     internal static object Run_get_module_1(object arg0)
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:get_name/1
     internal static object Run_get_name_1(object arg0)
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:get_field_names/1
     internal static object Run_get_field_names_1(object arg0)
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:create/4
-    internal static object Run_create_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_create_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:update/4
-    internal static object Run_update_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_update_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
     // records:get_definition/2
     internal static object Run_get_definition_2(object arg0, object arg1)
     {
-            return Builtin("erlang", "nif_error", new object[] { "undefined" });
+        return Builtin("erlang", "nif_error", new object[] { "undefined" });
     }
 
 }

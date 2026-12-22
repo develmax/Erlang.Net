@@ -48,7 +48,7 @@ internal static class BeamTerminalListMatchFrameChecks
         await BeamPassProbe.Verify(
             "beam_terminal_list_match_frame",
             source,
-            "fee3d99e40a049cb65fa6342b083af0aea5216c93d820e970793c5b0da5cf670"
+            "5308eb083e10593933b3f5395e34432bb80b2bea4a5eac09655f3c2fda3faaf2"
         );
     }
 

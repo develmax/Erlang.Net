@@ -24,7 +24,7 @@ internal static class BeamRetainedCheckedEntryFrameOrderChecks
         await BeamPassProbe.Verify(
             "beam_retained_checked_entry_frame_order",
             source,
-            "a4a06c080d2520cf674f68c7bc26ba0aa18844d9d854dc592a7900191abcb13c"
+            "168df642b13f36bf5dccf284a17561095eb46e15dee6568307594dd31918e62f"
         );
     }
 }

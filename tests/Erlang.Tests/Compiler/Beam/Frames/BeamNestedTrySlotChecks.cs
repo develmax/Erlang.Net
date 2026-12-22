@@ -36,7 +36,7 @@ internal static class BeamNestedTrySlotChecks
         await BeamPassProbe.Verify(
             "beam_nested_try_slot",
             source,
-            "95add384beddbb51a684cb56f4b5bee81a3861c0d247a5d93aa1d2da949aec8e"
+            "ca769c448769aa87d86971e732b00aea17a3a66f47c665a3985031c0a2d6df12"
         );
     }
 }

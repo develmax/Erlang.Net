@@ -25,7 +25,7 @@ internal static class BeamReturnedTupleInputFrameChecks
         await BeamPassProbe.Verify(
             "beam_returned_tuple_input_frame",
             source,
-            "e103aab1a262d390f6c774f7d3722c7972680438460f2d16f617df1a1d699f2e"
+            "12040e8ac95f7b2a32db1b332fc43a5b8e4dbdc60701a80bfff4c36aa878b369"
         );
     }
 }

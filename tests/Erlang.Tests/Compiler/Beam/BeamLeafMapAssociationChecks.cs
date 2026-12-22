@@ -66,7 +66,7 @@ internal static class BeamLeafMapAssociationChecks
         await BeamPassProbe.Verify(
             "beam_leaf_map_association",
             source,
-            "ba809c8b183bf0157dd1529ec6a595f856550903350e39ec8e295dff2b61e550"
+            "d9541be0d197c4f9989afed7eddb9025b22298940e023263c8e5a172c564d4fe"
         );
     }
 

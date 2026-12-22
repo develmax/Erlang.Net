@@ -23,7 +23,7 @@ internal static class BeamConsumedPreCallRootsChecks
         await BeamPassProbe.Verify(
             "beam_consumed_pre_call_roots",
             source,
-            "14ff8249233f1ccad1b63a5000816016b6bcb1e62e1f3e178f37ed83141913bd"
+            "ea2fd8aba845274837bf4c667f973500df7a52d612eea0a671d43b7d3fb7a14c"
         );
     }
 }

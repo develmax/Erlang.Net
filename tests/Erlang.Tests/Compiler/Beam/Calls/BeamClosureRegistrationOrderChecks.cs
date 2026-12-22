@@ -57,7 +57,7 @@ internal static class BeamClosureRegistrationOrderChecks
         await BeamPassProbe.Verify(
             "beam_closure_registration_order",
             source,
-            "e46097e4138667c4cb6265c7b48ac9864ab05458d85271c5903cf5a5defb0f81"
+            "aaec472c50521ca7b722e93ab8d665de59ef23d2813134a5bf339bab8931f9b6"
         );
     }
 

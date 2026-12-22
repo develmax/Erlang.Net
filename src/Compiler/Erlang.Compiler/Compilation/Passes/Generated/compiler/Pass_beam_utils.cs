@@ -25,24 +25,41 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_utils
 {
     // beam_utils:replace_labels/4
-    internal static object Run_replace_labels_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_replace_labels_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            return Pass_beam_utils.Run_replace_labels_1_4(arg0, arg1, arg2, arg3);
+        return Pass_beam_utils.Run_replace_labels_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        );
     }
 
     // beam_utils:split_even/1
     internal static object Run_split_even_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_beam_utils.Run_split_even_3(arg0, temp2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_utils.Run_split_even_3(arg0, temp2, temp3);
     }
 
     // beam_utils:replace_labels_1/4
-    internal static object Run_replace_labels_1_4(object next0, object next1, object next2, object next3)
+    internal static object Run_replace_labels_1_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -50,340 +67,345 @@ internal static partial class Pass_beam_utils
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "test" && tuple3[2] is object[] { Length: 2 } tuple4 && tuple4[0] is "f")
-        {
-            object temp5 = Pass_beam_utils.Run_label_3(tuple4[1], arg2, arg3);
-            object temp6 = new object[] { "f", temp5 };
-            object temp7 = new object[] { "test", tuple3[1], temp6, tuple3[3] };
-            _ = temp7;
-            object temp8 = new Link(temp7, arg1);
-            next0 = cons2.Tail;
-            next1 = temp8;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 6 } tuple10 && tuple10[0] is "test" && tuple10[2] is object[] { Length: 2 } tuple11 && tuple11[0] is "f")
-        {
-            object temp12 = Pass_beam_utils.Run_label_3(tuple11[1], arg2, arg3);
-            object temp13 = new object[] { "f", temp12 };
-            object temp14 = new object[] { "test", tuple10[1], temp13, tuple10[3], tuple10[4], tuple10[5] };
-            _ = temp14;
-            object temp15 = new Link(temp14, arg1);
-            next0 = cons9.Tail;
-            next1 = temp15;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 5 } tuple17 && tuple17[0] is "select" && tuple17[3] is object[] { Length: 2 } tuple18 && tuple18[0] is "f")
-        {
-            object temp24 = new Closure(1, args19 =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "test" && tuple3[2] is object[] { Length: 2 } tuple4 && tuple4[0] is "f")
             {
-                object result21;
-                if (args19[0] is object[] { Length: 2 } tuple22 && tuple22[0] is "f")
+                object temp5 = Pass_beam_utils.Run_label_3(tuple4[1], arg2, arg3);
+                object temp6 = new object[] { "f", temp5 };
+                object temp7 = new object[] { "test", tuple3[1], temp6, tuple3[3] };
+                _ = temp7;
+                object temp8 = new Link(temp7, arg1);
+                next0 = cons2.Tail;
+                next1 = temp8;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 6 } tuple10 && tuple10[0] is "test" && tuple10[2] is object[] { Length: 2 } tuple11 && tuple11[0] is "f")
+            {
+                object temp12 = Pass_beam_utils.Run_label_3(tuple11[1], arg2, arg3);
+                object temp13 = new object[] { "f", temp12 };
+                object temp14 = new object[] { "test", tuple10[1], temp13, tuple10[3], tuple10[4], tuple10[5] };
+                _ = temp14;
+                object temp15 = new Link(temp14, arg1);
+                next0 = cons9.Tail;
+                next1 = temp15;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 5 } tuple17 && tuple17[0] is "select" && tuple17[3] is object[] { Length: 2 } tuple18 && tuple18[0] is "f")
+            {
+                object temp24 = new Closure(
+                    1,
+                    args19 =>
                 {
-                    object temp23 = Pass_beam_utils.Run_label_3(tuple22[1], arg2, arg3);
-                    result21 = new object[] { "f", temp23 };
+                    object result21;
+                    if (args19[0] is object[] { Length: 2 } tuple22 && tuple22[0] is "f")
+                    {
+                        object temp23 = Pass_beam_utils.Run_label_3(tuple22[1], arg2, arg3);
+                        result21 = new object[] { "f", temp23 };
+                    }
+                    else
+                    {
+                        result21 = args19[0];
+                    }
+
+                    return result21;
                 }
-                else
-                {
-                    result21 = args19[0];
-                }
-                return result21;
-            });
-            object temp25 = Builtin("lists", "map", new object[] { temp24, tuple17[4] });
-            _ = temp25;
-            object temp26 = Pass_beam_utils.Run_label_3(tuple18[1], arg2, arg3);
-            _ = temp26;
-            object temp27 = new object[] { "f", temp26 };
-            object temp28 = new object[] { "select", tuple17[1], tuple17[2], temp27, temp25 };
-            object temp29 = new Link(temp28, arg1);
-            next0 = cons16.Tail;
-            next1 = temp29;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons30 && cons30.Head is object[] { Length: 3 } tuple31 && tuple31[0] is "try" && tuple31[2] is object[] { Length: 2 } tuple32 && tuple32[0] is "f")
-        {
-            object temp33 = Pass_beam_utils.Run_label_3(tuple32[1], arg2, arg3);
-            object temp34 = new object[] { "f", temp33 };
-            object temp35 = new object[] { "try", tuple31[1], temp34 };
-            object temp36 = new Link(temp35, arg1);
-            next0 = cons30.Tail;
-            next1 = temp36;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons37 && cons37.Head is object[] { Length: 3 } tuple38 && tuple38[0] is "catch" && tuple38[2] is object[] { Length: 2 } tuple39 && tuple39[0] is "f")
-        {
-            object temp40 = Pass_beam_utils.Run_label_3(tuple39[1], arg2, arg3);
-            object temp41 = new object[] { "f", temp40 };
-            object temp42 = new object[] { "catch", tuple38[1], temp41 };
-            object temp43 = new Link(temp42, arg1);
-            next0 = cons37.Tail;
-            next1 = temp43;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45 && tuple45[0] is "jump" && tuple45[1] is object[] { Length: 2 } tuple46 && tuple46[0] is "f")
-        {
-            object temp47 = Pass_beam_utils.Run_label_3(tuple46[1], arg2, arg3);
-            object temp48 = new object[] { "f", temp47 };
-            object temp49 = new object[] { "jump", temp48 };
-            object temp50 = new Link(temp49, arg1);
-            next0 = cons44.Tail;
-            next1 = temp50;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons51 && cons51.Head is object[] { Length: 3 } tuple52 && tuple52[0] is "loop_rec" && tuple52[1] is object[] { Length: 2 } tuple53 && tuple53[0] is "f")
-        {
-            object temp54 = Pass_beam_utils.Run_label_3(tuple53[1], arg2, arg3);
-            object temp55 = new object[] { "f", temp54 };
-            object temp56 = new object[] { "loop_rec", temp55, tuple52[2] };
-            object temp57 = new Link(temp56, arg1);
-            next0 = cons51.Tail;
-            next1 = temp57;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons58 && cons58.Head is object[] { Length: 2 } tuple59 && tuple59[0] is "loop_rec_end" && tuple59[1] is object[] { Length: 2 } tuple60 && tuple60[0] is "f")
-        {
-            object temp61 = Pass_beam_utils.Run_label_3(tuple60[1], arg2, arg3);
-            object temp62 = new object[] { "f", temp61 };
-            object temp63 = new object[] { "loop_rec_end", temp62 };
-            object temp64 = new Link(temp63, arg1);
-            next0 = cons58.Tail;
-            next1 = temp64;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons65 && cons65.Head is object[] { Length: 2 } tuple66 && tuple66[0] is "wait" && tuple66[1] is object[] { Length: 2 } tuple67 && tuple67[0] is "f")
-        {
-            object temp68 = Pass_beam_utils.Run_label_3(tuple67[1], arg2, arg3);
-            object temp69 = new object[] { "f", temp68 };
-            object temp70 = new object[] { "wait", temp69 };
-            object temp71 = new Link(temp70, arg1);
-            next0 = cons65.Tail;
-            next1 = temp71;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons72 && cons72.Head is object[] { Length: 3 } tuple73 && tuple73[0] is "wait_timeout" && tuple73[1] is object[] { Length: 2 } tuple74 && tuple74[0] is "f")
-        {
-            object temp75 = Pass_beam_utils.Run_label_3(tuple74[1], arg2, arg3);
-            object temp76 = new object[] { "f", temp75 };
-            object temp77 = new object[] { "wait_timeout", temp76, tuple73[2] };
-            object temp78 = new Link(temp77, arg1);
-            next0 = cons72.Tail;
-            next1 = temp78;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons79 && cons79.Head is object[] { Length: 5 } tuple80 && tuple80[0] is "bif" && tuple80[2] is object[] { Length: 2 } tuple81 && tuple81[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple81[1], 0L);
-        }))
-        {
-            object temp82 = Pass_beam_utils.Run_label_3(tuple81[1], arg2, arg3);
-            object temp83 = new object[] { "f", temp82 };
-            object temp84 = new object[] { "bif", tuple80[1], temp83, tuple80[3], tuple80[4] };
-            object temp85 = new Link(temp84, arg1);
-            next0 = cons79.Tail;
-            next1 = temp85;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons86 && cons86.Head is object[] { Length: 6 } tuple87 && tuple87[0] is "gc_bif" && tuple87[2] is object[] { Length: 2 } tuple88 && tuple88[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple88[1], 0L);
-        }))
-        {
-            object temp89 = Pass_beam_utils.Run_label_3(tuple88[1], arg2, arg3);
-            object temp90 = new object[] { "f", temp89 };
-            object temp91 = new object[] { "gc_bif", tuple87[1], temp90, tuple87[3], tuple87[4], tuple87[5] };
-            object temp92 = new Link(temp91, arg1);
-            next0 = cons86.Tail;
-            next1 = temp92;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons93 && cons93.Head is object[] { Length: 3 } tuple94 && tuple94[0] is "call" && tuple94[2] is object[] { Length: 2 } tuple95 && tuple95[0] is "f")
-        {
-            object temp96 = Pass_beam_utils.Run_label_3(tuple95[1], arg2, arg3);
-            object temp97 = new object[] { "f", temp96 };
-            object temp98 = new object[] { "call", tuple94[1], temp97 };
-            object temp99 = new Link(temp98, arg1);
-            next0 = cons93.Tail;
-            next1 = temp99;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons100 && cons100.Head is object[] { Length: 4 } tuple101 && tuple101[0] is "call_fun2" && tuple101[1] is object[] { Length: 2 } tuple102 && tuple102[0] is "f")
-        {
-            object temp103 = Pass_beam_utils.Run_label_3(tuple102[1], arg2, arg3);
-            object temp104 = new object[] { "f", temp103 };
-            object temp105 = new object[] { "call_fun2", temp104, tuple101[2], tuple101[3] };
-            object temp106 = new Link(temp105, arg1);
-            next0 = cons100.Tail;
-            next1 = temp106;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons107 && cons107.Head is object[] { Length: 6 } tuple108 && tuple108[0] is "make_fun3" && tuple108[1] is object[] { Length: 2 } tuple109 && tuple109[0] is "f")
-        {
-            object temp110 = Pass_beam_utils.Run_label_3(tuple109[1], arg2, arg3);
-            object temp111 = new object[] { "f", temp110 };
-            object temp112 = new object[] { "make_fun3", temp111, tuple108[2], tuple108[3], tuple108[4], tuple108[5] };
-            object temp113 = new Link(temp112, arg1);
-            next0 = cons107.Tail;
-            next1 = temp113;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons114 && cons114.Head is object[] { Length: 7 } tuple115 && tuple115[0] is "bs_create_bin" && tuple115[1] is object[] { Length: 2 } tuple116 && tuple116[0] is "f" && tuple115[6] is object[] { Length: 2 } tuple117 && tuple117[0] is "list" && Guard(() =>
-        {
-            return Binary("=/=", tuple116[1], 0L);
-        }))
-        {
-            object temp118 = Pass_beam_utils.Run_label_3(tuple116[1], arg2, arg3);
-            object temp119 = new object[] { "f", temp118 };
-            object temp120 = new object[] { "list", tuple117[1] };
-            object temp121 = new object[] { "bs_create_bin", temp119, tuple115[2], tuple115[3], tuple115[4], tuple115[5], temp120 };
-            object temp122 = new Link(temp121, arg1);
-            next0 = cons114.Tail;
-            next1 = temp122;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons123 && cons123.Head is object[] { Length: 7 } tuple124 && tuple124[0] is "put_map" && tuple124[1] is object[] { Length: 2 } tuple125 && tuple125[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple125[1], 0L);
-        }))
-        {
-            object temp126 = Pass_beam_utils.Run_label_3(tuple125[1], arg2, arg3);
-            object temp127 = new object[] { "f", temp126 };
-            object temp128 = new object[] { tuple124[0], temp127, tuple124[2], tuple124[3], tuple124[4], tuple124[5], tuple124[6] };
-            object temp129 = new Link(temp128, arg1);
-            next0 = cons123.Tail;
-            next1 = temp129;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons130 && cons130.Head is object[] { Length: 4 } tuple131 && tuple131[0] is "get_map_elements" && tuple131[1] is object[] { Length: 2 } tuple132 && tuple132[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple132[1], 0L);
-        }))
-        {
-            object temp133 = Pass_beam_utils.Run_label_3(tuple132[1], arg2, arg3);
-            object temp134 = new object[] { "f", temp133 };
-            object temp135 = new object[] { tuple131[0], temp134, tuple131[2], tuple131[3] };
-            object temp136 = new Link(temp135, arg1);
-            next0 = cons130.Tail;
-            next1 = temp136;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons137 && cons137.Head is object[] { Length: 7 } tuple138 && tuple138[0] is "put_record" && tuple138[1] is object[] { Length: 2 } tuple139 && tuple139[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple139[1], 0L);
-        }))
-        {
-            object temp140 = Pass_beam_utils.Run_label_3(tuple139[1], arg2, arg3);
-            object temp141 = new object[] { "f", temp140 };
-            object temp142 = new object[] { tuple138[0], temp141, tuple138[2], tuple138[3], tuple138[4], tuple138[5], tuple138[6] };
-            object temp143 = new Link(temp142, arg1);
-            next0 = cons137.Tail;
-            next1 = temp143;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons144 && cons144.Head is object[] { Length: 4 } tuple145 && tuple145[0] is "get_record_elements" && tuple145[1] is object[] { Length: 2 } tuple146 && tuple146[0] is "f" && Guard(() =>
-        {
-            return Binary("=/=", tuple146[1], 0L);
-        }))
-        {
-            object temp147 = Pass_beam_utils.Run_label_3(tuple146[1], arg2, arg3);
-            object temp148 = new object[] { "f", temp147 };
-            object temp149 = new object[] { tuple145[0], temp148, tuple145[2], tuple145[3] };
-            object temp150 = new Link(temp149, arg1);
-            next0 = cons144.Tail;
-            next1 = temp150;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons151 && cons151.Head is object[] { Length: 5 } tuple152 && tuple152[0] is "bs_start_match4" && tuple152[1] is object[] { Length: 2 } tuple153 && tuple153[0] is "f")
-        {
-            object temp154 = Pass_beam_utils.Run_label_3(tuple153[1], arg2, arg3);
-            object temp155 = new object[] { "f", temp154 };
-            object temp156 = new object[] { "bs_start_match4", temp155, tuple152[2], tuple152[3], tuple152[4] };
-            _ = temp156;
-            object temp157 = new Link(temp156, arg1);
-            next0 = cons151.Tail;
-            next1 = temp157;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons158 && cons158.Head is object[] { Length: 4 } tuple159 && tuple159[0] is "bs_match" && tuple159[1] is object[] { Length: 2 } tuple160 && tuple160[0] is "f")
-        {
-            object temp161 = Pass_beam_utils.Run_label_3(tuple160[1], arg2, arg3);
-            object temp162 = new object[] { "f", temp161 };
-            object temp163 = new object[] { "bs_match", temp162, tuple159[2], tuple159[3] };
-            _ = temp163;
-            object temp164 = new Link(temp163, arg1);
-            next0 = cons158.Tail;
-            next1 = temp164;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons165)
-        {
-            object temp166 = new Link(cons165.Head, arg1);
-            next0 = cons165.Tail;
-            next1 = temp166;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_utils", "replace_labels_1", new object[] { arg0, arg1, arg2, arg3 });
+                );
+                object temp25 = Builtin("lists", "map", new object[] { temp24, tuple17[4] });
+                _ = temp25;
+                object temp26 = Pass_beam_utils.Run_label_3(tuple18[1], arg2, arg3);
+                _ = temp26;
+                object temp27 = new object[] { "f", temp26 };
+                object temp28 = new object[] { "select", tuple17[1], tuple17[2], temp27, temp25 };
+                object temp29 = new Link(temp28, arg1);
+                next0 = cons16.Tail;
+                next1 = temp29;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons30 && cons30.Head is object[] { Length: 3 } tuple31 && tuple31[0] is "try" && tuple31[2] is object[] { Length: 2 } tuple32 && tuple32[0] is "f")
+            {
+                object temp33 = Pass_beam_utils.Run_label_3(tuple32[1], arg2, arg3);
+                object temp34 = new object[] { "f", temp33 };
+                object temp35 = new object[] { "try", tuple31[1], temp34 };
+                object temp36 = new Link(temp35, arg1);
+                next0 = cons30.Tail;
+                next1 = temp36;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons37 && cons37.Head is object[] { Length: 3 } tuple38 && tuple38[0] is "catch" && tuple38[2] is object[] { Length: 2 } tuple39 && tuple39[0] is "f")
+            {
+                object temp40 = Pass_beam_utils.Run_label_3(tuple39[1], arg2, arg3);
+                object temp41 = new object[] { "f", temp40 };
+                object temp42 = new object[] { "catch", tuple38[1], temp41 };
+                object temp43 = new Link(temp42, arg1);
+                next0 = cons37.Tail;
+                next1 = temp43;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45 && tuple45[0] is "jump" && tuple45[1] is object[] { Length: 2 } tuple46 && tuple46[0] is "f")
+            {
+                object temp47 = Pass_beam_utils.Run_label_3(tuple46[1], arg2, arg3);
+                object temp48 = new object[] { "f", temp47 };
+                object temp49 = new object[] { "jump", temp48 };
+                object temp50 = new Link(temp49, arg1);
+                next0 = cons44.Tail;
+                next1 = temp50;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons51 && cons51.Head is object[] { Length: 3 } tuple52 && tuple52[0] is "loop_rec" && tuple52[1] is object[] { Length: 2 } tuple53 && tuple53[0] is "f")
+            {
+                object temp54 = Pass_beam_utils.Run_label_3(tuple53[1], arg2, arg3);
+                object temp55 = new object[] { "f", temp54 };
+                object temp56 = new object[] { "loop_rec", temp55, tuple52[2] };
+                object temp57 = new Link(temp56, arg1);
+                next0 = cons51.Tail;
+                next1 = temp57;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons58 && cons58.Head is object[] { Length: 2 } tuple59 && tuple59[0] is "loop_rec_end" && tuple59[1] is object[] { Length: 2 } tuple60 && tuple60[0] is "f")
+            {
+                object temp61 = Pass_beam_utils.Run_label_3(tuple60[1], arg2, arg3);
+                object temp62 = new object[] { "f", temp61 };
+                object temp63 = new object[] { "loop_rec_end", temp62 };
+                object temp64 = new Link(temp63, arg1);
+                next0 = cons58.Tail;
+                next1 = temp64;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons65 && cons65.Head is object[] { Length: 2 } tuple66 && tuple66[0] is "wait" && tuple66[1] is object[] { Length: 2 } tuple67 && tuple67[0] is "f")
+            {
+                object temp68 = Pass_beam_utils.Run_label_3(tuple67[1], arg2, arg3);
+                object temp69 = new object[] { "f", temp68 };
+                object temp70 = new object[] { "wait", temp69 };
+                object temp71 = new Link(temp70, arg1);
+                next0 = cons65.Tail;
+                next1 = temp71;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons72 && cons72.Head is object[] { Length: 3 } tuple73 && tuple73[0] is "wait_timeout" && tuple73[1] is object[] { Length: 2 } tuple74 && tuple74[0] is "f")
+            {
+                object temp75 = Pass_beam_utils.Run_label_3(tuple74[1], arg2, arg3);
+                object temp76 = new object[] { "f", temp75 };
+                object temp77 = new object[] { "wait_timeout", temp76, tuple73[2] };
+                object temp78 = new Link(temp77, arg1);
+                next0 = cons72.Tail;
+                next1 = temp78;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons79 && cons79.Head is object[] { Length: 5 } tuple80 && tuple80[0] is "bif" && tuple80[2] is object[] { Length: 2 } tuple81 && tuple81[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple81[1], 0L);
+            }))
+            {
+                object temp82 = Pass_beam_utils.Run_label_3(tuple81[1], arg2, arg3);
+                object temp83 = new object[] { "f", temp82 };
+                object temp84 = new object[] { "bif", tuple80[1], temp83, tuple80[3], tuple80[4] };
+                object temp85 = new Link(temp84, arg1);
+                next0 = cons79.Tail;
+                next1 = temp85;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons86 && cons86.Head is object[] { Length: 6 } tuple87 && tuple87[0] is "gc_bif" && tuple87[2] is object[] { Length: 2 } tuple88 && tuple88[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple88[1], 0L);
+            }))
+            {
+                object temp89 = Pass_beam_utils.Run_label_3(tuple88[1], arg2, arg3);
+                object temp90 = new object[] { "f", temp89 };
+                object temp91 = new object[] { "gc_bif", tuple87[1], temp90, tuple87[3], tuple87[4], tuple87[5] };
+                object temp92 = new Link(temp91, arg1);
+                next0 = cons86.Tail;
+                next1 = temp92;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons93 && cons93.Head is object[] { Length: 3 } tuple94 && tuple94[0] is "call" && tuple94[2] is object[] { Length: 2 } tuple95 && tuple95[0] is "f")
+            {
+                object temp96 = Pass_beam_utils.Run_label_3(tuple95[1], arg2, arg3);
+                object temp97 = new object[] { "f", temp96 };
+                object temp98 = new object[] { "call", tuple94[1], temp97 };
+                object temp99 = new Link(temp98, arg1);
+                next0 = cons93.Tail;
+                next1 = temp99;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons100 && cons100.Head is object[] { Length: 4 } tuple101 && tuple101[0] is "call_fun2" && tuple101[1] is object[] { Length: 2 } tuple102 && tuple102[0] is "f")
+            {
+                object temp103 = Pass_beam_utils.Run_label_3(tuple102[1], arg2, arg3);
+                object temp104 = new object[] { "f", temp103 };
+                object temp105 = new object[] { "call_fun2", temp104, tuple101[2], tuple101[3] };
+                object temp106 = new Link(temp105, arg1);
+                next0 = cons100.Tail;
+                next1 = temp106;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons107 && cons107.Head is object[] { Length: 6 } tuple108 && tuple108[0] is "make_fun3" && tuple108[1] is object[] { Length: 2 } tuple109 && tuple109[0] is "f")
+            {
+                object temp110 = Pass_beam_utils.Run_label_3(tuple109[1], arg2, arg3);
+                object temp111 = new object[] { "f", temp110 };
+                object temp112 = new object[] { "make_fun3", temp111, tuple108[2], tuple108[3], tuple108[4], tuple108[5] };
+                object temp113 = new Link(temp112, arg1);
+                next0 = cons107.Tail;
+                next1 = temp113;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons114 && cons114.Head is object[] { Length: 7 } tuple115 && tuple115[0] is "bs_create_bin" && tuple115[1] is object[] { Length: 2 } tuple116 && tuple116[0] is "f" && tuple115[6] is object[] { Length: 2 } tuple117 && tuple117[0] is "list" && Guard(() =>
+            {
+                return Binary("=/=", tuple116[1], 0L);
+            }))
+            {
+                object temp118 = Pass_beam_utils.Run_label_3(tuple116[1], arg2, arg3);
+                object temp119 = new object[] { "f", temp118 };
+                object temp120 = new object[] { "list", tuple117[1] };
+                object temp121 = new object[] { "bs_create_bin", temp119, tuple115[2], tuple115[3], tuple115[4], tuple115[5], temp120 };
+                object temp122 = new Link(temp121, arg1);
+                next0 = cons114.Tail;
+                next1 = temp122;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons123 && cons123.Head is object[] { Length: 7 } tuple124 && tuple124[0] is "put_map" && tuple124[1] is object[] { Length: 2 } tuple125 && tuple125[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple125[1], 0L);
+            }))
+            {
+                object temp126 = Pass_beam_utils.Run_label_3(tuple125[1], arg2, arg3);
+                object temp127 = new object[] { "f", temp126 };
+                object temp128 = new object[] { tuple124[0], temp127, tuple124[2], tuple124[3], tuple124[4], tuple124[5], tuple124[6] };
+                object temp129 = new Link(temp128, arg1);
+                next0 = cons123.Tail;
+                next1 = temp129;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons130 && cons130.Head is object[] { Length: 4 } tuple131 && tuple131[0] is "get_map_elements" && tuple131[1] is object[] { Length: 2 } tuple132 && tuple132[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple132[1], 0L);
+            }))
+            {
+                object temp133 = Pass_beam_utils.Run_label_3(tuple132[1], arg2, arg3);
+                object temp134 = new object[] { "f", temp133 };
+                object temp135 = new object[] { tuple131[0], temp134, tuple131[2], tuple131[3] };
+                object temp136 = new Link(temp135, arg1);
+                next0 = cons130.Tail;
+                next1 = temp136;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons137 && cons137.Head is object[] { Length: 7 } tuple138 && tuple138[0] is "put_record" && tuple138[1] is object[] { Length: 2 } tuple139 && tuple139[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple139[1], 0L);
+            }))
+            {
+                object temp140 = Pass_beam_utils.Run_label_3(tuple139[1], arg2, arg3);
+                object temp141 = new object[] { "f", temp140 };
+                object temp142 = new object[] { tuple138[0], temp141, tuple138[2], tuple138[3], tuple138[4], tuple138[5], tuple138[6] };
+                object temp143 = new Link(temp142, arg1);
+                next0 = cons137.Tail;
+                next1 = temp143;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons144 && cons144.Head is object[] { Length: 4 } tuple145 && tuple145[0] is "get_record_elements" && tuple145[1] is object[] { Length: 2 } tuple146 && tuple146[0] is "f" && Guard(() =>
+            {
+                return Binary("=/=", tuple146[1], 0L);
+            }))
+            {
+                object temp147 = Pass_beam_utils.Run_label_3(tuple146[1], arg2, arg3);
+                object temp148 = new object[] { "f", temp147 };
+                object temp149 = new object[] { tuple145[0], temp148, tuple145[2], tuple145[3] };
+                object temp150 = new Link(temp149, arg1);
+                next0 = cons144.Tail;
+                next1 = temp150;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons151 && cons151.Head is object[] { Length: 5 } tuple152 && tuple152[0] is "bs_start_match4" && tuple152[1] is object[] { Length: 2 } tuple153 && tuple153[0] is "f")
+            {
+                object temp154 = Pass_beam_utils.Run_label_3(tuple153[1], arg2, arg3);
+                object temp155 = new object[] { "f", temp154 };
+                object temp156 = new object[] { "bs_start_match4", temp155, tuple152[2], tuple152[3], tuple152[4] };
+                _ = temp156;
+                object temp157 = new Link(temp156, arg1);
+                next0 = cons151.Tail;
+                next1 = temp157;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons158 && cons158.Head is object[] { Length: 4 } tuple159 && tuple159[0] is "bs_match" && tuple159[1] is object[] { Length: 2 } tuple160 && tuple160[0] is "f")
+            {
+                object temp161 = Pass_beam_utils.Run_label_3(tuple160[1], arg2, arg3);
+                object temp162 = new object[] { "f", temp161 };
+                object temp163 = new object[] { "bs_match", temp162, tuple159[2], tuple159[3] };
+                _ = temp163;
+                object temp164 = new Link(temp163, arg1);
+                next0 = cons158.Tail;
+                next1 = temp164;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons165)
+            {
+                object temp166 = new Link(cons165.Head, arg1);
+                next0 = cons165.Tail;
+                next1 = temp166;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_utils", "replace_labels_1", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // beam_utils:label/3
     internal static object Run_label_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg1;
-            if (temp2 is Table map4 && map4.Find(arg0, out var entry5))
-            {
-                return entry5;
-            }
-                object temp6 = arg2;
-                return Apply(temp6, new object[] { arg0 });
+        object temp2 = arg1;
+        if (temp2 is Table map4 && map4.Find(arg0, out var entry5))
+        {
+            return entry5;
+        }
+        object temp6 = arg2;
+
+        return Apply(temp6, new object[] { arg0 });
     }
 
     // beam_utils:split_even/3
@@ -394,22 +416,23 @@ internal static partial class Pass_beam_utils
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp2 = Builtin("lists", "reverse", new object[] { arg1 });
-            object temp3 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { temp2, temp3 };
-        }
-        if (arg0 is Link cons4 && cons4.Tail is Link cons5)
-        {
-            object temp6 = new Link(cons4.Head, arg1);
-            object temp7 = new Link(cons5.Head, arg2);
-            next0 = cons5.Tail;
-            next1 = temp6;
-            next2 = temp7;
-            continue;
-        }
-        throw NoClause("beam_utils", "split_even", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp2 = Builtin("lists", "reverse", new object[] { arg1 });
+                object temp3 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { temp2, temp3 };
+            }
+            if (arg0 is Link cons4 && cons4.Tail is Link cons5)
+            {
+                object temp6 = new Link(cons4.Head, arg1);
+                object temp7 = new Link(cons5.Head, arg2);
+                next0 = cons5.Tail;
+                next1 = temp6;
+                next2 = temp7;
+                continue;
+            }
+            throw NoClause("beam_utils", "split_even", new object[] { arg0, arg1, arg2 });
         }
     }
 

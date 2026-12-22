@@ -25,20 +25,22 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_partial_decode
 {
     // asn1ct_partial_decode:prepare/2
     internal static object Run_prepare_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_asn1ct_partial_decode.Run_prepare_item_2(item4, arg1));
-            }
-            object temp5 = From(items2);
-            _ = temp5;
-            return "ok";
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_asn1ct_partial_decode.Run_prepare_item_2(item4, arg1));
+        }
+        object temp5 = From(items2);
+        _ = temp5;
+
+        return "ok";
     }
 
     // asn1ct_partial_decode:format_error/1
@@ -48,54 +50,69 @@ internal static partial class Pass_asn1ct_partial_decode
         {
             object temp3 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGV4Y2x1c2l2ZSBkZWNvZGUgaW5zdHJ1Y3Rpb246IH5w"), 360);
             object temp4 = new Link(tuple2[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp3, temp4 });
         }
         if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "bad_exclusive_decode")
         {
             object temp6 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGV4Y2x1c2l2ZSBkZWNvZGUgaW5zdHJ1Y3Rpb25zOiB\u002BcA=="), 368);
             object temp7 = new Link(tuple5[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp6, temp7 });
         }
         if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "bad_module_name")
         {
-            object temp9 = new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIGlzIH5wOyBleHBlY3RlZCBpdCB0byBiZSB0aGUgc2FtZSBhcyB0aGUgbmFtZSBvZiB0aGUgQVNOLjEgbW9kdWxlICh\u002BcCk="), 688);
+            object temp9 = new BitString(
+                Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIGlzIH5wOyBleHBlY3RlZCBpdCB0byBiZSB0aGUgc2FtZSBhcyB0aGUgbmFtZSBvZiB0aGUgQVNOLjEgbW9kdWxlICh\u002BcCk="),
+                688
+            );
             object temp10 = ListOn(Empty, new object[] { tuple8[1], tuple8[2] });
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp9, temp10 });
         }
         if (arg0 is object[] { Length: 2 } tuple11 && tuple11[0] is "bad_selective_decode")
         {
             object temp12 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHNlbGVjdGl2ZSBkZWNvZGUgaW5zdHJ1Y3Rpb25zOiB\u002BcA=="), 368);
             object temp13 = new Link(tuple11[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp12, temp13 });
         }
         if (arg0 is object[] { Length: 2 } tuple14 && tuple14[0] is "bad_selective_decode_element")
         {
             object temp15 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGVsZW1lbnQgaW4gc2VsZWN0aXZlIGRlY29kZSBpbnN0cnVjdGlvbjogfnA="), 448);
             object temp16 = new Link(tuple14[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp15, temp16 });
         }
         if (arg0 is object[] { Length: 2 } tuple17 && tuple17[0] is "bad_selective_decode_type_list")
         {
             object temp18 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHR5cGUgbGlzdCBpbiBzZWxlY3RpdmUgZGVjb2RlIGluc3RydWN0aW9uOiB\u002BcA=="), 464);
             object temp19 = new Link(tuple17[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp18, temp19 });
         }
         if (arg0 is object[] { Length: 2 } tuple20 && tuple20[0] is "stepping_into_primitive")
         {
-            object temp21 = new BitString(Convert.FromBase64String("dGhlIHRhaWwgZW5kIG9mIHNlbGVjdGl2ZSBkZWNvZGUgaW5zdHJ1Y3Rpb25zIGF0dGVtcHRzIHRvIHN0ZXAgaW50byBhIHByaW1pdGl2ZSB0eXBlOgogIH5w"), 720);
+            object temp21 = new BitString(
+                Convert.FromBase64String("dGhlIHRhaWwgZW5kIG9mIHNlbGVjdGl2ZSBkZWNvZGUgaW5zdHJ1Y3Rpb25zIGF0dGVtcHRzIHRvIHN0ZXAgaW50byBhIHByaW1pdGl2ZSB0eXBlOgogIH5w"),
+                720
+            );
             object temp22 = new Link(tuple20[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp21, temp22 });
         }
         if (arg0 is object[] { Length: 2 } tuple23 && tuple23[0] is "undefined_name")
         {
             object temp24 = new BitString(Convert.FromBase64String("bmFtZSB\u002BcCBub3QgZm91bmQ="), 136);
             object temp25 = new Link(tuple23[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp24, temp25 });
         }
         if (arg0 is object[] { Length: 2 } tuple26 && tuple26[0] is "undefined_type")
         {
             object temp27 = new BitString(Convert.FromBase64String("dHlwZSB\u002BcCBkb2VzIG5vdCBleGlzdA=="), 176);
             object temp28 = new Link(tuple26[1], Empty);
+
             return Asn1Services.Call("io_lib", "format", new object[] { temp27, temp28 });
         }
         throw NoClause("asn1ct_partial_decode", "format_error", new object[] { arg0 });
@@ -110,6 +127,7 @@ internal static partial class Pass_asn1ct_partial_decode
             _ = temp3;
             _ = Pass_asn1ct.Run_save_config_2("partial_decode", temp3);
             _ = Pass_asn1ct.Run_save_gen_state_2("selective_decode", tuple2[1]);
+
             return "ok";
         }
         if (arg0 is object[] { Length: 2 } tuple4 && tuple4[0] is "exclusive_decode")
@@ -118,6 +136,7 @@ internal static partial class Pass_asn1ct_partial_decode
             _ = temp5;
             _ = Pass_asn1ct.Run_save_config_2("partial_incomplete_decode", temp5);
             _ = Pass_asn1ct.Run_save_gen_state_3("exclusive_decode", tuple4[1], temp5);
+
             return "ok";
         }
         throw NoClause("asn1ct_partial_decode", "prepare_item", new object[] { arg0, arg1 });
@@ -144,12 +163,14 @@ internal static partial class Pass_asn1ct_partial_decode
             }))
             {
                 object temp4 = new object[] { "bad_module_name", tuple2[0], arg0 };
+
                 return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp4);
             }
             throw Failure("if_clause");
         }
-            object temp5 = new object[] { "bad_exclusive_decode", arg1 };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp5);
+        object temp5 = new object[] { "bad_exclusive_decode", arg1 };
+
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp5);
     }
 
     // asn1ct_partial_decode:exclusive_decode_1/2
@@ -167,6 +188,7 @@ internal static partial class Pass_asn1ct_partial_decode
             {
                 return Asn1Services.Call("erlang", "is_atom", new object[] { cons4.Head });
             }) : "false");
+
             return (Truth(temp7) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_list", new object[] { cons5.Head });
@@ -177,41 +199,46 @@ internal static partial class Pass_asn1ct_partial_decode
             _ = temp8;
             object temp9 = Pass_asn1ct_partial_decode.Run_exclusive_decode_2_3(arg0, cons4.Head, temp8);
             object temp10 = new object[] { tuple3[0], cons4.Head, temp9 };
+
             return TransferCons(temp10, () => Pass_asn1ct_partial_decode.Step_Run_exclusive_decode_1_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
-            object temp11 = new object[] { "bad_exclusive_decode", arg1 };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp11);
+        object temp11 = new object[] { "bad_exclusive_decode", arg1 };
+
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp11);
     }
 
     // asn1ct_partial_decode:exclusive_decode_2/3
     internal static object Run_exclusive_decode_2_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1_db.Run_dbget_2(arg0, arg1);
-            if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "typedef")
-            {
-                object temp5 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[4], "mandatory", "mandatory");
-                _ = temp5;
-                object temp6 = Record(tuple4[4], "type", 6)[2];
-                object temp7 = Pass_asn1ct_partial_decode.Run_get_components_1(temp6);
-                return Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp7, arg2, temp5);
-            }
-            if (temp2 is "undefined")
-            {
-                object temp8 = new object[] { "undefined_type", arg1 };
-                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp8);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_asn1_db.Run_dbget_2(arg0, arg1);
+        if (temp2 is object[] { Length: 5 } tuple4 && tuple4[0] is "typedef")
+        {
+            object temp5 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[4], "mandatory", "mandatory");
+            _ = temp5;
+            object temp6 = Record(tuple4[4], "type", 6)[2];
+            object temp7 = Pass_asn1ct_partial_decode.Run_get_components_1(temp6);
+
+            return Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp7, arg2, temp5);
+        }
+        if (temp2 is "undefined")
+        {
+            object temp8 = new object[] { "undefined_type", arg1 };
+
+            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp8);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_partial_decode:exclusive_decode_map/1
     internal static object Run_exclusive_decode_map_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_partial_decode.Run_exclusive_decode_map_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_partial_decode.Run_exclusive_decode_map_2(arg0, temp2);
     }
 
     // asn1ct_partial_decode:exclusive_decode_map/2
@@ -221,61 +248,62 @@ internal static partial class Pass_asn1ct_partial_decode
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = cons2.Head;
-            if (temp3 is object[] { Length: 2 } tuple5 && Guard(() =>
+            if (arg0 is Link cons2)
             {
-                return Asn1Services.Call("erlang", "is_atom", new object[] { tuple5[0] });
-            }))
-            {
-                object result6;
-                if ((Guard(() =>
+                object temp3 = cons2.Head;
+                if (temp3 is object[] { Length: 2 } tuple5 && Guard(() =>
                 {
-                    return Binary("=:=", tuple5[1], "undecoded");
-                }) || Guard(() =>
-                {
-                    return Binary("=:=", tuple5[1], "parts");
-                })))
-                {
-                    result6 = tuple5[1];
-                }
-                else if (Guard(() =>
-                {
-                    return Asn1Services.Call("erlang", "is_list", new object[] { tuple5[1] });
+                    return Asn1Services.Call("erlang", "is_atom", new object[] { tuple5[0] });
                 }))
                 {
-                    object temp7 = ListOn(Empty, new object[] {  });
-                    result6 = Pass_asn1ct_partial_decode.Run_exclusive_decode_map_2(tuple5[1], temp7);
+                    object result6;
+                    if ((Guard(() =>
+                    {
+                        return Binary("=:=", tuple5[1], "undecoded");
+                    }) || Guard(() =>
+                    {
+                        return Binary("=:=", tuple5[1], "parts");
+                    })))
+                    {
+                        result6 = tuple5[1];
+                    }
+                    else if (Guard(() =>
+                    {
+                        return Asn1Services.Call("erlang", "is_list", new object[] { tuple5[1] });
+                    }))
+                    {
+                        object temp7 = ListOn(Empty, new object[] { });
+                        result6 = Pass_asn1ct_partial_decode.Run_exclusive_decode_map_2(tuple5[1], temp7);
+                    }
+                    else if (Guard(() =>
+                    {
+                        return "true";
+                    }))
+                    {
+                        object temp8 = new object[] { "bad_decode_instruction", cons2.Head };
+                        result6 = Pass_asn1ct_partial_decode.Run_cfg_error_1(temp8);
+                    }
+                    else
+                    {
+                        throw Failure("if_clause");
+                    }
+                    object temp9 = result6;
+                    _ = temp9;
+                    object temp10 = new object[] { tuple5[0], temp9 };
+                    object temp11 = new Link(temp10, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp11;
+                    continue;
                 }
-                else if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    object temp8 = new object[] { "bad_decode_instruction", cons2.Head };
-                    result6 = Pass_asn1ct_partial_decode.Run_cfg_error_1(temp8);
-                }
-                else
-                {
-                    throw Failure("if_clause");
-                }
-                object temp9 = result6;
-                _ = temp9;
-                object temp10 = new object[] { tuple5[0], temp9 };
-                object temp11 = new Link(temp10, arg1);
-                next0 = cons2.Tail;
-                next1 = temp11;
-                continue;
-            }
                 object temp12 = new object[] { "bad_decode_instruction", cons2.Head };
+
                 return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp12);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Asn1Services.Call("maps", "from_list", new object[] { arg1 });
-        }
-        throw NoClause("asn1ct_partial_decode", "exclusive_decode_map", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Asn1Services.Call("maps", "from_list", new object[] { arg1 });
+            }
+            throw NoClause("asn1ct_partial_decode", "exclusive_decode_map", new object[] { arg0, arg1 });
         }
     }
 
@@ -287,134 +315,138 @@ internal static partial class Pass_asn1ct_partial_decode
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Guard(() =>
-        {
-            object temp2 = Asn1Services.Call("erlang", "map_size", new object[] { arg1 });
-            return Binary("=:=", temp2, 0L);
-        }))
-        {
-            return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
-        }
-        if (arg0 is Link cons3 && cons3.Head is object[] { Length: 7 } tuple4 && tuple4[0] is "ComponentType")
-        {
-            object temp5 = Asn1Services.Call("maps", "take", new object[] { tuple4[2], arg1 });
-            if (temp5 is object[] { Length: 2 } tuple7 && Guard(() =>
+            if (Guard(() =>
             {
-                return Asn1Services.Call("erlang", "is_atom", new object[] { tuple7[0] });
+                object temp2 = Asn1Services.Call("erlang", "map_size", new object[] { arg1 });
+
+                return Binary("=:=", temp2, 0L);
             }))
             {
-                object temp8 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], tuple7[0], tuple4[4]);
-                _ = temp8;
-                object temp9 = Binary("\u002B\u002B", temp8, arg2);
-                next0 = cons3.Tail;
-                next1 = tuple7[1];
-                next2 = temp9;
-                continue;
+                return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
             }
-            if (temp5 is object[] { Length: 2 } tuple10 && Guard(() =>
+            if (arg0 is Link cons3 && cons3.Head is object[] { Length: 7 } tuple4 && tuple4[0] is "ComponentType")
             {
-                return Asn1Services.Call("erlang", "is_map", new object[] { arg1 });
-            }))
-            {
-                object temp11 = Record(tuple4[3], "type", 6)[2];
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp13 = Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp11, tuple10[0], temp12);
-                _ = temp13;
-                object temp14 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "mandatory", tuple4[4]);
-                if (temp14 is Link cons16 && cons16.Head is "mandatory" && ReferenceEquals(cons16.Tail, Empty))
+                object temp5 = Asn1Services.Call("maps", "take", new object[] { tuple4[2], arg1 });
+                if (temp5 is object[] { Length: 2 } tuple7 && Guard(() =>
                 {
-                    object temp17 = new object[] { "mandatory", temp13 };
-                    object temp18 = new Link(temp17, arg2);
+                    return Asn1Services.Call("erlang", "is_atom", new object[] { tuple7[0] });
+                }))
+                {
+                    object temp8 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], tuple7[0], tuple4[4]);
+                    _ = temp8;
+                    object temp9 = Binary("\u002B\u002B", temp8, arg2);
                     next0 = cons3.Tail;
-                    next1 = tuple10[1];
-                    next2 = temp18;
+                    next1 = tuple7[1];
+                    next2 = temp9;
                     continue;
                 }
-                if (temp14 is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && ReferenceEquals(cons19.Tail, Empty))
+                if (temp5 is object[] { Length: 2 } tuple10 && Guard(() =>
                 {
-                    object temp21 = new object[] { tuple20[0], tuple20[1], temp13 };
-                    object temp22 = new Link(temp21, arg2);
-                    next0 = cons3.Tail;
-                    next1 = tuple10[1];
-                    next2 = temp22;
-                    continue;
-                }
-                throw Failure("case_clause", temp14);
-            }
-            if (temp5 is "error")
-            {
-                object temp23 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "mandatory", tuple4[4]);
-                if (ReferenceEquals(temp23, Empty))
+                    return Asn1Services.Call("erlang", "is_map", new object[] { arg1 });
+                }))
                 {
-                    object temp25 = tuple4[3];
-                    if (temp25 is object[] { Length: 6 } tuple27 && tuple27[0] is "type" && tuple27[2] is object[] { Length: 4 } tuple28 && tuple28[0] is "Externaltypereference")
+                    object temp11 = Record(tuple4[3], "type", 6)[2];
+                    object temp12 = ListOn(Empty, new object[] { });
+                    object temp13 = Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp11, tuple10[0], temp12);
+                    _ = temp13;
+                    object temp14 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "mandatory", tuple4[4]);
+                    if (temp14 is Link cons16 && cons16.Head is "mandatory" && ReferenceEquals(cons16.Tail, Empty))
                     {
-                        object temp29 = new Link("mandatory", arg2);
+                        object temp17 = new object[] { "mandatory", temp13 };
+                        object temp18 = new Link(temp17, arg2);
                         next0 = cons3.Tail;
-                        next1 = arg1;
-                        next2 = temp29;
+                        next1 = tuple10[1];
+                        next2 = temp18;
                         continue;
                     }
+                    if (temp14 is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && ReferenceEquals(cons19.Tail, Empty))
+                    {
+                        object temp21 = new object[] { tuple20[0], tuple20[1], temp13 };
+                        object temp22 = new Link(temp21, arg2);
+                        next0 = cons3.Tail;
+                        next1 = tuple10[1];
+                        next2 = temp22;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp14);
+                }
+                if (temp5 is "error")
+                {
+                    object temp23 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "mandatory", tuple4[4]);
+                    if (ReferenceEquals(temp23, Empty))
+                    {
+                        object temp25 = tuple4[3];
+                        if (temp25 is object[] { Length: 6 } tuple27 && tuple27[0] is "type" && tuple27[2] is object[] { Length: 4 } tuple28 && tuple28[0] is "Externaltypereference")
+                        {
+                            object temp29 = new Link("mandatory", arg2);
+                            next0 = cons3.Tail;
+                            next1 = arg1;
+                            next2 = temp29;
+                            continue;
+                        }
                         next0 = cons3.Tail;
                         next1 = arg1;
                         next2 = arg2;
                         continue;
+                    }
+                    if (temp23 is Link cons30)
+                    {
+                        object temp31 = Binary("\u002B\u002B", temp23, arg2);
+                        next0 = cons3.Tail;
+                        next1 = arg1;
+                        next2 = temp31;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp23);
                 }
-                if (temp23 is Link cons30)
+                throw Failure("case_clause", temp5);
+            }
+            if (arg0 is object[] { Length: 2 } tuple32 && tuple32[0] is "CHOICE" && tuple32[1] is Link cons33)
+            {
+                return Pass_asn1ct_partial_decode.Run_exclusive_decode_choice_cs_3(tuple32[1], arg1, arg2);
+            }
+            if (arg0 is object[] { Length: 2 } tuple34 && tuple34[0] is "CHOICE" && tuple34[1] is object[] { Length: 2 } tuple35 && Guard(() =>
+            {
+                object temp36 = Asn1Services.Call("erlang", "is_list", new object[] { tuple35[0] });
+
+                return (Truth(temp36) ? Evaluate(() =>
                 {
-                    object temp31 = Binary("\u002B\u002B", temp23, arg2);
-                    next0 = cons3.Tail;
-                    next1 = arg1;
-                    next2 = temp31;
-                    continue;
+                    return Asn1Services.Call("erlang", "is_list", new object[] { tuple35[1] });
+                }) : "false");
+            }))
+            {
+                object temp37 = Binary("\u002B\u002B", tuple35[0], tuple35[1]);
+
+                return Pass_asn1ct_partial_decode.Run_exclusive_decode_choice_cs_3(temp37, arg1, arg2);
+            }
+            if (arg0 is object[] { Length: 4 } tuple38 && tuple38[0] is "Externaltypereference")
+            {
+                object temp39 = Pass_asn1ct_partial_decode.Run_get_referenced_type_2(tuple38[2], tuple38[3]);
+                if (!(temp39 is object[] { Length: 6 } tuple40 && tuple40[0] is "type"))
+                {
+                    throw Failure("badmatch", temp39);
                 }
-                throw Failure("case_clause", temp23);
+                _ = temp39;
+                object temp41 = Pass_asn1ct_partial_decode.Run_get_components_1(tuple40[2]);
+                next0 = temp41;
+                next1 = arg1;
+                next2 = arg2;
+                continue;
             }
-            throw Failure("case_clause", temp5);
-        }
-        if (arg0 is object[] { Length: 2 } tuple32 && tuple32[0] is "CHOICE" && tuple32[1] is Link cons33)
-        {
-            return Pass_asn1ct_partial_decode.Run_exclusive_decode_choice_cs_3(tuple32[1], arg1, arg2);
-        }
-        if (arg0 is object[] { Length: 2 } tuple34 && tuple34[0] is "CHOICE" && tuple34[1] is object[] { Length: 2 } tuple35 && Guard(() =>
-        {
-            object temp36 = Asn1Services.Call("erlang", "is_list", new object[] { tuple35[0] });
-            return (Truth(temp36) ? Evaluate(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                return Asn1Services.Call("erlang", "is_list", new object[] { tuple35[1] });
-            }) : "false");
-        }))
-        {
-            object temp37 = Binary("\u002B\u002B", tuple35[0], tuple35[1]);
-            return Pass_asn1ct_partial_decode.Run_exclusive_decode_choice_cs_3(temp37, arg1, arg2);
-        }
-        if (arg0 is object[] { Length: 4 } tuple38 && tuple38[0] is "Externaltypereference")
-        {
-            object temp39 = Pass_asn1ct_partial_decode.Run_get_referenced_type_2(tuple38[2], tuple38[3]);
-            if (!(temp39 is object[] { Length: 6 } tuple40 && tuple40[0] is "type"))
-            {
-                throw Failure("badmatch", temp39);
+                object temp42 = Asn1Services.Call("maps", "iterator", new object[] { arg1, "ordered" });
+                object temp43 = Asn1Services.Call("maps", "to_list", new object[] { temp42 });
+                if (!(temp43 is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45))
+                {
+                    throw Failure("badmatch", temp43);
+                }
+                _ = temp43;
+                object temp46 = new object[] { "undefined_name", tuple45[0] };
+
+                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp46);
             }
-            _ = temp39;
-            object temp41 = Pass_asn1ct_partial_decode.Run_get_components_1(tuple40[2]);
-            next0 = temp41;
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp42 = Asn1Services.Call("maps", "iterator", new object[] { arg1, "ordered" });
-            object temp43 = Asn1Services.Call("maps", "to_list", new object[] { temp42 });
-            if (!(temp43 is Link cons44 && cons44.Head is object[] { Length: 2 } tuple45))
-            {
-                throw Failure("badmatch", temp43);
-            }
-            _ = temp43;
-            object temp46 = new object[] { "undefined_name", tuple45[0] };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp46);
-        }
-        throw NoClause("asn1ct_partial_decode", "exclusive_decode_command", new object[] { arg0, arg1, arg2 });
+            throw NoClause("asn1ct_partial_decode", "exclusive_decode_command", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -426,78 +458,79 @@ internal static partial class Pass_asn1ct_partial_decode
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Guard(() =>
-        {
-            object temp2 = Asn1Services.Call("erlang", "map_size", new object[] { arg1 });
-            return Binary("=:=", temp2, 0L);
-        }))
-        {
-            return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
-        }
-        if (arg0 is Link cons3 && cons3.Head is object[] { Length: 7 } tuple4 && tuple4[0] is "ComponentType")
-        {
-            object temp5 = Asn1Services.Call("maps", "take", new object[] { tuple4[2], arg1 });
-            if (temp5 is object[] { Length: 2 } tuple7)
+            if (Guard(() =>
             {
-                object temp8 = tuple7[0];
-                if (temp8 is "undecoded")
+                object temp2 = Asn1Services.Call("erlang", "map_size", new object[] { arg1 });
+
+                return Binary("=:=", temp2, 0L);
+            }))
+            {
+                return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
+            }
+            if (arg0 is Link cons3 && cons3.Head is object[] { Length: 7 } tuple4 && tuple4[0] is "ComponentType")
+            {
+                object temp5 = Asn1Services.Call("maps", "take", new object[] { tuple4[2], arg1 });
+                if (temp5 is object[] { Length: 2 } tuple7)
                 {
-                    object temp10 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt_undecoded", "mandatory");
-                    _ = temp10;
-                    object temp11 = Binary("\u002B\u002B", temp10, arg2);
-                    next0 = cons3.Tail;
-                    next1 = tuple7[1];
-                    next2 = temp11;
-                    continue;
-                }
-                if (temp8 is "parts")
-                {
-                    object temp12 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt_parts", "mandatory");
-                    _ = temp12;
-                    object temp13 = Binary("\u002B\u002B", temp12, arg2);
-                    next0 = cons3.Tail;
-                    next1 = tuple7[1];
-                    next2 = temp13;
-                    continue;
-                }
-                if (Guard(() =>
-                {
-                    return Asn1Services.Call("erlang", "is_map", new object[] { tuple7[0] });
-                }))
-                {
-                    object temp14 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt", "mandatory");
-                    if (!(temp14 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && ReferenceEquals(cons15.Tail, Empty)))
+                    object temp8 = tuple7[0];
+                    if (temp8 is "undecoded")
                     {
-                        throw Failure("badmatch", temp14);
+                        object temp10 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt_undecoded", "mandatory");
+                        _ = temp10;
+                        object temp11 = Binary("\u002B\u002B", temp10, arg2);
+                        next0 = cons3.Tail;
+                        next1 = tuple7[1];
+                        next2 = temp11;
+                        continue;
                     }
-                    _ = temp14;
-                    object temp17 = Record(tuple4[3], "type", 6)[2];
-                    object temp18 = Pass_asn1ct_partial_decode.Run_get_components_1(temp17);
-                    object temp19 = ListOn(Empty, new object[] {  });
-                    object temp20 = Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp18, tuple7[0], temp19);
-                    _ = temp20;
-                    object temp21 = new object[] { tuple16[0], tuple16[1], temp20 };
-                    object temp22 = new Link(temp21, arg2);
+                    if (temp8 is "parts")
+                    {
+                        object temp12 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt_parts", "mandatory");
+                        _ = temp12;
+                        object temp13 = Binary("\u002B\u002B", temp12, arg2);
+                        next0 = cons3.Tail;
+                        next1 = tuple7[1];
+                        next2 = temp13;
+                        continue;
+                    }
+                    if (Guard(() =>
+                    {
+                        return Asn1Services.Call("erlang", "is_map", new object[] { tuple7[0] });
+                    }))
+                    {
+                        object temp14 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt", "mandatory");
+                        if (!(temp14 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && ReferenceEquals(cons15.Tail, Empty)))
+                        {
+                            throw Failure("badmatch", temp14);
+                        }
+                        _ = temp14;
+                        object temp17 = Record(tuple4[3], "type", 6)[2];
+                        object temp18 = Pass_asn1ct_partial_decode.Run_get_components_1(temp17);
+                        object temp19 = ListOn(Empty, new object[] { });
+                        object temp20 = Pass_asn1ct_partial_decode.Run_exclusive_decode_command_3(temp18, tuple7[0], temp19);
+                        _ = temp20;
+                        object temp21 = new object[] { tuple16[0], tuple16[1], temp20 };
+                        object temp22 = new Link(temp21, arg2);
+                        next0 = cons3.Tail;
+                        next1 = tuple7[1];
+                        next2 = temp22;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp8);
+                }
+                if (temp5 is "error")
+                {
+                    object temp23 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt", "mandatory");
+                    _ = temp23;
+                    object temp24 = Binary("\u002B\u002B", temp23, arg2);
                     next0 = cons3.Tail;
-                    next1 = tuple7[1];
-                    next2 = temp22;
+                    next1 = arg1;
+                    next2 = temp24;
                     continue;
                 }
-                throw Failure("case_clause", temp8);
+                throw Failure("case_clause", temp5);
             }
-            if (temp5 is "error")
-            {
-                object temp23 = Pass_asn1ct_partial_decode.Run_get_tag_command_3(tuple4[3], "alt", "mandatory");
-                _ = temp23;
-                object temp24 = Binary("\u002B\u002B", temp23, arg2);
-                next0 = cons3.Tail;
-                next1 = arg1;
-                next2 = temp24;
-                continue;
-            }
-            throw Failure("case_clause", temp5);
-        }
-        throw NoClause("asn1ct_partial_decode", "exclusive_decode_choice_cs", new object[] { arg0, arg1, arg2 });
+            throw NoClause("asn1ct_partial_decode", "exclusive_decode_choice_cs", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -506,7 +539,7 @@ internal static partial class Pass_asn1ct_partial_decode
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "type" && ReferenceEquals(tuple2[1], Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (arg0 is object[] { Length: 6 } tuple3 && tuple3[0] is "type" && tuple3[1] is Link cons4 && ReferenceEquals(cons4.Tail, Empty) && arg1 is "mandatory")
         {
@@ -527,6 +560,7 @@ internal static partial class Pass_asn1ct_partial_decode
                 result6 = new object[] { "opt", temp9 };
             }
             object temp10 = result6;
+
             return new Link(temp10, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple11 && tuple11[0] is "type" && tuple11[1] is Link cons12 && arg1 is "parts")
@@ -540,6 +574,7 @@ internal static partial class Pass_asn1ct_partial_decode
             }
             object temp17 = From(items14);
             object temp18 = new object[] { temp13, temp17 };
+
             return new Link(temp18, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple19 && tuple19[0] is "type" && tuple19[1] is Link cons20 && arg1 is "undecoded")
@@ -553,6 +588,7 @@ internal static partial class Pass_asn1ct_partial_decode
             }
             object temp25 = From(items22);
             object temp26 = new object[] { temp21, temp25 };
+
             return new Link(temp26, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple27 && tuple27[0] is "type" && tuple27[1] is Link cons28 && ReferenceEquals(cons28.Tail, Empty))
@@ -560,6 +596,7 @@ internal static partial class Pass_asn1ct_partial_decode
             object temp29 = Pass_asn1ct_partial_decode.Run_anonymous_dec_command_2(arg1, arg2);
             object temp30 = Pass_asn1ct_gen_ber_bin_v2.Run_tag_to_integer_1(cons28.Head);
             object temp31 = new object[] { temp29, temp30 };
+
             return new Link(temp31, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple32 && tuple32[0] is "type" && tuple32[1] is Link cons33)
@@ -577,6 +614,7 @@ internal static partial class Pass_asn1ct_partial_decode
                 items34.Add(Asn1Services.Call("erlang", "hd", new object[] { temp41 }));
             }
             object temp42 = From(items34);
+
             return Asn1Services.Call("lists", "reverse", new object[] { temp42 });
         }
         throw NoClause("asn1ct_partial_decode", "get_tag_command", new object[] { arg0, arg1, arg2 });
@@ -593,7 +631,8 @@ internal static partial class Pass_asn1ct_partial_decode
         {
             return "default_undecoded";
         }
-            return arg0;
+
+        return arg0;
     }
 
     // asn1ct_partial_decode:selective_decode/2
@@ -614,12 +653,14 @@ internal static partial class Pass_asn1ct_partial_decode
             }))
             {
                 object temp4 = new object[] { "bad_module_name", tuple2[0], arg0 };
+
                 return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp4);
             }
             throw Failure("if_clause");
         }
-            object temp5 = new object[] { "bad_selective_decode", arg1 };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp5);
+        object temp5 = new object[] { "bad_selective_decode", arg1 };
+
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp5);
     }
 
     // asn1ct_partial_decode:selective_decode1/2
@@ -633,14 +674,16 @@ internal static partial class Pass_asn1ct_partial_decode
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_asn1ct_partial_decode.Run_selective_decode2_2(arg0, cons2.Head);
+
             return TransferCons(temp3, () => Pass_asn1ct_partial_decode.Step_Run_selective_decode1_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
-            object temp4 = new object[] { "bad_selective_decode", arg1 };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp4);
+        object temp4 = new object[] { "bad_selective_decode", arg1 };
+
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp4);
     }
 
     // asn1ct_partial_decode:selective_decode2/2
@@ -658,24 +701,28 @@ internal static partial class Pass_asn1ct_partial_decode
                     _ = temp9;
                     object temp10 = Record(tuple8[4], "type", 6)[2];
                     object temp11 = Pass_asn1ct_partial_decode.Run_get_components_1(temp10);
-                    object temp12 = ListOn(Empty, new object[] {  });
+                    object temp12 = ListOn(Empty, new object[] { });
                     object temp13 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp9, temp12);
                     object temp14 = Pass_asn1ct_partial_decode.Run_selective_decode_command_3(temp11, cons5.Tail, temp13);
                     _ = temp14;
+
                     return new object[] { tuple2[0], temp14 };
                 }
                 if (temp6 is "undefined")
                 {
                     object temp15 = new object[] { "undefined_type", cons5.Head };
+
                     return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp15);
                 }
                 throw Failure("case_clause", temp6);
             }
-                object temp16 = new object[] { "bad_selective_decode_type_list", tuple2[1] };
-                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp16);
+            object temp16 = new object[] { "bad_selective_decode_type_list", tuple2[1] };
+
+            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp16);
         }
-            object temp17 = new object[] { "bad_selective_decode", arg1 };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp17);
+        object temp17 = new object[] { "bad_selective_decode", arg1 };
+
+        return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp17);
     }
 
     // asn1ct_partial_decode:selective_decode_command/3
@@ -686,28 +733,30 @@ internal static partial class Pass_asn1ct_partial_decode
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
-        }
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "ComponentType" && arg1 is Link cons4 && Same(cons4.Head, tuple3[2]) && ReferenceEquals(cons4.Tail, Empty))
-        {
-            object temp5 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple3[3], "chosen");
-            _ = temp5;
-            object temp6 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp5, arg2);
-            return Asn1Services.Call("lists", "reverse", new object[] { temp6 });
-        }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 7 } tuple8 && tuple8[0] is "ComponentType" && arg1 is Link cons9 && Same(cons9.Head, tuple8[2]))
-        {
-            object temp10 = Record(tuple8[3], "type", 6)[2];
-            object temp11 = Pass_asn1ct_gen.Run_get_inner_1(temp10);
-            object temp12 = Pass_asn1ct_gen.Run_type_1(temp11);
-            if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "primitive" && tuple14[1] is "bif")
+            if (ReferenceEquals(arg1, Empty))
             {
-                object temp15 = new Link(tuple8[2], cons9.Tail);
-                object temp16 = new object[] { "stepping_into_primitive", temp15 };
-                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp16);
+                return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
             }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 7 } tuple3 && tuple3[0] is "ComponentType" && arg1 is Link cons4 && Same(cons4.Head, tuple3[2]) && ReferenceEquals(cons4.Tail, Empty))
+            {
+                object temp5 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple3[3], "chosen");
+                _ = temp5;
+                object temp6 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp5, arg2);
+
+                return Asn1Services.Call("lists", "reverse", new object[] { temp6 });
+            }
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 7 } tuple8 && tuple8[0] is "ComponentType" && arg1 is Link cons9 && Same(cons9.Head, tuple8[2]))
+            {
+                object temp10 = Record(tuple8[3], "type", 6)[2];
+                object temp11 = Pass_asn1ct_gen.Run_get_inner_1(temp10);
+                object temp12 = Pass_asn1ct_gen.Run_type_1(temp11);
+                if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "primitive" && tuple14[1] is "bif")
+                {
+                    object temp15 = new Link(tuple8[2], cons9.Tail);
+                    object temp16 = new object[] { "stepping_into_primitive", temp15 };
+
+                    return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp16);
+                }
                 object temp17 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple8[3], "chosen");
                 _ = temp17;
                 object temp18 = Record(tuple8[3], "type", 6)[2];
@@ -717,109 +766,114 @@ internal static partial class Pass_asn1ct_partial_decode
                 next1 = cons9.Tail;
                 next2 = temp20;
                 continue;
-        }
-        if (arg0 is Link cons21 && cons21.Head is object[] { Length: 7 } tuple22 && tuple22[0] is "ComponentType" && arg1 is Link cons23)
-        {
-            object temp24 = tuple22[4];
-            object result25;
-            if (temp24 is "mandatory")
-            {
-                result25 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple22[3], "skip");
             }
-            else
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 7 } tuple22 && tuple22[0] is "ComponentType" && arg1 is Link cons23)
             {
-                result25 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple22[3], "skip_optional");
+                object temp24 = tuple22[4];
+                object result25;
+                if (temp24 is "mandatory")
+                {
+                    result25 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple22[3], "skip");
+                }
+                else
+                {
+                    result25 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(tuple22[3], "skip_optional");
+                }
+                object temp26 = result25;
+                _ = temp26;
+                object temp27 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp26, arg2);
+                next0 = cons21.Tail;
+                next1 = arg1;
+                next2 = temp27;
+                continue;
             }
-            object temp26 = result25;
-            _ = temp26;
-            object temp27 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp26, arg2);
-            next0 = cons21.Tail;
-            next1 = arg1;
-            next2 = temp27;
-            continue;
-        }
-        if (arg0 is object[] { Length: 2 } tuple28 && tuple28[0] is "CHOICE" && tuple28[1] is Link cons29 && arg1 is Link cons30)
-        {
-            object temp31 = Asn1Services.Call("lists", "keyfind", new object[] { cons30.Head, 3L, tuple28[1] });
-            if (temp31 is object[] { Length: 7 } tuple33 && tuple33[0] is "ComponentType")
+            if (arg0 is object[] { Length: 2 } tuple28 && tuple28[0] is "CHOICE" && tuple28[1] is Link cons29 && arg1 is Link cons30)
             {
-                object temp34 = new Link(temp31, Empty);
-                next0 = temp34;
+                object temp31 = Asn1Services.Call("lists", "keyfind", new object[] { cons30.Head, 3L, tuple28[1] });
+                if (temp31 is object[] { Length: 7 } tuple33 && tuple33[0] is "ComponentType")
+                {
+                    object temp34 = new Link(temp31, Empty);
+                    next0 = temp34;
+                    next1 = arg1;
+                    next2 = arg2;
+                    continue;
+                }
+                if (temp31 is "false")
+                {
+                    object temp35 = new object[] { "undefined_name", cons30.Head };
+
+                    return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp35);
+                }
+                throw Failure("case_clause", temp31);
+            }
+            if (arg0 is object[] { Length: 2 } tuple36 && tuple36[0] is "CHOICE" && tuple36[1] is object[] { Length: 2 } tuple37 && Guard(() =>
+            {
+                object temp38 = Asn1Services.Call("erlang", "is_list", new object[] { tuple37[0] });
+
+                return (Truth(temp38) ? Evaluate(() =>
+                {
+                    return Asn1Services.Call("erlang", "is_list", new object[] { tuple37[1] });
+                }) : "false");
+            }))
+            {
+                object temp39 = Binary("\u002B\u002B", tuple37[0], tuple37[1]);
+                object temp40 = new object[] { "CHOICE", temp39 };
+                next0 = temp40;
                 next1 = arg1;
                 next2 = arg2;
                 continue;
             }
-            if (temp31 is "false")
+            if (arg0 is object[] { Length: 4 } tuple41 && tuple41[0] is "Externaltypereference")
             {
-                object temp35 = new object[] { "undefined_name", cons30.Head };
-                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp35);
-            }
-            throw Failure("case_clause", temp31);
-        }
-        if (arg0 is object[] { Length: 2 } tuple36 && tuple36[0] is "CHOICE" && tuple36[1] is object[] { Length: 2 } tuple37 && Guard(() =>
-        {
-            object temp38 = Asn1Services.Call("erlang", "is_list", new object[] { tuple37[0] });
-            return (Truth(temp38) ? Evaluate(() =>
-            {
-                return Asn1Services.Call("erlang", "is_list", new object[] { tuple37[1] });
-            }) : "false");
-        }))
-        {
-            object temp39 = Binary("\u002B\u002B", tuple37[0], tuple37[1]);
-            object temp40 = new object[] { "CHOICE", temp39 };
-            next0 = temp40;
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple41 && tuple41[0] is "Externaltypereference")
-        {
-            object temp42 = Pass_asn1ct_partial_decode.Run_get_referenced_type_2(tuple41[2], tuple41[3]);
-            if (!(temp42 is object[] { Length: 6 } tuple43 && tuple43[0] is "type"))
-            {
-                throw Failure("badmatch", temp42);
-            }
-            _ = temp42;
-            object temp44 = Pass_asn1ct_partial_decode.Run_get_components_1(tuple43[2]);
-            next0 = temp44;
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is object[] { Length: 6 } tuple45 && tuple45[0] is "type" && arg1 is Link cons46)
-        {
-            object temp47 = cons46.Head;
-            if (temp47 is Link cons49 && ReferenceEquals(cons49.Tail, Empty) && Guard(() =>
-            {
-                object temp50 = Asn1Services.Call("erlang", "is_integer", new object[] { cons49.Head });
-                return (Truth(temp50) ? Evaluate(() =>
+                object temp42 = Pass_asn1ct_partial_decode.Run_get_referenced_type_2(tuple41[2], tuple41[3]);
+                if (!(temp42 is object[] { Length: 6 } tuple43 && tuple43[0] is "type"))
                 {
-                    return Binary("\u003E=", cons49.Head, 1L);
-                }) : "false");
-            }))
-            {
-                object temp51 = Binary("-", cons49.Head, 1L);
-                object temp52 = Asn1Services.Call("lists", "duplicate", new object[] { temp51, "skip" });
-                _ = temp52;
-                object temp53 = Binary("\u002B\u002B", temp52, arg2);
-                _ = temp53;
-                object temp54 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(arg0, "chosen");
-                _ = temp54;
-                object temp55 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp54, temp53);
-                next0 = tuple45[2];
-                next1 = cons46.Tail;
-                next2 = temp55;
+                    throw Failure("badmatch", temp42);
+                }
+                _ = temp42;
+                object temp44 = Pass_asn1ct_partial_decode.Run_get_components_1(tuple43[2]);
+                next0 = temp44;
+                next1 = arg1;
+                next2 = arg2;
                 continue;
             }
+            if (arg0 is object[] { Length: 6 } tuple45 && tuple45[0] is "type" && arg1 is Link cons46)
+            {
+                object temp47 = cons46.Head;
+                if (temp47 is Link cons49 && ReferenceEquals(cons49.Tail, Empty) && Guard(() =>
+                {
+                    object temp50 = Asn1Services.Call("erlang", "is_integer", new object[] { cons49.Head });
+
+                    return (Truth(temp50) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", cons49.Head, 1L);
+                    }) : "false");
+                }))
+                {
+                    object temp51 = Binary("-", cons49.Head, 1L);
+                    object temp52 = Asn1Services.Call("lists", "duplicate", new object[] { temp51, "skip" });
+                    _ = temp52;
+                    object temp53 = Binary("\u002B\u002B", temp52, arg2);
+                    _ = temp53;
+                    object temp54 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(arg0, "chosen");
+                    _ = temp54;
+                    object temp55 = Pass_asn1ct_partial_decode.Run_concat_tags_2(temp54, temp53);
+                    next0 = tuple45[2];
+                    next1 = cons46.Tail;
+                    next2 = temp55;
+                    continue;
+                }
                 object temp56 = new object[] { "bad_selective_decode_element", temp47 };
+
                 return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp56);
-        }
-        if (arg1 is Link cons57 && ReferenceEquals(cons57.Tail, Empty))
-        {
-            object temp58 = new object[] { "undefined_name", cons57.Head };
-            return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp58);
-        }
-        throw NoClause("asn1ct_partial_decode", "selective_decode_command", new object[] { arg0, arg1, arg2 });
+            }
+            if (arg1 is Link cons57 && ReferenceEquals(cons57.Tail, Empty))
+            {
+                object temp58 = new object[] { "undefined_name", cons57.Head };
+
+                return Pass_asn1ct_partial_decode.Run_cfg_error_1(temp58);
+            }
+            throw NoClause("asn1ct_partial_decode", "selective_decode_command", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -828,7 +882,7 @@ internal static partial class Pass_asn1ct_partial_decode
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "type" && ReferenceEquals(tuple2[1], Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (arg0 is object[] { Length: 6 } tuple3 && tuple3[0] is "type" && arg1 is "skip")
         {
@@ -845,6 +899,7 @@ internal static partial class Pass_asn1ct_partial_decode
             object temp8 = Pass_asn1ct_gen_ber_bin_v2.Run_decode_class_1(tuple7[1]);
             object temp9 = Pass_asn1ct_gen_ber_bin_v2.Run_encode_tag_val_3(temp8, tuple7[4], tuple7[2]);
             object temp10 = new object[] { "skip_optional", temp9 };
+
             return new Link(temp10, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple11 && tuple11[0] is "type" && tuple11[1] is Link cons12 && ReferenceEquals(cons12.Tail, Empty))
@@ -858,6 +913,7 @@ internal static partial class Pass_asn1ct_partial_decode
             object temp15 = Pass_asn1ct_gen_ber_bin_v2.Run_decode_class_1(tuple14[1]);
             object temp16 = Pass_asn1ct_gen_ber_bin_v2.Run_encode_tag_val_3(temp15, tuple14[4], tuple14[2]);
             object temp17 = new object[] { arg1, temp16 };
+
             return new Link(temp17, Empty);
         }
         if (arg0 is object[] { Length: 6 } tuple18 && tuple18[0] is "type" && tuple18[1] is Link cons19)
@@ -875,6 +931,7 @@ internal static partial class Pass_asn1ct_partial_decode
             object temp27 = record26;
             object temp28 = Pass_asn1ct_partial_decode.Run_get_tag_command_2(temp27, arg1);
             _ = temp28;
+
             return Binary("\u002B\u002B", temp24, temp28);
         }
         throw NoClause("asn1ct_partial_decode", "get_tag_command", new object[] { arg0, arg1 });
@@ -899,6 +956,7 @@ internal static partial class Pass_asn1ct_partial_decode
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "SEQUENCE" && tuple2[4] is object[] { Length: 2 } tuple3 && Guard(() =>
         {
             object temp4 = Asn1Services.Call("erlang", "is_list", new object[] { tuple3[0] });
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_list", new object[] { tuple3[1] });
@@ -917,6 +975,7 @@ internal static partial class Pass_asn1ct_partial_decode
         if (arg0 is object[] { Length: 5 } tuple6 && tuple6[0] is "SET" && tuple6[4] is object[] { Length: 2 } tuple7 && Guard(() =>
         {
             object temp8 = Asn1Services.Call("erlang", "is_list", new object[] { tuple7[0] });
+
             return (Truth(temp8) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_list", new object[] { tuple7[1] });
@@ -940,7 +999,8 @@ internal static partial class Pass_asn1ct_partial_decode
         {
             return tuple12[1];
         }
-            return arg0;
+
+        return arg0;
     }
 
     // asn1ct_partial_decode:get_referenced_type/2
@@ -974,8 +1034,9 @@ internal static partial class Pass_asn1ct_partial_decode
     // asn1ct_partial_decode:cfg_error/1
     internal static object Run_cfg_error_1(object arg0)
     {
-            object temp2 = new object[] { "structured_error", arg0 };
-            return Asn1Services.Call("erlang", "throw", new object[] { temp2 });
+        object temp2 = new object[] { "structured_error", arg0 };
+
+        return Asn1Services.Call("erlang", "throw", new object[] { temp2 });
     }
 
 }

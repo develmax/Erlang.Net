@@ -88,7 +88,7 @@ internal static class BeamClosedBindingChecks
         await BeamPassProbe.Verify(
             "beam_closed_binding",
             source,
-            "d9ecdee3785be3123200ea97359098ad5f44c5aef583a76556a65d8e48727849"
+            "b56f7ab0705f729b8a00bb2e1e3011e3d00fecc988595208203dd5c3f16951bc"
         );
     }
 

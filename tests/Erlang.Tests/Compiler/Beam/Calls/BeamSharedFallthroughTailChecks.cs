@@ -27,7 +27,7 @@ internal static class BeamSharedFallthroughTailChecks
         await BeamPassProbe.Verify(
             "beam_shared_fallthrough_tail",
             source,
-            "6f3e3c9912e0067020a914230e0758a580d3230fa4e71ee31ed2f45087fbd06a"
+            "7e4e75fd08355d0d03c6bc8d8236beb8dd9738079c3662b1b80f2d2265612bba"
         );
     }
 }

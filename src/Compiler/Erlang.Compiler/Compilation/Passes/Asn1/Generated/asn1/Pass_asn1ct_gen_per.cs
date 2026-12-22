@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_gen_per
 {
     // asn1ct_gen_per:dialyzer_suppressions/1
@@ -53,6 +54,7 @@ internal static partial class Pass_asn1ct_gen_per
             object temp7 = new object[] { "per_common", "to_bitstring", 2L };
             _ = Pass_asn1ct_gen_per.Run_suppress_1(temp7);
             object temp8 = ListOn(Empty, new object[] { Text("    ok."), "nl" });
+
             return Pass_asn1ct_gen.Run_emit_1(temp8);
         }
         throw NoClause("asn1ct_gen_per", "dialyzer_suppressions", new object[] { arg0 });
@@ -81,6 +83,7 @@ internal static partial class Pass_asn1ct_gen_per
                 _ = temp9;
                 object temp10 = new object[] { "call", tuple2[0], tuple2[1], temp9 };
                 object temp11 = ListOn(Empty, new object[] { Text("    _ = "), temp10, "com", "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp11);
             }
             throw Failure("case_clause", temp3);
@@ -109,54 +112,61 @@ internal static partial class Pass_asn1ct_gen_per
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg2 is object[] { Length: 7 } tuple2 && tuple2[0] is "ComponentType")
-        {
-            object temp3 = new Link(tuple2[2], arg1);
-            _ = temp3;
-            next0 = arg0;
-            next1 = temp3;
-            next2 = tuple2[3];
-            continue;
-        }
-        if (Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_record", new object[] { arg2, "type", 6L });
-        }))
-        {
-            object temp4 = Record(arg2, "type", 6)[2];
-            object temp5 = Pass_asn1ct_gen.Run_get_inner_1(temp4);
-            _ = temp5;
-            object temp6 = Record(arg2, "type", 6)[4];
-            object temp7 = Asn1Services.Call("lists", "keysearch", new object[] { "objfun", 1L, temp6 });
-            object result8;
-            if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "value" && tuple9[1] is object[] { Length: 2 } tuple10)
+            if (arg2 is object[] { Length: 7 } tuple2 && tuple2[0] is "ComponentType")
             {
-                result8 = Text(", ObjFun");
+                object temp3 = new Link(tuple2[2], arg1);
+                _ = temp3;
+                next0 = arg0;
+                next1 = temp3;
+                next2 = tuple2[3];
+                continue;
             }
-            else if (temp7 is "false")
+            if (Guard(() =>
             {
-                result8 = Empty;
-            }
-            else
+                return Asn1Services.Call("erlang", "is_record", new object[] { arg2, "type", 6L });
+            }))
             {
-                throw Failure("case_clause", temp7);
-            }
-            object temp11 = result8;
-            _ = temp11;
-            object temp12 = Pass_asn1ct_gen.Run_type_1(temp5);
-            if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "constructed" && tuple14[1] is "bif")
-            {
-                object temp15 = Pass_asn1ct_gen.Run_list2name_1(arg1);
-                object temp16 = Pass_asn1ct_gen_per.Run_enc_func_1(temp15);
-                _ = temp16;
-                object temp17 = new object[] { "asis", temp16 };
-                object temp18 = ListOn(Empty, new object[] { temp17, Text("(Val"), temp11, Text(") -\u003E"), "nl" });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp18);
-                return Pass_asn1ct_gen.Run_gen_encode_constructed_4(arg0, arg1, temp5, arg2);
-            }
+                object temp4 = Record(arg2, "type", 6)[2];
+                object temp5 = Pass_asn1ct_gen.Run_get_inner_1(temp4);
+                _ = temp5;
+                object temp6 = Record(arg2, "type", 6)[4];
+                object temp7 = Asn1Services.Call("lists", "keysearch", new object[] { "objfun", 1L, temp6 });
+                object result8;
+                if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "value" && tuple9[1] is object[] { Length: 2 } tuple10)
+                {
+                    result8 = Text(", ObjFun");
+                }
+                else if (temp7 is "false")
+                {
+                    result8 = Empty;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp7);
+                }
+                object temp11 = result8;
+                _ = temp11;
+                object temp12 = Pass_asn1ct_gen.Run_type_1(temp5);
+                if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "constructed" && tuple14[1] is "bif")
+                {
+                    object temp15 = Pass_asn1ct_gen.Run_list2name_1(arg1);
+                    object temp16 = Pass_asn1ct_gen_per.Run_enc_func_1(temp15);
+                    _ = temp16;
+                    object temp17 = new object[] { "asis", temp16 };
+                    object temp18 = ListOn(Empty, new object[] { temp17, Text("(Val"), temp11, Text(") -\u003E"), "nl" });
+                    _ = Pass_asn1ct_gen.Run_emit_1(temp18);
+
+                    return Pass_asn1ct_gen.Run_gen_encode_constructed_4(
+                        arg0,
+                        arg1,
+                        temp5,
+                        arg2
+                    );
+                }
+
                 return "true";
-        }
-        throw NoClause("asn1ct_gen_per", "gen_encode", new object[] { arg0, arg1, arg2 });
+            }
+            throw NoClause("asn1ct_gen_per", "gen_encode", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -189,6 +199,7 @@ internal static partial class Pass_asn1ct_gen_per
             {
                 _ = Pass_asn1ct_gen_per.Run_gen_encode_prim_2(arg0, temp5);
                 object temp15 = ListOn(Empty, new object[] { Text("."), "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp15);
             }
             if (temp12 is "ASN1_OPEN_TYPE")
@@ -199,17 +210,24 @@ internal static partial class Pass_asn1ct_gen_per
                 object temp18 = record17;
                 _ = Pass_asn1ct_gen_per.Run_gen_encode_prim_2(arg0, temp18);
                 object temp19 = ListOn(Empty, new object[] { Text("."), "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp19);
             }
             if (temp12 is object[] { Length: 2 } tuple20 && tuple20[0] is "constructed" && tuple20[1] is "bif")
             {
-                return Pass_asn1ct_gen.Run_gen_encode_constructed_4(arg0, temp4, temp7, arg1);
+                return Pass_asn1ct_gen.Run_gen_encode_constructed_4(
+                    arg0,
+                    temp4,
+                    temp7,
+                    arg1
+                );
             }
             if (temp12 is object[] { Length: 4 } tuple21 && tuple21[0] is "Externaltypereference" && Same(tuple21[2], temp2))
             {
                 object temp22 = Pass_asn1ct_gen_per.Run_enc_func_1(tuple21[3]);
                 object temp23 = new object[] { "asis", temp22 };
                 object temp24 = ListOn(Empty, new object[] { temp23, Text("(Val)."), "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp24);
             }
             if (temp12 is object[] { Length: 4 } tuple25 && tuple25[0] is "Externaltypereference")
@@ -218,6 +236,7 @@ internal static partial class Pass_asn1ct_gen_per
                 object temp27 = Pass_asn1ct_gen_per.Run_enc_func_1(tuple25[3]);
                 object temp28 = new object[] { "asis", temp27 };
                 object temp29 = ListOn(Empty, new object[] { temp26, Text(":"), temp28, Text("(Val)."), "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp29);
             }
             throw Failure("case_clause", temp12);
@@ -228,12 +247,13 @@ internal static partial class Pass_asn1ct_gen_per
     // asn1ct_gen_per:gen_encode_prim/2
     internal static object Run_gen_encode_prim_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_name.Run_curr_1("val");
-            object temp3 = Pass_asn1ct_gen.Run_mk_var_1(temp2);
-            object temp4 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp3 });
-            object temp5 = new object[] { "var", temp4 };
-            _ = temp5;
-            return Pass_asn1ct_gen_per.Run_gen_encode_prim_3(arg0, arg1, temp5);
+        object temp2 = Pass_asn1ct_name.Run_curr_1("val");
+        object temp3 = Pass_asn1ct_gen.Run_mk_var_1(temp2);
+        object temp4 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp3 });
+        object temp5 = new object[] { "var", temp4 };
+        _ = temp5;
+
+        return Pass_asn1ct_gen_per.Run_gen_encode_prim_3(arg0, arg1, temp5);
     }
 
     // asn1ct_gen_per:gen_encode_prim/3
@@ -243,6 +263,7 @@ internal static partial class Pass_asn1ct_gen_per
         {
             object temp4 = Pass_asn1ct_gen_per.Run_gen_encode_prim_imm_3(arg2, arg1, tuple2[4]);
             _ = temp4;
+
             return Pass_asn1ct_imm.Run_enc_cg_2(temp4, tuple2[4]);
         }
         throw NoClause("asn1ct_gen_per", "gen_encode_prim", new object[] { arg0, arg1, arg2 });
@@ -272,12 +293,19 @@ internal static partial class Pass_asn1ct_gen_per
                 }
                 object temp7 = result6;
                 _ = temp7;
-                return Pass_asn1ct_imm.Run_per_enc_k_m_string_4(arg0, temp7, tuple2[3], arg2);
+
+                return Pass_asn1ct_imm.Run_per_enc_k_m_string_4(
+                    arg0,
+                    temp7,
+                    tuple2[3],
+                    arg2
+                );
             }
             if (temp3 is "restricted_string")
             {
                 object temp8 = new object[] { "erlang", "iolist_to_binary" };
                 _ = temp8;
+
                 return Pass_asn1ct_imm.Run_per_enc_restricted_string_3(arg0, temp8, arg2);
             }
             if (temp3 is object[] { Length: 2 } tuple9 && tuple9[0] is "ENUMERATED")
@@ -290,12 +318,18 @@ internal static partial class Pass_asn1ct_gen_per
             }
             if (temp3 is object[] { Length: 2 } tuple10 && tuple10[0] is "INTEGER")
             {
-                return Pass_asn1ct_imm.Run_per_enc_integer_4(arg0, tuple10[1], tuple2[3], arg2);
+                return Pass_asn1ct_imm.Run_per_enc_integer_4(
+                    arg0,
+                    tuple10[1],
+                    tuple2[3],
+                    arg2
+                );
             }
             if (temp3 is "REAL")
             {
                 object temp11 = new object[] { "real_common", "encode_real" };
                 _ = temp11;
+
                 return Pass_asn1ct_imm.Run_per_enc_restricted_string_3(arg0, temp11, arg2);
             }
             if (temp3 is object[] { Length: 2 } tuple12 && tuple12[0] is "BIT STRING")
@@ -303,11 +337,21 @@ internal static partial class Pass_asn1ct_gen_per
                 object temp13 = Pass_asn1ct.Run_use_legacy_types_0();
                 if (temp13 is "false")
                 {
-                    return Pass_asn1ct_imm.Run_per_enc_bit_string_4(arg0, tuple12[1], tuple2[3], arg2);
+                    return Pass_asn1ct_imm.Run_per_enc_bit_string_4(
+                        arg0,
+                        tuple12[1],
+                        tuple2[3],
+                        arg2
+                    );
                 }
                 if (temp13 is "true")
                 {
-                    return Pass_asn1ct_imm.Run_per_enc_legacy_bit_string_4(arg0, tuple12[1], tuple2[3], arg2);
+                    return Pass_asn1ct_imm.Run_per_enc_legacy_bit_string_4(
+                        arg0,
+                        tuple12[1],
+                        tuple2[3],
+                        arg2
+                    );
                 }
                 throw Failure("case_clause", temp13);
             }
@@ -319,12 +363,14 @@ internal static partial class Pass_asn1ct_gen_per
             {
                 object temp15 = new object[] { "per_common", "encode_oid" };
                 _ = temp15;
+
                 return Pass_asn1ct_imm.Run_per_enc_restricted_string_3(arg0, temp15, arg2);
             }
             if (temp3 is "RELATIVE-OID")
             {
                 object temp16 = new object[] { "per_common", "encode_relative_oid" };
                 _ = temp16;
+
                 return Pass_asn1ct_imm.Run_per_enc_restricted_string_3(arg0, temp16, arg2);
             }
             if (temp3 is "BOOLEAN")
@@ -351,12 +397,13 @@ internal static partial class Pass_asn1ct_gen_per
                 {
                     object temp23 = Pass_asn1ct_gen_per.Run_enc_func_1(tuple22[3]);
                     _ = temp23;
-                    object temp24 = ListOn(Empty, new object[] {  });
+                    object temp24 = ListOn(Empty, new object[] { });
                     object temp25 = new object[] { "local", temp23, temp24 };
                     object temp26 = new Link(arg0, Empty);
                     object temp27 = new object[] { "apply", temp25, temp26 };
                     object temp28 = new Link(temp27, Empty);
                     _ = temp28;
+
                     return Pass_asn1ct_imm.Run_per_enc_open_type_2(temp28, arg2);
                 }
                 if (ReferenceEquals(temp19, Empty))
@@ -365,6 +412,7 @@ internal static partial class Pass_asn1ct_gen_per
                     object temp30 = new object[] { "call", "erlang", "iolist_to_binary", temp29 };
                     object temp31 = new Link(temp30, Empty);
                     _ = temp31;
+
                     return Pass_asn1ct_imm.Run_per_enc_open_type_2(temp31, arg2);
                 }
                 throw Failure("case_clause", temp19);
@@ -377,84 +425,87 @@ internal static partial class Pass_asn1ct_gen_per
     // asn1ct_gen_per:dec_func/1
     internal static object Run_dec_func_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("dec_"), arg0 });
-            object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
-            return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
+        object temp2 = ListOn(Empty, new object[] { Text("dec_"), arg0 });
+        object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
+
+        return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
     }
 
     // asn1ct_gen_per:enc_func/1
     internal static object Run_enc_func_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("enc_"), arg0 });
-            object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
-            return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
+        object temp2 = ListOn(Empty, new object[] { Text("enc_"), arg0 });
+        object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
+
+        return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
     }
 
     // asn1ct_gen_per:simplify_type/1
     internal static object Run_simplify_type_1(object arg0)
     {
-            object temp2 = arg0;
-            if (temp2 is "BMPString")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "IA5String")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "NumericString")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "PrintableString")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "VisibleString")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "UniversalString")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "GeneralizedTime")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "UTCTime")
-            {
-                return "k_m_string";
-            }
-            if (temp2 is "TeletexString")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "T61String")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "VideotexString")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "GraphicString")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "GeneralString")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "UTF8String")
-            {
-                return "restricted_string";
-            }
-            if (temp2 is "ObjectDescriptor")
-            {
-                return "restricted_string";
-            }
-                return temp2;
+        object temp2 = arg0;
+        if (temp2 is "BMPString")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "IA5String")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "NumericString")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "PrintableString")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "VisibleString")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "UniversalString")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "GeneralizedTime")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "UTCTime")
+        {
+            return "k_m_string";
+        }
+        if (temp2 is "TeletexString")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "T61String")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "VideotexString")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "GraphicString")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "GeneralString")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "UTF8String")
+        {
+            return "restricted_string";
+        }
+        if (temp2 is "ObjectDescriptor")
+        {
+            return "restricted_string";
+        }
+
+        return temp2;
     }
 
     // asn1ct_gen_per:gen_obj_code/3
@@ -470,7 +521,7 @@ internal static partial class Pass_asn1ct_gen_per
     // asn1ct_gen_per:gen_objectset_code/2
     internal static object Run_gen_objectset_code_2(object arg0, object arg1)
     {
-            return "ok";
+        return "ok";
     }
 
     // asn1ct_gen_per:gen_decode/2
@@ -484,6 +535,7 @@ internal static partial class Pass_asn1ct_gen_per
             object temp5 = new object[] { "asis", temp4 };
             object temp6 = ListOn(Empty, new object[] { "nl", "nl", temp5, Text("(Bytes) -\u003E"), "nl" });
             _ = Pass_asn1ct_gen.Run_emit_1(temp6);
+
             return Pass_asn1ct_gen_per.Run_gen_decode_user_2(arg0, arg1);
         }
         throw NoClause("asn1ct_gen_per", "gen_decode", new object[] { arg0, arg1 });
@@ -497,48 +549,55 @@ internal static partial class Pass_asn1ct_gen_per
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg2 is object[] { Length: 7 } tuple2 && tuple2[0] is "ComponentType")
-        {
-            object temp3 = new Link(tuple2[2], arg1);
-            _ = temp3;
-            next0 = arg0;
-            next1 = temp3;
-            next2 = tuple2[3];
-            continue;
-        }
-        if (Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_record", new object[] { arg2, "type", 6L });
-        }))
-        {
-            object temp4 = Record(arg2, "type", 6)[2];
-            object temp5 = Pass_asn1ct_gen.Run_get_inner_1(temp4);
-            _ = temp5;
-            object temp6 = Pass_asn1ct_gen.Run_type_1(temp5);
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "constructed" && tuple8[1] is "bif")
+            if (arg2 is object[] { Length: 7 } tuple2 && tuple2[0] is "ComponentType")
             {
-                object temp9 = Record(arg2, "type", 6)[4];
-                object result10;
-                if (temp9 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "objfun")
-                {
-                    result10 = Text(", ObjFun");
-                }
-                else
-                {
-                    result10 = Empty;
-                }
-                object temp13 = result10;
-                _ = temp13;
-                object temp14 = Pass_asn1ct_gen.Run_list2name_1(arg1);
-                object temp15 = Pass_asn1ct_gen_per.Run_dec_func_1(temp14);
-                object temp16 = new object[] { "asis", temp15 };
-                object temp17 = ListOn(Empty, new object[] { "nl", temp16, Text("(Bytes"), temp13, Text(") -\u003E"), "nl" });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp17);
-                return Pass_asn1ct_gen.Run_gen_decode_constructed_4(arg0, arg1, temp5, arg2);
+                object temp3 = new Link(tuple2[2], arg1);
+                _ = temp3;
+                next0 = arg0;
+                next1 = temp3;
+                next2 = tuple2[3];
+                continue;
             }
+            if (Guard(() =>
+            {
+                return Asn1Services.Call("erlang", "is_record", new object[] { arg2, "type", 6L });
+            }))
+            {
+                object temp4 = Record(arg2, "type", 6)[2];
+                object temp5 = Pass_asn1ct_gen.Run_get_inner_1(temp4);
+                _ = temp5;
+                object temp6 = Pass_asn1ct_gen.Run_type_1(temp5);
+                if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "constructed" && tuple8[1] is "bif")
+                {
+                    object temp9 = Record(arg2, "type", 6)[4];
+                    object result10;
+                    if (temp9 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "objfun")
+                    {
+                        result10 = Text(", ObjFun");
+                    }
+                    else
+                    {
+                        result10 = Empty;
+                    }
+                    object temp13 = result10;
+                    _ = temp13;
+                    object temp14 = Pass_asn1ct_gen.Run_list2name_1(arg1);
+                    object temp15 = Pass_asn1ct_gen_per.Run_dec_func_1(temp14);
+                    object temp16 = new object[] { "asis", temp15 };
+                    object temp17 = ListOn(Empty, new object[] { "nl", temp16, Text("(Bytes"), temp13, Text(") -\u003E"), "nl" });
+                    _ = Pass_asn1ct_gen.Run_emit_1(temp17);
+
+                    return Pass_asn1ct_gen.Run_gen_decode_constructed_4(
+                        arg0,
+                        arg1,
+                        temp5,
+                        arg2
+                    );
+                }
+
                 return "true";
-        }
-        throw NoClause("asn1ct_gen_per", "gen_decode", new object[] { arg0, arg1, arg2 });
+            }
+            throw NoClause("asn1ct_gen_per", "gen_decode", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -563,6 +622,7 @@ internal static partial class Pass_asn1ct_gen_per
             {
                 _ = Pass_asn1ct_gen_per.Run_gen_dec_prim_3(arg0, temp4, Text("Bytes"));
                 object temp10 = ListOn(Empty, new object[] { Text("."), "nl", "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp10);
             }
             if (temp7 is "ASN1_OPEN_TYPE")
@@ -573,16 +633,23 @@ internal static partial class Pass_asn1ct_gen_per
                 object temp13 = record12;
                 _ = Pass_asn1ct_gen_per.Run_gen_dec_prim_3(arg0, temp13, Text("Bytes"));
                 object temp14 = ListOn(Empty, new object[] { Text("."), "nl", "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp14);
             }
             if (temp7 is object[] { Length: 2 } tuple15 && tuple15[0] is "constructed" && tuple15[1] is "bif")
             {
-                return Pass_asn1ct_gen.Run_gen_decode_constructed_4(arg0, temp3, temp6, arg1);
+                return Pass_asn1ct_gen.Run_gen_decode_constructed_4(
+                    arg0,
+                    temp3,
+                    temp6,
+                    arg1
+                );
             }
             if (temp7 is object[] { Length: 4 } tuple16 && tuple16[0] is "Externaltypereference")
             {
                 _ = Pass_asn1ct_gen_per.Run_gen_dec_external_2(temp7, Text("Bytes"));
                 object temp17 = ListOn(Empty, new object[] { Text("."), "nl", "nl" });
+
                 return Pass_asn1ct_gen.Run_emit_1(temp17);
             }
             throw Failure("case_clause", temp7);
@@ -593,30 +660,31 @@ internal static partial class Pass_asn1ct_gen_per
     // asn1ct_gen_per:gen_dec_external/2
     internal static object Run_gen_dec_external_2(object arg0, object arg1)
     {
-            object temp2 = Asn1Services.Call("erlang", "get", new object[] { "currmod" });
-            _ = temp2;
-            object temp3 = arg0;
-            if (!(temp3 is object[] { Length: 4 } tuple4 && tuple4[0] is "Externaltypereference"))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = temp2;
-            object result6;
-            if (Same(temp5, tuple4[2]))
-            {
-                result6 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                object temp7 = new object[] { "asis", tuple4[2] };
-                result6 = ListOn(Empty, new object[] { temp7, Text(":") });
-            }
-            object temp8 = result6;
-            object temp9 = Pass_asn1ct_gen_per.Run_dec_func_1(tuple4[3]);
-            object temp10 = new object[] { "asis", temp9 };
-            object temp11 = ListOn(Empty, new object[] { temp8, temp10, Text("("), arg1, Text(")") });
-            return Pass_asn1ct_gen.Run_emit_1(temp11);
+        object temp2 = Asn1Services.Call("erlang", "get", new object[] { "currmod" });
+        _ = temp2;
+        object temp3 = arg0;
+        if (!(temp3 is object[] { Length: 4 } tuple4 && tuple4[0] is "Externaltypereference"))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = temp2;
+        object result6;
+        if (Same(temp5, tuple4[2]))
+        {
+            result6 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            object temp7 = new object[] { "asis", tuple4[2] };
+            result6 = ListOn(Empty, new object[] { temp7, Text(":") });
+        }
+        object temp8 = result6;
+        object temp9 = Pass_asn1ct_gen_per.Run_dec_func_1(tuple4[3]);
+        object temp10 = new object[] { "asis", temp9 };
+        object temp11 = ListOn(Empty, new object[] { temp8, temp10, Text("("), arg1, Text(")") });
+
+        return Pass_asn1ct_gen.Run_emit_1(temp11);
     }
 
     // asn1ct_gen_per:gen_dec_imm/2
@@ -662,27 +730,32 @@ internal static partial class Pass_asn1ct_gen_per
             }
             if (temp5 is Link cons9)
             {
-                object temp21 = new Closure(2, args10 =>
+                object temp21 = new Closure(
+                    2,
+                    args10 =>
                 {
                     object result12;
                     object merged_V_17;
                     object merged_Buf_18;
                     object merged_As_19;
                     object merged_Call_20;
-                        object temp13 = new object[] { "asis", tuple2[1] };
-                        object temp14 = ListOn(Empty, new object[] { args10[0], temp13 });
-                        _ = temp14;
-                        object temp15 = new object[] { "call", "per_common", "decode_named_bit_string", temp14 };
-                        _ = temp15;
-                        object temp16 = ListOn(Empty, new object[] { Text("{"), temp15, "com", args10[1], Text("}") });
-                        result12 = Pass_asn1ct_gen.Run_emit_1(temp16);
+                    object temp13 = new object[] { "asis", tuple2[1] };
+                    object temp14 = ListOn(Empty, new object[] { args10[0], temp13 });
+                    _ = temp14;
+                    object temp15 = new object[] { "call", "per_common", "decode_named_bit_string", temp14 };
+                    _ = temp15;
+                    object temp16 = ListOn(Empty, new object[] { Text("{"), temp15, "com", args10[1], Text("}") });
+                    result12 = Pass_asn1ct_gen.Run_emit_1(temp16);
                     merged_V_17 = args10[0];
                     merged_Buf_18 = args10[1];
                     merged_As_19 = temp14;
                     merged_Call_20 = temp15;
+
                     return result12;
-                });
+                }
+                );
                 _ = temp21;
+
                 return new object[] { "call", temp21, temp4 };
             }
             throw Failure("case_clause", temp5);
@@ -753,6 +826,7 @@ internal static partial class Pass_asn1ct_gen_per
             if (temp28 is "false")
             {
                 object temp30 = new object[] { "binary", "copy" };
+
                 return new object[] { "convert", temp30, temp27 };
             }
             if (temp28 is "true")
@@ -787,40 +861,50 @@ internal static partial class Pass_asn1ct_gen_per
         }
         if (arg0 is "OBJECT IDENTIFIER")
         {
-            object temp39 = new Closure(2, args31 =>
+            object temp39 = new Closure(
+                2,
+                args31 =>
             {
                 object result33;
                 object merged_V_37;
                 object merged_Buf_38;
-                    object temp34 = new Link(args31[0], Empty);
-                    object temp35 = new object[] { "call", "per_common", "decode_oid", temp34 };
-                    object temp36 = ListOn(Empty, new object[] { Text("{"), temp35, "com", args31[1], Text("}") });
-                    result33 = Pass_asn1ct_gen.Run_emit_1(temp36);
+                object temp34 = new Link(args31[0], Empty);
+                object temp35 = new object[] { "call", "per_common", "decode_oid", temp34 };
+                object temp36 = ListOn(Empty, new object[] { Text("{"), temp35, "com", args31[1], Text("}") });
+                result33 = Pass_asn1ct_gen.Run_emit_1(temp36);
                 merged_V_37 = args31[0];
                 merged_Buf_38 = args31[1];
+
                 return result33;
-            });
+            }
+            );
             _ = temp39;
             object temp40 = Pass_asn1ct_gen_per.Run_gen_dec_restricted_string_1(arg2);
+
             return new object[] { "call", temp39, temp40 };
         }
         if (arg0 is "RELATIVE-OID")
         {
-            object temp49 = new Closure(2, args41 =>
+            object temp49 = new Closure(
+                2,
+                args41 =>
             {
                 object result43;
                 object merged_V_47;
                 object merged_Buf_48;
-                    object temp44 = new Link(args41[0], Empty);
-                    object temp45 = new object[] { "call", "per_common", "decode_relative_oid", temp44 };
-                    object temp46 = ListOn(Empty, new object[] { Text("{"), temp45, "com", args41[1], Text("}") });
-                    result43 = Pass_asn1ct_gen.Run_emit_1(temp46);
+                object temp44 = new Link(args41[0], Empty);
+                object temp45 = new object[] { "call", "per_common", "decode_relative_oid", temp44 };
+                object temp46 = ListOn(Empty, new object[] { Text("{"), temp45, "com", args41[1], Text("}") });
+                result43 = Pass_asn1ct_gen.Run_emit_1(temp46);
                 merged_V_47 = args41[0];
                 merged_Buf_48 = args41[1];
+
                 return result43;
-            });
+            }
+            );
             _ = temp49;
             object temp50 = Pass_asn1ct_gen_per.Run_gen_dec_restricted_string_1(arg2);
+
             return new object[] { "call", temp49, temp50 };
         }
         if (arg0 is "UTF8String")
@@ -837,68 +921,81 @@ internal static partial class Pass_asn1ct_gen_per
     // asn1ct_gen_per:gen_dec_bit_string/2
     internal static object Run_gen_dec_bit_string_2(object arg0, object arg1)
     {
-            object temp10 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_V_8;
-                object merged_Buf_9;
-                    object temp5 = new Link(args2[0], Empty);
-                    object temp6 = new object[] { "call", "per_common", arg0, temp5 };
-                    object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
-                    result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
-                merged_V_8 = args2[0];
-                merged_Buf_9 = args2[1];
-                return result4;
-            });
-            _ = temp10;
-            return new object[] { "call", temp10, arg1 };
+        object temp10 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_V_8;
+            object merged_Buf_9;
+            object temp5 = new Link(args2[0], Empty);
+            object temp6 = new object[] { "call", "per_common", arg0, temp5 };
+            object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
+            result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
+            merged_V_8 = args2[0];
+            merged_Buf_9 = args2[1];
+
+            return result4;
+        }
+        );
+        _ = temp10;
+
+        return new object[] { "call", temp10, arg1 };
     }
 
     // asn1ct_gen_per:gen_dec_copy_bitstring/1
     internal static object Run_gen_dec_copy_bitstring_1(object arg0)
     {
-            object temp8 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_V_6;
-                object merged_Buf_7;
-                    object temp5 = ListOn(Empty, new object[] { Text("{list_to_bitstring(["), args2[0], Text("]),"), args2[1], Text("}") });
-                    result4 = Pass_asn1ct_gen.Run_emit_1(temp5);
-                merged_V_6 = args2[0];
-                merged_Buf_7 = args2[1];
-                return result4;
-            });
-            _ = temp8;
-            return new object[] { "call", temp8, arg0 };
+        object temp8 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_V_6;
+            object merged_Buf_7;
+            object temp5 = ListOn(Empty, new object[] { Text("{list_to_bitstring(["), args2[0], Text("]),"), args2[1], Text("}") });
+            result4 = Pass_asn1ct_gen.Run_emit_1(temp5);
+            merged_V_6 = args2[0];
+            merged_Buf_7 = args2[1];
+
+            return result4;
+        }
+        );
+        _ = temp8;
+
+        return new object[] { "call", temp8, arg0 };
     }
 
     // asn1ct_gen_per:gen_dec_k_m_string/3
     internal static object Run_gen_dec_k_m_string_3(object arg0, object arg1, object arg2)
     {
-            return Pass_asn1ct_imm.Run_per_dec_k_m_string_3(arg0, arg1, arg2);
+        return Pass_asn1ct_imm.Run_per_dec_k_m_string_3(arg0, arg1, arg2);
     }
 
     // asn1ct_gen_per:gen_dec_restricted_string/1
     internal static object Run_gen_dec_restricted_string_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_imm.Run_per_dec_restricted_string_1(arg0);
-            _ = temp2;
-            return new object[] { "convert", "binary_to_list", temp2 };
+        object temp2 = Pass_asn1ct_imm.Run_per_dec_restricted_string_1(arg0);
+        _ = temp2;
+
+        return new object[] { "convert", "binary_to_list", temp2 };
     }
 
     // asn1ct_gen_per:gen_dec_prim/3
     internal static object Run_gen_dec_prim_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_gen_per.Run_gen_dec_imm_2(arg0, arg1);
-            _ = temp2;
-            return Pass_asn1ct_imm.Run_dec_code_gen_2(temp2, arg2);
+        object temp2 = Pass_asn1ct_gen_per.Run_gen_dec_imm_2(arg0, arg1);
+        _ = temp2;
+
+        return Pass_asn1ct_imm.Run_dec_code_gen_2(temp2, arg2);
     }
 
     // asn1ct_gen_per:extaddgroup2sequence/1
     internal static object Run_extaddgroup2sequence_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_gen_per.Run_extaddgroup2sequence_3(arg0, 0L, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_gen_per.Run_extaddgroup2sequence_3(arg0, 0L, temp2);
     }
 
     // asn1ct_gen_per:extaddgroup2sequence/3
@@ -909,64 +1006,68 @@ internal static partial class Pass_asn1ct_gen_per
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "ExtensionAdditionGroup")
-        {
-            object temp4 = tuple3[1];
-            object result5;
-            if (temp4 is "undefined")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "ExtensionAdditionGroup")
             {
-                result5 = 1L;
-            }
-            else
-            {
-                result5 = tuple3[1];
-            }
-            object temp6 = result5;
-            _ = temp6;
-            object temp11 = new Closure(1, args7 =>
-            {
-                object result9;
-                object merged_Elem_10;
+                object temp4 = tuple3[1];
+                object result5;
+                if (temp4 is "undefined")
+                {
+                    result5 = 1L;
+                }
+                else
+                {
+                    result5 = tuple3[1];
+                }
+                object temp6 = result5;
+                _ = temp6;
+                object temp11 = new Closure(
+                    1,
+                    args7 =>
+                {
+                    object result9;
+                    object merged_Elem_10;
                     result9 = Asn1Services.Call("erlang", "is_record", new object[] { args7[0], "ComponentType", 7L });
-                merged_Elem_10 = args7[0];
-                return result9;
-            });
-            object temp12 = Asn1Services.Call("lists", "splitwith", new object[] { temp11, cons2.Tail });
-            if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[1] is Link cons14 && cons14.Head is "ExtensionAdditionGroupEnd"))
-            {
-                throw Failure("badmatch", temp12);
+                    merged_Elem_10 = args7[0];
+
+                    return result9;
+                }
+                );
+                object temp12 = Asn1Services.Call("lists", "splitwith", new object[] { temp11, cons2.Tail });
+                if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[1] is Link cons14 && cons14.Head is "ExtensionAdditionGroupEnd"))
+                {
+                    throw Failure("badmatch", temp12);
+                }
+                _ = temp12;
+                object temp15 = Binary("\u002B", arg1, 1L);
+                object temp16 = Binary("\u002B", arg1, 1L);
+                object temp17 = Asn1Services.Call("erlang", "integer_to_list", new object[] { temp16 });
+                object temp18 = Binary("\u002B\u002B", Text("ExtAddGroup"), temp17);
+                object temp19 = Asn1Services.Call("erlang", "list_to_atom", new object[] { temp18 });
+                object temp20 = ListOn(Empty, new object[] { });
+                object temp21 = new object[] { "SEQUENCE", "false", "false", temp6, tuple13[0] };
+                object temp22 = ListOn(Empty, new object[] { });
+                object temp23 = ListOn(Empty, new object[] { });
+                object temp24 = new object[] { "type", temp20, temp21, temp22, temp23, "no" };
+                object temp25 = new object[] { "ComponentType", "undefined", temp19, temp24, "OPTIONAL", "undefined", "undefined" };
+                object temp26 = new Link(temp25, arg2);
+                next0 = cons14.Tail;
+                next1 = temp15;
+                next2 = temp26;
+                continue;
             }
-            _ = temp12;
-            object temp15 = Binary("\u002B", arg1, 1L);
-            object temp16 = Binary("\u002B", arg1, 1L);
-            object temp17 = Asn1Services.Call("erlang", "integer_to_list", new object[] { temp16 });
-            object temp18 = Binary("\u002B\u002B", Text("ExtAddGroup"), temp17);
-            object temp19 = Asn1Services.Call("erlang", "list_to_atom", new object[] { temp18 });
-            object temp20 = ListOn(Empty, new object[] {  });
-            object temp21 = new object[] { "SEQUENCE", "false", "false", temp6, tuple13[0] };
-            object temp22 = ListOn(Empty, new object[] {  });
-            object temp23 = ListOn(Empty, new object[] {  });
-            object temp24 = new object[] { "type", temp20, temp21, temp22, temp23, "no" };
-            object temp25 = new object[] { "ComponentType", "undefined", temp19, temp24, "OPTIONAL", "undefined", "undefined" };
-            object temp26 = new Link(temp25, arg2);
-            next0 = cons14.Tail;
-            next1 = temp15;
-            next2 = temp26;
-            continue;
-        }
-        if (arg0 is Link cons27)
-        {
-            object temp28 = new Link(cons27.Head, arg2);
-            next0 = cons27.Tail;
-            next1 = arg1;
-            next2 = temp28;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
-        }
-        throw NoClause("asn1ct_gen_per", "extaddgroup2sequence", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons27)
+            {
+                object temp28 = new Link(cons27.Head, arg2);
+                next0 = cons27.Tail;
+                next1 = arg1;
+                next2 = temp28;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Asn1Services.Call("lists", "reverse", new object[] { arg2 });
+            }
+            throw NoClause("asn1ct_gen_per", "extaddgroup2sequence", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -981,31 +1082,40 @@ internal static partial class Pass_asn1ct_gen_per
         {
             return Pass_asn1ct_gen_per.Run_imm_dec_open_type_1_2(tuple6[3], arg1);
         }
-            return Pass_asn1ct_imm.Run_per_dec_open_type_1(arg1);
+
+        return Pass_asn1ct_imm.Run_per_dec_open_type_1(arg1);
     }
 
     // asn1ct_gen_per:imm_dec_open_type_1/2
     internal static object Run_imm_dec_open_type_1_2(object arg0, object arg1)
     {
-            object temp12 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_OpenType_10;
-                object merged_Buf_11;
-                    _ = Pass_asn1ct_name.Run_new_1("tmpval");
-                    object temp5 = new object[] { "curr", "tmpval" };
-                    object temp6 = Pass_asn1ct_gen_per.Run_dec_func_1(arg0);
-                    object temp7 = new object[] { "asis", temp6 };
-                    object temp8 = new object[] { "curr", "tmpval" };
-                    object temp9 = ListOn(Empty, new object[] { Text("begin"), "nl", Text("{"), temp5, Text(",_} = "), temp7, Text("("), args2[0], Text("),"), "nl", Text("{"), temp8, "com", args2[1], Text("}"), "nl", Text("end") });
-                    result4 = Pass_asn1ct_gen.Run_emit_1(temp9);
-                merged_OpenType_10 = args2[0];
-                merged_Buf_11 = args2[1];
-                return result4;
-            });
-            _ = temp12;
-            object temp13 = Pass_asn1ct_imm.Run_per_dec_open_type_1(arg1);
-            return new object[] { "call", temp12, temp13 };
+        object temp12 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_OpenType_10;
+            object merged_Buf_11;
+            _ = Pass_asn1ct_name.Run_new_1("tmpval");
+            object temp5 = new object[] { "curr", "tmpval" };
+            object temp6 = Pass_asn1ct_gen_per.Run_dec_func_1(arg0);
+            object temp7 = new object[] { "asis", temp6 };
+            object temp8 = new object[] { "curr", "tmpval" };
+            object temp9 = ListOn(
+                Empty,
+                new object[] { Text("begin"), "nl", Text("{"), temp5, Text(",_} = "), temp7, Text("("), args2[0], Text("),"), "nl", Text("{"), temp8, "com", args2[1], Text("}"), "nl", Text("end") }
+            );
+            result4 = Pass_asn1ct_gen.Run_emit_1(temp9);
+            merged_OpenType_10 = args2[0];
+            merged_Buf_11 = args2[1];
+
+            return result4;
+        }
+        );
+        _ = temp12;
+        object temp13 = Pass_asn1ct_imm.Run_per_dec_open_type_1(arg1);
+
+        return new object[] { "call", temp12, temp13 };
     }
 
 }

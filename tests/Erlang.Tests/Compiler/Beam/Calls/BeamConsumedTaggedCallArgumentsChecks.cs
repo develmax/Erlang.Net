@@ -26,7 +26,7 @@ internal static class BeamConsumedTaggedCallArgumentsChecks
         await BeamPassProbe.Verify(
             "beam_consumed_tagged_call_arguments",
             source,
-            "f2183bb45bc56d42785ace8f66b8ed136d57c571099f0c107e34768af53d200e"
+            "cf3d620257f2b146563d4336f17142d33de0e22487e765bc11223e3e11624174"
         );
     }
 }

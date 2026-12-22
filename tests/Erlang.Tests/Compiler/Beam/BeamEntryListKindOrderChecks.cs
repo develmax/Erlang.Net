@@ -43,7 +43,7 @@ internal static class BeamEntryListKindOrderChecks
         await BeamPassProbe.Verify(
             "beam_entry_list_kind_order",
             source,
-            "43e23de5932d394dac7ed75aee2a88718856b299378f836f2751c46a43f7c919"
+            "a78286866db6cef3f8bccb5dfcc65d56bb3e2e97dfb578ddb40cf978fabc0f95"
         );
 
         await CheckExecution();

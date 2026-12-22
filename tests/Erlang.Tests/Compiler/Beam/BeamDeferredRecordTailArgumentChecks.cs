@@ -25,7 +25,7 @@ internal static class BeamDeferredRecordTailArgumentChecks
         await BeamPassProbe.Verify(
             "beam_deferred_record_tail_argument",
             source,
-            "28936304d911a39e9195581f140336e2112b8b6aec5eecb68004fa9053813fba"
+            "3dbb775bbcbe2e13ae07f3dacdd2207bd160320d6e1ace5141f4e3efcaa06577"
         );
     }
 }

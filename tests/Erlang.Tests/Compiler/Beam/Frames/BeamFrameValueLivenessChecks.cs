@@ -38,7 +38,7 @@ internal static class BeamFrameValueLivenessChecks
         await BeamPassProbe.Verify(
             "beam_frame_value_liveness",
             source,
-            "6a855048258cfa0f5ab55c210387dc21ee1137b7a1c4b9d2e605f2ae18808b01"
+            "f011a959242e68932902388fb5f0629d110bf7e87f991dc1928cce27e298033f"
         );
     }
 }

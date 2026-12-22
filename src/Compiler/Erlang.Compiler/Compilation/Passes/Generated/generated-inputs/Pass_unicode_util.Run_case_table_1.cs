@@ -8,6 +8,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_unicode_util
 {
     // unicode_util:case_table/1
@@ -350,6 +351,7 @@ internal static partial class Pass_unicode_util
             object temp2 = ListOn(Empty, new object[] { 83L, 83L });
             object temp3 = ListOn(Empty, new object[] { 83L, 115L });
             object temp4 = ListOn(Empty, new object[] { 115L, 115L });
+
             return new object[] { temp2, 223L, temp3, temp4 };
         }
         if (Same(arg0, 224L))
@@ -671,6 +673,7 @@ internal static partial class Pass_unicode_util
         if (Same(arg0, 304L))
         {
             object temp5 = ListOn(Empty, new object[] { 105L, 775L });
+
             return new object[] { 304L, temp5 };
         }
         if (Same(arg0, 305L))
@@ -770,6 +773,7 @@ internal static partial class Pass_unicode_util
             object temp6 = ListOn(Empty, new object[] { 700L, 78L });
             object temp7 = ListOn(Empty, new object[] { 700L, 78L });
             object temp8 = ListOn(Empty, new object[] { 700L, 110L });
+
             return new object[] { temp6, 329L, temp7, temp8 };
         }
         if (Same(arg0, 330L))
@@ -1401,6 +1405,7 @@ internal static partial class Pass_unicode_util
             object temp9 = ListOn(Empty, new object[] { 74L, 780L });
             object temp10 = ListOn(Empty, new object[] { 74L, 780L });
             object temp11 = ListOn(Empty, new object[] { 106L, 780L });
+
             return new object[] { temp9, 496L, temp10, temp11 };
         }
         if (Same(arg0, 497L))
@@ -1984,6 +1989,7 @@ internal static partial class Pass_unicode_util
             object temp12 = ListOn(Empty, new object[] { 921L, 776L, 769L });
             object temp13 = ListOn(Empty, new object[] { 921L, 776L, 769L });
             object temp14 = ListOn(Empty, new object[] { 953L, 776L, 769L });
+
             return new object[] { temp12, 912L, temp13, temp14 };
         }
         if (Same(arg0, 913L))
@@ -2111,6 +2117,7 @@ internal static partial class Pass_unicode_util
             object temp15 = ListOn(Empty, new object[] { 933L, 776L, 769L });
             object temp16 = ListOn(Empty, new object[] { 933L, 776L, 769L });
             object temp17 = ListOn(Empty, new object[] { 965L, 776L, 769L });
+
             return new object[] { temp15, 944L, temp16, temp17 };
         }
         if (Same(arg0, 945L))
@@ -3902,6 +3909,7 @@ internal static partial class Pass_unicode_util
             object temp18 = ListOn(Empty, new object[] { 1333L, 1362L });
             object temp19 = ListOn(Empty, new object[] { 1333L, 1410L });
             object temp20 = ListOn(Empty, new object[] { 1381L, 1410L });
+
             return new object[] { temp18, 1415L, temp19, temp20 };
         }
         if (Same(arg0, 4256L))
@@ -5461,6 +5469,7 @@ internal static partial class Pass_unicode_util
             object temp21 = ListOn(Empty, new object[] { 72L, 817L });
             object temp22 = ListOn(Empty, new object[] { 72L, 817L });
             object temp23 = ListOn(Empty, new object[] { 104L, 817L });
+
             return new object[] { temp21, 7830L, temp22, temp23 };
         }
         if (Same(arg0, 7831L))
@@ -5468,6 +5477,7 @@ internal static partial class Pass_unicode_util
             object temp24 = ListOn(Empty, new object[] { 84L, 776L });
             object temp25 = ListOn(Empty, new object[] { 84L, 776L });
             object temp26 = ListOn(Empty, new object[] { 116L, 776L });
+
             return new object[] { temp24, 7831L, temp25, temp26 };
         }
         if (Same(arg0, 7832L))
@@ -5475,6 +5485,7 @@ internal static partial class Pass_unicode_util
             object temp27 = ListOn(Empty, new object[] { 87L, 778L });
             object temp28 = ListOn(Empty, new object[] { 87L, 778L });
             object temp29 = ListOn(Empty, new object[] { 119L, 778L });
+
             return new object[] { temp27, 7832L, temp28, temp29 };
         }
         if (Same(arg0, 7833L))
@@ -5482,6 +5493,7 @@ internal static partial class Pass_unicode_util
             object temp30 = ListOn(Empty, new object[] { 89L, 778L });
             object temp31 = ListOn(Empty, new object[] { 89L, 778L });
             object temp32 = ListOn(Empty, new object[] { 121L, 778L });
+
             return new object[] { temp30, 7833L, temp31, temp32 };
         }
         if (Same(arg0, 7834L))
@@ -5489,6 +5501,7 @@ internal static partial class Pass_unicode_util
             object temp33 = ListOn(Empty, new object[] { 65L, 702L });
             object temp34 = ListOn(Empty, new object[] { 65L, 702L });
             object temp35 = ListOn(Empty, new object[] { 97L, 702L });
+
             return new object[] { temp33, 7834L, temp34, temp35 };
         }
         if (Same(arg0, 7835L))
@@ -5498,6 +5511,7 @@ internal static partial class Pass_unicode_util
         if (Same(arg0, 7838L))
         {
             object temp36 = ListOn(Empty, new object[] { 115L, 115L });
+
             return new object[] { 7838L, 223L, 7838L, temp36 };
         }
         if (Same(arg0, 7840L))
@@ -6177,6 +6191,7 @@ internal static partial class Pass_unicode_util
             object temp37 = ListOn(Empty, new object[] { 933L, 787L });
             object temp38 = ListOn(Empty, new object[] { 933L, 787L });
             object temp39 = ListOn(Empty, new object[] { 965L, 787L });
+
             return new object[] { temp37, 8016L, temp38, temp39 };
         }
         if (Same(arg0, 8017L))
@@ -6188,6 +6203,7 @@ internal static partial class Pass_unicode_util
             object temp40 = ListOn(Empty, new object[] { 933L, 787L, 768L });
             object temp41 = ListOn(Empty, new object[] { 933L, 787L, 768L });
             object temp42 = ListOn(Empty, new object[] { 965L, 787L, 768L });
+
             return new object[] { temp40, 8018L, temp41, temp42 };
         }
         if (Same(arg0, 8019L))
@@ -6199,6 +6215,7 @@ internal static partial class Pass_unicode_util
             object temp43 = ListOn(Empty, new object[] { 933L, 787L, 769L });
             object temp44 = ListOn(Empty, new object[] { 933L, 787L, 769L });
             object temp45 = ListOn(Empty, new object[] { 965L, 787L, 769L });
+
             return new object[] { temp43, 8020L, temp44, temp45 };
         }
         if (Same(arg0, 8021L))
@@ -6210,6 +6227,7 @@ internal static partial class Pass_unicode_util
             object temp46 = ListOn(Empty, new object[] { 933L, 787L, 834L });
             object temp47 = ListOn(Empty, new object[] { 933L, 787L, 834L });
             object temp48 = ListOn(Empty, new object[] { 965L, 787L, 834L });
+
             return new object[] { temp46, 8022L, temp47, temp48 };
         }
         if (Same(arg0, 8023L))
@@ -6356,288 +6374,336 @@ internal static partial class Pass_unicode_util
         {
             object temp49 = ListOn(Empty, new object[] { 7944L, 921L });
             object temp50 = ListOn(Empty, new object[] { 7936L, 953L });
+
             return new object[] { temp49, 8064L, 8072L, temp50 };
         }
         if (Same(arg0, 8065L))
         {
             object temp51 = ListOn(Empty, new object[] { 7945L, 921L });
             object temp52 = ListOn(Empty, new object[] { 7937L, 953L });
+
             return new object[] { temp51, 8065L, 8073L, temp52 };
         }
         if (Same(arg0, 8066L))
         {
             object temp53 = ListOn(Empty, new object[] { 7946L, 921L });
             object temp54 = ListOn(Empty, new object[] { 7938L, 953L });
+
             return new object[] { temp53, 8066L, 8074L, temp54 };
         }
         if (Same(arg0, 8067L))
         {
             object temp55 = ListOn(Empty, new object[] { 7947L, 921L });
             object temp56 = ListOn(Empty, new object[] { 7939L, 953L });
+
             return new object[] { temp55, 8067L, 8075L, temp56 };
         }
         if (Same(arg0, 8068L))
         {
             object temp57 = ListOn(Empty, new object[] { 7948L, 921L });
             object temp58 = ListOn(Empty, new object[] { 7940L, 953L });
+
             return new object[] { temp57, 8068L, 8076L, temp58 };
         }
         if (Same(arg0, 8069L))
         {
             object temp59 = ListOn(Empty, new object[] { 7949L, 921L });
             object temp60 = ListOn(Empty, new object[] { 7941L, 953L });
+
             return new object[] { temp59, 8069L, 8077L, temp60 };
         }
         if (Same(arg0, 8070L))
         {
             object temp61 = ListOn(Empty, new object[] { 7950L, 921L });
             object temp62 = ListOn(Empty, new object[] { 7942L, 953L });
+
             return new object[] { temp61, 8070L, 8078L, temp62 };
         }
         if (Same(arg0, 8071L))
         {
             object temp63 = ListOn(Empty, new object[] { 7951L, 921L });
             object temp64 = ListOn(Empty, new object[] { 7943L, 953L });
+
             return new object[] { temp63, 8071L, 8079L, temp64 };
         }
         if (Same(arg0, 8072L))
         {
             object temp65 = ListOn(Empty, new object[] { 7944L, 921L });
             object temp66 = ListOn(Empty, new object[] { 7936L, 953L });
+
             return new object[] { temp65, 8064L, 8072L, temp66 };
         }
         if (Same(arg0, 8073L))
         {
             object temp67 = ListOn(Empty, new object[] { 7945L, 921L });
             object temp68 = ListOn(Empty, new object[] { 7937L, 953L });
+
             return new object[] { temp67, 8065L, 8073L, temp68 };
         }
         if (Same(arg0, 8074L))
         {
             object temp69 = ListOn(Empty, new object[] { 7946L, 921L });
             object temp70 = ListOn(Empty, new object[] { 7938L, 953L });
+
             return new object[] { temp69, 8066L, 8074L, temp70 };
         }
         if (Same(arg0, 8075L))
         {
             object temp71 = ListOn(Empty, new object[] { 7947L, 921L });
             object temp72 = ListOn(Empty, new object[] { 7939L, 953L });
+
             return new object[] { temp71, 8067L, 8075L, temp72 };
         }
         if (Same(arg0, 8076L))
         {
             object temp73 = ListOn(Empty, new object[] { 7948L, 921L });
             object temp74 = ListOn(Empty, new object[] { 7940L, 953L });
+
             return new object[] { temp73, 8068L, 8076L, temp74 };
         }
         if (Same(arg0, 8077L))
         {
             object temp75 = ListOn(Empty, new object[] { 7949L, 921L });
             object temp76 = ListOn(Empty, new object[] { 7941L, 953L });
+
             return new object[] { temp75, 8069L, 8077L, temp76 };
         }
         if (Same(arg0, 8078L))
         {
             object temp77 = ListOn(Empty, new object[] { 7950L, 921L });
             object temp78 = ListOn(Empty, new object[] { 7942L, 953L });
+
             return new object[] { temp77, 8070L, 8078L, temp78 };
         }
         if (Same(arg0, 8079L))
         {
             object temp79 = ListOn(Empty, new object[] { 7951L, 921L });
             object temp80 = ListOn(Empty, new object[] { 7943L, 953L });
+
             return new object[] { temp79, 8071L, 8079L, temp80 };
         }
         if (Same(arg0, 8080L))
         {
             object temp81 = ListOn(Empty, new object[] { 7976L, 921L });
             object temp82 = ListOn(Empty, new object[] { 7968L, 953L });
+
             return new object[] { temp81, 8080L, 8088L, temp82 };
         }
         if (Same(arg0, 8081L))
         {
             object temp83 = ListOn(Empty, new object[] { 7977L, 921L });
             object temp84 = ListOn(Empty, new object[] { 7969L, 953L });
+
             return new object[] { temp83, 8081L, 8089L, temp84 };
         }
         if (Same(arg0, 8082L))
         {
             object temp85 = ListOn(Empty, new object[] { 7978L, 921L });
             object temp86 = ListOn(Empty, new object[] { 7970L, 953L });
+
             return new object[] { temp85, 8082L, 8090L, temp86 };
         }
         if (Same(arg0, 8083L))
         {
             object temp87 = ListOn(Empty, new object[] { 7979L, 921L });
             object temp88 = ListOn(Empty, new object[] { 7971L, 953L });
+
             return new object[] { temp87, 8083L, 8091L, temp88 };
         }
         if (Same(arg0, 8084L))
         {
             object temp89 = ListOn(Empty, new object[] { 7980L, 921L });
             object temp90 = ListOn(Empty, new object[] { 7972L, 953L });
+
             return new object[] { temp89, 8084L, 8092L, temp90 };
         }
         if (Same(arg0, 8085L))
         {
             object temp91 = ListOn(Empty, new object[] { 7981L, 921L });
             object temp92 = ListOn(Empty, new object[] { 7973L, 953L });
+
             return new object[] { temp91, 8085L, 8093L, temp92 };
         }
         if (Same(arg0, 8086L))
         {
             object temp93 = ListOn(Empty, new object[] { 7982L, 921L });
             object temp94 = ListOn(Empty, new object[] { 7974L, 953L });
+
             return new object[] { temp93, 8086L, 8094L, temp94 };
         }
         if (Same(arg0, 8087L))
         {
             object temp95 = ListOn(Empty, new object[] { 7983L, 921L });
             object temp96 = ListOn(Empty, new object[] { 7975L, 953L });
+
             return new object[] { temp95, 8087L, 8095L, temp96 };
         }
         if (Same(arg0, 8088L))
         {
             object temp97 = ListOn(Empty, new object[] { 7976L, 921L });
             object temp98 = ListOn(Empty, new object[] { 7968L, 953L });
+
             return new object[] { temp97, 8080L, 8088L, temp98 };
         }
         if (Same(arg0, 8089L))
         {
             object temp99 = ListOn(Empty, new object[] { 7977L, 921L });
             object temp100 = ListOn(Empty, new object[] { 7969L, 953L });
+
             return new object[] { temp99, 8081L, 8089L, temp100 };
         }
         if (Same(arg0, 8090L))
         {
             object temp101 = ListOn(Empty, new object[] { 7978L, 921L });
             object temp102 = ListOn(Empty, new object[] { 7970L, 953L });
+
             return new object[] { temp101, 8082L, 8090L, temp102 };
         }
         if (Same(arg0, 8091L))
         {
             object temp103 = ListOn(Empty, new object[] { 7979L, 921L });
             object temp104 = ListOn(Empty, new object[] { 7971L, 953L });
+
             return new object[] { temp103, 8083L, 8091L, temp104 };
         }
         if (Same(arg0, 8092L))
         {
             object temp105 = ListOn(Empty, new object[] { 7980L, 921L });
             object temp106 = ListOn(Empty, new object[] { 7972L, 953L });
+
             return new object[] { temp105, 8084L, 8092L, temp106 };
         }
         if (Same(arg0, 8093L))
         {
             object temp107 = ListOn(Empty, new object[] { 7981L, 921L });
             object temp108 = ListOn(Empty, new object[] { 7973L, 953L });
+
             return new object[] { temp107, 8085L, 8093L, temp108 };
         }
         if (Same(arg0, 8094L))
         {
             object temp109 = ListOn(Empty, new object[] { 7982L, 921L });
             object temp110 = ListOn(Empty, new object[] { 7974L, 953L });
+
             return new object[] { temp109, 8086L, 8094L, temp110 };
         }
         if (Same(arg0, 8095L))
         {
             object temp111 = ListOn(Empty, new object[] { 7983L, 921L });
             object temp112 = ListOn(Empty, new object[] { 7975L, 953L });
+
             return new object[] { temp111, 8087L, 8095L, temp112 };
         }
         if (Same(arg0, 8096L))
         {
             object temp113 = ListOn(Empty, new object[] { 8040L, 921L });
             object temp114 = ListOn(Empty, new object[] { 8032L, 953L });
+
             return new object[] { temp113, 8096L, 8104L, temp114 };
         }
         if (Same(arg0, 8097L))
         {
             object temp115 = ListOn(Empty, new object[] { 8041L, 921L });
             object temp116 = ListOn(Empty, new object[] { 8033L, 953L });
+
             return new object[] { temp115, 8097L, 8105L, temp116 };
         }
         if (Same(arg0, 8098L))
         {
             object temp117 = ListOn(Empty, new object[] { 8042L, 921L });
             object temp118 = ListOn(Empty, new object[] { 8034L, 953L });
+
             return new object[] { temp117, 8098L, 8106L, temp118 };
         }
         if (Same(arg0, 8099L))
         {
             object temp119 = ListOn(Empty, new object[] { 8043L, 921L });
             object temp120 = ListOn(Empty, new object[] { 8035L, 953L });
+
             return new object[] { temp119, 8099L, 8107L, temp120 };
         }
         if (Same(arg0, 8100L))
         {
             object temp121 = ListOn(Empty, new object[] { 8044L, 921L });
             object temp122 = ListOn(Empty, new object[] { 8036L, 953L });
+
             return new object[] { temp121, 8100L, 8108L, temp122 };
         }
         if (Same(arg0, 8101L))
         {
             object temp123 = ListOn(Empty, new object[] { 8045L, 921L });
             object temp124 = ListOn(Empty, new object[] { 8037L, 953L });
+
             return new object[] { temp123, 8101L, 8109L, temp124 };
         }
         if (Same(arg0, 8102L))
         {
             object temp125 = ListOn(Empty, new object[] { 8046L, 921L });
             object temp126 = ListOn(Empty, new object[] { 8038L, 953L });
+
             return new object[] { temp125, 8102L, 8110L, temp126 };
         }
         if (Same(arg0, 8103L))
         {
             object temp127 = ListOn(Empty, new object[] { 8047L, 921L });
             object temp128 = ListOn(Empty, new object[] { 8039L, 953L });
+
             return new object[] { temp127, 8103L, 8111L, temp128 };
         }
         if (Same(arg0, 8104L))
         {
             object temp129 = ListOn(Empty, new object[] { 8040L, 921L });
             object temp130 = ListOn(Empty, new object[] { 8032L, 953L });
+
             return new object[] { temp129, 8096L, 8104L, temp130 };
         }
         if (Same(arg0, 8105L))
         {
             object temp131 = ListOn(Empty, new object[] { 8041L, 921L });
             object temp132 = ListOn(Empty, new object[] { 8033L, 953L });
+
             return new object[] { temp131, 8097L, 8105L, temp132 };
         }
         if (Same(arg0, 8106L))
         {
             object temp133 = ListOn(Empty, new object[] { 8042L, 921L });
             object temp134 = ListOn(Empty, new object[] { 8034L, 953L });
+
             return new object[] { temp133, 8098L, 8106L, temp134 };
         }
         if (Same(arg0, 8107L))
         {
             object temp135 = ListOn(Empty, new object[] { 8043L, 921L });
             object temp136 = ListOn(Empty, new object[] { 8035L, 953L });
+
             return new object[] { temp135, 8099L, 8107L, temp136 };
         }
         if (Same(arg0, 8108L))
         {
             object temp137 = ListOn(Empty, new object[] { 8044L, 921L });
             object temp138 = ListOn(Empty, new object[] { 8036L, 953L });
+
             return new object[] { temp137, 8100L, 8108L, temp138 };
         }
         if (Same(arg0, 8109L))
         {
             object temp139 = ListOn(Empty, new object[] { 8045L, 921L });
             object temp140 = ListOn(Empty, new object[] { 8037L, 953L });
+
             return new object[] { temp139, 8101L, 8109L, temp140 };
         }
         if (Same(arg0, 8110L))
         {
             object temp141 = ListOn(Empty, new object[] { 8046L, 921L });
             object temp142 = ListOn(Empty, new object[] { 8038L, 953L });
+
             return new object[] { temp141, 8102L, 8110L, temp142 };
         }
         if (Same(arg0, 8111L))
         {
             object temp143 = ListOn(Empty, new object[] { 8047L, 921L });
             object temp144 = ListOn(Empty, new object[] { 8039L, 953L });
+
             return new object[] { temp143, 8103L, 8111L, temp144 };
         }
         if (Same(arg0, 8112L))
@@ -6653,12 +6719,14 @@ internal static partial class Pass_unicode_util
             object temp145 = ListOn(Empty, new object[] { 8122L, 921L });
             object temp146 = ListOn(Empty, new object[] { 8122L, 837L });
             object temp147 = ListOn(Empty, new object[] { 8048L, 953L });
+
             return new object[] { temp145, 8114L, temp146, temp147 };
         }
         if (Same(arg0, 8115L))
         {
             object temp148 = ListOn(Empty, new object[] { 913L, 921L });
             object temp149 = ListOn(Empty, new object[] { 945L, 953L });
+
             return new object[] { temp148, 8115L, 8124L, temp149 };
         }
         if (Same(arg0, 8116L))
@@ -6666,6 +6734,7 @@ internal static partial class Pass_unicode_util
             object temp150 = ListOn(Empty, new object[] { 902L, 921L });
             object temp151 = ListOn(Empty, new object[] { 902L, 837L });
             object temp152 = ListOn(Empty, new object[] { 940L, 953L });
+
             return new object[] { temp150, 8116L, temp151, temp152 };
         }
         if (Same(arg0, 8118L))
@@ -6673,6 +6742,7 @@ internal static partial class Pass_unicode_util
             object temp153 = ListOn(Empty, new object[] { 913L, 834L });
             object temp154 = ListOn(Empty, new object[] { 913L, 834L });
             object temp155 = ListOn(Empty, new object[] { 945L, 834L });
+
             return new object[] { temp153, 8118L, temp154, temp155 };
         }
         if (Same(arg0, 8119L))
@@ -6680,6 +6750,7 @@ internal static partial class Pass_unicode_util
             object temp156 = ListOn(Empty, new object[] { 913L, 834L, 921L });
             object temp157 = ListOn(Empty, new object[] { 913L, 834L, 837L });
             object temp158 = ListOn(Empty, new object[] { 945L, 834L, 953L });
+
             return new object[] { temp156, 8119L, temp157, temp158 };
         }
         if (Same(arg0, 8120L))
@@ -6702,6 +6773,7 @@ internal static partial class Pass_unicode_util
         {
             object temp159 = ListOn(Empty, new object[] { 913L, 921L });
             object temp160 = ListOn(Empty, new object[] { 945L, 953L });
+
             return new object[] { temp159, 8115L, 8124L, temp160 };
         }
         if (Same(arg0, 8126L))
@@ -6713,12 +6785,14 @@ internal static partial class Pass_unicode_util
             object temp161 = ListOn(Empty, new object[] { 8138L, 921L });
             object temp162 = ListOn(Empty, new object[] { 8138L, 837L });
             object temp163 = ListOn(Empty, new object[] { 8052L, 953L });
+
             return new object[] { temp161, 8130L, temp162, temp163 };
         }
         if (Same(arg0, 8131L))
         {
             object temp164 = ListOn(Empty, new object[] { 919L, 921L });
             object temp165 = ListOn(Empty, new object[] { 951L, 953L });
+
             return new object[] { temp164, 8131L, 8140L, temp165 };
         }
         if (Same(arg0, 8132L))
@@ -6726,6 +6800,7 @@ internal static partial class Pass_unicode_util
             object temp166 = ListOn(Empty, new object[] { 905L, 921L });
             object temp167 = ListOn(Empty, new object[] { 905L, 837L });
             object temp168 = ListOn(Empty, new object[] { 942L, 953L });
+
             return new object[] { temp166, 8132L, temp167, temp168 };
         }
         if (Same(arg0, 8134L))
@@ -6733,6 +6808,7 @@ internal static partial class Pass_unicode_util
             object temp169 = ListOn(Empty, new object[] { 919L, 834L });
             object temp170 = ListOn(Empty, new object[] { 919L, 834L });
             object temp171 = ListOn(Empty, new object[] { 951L, 834L });
+
             return new object[] { temp169, 8134L, temp170, temp171 };
         }
         if (Same(arg0, 8135L))
@@ -6740,6 +6816,7 @@ internal static partial class Pass_unicode_util
             object temp172 = ListOn(Empty, new object[] { 919L, 834L, 921L });
             object temp173 = ListOn(Empty, new object[] { 919L, 834L, 837L });
             object temp174 = ListOn(Empty, new object[] { 951L, 834L, 953L });
+
             return new object[] { temp172, 8135L, temp173, temp174 };
         }
         if (Same(arg0, 8136L))
@@ -6762,6 +6839,7 @@ internal static partial class Pass_unicode_util
         {
             object temp175 = ListOn(Empty, new object[] { 919L, 921L });
             object temp176 = ListOn(Empty, new object[] { 951L, 953L });
+
             return new object[] { temp175, 8131L, 8140L, temp176 };
         }
         if (Same(arg0, 8144L))
@@ -6777,6 +6855,7 @@ internal static partial class Pass_unicode_util
             object temp177 = ListOn(Empty, new object[] { 921L, 776L, 768L });
             object temp178 = ListOn(Empty, new object[] { 921L, 776L, 768L });
             object temp179 = ListOn(Empty, new object[] { 953L, 776L, 768L });
+
             return new object[] { temp177, 8146L, temp178, temp179 };
         }
         if (Same(arg0, 8147L))
@@ -6784,6 +6863,7 @@ internal static partial class Pass_unicode_util
             object temp180 = ListOn(Empty, new object[] { 921L, 776L, 769L });
             object temp181 = ListOn(Empty, new object[] { 921L, 776L, 769L });
             object temp182 = ListOn(Empty, new object[] { 953L, 776L, 769L });
+
             return new object[] { temp180, 8147L, temp181, temp182 };
         }
         if (Same(arg0, 8150L))
@@ -6791,6 +6871,7 @@ internal static partial class Pass_unicode_util
             object temp183 = ListOn(Empty, new object[] { 921L, 834L });
             object temp184 = ListOn(Empty, new object[] { 921L, 834L });
             object temp185 = ListOn(Empty, new object[] { 953L, 834L });
+
             return new object[] { temp183, 8150L, temp184, temp185 };
         }
         if (Same(arg0, 8151L))
@@ -6798,6 +6879,7 @@ internal static partial class Pass_unicode_util
             object temp186 = ListOn(Empty, new object[] { 921L, 776L, 834L });
             object temp187 = ListOn(Empty, new object[] { 921L, 776L, 834L });
             object temp188 = ListOn(Empty, new object[] { 953L, 776L, 834L });
+
             return new object[] { temp186, 8151L, temp187, temp188 };
         }
         if (Same(arg0, 8152L))
@@ -6829,6 +6911,7 @@ internal static partial class Pass_unicode_util
             object temp189 = ListOn(Empty, new object[] { 933L, 776L, 768L });
             object temp190 = ListOn(Empty, new object[] { 933L, 776L, 768L });
             object temp191 = ListOn(Empty, new object[] { 965L, 776L, 768L });
+
             return new object[] { temp189, 8162L, temp190, temp191 };
         }
         if (Same(arg0, 8163L))
@@ -6836,6 +6919,7 @@ internal static partial class Pass_unicode_util
             object temp192 = ListOn(Empty, new object[] { 933L, 776L, 769L });
             object temp193 = ListOn(Empty, new object[] { 933L, 776L, 769L });
             object temp194 = ListOn(Empty, new object[] { 965L, 776L, 769L });
+
             return new object[] { temp192, 8163L, temp193, temp194 };
         }
         if (Same(arg0, 8164L))
@@ -6843,6 +6927,7 @@ internal static partial class Pass_unicode_util
             object temp195 = ListOn(Empty, new object[] { 929L, 787L });
             object temp196 = ListOn(Empty, new object[] { 929L, 787L });
             object temp197 = ListOn(Empty, new object[] { 961L, 787L });
+
             return new object[] { temp195, 8164L, temp196, temp197 };
         }
         if (Same(arg0, 8165L))
@@ -6854,6 +6939,7 @@ internal static partial class Pass_unicode_util
             object temp198 = ListOn(Empty, new object[] { 933L, 834L });
             object temp199 = ListOn(Empty, new object[] { 933L, 834L });
             object temp200 = ListOn(Empty, new object[] { 965L, 834L });
+
             return new object[] { temp198, 8166L, temp199, temp200 };
         }
         if (Same(arg0, 8167L))
@@ -6861,6 +6947,7 @@ internal static partial class Pass_unicode_util
             object temp201 = ListOn(Empty, new object[] { 933L, 776L, 834L });
             object temp202 = ListOn(Empty, new object[] { 933L, 776L, 834L });
             object temp203 = ListOn(Empty, new object[] { 965L, 776L, 834L });
+
             return new object[] { temp201, 8167L, temp202, temp203 };
         }
         if (Same(arg0, 8168L))
@@ -6888,12 +6975,14 @@ internal static partial class Pass_unicode_util
             object temp204 = ListOn(Empty, new object[] { 8186L, 921L });
             object temp205 = ListOn(Empty, new object[] { 8186L, 837L });
             object temp206 = ListOn(Empty, new object[] { 8060L, 953L });
+
             return new object[] { temp204, 8178L, temp205, temp206 };
         }
         if (Same(arg0, 8179L))
         {
             object temp207 = ListOn(Empty, new object[] { 937L, 921L });
             object temp208 = ListOn(Empty, new object[] { 969L, 953L });
+
             return new object[] { temp207, 8179L, 8188L, temp208 };
         }
         if (Same(arg0, 8180L))
@@ -6901,6 +6990,7 @@ internal static partial class Pass_unicode_util
             object temp209 = ListOn(Empty, new object[] { 911L, 921L });
             object temp210 = ListOn(Empty, new object[] { 911L, 837L });
             object temp211 = ListOn(Empty, new object[] { 974L, 953L });
+
             return new object[] { temp209, 8180L, temp210, temp211 };
         }
         if (Same(arg0, 8182L))
@@ -6908,6 +6998,7 @@ internal static partial class Pass_unicode_util
             object temp212 = ListOn(Empty, new object[] { 937L, 834L });
             object temp213 = ListOn(Empty, new object[] { 937L, 834L });
             object temp214 = ListOn(Empty, new object[] { 969L, 834L });
+
             return new object[] { temp212, 8182L, temp213, temp214 };
         }
         if (Same(arg0, 8183L))
@@ -6915,6 +7006,7 @@ internal static partial class Pass_unicode_util
             object temp215 = ListOn(Empty, new object[] { 937L, 834L, 921L });
             object temp216 = ListOn(Empty, new object[] { 937L, 834L, 837L });
             object temp217 = ListOn(Empty, new object[] { 969L, 834L, 953L });
+
             return new object[] { temp215, 8183L, temp216, temp217 };
         }
         if (Same(arg0, 8184L))
@@ -6937,6 +7029,7 @@ internal static partial class Pass_unicode_util
         {
             object temp218 = ListOn(Empty, new object[] { 937L, 921L });
             object temp219 = ListOn(Empty, new object[] { 969L, 953L });
+
             return new object[] { temp218, 8179L, 8188L, temp219 };
         }
         if (Same(arg0, 8486L))
@@ -9672,6 +9765,7 @@ internal static partial class Pass_unicode_util
             object temp220 = ListOn(Empty, new object[] { 70L, 70L });
             object temp221 = ListOn(Empty, new object[] { 70L, 102L });
             object temp222 = ListOn(Empty, new object[] { 102L, 102L });
+
             return new object[] { temp220, 64256L, temp221, temp222 };
         }
         if (Same(arg0, 64257L))
@@ -9679,6 +9773,7 @@ internal static partial class Pass_unicode_util
             object temp223 = ListOn(Empty, new object[] { 70L, 73L });
             object temp224 = ListOn(Empty, new object[] { 70L, 105L });
             object temp225 = ListOn(Empty, new object[] { 102L, 105L });
+
             return new object[] { temp223, 64257L, temp224, temp225 };
         }
         if (Same(arg0, 64258L))
@@ -9686,6 +9781,7 @@ internal static partial class Pass_unicode_util
             object temp226 = ListOn(Empty, new object[] { 70L, 76L });
             object temp227 = ListOn(Empty, new object[] { 70L, 108L });
             object temp228 = ListOn(Empty, new object[] { 102L, 108L });
+
             return new object[] { temp226, 64258L, temp227, temp228 };
         }
         if (Same(arg0, 64259L))
@@ -9693,6 +9789,7 @@ internal static partial class Pass_unicode_util
             object temp229 = ListOn(Empty, new object[] { 70L, 70L, 73L });
             object temp230 = ListOn(Empty, new object[] { 70L, 102L, 105L });
             object temp231 = ListOn(Empty, new object[] { 102L, 102L, 105L });
+
             return new object[] { temp229, 64259L, temp230, temp231 };
         }
         if (Same(arg0, 64260L))
@@ -9700,6 +9797,7 @@ internal static partial class Pass_unicode_util
             object temp232 = ListOn(Empty, new object[] { 70L, 70L, 76L });
             object temp233 = ListOn(Empty, new object[] { 70L, 102L, 108L });
             object temp234 = ListOn(Empty, new object[] { 102L, 102L, 108L });
+
             return new object[] { temp232, 64260L, temp233, temp234 };
         }
         if (Same(arg0, 64261L))
@@ -9707,6 +9805,7 @@ internal static partial class Pass_unicode_util
             object temp235 = ListOn(Empty, new object[] { 83L, 84L });
             object temp236 = ListOn(Empty, new object[] { 83L, 116L });
             object temp237 = ListOn(Empty, new object[] { 115L, 116L });
+
             return new object[] { temp235, 64261L, temp236, temp237 };
         }
         if (Same(arg0, 64262L))
@@ -9714,6 +9813,7 @@ internal static partial class Pass_unicode_util
             object temp238 = ListOn(Empty, new object[] { 83L, 84L });
             object temp239 = ListOn(Empty, new object[] { 83L, 116L });
             object temp240 = ListOn(Empty, new object[] { 115L, 116L });
+
             return new object[] { temp238, 64262L, temp239, temp240 };
         }
         if (Same(arg0, 64275L))
@@ -9721,6 +9821,7 @@ internal static partial class Pass_unicode_util
             object temp241 = ListOn(Empty, new object[] { 1348L, 1350L });
             object temp242 = ListOn(Empty, new object[] { 1348L, 1398L });
             object temp243 = ListOn(Empty, new object[] { 1396L, 1398L });
+
             return new object[] { temp241, 64275L, temp242, temp243 };
         }
         if (Same(arg0, 64276L))
@@ -9728,6 +9829,7 @@ internal static partial class Pass_unicode_util
             object temp244 = ListOn(Empty, new object[] { 1348L, 1333L });
             object temp245 = ListOn(Empty, new object[] { 1348L, 1381L });
             object temp246 = ListOn(Empty, new object[] { 1396L, 1381L });
+
             return new object[] { temp244, 64276L, temp245, temp246 };
         }
         if (Same(arg0, 64277L))
@@ -9735,6 +9837,7 @@ internal static partial class Pass_unicode_util
             object temp247 = ListOn(Empty, new object[] { 1348L, 1339L });
             object temp248 = ListOn(Empty, new object[] { 1348L, 1387L });
             object temp249 = ListOn(Empty, new object[] { 1396L, 1387L });
+
             return new object[] { temp247, 64277L, temp248, temp249 };
         }
         if (Same(arg0, 64278L))
@@ -9742,6 +9845,7 @@ internal static partial class Pass_unicode_util
             object temp250 = ListOn(Empty, new object[] { 1358L, 1350L });
             object temp251 = ListOn(Empty, new object[] { 1358L, 1398L });
             object temp252 = ListOn(Empty, new object[] { 1406L, 1398L });
+
             return new object[] { temp250, 64278L, temp251, temp252 };
         }
         if (Same(arg0, 64279L))
@@ -9749,6 +9853,7 @@ internal static partial class Pass_unicode_util
             object temp253 = ListOn(Empty, new object[] { 1348L, 1341L });
             object temp254 = ListOn(Empty, new object[] { 1348L, 1389L });
             object temp255 = ListOn(Empty, new object[] { 1396L, 1389L });
+
             return new object[] { temp253, 64279L, temp254, temp255 };
         }
         if (Same(arg0, 65313L))
@@ -12415,7 +12520,8 @@ internal static partial class Pass_unicode_util
         {
             return new object[] { 125217L, 125251L };
         }
-            return new object[] { arg0, arg0 };
+
+        return new object[] { arg0, arg0 };
     }
 
 }

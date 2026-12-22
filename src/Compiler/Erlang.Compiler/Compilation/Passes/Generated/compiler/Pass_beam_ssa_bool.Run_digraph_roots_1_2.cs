@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_ssa_bool
 {
     // beam_ssa_bool:digraph_roots_1/2
@@ -39,30 +40,31 @@ internal static partial class Pass_beam_ssa_bool
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_graph.Run_in_degree_2(arg1, cons2.Head);
-            if (Same(temp3, 0L))
+            if (arg0 is Link cons2)
             {
-                object temp5 = cons2.Head;
-                return TransferCons(temp5, () => Pass_beam_ssa_bool.Step_Run_digraph_roots_1_2(cons2.Tail, arg1));
-            }
+                object temp3 = Pass_graph.Run_in_degree_2(arg1, cons2.Head);
+                if (Same(temp3, 0L))
+                {
+                    object temp5 = cons2.Head;
+
+                    return TransferCons(temp5, () => Pass_beam_ssa_bool.Step_Run_digraph_roots_1_2(cons2.Tail, arg1));
+                }
                 next0 = cons2.Tail;
                 next1 = arg1;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("beam_ssa_bool", "digraph_roots_1", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("beam_ssa_bool", "digraph_roots_1", new object[] { arg0, arg1 });
         }
     }
 
     // beam_ssa_bool:not_possible/0
     internal static object Run_not_possible_0()
     {
-            return Builtin("erlang", "throw", new object[] { "not_possible" });
+        return Builtin("erlang", "throw", new object[] { "not_possible" });
     }
 
     // beam_ssa_bool:new_label/1
@@ -75,6 +77,7 @@ internal static partial class Pass_beam_ssa_bool
             var record5 = (object[])Record(temp3, "st", 8).Clone();
             record5[3] = temp4;
             object temp6 = record5;
+
             return new object[] { tuple2[3], temp6 };
         }
         throw NoClause("beam_ssa_bool", "new_label", new object[] { arg0 });
@@ -83,13 +86,14 @@ internal static partial class Pass_beam_ssa_bool
     // beam_ssa_bool:sub_args/2
     internal static object Run_sub_args_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_beam_ssa_bool.Run_sub_arg_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_beam_ssa_bool.Run_sub_arg_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // beam_ssa_bool:sub_arg/2
@@ -101,6 +105,7 @@ internal static partial class Pass_beam_ssa_bool
         }))
         {
             object temp4 = Pass_beam_ssa_bool.Run_do_sub_arg_2(tuple2[0], arg1);
+
             return new object[] { temp4, tuple2[1] };
         }
         if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "b_var")
@@ -115,9 +120,11 @@ internal static partial class Pass_beam_ssa_bool
             var record10 = (object[])Record(temp7, "b_remote", 4).Clone();
             record10[1] = temp8;
             record10[2] = temp9;
+
             return record10;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // beam_ssa_bool:do_sub_arg/2
@@ -164,9 +171,11 @@ internal static partial class Pass_beam_ssa_bool
             {
                 return temp6;
             }
+
             return Pass_erl_internal.Run_bool_op_2(tuple3[1], temp4);
         }
-            return "false";
+
+        return "false";
     }
 
     // beam_ssa_bool:is_safe_bool_expr/1
@@ -181,6 +190,7 @@ internal static partial class Pass_beam_ssa_bool
             {
                 return temp5;
             }
+
             return Pass_erl_internal.Run_new_type_test_2(tuple3[1], temp4);
         }
         if (arg0 is object[] { Length: 5 } tuple6 && tuple6[0] is "b_set")
@@ -193,9 +203,10 @@ internal static partial class Pass_beam_ssa_bool
     // beam_ssa_bool:oneway_br/1
     internal static object Run_oneway_br_1(object arg0)
     {
-            object temp2 = Table.Empty;
-            object temp3 = new object[] { "b_literal", "true" };
-            return new object[] { "b_br", temp2, temp3, arg0, arg0 };
+        object temp2 = Table.Empty;
+        object temp3 = new object[] { "b_literal", "true" };
+
+        return new object[] { "b_br", temp2, temp3, arg0, arg0 };
     }
 
 }

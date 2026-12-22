@@ -67,7 +67,7 @@ internal static class BeamProjectedEntryListFrameChecks
         await BeamPassProbe.Verify(
             "beam_projected_entry_list_frame",
             source,
-            "c9667c0970c6415c69bbd1abc1b4ea92cadac6bbfffa62cc84410ca2eebc3891"
+            "fe13101e596c066395dd46d4ba8eef0ff3b5a962e1b96ddebdeab5a68399de27"
         );
     }
 

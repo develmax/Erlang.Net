@@ -27,7 +27,7 @@ internal static class BeamCheckedPayloadCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_checked_payload_call_argument",
             source,
-            "ffa408674ed858e1ebad6462325a7437cede744efd2e324980cd9c16fd01f3a7"
+            "a230c99d15e671e2a788ce2da1e2fef82176747fdfd4cf972070ba78d18fe402"
         );
     }
 }

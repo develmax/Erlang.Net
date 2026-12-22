@@ -26,256 +26,335 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_cerl_trees
 {
     // cerl_trees:map/2
     internal static object Run_map_2(object arg0, object arg1)
     {
-            object temp2 = arg0;
-            object temp3 = Pass_cerl_trees.Run_map_1_2(arg0, arg1);
-            return Apply(temp2, new object[] { temp3 });
+        object temp2 = arg0;
+        object temp3 = Pass_cerl_trees.Run_map_1_2(arg0, arg1);
+
+        return Apply(temp2, new object[] { temp3 });
     }
 
     // cerl_trees:map_1/2
     internal static object Run_map_1_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl.Run_type_1(arg1);
-            if (temp2 is "literal")
+        object temp2 = Pass_cerl.Run_type_1(arg1);
+        if (temp2 is "literal")
+        {
+            object temp4 = Pass_cerl.Run_concrete_1(arg1);
+            if (temp4 is Link cons6)
             {
-                object temp4 = Pass_cerl.Run_concrete_1(arg1);
-                if (temp4 is Link cons6)
-                {
-                    object temp7 = Pass_cerl.Run_cons_hd_1(arg1);
-                    object temp8 = Pass_cerl_trees.Run_map_2(arg0, temp7);
-                    object temp9 = Pass_cerl.Run_cons_tl_1(arg1);
-                    object temp10 = Pass_cerl_trees.Run_map_2(arg0, temp9);
-                    return Pass_cerl.Run_update_c_cons_3(arg1, temp8, temp10);
-                }
-                if (Guard(() =>
-                {
-                    object temp11 = Builtin("erlang", "tuple_size", new object[] { temp4 });
-                    return Binary("\u003E", temp11, 0L);
-                }))
-                {
-                    object temp12 = Pass_cerl.Run_tuple_es_1(arg1);
-                    object temp13 = Pass_cerl_trees.Run_map_list_2(arg0, temp12);
-                    return Pass_cerl.Run_update_c_tuple_2(arg1, temp13);
-                }
-                    return arg1;
+                object temp7 = Pass_cerl.Run_cons_hd_1(arg1);
+                object temp8 = Pass_cerl_trees.Run_map_2(arg0, temp7);
+                object temp9 = Pass_cerl.Run_cons_tl_1(arg1);
+                object temp10 = Pass_cerl_trees.Run_map_2(arg0, temp9);
+
+                return Pass_cerl.Run_update_c_cons_3(arg1, temp8, temp10);
             }
-            if (temp2 is "var")
+            if (Guard(() =>
             {
-                return arg1;
-            }
-            if (temp2 is "values")
+                object temp11 = Builtin("erlang", "tuple_size", new object[] { temp4 });
+
+                return Binary("\u003E", temp11, 0L);
+            }))
             {
-                object temp14 = Pass_cerl.Run_values_es_1(arg1);
-                object temp15 = Pass_cerl_trees.Run_map_list_2(arg0, temp14);
-                return Pass_cerl.Run_update_c_values_2(arg1, temp15);
+                object temp12 = Pass_cerl.Run_tuple_es_1(arg1);
+                object temp13 = Pass_cerl_trees.Run_map_list_2(arg0, temp12);
+
+                return Pass_cerl.Run_update_c_tuple_2(arg1, temp13);
             }
-            if (temp2 is "cons")
-            {
-                object temp16 = Pass_cerl.Run_cons_hd_1(arg1);
-                object temp17 = Pass_cerl_trees.Run_map_2(arg0, temp16);
-                object temp18 = Pass_cerl.Run_cons_tl_1(arg1);
-                object temp19 = Pass_cerl_trees.Run_map_2(arg0, temp18);
-                return Pass_cerl.Run_update_c_cons_skel_3(arg1, temp17, temp19);
-            }
-            if (temp2 is "tuple")
-            {
-                object temp20 = Pass_cerl.Run_tuple_es_1(arg1);
-                object temp21 = Pass_cerl_trees.Run_map_list_2(arg0, temp20);
-                return Pass_cerl.Run_update_c_tuple_skel_2(arg1, temp21);
-            }
-            if (temp2 is "map")
-            {
-                object temp22 = Pass_cerl.Run_map_arg_1(arg1);
-                object temp23 = Pass_cerl_trees.Run_map_2(arg0, temp22);
-                object temp24 = Pass_cerl.Run_map_es_1(arg1);
-                object temp25 = Pass_cerl_trees.Run_map_list_2(arg0, temp24);
-                return Pass_cerl.Run_update_c_map_3(arg1, temp23, temp25);
-            }
-            if (temp2 is "map_pair")
-            {
-                object temp26 = Pass_cerl.Run_map_pair_op_1(arg1);
-                object temp27 = Pass_cerl_trees.Run_map_2(arg0, temp26);
-                object temp28 = Pass_cerl.Run_map_pair_key_1(arg1);
-                object temp29 = Pass_cerl_trees.Run_map_2(arg0, temp28);
-                object temp30 = Pass_cerl.Run_map_pair_val_1(arg1);
-                object temp31 = Pass_cerl_trees.Run_map_2(arg0, temp30);
-                return Pass_cerl.Run_update_c_map_pair_4(arg1, temp27, temp29, temp31);
-            }
-            if (temp2 is "record")
-            {
-                object temp32 = Pass_cerl.Run_record_arg_1(arg1);
-                object temp33 = Pass_cerl_trees.Run_map_2(arg0, temp32);
-                object temp34 = Pass_cerl.Run_record_id_1(arg1);
-                object temp35 = Pass_cerl_trees.Run_map_2(arg0, temp34);
-                object temp36 = Pass_cerl.Run_record_es_1(arg1);
-                object temp37 = Pass_cerl_trees.Run_map_list_2(arg0, temp36);
-                return Pass_cerl.Run_update_c_record_4(arg1, temp33, temp35, temp37);
-            }
-            if (temp2 is "record_pair")
-            {
-                object temp38 = Pass_cerl.Run_record_pair_key_1(arg1);
-                object temp39 = Pass_cerl_trees.Run_map_2(arg0, temp38);
-                object temp40 = Pass_cerl.Run_record_pair_val_1(arg1);
-                object temp41 = Pass_cerl_trees.Run_map_2(arg0, temp40);
-                return Pass_cerl.Run_update_c_record_pair_3(arg1, temp39, temp41);
-            }
-            if (temp2 is "let")
-            {
-                object temp42 = Pass_cerl.Run_let_vars_1(arg1);
-                object temp43 = Pass_cerl_trees.Run_map_list_2(arg0, temp42);
-                object temp44 = Pass_cerl.Run_let_arg_1(arg1);
-                object temp45 = Pass_cerl_trees.Run_map_2(arg0, temp44);
-                object temp46 = Pass_cerl.Run_let_body_1(arg1);
-                object temp47 = Pass_cerl_trees.Run_map_2(arg0, temp46);
-                return Pass_cerl.Run_update_c_let_4(arg1, temp43, temp45, temp47);
-            }
-            if (temp2 is "seq")
-            {
-                object temp48 = Pass_cerl.Run_seq_arg_1(arg1);
-                object temp49 = Pass_cerl_trees.Run_map_2(arg0, temp48);
-                object temp50 = Pass_cerl.Run_seq_body_1(arg1);
-                object temp51 = Pass_cerl_trees.Run_map_2(arg0, temp50);
-                return Pass_cerl.Run_update_c_seq_3(arg1, temp49, temp51);
-            }
-            if (temp2 is "apply")
-            {
-                object temp52 = Pass_cerl.Run_apply_op_1(arg1);
-                object temp53 = Pass_cerl_trees.Run_map_2(arg0, temp52);
-                object temp54 = Pass_cerl.Run_apply_args_1(arg1);
-                object temp55 = Pass_cerl_trees.Run_map_list_2(arg0, temp54);
-                return Pass_cerl.Run_update_c_apply_3(arg1, temp53, temp55);
-            }
-            if (temp2 is "call")
-            {
-                object temp56 = Pass_cerl.Run_call_module_1(arg1);
-                object temp57 = Pass_cerl_trees.Run_map_2(arg0, temp56);
-                object temp58 = Pass_cerl.Run_call_name_1(arg1);
-                object temp59 = Pass_cerl_trees.Run_map_2(arg0, temp58);
-                object temp60 = Pass_cerl.Run_call_args_1(arg1);
-                object temp61 = Pass_cerl_trees.Run_map_list_2(arg0, temp60);
-                return Pass_cerl.Run_update_c_call_4(arg1, temp57, temp59, temp61);
-            }
-            if (temp2 is "primop")
-            {
-                object temp62 = Pass_cerl.Run_primop_name_1(arg1);
-                object temp63 = Pass_cerl_trees.Run_map_2(arg0, temp62);
-                object temp64 = Pass_cerl.Run_primop_args_1(arg1);
-                object temp65 = Pass_cerl_trees.Run_map_list_2(arg0, temp64);
-                return Pass_cerl.Run_update_c_primop_3(arg1, temp63, temp65);
-            }
-            if (temp2 is "case")
-            {
-                object temp66 = Pass_cerl.Run_case_arg_1(arg1);
-                object temp67 = Pass_cerl_trees.Run_map_2(arg0, temp66);
-                object temp68 = Pass_cerl.Run_case_clauses_1(arg1);
-                object temp69 = Pass_cerl_trees.Run_map_list_2(arg0, temp68);
-                return Pass_cerl.Run_update_c_case_3(arg1, temp67, temp69);
-            }
-            if (temp2 is "clause")
-            {
-                object temp70 = Pass_cerl.Run_clause_pats_1(arg1);
-                object temp71 = Pass_cerl_trees.Run_map_list_2(arg0, temp70);
-                object temp72 = Pass_cerl.Run_clause_guard_1(arg1);
-                object temp73 = Pass_cerl_trees.Run_map_2(arg0, temp72);
-                object temp74 = Pass_cerl.Run_clause_body_1(arg1);
-                object temp75 = Pass_cerl_trees.Run_map_2(arg0, temp74);
-                return Pass_cerl.Run_update_c_clause_4(arg1, temp71, temp73, temp75);
-            }
-            if (temp2 is "alias")
-            {
-                object temp76 = Pass_cerl.Run_alias_var_1(arg1);
-                object temp77 = Pass_cerl_trees.Run_map_2(arg0, temp76);
-                object temp78 = Pass_cerl.Run_alias_pat_1(arg1);
-                object temp79 = Pass_cerl_trees.Run_map_2(arg0, temp78);
-                return Pass_cerl.Run_update_c_alias_3(arg1, temp77, temp79);
-            }
-            if (temp2 is "fun")
-            {
-                object temp80 = Pass_cerl.Run_fun_vars_1(arg1);
-                object temp81 = Pass_cerl_trees.Run_map_list_2(arg0, temp80);
-                object temp82 = Pass_cerl.Run_fun_body_1(arg1);
-                object temp83 = Pass_cerl_trees.Run_map_2(arg0, temp82);
-                return Pass_cerl.Run_update_c_fun_3(arg1, temp81, temp83);
-            }
-            if (temp2 is "receive")
-            {
-                object temp84 = Pass_cerl.Run_receive_clauses_1(arg1);
-                object temp85 = Pass_cerl_trees.Run_map_list_2(arg0, temp84);
-                object temp86 = Pass_cerl.Run_receive_timeout_1(arg1);
-                object temp87 = Pass_cerl_trees.Run_map_2(arg0, temp86);
-                object temp88 = Pass_cerl.Run_receive_action_1(arg1);
-                object temp89 = Pass_cerl_trees.Run_map_2(arg0, temp88);
-                return Pass_cerl.Run_update_c_receive_4(arg1, temp85, temp87, temp89);
-            }
-            if (temp2 is "try")
-            {
-                object temp90 = Pass_cerl.Run_try_arg_1(arg1);
-                object temp91 = Pass_cerl_trees.Run_map_2(arg0, temp90);
-                object temp92 = Pass_cerl.Run_try_vars_1(arg1);
-                object temp93 = Pass_cerl_trees.Run_map_list_2(arg0, temp92);
-                object temp94 = Pass_cerl.Run_try_body_1(arg1);
-                object temp95 = Pass_cerl_trees.Run_map_2(arg0, temp94);
-                object temp96 = Pass_cerl.Run_try_evars_1(arg1);
-                object temp97 = Pass_cerl_trees.Run_map_list_2(arg0, temp96);
-                object temp98 = Pass_cerl.Run_try_handler_1(arg1);
-                object temp99 = Pass_cerl_trees.Run_map_2(arg0, temp98);
-                return Pass_cerl.Run_update_c_try_6(arg1, temp91, temp93, temp95, temp97, temp99);
-            }
-            if (temp2 is "catch")
-            {
-                object temp100 = Pass_cerl.Run_catch_body_1(arg1);
-                object temp101 = Pass_cerl_trees.Run_map_2(arg0, temp100);
-                return Pass_cerl.Run_update_c_catch_2(arg1, temp101);
-            }
-            if (temp2 is "binary")
-            {
-                object temp102 = Pass_cerl.Run_binary_segments_1(arg1);
-                object temp103 = Pass_cerl_trees.Run_map_list_2(arg0, temp102);
-                return Pass_cerl.Run_update_c_binary_2(arg1, temp103);
-            }
-            if (temp2 is "bitstr")
-            {
-                object temp104 = Pass_cerl.Run_bitstr_val_1(arg1);
-                object temp105 = Pass_cerl_trees.Run_map_2(arg0, temp104);
-                object temp106 = Pass_cerl.Run_bitstr_size_1(arg1);
-                object temp107 = Pass_cerl_trees.Run_map_2(arg0, temp106);
-                object temp108 = Pass_cerl.Run_bitstr_unit_1(arg1);
-                object temp109 = Pass_cerl_trees.Run_map_2(arg0, temp108);
-                object temp110 = Pass_cerl.Run_bitstr_type_1(arg1);
-                object temp111 = Pass_cerl_trees.Run_map_2(arg0, temp110);
-                object temp112 = Pass_cerl.Run_bitstr_flags_1(arg1);
-                object temp113 = Pass_cerl_trees.Run_map_2(arg0, temp112);
-                return Pass_cerl.Run_update_c_bitstr_6(arg1, temp105, temp107, temp109, temp111, temp113);
-            }
-            if (temp2 is "letrec")
-            {
-                object temp114 = Pass_cerl.Run_letrec_defs_1(arg1);
-                object temp115 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp114);
-                object temp116 = Pass_cerl.Run_letrec_body_1(arg1);
-                object temp117 = Pass_cerl_trees.Run_map_2(arg0, temp116);
-                return Pass_cerl.Run_update_c_letrec_3(arg1, temp115, temp117);
-            }
-            if (temp2 is "module")
-            {
-                object temp118 = Pass_cerl.Run_module_name_1(arg1);
-                object temp119 = Pass_cerl_trees.Run_map_2(arg0, temp118);
-                object temp120 = Pass_cerl.Run_module_exports_1(arg1);
-                object temp121 = Pass_cerl_trees.Run_map_list_2(arg0, temp120);
-                object temp122 = Pass_cerl.Run_module_attrs_1(arg1);
-                object temp123 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp122);
-                object temp124 = Pass_cerl.Run_module_defs_1(arg1);
-                object temp125 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp124);
-                return Pass_cerl.Run_update_c_module_5(arg1, temp119, temp121, temp123, temp125);
-            }
-            if (temp2 is "opaque")
-            {
-                return arg1;
-            }
-            throw Failure("case_clause", temp2);
+
+            return arg1;
+        }
+        if (temp2 is "var")
+        {
+            return arg1;
+        }
+        if (temp2 is "values")
+        {
+            object temp14 = Pass_cerl.Run_values_es_1(arg1);
+            object temp15 = Pass_cerl_trees.Run_map_list_2(arg0, temp14);
+
+            return Pass_cerl.Run_update_c_values_2(arg1, temp15);
+        }
+        if (temp2 is "cons")
+        {
+            object temp16 = Pass_cerl.Run_cons_hd_1(arg1);
+            object temp17 = Pass_cerl_trees.Run_map_2(arg0, temp16);
+            object temp18 = Pass_cerl.Run_cons_tl_1(arg1);
+            object temp19 = Pass_cerl_trees.Run_map_2(arg0, temp18);
+
+            return Pass_cerl.Run_update_c_cons_skel_3(arg1, temp17, temp19);
+        }
+        if (temp2 is "tuple")
+        {
+            object temp20 = Pass_cerl.Run_tuple_es_1(arg1);
+            object temp21 = Pass_cerl_trees.Run_map_list_2(arg0, temp20);
+
+            return Pass_cerl.Run_update_c_tuple_skel_2(arg1, temp21);
+        }
+        if (temp2 is "map")
+        {
+            object temp22 = Pass_cerl.Run_map_arg_1(arg1);
+            object temp23 = Pass_cerl_trees.Run_map_2(arg0, temp22);
+            object temp24 = Pass_cerl.Run_map_es_1(arg1);
+            object temp25 = Pass_cerl_trees.Run_map_list_2(arg0, temp24);
+
+            return Pass_cerl.Run_update_c_map_3(arg1, temp23, temp25);
+        }
+        if (temp2 is "map_pair")
+        {
+            object temp26 = Pass_cerl.Run_map_pair_op_1(arg1);
+            object temp27 = Pass_cerl_trees.Run_map_2(arg0, temp26);
+            object temp28 = Pass_cerl.Run_map_pair_key_1(arg1);
+            object temp29 = Pass_cerl_trees.Run_map_2(arg0, temp28);
+            object temp30 = Pass_cerl.Run_map_pair_val_1(arg1);
+            object temp31 = Pass_cerl_trees.Run_map_2(arg0, temp30);
+
+            return Pass_cerl.Run_update_c_map_pair_4(
+                arg1,
+                temp27,
+                temp29,
+                temp31
+            );
+        }
+        if (temp2 is "record")
+        {
+            object temp32 = Pass_cerl.Run_record_arg_1(arg1);
+            object temp33 = Pass_cerl_trees.Run_map_2(arg0, temp32);
+            object temp34 = Pass_cerl.Run_record_id_1(arg1);
+            object temp35 = Pass_cerl_trees.Run_map_2(arg0, temp34);
+            object temp36 = Pass_cerl.Run_record_es_1(arg1);
+            object temp37 = Pass_cerl_trees.Run_map_list_2(arg0, temp36);
+
+            return Pass_cerl.Run_update_c_record_4(
+                arg1,
+                temp33,
+                temp35,
+                temp37
+            );
+        }
+        if (temp2 is "record_pair")
+        {
+            object temp38 = Pass_cerl.Run_record_pair_key_1(arg1);
+            object temp39 = Pass_cerl_trees.Run_map_2(arg0, temp38);
+            object temp40 = Pass_cerl.Run_record_pair_val_1(arg1);
+            object temp41 = Pass_cerl_trees.Run_map_2(arg0, temp40);
+
+            return Pass_cerl.Run_update_c_record_pair_3(arg1, temp39, temp41);
+        }
+        if (temp2 is "let")
+        {
+            object temp42 = Pass_cerl.Run_let_vars_1(arg1);
+            object temp43 = Pass_cerl_trees.Run_map_list_2(arg0, temp42);
+            object temp44 = Pass_cerl.Run_let_arg_1(arg1);
+            object temp45 = Pass_cerl_trees.Run_map_2(arg0, temp44);
+            object temp46 = Pass_cerl.Run_let_body_1(arg1);
+            object temp47 = Pass_cerl_trees.Run_map_2(arg0, temp46);
+
+            return Pass_cerl.Run_update_c_let_4(
+                arg1,
+                temp43,
+                temp45,
+                temp47
+            );
+        }
+        if (temp2 is "seq")
+        {
+            object temp48 = Pass_cerl.Run_seq_arg_1(arg1);
+            object temp49 = Pass_cerl_trees.Run_map_2(arg0, temp48);
+            object temp50 = Pass_cerl.Run_seq_body_1(arg1);
+            object temp51 = Pass_cerl_trees.Run_map_2(arg0, temp50);
+
+            return Pass_cerl.Run_update_c_seq_3(arg1, temp49, temp51);
+        }
+        if (temp2 is "apply")
+        {
+            object temp52 = Pass_cerl.Run_apply_op_1(arg1);
+            object temp53 = Pass_cerl_trees.Run_map_2(arg0, temp52);
+            object temp54 = Pass_cerl.Run_apply_args_1(arg1);
+            object temp55 = Pass_cerl_trees.Run_map_list_2(arg0, temp54);
+
+            return Pass_cerl.Run_update_c_apply_3(arg1, temp53, temp55);
+        }
+        if (temp2 is "call")
+        {
+            object temp56 = Pass_cerl.Run_call_module_1(arg1);
+            object temp57 = Pass_cerl_trees.Run_map_2(arg0, temp56);
+            object temp58 = Pass_cerl.Run_call_name_1(arg1);
+            object temp59 = Pass_cerl_trees.Run_map_2(arg0, temp58);
+            object temp60 = Pass_cerl.Run_call_args_1(arg1);
+            object temp61 = Pass_cerl_trees.Run_map_list_2(arg0, temp60);
+
+            return Pass_cerl.Run_update_c_call_4(
+                arg1,
+                temp57,
+                temp59,
+                temp61
+            );
+        }
+        if (temp2 is "primop")
+        {
+            object temp62 = Pass_cerl.Run_primop_name_1(arg1);
+            object temp63 = Pass_cerl_trees.Run_map_2(arg0, temp62);
+            object temp64 = Pass_cerl.Run_primop_args_1(arg1);
+            object temp65 = Pass_cerl_trees.Run_map_list_2(arg0, temp64);
+
+            return Pass_cerl.Run_update_c_primop_3(arg1, temp63, temp65);
+        }
+        if (temp2 is "case")
+        {
+            object temp66 = Pass_cerl.Run_case_arg_1(arg1);
+            object temp67 = Pass_cerl_trees.Run_map_2(arg0, temp66);
+            object temp68 = Pass_cerl.Run_case_clauses_1(arg1);
+            object temp69 = Pass_cerl_trees.Run_map_list_2(arg0, temp68);
+
+            return Pass_cerl.Run_update_c_case_3(arg1, temp67, temp69);
+        }
+        if (temp2 is "clause")
+        {
+            object temp70 = Pass_cerl.Run_clause_pats_1(arg1);
+            object temp71 = Pass_cerl_trees.Run_map_list_2(arg0, temp70);
+            object temp72 = Pass_cerl.Run_clause_guard_1(arg1);
+            object temp73 = Pass_cerl_trees.Run_map_2(arg0, temp72);
+            object temp74 = Pass_cerl.Run_clause_body_1(arg1);
+            object temp75 = Pass_cerl_trees.Run_map_2(arg0, temp74);
+
+            return Pass_cerl.Run_update_c_clause_4(
+                arg1,
+                temp71,
+                temp73,
+                temp75
+            );
+        }
+        if (temp2 is "alias")
+        {
+            object temp76 = Pass_cerl.Run_alias_var_1(arg1);
+            object temp77 = Pass_cerl_trees.Run_map_2(arg0, temp76);
+            object temp78 = Pass_cerl.Run_alias_pat_1(arg1);
+            object temp79 = Pass_cerl_trees.Run_map_2(arg0, temp78);
+
+            return Pass_cerl.Run_update_c_alias_3(arg1, temp77, temp79);
+        }
+        if (temp2 is "fun")
+        {
+            object temp80 = Pass_cerl.Run_fun_vars_1(arg1);
+            object temp81 = Pass_cerl_trees.Run_map_list_2(arg0, temp80);
+            object temp82 = Pass_cerl.Run_fun_body_1(arg1);
+            object temp83 = Pass_cerl_trees.Run_map_2(arg0, temp82);
+
+            return Pass_cerl.Run_update_c_fun_3(arg1, temp81, temp83);
+        }
+        if (temp2 is "receive")
+        {
+            object temp84 = Pass_cerl.Run_receive_clauses_1(arg1);
+            object temp85 = Pass_cerl_trees.Run_map_list_2(arg0, temp84);
+            object temp86 = Pass_cerl.Run_receive_timeout_1(arg1);
+            object temp87 = Pass_cerl_trees.Run_map_2(arg0, temp86);
+            object temp88 = Pass_cerl.Run_receive_action_1(arg1);
+            object temp89 = Pass_cerl_trees.Run_map_2(arg0, temp88);
+
+            return Pass_cerl.Run_update_c_receive_4(
+                arg1,
+                temp85,
+                temp87,
+                temp89
+            );
+        }
+        if (temp2 is "try")
+        {
+            object temp90 = Pass_cerl.Run_try_arg_1(arg1);
+            object temp91 = Pass_cerl_trees.Run_map_2(arg0, temp90);
+            object temp92 = Pass_cerl.Run_try_vars_1(arg1);
+            object temp93 = Pass_cerl_trees.Run_map_list_2(arg0, temp92);
+            object temp94 = Pass_cerl.Run_try_body_1(arg1);
+            object temp95 = Pass_cerl_trees.Run_map_2(arg0, temp94);
+            object temp96 = Pass_cerl.Run_try_evars_1(arg1);
+            object temp97 = Pass_cerl_trees.Run_map_list_2(arg0, temp96);
+            object temp98 = Pass_cerl.Run_try_handler_1(arg1);
+            object temp99 = Pass_cerl_trees.Run_map_2(arg0, temp98);
+
+            return Pass_cerl.Run_update_c_try_6(
+                arg1,
+                temp91,
+                temp93,
+                temp95,
+                temp97,
+                temp99
+            );
+        }
+        if (temp2 is "catch")
+        {
+            object temp100 = Pass_cerl.Run_catch_body_1(arg1);
+            object temp101 = Pass_cerl_trees.Run_map_2(arg0, temp100);
+
+            return Pass_cerl.Run_update_c_catch_2(arg1, temp101);
+        }
+        if (temp2 is "binary")
+        {
+            object temp102 = Pass_cerl.Run_binary_segments_1(arg1);
+            object temp103 = Pass_cerl_trees.Run_map_list_2(arg0, temp102);
+
+            return Pass_cerl.Run_update_c_binary_2(arg1, temp103);
+        }
+        if (temp2 is "bitstr")
+        {
+            object temp104 = Pass_cerl.Run_bitstr_val_1(arg1);
+            object temp105 = Pass_cerl_trees.Run_map_2(arg0, temp104);
+            object temp106 = Pass_cerl.Run_bitstr_size_1(arg1);
+            object temp107 = Pass_cerl_trees.Run_map_2(arg0, temp106);
+            object temp108 = Pass_cerl.Run_bitstr_unit_1(arg1);
+            object temp109 = Pass_cerl_trees.Run_map_2(arg0, temp108);
+            object temp110 = Pass_cerl.Run_bitstr_type_1(arg1);
+            object temp111 = Pass_cerl_trees.Run_map_2(arg0, temp110);
+            object temp112 = Pass_cerl.Run_bitstr_flags_1(arg1);
+            object temp113 = Pass_cerl_trees.Run_map_2(arg0, temp112);
+
+            return Pass_cerl.Run_update_c_bitstr_6(
+                arg1,
+                temp105,
+                temp107,
+                temp109,
+                temp111,
+                temp113
+            );
+        }
+        if (temp2 is "letrec")
+        {
+            object temp114 = Pass_cerl.Run_letrec_defs_1(arg1);
+            object temp115 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp114);
+            object temp116 = Pass_cerl.Run_letrec_body_1(arg1);
+            object temp117 = Pass_cerl_trees.Run_map_2(arg0, temp116);
+
+            return Pass_cerl.Run_update_c_letrec_3(arg1, temp115, temp117);
+        }
+        if (temp2 is "module")
+        {
+            object temp118 = Pass_cerl.Run_module_name_1(arg1);
+            object temp119 = Pass_cerl_trees.Run_map_2(arg0, temp118);
+            object temp120 = Pass_cerl.Run_module_exports_1(arg1);
+            object temp121 = Pass_cerl_trees.Run_map_list_2(arg0, temp120);
+            object temp122 = Pass_cerl.Run_module_attrs_1(arg1);
+            object temp123 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp122);
+            object temp124 = Pass_cerl.Run_module_defs_1(arg1);
+            object temp125 = Pass_cerl_trees.Run_map_pairs_2(arg0, temp124);
+
+            return Pass_cerl.Run_update_c_module_5(
+                arg1,
+                temp119,
+                temp121,
+                temp123,
+                temp125
+            );
+        }
+        if (temp2 is "opaque")
+        {
+            return arg1;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_trees:map_list/2
@@ -289,11 +368,12 @@ internal static partial class Pass_cerl_trees
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_cerl_trees.Run_map_2(arg0, cons2.Head);
+
             return TransferCons(temp3, () => Pass_cerl_trees.Step_Run_map_list_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("cerl_trees", "map_list", new object[] { arg0, arg1 });
     }
@@ -311,11 +391,12 @@ internal static partial class Pass_cerl_trees
             object temp4 = Pass_cerl_trees.Run_map_2(arg0, tuple3[0]);
             object temp5 = Pass_cerl_trees.Run_map_2(arg0, tuple3[1]);
             object temp6 = new object[] { temp4, temp5 };
+
             return TransferCons(temp6, () => Pass_cerl_trees.Step_Run_map_pairs_2(arg0, cons2.Tail));
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("cerl_trees", "map_pairs", new object[] { arg0, arg1 });
     }
@@ -323,220 +404,248 @@ internal static partial class Pass_cerl_trees
     // cerl_trees:fold/3
     internal static object Run_fold_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg0;
-            object temp3 = Pass_cerl_trees.Run_fold_1_3(arg0, arg1, arg2);
-            return Apply(temp2, new object[] { arg2, temp3 });
+        object temp2 = arg0;
+        object temp3 = Pass_cerl_trees.Run_fold_1_3(arg0, arg1, arg2);
+
+        return Apply(temp2, new object[] { arg2, temp3 });
     }
 
     // cerl_trees:fold_1/3
     internal static object Run_fold_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl.Run_type_1(arg2);
-            if (temp2 is "literal")
+        object temp2 = Pass_cerl.Run_type_1(arg2);
+        if (temp2 is "literal")
+        {
+            object temp4 = Pass_cerl.Run_concrete_1(arg2);
+            if (temp4 is Link cons6)
             {
-                object temp4 = Pass_cerl.Run_concrete_1(arg2);
-                if (temp4 is Link cons6)
-                {
-                    object temp7 = Pass_cerl.Run_cons_hd_1(arg2);
-                    object temp8 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp7);
-                    object temp9 = Pass_cerl.Run_cons_tl_1(arg2);
-                    return Pass_cerl_trees.Run_fold_3(arg0, temp8, temp9);
-                }
-                if (Guard(() =>
-                {
-                    object temp10 = Builtin("erlang", "tuple_size", new object[] { temp4 });
-                    return Binary("\u003E", temp10, 0L);
-                }))
-                {
-                    object temp11 = Pass_cerl.Run_tuple_es_1(arg2);
-                    return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp11);
-                }
-                    return arg1;
+                object temp7 = Pass_cerl.Run_cons_hd_1(arg2);
+                object temp8 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp7);
+                object temp9 = Pass_cerl.Run_cons_tl_1(arg2);
+
+                return Pass_cerl_trees.Run_fold_3(arg0, temp8, temp9);
             }
-            if (temp2 is "var")
+            if (Guard(() =>
             {
-                return arg1;
-            }
-            if (temp2 is "values")
+                object temp10 = Builtin("erlang", "tuple_size", new object[] { temp4 });
+
+                return Binary("\u003E", temp10, 0L);
+            }))
             {
-                object temp12 = Pass_cerl.Run_values_es_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp12);
+                object temp11 = Pass_cerl.Run_tuple_es_1(arg2);
+
+                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp11);
             }
-            if (temp2 is "cons")
-            {
-                object temp13 = Pass_cerl.Run_cons_hd_1(arg2);
-                object temp14 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp13);
-                object temp15 = Pass_cerl.Run_cons_tl_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp14, temp15);
-            }
-            if (temp2 is "record")
-            {
-                object temp16 = Pass_cerl.Run_record_es_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp16);
-            }
-            if (temp2 is "record_pair")
-            {
-                object temp17 = Pass_cerl.Run_record_pair_key_1(arg2);
-                object temp18 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp17);
-                object temp19 = Pass_cerl.Run_record_pair_val_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp18, temp19);
-            }
-            if (temp2 is "tuple")
-            {
-                object temp20 = Pass_cerl.Run_tuple_es_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp20);
-            }
-            if (temp2 is "map")
-            {
-                object temp21 = Pass_cerl.Run_map_es_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp21);
-            }
-            if (temp2 is "map_pair")
-            {
-                object temp22 = Pass_cerl.Run_map_pair_op_1(arg2);
-                object temp23 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp22);
-                object temp24 = Pass_cerl.Run_map_pair_key_1(arg2);
-                object temp25 = Pass_cerl_trees.Run_fold_3(arg0, temp23, temp24);
-                object temp26 = Pass_cerl.Run_map_pair_val_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp25, temp26);
-            }
-            if (temp2 is "let")
-            {
-                object temp27 = Pass_cerl.Run_let_vars_1(arg2);
-                object temp28 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp27);
-                object temp29 = Pass_cerl.Run_let_arg_1(arg2);
-                object temp30 = Pass_cerl_trees.Run_fold_3(arg0, temp28, temp29);
-                object temp31 = Pass_cerl.Run_let_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp30, temp31);
-            }
-            if (temp2 is "seq")
-            {
-                object temp32 = Pass_cerl.Run_seq_arg_1(arg2);
-                object temp33 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp32);
-                object temp34 = Pass_cerl.Run_seq_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp33, temp34);
-            }
-            if (temp2 is "apply")
-            {
-                object temp35 = Pass_cerl.Run_apply_op_1(arg2);
-                object temp36 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp35);
-                object temp37 = Pass_cerl.Run_apply_args_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, temp36, temp37);
-            }
-            if (temp2 is "call")
-            {
-                object temp38 = Pass_cerl.Run_call_module_1(arg2);
-                object temp39 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp38);
-                object temp40 = Pass_cerl.Run_call_name_1(arg2);
-                object temp41 = Pass_cerl_trees.Run_fold_3(arg0, temp39, temp40);
-                object temp42 = Pass_cerl.Run_call_args_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, temp41, temp42);
-            }
-            if (temp2 is "primop")
-            {
-                object temp43 = Pass_cerl.Run_primop_name_1(arg2);
-                object temp44 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp43);
-                object temp45 = Pass_cerl.Run_primop_args_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, temp44, temp45);
-            }
-            if (temp2 is "case")
-            {
-                object temp46 = Pass_cerl.Run_case_arg_1(arg2);
-                object temp47 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp46);
-                object temp48 = Pass_cerl.Run_case_clauses_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, temp47, temp48);
-            }
-            if (temp2 is "clause")
-            {
-                object temp49 = Pass_cerl.Run_clause_pats_1(arg2);
-                object temp50 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp49);
-                object temp51 = Pass_cerl.Run_clause_guard_1(arg2);
-                object temp52 = Pass_cerl_trees.Run_fold_3(arg0, temp50, temp51);
-                object temp53 = Pass_cerl.Run_clause_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp52, temp53);
-            }
-            if (temp2 is "alias")
-            {
-                object temp54 = Pass_cerl.Run_alias_var_1(arg2);
-                object temp55 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp54);
-                object temp56 = Pass_cerl.Run_alias_pat_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp55, temp56);
-            }
-            if (temp2 is "fun")
-            {
-                object temp57 = Pass_cerl.Run_fun_vars_1(arg2);
-                object temp58 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp57);
-                object temp59 = Pass_cerl.Run_fun_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp58, temp59);
-            }
-            if (temp2 is "receive")
-            {
-                object temp60 = Pass_cerl.Run_receive_clauses_1(arg2);
-                object temp61 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp60);
-                object temp62 = Pass_cerl.Run_receive_timeout_1(arg2);
-                object temp63 = Pass_cerl_trees.Run_fold_3(arg0, temp61, temp62);
-                object temp64 = Pass_cerl.Run_receive_action_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp63, temp64);
-            }
-            if (temp2 is "try")
-            {
-                object temp65 = Pass_cerl.Run_try_arg_1(arg2);
-                object temp66 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp65);
-                object temp67 = Pass_cerl.Run_try_vars_1(arg2);
-                object temp68 = Pass_cerl_trees.Run_fold_list_3(arg0, temp66, temp67);
-                object temp69 = Pass_cerl.Run_try_body_1(arg2);
-                object temp70 = Pass_cerl_trees.Run_fold_3(arg0, temp68, temp69);
-                object temp71 = Pass_cerl.Run_try_evars_1(arg2);
-                object temp72 = Pass_cerl_trees.Run_fold_list_3(arg0, temp70, temp71);
-                object temp73 = Pass_cerl.Run_try_handler_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp72, temp73);
-            }
-            if (temp2 is "catch")
-            {
-                object temp74 = Pass_cerl.Run_catch_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, arg1, temp74);
-            }
-            if (temp2 is "binary")
-            {
-                object temp75 = Pass_cerl.Run_binary_segments_1(arg2);
-                return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp75);
-            }
-            if (temp2 is "bitstr")
-            {
-                object temp76 = Pass_cerl.Run_bitstr_val_1(arg2);
-                object temp77 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp76);
-                object temp78 = Pass_cerl.Run_bitstr_size_1(arg2);
-                object temp79 = Pass_cerl_trees.Run_fold_3(arg0, temp77, temp78);
-                object temp80 = Pass_cerl.Run_bitstr_unit_1(arg2);
-                object temp81 = Pass_cerl_trees.Run_fold_3(arg0, temp79, temp80);
-                object temp82 = Pass_cerl.Run_bitstr_type_1(arg2);
-                object temp83 = Pass_cerl_trees.Run_fold_3(arg0, temp81, temp82);
-                object temp84 = Pass_cerl.Run_bitstr_flags_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp83, temp84);
-            }
-            if (temp2 is "letrec")
-            {
-                object temp85 = Pass_cerl.Run_letrec_defs_1(arg2);
-                object temp86 = Pass_cerl_trees.Run_fold_pairs_3(arg0, arg1, temp85);
-                object temp87 = Pass_cerl.Run_letrec_body_1(arg2);
-                return Pass_cerl_trees.Run_fold_3(arg0, temp86, temp87);
-            }
-            if (temp2 is "module")
-            {
-                object temp88 = Pass_cerl.Run_module_name_1(arg2);
-                object temp89 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp88);
-                object temp90 = Pass_cerl.Run_module_exports_1(arg2);
-                object temp91 = Pass_cerl_trees.Run_fold_list_3(arg0, temp89, temp90);
-                object temp92 = Pass_cerl.Run_module_attrs_1(arg2);
-                object temp93 = Pass_cerl_trees.Run_fold_pairs_3(arg0, temp91, temp92);
-                object temp94 = Pass_cerl.Run_module_defs_1(arg2);
-                return Pass_cerl_trees.Run_fold_pairs_3(arg0, temp93, temp94);
-            }
-            if (temp2 is "opaque")
-            {
-                return arg1;
-            }
-            throw Failure("case_clause", temp2);
+
+            return arg1;
+        }
+        if (temp2 is "var")
+        {
+            return arg1;
+        }
+        if (temp2 is "values")
+        {
+            object temp12 = Pass_cerl.Run_values_es_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp12);
+        }
+        if (temp2 is "cons")
+        {
+            object temp13 = Pass_cerl.Run_cons_hd_1(arg2);
+            object temp14 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp13);
+            object temp15 = Pass_cerl.Run_cons_tl_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp14, temp15);
+        }
+        if (temp2 is "record")
+        {
+            object temp16 = Pass_cerl.Run_record_es_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp16);
+        }
+        if (temp2 is "record_pair")
+        {
+            object temp17 = Pass_cerl.Run_record_pair_key_1(arg2);
+            object temp18 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp17);
+            object temp19 = Pass_cerl.Run_record_pair_val_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp18, temp19);
+        }
+        if (temp2 is "tuple")
+        {
+            object temp20 = Pass_cerl.Run_tuple_es_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp20);
+        }
+        if (temp2 is "map")
+        {
+            object temp21 = Pass_cerl.Run_map_es_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp21);
+        }
+        if (temp2 is "map_pair")
+        {
+            object temp22 = Pass_cerl.Run_map_pair_op_1(arg2);
+            object temp23 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp22);
+            object temp24 = Pass_cerl.Run_map_pair_key_1(arg2);
+            object temp25 = Pass_cerl_trees.Run_fold_3(arg0, temp23, temp24);
+            object temp26 = Pass_cerl.Run_map_pair_val_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp25, temp26);
+        }
+        if (temp2 is "let")
+        {
+            object temp27 = Pass_cerl.Run_let_vars_1(arg2);
+            object temp28 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp27);
+            object temp29 = Pass_cerl.Run_let_arg_1(arg2);
+            object temp30 = Pass_cerl_trees.Run_fold_3(arg0, temp28, temp29);
+            object temp31 = Pass_cerl.Run_let_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp30, temp31);
+        }
+        if (temp2 is "seq")
+        {
+            object temp32 = Pass_cerl.Run_seq_arg_1(arg2);
+            object temp33 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp32);
+            object temp34 = Pass_cerl.Run_seq_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp33, temp34);
+        }
+        if (temp2 is "apply")
+        {
+            object temp35 = Pass_cerl.Run_apply_op_1(arg2);
+            object temp36 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp35);
+            object temp37 = Pass_cerl.Run_apply_args_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, temp36, temp37);
+        }
+        if (temp2 is "call")
+        {
+            object temp38 = Pass_cerl.Run_call_module_1(arg2);
+            object temp39 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp38);
+            object temp40 = Pass_cerl.Run_call_name_1(arg2);
+            object temp41 = Pass_cerl_trees.Run_fold_3(arg0, temp39, temp40);
+            object temp42 = Pass_cerl.Run_call_args_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, temp41, temp42);
+        }
+        if (temp2 is "primop")
+        {
+            object temp43 = Pass_cerl.Run_primop_name_1(arg2);
+            object temp44 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp43);
+            object temp45 = Pass_cerl.Run_primop_args_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, temp44, temp45);
+        }
+        if (temp2 is "case")
+        {
+            object temp46 = Pass_cerl.Run_case_arg_1(arg2);
+            object temp47 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp46);
+            object temp48 = Pass_cerl.Run_case_clauses_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, temp47, temp48);
+        }
+        if (temp2 is "clause")
+        {
+            object temp49 = Pass_cerl.Run_clause_pats_1(arg2);
+            object temp50 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp49);
+            object temp51 = Pass_cerl.Run_clause_guard_1(arg2);
+            object temp52 = Pass_cerl_trees.Run_fold_3(arg0, temp50, temp51);
+            object temp53 = Pass_cerl.Run_clause_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp52, temp53);
+        }
+        if (temp2 is "alias")
+        {
+            object temp54 = Pass_cerl.Run_alias_var_1(arg2);
+            object temp55 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp54);
+            object temp56 = Pass_cerl.Run_alias_pat_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp55, temp56);
+        }
+        if (temp2 is "fun")
+        {
+            object temp57 = Pass_cerl.Run_fun_vars_1(arg2);
+            object temp58 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp57);
+            object temp59 = Pass_cerl.Run_fun_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp58, temp59);
+        }
+        if (temp2 is "receive")
+        {
+            object temp60 = Pass_cerl.Run_receive_clauses_1(arg2);
+            object temp61 = Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp60);
+            object temp62 = Pass_cerl.Run_receive_timeout_1(arg2);
+            object temp63 = Pass_cerl_trees.Run_fold_3(arg0, temp61, temp62);
+            object temp64 = Pass_cerl.Run_receive_action_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp63, temp64);
+        }
+        if (temp2 is "try")
+        {
+            object temp65 = Pass_cerl.Run_try_arg_1(arg2);
+            object temp66 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp65);
+            object temp67 = Pass_cerl.Run_try_vars_1(arg2);
+            object temp68 = Pass_cerl_trees.Run_fold_list_3(arg0, temp66, temp67);
+            object temp69 = Pass_cerl.Run_try_body_1(arg2);
+            object temp70 = Pass_cerl_trees.Run_fold_3(arg0, temp68, temp69);
+            object temp71 = Pass_cerl.Run_try_evars_1(arg2);
+            object temp72 = Pass_cerl_trees.Run_fold_list_3(arg0, temp70, temp71);
+            object temp73 = Pass_cerl.Run_try_handler_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp72, temp73);
+        }
+        if (temp2 is "catch")
+        {
+            object temp74 = Pass_cerl.Run_catch_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, arg1, temp74);
+        }
+        if (temp2 is "binary")
+        {
+            object temp75 = Pass_cerl.Run_binary_segments_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_list_3(arg0, arg1, temp75);
+        }
+        if (temp2 is "bitstr")
+        {
+            object temp76 = Pass_cerl.Run_bitstr_val_1(arg2);
+            object temp77 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp76);
+            object temp78 = Pass_cerl.Run_bitstr_size_1(arg2);
+            object temp79 = Pass_cerl_trees.Run_fold_3(arg0, temp77, temp78);
+            object temp80 = Pass_cerl.Run_bitstr_unit_1(arg2);
+            object temp81 = Pass_cerl_trees.Run_fold_3(arg0, temp79, temp80);
+            object temp82 = Pass_cerl.Run_bitstr_type_1(arg2);
+            object temp83 = Pass_cerl_trees.Run_fold_3(arg0, temp81, temp82);
+            object temp84 = Pass_cerl.Run_bitstr_flags_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp83, temp84);
+        }
+        if (temp2 is "letrec")
+        {
+            object temp85 = Pass_cerl.Run_letrec_defs_1(arg2);
+            object temp86 = Pass_cerl_trees.Run_fold_pairs_3(arg0, arg1, temp85);
+            object temp87 = Pass_cerl.Run_letrec_body_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_3(arg0, temp86, temp87);
+        }
+        if (temp2 is "module")
+        {
+            object temp88 = Pass_cerl.Run_module_name_1(arg2);
+            object temp89 = Pass_cerl_trees.Run_fold_3(arg0, arg1, temp88);
+            object temp90 = Pass_cerl.Run_module_exports_1(arg2);
+            object temp91 = Pass_cerl_trees.Run_fold_list_3(arg0, temp89, temp90);
+            object temp92 = Pass_cerl.Run_module_attrs_1(arg2);
+            object temp93 = Pass_cerl_trees.Run_fold_pairs_3(arg0, temp91, temp92);
+            object temp94 = Pass_cerl.Run_module_defs_1(arg2);
+
+            return Pass_cerl_trees.Run_fold_pairs_3(arg0, temp93, temp94);
+        }
+        if (temp2 is "opaque")
+        {
+            return arg1;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_trees:fold_list/3
@@ -547,19 +656,19 @@ internal static partial class Pass_cerl_trees
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg2 is Link cons2)
-        {
-            object temp3 = Pass_cerl_trees.Run_fold_3(arg0, arg1, cons2.Head);
-            next0 = arg0;
-            next1 = temp3;
-            next2 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg2, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("cerl_trees", "fold_list", new object[] { arg0, arg1, arg2 });
+            if (arg2 is Link cons2)
+            {
+                object temp3 = Pass_cerl_trees.Run_fold_3(arg0, arg1, cons2.Head);
+                next0 = arg0;
+                next1 = temp3;
+                next2 = cons2.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg2, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("cerl_trees", "fold_list", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -571,685 +680,1111 @@ internal static partial class Pass_cerl_trees
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg2 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_cerl_trees.Run_fold_3(arg0, arg1, tuple3[0]);
-            object temp5 = Pass_cerl_trees.Run_fold_3(arg0, temp4, tuple3[1]);
-            next0 = arg0;
-            next1 = temp5;
-            next2 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg2, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("cerl_trees", "fold_pairs", new object[] { arg0, arg1, arg2 });
+            if (arg2 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = Pass_cerl_trees.Run_fold_3(arg0, arg1, tuple3[0]);
+                object temp5 = Pass_cerl_trees.Run_fold_3(arg0, temp4, tuple3[1]);
+                next0 = arg0;
+                next1 = temp5;
+                next2 = cons2.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg2, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("cerl_trees", "fold_pairs", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // cerl_trees:mapfold/3
     internal static object Run_mapfold_3(object arg0, object arg1, object arg2)
     {
-            object temp7 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_T0_5;
-                object merged_A_6;
-                    result4 = new object[] { args2[0], args2[1] };
-                merged_T0_5 = args2[0];
-                merged_A_6 = args2[1];
-                return result4;
-            });
-            return Pass_cerl_trees.Run_mapfold_4(temp7, arg0, arg1, arg2);
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_T0_5;
+            object merged_A_6;
+            result4 = new object[] { args2[0], args2[1] };
+            merged_T0_5 = args2[0];
+            merged_A_6 = args2[1];
+
+            return result4;
+        }
+        );
+
+        return Pass_cerl_trees.Run_mapfold_4(
+            temp7,
+            arg0,
+            arg1,
+            arg2
+        );
     }
 
     // cerl_trees:mapfold/4
-    internal static object Run_mapfold_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_mapfold_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = arg0;
-            object temp3 = Apply(temp2, new object[] { arg3, arg2 });
-            if (temp3 is object[] { Length: 2 } tuple5)
+        object temp2 = arg0;
+        object temp3 = Apply(temp2, new object[] { arg3, arg2 });
+        if (temp3 is object[] { Length: 2 } tuple5)
+        {
+            object temp6 = Pass_cerl.Run_type_1(tuple5[0]);
+            if (temp6 is "literal")
             {
-                object temp6 = Pass_cerl.Run_type_1(tuple5[0]);
-                if (temp6 is "literal")
+                object temp8 = Pass_cerl.Run_concrete_1(tuple5[0]);
+                if (temp8 is Link cons10)
                 {
-                    object temp8 = Pass_cerl.Run_concrete_1(tuple5[0]);
-                    if (temp8 is Link cons10)
+                    object temp11 = Pass_cerl.Run_cons_hd_1(tuple5[0]);
+                    object temp12 = Pass_cerl_trees.Run_mapfold_4(
+                        arg0,
+                        arg1,
+                        tuple5[1],
+                        temp11
+                    );
+                    if (!(temp12 is object[] { Length: 2 } tuple13))
                     {
-                        object temp11 = Pass_cerl.Run_cons_hd_1(tuple5[0]);
-                        object temp12 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp11);
-                        if (!(temp12 is object[] { Length: 2 } tuple13))
-                        {
-                            throw Failure("badmatch", temp12);
-                        }
-                        _ = temp12;
-                        object temp14 = Pass_cerl.Run_cons_tl_1(tuple5[0]);
-                        object temp15 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple13[1], temp14);
-                        if (!(temp15 is object[] { Length: 2 } tuple16))
-                        {
-                            throw Failure("badmatch", temp15);
-                        }
-                        _ = temp15;
-                        object temp17 = arg1;
-                        object temp18 = Pass_cerl.Run_update_c_cons_3(tuple5[0], tuple13[0], tuple16[0]);
-                        return Apply(temp17, new object[] { temp18, tuple16[1] });
+                        throw Failure("badmatch", temp12);
                     }
-                    if (Guard(() =>
+                    _ = temp12;
+                    object temp14 = Pass_cerl.Run_cons_tl_1(tuple5[0]);
+                    object temp15 = Pass_cerl_trees.Run_mapfold_4(
+                        arg0,
+                        arg1,
+                        tuple13[1],
+                        temp14
+                    );
+                    if (!(temp15 is object[] { Length: 2 } tuple16))
                     {
-                        object temp19 = Builtin("erlang", "tuple_size", new object[] { temp8 });
-                        return Binary("\u003E", temp19, 0L);
-                    }))
-                    {
-                        object temp20 = Pass_cerl.Run_tuple_es_1(tuple5[0]);
-                        object temp21 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp20);
-                        if (!(temp21 is object[] { Length: 2 } tuple22))
-                        {
-                            throw Failure("badmatch", temp21);
-                        }
-                        _ = temp21;
-                        object temp23 = arg1;
-                        object temp24 = Pass_cerl.Run_update_c_tuple_2(tuple5[0], tuple22[0]);
-                        return Apply(temp23, new object[] { temp24, tuple22[1] });
+                        throw Failure("badmatch", temp15);
                     }
-                        object temp25 = arg1;
-                        return Apply(temp25, new object[] { tuple5[0], tuple5[1] });
+                    _ = temp15;
+                    object temp17 = arg1;
+                    object temp18 = Pass_cerl.Run_update_c_cons_3(tuple5[0], tuple13[0], tuple16[0]);
+
+                    return Apply(temp17, new object[] { temp18, tuple16[1] });
                 }
-                if (temp6 is "var")
+                if (Guard(() =>
                 {
-                    object temp26 = arg1;
-                    return Apply(temp26, new object[] { tuple5[0], tuple5[1] });
-                }
-                if (temp6 is "values")
+                    object temp19 = Builtin("erlang", "tuple_size", new object[] { temp8 });
+
+                    return Binary("\u003E", temp19, 0L);
+                }))
                 {
-                    object temp27 = Pass_cerl.Run_values_es_1(tuple5[0]);
-                    object temp28 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp27);
-                    if (!(temp28 is object[] { Length: 2 } tuple29))
+                    object temp20 = Pass_cerl.Run_tuple_es_1(tuple5[0]);
+                    object temp21 = Pass_cerl_trees.Run_mapfold_list_4(
+                        arg0,
+                        arg1,
+                        tuple5[1],
+                        temp20
+                    );
+                    if (!(temp21 is object[] { Length: 2 } tuple22))
                     {
-                        throw Failure("badmatch", temp28);
+                        throw Failure("badmatch", temp21);
                     }
-                    _ = temp28;
-                    object temp30 = arg1;
-                    object temp31 = Pass_cerl.Run_update_c_values_2(tuple5[0], tuple29[0]);
-                    return Apply(temp30, new object[] { temp31, tuple29[1] });
+                    _ = temp21;
+                    object temp23 = arg1;
+                    object temp24 = Pass_cerl.Run_update_c_tuple_2(tuple5[0], tuple22[0]);
+
+                    return Apply(temp23, new object[] { temp24, tuple22[1] });
                 }
-                if (temp6 is "cons")
-                {
-                    object temp32 = Pass_cerl.Run_cons_hd_1(tuple5[0]);
-                    object temp33 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp32);
-                    if (!(temp33 is object[] { Length: 2 } tuple34))
-                    {
-                        throw Failure("badmatch", temp33);
-                    }
-                    _ = temp33;
-                    object temp35 = Pass_cerl.Run_cons_tl_1(tuple5[0]);
-                    object temp36 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple34[1], temp35);
-                    if (!(temp36 is object[] { Length: 2 } tuple37))
-                    {
-                        throw Failure("badmatch", temp36);
-                    }
-                    _ = temp36;
-                    object temp38 = arg1;
-                    object temp39 = Pass_cerl.Run_update_c_cons_skel_3(tuple5[0], tuple34[0], tuple37[0]);
-                    return Apply(temp38, new object[] { temp39, tuple37[1] });
-                }
-                if (temp6 is "tuple")
-                {
-                    object temp40 = Pass_cerl.Run_tuple_es_1(tuple5[0]);
-                    object temp41 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp40);
-                    if (!(temp41 is object[] { Length: 2 } tuple42))
-                    {
-                        throw Failure("badmatch", temp41);
-                    }
-                    _ = temp41;
-                    object temp43 = arg1;
-                    object temp44 = Pass_cerl.Run_update_c_tuple_skel_2(tuple5[0], tuple42[0]);
-                    return Apply(temp43, new object[] { temp44, tuple42[1] });
-                }
-                if (temp6 is "map")
-                {
-                    object temp45 = Pass_cerl.Run_map_arg_1(tuple5[0]);
-                    object temp46 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp45);
-                    if (!(temp46 is object[] { Length: 2 } tuple47))
-                    {
-                        throw Failure("badmatch", temp46);
-                    }
-                    _ = temp46;
-                    object temp48 = Pass_cerl.Run_map_es_1(tuple5[0]);
-                    object temp49 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple47[1], temp48);
-                    if (!(temp49 is object[] { Length: 2 } tuple50))
-                    {
-                        throw Failure("badmatch", temp49);
-                    }
-                    _ = temp49;
-                    object temp51 = arg1;
-                    object temp52 = Pass_cerl.Run_update_c_map_3(tuple5[0], tuple47[0], tuple50[0]);
-                    return Apply(temp51, new object[] { temp52, tuple50[1] });
-                }
-                if (temp6 is "map_pair")
-                {
-                    object temp53 = Pass_cerl.Run_map_pair_op_1(tuple5[0]);
-                    object temp54 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp53);
-                    if (!(temp54 is object[] { Length: 2 } tuple55))
-                    {
-                        throw Failure("badmatch", temp54);
-                    }
-                    _ = temp54;
-                    object temp56 = Pass_cerl.Run_map_pair_key_1(tuple5[0]);
-                    object temp57 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple55[1], temp56);
-                    if (!(temp57 is object[] { Length: 2 } tuple58))
-                    {
-                        throw Failure("badmatch", temp57);
-                    }
-                    _ = temp57;
-                    object temp59 = Pass_cerl.Run_map_pair_val_1(tuple5[0]);
-                    object temp60 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple58[1], temp59);
-                    if (!(temp60 is object[] { Length: 2 } tuple61))
-                    {
-                        throw Failure("badmatch", temp60);
-                    }
-                    _ = temp60;
-                    object temp62 = arg1;
-                    object temp63 = Pass_cerl.Run_update_c_map_pair_4(tuple5[0], tuple55[0], tuple58[0], tuple61[0]);
-                    return Apply(temp62, new object[] { temp63, tuple61[1] });
-                }
-                if (temp6 is "record")
-                {
-                    object temp64 = Pass_cerl.Run_record_arg_1(tuple5[0]);
-                    object temp65 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp64);
-                    if (!(temp65 is object[] { Length: 2 } tuple66))
-                    {
-                        throw Failure("badmatch", temp65);
-                    }
-                    _ = temp65;
-                    object temp67 = Pass_cerl.Run_record_id_1(tuple5[0]);
-                    object temp68 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple66[1], temp67);
-                    if (!(temp68 is object[] { Length: 2 } tuple69))
-                    {
-                        throw Failure("badmatch", temp68);
-                    }
-                    _ = temp68;
-                    object temp70 = Pass_cerl.Run_record_es_1(tuple5[0]);
-                    object temp71 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple69[1], temp70);
-                    if (!(temp71 is object[] { Length: 2 } tuple72))
-                    {
-                        throw Failure("badmatch", temp71);
-                    }
-                    _ = temp71;
-                    object temp73 = arg1;
-                    object temp74 = Pass_cerl.Run_update_c_record_4(tuple5[0], tuple66[0], tuple69[0], tuple72[0]);
-                    return Apply(temp73, new object[] { temp74, tuple72[1] });
-                }
-                if (temp6 is "record_pair")
-                {
-                    object temp75 = Pass_cerl.Run_record_pair_key_1(tuple5[0]);
-                    object temp76 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp75);
-                    if (!(temp76 is object[] { Length: 2 } tuple77))
-                    {
-                        throw Failure("badmatch", temp76);
-                    }
-                    _ = temp76;
-                    object temp78 = Pass_cerl.Run_record_pair_val_1(tuple5[0]);
-                    object temp79 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple77[1], temp78);
-                    if (!(temp79 is object[] { Length: 2 } tuple80))
-                    {
-                        throw Failure("badmatch", temp79);
-                    }
-                    _ = temp79;
-                    object temp81 = arg1;
-                    object temp82 = Pass_cerl.Run_update_c_record_pair_3(tuple5[0], tuple77[0], tuple80[0]);
-                    return Apply(temp81, new object[] { temp82, tuple80[1] });
-                }
-                if (temp6 is "let")
-                {
-                    object temp83 = Pass_cerl.Run_let_vars_1(tuple5[0]);
-                    object temp84 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp83);
-                    if (!(temp84 is object[] { Length: 2 } tuple85))
-                    {
-                        throw Failure("badmatch", temp84);
-                    }
-                    _ = temp84;
-                    object temp86 = Pass_cerl.Run_let_arg_1(tuple5[0]);
-                    object temp87 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple85[1], temp86);
-                    if (!(temp87 is object[] { Length: 2 } tuple88))
-                    {
-                        throw Failure("badmatch", temp87);
-                    }
-                    _ = temp87;
-                    object temp89 = Pass_cerl.Run_let_body_1(tuple5[0]);
-                    object temp90 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple88[1], temp89);
-                    if (!(temp90 is object[] { Length: 2 } tuple91))
-                    {
-                        throw Failure("badmatch", temp90);
-                    }
-                    _ = temp90;
-                    object temp92 = arg1;
-                    object temp93 = Pass_cerl.Run_update_c_let_4(tuple5[0], tuple85[0], tuple88[0], tuple91[0]);
-                    return Apply(temp92, new object[] { temp93, tuple91[1] });
-                }
-                if (temp6 is "seq")
-                {
-                    object temp94 = Pass_cerl.Run_seq_arg_1(tuple5[0]);
-                    object temp95 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp94);
-                    if (!(temp95 is object[] { Length: 2 } tuple96))
-                    {
-                        throw Failure("badmatch", temp95);
-                    }
-                    _ = temp95;
-                    object temp97 = Pass_cerl.Run_seq_body_1(tuple5[0]);
-                    object temp98 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple96[1], temp97);
-                    if (!(temp98 is object[] { Length: 2 } tuple99))
-                    {
-                        throw Failure("badmatch", temp98);
-                    }
-                    _ = temp98;
-                    object temp100 = arg1;
-                    object temp101 = Pass_cerl.Run_update_c_seq_3(tuple5[0], tuple96[0], tuple99[0]);
-                    return Apply(temp100, new object[] { temp101, tuple99[1] });
-                }
-                if (temp6 is "apply")
-                {
-                    object temp102 = Pass_cerl.Run_apply_op_1(tuple5[0]);
-                    object temp103 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp102);
-                    if (!(temp103 is object[] { Length: 2 } tuple104))
-                    {
-                        throw Failure("badmatch", temp103);
-                    }
-                    _ = temp103;
-                    object temp105 = Pass_cerl.Run_apply_args_1(tuple5[0]);
-                    object temp106 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple104[1], temp105);
-                    if (!(temp106 is object[] { Length: 2 } tuple107))
-                    {
-                        throw Failure("badmatch", temp106);
-                    }
-                    _ = temp106;
-                    object temp108 = arg1;
-                    object temp109 = Pass_cerl.Run_update_c_apply_3(tuple5[0], tuple104[0], tuple107[0]);
-                    return Apply(temp108, new object[] { temp109, tuple107[1] });
-                }
-                if (temp6 is "call")
-                {
-                    object temp110 = Pass_cerl.Run_call_module_1(tuple5[0]);
-                    object temp111 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp110);
-                    if (!(temp111 is object[] { Length: 2 } tuple112))
-                    {
-                        throw Failure("badmatch", temp111);
-                    }
-                    _ = temp111;
-                    object temp113 = Pass_cerl.Run_call_name_1(tuple5[0]);
-                    object temp114 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple112[1], temp113);
-                    if (!(temp114 is object[] { Length: 2 } tuple115))
-                    {
-                        throw Failure("badmatch", temp114);
-                    }
-                    _ = temp114;
-                    object temp116 = Pass_cerl.Run_call_args_1(tuple5[0]);
-                    object temp117 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple115[1], temp116);
-                    if (!(temp117 is object[] { Length: 2 } tuple118))
-                    {
-                        throw Failure("badmatch", temp117);
-                    }
-                    _ = temp117;
-                    object temp119 = arg1;
-                    object temp120 = Pass_cerl.Run_update_c_call_4(tuple5[0], tuple112[0], tuple115[0], tuple118[0]);
-                    return Apply(temp119, new object[] { temp120, tuple118[1] });
-                }
-                if (temp6 is "primop")
-                {
-                    object temp121 = Pass_cerl.Run_primop_name_1(tuple5[0]);
-                    object temp122 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp121);
-                    if (!(temp122 is object[] { Length: 2 } tuple123))
-                    {
-                        throw Failure("badmatch", temp122);
-                    }
-                    _ = temp122;
-                    object temp124 = Pass_cerl.Run_primop_args_1(tuple5[0]);
-                    object temp125 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple123[1], temp124);
-                    if (!(temp125 is object[] { Length: 2 } tuple126))
-                    {
-                        throw Failure("badmatch", temp125);
-                    }
-                    _ = temp125;
-                    object temp127 = arg1;
-                    object temp128 = Pass_cerl.Run_update_c_primop_3(tuple5[0], tuple123[0], tuple126[0]);
-                    return Apply(temp127, new object[] { temp128, tuple126[1] });
-                }
-                if (temp6 is "case")
-                {
-                    object temp129 = Pass_cerl.Run_case_arg_1(tuple5[0]);
-                    object temp130 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp129);
-                    if (!(temp130 is object[] { Length: 2 } tuple131))
-                    {
-                        throw Failure("badmatch", temp130);
-                    }
-                    _ = temp130;
-                    object temp132 = Pass_cerl.Run_case_clauses_1(tuple5[0]);
-                    object temp133 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple131[1], temp132);
-                    if (!(temp133 is object[] { Length: 2 } tuple134))
-                    {
-                        throw Failure("badmatch", temp133);
-                    }
-                    _ = temp133;
-                    object temp135 = arg1;
-                    object temp136 = Pass_cerl.Run_update_c_case_3(tuple5[0], tuple131[0], tuple134[0]);
-                    return Apply(temp135, new object[] { temp136, tuple134[1] });
-                }
-                if (temp6 is "clause")
-                {
-                    object temp137 = Pass_cerl.Run_clause_pats_1(tuple5[0]);
-                    object temp138 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp137);
-                    if (!(temp138 is object[] { Length: 2 } tuple139))
-                    {
-                        throw Failure("badmatch", temp138);
-                    }
-                    _ = temp138;
-                    object temp140 = Pass_cerl.Run_clause_guard_1(tuple5[0]);
-                    object temp141 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple139[1], temp140);
-                    if (!(temp141 is object[] { Length: 2 } tuple142))
-                    {
-                        throw Failure("badmatch", temp141);
-                    }
-                    _ = temp141;
-                    object temp143 = Pass_cerl.Run_clause_body_1(tuple5[0]);
-                    object temp144 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple142[1], temp143);
-                    if (!(temp144 is object[] { Length: 2 } tuple145))
-                    {
-                        throw Failure("badmatch", temp144);
-                    }
-                    _ = temp144;
-                    object temp146 = arg1;
-                    object temp147 = Pass_cerl.Run_update_c_clause_4(tuple5[0], tuple139[0], tuple142[0], tuple145[0]);
-                    return Apply(temp146, new object[] { temp147, tuple145[1] });
-                }
-                if (temp6 is "alias")
-                {
-                    object temp148 = Pass_cerl.Run_alias_var_1(tuple5[0]);
-                    object temp149 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp148);
-                    if (!(temp149 is object[] { Length: 2 } tuple150))
-                    {
-                        throw Failure("badmatch", temp149);
-                    }
-                    _ = temp149;
-                    object temp151 = Pass_cerl.Run_alias_pat_1(tuple5[0]);
-                    object temp152 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple150[1], temp151);
-                    if (!(temp152 is object[] { Length: 2 } tuple153))
-                    {
-                        throw Failure("badmatch", temp152);
-                    }
-                    _ = temp152;
-                    object temp154 = arg1;
-                    object temp155 = Pass_cerl.Run_update_c_alias_3(tuple5[0], tuple150[0], tuple153[0]);
-                    return Apply(temp154, new object[] { temp155, tuple153[1] });
-                }
-                if (temp6 is "fun")
-                {
-                    object temp156 = Pass_cerl.Run_fun_vars_1(tuple5[0]);
-                    object temp157 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp156);
-                    if (!(temp157 is object[] { Length: 2 } tuple158))
-                    {
-                        throw Failure("badmatch", temp157);
-                    }
-                    _ = temp157;
-                    object temp159 = Pass_cerl.Run_fun_body_1(tuple5[0]);
-                    object temp160 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple158[1], temp159);
-                    if (!(temp160 is object[] { Length: 2 } tuple161))
-                    {
-                        throw Failure("badmatch", temp160);
-                    }
-                    _ = temp160;
-                    object temp162 = arg1;
-                    object temp163 = Pass_cerl.Run_update_c_fun_3(tuple5[0], tuple158[0], tuple161[0]);
-                    return Apply(temp162, new object[] { temp163, tuple161[1] });
-                }
-                if (temp6 is "receive")
-                {
-                    object temp164 = Pass_cerl.Run_receive_clauses_1(tuple5[0]);
-                    object temp165 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp164);
-                    if (!(temp165 is object[] { Length: 2 } tuple166))
-                    {
-                        throw Failure("badmatch", temp165);
-                    }
-                    _ = temp165;
-                    object temp167 = Pass_cerl.Run_receive_timeout_1(tuple5[0]);
-                    object temp168 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple166[1], temp167);
-                    if (!(temp168 is object[] { Length: 2 } tuple169))
-                    {
-                        throw Failure("badmatch", temp168);
-                    }
-                    _ = temp168;
-                    object temp170 = Pass_cerl.Run_receive_action_1(tuple5[0]);
-                    object temp171 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple169[1], temp170);
-                    if (!(temp171 is object[] { Length: 2 } tuple172))
-                    {
-                        throw Failure("badmatch", temp171);
-                    }
-                    _ = temp171;
-                    object temp173 = arg1;
-                    object temp174 = Pass_cerl.Run_update_c_receive_4(tuple5[0], tuple166[0], tuple169[0], tuple172[0]);
-                    return Apply(temp173, new object[] { temp174, tuple172[1] });
-                }
-                if (temp6 is "try")
-                {
-                    object temp175 = Pass_cerl.Run_try_arg_1(tuple5[0]);
-                    object temp176 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp175);
-                    if (!(temp176 is object[] { Length: 2 } tuple177))
-                    {
-                        throw Failure("badmatch", temp176);
-                    }
-                    _ = temp176;
-                    object temp178 = Pass_cerl.Run_try_vars_1(tuple5[0]);
-                    object temp179 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple177[1], temp178);
-                    if (!(temp179 is object[] { Length: 2 } tuple180))
-                    {
-                        throw Failure("badmatch", temp179);
-                    }
-                    _ = temp179;
-                    object temp181 = Pass_cerl.Run_try_body_1(tuple5[0]);
-                    object temp182 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple180[1], temp181);
-                    if (!(temp182 is object[] { Length: 2 } tuple183))
-                    {
-                        throw Failure("badmatch", temp182);
-                    }
-                    _ = temp182;
-                    object temp184 = Pass_cerl.Run_try_evars_1(tuple5[0]);
-                    object temp185 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple183[1], temp184);
-                    if (!(temp185 is object[] { Length: 2 } tuple186))
-                    {
-                        throw Failure("badmatch", temp185);
-                    }
-                    _ = temp185;
-                    object temp187 = Pass_cerl.Run_try_handler_1(tuple5[0]);
-                    object temp188 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple186[1], temp187);
-                    if (!(temp188 is object[] { Length: 2 } tuple189))
-                    {
-                        throw Failure("badmatch", temp188);
-                    }
-                    _ = temp188;
-                    object temp190 = arg1;
-                    object temp191 = Pass_cerl.Run_update_c_try_6(tuple5[0], tuple177[0], tuple180[0], tuple183[0], tuple186[0], tuple189[0]);
-                    return Apply(temp190, new object[] { temp191, tuple189[1] });
-                }
-                if (temp6 is "catch")
-                {
-                    object temp192 = Pass_cerl.Run_catch_body_1(tuple5[0]);
-                    object temp193 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp192);
-                    if (!(temp193 is object[] { Length: 2 } tuple194))
-                    {
-                        throw Failure("badmatch", temp193);
-                    }
-                    _ = temp193;
-                    object temp195 = arg1;
-                    object temp196 = Pass_cerl.Run_update_c_catch_2(tuple5[0], tuple194[0]);
-                    return Apply(temp195, new object[] { temp196, tuple194[1] });
-                }
-                if (temp6 is "binary")
-                {
-                    object temp197 = Pass_cerl.Run_binary_segments_1(tuple5[0]);
-                    object temp198 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple5[1], temp197);
-                    if (!(temp198 is object[] { Length: 2 } tuple199))
-                    {
-                        throw Failure("badmatch", temp198);
-                    }
-                    _ = temp198;
-                    object temp200 = arg1;
-                    object temp201 = Pass_cerl.Run_update_c_binary_2(tuple5[0], tuple199[0]);
-                    return Apply(temp200, new object[] { temp201, tuple199[1] });
-                }
-                if (temp6 is "bitstr")
-                {
-                    object temp202 = Pass_cerl.Run_bitstr_val_1(tuple5[0]);
-                    object temp203 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp202);
-                    if (!(temp203 is object[] { Length: 2 } tuple204))
-                    {
-                        throw Failure("badmatch", temp203);
-                    }
-                    _ = temp203;
-                    object temp205 = Pass_cerl.Run_bitstr_size_1(tuple5[0]);
-                    object temp206 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple204[1], temp205);
-                    if (!(temp206 is object[] { Length: 2 } tuple207))
-                    {
-                        throw Failure("badmatch", temp206);
-                    }
-                    _ = temp206;
-                    object temp208 = Pass_cerl.Run_bitstr_unit_1(tuple5[0]);
-                    object temp209 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple207[1], temp208);
-                    if (!(temp209 is object[] { Length: 2 } tuple210))
-                    {
-                        throw Failure("badmatch", temp209);
-                    }
-                    _ = temp209;
-                    object temp211 = Pass_cerl.Run_bitstr_type_1(tuple5[0]);
-                    object temp212 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple210[1], temp211);
-                    if (!(temp212 is object[] { Length: 2 } tuple213))
-                    {
-                        throw Failure("badmatch", temp212);
-                    }
-                    _ = temp212;
-                    object temp214 = Pass_cerl.Run_bitstr_flags_1(tuple5[0]);
-                    object temp215 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple213[1], temp214);
-                    if (!(temp215 is object[] { Length: 2 } tuple216))
-                    {
-                        throw Failure("badmatch", temp215);
-                    }
-                    _ = temp215;
-                    object temp217 = arg1;
-                    object temp218 = Pass_cerl.Run_update_c_bitstr_6(tuple5[0], tuple204[0], tuple207[0], tuple210[0], tuple213[0], tuple216[0]);
-                    return Apply(temp217, new object[] { temp218, tuple216[1] });
-                }
-                if (temp6 is "letrec")
-                {
-                    object temp219 = Pass_cerl.Run_letrec_defs_1(tuple5[0]);
-                    object temp220 = Pass_cerl_trees.Run_mapfold_pairs_4(arg0, arg1, tuple5[1], temp219);
-                    if (!(temp220 is object[] { Length: 2 } tuple221))
-                    {
-                        throw Failure("badmatch", temp220);
-                    }
-                    _ = temp220;
-                    object temp222 = Pass_cerl.Run_letrec_body_1(tuple5[0]);
-                    object temp223 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple221[1], temp222);
-                    if (!(temp223 is object[] { Length: 2 } tuple224))
-                    {
-                        throw Failure("badmatch", temp223);
-                    }
-                    _ = temp223;
-                    object temp225 = arg1;
-                    object temp226 = Pass_cerl.Run_update_c_letrec_3(tuple5[0], tuple221[0], tuple224[0]);
-                    return Apply(temp225, new object[] { temp226, tuple224[1] });
-                }
-                if (temp6 is "module")
-                {
-                    object temp227 = Pass_cerl.Run_module_name_1(tuple5[0]);
-                    object temp228 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], temp227);
-                    if (!(temp228 is object[] { Length: 2 } tuple229))
-                    {
-                        throw Failure("badmatch", temp228);
-                    }
-                    _ = temp228;
-                    object temp230 = Pass_cerl.Run_module_exports_1(tuple5[0]);
-                    object temp231 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple229[1], temp230);
-                    if (!(temp231 is object[] { Length: 2 } tuple232))
-                    {
-                        throw Failure("badmatch", temp231);
-                    }
-                    _ = temp231;
-                    object temp233 = Pass_cerl.Run_module_attrs_1(tuple5[0]);
-                    object temp234 = Pass_cerl_trees.Run_mapfold_pairs_4(arg0, arg1, tuple232[1], temp233);
-                    if (!(temp234 is object[] { Length: 2 } tuple235))
-                    {
-                        throw Failure("badmatch", temp234);
-                    }
-                    _ = temp234;
-                    object temp236 = Pass_cerl.Run_module_defs_1(tuple5[0]);
-                    object temp237 = Pass_cerl_trees.Run_mapfold_pairs_4(arg0, arg1, tuple235[1], temp236);
-                    if (!(temp237 is object[] { Length: 2 } tuple238))
-                    {
-                        throw Failure("badmatch", temp237);
-                    }
-                    _ = temp237;
-                    object temp239 = arg1;
-                    object temp240 = Pass_cerl.Run_update_c_module_5(tuple5[0], tuple229[0], tuple232[0], tuple235[0], tuple238[0]);
-                    return Apply(temp239, new object[] { temp240, tuple238[1] });
-                }
-                if (temp6 is "opaque")
-                {
-                    object temp241 = arg1;
-                    return Apply(temp241, new object[] { tuple5[0], tuple5[1] });
-                }
-                throw Failure("case_clause", temp6);
+                object temp25 = arg1;
+
+                return Apply(temp25, new object[] { tuple5[0], tuple5[1] });
             }
-            if (temp3 is "skip")
+            if (temp6 is "var")
             {
-                return new object[] { arg3, arg2 };
+                object temp26 = arg1;
+
+                return Apply(temp26, new object[] { tuple5[0], tuple5[1] });
             }
-            throw Failure("case_clause", temp3);
+            if (temp6 is "values")
+            {
+                object temp27 = Pass_cerl.Run_values_es_1(tuple5[0]);
+                object temp28 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp27
+                );
+                if (!(temp28 is object[] { Length: 2 } tuple29))
+                {
+                    throw Failure("badmatch", temp28);
+                }
+                _ = temp28;
+                object temp30 = arg1;
+                object temp31 = Pass_cerl.Run_update_c_values_2(tuple5[0], tuple29[0]);
+
+                return Apply(temp30, new object[] { temp31, tuple29[1] });
+            }
+            if (temp6 is "cons")
+            {
+                object temp32 = Pass_cerl.Run_cons_hd_1(tuple5[0]);
+                object temp33 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp32
+                );
+                if (!(temp33 is object[] { Length: 2 } tuple34))
+                {
+                    throw Failure("badmatch", temp33);
+                }
+                _ = temp33;
+                object temp35 = Pass_cerl.Run_cons_tl_1(tuple5[0]);
+                object temp36 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple34[1],
+                    temp35
+                );
+                if (!(temp36 is object[] { Length: 2 } tuple37))
+                {
+                    throw Failure("badmatch", temp36);
+                }
+                _ = temp36;
+                object temp38 = arg1;
+                object temp39 = Pass_cerl.Run_update_c_cons_skel_3(tuple5[0], tuple34[0], tuple37[0]);
+
+                return Apply(temp38, new object[] { temp39, tuple37[1] });
+            }
+            if (temp6 is "tuple")
+            {
+                object temp40 = Pass_cerl.Run_tuple_es_1(tuple5[0]);
+                object temp41 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp40
+                );
+                if (!(temp41 is object[] { Length: 2 } tuple42))
+                {
+                    throw Failure("badmatch", temp41);
+                }
+                _ = temp41;
+                object temp43 = arg1;
+                object temp44 = Pass_cerl.Run_update_c_tuple_skel_2(tuple5[0], tuple42[0]);
+
+                return Apply(temp43, new object[] { temp44, tuple42[1] });
+            }
+            if (temp6 is "map")
+            {
+                object temp45 = Pass_cerl.Run_map_arg_1(tuple5[0]);
+                object temp46 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp45
+                );
+                if (!(temp46 is object[] { Length: 2 } tuple47))
+                {
+                    throw Failure("badmatch", temp46);
+                }
+                _ = temp46;
+                object temp48 = Pass_cerl.Run_map_es_1(tuple5[0]);
+                object temp49 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple47[1],
+                    temp48
+                );
+                if (!(temp49 is object[] { Length: 2 } tuple50))
+                {
+                    throw Failure("badmatch", temp49);
+                }
+                _ = temp49;
+                object temp51 = arg1;
+                object temp52 = Pass_cerl.Run_update_c_map_3(tuple5[0], tuple47[0], tuple50[0]);
+
+                return Apply(temp51, new object[] { temp52, tuple50[1] });
+            }
+            if (temp6 is "map_pair")
+            {
+                object temp53 = Pass_cerl.Run_map_pair_op_1(tuple5[0]);
+                object temp54 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp53
+                );
+                if (!(temp54 is object[] { Length: 2 } tuple55))
+                {
+                    throw Failure("badmatch", temp54);
+                }
+                _ = temp54;
+                object temp56 = Pass_cerl.Run_map_pair_key_1(tuple5[0]);
+                object temp57 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple55[1],
+                    temp56
+                );
+                if (!(temp57 is object[] { Length: 2 } tuple58))
+                {
+                    throw Failure("badmatch", temp57);
+                }
+                _ = temp57;
+                object temp59 = Pass_cerl.Run_map_pair_val_1(tuple5[0]);
+                object temp60 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple58[1],
+                    temp59
+                );
+                if (!(temp60 is object[] { Length: 2 } tuple61))
+                {
+                    throw Failure("badmatch", temp60);
+                }
+                _ = temp60;
+                object temp62 = arg1;
+                object temp63 = Pass_cerl.Run_update_c_map_pair_4(
+                    tuple5[0],
+                    tuple55[0],
+                    tuple58[0],
+                    tuple61[0]
+                );
+
+                return Apply(temp62, new object[] { temp63, tuple61[1] });
+            }
+            if (temp6 is "record")
+            {
+                object temp64 = Pass_cerl.Run_record_arg_1(tuple5[0]);
+                object temp65 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp64
+                );
+                if (!(temp65 is object[] { Length: 2 } tuple66))
+                {
+                    throw Failure("badmatch", temp65);
+                }
+                _ = temp65;
+                object temp67 = Pass_cerl.Run_record_id_1(tuple5[0]);
+                object temp68 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple66[1],
+                    temp67
+                );
+                if (!(temp68 is object[] { Length: 2 } tuple69))
+                {
+                    throw Failure("badmatch", temp68);
+                }
+                _ = temp68;
+                object temp70 = Pass_cerl.Run_record_es_1(tuple5[0]);
+                object temp71 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple69[1],
+                    temp70
+                );
+                if (!(temp71 is object[] { Length: 2 } tuple72))
+                {
+                    throw Failure("badmatch", temp71);
+                }
+                _ = temp71;
+                object temp73 = arg1;
+                object temp74 = Pass_cerl.Run_update_c_record_4(
+                    tuple5[0],
+                    tuple66[0],
+                    tuple69[0],
+                    tuple72[0]
+                );
+
+                return Apply(temp73, new object[] { temp74, tuple72[1] });
+            }
+            if (temp6 is "record_pair")
+            {
+                object temp75 = Pass_cerl.Run_record_pair_key_1(tuple5[0]);
+                object temp76 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp75
+                );
+                if (!(temp76 is object[] { Length: 2 } tuple77))
+                {
+                    throw Failure("badmatch", temp76);
+                }
+                _ = temp76;
+                object temp78 = Pass_cerl.Run_record_pair_val_1(tuple5[0]);
+                object temp79 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple77[1],
+                    temp78
+                );
+                if (!(temp79 is object[] { Length: 2 } tuple80))
+                {
+                    throw Failure("badmatch", temp79);
+                }
+                _ = temp79;
+                object temp81 = arg1;
+                object temp82 = Pass_cerl.Run_update_c_record_pair_3(tuple5[0], tuple77[0], tuple80[0]);
+
+                return Apply(temp81, new object[] { temp82, tuple80[1] });
+            }
+            if (temp6 is "let")
+            {
+                object temp83 = Pass_cerl.Run_let_vars_1(tuple5[0]);
+                object temp84 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp83
+                );
+                if (!(temp84 is object[] { Length: 2 } tuple85))
+                {
+                    throw Failure("badmatch", temp84);
+                }
+                _ = temp84;
+                object temp86 = Pass_cerl.Run_let_arg_1(tuple5[0]);
+                object temp87 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple85[1],
+                    temp86
+                );
+                if (!(temp87 is object[] { Length: 2 } tuple88))
+                {
+                    throw Failure("badmatch", temp87);
+                }
+                _ = temp87;
+                object temp89 = Pass_cerl.Run_let_body_1(tuple5[0]);
+                object temp90 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple88[1],
+                    temp89
+                );
+                if (!(temp90 is object[] { Length: 2 } tuple91))
+                {
+                    throw Failure("badmatch", temp90);
+                }
+                _ = temp90;
+                object temp92 = arg1;
+                object temp93 = Pass_cerl.Run_update_c_let_4(
+                    tuple5[0],
+                    tuple85[0],
+                    tuple88[0],
+                    tuple91[0]
+                );
+
+                return Apply(temp92, new object[] { temp93, tuple91[1] });
+            }
+            if (temp6 is "seq")
+            {
+                object temp94 = Pass_cerl.Run_seq_arg_1(tuple5[0]);
+                object temp95 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp94
+                );
+                if (!(temp95 is object[] { Length: 2 } tuple96))
+                {
+                    throw Failure("badmatch", temp95);
+                }
+                _ = temp95;
+                object temp97 = Pass_cerl.Run_seq_body_1(tuple5[0]);
+                object temp98 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple96[1],
+                    temp97
+                );
+                if (!(temp98 is object[] { Length: 2 } tuple99))
+                {
+                    throw Failure("badmatch", temp98);
+                }
+                _ = temp98;
+                object temp100 = arg1;
+                object temp101 = Pass_cerl.Run_update_c_seq_3(tuple5[0], tuple96[0], tuple99[0]);
+
+                return Apply(temp100, new object[] { temp101, tuple99[1] });
+            }
+            if (temp6 is "apply")
+            {
+                object temp102 = Pass_cerl.Run_apply_op_1(tuple5[0]);
+                object temp103 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp102
+                );
+                if (!(temp103 is object[] { Length: 2 } tuple104))
+                {
+                    throw Failure("badmatch", temp103);
+                }
+                _ = temp103;
+                object temp105 = Pass_cerl.Run_apply_args_1(tuple5[0]);
+                object temp106 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple104[1],
+                    temp105
+                );
+                if (!(temp106 is object[] { Length: 2 } tuple107))
+                {
+                    throw Failure("badmatch", temp106);
+                }
+                _ = temp106;
+                object temp108 = arg1;
+                object temp109 = Pass_cerl.Run_update_c_apply_3(tuple5[0], tuple104[0], tuple107[0]);
+
+                return Apply(temp108, new object[] { temp109, tuple107[1] });
+            }
+            if (temp6 is "call")
+            {
+                object temp110 = Pass_cerl.Run_call_module_1(tuple5[0]);
+                object temp111 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp110
+                );
+                if (!(temp111 is object[] { Length: 2 } tuple112))
+                {
+                    throw Failure("badmatch", temp111);
+                }
+                _ = temp111;
+                object temp113 = Pass_cerl.Run_call_name_1(tuple5[0]);
+                object temp114 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple112[1],
+                    temp113
+                );
+                if (!(temp114 is object[] { Length: 2 } tuple115))
+                {
+                    throw Failure("badmatch", temp114);
+                }
+                _ = temp114;
+                object temp116 = Pass_cerl.Run_call_args_1(tuple5[0]);
+                object temp117 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple115[1],
+                    temp116
+                );
+                if (!(temp117 is object[] { Length: 2 } tuple118))
+                {
+                    throw Failure("badmatch", temp117);
+                }
+                _ = temp117;
+                object temp119 = arg1;
+                object temp120 = Pass_cerl.Run_update_c_call_4(
+                    tuple5[0],
+                    tuple112[0],
+                    tuple115[0],
+                    tuple118[0]
+                );
+
+                return Apply(temp119, new object[] { temp120, tuple118[1] });
+            }
+            if (temp6 is "primop")
+            {
+                object temp121 = Pass_cerl.Run_primop_name_1(tuple5[0]);
+                object temp122 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp121
+                );
+                if (!(temp122 is object[] { Length: 2 } tuple123))
+                {
+                    throw Failure("badmatch", temp122);
+                }
+                _ = temp122;
+                object temp124 = Pass_cerl.Run_primop_args_1(tuple5[0]);
+                object temp125 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple123[1],
+                    temp124
+                );
+                if (!(temp125 is object[] { Length: 2 } tuple126))
+                {
+                    throw Failure("badmatch", temp125);
+                }
+                _ = temp125;
+                object temp127 = arg1;
+                object temp128 = Pass_cerl.Run_update_c_primop_3(tuple5[0], tuple123[0], tuple126[0]);
+
+                return Apply(temp127, new object[] { temp128, tuple126[1] });
+            }
+            if (temp6 is "case")
+            {
+                object temp129 = Pass_cerl.Run_case_arg_1(tuple5[0]);
+                object temp130 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp129
+                );
+                if (!(temp130 is object[] { Length: 2 } tuple131))
+                {
+                    throw Failure("badmatch", temp130);
+                }
+                _ = temp130;
+                object temp132 = Pass_cerl.Run_case_clauses_1(tuple5[0]);
+                object temp133 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple131[1],
+                    temp132
+                );
+                if (!(temp133 is object[] { Length: 2 } tuple134))
+                {
+                    throw Failure("badmatch", temp133);
+                }
+                _ = temp133;
+                object temp135 = arg1;
+                object temp136 = Pass_cerl.Run_update_c_case_3(tuple5[0], tuple131[0], tuple134[0]);
+
+                return Apply(temp135, new object[] { temp136, tuple134[1] });
+            }
+            if (temp6 is "clause")
+            {
+                object temp137 = Pass_cerl.Run_clause_pats_1(tuple5[0]);
+                object temp138 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp137
+                );
+                if (!(temp138 is object[] { Length: 2 } tuple139))
+                {
+                    throw Failure("badmatch", temp138);
+                }
+                _ = temp138;
+                object temp140 = Pass_cerl.Run_clause_guard_1(tuple5[0]);
+                object temp141 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple139[1],
+                    temp140
+                );
+                if (!(temp141 is object[] { Length: 2 } tuple142))
+                {
+                    throw Failure("badmatch", temp141);
+                }
+                _ = temp141;
+                object temp143 = Pass_cerl.Run_clause_body_1(tuple5[0]);
+                object temp144 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple142[1],
+                    temp143
+                );
+                if (!(temp144 is object[] { Length: 2 } tuple145))
+                {
+                    throw Failure("badmatch", temp144);
+                }
+                _ = temp144;
+                object temp146 = arg1;
+                object temp147 = Pass_cerl.Run_update_c_clause_4(
+                    tuple5[0],
+                    tuple139[0],
+                    tuple142[0],
+                    tuple145[0]
+                );
+
+                return Apply(temp146, new object[] { temp147, tuple145[1] });
+            }
+            if (temp6 is "alias")
+            {
+                object temp148 = Pass_cerl.Run_alias_var_1(tuple5[0]);
+                object temp149 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp148
+                );
+                if (!(temp149 is object[] { Length: 2 } tuple150))
+                {
+                    throw Failure("badmatch", temp149);
+                }
+                _ = temp149;
+                object temp151 = Pass_cerl.Run_alias_pat_1(tuple5[0]);
+                object temp152 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple150[1],
+                    temp151
+                );
+                if (!(temp152 is object[] { Length: 2 } tuple153))
+                {
+                    throw Failure("badmatch", temp152);
+                }
+                _ = temp152;
+                object temp154 = arg1;
+                object temp155 = Pass_cerl.Run_update_c_alias_3(tuple5[0], tuple150[0], tuple153[0]);
+
+                return Apply(temp154, new object[] { temp155, tuple153[1] });
+            }
+            if (temp6 is "fun")
+            {
+                object temp156 = Pass_cerl.Run_fun_vars_1(tuple5[0]);
+                object temp157 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp156
+                );
+                if (!(temp157 is object[] { Length: 2 } tuple158))
+                {
+                    throw Failure("badmatch", temp157);
+                }
+                _ = temp157;
+                object temp159 = Pass_cerl.Run_fun_body_1(tuple5[0]);
+                object temp160 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple158[1],
+                    temp159
+                );
+                if (!(temp160 is object[] { Length: 2 } tuple161))
+                {
+                    throw Failure("badmatch", temp160);
+                }
+                _ = temp160;
+                object temp162 = arg1;
+                object temp163 = Pass_cerl.Run_update_c_fun_3(tuple5[0], tuple158[0], tuple161[0]);
+
+                return Apply(temp162, new object[] { temp163, tuple161[1] });
+            }
+            if (temp6 is "receive")
+            {
+                object temp164 = Pass_cerl.Run_receive_clauses_1(tuple5[0]);
+                object temp165 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp164
+                );
+                if (!(temp165 is object[] { Length: 2 } tuple166))
+                {
+                    throw Failure("badmatch", temp165);
+                }
+                _ = temp165;
+                object temp167 = Pass_cerl.Run_receive_timeout_1(tuple5[0]);
+                object temp168 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple166[1],
+                    temp167
+                );
+                if (!(temp168 is object[] { Length: 2 } tuple169))
+                {
+                    throw Failure("badmatch", temp168);
+                }
+                _ = temp168;
+                object temp170 = Pass_cerl.Run_receive_action_1(tuple5[0]);
+                object temp171 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple169[1],
+                    temp170
+                );
+                if (!(temp171 is object[] { Length: 2 } tuple172))
+                {
+                    throw Failure("badmatch", temp171);
+                }
+                _ = temp171;
+                object temp173 = arg1;
+                object temp174 = Pass_cerl.Run_update_c_receive_4(
+                    tuple5[0],
+                    tuple166[0],
+                    tuple169[0],
+                    tuple172[0]
+                );
+
+                return Apply(temp173, new object[] { temp174, tuple172[1] });
+            }
+            if (temp6 is "try")
+            {
+                object temp175 = Pass_cerl.Run_try_arg_1(tuple5[0]);
+                object temp176 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp175
+                );
+                if (!(temp176 is object[] { Length: 2 } tuple177))
+                {
+                    throw Failure("badmatch", temp176);
+                }
+                _ = temp176;
+                object temp178 = Pass_cerl.Run_try_vars_1(tuple5[0]);
+                object temp179 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple177[1],
+                    temp178
+                );
+                if (!(temp179 is object[] { Length: 2 } tuple180))
+                {
+                    throw Failure("badmatch", temp179);
+                }
+                _ = temp179;
+                object temp181 = Pass_cerl.Run_try_body_1(tuple5[0]);
+                object temp182 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple180[1],
+                    temp181
+                );
+                if (!(temp182 is object[] { Length: 2 } tuple183))
+                {
+                    throw Failure("badmatch", temp182);
+                }
+                _ = temp182;
+                object temp184 = Pass_cerl.Run_try_evars_1(tuple5[0]);
+                object temp185 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple183[1],
+                    temp184
+                );
+                if (!(temp185 is object[] { Length: 2 } tuple186))
+                {
+                    throw Failure("badmatch", temp185);
+                }
+                _ = temp185;
+                object temp187 = Pass_cerl.Run_try_handler_1(tuple5[0]);
+                object temp188 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple186[1],
+                    temp187
+                );
+                if (!(temp188 is object[] { Length: 2 } tuple189))
+                {
+                    throw Failure("badmatch", temp188);
+                }
+                _ = temp188;
+                object temp190 = arg1;
+                object temp191 = Pass_cerl.Run_update_c_try_6(
+                    tuple5[0],
+                    tuple177[0],
+                    tuple180[0],
+                    tuple183[0],
+                    tuple186[0],
+                    tuple189[0]
+                );
+
+                return Apply(temp190, new object[] { temp191, tuple189[1] });
+            }
+            if (temp6 is "catch")
+            {
+                object temp192 = Pass_cerl.Run_catch_body_1(tuple5[0]);
+                object temp193 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp192
+                );
+                if (!(temp193 is object[] { Length: 2 } tuple194))
+                {
+                    throw Failure("badmatch", temp193);
+                }
+                _ = temp193;
+                object temp195 = arg1;
+                object temp196 = Pass_cerl.Run_update_c_catch_2(tuple5[0], tuple194[0]);
+
+                return Apply(temp195, new object[] { temp196, tuple194[1] });
+            }
+            if (temp6 is "binary")
+            {
+                object temp197 = Pass_cerl.Run_binary_segments_1(tuple5[0]);
+                object temp198 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp197
+                );
+                if (!(temp198 is object[] { Length: 2 } tuple199))
+                {
+                    throw Failure("badmatch", temp198);
+                }
+                _ = temp198;
+                object temp200 = arg1;
+                object temp201 = Pass_cerl.Run_update_c_binary_2(tuple5[0], tuple199[0]);
+
+                return Apply(temp200, new object[] { temp201, tuple199[1] });
+            }
+            if (temp6 is "bitstr")
+            {
+                object temp202 = Pass_cerl.Run_bitstr_val_1(tuple5[0]);
+                object temp203 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp202
+                );
+                if (!(temp203 is object[] { Length: 2 } tuple204))
+                {
+                    throw Failure("badmatch", temp203);
+                }
+                _ = temp203;
+                object temp205 = Pass_cerl.Run_bitstr_size_1(tuple5[0]);
+                object temp206 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple204[1],
+                    temp205
+                );
+                if (!(temp206 is object[] { Length: 2 } tuple207))
+                {
+                    throw Failure("badmatch", temp206);
+                }
+                _ = temp206;
+                object temp208 = Pass_cerl.Run_bitstr_unit_1(tuple5[0]);
+                object temp209 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple207[1],
+                    temp208
+                );
+                if (!(temp209 is object[] { Length: 2 } tuple210))
+                {
+                    throw Failure("badmatch", temp209);
+                }
+                _ = temp209;
+                object temp211 = Pass_cerl.Run_bitstr_type_1(tuple5[0]);
+                object temp212 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple210[1],
+                    temp211
+                );
+                if (!(temp212 is object[] { Length: 2 } tuple213))
+                {
+                    throw Failure("badmatch", temp212);
+                }
+                _ = temp212;
+                object temp214 = Pass_cerl.Run_bitstr_flags_1(tuple5[0]);
+                object temp215 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple213[1],
+                    temp214
+                );
+                if (!(temp215 is object[] { Length: 2 } tuple216))
+                {
+                    throw Failure("badmatch", temp215);
+                }
+                _ = temp215;
+                object temp217 = arg1;
+                object temp218 = Pass_cerl.Run_update_c_bitstr_6(
+                    tuple5[0],
+                    tuple204[0],
+                    tuple207[0],
+                    tuple210[0],
+                    tuple213[0],
+                    tuple216[0]
+                );
+
+                return Apply(temp217, new object[] { temp218, tuple216[1] });
+            }
+            if (temp6 is "letrec")
+            {
+                object temp219 = Pass_cerl.Run_letrec_defs_1(tuple5[0]);
+                object temp220 = Pass_cerl_trees.Run_mapfold_pairs_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp219
+                );
+                if (!(temp220 is object[] { Length: 2 } tuple221))
+                {
+                    throw Failure("badmatch", temp220);
+                }
+                _ = temp220;
+                object temp222 = Pass_cerl.Run_letrec_body_1(tuple5[0]);
+                object temp223 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple221[1],
+                    temp222
+                );
+                if (!(temp223 is object[] { Length: 2 } tuple224))
+                {
+                    throw Failure("badmatch", temp223);
+                }
+                _ = temp223;
+                object temp225 = arg1;
+                object temp226 = Pass_cerl.Run_update_c_letrec_3(tuple5[0], tuple221[0], tuple224[0]);
+
+                return Apply(temp225, new object[] { temp226, tuple224[1] });
+            }
+            if (temp6 is "module")
+            {
+                object temp227 = Pass_cerl.Run_module_name_1(tuple5[0]);
+                object temp228 = Pass_cerl_trees.Run_mapfold_4(
+                    arg0,
+                    arg1,
+                    tuple5[1],
+                    temp227
+                );
+                if (!(temp228 is object[] { Length: 2 } tuple229))
+                {
+                    throw Failure("badmatch", temp228);
+                }
+                _ = temp228;
+                object temp230 = Pass_cerl.Run_module_exports_1(tuple5[0]);
+                object temp231 = Pass_cerl_trees.Run_mapfold_list_4(
+                    arg0,
+                    arg1,
+                    tuple229[1],
+                    temp230
+                );
+                if (!(temp231 is object[] { Length: 2 } tuple232))
+                {
+                    throw Failure("badmatch", temp231);
+                }
+                _ = temp231;
+                object temp233 = Pass_cerl.Run_module_attrs_1(tuple5[0]);
+                object temp234 = Pass_cerl_trees.Run_mapfold_pairs_4(
+                    arg0,
+                    arg1,
+                    tuple232[1],
+                    temp233
+                );
+                if (!(temp234 is object[] { Length: 2 } tuple235))
+                {
+                    throw Failure("badmatch", temp234);
+                }
+                _ = temp234;
+                object temp236 = Pass_cerl.Run_module_defs_1(tuple5[0]);
+                object temp237 = Pass_cerl_trees.Run_mapfold_pairs_4(
+                    arg0,
+                    arg1,
+                    tuple235[1],
+                    temp236
+                );
+                if (!(temp237 is object[] { Length: 2 } tuple238))
+                {
+                    throw Failure("badmatch", temp237);
+                }
+                _ = temp237;
+                object temp239 = arg1;
+                object temp240 = Pass_cerl.Run_update_c_module_5(
+                    tuple5[0],
+                    tuple229[0],
+                    tuple232[0],
+                    tuple235[0],
+                    tuple238[0]
+                );
+
+                return Apply(temp239, new object[] { temp240, tuple238[1] });
+            }
+            if (temp6 is "opaque")
+            {
+                object temp241 = arg1;
+
+                return Apply(temp241, new object[] { tuple5[0], tuple5[1] });
+            }
+            throw Failure("case_clause", temp6);
+        }
+        if (temp3 is "skip")
+        {
+            return new object[] { arg3, arg2 };
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_trees:mapfold_list/4
-    internal static object Run_mapfold_list_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_mapfold_list_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg3 is Link cons2)
         {
-            object temp3 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, arg2, cons2.Head);
+            object temp3 = Pass_cerl_trees.Run_mapfold_4(
+                arg0,
+                arg1,
+                arg2,
+                cons2.Head
+            );
             if (!(temp3 is object[] { Length: 2 } tuple4))
             {
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
-            object temp5 = Pass_cerl_trees.Run_mapfold_list_4(arg0, arg1, tuple4[1], cons2.Tail);
+            object temp5 = Pass_cerl_trees.Run_mapfold_list_4(
+                arg0,
+                arg1,
+                tuple4[1],
+                cons2.Tail
+            );
             if (!(temp5 is object[] { Length: 2 } tuple6))
             {
                 throw Failure("badmatch", temp5);
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg3, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg2 };
         }
         throw NoClause("cerl_trees", "mapfold_list", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // cerl_trees:mapfold_pairs/4
-    internal static object Run_mapfold_pairs_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_mapfold_pairs_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg3 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
-            object temp4 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, arg2, tuple3[0]);
+            object temp4 = Pass_cerl_trees.Run_mapfold_4(
+                arg0,
+                arg1,
+                arg2,
+                tuple3[0]
+            );
             if (!(temp4 is object[] { Length: 2 } tuple5))
             {
                 throw Failure("badmatch", temp4);
             }
             _ = temp4;
-            object temp6 = Pass_cerl_trees.Run_mapfold_4(arg0, arg1, tuple5[1], tuple3[1]);
+            object temp6 = Pass_cerl_trees.Run_mapfold_4(
+                arg0,
+                arg1,
+                tuple5[1],
+                tuple3[1]
+            );
             if (!(temp6 is object[] { Length: 2 } tuple7))
             {
                 throw Failure("badmatch", temp6);
             }
             _ = temp6;
-            object temp8 = Pass_cerl_trees.Run_mapfold_pairs_4(arg0, arg1, tuple7[1], cons2.Tail);
+            object temp8 = Pass_cerl_trees.Run_mapfold_pairs_4(
+                arg0,
+                arg1,
+                tuple7[1],
+                cons2.Tail
+            );
             if (!(temp8 is object[] { Length: 2 } tuple9))
             {
                 throw Failure("badmatch", temp8);
@@ -1257,11 +1792,13 @@ internal static partial class Pass_cerl_trees
             _ = temp8;
             object temp10 = new object[] { tuple5[0], tuple7[0] };
             object temp11 = new Link(temp10, tuple9[0]);
+
             return new object[] { temp11, tuple9[1] };
         }
         if (ReferenceEquals(arg3, Empty))
         {
-            object temp12 = ListOn(Empty, new object[] {  });
+            object temp12 = ListOn(Empty, new object[] { });
+
             return new object[] { temp12, arg2 };
         }
         throw NoClause("cerl_trees", "mapfold_pairs", new object[] { arg0, arg1, arg2, arg3 });
@@ -1270,13 +1807,13 @@ internal static partial class Pass_cerl_trees
     // cerl_trees:variables/1
     internal static object Run_variables_1(object arg0)
     {
-            return Pass_cerl_trees.Run_variables_2(arg0, "false");
+        return Pass_cerl_trees.Run_variables_2(arg0, "false");
     }
 
     // cerl_trees:free_variables/1
     internal static object Run_free_variables_1(object arg0)
     {
-            return Pass_cerl_trees.Run_variables_2(arg0, "true");
+        return Pass_cerl_trees.Run_variables_2(arg0, "true");
     }
 
     // cerl_trees:variables/2
@@ -1289,16 +1826,18 @@ internal static partial class Pass_cerl_trees
             object temp2 = Pass_cerl.Run_type_1(arg0);
             if (temp2 is "literal")
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             if (temp2 is "var")
             {
                 object temp4 = Pass_cerl.Run_var_name_1(arg0);
+
                 return new Link(temp4, Empty);
             }
             if (temp2 is "values")
             {
                 object temp5 = Pass_cerl.Run_values_es_1(arg0);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp5, arg1);
             }
             if (temp2 is "cons")
@@ -1307,11 +1846,13 @@ internal static partial class Pass_cerl_trees
                 object temp7 = Pass_cerl_trees.Run_variables_2(temp6, arg1);
                 object temp8 = Pass_cerl.Run_cons_tl_1(arg0);
                 object temp9 = Pass_cerl_trees.Run_variables_2(temp8, arg1);
+
                 return Pass_ordsets.Run_union_2(temp7, temp9);
             }
             if (temp2 is "tuple")
             {
                 object temp10 = Pass_cerl.Run_tuple_es_1(arg0);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp10, arg1);
             }
             if (temp2 is "map")
@@ -1319,6 +1860,7 @@ internal static partial class Pass_cerl_trees
                 object temp11 = Pass_cerl.Run_map_arg_1(arg0);
                 object temp12 = Pass_cerl.Run_map_es_1(arg0);
                 object temp13 = new Link(temp11, temp12);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp13, arg1);
             }
             if (temp2 is "map_pair")
@@ -1327,11 +1869,13 @@ internal static partial class Pass_cerl_trees
                 object temp15 = Pass_cerl.Run_map_pair_key_1(arg0);
                 object temp16 = Pass_cerl.Run_map_pair_val_1(arg0);
                 object temp17 = ListOn(Empty, new object[] { temp14, temp15, temp16 });
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp17, arg1);
             }
             if (temp2 is "record")
             {
                 object temp18 = Pass_cerl.Run_record_es_1(arg0);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp18, arg1);
             }
             if (temp2 is "record_pair")
@@ -1367,6 +1911,7 @@ internal static partial class Pass_cerl_trees
                 _ = temp26;
                 object temp27 = Pass_cerl.Run_let_arg_1(arg0);
                 object temp28 = Pass_cerl_trees.Run_variables_2(temp27, arg1);
+
                 return Pass_ordsets.Run_union_2(temp28, temp26);
             }
             if (temp2 is "seq")
@@ -1375,6 +1920,7 @@ internal static partial class Pass_cerl_trees
                 object temp30 = Pass_cerl_trees.Run_variables_2(temp29, arg1);
                 object temp31 = Pass_cerl.Run_seq_body_1(arg0);
                 object temp32 = Pass_cerl_trees.Run_variables_2(temp31, arg1);
+
                 return Pass_ordsets.Run_union_2(temp30, temp32);
             }
             if (temp2 is "apply")
@@ -1383,6 +1929,7 @@ internal static partial class Pass_cerl_trees
                 object temp34 = Pass_cerl_trees.Run_variables_2(temp33, arg1);
                 object temp35 = Pass_cerl.Run_apply_args_1(arg0);
                 object temp36 = Pass_cerl_trees.Run_vars_in_list_2(temp35, arg1);
+
                 return Pass_ordsets.Run_union_2(temp34, temp36);
             }
             if (temp2 is "call")
@@ -1394,11 +1941,13 @@ internal static partial class Pass_cerl_trees
                 object temp41 = Pass_cerl.Run_call_args_1(arg0);
                 object temp42 = Pass_cerl_trees.Run_vars_in_list_2(temp41, arg1);
                 object temp43 = Pass_ordsets.Run_union_2(temp40, temp42);
+
                 return Pass_ordsets.Run_union_2(temp38, temp43);
             }
             if (temp2 is "primop")
             {
                 object temp44 = Pass_cerl.Run_primop_args_1(arg0);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp44, arg1);
             }
             if (temp2 is "case")
@@ -1407,6 +1956,7 @@ internal static partial class Pass_cerl_trees
                 object temp46 = Pass_cerl_trees.Run_variables_2(temp45, arg1);
                 object temp47 = Pass_cerl.Run_case_clauses_1(arg0);
                 object temp48 = Pass_cerl_trees.Run_vars_in_list_2(temp47, arg1);
+
                 return Pass_ordsets.Run_union_2(temp46, temp48);
             }
             if (temp2 is "clause")
@@ -1437,6 +1987,7 @@ internal static partial class Pass_cerl_trees
                 object temp59 = Pass_cerl.Run_var_name_1(temp58);
                 object temp60 = Pass_cerl.Run_alias_pat_1(arg0);
                 object temp61 = Pass_cerl_trees.Run_variables_1(temp60);
+
                 return Pass_ordsets.Run_add_element_2(temp59, temp61);
             }
             if (temp2 is "fun")
@@ -1467,6 +2018,7 @@ internal static partial class Pass_cerl_trees
                 object temp72 = Pass_cerl.Run_receive_action_1(arg0);
                 object temp73 = Pass_cerl_trees.Run_variables_2(temp72, arg1);
                 object temp74 = Pass_ordsets.Run_union_2(temp71, temp73);
+
                 return Pass_ordsets.Run_union_2(temp69, temp74);
             }
             if (temp2 is "try")
@@ -1518,6 +2070,7 @@ internal static partial class Pass_cerl_trees
                 object temp89 = Pass_cerl.Run_try_arg_1(arg0);
                 object temp90 = Pass_cerl_trees.Run_variables_2(temp89, arg1);
                 object temp91 = Pass_ordsets.Run_union_2(temp81, temp88);
+
                 return Pass_ordsets.Run_union_2(temp90, temp91);
             }
             if (temp2 is "catch")
@@ -1530,6 +2083,7 @@ internal static partial class Pass_cerl_trees
             if (temp2 is "binary")
             {
                 object temp93 = Pass_cerl.Run_binary_segments_1(arg0);
+
                 return Pass_cerl_trees.Run_vars_in_list_2(temp93, arg1);
             }
             if (temp2 is "bitstr")
@@ -1538,6 +2092,7 @@ internal static partial class Pass_cerl_trees
                 object temp95 = Pass_cerl_trees.Run_variables_2(temp94, arg1);
                 object temp96 = Pass_cerl.Run_bitstr_size_1(arg0);
                 object temp97 = Pass_cerl_trees.Run_variables_2(temp96, arg1);
+
                 return Pass_ordsets.Run_union_2(temp95, temp97);
             }
             if (temp2 is "letrec")
@@ -1588,7 +2143,7 @@ internal static partial class Pass_cerl_trees
             }
             if (temp2 is "opaque")
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             throw Failure("case_clause", temp2);
         }
@@ -1597,8 +2152,9 @@ internal static partial class Pass_cerl_trees
     // cerl_trees:vars_in_list/2
     internal static object Run_vars_in_list_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_trees.Run_vars_in_list_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_trees.Run_vars_in_list_3(arg0, arg1, temp2);
     }
 
     // cerl_trees:vars_in_list/3
@@ -1609,28 +2165,29 @@ internal static partial class Pass_cerl_trees
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl_trees.Run_variables_2(cons2.Head, arg1);
-            object temp4 = Pass_ordsets.Run_union_2(temp3, arg2);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("cerl_trees", "vars_in_list", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = Pass_cerl_trees.Run_variables_2(cons2.Head, arg1);
+                object temp4 = Pass_ordsets.Run_union_2(temp3, arg2);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("cerl_trees", "vars_in_list", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // cerl_trees:vars_in_defs/2
     internal static object Run_vars_in_defs_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_trees.Run_vars_in_defs_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_trees.Run_vars_in_defs_3(arg0, arg1, temp2);
     }
 
     // cerl_trees:vars_in_defs/3
@@ -1641,28 +2198,29 @@ internal static partial class Pass_cerl_trees
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_cerl_trees.Run_variables_2(tuple3[1], arg1);
-            object temp5 = Pass_ordsets.Run_union_2(temp4, arg2);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("cerl_trees", "vars_in_defs", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = Pass_cerl_trees.Run_variables_2(tuple3[1], arg1);
+                object temp5 = Pass_ordsets.Run_union_2(temp4, arg2);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp5;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("cerl_trees", "vars_in_defs", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // cerl_trees:var_list_names/1
     internal static object Run_var_list_names_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_trees.Run_var_list_names_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_trees.Run_var_list_names_2(arg0, temp2);
     }
 
     // cerl_trees:var_list_names/2
@@ -1672,28 +2230,29 @@ internal static partial class Pass_cerl_trees
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl.Run_var_name_1(cons2.Head);
-            object temp4 = Pass_ordsets.Run_add_element_2(temp3, arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("cerl_trees", "var_list_names", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = Pass_cerl.Run_var_name_1(cons2.Head);
+                object temp4 = Pass_ordsets.Run_add_element_2(temp3, arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("cerl_trees", "var_list_names", new object[] { arg0, arg1 });
         }
     }
 
     // cerl_trees:next_free_variable_name/1
     internal static object Run_next_free_variable_name_1(object arg0)
     {
-            object temp2 = Unary("-", 1L);
-            object temp3 = Pass_cerl_trees.Run_next_free_2(arg0, temp2);
-            return Binary("\u002B", 1L, temp3);
+        object temp2 = Unary("-", 1L);
+        object temp3 = Pass_cerl_trees.Run_next_free_2(arg0, temp2);
+
+        return Binary("\u002B", 1L, temp3);
     }
 
     // cerl_trees:next_free/2
@@ -1718,11 +2277,13 @@ internal static partial class Pass_cerl_trees
                 {
                     return Builtin("erlang", "max", new object[] { temp4, arg1 });
                 }
-                    return arg1;
+
+                return arg1;
             }
             if (temp2 is "values")
             {
                 object temp6 = Pass_cerl.Run_values_es_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp6, arg1);
             }
             if (temp2 is "cons")
@@ -1737,6 +2298,7 @@ internal static partial class Pass_cerl_trees
             if (temp2 is "tuple")
             {
                 object temp10 = Pass_cerl.Run_tuple_es_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp10, arg1);
             }
             if (temp2 is "map")
@@ -1744,6 +2306,7 @@ internal static partial class Pass_cerl_trees
                 object temp11 = Pass_cerl.Run_map_arg_1(arg0);
                 object temp12 = Pass_cerl.Run_map_es_1(arg0);
                 object temp13 = new Link(temp11, temp12);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp13, arg1);
             }
             if (temp2 is "map_pair")
@@ -1752,6 +2315,7 @@ internal static partial class Pass_cerl_trees
                 object temp15 = Pass_cerl.Run_map_pair_key_1(arg0);
                 object temp16 = Pass_cerl.Run_map_pair_val_1(arg0);
                 object temp17 = ListOn(Empty, new object[] { temp14, temp15, temp16 });
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp17, arg1);
             }
             if (temp2 is "record")
@@ -1759,6 +2323,7 @@ internal static partial class Pass_cerl_trees
                 object temp18 = Pass_cerl.Run_record_arg_1(arg0);
                 object temp19 = Pass_cerl.Run_record_es_1(arg0);
                 object temp20 = new Link(temp18, temp19);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp20, arg1);
             }
             if (temp2 is "record_pair")
@@ -1766,6 +2331,7 @@ internal static partial class Pass_cerl_trees
                 object temp21 = Pass_cerl.Run_record_pair_key_1(arg0);
                 object temp22 = Pass_cerl.Run_record_pair_val_1(arg0);
                 object temp23 = ListOn(Empty, new object[] { temp21, temp22 });
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp23, arg1);
             }
             if (temp2 is "let")
@@ -1813,6 +2379,7 @@ internal static partial class Pass_cerl_trees
             if (temp2 is "primop")
             {
                 object temp40 = Pass_cerl.Run_primop_args_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp40, arg1);
             }
             if (temp2 is "case")
@@ -1832,6 +2399,7 @@ internal static partial class Pass_cerl_trees
                 object temp47 = Pass_cerl_trees.Run_next_free_2(temp44, temp46);
                 _ = temp47;
                 object temp48 = Pass_cerl.Run_clause_pats_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp48, temp47);
             }
             if (temp2 is "alias")
@@ -1893,6 +2461,7 @@ internal static partial class Pass_cerl_trees
             if (temp2 is "binary")
             {
                 object temp70 = Pass_cerl.Run_binary_segments_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp70, arg1);
             }
             if (temp2 is "bitstr")
@@ -1913,11 +2482,13 @@ internal static partial class Pass_cerl_trees
                 object temp77 = Pass_cerl_trees.Run_next_free_2(temp76, temp75);
                 _ = temp77;
                 object temp78 = Pass_cerl.Run_letrec_vars_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_list_2(temp78, temp77);
             }
             if (temp2 is "module")
             {
                 object temp79 = Pass_cerl.Run_module_defs_1(arg0);
+
                 return Pass_cerl_trees.Run_next_free_in_defs_2(temp79, arg1);
             }
             if (temp2 is "opaque")
@@ -1935,18 +2506,18 @@ internal static partial class Pass_cerl_trees
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl_trees.Run_next_free_2(cons2.Head, arg1);
-            next0 = cons2.Tail;
-            next1 = temp3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("cerl_trees", "next_free_in_list", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = Pass_cerl_trees.Run_next_free_2(cons2.Head, arg1);
+                next0 = cons2.Tail;
+                next1 = temp3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("cerl_trees", "next_free_in_list", new object[] { arg0, arg1 });
         }
     }
 
@@ -1957,18 +2528,18 @@ internal static partial class Pass_cerl_trees
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_cerl_trees.Run_next_free_2(tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("cerl_trees", "next_free_in_defs", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = Pass_cerl_trees.Run_next_free_2(tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("cerl_trees", "next_free_in_defs", new object[] { arg0, arg1 });
         }
     }
 

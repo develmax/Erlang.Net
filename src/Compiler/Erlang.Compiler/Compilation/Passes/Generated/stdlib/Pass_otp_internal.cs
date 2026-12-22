@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_otp_internal
 {
     // otp_internal:obsolete/3
@@ -622,7 +623,8 @@ internal static partial class Pass_otp_internal
         {
             return new object[] { "unsafe", "possibly" };
         }
-            return "no";
+
+        return "no";
     }
 
     // otp_internal:obsolete_type/3
@@ -700,7 +702,8 @@ internal static partial class Pass_otp_internal
         {
             return new object[] { "removed", Text("use uri_string instead") };
         }
-            return "no";
+
+        return "no";
     }
 
     // otp_internal:obsolete_callback/3
@@ -722,7 +725,8 @@ internal static partial class Pass_otp_internal
         {
             return new object[] { "deprecated", Text("use the \u0027gen_statem\u0027 module instead") };
         }
-            return "no";
+
+        return "no";
     }
 
 }

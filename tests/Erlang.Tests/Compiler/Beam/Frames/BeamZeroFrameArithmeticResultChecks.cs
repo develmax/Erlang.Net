@@ -25,7 +25,7 @@ internal static class BeamZeroFrameArithmeticResultChecks
         await BeamPassProbe.Verify(
             "beam_zero_frame_arithmetic_result",
             source,
-            "403ac4a3c7a47c65df91fa2281393a2a9f8dbc52ede3b62cd5db8125833d73da"
+            "d312e2ef2301a04bc474481e4ec584efebe12a97c70e8153c8b16ee9d74207e3"
         );
     }
 }

@@ -23,7 +23,7 @@ internal static class BeamSplitConstructorHeapChecks
         await BeamPassProbe.Verify(
             "beam_split_constructor_heap",
             source,
-            "88c97610f0845c046f3dfe084d23a4a8c32569d0392f0883c38c169e21e34b99"
+            "74345021f7c6ec421bf983fa1dc2a3e3f5de312dcd60ed838953676feae5b36f"
         );
     }
 }

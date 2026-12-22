@@ -25,47 +25,86 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_eval
 {
     // erl_eval:empty_fun_used_vars/0
     internal static object Run_empty_fun_used_vars_0()
     {
-            return Table.Empty;
+        return Table.Empty;
     }
 
     // erl_eval:exprs/2
     internal static object Run_exprs_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_eval.Run_check_command_2(arg0, arg1);
-            if (temp2 is "ok")
-            {
-                object temp4 = Pass_erl_eval.Run_empty_fun_used_vars_0();
-                return Pass_erl_eval.Run_exprs_6(arg0, arg1, "none", "none", "none", temp4);
-            }
-            if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "error" && tuple5[1] is object[] { Length: 3 } tuple6)
-            {
-                object temp7 = Builtin("erlang", "self", new object[] {  });
-                object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
-                object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
-                return Builtin("erlang", "raise", new object[] { "error", tuple6[2], temp9 });
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_erl_eval.Run_check_command_2(arg0, arg1);
+        if (temp2 is "ok")
+        {
+            object temp4 = Pass_erl_eval.Run_empty_fun_used_vars_0();
+
+            return Pass_erl_eval.Run_exprs_6(
+                arg0,
+                arg1,
+                "none",
+                "none",
+                "none",
+                temp4
+            );
+        }
+        if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "error" && tuple5[1] is object[] { Length: 3 } tuple6)
+        {
+            object temp7 = Builtin("erlang", "self", new object[] { });
+            object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
+            object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
+
+            return Builtin("erlang", "raise", new object[] { "error", tuple6[2], temp9 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_eval:exprs/3
     internal static object Run_exprs_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_erl_eval.Run_empty_fun_used_vars_0();
-            return Pass_erl_eval.Run_exprs_6(arg0, arg1, arg2, "none", "none", temp2);
+        object temp2 = Pass_erl_eval.Run_empty_fun_used_vars_0();
+
+        return Pass_erl_eval.Run_exprs_6(
+            arg0,
+            arg1,
+            arg2,
+            "none",
+            "none",
+            temp2
+        );
     }
 
     // erl_eval:exprs/6
-    internal static object Run_exprs_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_exprs_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_exprs_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_exprs_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_exprs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_exprs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -75,34 +114,53 @@ internal static partial class Pass_erl_eval
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
-        {
-            return Transfer(() => Pass_erl_eval.Step_Run_expr_6(cons2.Head, arg1, arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is Link cons3)
-        {
-            object temp4 = "none";
-            _ = temp4;
-            object temp5 = Pass_erl_eval.Run_expr_6(cons3.Head, arg1, arg2, arg3, temp4, arg5);
-            if (!(temp5 is object[] { Length: 3 } tuple6 && tuple6[0] is "value"))
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
             {
-                throw Failure("badmatch", temp5);
+                return Transfer(() => Pass_erl_eval.Step_Run_expr_6(
+                    cons2.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
             }
-            _ = temp5;
-            next0 = cons3.Tail;
-            next1 = tuple6[2];
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = arg5;
-            continue;
-        }
-        throw NoClause("erl_eval", "exprs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (arg0 is Link cons3)
+            {
+                object temp4 = "none";
+                _ = temp4;
+                object temp5 = Pass_erl_eval.Run_expr_6(
+                    cons3.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp4,
+                    arg5
+                );
+                if (!(temp5 is object[] { Length: 3 } tuple6 && tuple6[0] is "value"))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                next0 = cons3.Tail;
+                next1 = tuple6[2];
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = arg5;
+                continue;
+            }
+            throw NoClause("erl_eval", "exprs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
     // erl_eval:maybe_match_exprs/4
-    internal static object Run_maybe_match_exprs_4(object next0, object next1, object next2, object next3)
+    internal static object Run_maybe_match_exprs_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -110,119 +168,187 @@ internal static partial class Pass_erl_eval
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "maybe_match")
-        {
-            object temp4 = Pass_erl_eval.Run_expr_5(tuple3[3], arg1, arg2, arg3, "none");
-            if (!(temp4 is object[] { Length: 3 } tuple5 && tuple5[0] is "value"))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "maybe_match")
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = Pass_erl_eval.Run_match_6(tuple3[2], tuple5[1], tuple3[1], tuple5[2], tuple5[2], arg3);
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "match")
-            {
-                object temp9 = cons2.Tail;
-                if (ReferenceEquals(temp9, Empty))
+                object temp4 = Pass_erl_eval.Run_expr_5(
+                    tuple3[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none"
+                );
+                if (!(temp4 is object[] { Length: 3 } tuple5 && tuple5[0] is "value"))
                 {
-                    return new object[] { "success", tuple5[1] };
+                    throw Failure("badmatch", temp4);
                 }
-                if (temp9 is Link cons11)
+                _ = temp4;
+                object temp6 = Pass_erl_eval.Run_match_6(
+                    tuple3[2],
+                    tuple5[1],
+                    tuple3[1],
+                    tuple5[2],
+                    tuple5[2],
+                    arg3
+                );
+                if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "match")
                 {
-                    next0 = cons2.Tail;
-                    next1 = tuple8[1];
-                    next2 = arg2;
-                    next3 = arg3;
-                    continue;
+                    object temp9 = cons2.Tail;
+                    if (ReferenceEquals(temp9, Empty))
+                    {
+                        return new object[] { "success", tuple5[1] };
+                    }
+                    if (temp9 is Link cons11)
+                    {
+                        next0 = cons2.Tail;
+                        next1 = tuple8[1];
+                        next2 = arg2;
+                        next3 = arg3;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp9);
                 }
-                throw Failure("case_clause", temp9);
+                if (temp6 is "nomatch")
+                {
+                    return new object[] { "failure", tuple5[1] };
+                }
+                throw Failure("case_clause", temp6);
             }
-            if (temp6 is "nomatch")
+            if (arg0 is Link cons12 && ReferenceEquals(cons12.Tail, Empty))
             {
-                return new object[] { "failure", tuple5[1] };
+                object temp13 = Pass_erl_eval.Run_expr_5(
+                    cons12.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none"
+                );
+                if (!(temp13 is object[] { Length: 3 } tuple14 && tuple14[0] is "value"))
+                {
+                    throw Failure("badmatch", temp13);
+                }
+                _ = temp13;
+
+                return new object[] { "success", tuple14[1] };
             }
-            throw Failure("case_clause", temp6);
-        }
-        if (arg0 is Link cons12 && ReferenceEquals(cons12.Tail, Empty))
-        {
-            object temp13 = Pass_erl_eval.Run_expr_5(cons12.Head, arg1, arg2, arg3, "none");
-            if (!(temp13 is object[] { Length: 3 } tuple14 && tuple14[0] is "value"))
+            if (arg0 is Link cons15)
             {
-                throw Failure("badmatch", temp13);
+                object temp16 = Pass_erl_eval.Run_expr_5(
+                    cons15.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none"
+                );
+                if (!(temp16 is object[] { Length: 3 } tuple17 && tuple17[0] is "value"))
+                {
+                    throw Failure("badmatch", temp16);
+                }
+                _ = temp16;
+                next0 = cons15.Tail;
+                next1 = tuple17[2];
+                next2 = arg2;
+                next3 = arg3;
+                continue;
             }
-            _ = temp13;
-            return new object[] { "success", tuple14[1] };
-        }
-        if (arg0 is Link cons15)
-        {
-            object temp16 = Pass_erl_eval.Run_expr_5(cons15.Head, arg1, arg2, arg3, "none");
-            if (!(temp16 is object[] { Length: 3 } tuple17 && tuple17[0] is "value"))
-            {
-                throw Failure("badmatch", temp16);
-            }
-            _ = temp16;
-            next0 = cons15.Tail;
-            next1 = tuple17[2];
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        throw NoClause("erl_eval", "maybe_match_exprs", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("erl_eval", "maybe_match_exprs", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // erl_eval:expr/2
     internal static object Run_expr_2(object arg0, object arg1)
     {
-            object temp2 = new Link(arg0, Empty);
-            object temp3 = Pass_erl_eval.Run_check_command_2(temp2, arg1);
-            if (temp3 is "ok")
-            {
-                return Pass_erl_eval.Run_expr_5(arg0, arg1, "none", "none", "none");
-            }
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "error" && tuple5[1] is object[] { Length: 3 } tuple6)
-            {
-                object temp7 = Builtin("erlang", "self", new object[] {  });
-                object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
-                object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
-                return Builtin("erlang", "raise", new object[] { "error", tuple6[2], temp9 });
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = new Link(arg0, Empty);
+        object temp3 = Pass_erl_eval.Run_check_command_2(temp2, arg1);
+        if (temp3 is "ok")
+        {
+            return Pass_erl_eval.Run_expr_5(
+                arg0,
+                arg1,
+                "none",
+                "none",
+                "none"
+            );
+        }
+        if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "error" && tuple5[1] is object[] { Length: 3 } tuple6)
+        {
+            object temp7 = Builtin("erlang", "self", new object[] { });
+            object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
+            object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
+
+            return Builtin("erlang", "raise", new object[] { "error", tuple6[2], temp9 });
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // erl_eval:check_command/2
     internal static object Run_check_command_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_features.Run_enabled_0();
-            object temp3 = new object[] { "features", temp2 };
-            object temp4 = new Link(temp3, Empty);
-            _ = temp4;
-            object temp5 = Pass_erl_eval.Run_bindings_1(arg1);
-            object temp6 = Pass_erl_lint.Run_exprs_opt_3(arg0, temp5, temp4);
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
-            {
-                return "ok";
-            }
-            if (temp6 is object[] { Length: 3 } tuple9 && tuple9[0] is "error" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[1] is Link cons12 && ReferenceEquals(cons10.Tail, Empty))
-            {
-                return new object[] { "error", cons12.Head };
-            }
-            throw Failure("case_clause", temp6);
+        object temp2 = Pass_erl_features.Run_enabled_0();
+        object temp3 = new object[] { "features", temp2 };
+        object temp4 = new Link(temp3, Empty);
+        _ = temp4;
+        object temp5 = Pass_erl_eval.Run_bindings_1(arg1);
+        object temp6 = Pass_erl_lint.Run_exprs_opt_3(arg0, temp5, temp4);
+        if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
+        {
+            return "ok";
+        }
+        if (temp6 is object[] { Length: 3 } tuple9 && tuple9[0] is "error" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[1] is Link cons12 && ReferenceEquals(cons10.Tail, Empty))
+        {
+            return new object[] { "error", cons12.Head };
+        }
+        throw Failure("case_clause", temp6);
     }
 
     // erl_eval:expr/5
-    internal static object Run_expr_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_expr_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_erl_eval.Run_empty_fun_used_vars_0();
-            return Pass_erl_eval.Run_expr_6(arg0, arg1, arg2, arg3, arg4, temp2);
+        object temp2 = Pass_erl_eval.Run_empty_fun_used_vars_0();
+
+        return Pass_erl_eval.Run_expr_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            temp2
+        );
     }
 
     // erl_eval:expr/6
-    internal static object Run_expr_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_expr_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_expr_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_expr_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_expr_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_expr_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -232,2075 +358,2788 @@ internal static partial class Pass_erl_eval
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var")
-        {
-            object temp3 = Pass_erl_eval.Run_binding_2(tuple2[2], arg1);
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "value")
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var")
             {
-                return Pass_erl_eval.Run_ret_expr_3(tuple5[1], arg1, arg4);
-            }
-            if (temp3 is "unbound")
-            {
-                object temp6 = new object[] { "unbound", tuple2[2] };
-                object temp7 = Builtin("erlang", "self", new object[] {  });
-                object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
-                object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
-                return Pass_erl_eval.Run_apply_error_6(temp6, temp9, tuple2[1], arg1, arg3, arg4);
-            }
-            throw Failure("case_clause", temp3);
-        }
-        if (arg0 is object[] { Length: 3 } tuple10 && tuple10[0] is "char")
-        {
-            return Pass_erl_eval.Run_ret_expr_3(tuple10[2], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple11 && tuple11[0] is "integer")
-        {
-            return Pass_erl_eval.Run_ret_expr_3(tuple11[2], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple12 && tuple12[0] is "float")
-        {
-            return Pass_erl_eval.Run_ret_expr_3(tuple12[2], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "atom")
-        {
-            return Pass_erl_eval.Run_ret_expr_3(tuple13[2], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple14 && tuple14[0] is "string")
-        {
-            return Pass_erl_eval.Run_ret_expr_3(tuple14[2], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 2 } tuple15 && tuple15[0] is "nil")
-        {
-            object temp16 = ListOn(Empty, new object[] {  });
-            return Pass_erl_eval.Run_ret_expr_3(temp16, arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple17 && tuple17[0] is "cons")
-        {
-            object temp18 = Pass_erl_eval.Run_expr_6(tuple17[2], arg1, arg2, arg3, "none", arg5);
-            if (!(temp18 is object[] { Length: 3 } tuple19 && tuple19[0] is "value"))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = Pass_erl_eval.Run_expr_6(tuple17[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp20 is object[] { Length: 3 } tuple21 && tuple21[0] is "value"))
-            {
-                throw Failure("badmatch", temp20);
-            }
-            _ = temp20;
-            object temp22 = new Link(tuple19[1], tuple21[1]);
-            object temp23 = Pass_erl_eval.Run_merge_bindings_4(tuple19[2], tuple21[2], tuple17[1], arg3);
-            return Pass_erl_eval.Run_ret_expr_3(temp22, temp23, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple24 && tuple24[0] is "lc")
-        {
-            return Pass_erl_eval.Run_eval_lc_7(tuple24[2], tuple24[3], arg1, arg2, arg3, arg4, arg5);
-        }
-        if (arg0 is object[] { Length: 4 } tuple25 && tuple25[0] is "bc")
-        {
-            return Pass_erl_eval.Run_eval_bc_7(tuple25[2], tuple25[3], arg1, arg2, arg3, arg4, arg5);
-        }
-        if (arg0 is object[] { Length: 4 } tuple26 && tuple26[0] is "mc")
-        {
-            return Pass_erl_eval.Run_eval_mc_7(tuple26[2], tuple26[3], arg1, arg2, arg3, arg4, arg5);
-        }
-        if (arg0 is object[] { Length: 3 } tuple27 && tuple27[0] is "tuple")
-        {
-            object temp28 = Pass_erl_eval.Run_expr_list_5(tuple27[2], arg1, arg2, arg3, arg5);
-            if (!(temp28 is object[] { Length: 2 } tuple29))
-            {
-                throw Failure("badmatch", temp28);
-            }
-            _ = temp28;
-            object temp30 = Builtin("erlang", "list_to_tuple", new object[] { tuple29[0] });
-            return Pass_erl_eval.Run_ret_expr_3(temp30, tuple29[1], arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple31 && tuple31[0] is "record_field" && tuple31[2] is object[] { Length: 3 } tuple32 && tuple32[0] is "atom")
-        {
-            object temp33 = Pass_erl_eval.Run_expr_6(tuple31[3], arg1, arg2, arg3, arg4, arg5);
-            if (!(temp33 is object[] { Length: 3 } tuple34 && tuple34[0] is "value"))
-            {
-                throw Failure("badmatch", temp33);
-            }
-            _ = temp33;
-            object temp35 = new object[] { tuple32[2], tuple34[1] };
-            return Pass_erl_eval.Run_ret_expr_3(temp35, tuple34[2], arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple36 && tuple36[0] is "record_field")
-        {
-            object temp37 = new object[] { "undef_record", tuple36[2] };
-            object temp38 = Builtin("erlang", "self", new object[] {  });
-            object temp39 = Builtin("erlang", "process_info", new object[] { temp38, "current_stacktrace" });
-            object temp40 = Builtin("erlang", "element", new object[] { 2L, temp39 });
-            return Pass_erl_eval.Run_apply_error_6(temp37, temp40, tuple36[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple41 && tuple41[0] is "record_field" && tuple41[2] is object[] { Length: 3 } tuple42 && tuple42[0] is "var" && tuple41[3] is object[] { Length: 2 } tuple43 && tuple41[4] is object[] { Length: 3 } tuple44 && tuple44[0] is "atom")
-        {
-            object temp45 = Pass_erl_eval.Run_binding_2(tuple42[2], arg1);
-            if (temp45 is object[] { Length: 2 } tuple47 && tuple47[0] is "value")
-            {
-                object temp48 = Builtin("erlang", "is_record", new object[] { tuple47[1], tuple43[0], tuple43[1] });
-                if (temp48 is "true")
+                object temp3 = Pass_erl_eval.Run_binding_2(tuple2[2], arg1);
+                if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "value")
                 {
-                    object temp50 = Pass_records.Run_get_2(tuple44[2], tuple47[1]);
-                    _ = temp50;
-                    return Pass_erl_eval.Run_ret_expr_3(temp50, arg1, arg4);
+                    return Pass_erl_eval.Run_ret_expr_3(tuple5[1], arg1, arg4);
                 }
-                if (temp48 is "false")
+                if (temp3 is "unbound")
                 {
-                    object temp51 = new object[] { "badarg", tuple47[1] };
-                    object temp52 = Builtin("erlang", "self", new object[] {  });
-                    object temp53 = Builtin("erlang", "process_info", new object[] { temp52, "current_stacktrace" });
-                    object temp54 = Builtin("erlang", "element", new object[] { 2L, temp53 });
-                    return Pass_erl_eval.Run_apply_error_6(temp51, temp54, tuple41[1], arg1, arg3, arg4);
+                    object temp6 = new object[] { "unbound", tuple2[2] };
+                    object temp7 = Builtin("erlang", "self", new object[] { });
+                    object temp8 = Builtin("erlang", "process_info", new object[] { temp7, "current_stacktrace" });
+                    object temp9 = Builtin("erlang", "element", new object[] { 2L, temp8 });
+
+                    return Pass_erl_eval.Run_apply_error_6(
+                        temp6,
+                        temp9,
+                        tuple2[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
                 }
-                throw Failure("case_clause", temp48);
+                throw Failure("case_clause", temp3);
             }
+            if (arg0 is object[] { Length: 3 } tuple10 && tuple10[0] is "char")
+            {
+                return Pass_erl_eval.Run_ret_expr_3(tuple10[2], arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple11 && tuple11[0] is "integer")
+            {
+                return Pass_erl_eval.Run_ret_expr_3(tuple11[2], arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple12 && tuple12[0] is "float")
+            {
+                return Pass_erl_eval.Run_ret_expr_3(tuple12[2], arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "atom")
+            {
+                return Pass_erl_eval.Run_ret_expr_3(tuple13[2], arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple14 && tuple14[0] is "string")
+            {
+                return Pass_erl_eval.Run_ret_expr_3(tuple14[2], arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 2 } tuple15 && tuple15[0] is "nil")
+            {
+                object temp16 = ListOn(Empty, new object[] { });
+
+                return Pass_erl_eval.Run_ret_expr_3(temp16, arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple17 && tuple17[0] is "cons")
+            {
+                object temp18 = Pass_erl_eval.Run_expr_6(
+                    tuple17[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp18 is object[] { Length: 3 } tuple19 && tuple19[0] is "value"))
+                {
+                    throw Failure("badmatch", temp18);
+                }
+                _ = temp18;
+                object temp20 = Pass_erl_eval.Run_expr_6(
+                    tuple17[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp20 is object[] { Length: 3 } tuple21 && tuple21[0] is "value"))
+                {
+                    throw Failure("badmatch", temp20);
+                }
+                _ = temp20;
+                object temp22 = new Link(tuple19[1], tuple21[1]);
+                object temp23 = Pass_erl_eval.Run_merge_bindings_4(
+                    tuple19[2],
+                    tuple21[2],
+                    tuple17[1],
+                    arg3
+                );
+
+                return Pass_erl_eval.Run_ret_expr_3(temp22, temp23, arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple24 && tuple24[0] is "lc")
+            {
+                return Pass_erl_eval.Run_eval_lc_7(
+                    tuple24[2],
+                    tuple24[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+            }
+            if (arg0 is object[] { Length: 4 } tuple25 && tuple25[0] is "bc")
+            {
+                return Pass_erl_eval.Run_eval_bc_7(
+                    tuple25[2],
+                    tuple25[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+            }
+            if (arg0 is object[] { Length: 4 } tuple26 && tuple26[0] is "mc")
+            {
+                return Pass_erl_eval.Run_eval_mc_7(
+                    tuple26[2],
+                    tuple26[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+            }
+            if (arg0 is object[] { Length: 3 } tuple27 && tuple27[0] is "tuple")
+            {
+                object temp28 = Pass_erl_eval.Run_expr_list_5(
+                    tuple27[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp28 is object[] { Length: 2 } tuple29))
+                {
+                    throw Failure("badmatch", temp28);
+                }
+                _ = temp28;
+                object temp30 = Builtin("erlang", "list_to_tuple", new object[] { tuple29[0] });
+
+                return Pass_erl_eval.Run_ret_expr_3(temp30, tuple29[1], arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple31 && tuple31[0] is "record_field" && tuple31[2] is object[] { Length: 3 } tuple32 && tuple32[0] is "atom")
+            {
+                object temp33 = Pass_erl_eval.Run_expr_6(
+                    tuple31[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+                if (!(temp33 is object[] { Length: 3 } tuple34 && tuple34[0] is "value"))
+                {
+                    throw Failure("badmatch", temp33);
+                }
+                _ = temp33;
+                object temp35 = new object[] { tuple32[2], tuple34[1] };
+
+                return Pass_erl_eval.Run_ret_expr_3(temp35, tuple34[2], arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple36 && tuple36[0] is "record_field")
+            {
+                object temp37 = new object[] { "undef_record", tuple36[2] };
+                object temp38 = Builtin("erlang", "self", new object[] { });
+                object temp39 = Builtin("erlang", "process_info", new object[] { temp38, "current_stacktrace" });
+                object temp40 = Builtin("erlang", "element", new object[] { 2L, temp39 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp37,
+                    temp40,
+                    tuple36[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
+            }
+            if (arg0 is object[] { Length: 5 } tuple41 && tuple41[0] is "record_field" && tuple41[2] is object[] { Length: 3 } tuple42 && tuple42[0] is "var" && tuple41[3] is object[] { Length: 2 } tuple43 && tuple41[4] is object[] { Length: 3 } tuple44 && tuple44[0] is "atom")
+            {
+                object temp45 = Pass_erl_eval.Run_binding_2(tuple42[2], arg1);
+                if (temp45 is object[] { Length: 2 } tuple47 && tuple47[0] is "value")
+                {
+                    object temp48 = Builtin("erlang", "is_record", new object[] { tuple47[1], tuple43[0], tuple43[1] });
+                    if (temp48 is "true")
+                    {
+                        object temp50 = Pass_records.Run_get_2(tuple44[2], tuple47[1]);
+                        _ = temp50;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp50, arg1, arg4);
+                    }
+                    if (temp48 is "false")
+                    {
+                        object temp51 = new object[] { "badarg", tuple47[1] };
+                        object temp52 = Builtin("erlang", "self", new object[] { });
+                        object temp53 = Builtin("erlang", "process_info", new object[] { temp52, "current_stacktrace" });
+                        object temp54 = Builtin("erlang", "element", new object[] { 2L, temp53 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp51,
+                            temp54,
+                            tuple41[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp48);
+                }
                 object temp55 = new object[] { "unbound", tuple42[2] };
-                object temp56 = Builtin("erlang", "self", new object[] {  });
+                object temp56 = Builtin("erlang", "self", new object[] { });
                 object temp57 = Builtin("erlang", "process_info", new object[] { temp56, "current_stacktrace" });
                 object temp58 = Builtin("erlang", "element", new object[] { 2L, temp57 });
-                return Pass_erl_eval.Run_apply_error_6(temp55, temp58, tuple41[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple59 && tuple59[0] is "record_field" && tuple59[2] is object[] { Length: 3 } tuple60 && tuple60[0] is "var" && ReferenceEquals(tuple59[3], Empty) && tuple59[4] is object[] { Length: 3 } tuple61 && tuple61[0] is "atom")
-        {
-            object temp62 = Pass_erl_eval.Run_binding_2(tuple60[2], arg1);
-            if (temp62 is object[] { Length: 2 } tuple64 && tuple64[0] is "value")
-            {
-                object temp65 = Builtin("erlang", "is_record", new object[] { tuple64[1] });
-                if (temp65 is "true")
-                {
-                    object temp67 = Pass_records.Run_get_2(tuple61[2], tuple64[1]);
-                    _ = temp67;
-                    return Pass_erl_eval.Run_ret_expr_3(temp67, arg1, arg4);
-                }
-                if (temp65 is "false")
-                {
-                    object temp68 = new object[] { "badarg", tuple64[1] };
-                    object temp69 = Builtin("erlang", "self", new object[] {  });
-                    object temp70 = Builtin("erlang", "process_info", new object[] { temp69, "current_stacktrace" });
-                    object temp71 = Builtin("erlang", "element", new object[] { 2L, temp70 });
-                    return Pass_erl_eval.Run_apply_error_6(temp68, temp71, tuple59[1], arg1, arg3, arg4);
-                }
-                throw Failure("case_clause", temp65);
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp55,
+                    temp58,
+                    tuple41[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
+            if (arg0 is object[] { Length: 5 } tuple59 && tuple59[0] is "record_field" && tuple59[2] is object[] { Length: 3 } tuple60 && tuple60[0] is "var" && ReferenceEquals(tuple59[3], Empty) && tuple59[4] is object[] { Length: 3 } tuple61 && tuple61[0] is "atom")
+            {
+                object temp62 = Pass_erl_eval.Run_binding_2(tuple60[2], arg1);
+                if (temp62 is object[] { Length: 2 } tuple64 && tuple64[0] is "value")
+                {
+                    object temp65 = Builtin("erlang", "is_record", new object[] { tuple64[1] });
+                    if (temp65 is "true")
+                    {
+                        object temp67 = Pass_records.Run_get_2(tuple61[2], tuple64[1]);
+                        _ = temp67;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp67, arg1, arg4);
+                    }
+                    if (temp65 is "false")
+                    {
+                        object temp68 = new object[] { "badarg", tuple64[1] };
+                        object temp69 = Builtin("erlang", "self", new object[] { });
+                        object temp70 = Builtin("erlang", "process_info", new object[] { temp69, "current_stacktrace" });
+                        object temp71 = Builtin("erlang", "element", new object[] { 2L, temp70 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp68,
+                            temp71,
+                            tuple59[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp65);
+                }
                 object temp72 = new object[] { "unbound", tuple60[2] };
-                object temp73 = Builtin("erlang", "self", new object[] {  });
+                object temp73 = Builtin("erlang", "self", new object[] { });
                 object temp74 = Builtin("erlang", "process_info", new object[] { temp73, "current_stacktrace" });
                 object temp75 = Builtin("erlang", "element", new object[] { 2L, temp74 });
-                return Pass_erl_eval.Run_apply_error_6(temp72, temp75, tuple59[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple76 && tuple76[0] is "record_field" && tuple76[2] is object[] { Length: 3 } tuple77 && tuple77[0] is "var" && tuple76[4] is object[] { Length: 3 } tuple78 && tuple78[0] is "atom")
-        {
-            object temp79 = Pass_erl_eval.Run_binding_2(tuple77[2], arg1);
-            if (temp79 is object[] { Length: 2 } tuple81 && tuple81[0] is "value")
-            {
-                object temp82 = Builtin("erlang", "is_record", new object[] { tuple81[1], tuple76[3] });
-                if (temp82 is "true")
-                {
-                    object temp84 = Pass_records.Run_get_2(tuple78[2], tuple81[1]);
-                    _ = temp84;
-                    return Pass_erl_eval.Run_ret_expr_3(temp84, arg1, arg4);
-                }
-                if (temp82 is "false")
-                {
-                    object temp85 = new object[] { "badarg", tuple81[1] };
-                    object temp86 = Builtin("erlang", "self", new object[] {  });
-                    object temp87 = Builtin("erlang", "process_info", new object[] { temp86, "current_stacktrace" });
-                    object temp88 = Builtin("erlang", "element", new object[] { 2L, temp87 });
-                    return Pass_erl_eval.Run_apply_error_6(temp85, temp88, tuple76[1], arg1, arg3, arg4);
-                }
-                throw Failure("case_clause", temp82);
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp72,
+                    temp75,
+                    tuple59[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
+            if (arg0 is object[] { Length: 5 } tuple76 && tuple76[0] is "record_field" && tuple76[2] is object[] { Length: 3 } tuple77 && tuple77[0] is "var" && tuple76[4] is object[] { Length: 3 } tuple78 && tuple78[0] is "atom")
+            {
+                object temp79 = Pass_erl_eval.Run_binding_2(tuple77[2], arg1);
+                if (temp79 is object[] { Length: 2 } tuple81 && tuple81[0] is "value")
+                {
+                    object temp82 = Builtin("erlang", "is_record", new object[] { tuple81[1], tuple76[3] });
+                    if (temp82 is "true")
+                    {
+                        object temp84 = Pass_records.Run_get_2(tuple78[2], tuple81[1]);
+                        _ = temp84;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp84, arg1, arg4);
+                    }
+                    if (temp82 is "false")
+                    {
+                        object temp85 = new object[] { "badarg", tuple81[1] };
+                        object temp86 = Builtin("erlang", "self", new object[] { });
+                        object temp87 = Builtin("erlang", "process_info", new object[] { temp86, "current_stacktrace" });
+                        object temp88 = Builtin("erlang", "element", new object[] { 2L, temp87 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp85,
+                            temp88,
+                            tuple76[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp82);
+                }
                 object temp89 = new object[] { "unbound", tuple77[2] };
-                object temp90 = Builtin("erlang", "self", new object[] {  });
+                object temp90 = Builtin("erlang", "self", new object[] { });
                 object temp91 = Builtin("erlang", "process_info", new object[] { temp90, "current_stacktrace" });
                 object temp92 = Builtin("erlang", "element", new object[] { 2L, temp91 });
-                return Pass_erl_eval.Run_apply_error_6(temp89, temp92, tuple76[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple93 && tuple93[0] is "record_field")
-        {
-            object temp94 = tuple93[2];
-            object result95;
-            if (temp94 is object[] { Length: 3 } tuple96 && tuple96[0] is "var")
-            {
-                result95 = "ok";
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp89,
+                    temp92,
+                    tuple76[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
-            else
+            if (arg0 is object[] { Length: 5 } tuple93 && tuple93[0] is "record_field")
             {
-                object temp97 = new object[] { "badarg", tuple93[2] };
-                object temp98 = Builtin("erlang", "self", new object[] {  });
-                object temp99 = Builtin("erlang", "process_info", new object[] { temp98, "current_stacktrace" });
-                object temp100 = Builtin("erlang", "element", new object[] { 2L, temp99 });
-                result95 = Pass_erl_eval.Run_apply_error_6(temp97, temp100, tuple93[1], arg1, arg3, arg4);
-            }
-            _ = result95;
-            object temp101 = tuple93[4];
-            object result102;
-            if (temp101 is object[] { Length: 3 } tuple103 && tuple103[0] is "atom")
-            {
-                result102 = "ok";
-            }
-            else
-            {
-                object temp104 = new object[] { "badarg", tuple93[4] };
-                object temp105 = Builtin("erlang", "self", new object[] {  });
-                object temp106 = Builtin("erlang", "process_info", new object[] { temp105, "current_stacktrace" });
-                object temp107 = Builtin("erlang", "element", new object[] { 2L, temp106 });
-                result102 = Pass_erl_eval.Run_apply_error_6(temp104, temp107, tuple93[1], arg1, arg3, arg4);
-            }
-            _ = result102;
-            object temp108 = new object[] { "badarg", tuple93[3] };
-            object temp109 = Builtin("erlang", "self", new object[] {  });
-            object temp110 = Builtin("erlang", "process_info", new object[] { temp109, "current_stacktrace" });
-            object temp111 = Builtin("erlang", "element", new object[] { 2L, temp110 });
-            return Pass_erl_eval.Run_apply_error_6(temp108, temp111, tuple93[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple112 && tuple112[0] is "record_index")
-        {
-            object temp113 = new object[] { "undef_record", tuple112[2] };
-            object temp114 = Builtin("erlang", "self", new object[] {  });
-            object temp115 = Builtin("erlang", "process_info", new object[] { temp114, "current_stacktrace" });
-            object temp116 = Builtin("erlang", "element", new object[] { 2L, temp115 });
-            return Pass_erl_eval.Run_apply_error_6(temp113, temp116, tuple112[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple117 && tuple117[0] is "record" && tuple117[2] is object[] { Length: 2 } tuple118 && tuple118[0] is "shell_default")
-        {
-            var items119 = new List<object>();
-            object temp120 = tuple117[3];
-            foreach (object item121 in Each(temp120))
-            {
-                if (!(item121 is object[] { Length: 4 } tuple122 && tuple122[0] is "record_field" && tuple122[2] is object[] { Length: 3 } tuple123 && tuple123[0] is "atom" && tuple122[3] is object[] { Length: 2 } tuple124 && tuple124[0] is "nil"))
+                object temp94 = tuple93[2];
+                object result95;
+                if (temp94 is object[] { Length: 3 } tuple96 && tuple96[0] is "var")
                 {
-                    continue;
+                    result95 = "ok";
                 }
-                object temp125 = Binary("=:=", tuple124[1], "novalue");
-                if (Truth((Truth(temp125) ? "true" : Evaluate(() =>
+                else
                 {
-                    return Binary("=:=", tuple124[1], "badfield");
-                }))))
-                {
-                    object temp126 = new object[] { tuple118[0], tuple118[1] };
-                    object temp127 = new object[] { temp126, tuple123[2] };
-                    items119.Add(new object[] { tuple124[1], temp127 });
+                    object temp97 = new object[] { "badarg", tuple93[2] };
+                    object temp98 = Builtin("erlang", "self", new object[] { });
+                    object temp99 = Builtin("erlang", "process_info", new object[] { temp98, "current_stacktrace" });
+                    object temp100 = Builtin("erlang", "element", new object[] { 2L, temp99 });
+                    result95 = Pass_erl_eval.Run_apply_error_6(
+                        temp97,
+                        temp100,
+                        tuple93[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
                 }
+                _ = result95;
+                object temp101 = tuple93[4];
+                object result102;
+                if (temp101 is object[] { Length: 3 } tuple103 && tuple103[0] is "atom")
+                {
+                    result102 = "ok";
+                }
+                else
+                {
+                    object temp104 = new object[] { "badarg", tuple93[4] };
+                    object temp105 = Builtin("erlang", "self", new object[] { });
+                    object temp106 = Builtin("erlang", "process_info", new object[] { temp105, "current_stacktrace" });
+                    object temp107 = Builtin("erlang", "element", new object[] { 2L, temp106 });
+                    result102 = Pass_erl_eval.Run_apply_error_6(
+                        temp104,
+                        temp107,
+                        tuple93[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                _ = result102;
+                object temp108 = new object[] { "badarg", tuple93[3] };
+                object temp109 = Builtin("erlang", "self", new object[] { });
+                object temp110 = Builtin("erlang", "process_info", new object[] { temp109, "current_stacktrace" });
+                object temp111 = Builtin("erlang", "element", new object[] { 2L, temp110 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp108,
+                    temp111,
+                    tuple93[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
-            object temp128 = From(items119);
-            _ = temp128;
-            object temp129 = temp128;
-            if (ReferenceEquals(temp129, Empty))
+            if (arg0 is object[] { Length: 4 } tuple112 && tuple112[0] is "record_index")
             {
-                object temp131 = Pass_erl_eval.Run_expr_list_5(tuple117[3], arg1, arg2, arg3, arg5);
-                if (!(temp131 is object[] { Length: 2 } tuple132))
-                {
-                    throw Failure("badmatch", temp131);
-                }
-                _ = temp131;
-                object temp133 = Table.Empty.Set("is_exported", "false", false);
-                object temp134 = Pass_records.Run_create_4(tuple118[0], tuple118[1], tuple132[0], temp133);
-                _ = temp134;
-                return Pass_erl_eval.Run_ret_expr_3(temp134, tuple132[1], arg4);
+                object temp113 = new object[] { "undef_record", tuple112[2] };
+                object temp114 = Builtin("erlang", "self", new object[] { });
+                object temp115 = Builtin("erlang", "process_info", new object[] { temp114, "current_stacktrace" });
+                object temp116 = Builtin("erlang", "element", new object[] { 2L, temp115 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp113,
+                    temp116,
+                    tuple112[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
-            if (temp129 is Link cons135)
+            if (arg0 is object[] { Length: 4 } tuple117 && tuple117[0] is "record" && tuple117[2] is object[] { Length: 2 } tuple118 && tuple118[0] is "shell_default")
             {
-                object temp136 = Builtin("erlang", "self", new object[] {  });
-                object temp137 = Builtin("erlang", "process_info", new object[] { temp136, "current_stacktrace" });
-                object temp138 = Builtin("erlang", "element", new object[] { 2L, temp137 });
-                return Pass_erl_eval.Run_apply_error_6(cons135.Head, temp138, tuple117[1], arg1, arg3, arg4);
+                var items119 = new List<object>();
+                object temp120 = tuple117[3];
+                foreach (object item121 in Each(temp120))
+                {
+                    if (!(item121 is object[] { Length: 4 } tuple122 && tuple122[0] is "record_field" && tuple122[2] is object[] { Length: 3 } tuple123 && tuple123[0] is "atom" && tuple122[3] is object[] { Length: 2 } tuple124 && tuple124[0] is "nil"))
+                    {
+                        continue;
+                    }
+                    object temp125 = Binary("=:=", tuple124[1], "novalue");
+                    if (Truth((Truth(temp125) ? "true" : Evaluate(() =>
+                    {
+                        return Binary("=:=", tuple124[1], "badfield");
+                    }))))
+                    {
+                        object temp126 = new object[] { tuple118[0], tuple118[1] };
+                        object temp127 = new object[] { temp126, tuple123[2] };
+                        items119.Add(new object[] { tuple124[1], temp127 });
+                    }
+                }
+                object temp128 = From(items119);
+                _ = temp128;
+                object temp129 = temp128;
+                if (ReferenceEquals(temp129, Empty))
+                {
+                    object temp131 = Pass_erl_eval.Run_expr_list_5(
+                        tuple117[3],
+                        arg1,
+                        arg2,
+                        arg3,
+                        arg5
+                    );
+                    if (!(temp131 is object[] { Length: 2 } tuple132))
+                    {
+                        throw Failure("badmatch", temp131);
+                    }
+                    _ = temp131;
+                    object temp133 = Table.Empty.Set("is_exported", "false", false);
+                    object temp134 = Pass_records.Run_create_4(
+                        tuple118[0],
+                        tuple118[1],
+                        tuple132[0],
+                        temp133
+                    );
+                    _ = temp134;
+
+                    return Pass_erl_eval.Run_ret_expr_3(temp134, tuple132[1], arg4);
+                }
+                if (temp129 is Link cons135)
+                {
+                    object temp136 = Builtin("erlang", "self", new object[] { });
+                    object temp137 = Builtin("erlang", "process_info", new object[] { temp136, "current_stacktrace" });
+                    object temp138 = Builtin("erlang", "element", new object[] { 2L, temp137 });
+
+                    return Pass_erl_eval.Run_apply_error_6(
+                        cons135.Head,
+                        temp138,
+                        tuple117[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                throw Failure("case_clause", temp129);
             }
-            throw Failure("case_clause", temp129);
-        }
-        if (arg0 is object[] { Length: 4 } tuple139 && tuple139[0] is "record" && tuple139[2] is object[] { Length: 2 } tuple140)
-        {
-            object tried141;
-            try
+            if (arg0 is object[] { Length: 4 } tuple139 && tuple139[0] is "record" && tuple139[2] is object[] { Length: 2 } tuple140)
             {
-                tried141 = Pass_records.Run_get_definition_2(tuple140[0], tuple140[1]);
-            }
-            catch (Fault exc142)
-            {
-                object temp143 = exc142.Triple;
-                if (temp143 is object[] { Length: 3 } tuple145)
+                object tried141;
+                try
                 {
-                    object temp146 = new object[] { tuple140[0], tuple140[1] };
-                    object temp147 = new object[] { "undef_record", temp146 };
-                    object temp148 = Builtin("erlang", "self", new object[] {  });
-                    object temp149 = Builtin("erlang", "process_info", new object[] { temp148, "current_stacktrace" });
-                    object temp150 = Builtin("erlang", "element", new object[] { 2L, temp149 });
-                    return Pass_erl_eval.Run_apply_error_6(temp147, temp150, tuple139[1], arg1, arg3, arg4);
+                    tried141 = Pass_records.Run_get_definition_2(tuple140[0], tuple140[1]);
                 }
-                throw;
-            }
-            if (tried141 is object[] { Length: 2 } tuple152)
-            {
-                object temp153 = Pass_erl_eval.Run_expr_list_5(tuple139[3], arg1, arg2, arg3, arg5);
-                if (!(temp153 is object[] { Length: 2 } tuple154))
+                catch (Fault exc142)
                 {
-                    throw Failure("badmatch", temp153);
+                    object temp143 = exc142.Triple;
+                    if (temp143 is object[] { Length: 3 } tuple145)
+                    {
+                        object temp146 = new object[] { tuple140[0], tuple140[1] };
+                        object temp147 = new object[] { "undef_record", temp146 };
+                        object temp148 = Builtin("erlang", "self", new object[] { });
+                        object temp149 = Builtin("erlang", "process_info", new object[] { temp148, "current_stacktrace" });
+                        object temp150 = Builtin("erlang", "element", new object[] { 2L, temp149 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp147,
+                            temp150,
+                            tuple139[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw;
                 }
-                _ = temp153;
-                object temp155 = ListOn(Empty, new object[] {  });
-                object temp156 = Pass_erl_eval.Run_native_record_init_3(tuple152[1], tuple154[0], temp155);
-                if (temp156 is object[] { Length: 2 } tuple158 && tuple158[0] is "novalue")
+                if (tried141 is object[] { Length: 2 } tuple152)
                 {
-                    object temp159 = new object[] { tuple140[0], tuple140[1] };
-                    object temp160 = new object[] { temp159, tuple158[1] };
-                    object temp161 = new object[] { "novalue", temp160 };
-                    object temp162 = Builtin("erlang", "self", new object[] {  });
-                    object temp163 = Builtin("erlang", "process_info", new object[] { temp162, "current_stacktrace" });
-                    object temp164 = Builtin("erlang", "element", new object[] { 2L, temp163 });
-                    return Pass_erl_eval.Run_apply_error_6(temp161, temp164, tuple139[1], arg1, arg3, arg4);
-                }
-                if (temp156 is object[] { Length: 2 } tuple165 && tuple165[0] is "badfield")
-                {
-                    object temp166 = new object[] { tuple140[0], tuple140[1] };
-                    object temp167 = new object[] { temp166, tuple165[1] };
-                    object temp168 = new object[] { "badfield", temp167 };
-                    object temp169 = Builtin("erlang", "self", new object[] {  });
-                    object temp170 = Builtin("erlang", "process_info", new object[] { temp169, "current_stacktrace" });
-                    object temp171 = Builtin("erlang", "element", new object[] { 2L, temp170 });
-                    return Pass_erl_eval.Run_apply_error_6(temp168, temp171, tuple139[1], arg1, arg3, arg4);
-                }
-                    object temp172 = Pass_records.Run_create_4(tuple140[0], tuple140[1], temp156, tuple152[0]);
+                    object temp153 = Pass_erl_eval.Run_expr_list_5(
+                        tuple139[3],
+                        arg1,
+                        arg2,
+                        arg3,
+                        arg5
+                    );
+                    if (!(temp153 is object[] { Length: 2 } tuple154))
+                    {
+                        throw Failure("badmatch", temp153);
+                    }
+                    _ = temp153;
+                    object temp155 = ListOn(Empty, new object[] { });
+                    object temp156 = Pass_erl_eval.Run_native_record_init_3(tuple152[1], tuple154[0], temp155);
+                    if (temp156 is object[] { Length: 2 } tuple158 && tuple158[0] is "novalue")
+                    {
+                        object temp159 = new object[] { tuple140[0], tuple140[1] };
+                        object temp160 = new object[] { temp159, tuple158[1] };
+                        object temp161 = new object[] { "novalue", temp160 };
+                        object temp162 = Builtin("erlang", "self", new object[] { });
+                        object temp163 = Builtin("erlang", "process_info", new object[] { temp162, "current_stacktrace" });
+                        object temp164 = Builtin("erlang", "element", new object[] { 2L, temp163 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp161,
+                            temp164,
+                            tuple139[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    if (temp156 is object[] { Length: 2 } tuple165 && tuple165[0] is "badfield")
+                    {
+                        object temp166 = new object[] { tuple140[0], tuple140[1] };
+                        object temp167 = new object[] { temp166, tuple165[1] };
+                        object temp168 = new object[] { "badfield", temp167 };
+                        object temp169 = Builtin("erlang", "self", new object[] { });
+                        object temp170 = Builtin("erlang", "process_info", new object[] { temp169, "current_stacktrace" });
+                        object temp171 = Builtin("erlang", "element", new object[] { 2L, temp170 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp168,
+                            temp171,
+                            tuple139[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    object temp172 = Pass_records.Run_create_4(
+                        tuple140[0],
+                        tuple140[1],
+                        temp156,
+                        tuple152[0]
+                    );
                     _ = temp172;
+
                     return Pass_erl_eval.Run_ret_expr_3(temp172, tuple154[1], arg4);
+                }
+                throw Failure("try_clause", tried141);
             }
-            throw Failure("try_clause", tried141);
-        }
-        if (arg0 is object[] { Length: 4 } tuple173 && tuple173[0] is "record")
-        {
-            object temp174 = new object[] { "undef_record", tuple173[2] };
-            object temp175 = Builtin("erlang", "self", new object[] {  });
-            object temp176 = Builtin("erlang", "process_info", new object[] { temp175, "current_stacktrace" });
-            object temp177 = Builtin("erlang", "element", new object[] { 2L, temp176 });
-            return Pass_erl_eval.Run_apply_error_6(temp174, temp177, tuple173[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple178 && tuple178[0] is "record" && tuple178[2] is object[] { Length: 3 } tuple179 && tuple179[0] is "var" && tuple178[3] is object[] { Length: 2 } tuple180)
-        {
-            object temp181 = Pass_erl_eval.Run_binding_2(tuple179[2], arg1);
-            if (temp181 is object[] { Length: 2 } tuple183 && tuple183[0] is "value")
+            if (arg0 is object[] { Length: 4 } tuple173 && tuple173[0] is "record")
             {
-                object temp184 = Builtin("erlang", "is_record", new object[] { tuple183[1], tuple180[0], tuple180[1] });
-                if (temp184 is "true")
-                {
-                    object temp186 = Pass_erl_eval.Run_expr_list_5(tuple178[4], arg1, arg2, arg3, arg5);
-                    if (!(temp186 is object[] { Length: 2 } tuple187))
-                    {
-                        throw Failure("badmatch", temp186);
-                    }
-                    _ = temp186;
-                    var items188 = new List<object>();
-                    object temp189 = tuple187[0];
-                    foreach (object item190 in Each(temp189))
-                    {
-                        if (!(item190 is object[] { Length: 2 } tuple191))
-                        {
-                            throw Failure("badmatch", item190);
-                        }
-                        items188.Add(new object[] { tuple191[0], tuple191[1] });
-                    }
-                    object temp192 = MapFromPairs(items188);
-                    _ = temp192;
-                    object temp193 = Pass_records.Run_update_4(tuple183[1], tuple180[0], tuple180[1], temp192);
-                    _ = temp193;
-                    return Pass_erl_eval.Run_ret_expr_3(temp193, tuple187[1], arg4);
-                }
-                if (temp184 is "false")
-                {
-                    object temp194 = new object[] { "badarg", tuple183[1] };
-                    object temp195 = Builtin("erlang", "self", new object[] {  });
-                    object temp196 = Builtin("erlang", "process_info", new object[] { temp195, "current_stacktrace" });
-                    object temp197 = Builtin("erlang", "element", new object[] { 2L, temp196 });
-                    return Pass_erl_eval.Run_apply_error_6(temp194, temp197, tuple178[1], arg1, arg3, arg4);
-                }
-                throw Failure("case_clause", temp184);
+                object temp174 = new object[] { "undef_record", tuple173[2] };
+                object temp175 = Builtin("erlang", "self", new object[] { });
+                object temp176 = Builtin("erlang", "process_info", new object[] { temp175, "current_stacktrace" });
+                object temp177 = Builtin("erlang", "element", new object[] { 2L, temp176 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp174,
+                    temp177,
+                    tuple173[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
+            if (arg0 is object[] { Length: 5 } tuple178 && tuple178[0] is "record" && tuple178[2] is object[] { Length: 3 } tuple179 && tuple179[0] is "var" && tuple178[3] is object[] { Length: 2 } tuple180)
+            {
+                object temp181 = Pass_erl_eval.Run_binding_2(tuple179[2], arg1);
+                if (temp181 is object[] { Length: 2 } tuple183 && tuple183[0] is "value")
+                {
+                    object temp184 = Builtin("erlang", "is_record", new object[] { tuple183[1], tuple180[0], tuple180[1] });
+                    if (temp184 is "true")
+                    {
+                        object temp186 = Pass_erl_eval.Run_expr_list_5(
+                            tuple178[4],
+                            arg1,
+                            arg2,
+                            arg3,
+                            arg5
+                        );
+                        if (!(temp186 is object[] { Length: 2 } tuple187))
+                        {
+                            throw Failure("badmatch", temp186);
+                        }
+                        _ = temp186;
+                        var items188 = new List<object>();
+                        object temp189 = tuple187[0];
+                        foreach (object item190 in Each(temp189))
+                        {
+                            if (!(item190 is object[] { Length: 2 } tuple191))
+                            {
+                                throw Failure("badmatch", item190);
+                            }
+                            items188.Add(new object[] { tuple191[0], tuple191[1] });
+                        }
+                        object temp192 = MapFromPairs(items188);
+                        _ = temp192;
+                        object temp193 = Pass_records.Run_update_4(
+                            tuple183[1],
+                            tuple180[0],
+                            tuple180[1],
+                            temp192
+                        );
+                        _ = temp193;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp193, tuple187[1], arg4);
+                    }
+                    if (temp184 is "false")
+                    {
+                        object temp194 = new object[] { "badarg", tuple183[1] };
+                        object temp195 = Builtin("erlang", "self", new object[] { });
+                        object temp196 = Builtin("erlang", "process_info", new object[] { temp195, "current_stacktrace" });
+                        object temp197 = Builtin("erlang", "element", new object[] { 2L, temp196 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp194,
+                            temp197,
+                            tuple178[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp184);
+                }
                 object temp198 = new object[] { "unbound", tuple179[2] };
-                object temp199 = Builtin("erlang", "self", new object[] {  });
+                object temp199 = Builtin("erlang", "self", new object[] { });
                 object temp200 = Builtin("erlang", "process_info", new object[] { temp199, "current_stacktrace" });
                 object temp201 = Builtin("erlang", "element", new object[] { 2L, temp200 });
-                return Pass_erl_eval.Run_apply_error_6(temp198, temp201, tuple178[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple202 && tuple202[0] is "record" && tuple202[2] is object[] { Length: 3 } tuple203 && tuple203[0] is "var" && ReferenceEquals(tuple202[3], Empty))
-        {
-            object temp204 = Pass_erl_eval.Run_binding_2(tuple203[2], arg1);
-            if (temp204 is object[] { Length: 2 } tuple206 && tuple206[0] is "value")
-            {
-                object temp207 = Builtin("erlang", "is_record", new object[] { tuple206[1] });
-                if (temp207 is "true")
-                {
-                    object temp209 = Pass_records.Run_get_module_1(tuple206[1]);
-                    _ = temp209;
-                    object temp210 = Pass_records.Run_get_name_1(tuple206[1]);
-                    _ = temp210;
-                    object temp211 = Pass_erl_eval.Run_expr_list_5(tuple202[4], arg1, arg2, arg3, arg5);
-                    if (!(temp211 is object[] { Length: 2 } tuple212))
-                    {
-                        throw Failure("badmatch", temp211);
-                    }
-                    _ = temp211;
-                    var items213 = new List<object>();
-                    object temp214 = tuple212[0];
-                    foreach (object item215 in Each(temp214))
-                    {
-                        if (!(item215 is object[] { Length: 2 } tuple216))
-                        {
-                            throw Failure("badmatch", item215);
-                        }
-                        items213.Add(new object[] { tuple216[0], tuple216[1] });
-                    }
-                    object temp217 = MapFromPairs(items213);
-                    _ = temp217;
-                    object temp218 = Pass_records.Run_update_4(tuple206[1], temp209, temp210, temp217);
-                    _ = temp218;
-                    return Pass_erl_eval.Run_ret_expr_3(temp218, tuple212[1], arg4);
-                }
-                if (temp207 is "false")
-                {
-                    object temp219 = new object[] { "badarg", tuple206[1] };
-                    object temp220 = Builtin("erlang", "self", new object[] {  });
-                    object temp221 = Builtin("erlang", "process_info", new object[] { temp220, "current_stacktrace" });
-                    object temp222 = Builtin("erlang", "element", new object[] { 2L, temp221 });
-                    return Pass_erl_eval.Run_apply_error_6(temp219, temp222, tuple202[1], arg1, arg3, arg4);
-                }
-                throw Failure("case_clause", temp207);
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp198,
+                    temp201,
+                    tuple178[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
+            if (arg0 is object[] { Length: 5 } tuple202 && tuple202[0] is "record" && tuple202[2] is object[] { Length: 3 } tuple203 && tuple203[0] is "var" && ReferenceEquals(tuple202[3], Empty))
+            {
+                object temp204 = Pass_erl_eval.Run_binding_2(tuple203[2], arg1);
+                if (temp204 is object[] { Length: 2 } tuple206 && tuple206[0] is "value")
+                {
+                    object temp207 = Builtin("erlang", "is_record", new object[] { tuple206[1] });
+                    if (temp207 is "true")
+                    {
+                        object temp209 = Pass_records.Run_get_module_1(tuple206[1]);
+                        _ = temp209;
+                        object temp210 = Pass_records.Run_get_name_1(tuple206[1]);
+                        _ = temp210;
+                        object temp211 = Pass_erl_eval.Run_expr_list_5(
+                            tuple202[4],
+                            arg1,
+                            arg2,
+                            arg3,
+                            arg5
+                        );
+                        if (!(temp211 is object[] { Length: 2 } tuple212))
+                        {
+                            throw Failure("badmatch", temp211);
+                        }
+                        _ = temp211;
+                        var items213 = new List<object>();
+                        object temp214 = tuple212[0];
+                        foreach (object item215 in Each(temp214))
+                        {
+                            if (!(item215 is object[] { Length: 2 } tuple216))
+                            {
+                                throw Failure("badmatch", item215);
+                            }
+                            items213.Add(new object[] { tuple216[0], tuple216[1] });
+                        }
+                        object temp217 = MapFromPairs(items213);
+                        _ = temp217;
+                        object temp218 = Pass_records.Run_update_4(
+                            tuple206[1],
+                            temp209,
+                            temp210,
+                            temp217
+                        );
+                        _ = temp218;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp218, tuple212[1], arg4);
+                    }
+                    if (temp207 is "false")
+                    {
+                        object temp219 = new object[] { "badarg", tuple206[1] };
+                        object temp220 = Builtin("erlang", "self", new object[] { });
+                        object temp221 = Builtin("erlang", "process_info", new object[] { temp220, "current_stacktrace" });
+                        object temp222 = Builtin("erlang", "element", new object[] { 2L, temp221 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp219,
+                            temp222,
+                            tuple202[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp207);
+                }
                 object temp223 = new object[] { "unbound", tuple203[2] };
-                object temp224 = Builtin("erlang", "self", new object[] {  });
+                object temp224 = Builtin("erlang", "self", new object[] { });
                 object temp225 = Builtin("erlang", "process_info", new object[] { temp224, "current_stacktrace" });
                 object temp226 = Builtin("erlang", "element", new object[] { 2L, temp225 });
-                return Pass_erl_eval.Run_apply_error_6(temp223, temp226, tuple202[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple227 && tuple227[0] is "record" && tuple227[2] is object[] { Length: 3 } tuple228 && tuple228[0] is "var")
-        {
-            object temp229 = Pass_erl_eval.Run_binding_2(tuple228[2], arg1);
-            if (temp229 is object[] { Length: 2 } tuple231 && tuple231[0] is "value")
-            {
-                object temp232 = Builtin("erlang", "is_record", new object[] { tuple231[1], tuple227[3] });
-                if (temp232 is "true")
-                {
-                    object temp234 = Pass_erl_eval.Run_expr_list_5(tuple227[4], arg1, arg2, arg3, arg5);
-                    if (!(temp234 is object[] { Length: 2 } tuple235))
-                    {
-                        throw Failure("badmatch", temp234);
-                    }
-                    _ = temp234;
-                    var items236 = new List<object>();
-                    object temp237 = tuple235[0];
-                    foreach (object item238 in Each(temp237))
-                    {
-                        if (!(item238 is object[] { Length: 2 } tuple239))
-                        {
-                            throw Failure("badmatch", item238);
-                        }
-                        items236.Add(new object[] { tuple239[0], tuple239[1] });
-                    }
-                    object temp240 = MapFromPairs(items236);
-                    _ = temp240;
-                    object temp241 = Pass_records.Run_update_4(tuple231[1], "shell_default", tuple227[3], temp240);
-                    _ = temp241;
-                    return Pass_erl_eval.Run_ret_expr_3(temp241, tuple235[1], arg4);
-                }
-                if (temp232 is "false")
-                {
-                    object temp242 = new object[] { "badarg", tuple231[1] };
-                    object temp243 = Builtin("erlang", "self", new object[] {  });
-                    object temp244 = Builtin("erlang", "process_info", new object[] { temp243, "current_stacktrace" });
-                    object temp245 = Builtin("erlang", "element", new object[] { 2L, temp244 });
-                    return Pass_erl_eval.Run_apply_error_6(temp242, temp245, tuple227[1], arg1, arg3, arg4);
-                }
-                throw Failure("case_clause", temp232);
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp223,
+                    temp226,
+                    tuple202[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
+            if (arg0 is object[] { Length: 5 } tuple227 && tuple227[0] is "record" && tuple227[2] is object[] { Length: 3 } tuple228 && tuple228[0] is "var")
+            {
+                object temp229 = Pass_erl_eval.Run_binding_2(tuple228[2], arg1);
+                if (temp229 is object[] { Length: 2 } tuple231 && tuple231[0] is "value")
+                {
+                    object temp232 = Builtin("erlang", "is_record", new object[] { tuple231[1], tuple227[3] });
+                    if (temp232 is "true")
+                    {
+                        object temp234 = Pass_erl_eval.Run_expr_list_5(
+                            tuple227[4],
+                            arg1,
+                            arg2,
+                            arg3,
+                            arg5
+                        );
+                        if (!(temp234 is object[] { Length: 2 } tuple235))
+                        {
+                            throw Failure("badmatch", temp234);
+                        }
+                        _ = temp234;
+                        var items236 = new List<object>();
+                        object temp237 = tuple235[0];
+                        foreach (object item238 in Each(temp237))
+                        {
+                            if (!(item238 is object[] { Length: 2 } tuple239))
+                            {
+                                throw Failure("badmatch", item238);
+                            }
+                            items236.Add(new object[] { tuple239[0], tuple239[1] });
+                        }
+                        object temp240 = MapFromPairs(items236);
+                        _ = temp240;
+                        object temp241 = Pass_records.Run_update_4(
+                            tuple231[1],
+                            "shell_default",
+                            tuple227[3],
+                            temp240
+                        );
+                        _ = temp241;
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp241, tuple235[1], arg4);
+                    }
+                    if (temp232 is "false")
+                    {
+                        object temp242 = new object[] { "badarg", tuple231[1] };
+                        object temp243 = Builtin("erlang", "self", new object[] { });
+                        object temp244 = Builtin("erlang", "process_info", new object[] { temp243, "current_stacktrace" });
+                        object temp245 = Builtin("erlang", "element", new object[] { 2L, temp244 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp242,
+                            temp245,
+                            tuple227[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp232);
+                }
                 object temp246 = new object[] { "unbound", tuple228[2] };
-                object temp247 = Builtin("erlang", "self", new object[] {  });
+                object temp247 = Builtin("erlang", "self", new object[] { });
                 object temp248 = Builtin("erlang", "process_info", new object[] { temp247, "current_stacktrace" });
                 object temp249 = Builtin("erlang", "element", new object[] { 2L, temp248 });
-                return Pass_erl_eval.Run_apply_error_6(temp246, temp249, tuple227[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple250 && tuple250[0] is "record")
-        {
-            object temp251 = tuple250[2];
-            object result252;
-            if (temp251 is object[] { Length: 3 } tuple253 && tuple253[0] is "var")
-            {
-                result252 = "ok";
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp246,
+                    temp249,
+                    tuple227[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
-            else
+            if (arg0 is object[] { Length: 5 } tuple250 && tuple250[0] is "record")
             {
-                object temp254 = new object[] { "badarg", tuple250[2] };
-                object temp255 = Builtin("erlang", "self", new object[] {  });
-                object temp256 = Builtin("erlang", "process_info", new object[] { temp255, "current_stacktrace" });
-                object temp257 = Builtin("erlang", "element", new object[] { 2L, temp256 });
-                result252 = Pass_erl_eval.Run_apply_error_6(temp254, temp257, tuple250[1], arg1, arg3, arg4);
-            }
-            _ = result252;
-            object temp258 = new object[] { "badarg", tuple250[3] };
-            object temp259 = Builtin("erlang", "self", new object[] {  });
-            object temp260 = Builtin("erlang", "process_info", new object[] { temp259, "current_stacktrace" });
-            object temp261 = Builtin("erlang", "element", new object[] { 2L, temp260 });
-            return Pass_erl_eval.Run_apply_error_6(temp258, temp261, tuple250[1], arg1, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple262 && tuple262[0] is "map")
-        {
-            object temp263 = Pass_erl_eval.Run_expr_6(tuple262[2], arg1, arg2, arg3, "none", arg5);
-            if (!(temp263 is object[] { Length: 3 } tuple264 && tuple264[0] is "value"))
-            {
-                throw Failure("badmatch", temp263);
-            }
-            _ = temp263;
-            object temp265 = Pass_erl_eval.Run_eval_map_fields_5(tuple262[3], arg1, arg2, arg3, arg5);
-            if (!(temp265 is object[] { Length: 2 } tuple266))
-            {
-                throw Failure("badmatch", temp265);
-            }
-            _ = temp265;
-            object temp267 = Builtin("maps", "put", new object[] { "k", "v", tuple264[1] });
-            _ = temp267;
-            object temp276 = new Closure(2, args268 =>
-            {
-                object result270;
-                object merged_K_273;
-                object merged_V_274;
-                object merged_Mi_275;
-                if (args268[0] is object[] { Length: 3 } tuple271 && tuple271[0] is "map_assoc")
+                object temp251 = tuple250[2];
+                object result252;
+                if (temp251 is object[] { Length: 3 } tuple253 && tuple253[0] is "var")
                 {
-                    result270 = Builtin("maps", "put", new object[] { tuple271[1], tuple271[2], args268[1] });
-                    merged_K_273 = tuple271[1];
-                    merged_V_274 = tuple271[2];
-                    merged_Mi_275 = args268[1];
-                }
-                else if (args268[0] is object[] { Length: 3 } tuple272 && tuple272[0] is "map_exact")
-                {
-                    result270 = Builtin("maps", "update", new object[] { tuple272[1], tuple272[2], args268[1] });
-                    merged_K_273 = tuple272[1];
-                    merged_V_274 = tuple272[2];
-                    merged_Mi_275 = args268[1];
+                    result252 = "ok";
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    object temp254 = new object[] { "badarg", tuple250[2] };
+                    object temp255 = Builtin("erlang", "self", new object[] { });
+                    object temp256 = Builtin("erlang", "process_info", new object[] { temp255, "current_stacktrace" });
+                    object temp257 = Builtin("erlang", "element", new object[] { 2L, temp256 });
+                    result252 = Pass_erl_eval.Run_apply_error_6(
+                        temp254,
+                        temp257,
+                        tuple250[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
                 }
-                return result270;
-            });
-            object temp277 = Builtin("lists", "foldl", new object[] { temp276, tuple264[1], tuple266[0] });
-            _ = temp277;
-            object temp278 = Pass_erl_eval.Run_merge_bindings_4(tuple266[1], tuple264[2], tuple262[1], arg3);
-            return Pass_erl_eval.Run_ret_expr_3(temp277, temp278, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple279 && tuple279[0] is "map")
-        {
-            object temp280 = Pass_erl_eval.Run_eval_map_fields_5(tuple279[2], arg1, arg2, arg3, arg5);
-            if (!(temp280 is object[] { Length: 2 } tuple281))
-            {
-                throw Failure("badmatch", temp280);
+                _ = result252;
+                object temp258 = new object[] { "badarg", tuple250[3] };
+                object temp259 = Builtin("erlang", "self", new object[] { });
+                object temp260 = Builtin("erlang", "process_info", new object[] { temp259, "current_stacktrace" });
+                object temp261 = Builtin("erlang", "element", new object[] { 2L, temp260 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp258,
+                    temp261,
+                    tuple250[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
             }
-            _ = temp280;
-            object temp289 = new Closure(2, args282 =>
+            if (arg0 is object[] { Length: 4 } tuple262 && tuple262[0] is "map")
             {
-                object result284;
-                object merged_K_286;
-                object merged_V_287;
-                object merged_Mi_288;
-                if (args282[0] is object[] { Length: 3 } tuple285 && tuple285[0] is "map_assoc")
+                object temp263 = Pass_erl_eval.Run_expr_6(
+                    tuple262[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp263 is object[] { Length: 3 } tuple264 && tuple264[0] is "value"))
                 {
-                    result284 = Builtin("maps", "put", new object[] { tuple285[1], tuple285[2], args282[1] });
-                    merged_K_286 = tuple285[1];
-                    merged_V_287 = tuple285[2];
-                    merged_Mi_288 = args282[1];
+                    throw Failure("badmatch", temp263);
                 }
-                else
+                _ = temp263;
+                object temp265 = Pass_erl_eval.Run_eval_map_fields_5(
+                    tuple262[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp265 is object[] { Length: 2 } tuple266))
                 {
-                    throw Failure("function_clause");
+                    throw Failure("badmatch", temp265);
                 }
-                return result284;
-            });
-            object temp290 = Builtin("maps", "new", new object[] {  });
-            object temp291 = Builtin("lists", "foldl", new object[] { temp289, temp290, tuple281[0] });
-            return Pass_erl_eval.Run_ret_expr_3(temp291, tuple281[1], arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple292 && tuple292[0] is "block")
-        {
-            return Transfer(() => Pass_erl_eval.Step_Run_exprs_6(tuple292[2], arg1, arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is object[] { Length: 3 } tuple293 && tuple293[0] is "if")
-        {
-            return Transfer(() => Pass_erl_eval.Step_Run_if_clauses_7(tuple293[2], tuple293[1], arg1, arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is object[] { Length: 4 } tuple294 && tuple294[0] is "case")
-        {
-            object temp295 = Pass_erl_eval.Run_expr_6(tuple294[2], arg1, arg2, arg3, "none", arg5);
-            if (!(temp295 is object[] { Length: 3 } tuple296 && tuple296[0] is "value"))
-            {
-                throw Failure("badmatch", temp295);
-            }
-            _ = temp295;
-            return Transfer(() => Pass_erl_eval.Step_Run_case_clauses_8(tuple296[1], tuple294[3], tuple294[1], tuple296[2], arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is object[] { Length: 6 } tuple297 && tuple297[0] is "try")
-        {
-            return Pass_erl_eval.Run_try_clauses_10(tuple297[2], tuple297[3], tuple297[4], tuple297[5], tuple297[1], arg1, arg2, arg3, arg4, arg5);
-        }
-        if (arg0 is object[] { Length: 3 } tuple298 && tuple298[0] is "receive")
-        {
-            return Transfer(() => Pass_erl_eval.Step_Run_receive_clauses_6(tuple298[2], arg1, arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is object[] { Length: 5 } tuple299 && tuple299[0] is "receive")
-        {
-            object temp300 = Pass_erl_eval.Run_expr_6(tuple299[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp300 is object[] { Length: 3 } tuple301 && tuple301[0] is "value"))
-            {
-                throw Failure("badmatch", temp300);
-            }
-            _ = temp300;
-            object temp302 = new object[] { tuple299[4], tuple301[2] };
-            return Transfer(() => Pass_erl_eval.Step_Run_receive_clauses_8(tuple301[1], tuple299[2], temp302, arg1, arg2, arg3, arg4, arg5));
-        }
-        if (arg0 is object[] { Length: 3 } tuple303 && tuple303[0] is "fun" && tuple303[2] is object[] { Length: 4 } tuple304 && tuple304[0] is "function")
-        {
-            object temp305 = ListOn(Empty, new object[] { tuple304[1], tuple304[2], tuple304[3] });
-            object temp306 = Pass_erl_eval.Run_expr_list_5(temp305, arg1, arg2, arg3, arg5);
-            if (!(temp306 is object[] { Length: 2 } tuple307 && tuple307[0] is Link cons308 && cons308.Tail is Link cons309 && cons309.Tail is Link cons310 && ReferenceEquals(cons310.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp306);
-            }
-            _ = temp306;
-            object temp311 = Builtin("erlang", "make_fun", new object[] { cons308.Head, cons309.Head, cons310.Head });
-            _ = temp311;
-            return Pass_erl_eval.Run_ret_expr_3(temp311, tuple307[1], arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple312 && tuple312[0] is "fun" && tuple312[2] is object[] { Length: 3 } tuple313 && tuple313[0] is "function")
-        {
-            object temp314 = Pass_erl_internal.Run_bif_2(tuple313[1], tuple313[2]);
-            if (temp314 is "true")
-            {
-                object temp316 = Builtin("erlang", "make_fun", new object[] { "erlang", tuple313[1], tuple313[2] });
-                return Pass_erl_eval.Run_ret_expr_3(temp316, arg1, arg4);
-            }
-            if (temp314 is "false")
-            {
-                var items317 = new List<object>();
-                object temp318 = Binary("\u002B", 97L, tuple313[2]);
-                object temp319 = Binary("-", temp318, 1L);
-                object temp320 = Builtin("lists", "seq", new object[] { 97L, temp319 });
-                foreach (object item321 in Each(temp320))
+                _ = temp265;
+                object temp267 = Builtin("maps", "put", new object[] { "k", "v", tuple264[1] });
+                _ = temp267;
+                object temp276 = new Closure(
+                    2,
+                    args268 =>
                 {
-                    object temp322 = new Link(item321, Empty);
-                    object temp323 = Binary("\u002B\u002B", Text("@arg"), temp322);
-                    object temp324 = Builtin("erlang", "list_to_atom", new object[] { temp323 });
-                    items317.Add(new object[] { "var", tuple312[1], temp324 });
+                    object result270;
+                    object merged_K_273;
+                    object merged_V_274;
+                    object merged_Mi_275;
+                    if (args268[0] is object[] { Length: 3 } tuple271 && tuple271[0] is "map_assoc")
+                    {
+                        result270 = Builtin("maps", "put", new object[] { tuple271[1], tuple271[2], args268[1] });
+                        merged_K_273 = tuple271[1];
+                        merged_V_274 = tuple271[2];
+                        merged_Mi_275 = args268[1];
+                    }
+                    else if (args268[0] is object[] { Length: 3 } tuple272 && tuple272[0] is "map_exact")
+                    {
+                        result270 = Builtin("maps", "update", new object[] { tuple272[1], tuple272[2], args268[1] });
+                        merged_K_273 = tuple272[1];
+                        merged_V_274 = tuple272[2];
+                        merged_Mi_275 = args268[1];
+                    }
+                    else
+                    {
+                        throw Failure("function_clause");
+                    }
+
+                    return result270;
                 }
-                object temp325 = From(items317);
-                _ = temp325;
-                object temp326 = temp325;
-                _ = temp326;
-                object temp327 = new object[] { "atom", tuple312[1], "true" };
-                object temp328 = new Link(temp327, Empty);
-                _ = temp328;
-                object temp329 = new object[] { "atom", tuple312[1], tuple313[1] };
-                object temp330 = new object[] { "call", tuple312[1], temp329, temp325 };
-                object temp331 = new Link(temp330, Empty);
-                _ = temp331;
-                object temp332 = new object[] { "clause", tuple312[1], temp326, temp328, temp331 };
-                object temp333 = new Link(temp332, Empty);
-                _ = temp333;
-                object temp334 = new object[] { "clauses", temp333 };
-                object temp335 = new object[] { "fun", tuple312[1], temp334 };
-                next0 = temp335;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                continue;
+                );
+                object temp277 = Builtin("lists", "foldl", new object[] { temp276, tuple264[1], tuple266[0] });
+                _ = temp277;
+                object temp278 = Pass_erl_eval.Run_merge_bindings_4(
+                    tuple266[1],
+                    tuple264[2],
+                    tuple262[1],
+                    arg3
+                );
+
+                return Pass_erl_eval.Run_ret_expr_3(temp277, temp278, arg4);
             }
-            throw Failure("case_clause", temp314);
-        }
-        if (arg0 is object[] { Length: 3 } tuple336 && tuple336[0] is "fun" && tuple336[2] is object[] { Length: 2 } tuple337 && tuple337[0] is "clauses")
-        {
-            object temp338 = Pass_erl_eval.Run_fun_used_bindings_4(arg0, tuple337[1], arg1, arg5);
-            if (!(temp338 is object[] { Length: 2 } tuple339))
+            if (arg0 is object[] { Length: 3 } tuple279 && tuple279[0] is "map")
             {
-                throw Failure("badmatch", temp338);
-            }
-            _ = temp338;
-            object temp340 = new object[] { tuple336[1], tuple339[0], arg2, arg3, tuple339[1], tuple337[1] };
-            _ = temp340;
-            object temp341 = Builtin("erlang", "hd", new object[] { tuple337[1] });
-            object temp342 = Builtin("erlang", "element", new object[] { 3L, temp341 });
-            object temp343 = Builtin("erlang", "length", new object[] { temp342 });
-            object result344;
-            if (Same(temp343, 0L))
-            {
-                result344 = new Closure(0, args345 =>
+                object temp280 = Pass_erl_eval.Run_eval_map_fields_5(
+                    tuple279[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp280 is object[] { Length: 2 } tuple281))
                 {
-                    object result347;
-                        object temp348 = ListOn(Empty, new object[] {  });
+                    throw Failure("badmatch", temp280);
+                }
+                _ = temp280;
+                object temp289 = new Closure(
+                    2,
+                    args282 =>
+                {
+                    object result284;
+                    object merged_K_286;
+                    object merged_V_287;
+                    object merged_Mi_288;
+                    if (args282[0] is object[] { Length: 3 } tuple285 && tuple285[0] is "map_assoc")
+                    {
+                        result284 = Builtin("maps", "put", new object[] { tuple285[1], tuple285[2], args282[1] });
+                        merged_K_286 = tuple285[1];
+                        merged_V_287 = tuple285[2];
+                        merged_Mi_288 = args282[1];
+                    }
+                    else
+                    {
+                        throw Failure("function_clause");
+                    }
+
+                    return result284;
+                }
+                );
+                object temp290 = Builtin("maps", "new", new object[] { });
+                object temp291 = Builtin("lists", "foldl", new object[] { temp289, temp290, tuple281[0] });
+
+                return Pass_erl_eval.Run_ret_expr_3(temp291, tuple281[1], arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple292 && tuple292[0] is "block")
+            {
+                return Transfer(() => Pass_erl_eval.Step_Run_exprs_6(
+                    tuple292[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+            if (arg0 is object[] { Length: 3 } tuple293 && tuple293[0] is "if")
+            {
+                return Transfer(() => Pass_erl_eval.Step_Run_if_clauses_7(
+                    tuple293[2],
+                    tuple293[1],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+            if (arg0 is object[] { Length: 4 } tuple294 && tuple294[0] is "case")
+            {
+                object temp295 = Pass_erl_eval.Run_expr_6(
+                    tuple294[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp295 is object[] { Length: 3 } tuple296 && tuple296[0] is "value"))
+                {
+                    throw Failure("badmatch", temp295);
+                }
+                _ = temp295;
+
+                return Transfer(() => Pass_erl_eval.Step_Run_case_clauses_8(
+                    tuple296[1],
+                    tuple294[3],
+                    tuple294[1],
+                    tuple296[2],
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+            if (arg0 is object[] { Length: 6 } tuple297 && tuple297[0] is "try")
+            {
+                return Pass_erl_eval.Run_try_clauses_10(
+                    tuple297[2],
+                    tuple297[3],
+                    tuple297[4],
+                    tuple297[5],
+                    tuple297[1],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+            }
+            if (arg0 is object[] { Length: 3 } tuple298 && tuple298[0] is "receive")
+            {
+                return Transfer(() => Pass_erl_eval.Step_Run_receive_clauses_6(
+                    tuple298[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+            if (arg0 is object[] { Length: 5 } tuple299 && tuple299[0] is "receive")
+            {
+                object temp300 = Pass_erl_eval.Run_expr_6(
+                    tuple299[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp300 is object[] { Length: 3 } tuple301 && tuple301[0] is "value"))
+                {
+                    throw Failure("badmatch", temp300);
+                }
+                _ = temp300;
+                object temp302 = new object[] { tuple299[4], tuple301[2] };
+
+                return Transfer(() => Pass_erl_eval.Step_Run_receive_clauses_8(
+                    tuple301[1],
+                    tuple299[2],
+                    temp302,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+            if (arg0 is object[] { Length: 3 } tuple303 && tuple303[0] is "fun" && tuple303[2] is object[] { Length: 4 } tuple304 && tuple304[0] is "function")
+            {
+                object temp305 = ListOn(Empty, new object[] { tuple304[1], tuple304[2], tuple304[3] });
+                object temp306 = Pass_erl_eval.Run_expr_list_5(
+                    temp305,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp306 is object[] { Length: 2 } tuple307 && tuple307[0] is Link cons308 && cons308.Tail is Link cons309 && cons309.Tail is Link cons310 && ReferenceEquals(cons310.Tail, Empty)))
+                {
+                    throw Failure("badmatch", temp306);
+                }
+                _ = temp306;
+                object temp311 = Builtin("erlang", "make_fun", new object[] { cons308.Head, cons309.Head, cons310.Head });
+                _ = temp311;
+
+                return Pass_erl_eval.Run_ret_expr_3(temp311, tuple307[1], arg4);
+            }
+            if (arg0 is object[] { Length: 3 } tuple312 && tuple312[0] is "fun" && tuple312[2] is object[] { Length: 3 } tuple313 && tuple313[0] is "function")
+            {
+                object temp314 = Pass_erl_internal.Run_bif_2(tuple313[1], tuple313[2]);
+                if (temp314 is "true")
+                {
+                    object temp316 = Builtin("erlang", "make_fun", new object[] { "erlang", tuple313[1], tuple313[2] });
+
+                    return Pass_erl_eval.Run_ret_expr_3(temp316, arg1, arg4);
+                }
+                if (temp314 is "false")
+                {
+                    var items317 = new List<object>();
+                    object temp318 = Binary("\u002B", 97L, tuple313[2]);
+                    object temp319 = Binary("-", temp318, 1L);
+                    object temp320 = Builtin("lists", "seq", new object[] { 97L, temp319 });
+                    foreach (object item321 in Each(temp320))
+                    {
+                        object temp322 = new Link(item321, Empty);
+                        object temp323 = Binary("\u002B\u002B", Text("@arg"), temp322);
+                        object temp324 = Builtin("erlang", "list_to_atom", new object[] { temp323 });
+                        items317.Add(new object[] { "var", tuple312[1], temp324 });
+                    }
+                    object temp325 = From(items317);
+                    _ = temp325;
+                    object temp326 = temp325;
+                    _ = temp326;
+                    object temp327 = new object[] { "atom", tuple312[1], "true" };
+                    object temp328 = new Link(temp327, Empty);
+                    _ = temp328;
+                    object temp329 = new object[] { "atom", tuple312[1], tuple313[1] };
+                    object temp330 = new object[] { "call", tuple312[1], temp329, temp325 };
+                    object temp331 = new Link(temp330, Empty);
+                    _ = temp331;
+                    object temp332 = new object[] { "clause", tuple312[1], temp326, temp328, temp331 };
+                    object temp333 = new Link(temp332, Empty);
+                    _ = temp333;
+                    object temp334 = new object[] { "clauses", temp333 };
+                    object temp335 = new object[] { "fun", tuple312[1], temp334 };
+                    next0 = temp335;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    continue;
+                }
+                throw Failure("case_clause", temp314);
+            }
+            if (arg0 is object[] { Length: 3 } tuple336 && tuple336[0] is "fun" && tuple336[2] is object[] { Length: 2 } tuple337 && tuple337[0] is "clauses")
+            {
+                object temp338 = Pass_erl_eval.Run_fun_used_bindings_4(
+                    arg0,
+                    tuple337[1],
+                    arg1,
+                    arg5
+                );
+                if (!(temp338 is object[] { Length: 2 } tuple339))
+                {
+                    throw Failure("badmatch", temp338);
+                }
+                _ = temp338;
+                object temp340 = new object[] { tuple336[1], tuple339[0], arg2, arg3, tuple339[1], tuple337[1] };
+                _ = temp340;
+                object temp341 = Builtin("erlang", "hd", new object[] { tuple337[1] });
+                object temp342 = Builtin("erlang", "element", new object[] { 3L, temp341 });
+                object temp343 = Builtin("erlang", "length", new object[] { temp342 });
+                object result344;
+                if (Same(temp343, 0L))
+                {
+                    result344 = new Closure(
+                        0,
+                        args345 =>
+                    {
+                        object result347;
+                        object temp348 = ListOn(Empty, new object[] { });
                         result347 = Pass_erl_eval.Run_eval_fun_2(temp348, temp340);
-                    return result347;
-                });
-            }
-            else if (Same(temp343, 1L))
-            {
-                result344 = new Closure(1, args349 =>
+
+                        return result347;
+                    }
+                    );
+                }
+                else if (Same(temp343, 1L))
                 {
-                    object result351;
-                    object merged_A_353;
+                    result344 = new Closure(
+                        1,
+                        args349 =>
+                    {
+                        object result351;
+                        object merged_A_353;
                         object temp352 = new Link(args349[0], Empty);
                         result351 = Pass_erl_eval.Run_eval_fun_2(temp352, temp340);
-                    merged_A_353 = args349[0];
-                    return result351;
-                });
-            }
-            else if (Same(temp343, 2L))
-            {
-                result344 = new Closure(2, args354 =>
+                        merged_A_353 = args349[0];
+
+                        return result351;
+                    }
+                    );
+                }
+                else if (Same(temp343, 2L))
                 {
-                    object result356;
-                    object merged_A_358;
-                    object merged_B_359;
+                    result344 = new Closure(
+                        2,
+                        args354 =>
+                    {
+                        object result356;
+                        object merged_A_358;
+                        object merged_B_359;
                         object temp357 = ListOn(Empty, new object[] { args354[0], args354[1] });
                         result356 = Pass_erl_eval.Run_eval_fun_2(temp357, temp340);
-                    merged_A_358 = args354[0];
-                    merged_B_359 = args354[1];
-                    return result356;
-                });
-            }
-            else if (Same(temp343, 3L))
-            {
-                result344 = new Closure(3, args360 =>
+                        merged_A_358 = args354[0];
+                        merged_B_359 = args354[1];
+
+                        return result356;
+                    }
+                    );
+                }
+                else if (Same(temp343, 3L))
                 {
-                    object result362;
-                    object merged_A_364;
-                    object merged_B_365;
-                    object merged_C_366;
+                    result344 = new Closure(
+                        3,
+                        args360 =>
+                    {
+                        object result362;
+                        object merged_A_364;
+                        object merged_B_365;
+                        object merged_C_366;
                         object temp363 = ListOn(Empty, new object[] { args360[0], args360[1], args360[2] });
                         result362 = Pass_erl_eval.Run_eval_fun_2(temp363, temp340);
-                    merged_A_364 = args360[0];
-                    merged_B_365 = args360[1];
-                    merged_C_366 = args360[2];
-                    return result362;
-                });
-            }
-            else if (Same(temp343, 4L))
-            {
-                result344 = new Closure(4, args367 =>
+                        merged_A_364 = args360[0];
+                        merged_B_365 = args360[1];
+                        merged_C_366 = args360[2];
+
+                        return result362;
+                    }
+                    );
+                }
+                else if (Same(temp343, 4L))
                 {
-                    object result369;
-                    object merged_A_371;
-                    object merged_B_372;
-                    object merged_C_373;
-                    object merged_D_374;
+                    result344 = new Closure(
+                        4,
+                        args367 =>
+                    {
+                        object result369;
+                        object merged_A_371;
+                        object merged_B_372;
+                        object merged_C_373;
+                        object merged_D_374;
                         object temp370 = ListOn(Empty, new object[] { args367[0], args367[1], args367[2], args367[3] });
                         result369 = Pass_erl_eval.Run_eval_fun_2(temp370, temp340);
-                    merged_A_371 = args367[0];
-                    merged_B_372 = args367[1];
-                    merged_C_373 = args367[2];
-                    merged_D_374 = args367[3];
-                    return result369;
-                });
-            }
-            else if (Same(temp343, 5L))
-            {
-                result344 = new Closure(5, args375 =>
+                        merged_A_371 = args367[0];
+                        merged_B_372 = args367[1];
+                        merged_C_373 = args367[2];
+                        merged_D_374 = args367[3];
+
+                        return result369;
+                    }
+                    );
+                }
+                else if (Same(temp343, 5L))
                 {
-                    object result377;
-                    object merged_A_379;
-                    object merged_B_380;
-                    object merged_C_381;
-                    object merged_D_382;
-                    object merged_E_383;
+                    result344 = new Closure(
+                        5,
+                        args375 =>
+                    {
+                        object result377;
+                        object merged_A_379;
+                        object merged_B_380;
+                        object merged_C_381;
+                        object merged_D_382;
+                        object merged_E_383;
                         object temp378 = ListOn(Empty, new object[] { args375[0], args375[1], args375[2], args375[3], args375[4] });
                         result377 = Pass_erl_eval.Run_eval_fun_2(temp378, temp340);
-                    merged_A_379 = args375[0];
-                    merged_B_380 = args375[1];
-                    merged_C_381 = args375[2];
-                    merged_D_382 = args375[3];
-                    merged_E_383 = args375[4];
-                    return result377;
-                });
-            }
-            else if (Same(temp343, 6L))
-            {
-                result344 = new Closure(6, args384 =>
+                        merged_A_379 = args375[0];
+                        merged_B_380 = args375[1];
+                        merged_C_381 = args375[2];
+                        merged_D_382 = args375[3];
+                        merged_E_383 = args375[4];
+
+                        return result377;
+                    }
+                    );
+                }
+                else if (Same(temp343, 6L))
                 {
-                    object result386;
-                    object merged_A_388;
-                    object merged_B_389;
-                    object merged_C_390;
-                    object merged_D_391;
-                    object merged_E_392;
-                    object merged_F_393;
+                    result344 = new Closure(
+                        6,
+                        args384 =>
+                    {
+                        object result386;
+                        object merged_A_388;
+                        object merged_B_389;
+                        object merged_C_390;
+                        object merged_D_391;
+                        object merged_E_392;
+                        object merged_F_393;
                         object temp387 = ListOn(Empty, new object[] { args384[0], args384[1], args384[2], args384[3], args384[4], args384[5] });
                         result386 = Pass_erl_eval.Run_eval_fun_2(temp387, temp340);
-                    merged_A_388 = args384[0];
-                    merged_B_389 = args384[1];
-                    merged_C_390 = args384[2];
-                    merged_D_391 = args384[3];
-                    merged_E_392 = args384[4];
-                    merged_F_393 = args384[5];
-                    return result386;
-                });
-            }
-            else if (Same(temp343, 7L))
-            {
-                result344 = new Closure(7, args394 =>
+                        merged_A_388 = args384[0];
+                        merged_B_389 = args384[1];
+                        merged_C_390 = args384[2];
+                        merged_D_391 = args384[3];
+                        merged_E_392 = args384[4];
+                        merged_F_393 = args384[5];
+
+                        return result386;
+                    }
+                    );
+                }
+                else if (Same(temp343, 7L))
                 {
-                    object result396;
-                    object merged_A_398;
-                    object merged_B_399;
-                    object merged_C_400;
-                    object merged_D_401;
-                    object merged_E_402;
-                    object merged_F_403;
-                    object merged_G_404;
+                    result344 = new Closure(
+                        7,
+                        args394 =>
+                    {
+                        object result396;
+                        object merged_A_398;
+                        object merged_B_399;
+                        object merged_C_400;
+                        object merged_D_401;
+                        object merged_E_402;
+                        object merged_F_403;
+                        object merged_G_404;
                         object temp397 = ListOn(Empty, new object[] { args394[0], args394[1], args394[2], args394[3], args394[4], args394[5], args394[6] });
                         result396 = Pass_erl_eval.Run_eval_fun_2(temp397, temp340);
-                    merged_A_398 = args394[0];
-                    merged_B_399 = args394[1];
-                    merged_C_400 = args394[2];
-                    merged_D_401 = args394[3];
-                    merged_E_402 = args394[4];
-                    merged_F_403 = args394[5];
-                    merged_G_404 = args394[6];
-                    return result396;
-                });
-            }
-            else if (Same(temp343, 8L))
-            {
-                result344 = new Closure(8, args405 =>
+                        merged_A_398 = args394[0];
+                        merged_B_399 = args394[1];
+                        merged_C_400 = args394[2];
+                        merged_D_401 = args394[3];
+                        merged_E_402 = args394[4];
+                        merged_F_403 = args394[5];
+                        merged_G_404 = args394[6];
+
+                        return result396;
+                    }
+                    );
+                }
+                else if (Same(temp343, 8L))
                 {
-                    object result407;
-                    object merged_A_409;
-                    object merged_B_410;
-                    object merged_C_411;
-                    object merged_D_412;
-                    object merged_E_413;
-                    object merged_F_414;
-                    object merged_G_415;
-                    object merged_H_416;
+                    result344 = new Closure(
+                        8,
+                        args405 =>
+                    {
+                        object result407;
+                        object merged_A_409;
+                        object merged_B_410;
+                        object merged_C_411;
+                        object merged_D_412;
+                        object merged_E_413;
+                        object merged_F_414;
+                        object merged_G_415;
+                        object merged_H_416;
                         object temp408 = ListOn(Empty, new object[] { args405[0], args405[1], args405[2], args405[3], args405[4], args405[5], args405[6], args405[7] });
                         result407 = Pass_erl_eval.Run_eval_fun_2(temp408, temp340);
-                    merged_A_409 = args405[0];
-                    merged_B_410 = args405[1];
-                    merged_C_411 = args405[2];
-                    merged_D_412 = args405[3];
-                    merged_E_413 = args405[4];
-                    merged_F_414 = args405[5];
-                    merged_G_415 = args405[6];
-                    merged_H_416 = args405[7];
-                    return result407;
-                });
-            }
-            else if (Same(temp343, 9L))
-            {
-                result344 = new Closure(9, args417 =>
+                        merged_A_409 = args405[0];
+                        merged_B_410 = args405[1];
+                        merged_C_411 = args405[2];
+                        merged_D_412 = args405[3];
+                        merged_E_413 = args405[4];
+                        merged_F_414 = args405[5];
+                        merged_G_415 = args405[6];
+                        merged_H_416 = args405[7];
+
+                        return result407;
+                    }
+                    );
+                }
+                else if (Same(temp343, 9L))
                 {
-                    object result419;
-                    object merged_A_421;
-                    object merged_B_422;
-                    object merged_C_423;
-                    object merged_D_424;
-                    object merged_E_425;
-                    object merged_F_426;
-                    object merged_G_427;
-                    object merged_H_428;
-                    object merged_I_429;
+                    result344 = new Closure(
+                        9,
+                        args417 =>
+                    {
+                        object result419;
+                        object merged_A_421;
+                        object merged_B_422;
+                        object merged_C_423;
+                        object merged_D_424;
+                        object merged_E_425;
+                        object merged_F_426;
+                        object merged_G_427;
+                        object merged_H_428;
+                        object merged_I_429;
                         object temp420 = ListOn(Empty, new object[] { args417[0], args417[1], args417[2], args417[3], args417[4], args417[5], args417[6], args417[7], args417[8] });
                         result419 = Pass_erl_eval.Run_eval_fun_2(temp420, temp340);
-                    merged_A_421 = args417[0];
-                    merged_B_422 = args417[1];
-                    merged_C_423 = args417[2];
-                    merged_D_424 = args417[3];
-                    merged_E_425 = args417[4];
-                    merged_F_426 = args417[5];
-                    merged_G_427 = args417[6];
-                    merged_H_428 = args417[7];
-                    merged_I_429 = args417[8];
-                    return result419;
-                });
-            }
-            else if (Same(temp343, 10L))
-            {
-                result344 = new Closure(10, args430 =>
+                        merged_A_421 = args417[0];
+                        merged_B_422 = args417[1];
+                        merged_C_423 = args417[2];
+                        merged_D_424 = args417[3];
+                        merged_E_425 = args417[4];
+                        merged_F_426 = args417[5];
+                        merged_G_427 = args417[6];
+                        merged_H_428 = args417[7];
+                        merged_I_429 = args417[8];
+
+                        return result419;
+                    }
+                    );
+                }
+                else if (Same(temp343, 10L))
                 {
-                    object result432;
-                    object merged_A_434;
-                    object merged_B_435;
-                    object merged_C_436;
-                    object merged_D_437;
-                    object merged_E_438;
-                    object merged_F_439;
-                    object merged_G_440;
-                    object merged_H_441;
-                    object merged_I_442;
-                    object merged_J_443;
-                        object temp433 = ListOn(Empty, new object[] { args430[0], args430[1], args430[2], args430[3], args430[4], args430[5], args430[6], args430[7], args430[8], args430[9] });
+                    result344 = new Closure(
+                        10,
+                        args430 =>
+                    {
+                        object result432;
+                        object merged_A_434;
+                        object merged_B_435;
+                        object merged_C_436;
+                        object merged_D_437;
+                        object merged_E_438;
+                        object merged_F_439;
+                        object merged_G_440;
+                        object merged_H_441;
+                        object merged_I_442;
+                        object merged_J_443;
+                        object temp433 = ListOn(
+                            Empty,
+                            new object[] { args430[0], args430[1], args430[2], args430[3], args430[4], args430[5], args430[6], args430[7], args430[8], args430[9] }
+                        );
                         result432 = Pass_erl_eval.Run_eval_fun_2(temp433, temp340);
-                    merged_A_434 = args430[0];
-                    merged_B_435 = args430[1];
-                    merged_C_436 = args430[2];
-                    merged_D_437 = args430[3];
-                    merged_E_438 = args430[4];
-                    merged_F_439 = args430[5];
-                    merged_G_440 = args430[6];
-                    merged_H_441 = args430[7];
-                    merged_I_442 = args430[8];
-                    merged_J_443 = args430[9];
-                    return result432;
-                });
-            }
-            else if (Same(temp343, 11L))
-            {
-                result344 = new Closure(11, args444 =>
+                        merged_A_434 = args430[0];
+                        merged_B_435 = args430[1];
+                        merged_C_436 = args430[2];
+                        merged_D_437 = args430[3];
+                        merged_E_438 = args430[4];
+                        merged_F_439 = args430[5];
+                        merged_G_440 = args430[6];
+                        merged_H_441 = args430[7];
+                        merged_I_442 = args430[8];
+                        merged_J_443 = args430[9];
+
+                        return result432;
+                    }
+                    );
+                }
+                else if (Same(temp343, 11L))
                 {
-                    object result446;
-                    object merged_A_448;
-                    object merged_B_449;
-                    object merged_C_450;
-                    object merged_D_451;
-                    object merged_E_452;
-                    object merged_F_453;
-                    object merged_G_454;
-                    object merged_H_455;
-                    object merged_I_456;
-                    object merged_J_457;
-                    object merged_K_458;
-                        object temp447 = ListOn(Empty, new object[] { args444[0], args444[1], args444[2], args444[3], args444[4], args444[5], args444[6], args444[7], args444[8], args444[9], args444[10] });
+                    result344 = new Closure(
+                        11,
+                        args444 =>
+                    {
+                        object result446;
+                        object merged_A_448;
+                        object merged_B_449;
+                        object merged_C_450;
+                        object merged_D_451;
+                        object merged_E_452;
+                        object merged_F_453;
+                        object merged_G_454;
+                        object merged_H_455;
+                        object merged_I_456;
+                        object merged_J_457;
+                        object merged_K_458;
+                        object temp447 = ListOn(
+                            Empty,
+                            new object[] { args444[0], args444[1], args444[2], args444[3], args444[4], args444[5], args444[6], args444[7], args444[8], args444[9], args444[10] }
+                        );
                         result446 = Pass_erl_eval.Run_eval_fun_2(temp447, temp340);
-                    merged_A_448 = args444[0];
-                    merged_B_449 = args444[1];
-                    merged_C_450 = args444[2];
-                    merged_D_451 = args444[3];
-                    merged_E_452 = args444[4];
-                    merged_F_453 = args444[5];
-                    merged_G_454 = args444[6];
-                    merged_H_455 = args444[7];
-                    merged_I_456 = args444[8];
-                    merged_J_457 = args444[9];
-                    merged_K_458 = args444[10];
-                    return result446;
-                });
-            }
-            else if (Same(temp343, 12L))
-            {
-                result344 = new Closure(12, args459 =>
+                        merged_A_448 = args444[0];
+                        merged_B_449 = args444[1];
+                        merged_C_450 = args444[2];
+                        merged_D_451 = args444[3];
+                        merged_E_452 = args444[4];
+                        merged_F_453 = args444[5];
+                        merged_G_454 = args444[6];
+                        merged_H_455 = args444[7];
+                        merged_I_456 = args444[8];
+                        merged_J_457 = args444[9];
+                        merged_K_458 = args444[10];
+
+                        return result446;
+                    }
+                    );
+                }
+                else if (Same(temp343, 12L))
                 {
-                    object result461;
-                    object merged_A_463;
-                    object merged_B_464;
-                    object merged_C_465;
-                    object merged_D_466;
-                    object merged_E_467;
-                    object merged_F_468;
-                    object merged_G_469;
-                    object merged_H_470;
-                    object merged_I_471;
-                    object merged_J_472;
-                    object merged_K_473;
-                    object merged_L_474;
-                        object temp462 = ListOn(Empty, new object[] { args459[0], args459[1], args459[2], args459[3], args459[4], args459[5], args459[6], args459[7], args459[8], args459[9], args459[10], args459[11] });
+                    result344 = new Closure(
+                        12,
+                        args459 =>
+                    {
+                        object result461;
+                        object merged_A_463;
+                        object merged_B_464;
+                        object merged_C_465;
+                        object merged_D_466;
+                        object merged_E_467;
+                        object merged_F_468;
+                        object merged_G_469;
+                        object merged_H_470;
+                        object merged_I_471;
+                        object merged_J_472;
+                        object merged_K_473;
+                        object merged_L_474;
+                        object temp462 = ListOn(
+                            Empty,
+                            new object[] { args459[0], args459[1], args459[2], args459[3], args459[4], args459[5], args459[6], args459[7], args459[8], args459[9], args459[10], args459[11] }
+                        );
                         result461 = Pass_erl_eval.Run_eval_fun_2(temp462, temp340);
-                    merged_A_463 = args459[0];
-                    merged_B_464 = args459[1];
-                    merged_C_465 = args459[2];
-                    merged_D_466 = args459[3];
-                    merged_E_467 = args459[4];
-                    merged_F_468 = args459[5];
-                    merged_G_469 = args459[6];
-                    merged_H_470 = args459[7];
-                    merged_I_471 = args459[8];
-                    merged_J_472 = args459[9];
-                    merged_K_473 = args459[10];
-                    merged_L_474 = args459[11];
-                    return result461;
-                });
-            }
-            else if (Same(temp343, 13L))
-            {
-                result344 = new Closure(13, args475 =>
+                        merged_A_463 = args459[0];
+                        merged_B_464 = args459[1];
+                        merged_C_465 = args459[2];
+                        merged_D_466 = args459[3];
+                        merged_E_467 = args459[4];
+                        merged_F_468 = args459[5];
+                        merged_G_469 = args459[6];
+                        merged_H_470 = args459[7];
+                        merged_I_471 = args459[8];
+                        merged_J_472 = args459[9];
+                        merged_K_473 = args459[10];
+                        merged_L_474 = args459[11];
+
+                        return result461;
+                    }
+                    );
+                }
+                else if (Same(temp343, 13L))
                 {
-                    object result477;
-                    object merged_A_479;
-                    object merged_B_480;
-                    object merged_C_481;
-                    object merged_D_482;
-                    object merged_E_483;
-                    object merged_F_484;
-                    object merged_G_485;
-                    object merged_H_486;
-                    object merged_I_487;
-                    object merged_J_488;
-                    object merged_K_489;
-                    object merged_L_490;
-                    object merged_M_491;
-                        object temp478 = ListOn(Empty, new object[] { args475[0], args475[1], args475[2], args475[3], args475[4], args475[5], args475[6], args475[7], args475[8], args475[9], args475[10], args475[11], args475[12] });
+                    result344 = new Closure(
+                        13,
+                        args475 =>
+                    {
+                        object result477;
+                        object merged_A_479;
+                        object merged_B_480;
+                        object merged_C_481;
+                        object merged_D_482;
+                        object merged_E_483;
+                        object merged_F_484;
+                        object merged_G_485;
+                        object merged_H_486;
+                        object merged_I_487;
+                        object merged_J_488;
+                        object merged_K_489;
+                        object merged_L_490;
+                        object merged_M_491;
+                        object temp478 = ListOn(
+                            Empty,
+                            new object[] { args475[0], args475[1], args475[2], args475[3], args475[4], args475[5], args475[6], args475[7], args475[8], args475[9], args475[10], args475[11], args475[12] }
+                        );
                         result477 = Pass_erl_eval.Run_eval_fun_2(temp478, temp340);
-                    merged_A_479 = args475[0];
-                    merged_B_480 = args475[1];
-                    merged_C_481 = args475[2];
-                    merged_D_482 = args475[3];
-                    merged_E_483 = args475[4];
-                    merged_F_484 = args475[5];
-                    merged_G_485 = args475[6];
-                    merged_H_486 = args475[7];
-                    merged_I_487 = args475[8];
-                    merged_J_488 = args475[9];
-                    merged_K_489 = args475[10];
-                    merged_L_490 = args475[11];
-                    merged_M_491 = args475[12];
-                    return result477;
-                });
-            }
-            else if (Same(temp343, 14L))
-            {
-                result344 = new Closure(14, args492 =>
+                        merged_A_479 = args475[0];
+                        merged_B_480 = args475[1];
+                        merged_C_481 = args475[2];
+                        merged_D_482 = args475[3];
+                        merged_E_483 = args475[4];
+                        merged_F_484 = args475[5];
+                        merged_G_485 = args475[6];
+                        merged_H_486 = args475[7];
+                        merged_I_487 = args475[8];
+                        merged_J_488 = args475[9];
+                        merged_K_489 = args475[10];
+                        merged_L_490 = args475[11];
+                        merged_M_491 = args475[12];
+
+                        return result477;
+                    }
+                    );
+                }
+                else if (Same(temp343, 14L))
                 {
-                    object result494;
-                    object merged_A_496;
-                    object merged_B_497;
-                    object merged_C_498;
-                    object merged_D_499;
-                    object merged_E_500;
-                    object merged_F_501;
-                    object merged_G_502;
-                    object merged_H_503;
-                    object merged_I_504;
-                    object merged_J_505;
-                    object merged_K_506;
-                    object merged_L_507;
-                    object merged_M_508;
-                    object merged_N_509;
-                        object temp495 = ListOn(Empty, new object[] { args492[0], args492[1], args492[2], args492[3], args492[4], args492[5], args492[6], args492[7], args492[8], args492[9], args492[10], args492[11], args492[12], args492[13] });
+                    result344 = new Closure(
+                        14,
+                        args492 =>
+                    {
+                        object result494;
+                        object merged_A_496;
+                        object merged_B_497;
+                        object merged_C_498;
+                        object merged_D_499;
+                        object merged_E_500;
+                        object merged_F_501;
+                        object merged_G_502;
+                        object merged_H_503;
+                        object merged_I_504;
+                        object merged_J_505;
+                        object merged_K_506;
+                        object merged_L_507;
+                        object merged_M_508;
+                        object merged_N_509;
+                        object temp495 = ListOn(
+                            Empty,
+                            new object[] { args492[0], args492[1], args492[2], args492[3], args492[4], args492[5], args492[6], args492[7], args492[8], args492[9], args492[10], args492[11], args492[12], args492[13] }
+                        );
                         result494 = Pass_erl_eval.Run_eval_fun_2(temp495, temp340);
-                    merged_A_496 = args492[0];
-                    merged_B_497 = args492[1];
-                    merged_C_498 = args492[2];
-                    merged_D_499 = args492[3];
-                    merged_E_500 = args492[4];
-                    merged_F_501 = args492[5];
-                    merged_G_502 = args492[6];
-                    merged_H_503 = args492[7];
-                    merged_I_504 = args492[8];
-                    merged_J_505 = args492[9];
-                    merged_K_506 = args492[10];
-                    merged_L_507 = args492[11];
-                    merged_M_508 = args492[12];
-                    merged_N_509 = args492[13];
-                    return result494;
-                });
-            }
-            else if (Same(temp343, 15L))
-            {
-                result344 = new Closure(15, args510 =>
+                        merged_A_496 = args492[0];
+                        merged_B_497 = args492[1];
+                        merged_C_498 = args492[2];
+                        merged_D_499 = args492[3];
+                        merged_E_500 = args492[4];
+                        merged_F_501 = args492[5];
+                        merged_G_502 = args492[6];
+                        merged_H_503 = args492[7];
+                        merged_I_504 = args492[8];
+                        merged_J_505 = args492[9];
+                        merged_K_506 = args492[10];
+                        merged_L_507 = args492[11];
+                        merged_M_508 = args492[12];
+                        merged_N_509 = args492[13];
+
+                        return result494;
+                    }
+                    );
+                }
+                else if (Same(temp343, 15L))
                 {
-                    object result512;
-                    object merged_A_514;
-                    object merged_B_515;
-                    object merged_C_516;
-                    object merged_D_517;
-                    object merged_E_518;
-                    object merged_F_519;
-                    object merged_G_520;
-                    object merged_H_521;
-                    object merged_I_522;
-                    object merged_J_523;
-                    object merged_K_524;
-                    object merged_L_525;
-                    object merged_M_526;
-                    object merged_N_527;
-                    object merged_O_528;
-                        object temp513 = ListOn(Empty, new object[] { args510[0], args510[1], args510[2], args510[3], args510[4], args510[5], args510[6], args510[7], args510[8], args510[9], args510[10], args510[11], args510[12], args510[13], args510[14] });
+                    result344 = new Closure(
+                        15,
+                        args510 =>
+                    {
+                        object result512;
+                        object merged_A_514;
+                        object merged_B_515;
+                        object merged_C_516;
+                        object merged_D_517;
+                        object merged_E_518;
+                        object merged_F_519;
+                        object merged_G_520;
+                        object merged_H_521;
+                        object merged_I_522;
+                        object merged_J_523;
+                        object merged_K_524;
+                        object merged_L_525;
+                        object merged_M_526;
+                        object merged_N_527;
+                        object merged_O_528;
+                        object temp513 = ListOn(
+                            Empty,
+                            new object[] { args510[0], args510[1], args510[2], args510[3], args510[4], args510[5], args510[6], args510[7], args510[8], args510[9], args510[10], args510[11], args510[12], args510[13], args510[14] }
+                        );
                         result512 = Pass_erl_eval.Run_eval_fun_2(temp513, temp340);
-                    merged_A_514 = args510[0];
-                    merged_B_515 = args510[1];
-                    merged_C_516 = args510[2];
-                    merged_D_517 = args510[3];
-                    merged_E_518 = args510[4];
-                    merged_F_519 = args510[5];
-                    merged_G_520 = args510[6];
-                    merged_H_521 = args510[7];
-                    merged_I_522 = args510[8];
-                    merged_J_523 = args510[9];
-                    merged_K_524 = args510[10];
-                    merged_L_525 = args510[11];
-                    merged_M_526 = args510[12];
-                    merged_N_527 = args510[13];
-                    merged_O_528 = args510[14];
-                    return result512;
-                });
-            }
-            else if (Same(temp343, 16L))
-            {
-                result344 = new Closure(16, args529 =>
+                        merged_A_514 = args510[0];
+                        merged_B_515 = args510[1];
+                        merged_C_516 = args510[2];
+                        merged_D_517 = args510[3];
+                        merged_E_518 = args510[4];
+                        merged_F_519 = args510[5];
+                        merged_G_520 = args510[6];
+                        merged_H_521 = args510[7];
+                        merged_I_522 = args510[8];
+                        merged_J_523 = args510[9];
+                        merged_K_524 = args510[10];
+                        merged_L_525 = args510[11];
+                        merged_M_526 = args510[12];
+                        merged_N_527 = args510[13];
+                        merged_O_528 = args510[14];
+
+                        return result512;
+                    }
+                    );
+                }
+                else if (Same(temp343, 16L))
                 {
-                    object result531;
-                    object merged_A_533;
-                    object merged_B_534;
-                    object merged_C_535;
-                    object merged_D_536;
-                    object merged_E_537;
-                    object merged_F_538;
-                    object merged_G_539;
-                    object merged_H_540;
-                    object merged_I_541;
-                    object merged_J_542;
-                    object merged_K_543;
-                    object merged_L_544;
-                    object merged_M_545;
-                    object merged_N_546;
-                    object merged_O_547;
-                    object merged_P_548;
-                        object temp532 = ListOn(Empty, new object[] { args529[0], args529[1], args529[2], args529[3], args529[4], args529[5], args529[6], args529[7], args529[8], args529[9], args529[10], args529[11], args529[12], args529[13], args529[14], args529[15] });
+                    result344 = new Closure(
+                        16,
+                        args529 =>
+                    {
+                        object result531;
+                        object merged_A_533;
+                        object merged_B_534;
+                        object merged_C_535;
+                        object merged_D_536;
+                        object merged_E_537;
+                        object merged_F_538;
+                        object merged_G_539;
+                        object merged_H_540;
+                        object merged_I_541;
+                        object merged_J_542;
+                        object merged_K_543;
+                        object merged_L_544;
+                        object merged_M_545;
+                        object merged_N_546;
+                        object merged_O_547;
+                        object merged_P_548;
+                        object temp532 = ListOn(
+                            Empty,
+                            new object[] { args529[0], args529[1], args529[2], args529[3], args529[4], args529[5], args529[6], args529[7], args529[8], args529[9], args529[10], args529[11], args529[12], args529[13], args529[14], args529[15] }
+                        );
                         result531 = Pass_erl_eval.Run_eval_fun_2(temp532, temp340);
-                    merged_A_533 = args529[0];
-                    merged_B_534 = args529[1];
-                    merged_C_535 = args529[2];
-                    merged_D_536 = args529[3];
-                    merged_E_537 = args529[4];
-                    merged_F_538 = args529[5];
-                    merged_G_539 = args529[6];
-                    merged_H_540 = args529[7];
-                    merged_I_541 = args529[8];
-                    merged_J_542 = args529[9];
-                    merged_K_543 = args529[10];
-                    merged_L_544 = args529[11];
-                    merged_M_545 = args529[12];
-                    merged_N_546 = args529[13];
-                    merged_O_547 = args529[14];
-                    merged_P_548 = args529[15];
-                    return result531;
-                });
-            }
-            else if (Same(temp343, 17L))
-            {
-                result344 = new Closure(17, args549 =>
+                        merged_A_533 = args529[0];
+                        merged_B_534 = args529[1];
+                        merged_C_535 = args529[2];
+                        merged_D_536 = args529[3];
+                        merged_E_537 = args529[4];
+                        merged_F_538 = args529[5];
+                        merged_G_539 = args529[6];
+                        merged_H_540 = args529[7];
+                        merged_I_541 = args529[8];
+                        merged_J_542 = args529[9];
+                        merged_K_543 = args529[10];
+                        merged_L_544 = args529[11];
+                        merged_M_545 = args529[12];
+                        merged_N_546 = args529[13];
+                        merged_O_547 = args529[14];
+                        merged_P_548 = args529[15];
+
+                        return result531;
+                    }
+                    );
+                }
+                else if (Same(temp343, 17L))
                 {
-                    object result551;
-                    object merged_A_553;
-                    object merged_B_554;
-                    object merged_C_555;
-                    object merged_D_556;
-                    object merged_E_557;
-                    object merged_F_558;
-                    object merged_G_559;
-                    object merged_H_560;
-                    object merged_I_561;
-                    object merged_J_562;
-                    object merged_K_563;
-                    object merged_L_564;
-                    object merged_M_565;
-                    object merged_N_566;
-                    object merged_O_567;
-                    object merged_P_568;
-                    object merged_Q_569;
-                        object temp552 = ListOn(Empty, new object[] { args549[0], args549[1], args549[2], args549[3], args549[4], args549[5], args549[6], args549[7], args549[8], args549[9], args549[10], args549[11], args549[12], args549[13], args549[14], args549[15], args549[16] });
+                    result344 = new Closure(
+                        17,
+                        args549 =>
+                    {
+                        object result551;
+                        object merged_A_553;
+                        object merged_B_554;
+                        object merged_C_555;
+                        object merged_D_556;
+                        object merged_E_557;
+                        object merged_F_558;
+                        object merged_G_559;
+                        object merged_H_560;
+                        object merged_I_561;
+                        object merged_J_562;
+                        object merged_K_563;
+                        object merged_L_564;
+                        object merged_M_565;
+                        object merged_N_566;
+                        object merged_O_567;
+                        object merged_P_568;
+                        object merged_Q_569;
+                        object temp552 = ListOn(
+                            Empty,
+                            new object[] { args549[0], args549[1], args549[2], args549[3], args549[4], args549[5], args549[6], args549[7], args549[8], args549[9], args549[10], args549[11], args549[12], args549[13], args549[14], args549[15], args549[16] }
+                        );
                         result551 = Pass_erl_eval.Run_eval_fun_2(temp552, temp340);
-                    merged_A_553 = args549[0];
-                    merged_B_554 = args549[1];
-                    merged_C_555 = args549[2];
-                    merged_D_556 = args549[3];
-                    merged_E_557 = args549[4];
-                    merged_F_558 = args549[5];
-                    merged_G_559 = args549[6];
-                    merged_H_560 = args549[7];
-                    merged_I_561 = args549[8];
-                    merged_J_562 = args549[9];
-                    merged_K_563 = args549[10];
-                    merged_L_564 = args549[11];
-                    merged_M_565 = args549[12];
-                    merged_N_566 = args549[13];
-                    merged_O_567 = args549[14];
-                    merged_P_568 = args549[15];
-                    merged_Q_569 = args549[16];
-                    return result551;
-                });
-            }
-            else if (Same(temp343, 18L))
-            {
-                result344 = new Closure(18, args570 =>
+                        merged_A_553 = args549[0];
+                        merged_B_554 = args549[1];
+                        merged_C_555 = args549[2];
+                        merged_D_556 = args549[3];
+                        merged_E_557 = args549[4];
+                        merged_F_558 = args549[5];
+                        merged_G_559 = args549[6];
+                        merged_H_560 = args549[7];
+                        merged_I_561 = args549[8];
+                        merged_J_562 = args549[9];
+                        merged_K_563 = args549[10];
+                        merged_L_564 = args549[11];
+                        merged_M_565 = args549[12];
+                        merged_N_566 = args549[13];
+                        merged_O_567 = args549[14];
+                        merged_P_568 = args549[15];
+                        merged_Q_569 = args549[16];
+
+                        return result551;
+                    }
+                    );
+                }
+                else if (Same(temp343, 18L))
                 {
-                    object result572;
-                    object merged_A_574;
-                    object merged_B_575;
-                    object merged_C_576;
-                    object merged_D_577;
-                    object merged_E_578;
-                    object merged_F_579;
-                    object merged_G_580;
-                    object merged_H_581;
-                    object merged_I_582;
-                    object merged_J_583;
-                    object merged_K_584;
-                    object merged_L_585;
-                    object merged_M_586;
-                    object merged_N_587;
-                    object merged_O_588;
-                    object merged_P_589;
-                    object merged_Q_590;
-                    object merged_R_591;
-                        object temp573 = ListOn(Empty, new object[] { args570[0], args570[1], args570[2], args570[3], args570[4], args570[5], args570[6], args570[7], args570[8], args570[9], args570[10], args570[11], args570[12], args570[13], args570[14], args570[15], args570[16], args570[17] });
+                    result344 = new Closure(
+                        18,
+                        args570 =>
+                    {
+                        object result572;
+                        object merged_A_574;
+                        object merged_B_575;
+                        object merged_C_576;
+                        object merged_D_577;
+                        object merged_E_578;
+                        object merged_F_579;
+                        object merged_G_580;
+                        object merged_H_581;
+                        object merged_I_582;
+                        object merged_J_583;
+                        object merged_K_584;
+                        object merged_L_585;
+                        object merged_M_586;
+                        object merged_N_587;
+                        object merged_O_588;
+                        object merged_P_589;
+                        object merged_Q_590;
+                        object merged_R_591;
+                        object temp573 = ListOn(
+                            Empty,
+                            new object[] { args570[0], args570[1], args570[2], args570[3], args570[4], args570[5], args570[6], args570[7], args570[8], args570[9], args570[10], args570[11], args570[12], args570[13], args570[14], args570[15], args570[16], args570[17] }
+                        );
                         result572 = Pass_erl_eval.Run_eval_fun_2(temp573, temp340);
-                    merged_A_574 = args570[0];
-                    merged_B_575 = args570[1];
-                    merged_C_576 = args570[2];
-                    merged_D_577 = args570[3];
-                    merged_E_578 = args570[4];
-                    merged_F_579 = args570[5];
-                    merged_G_580 = args570[6];
-                    merged_H_581 = args570[7];
-                    merged_I_582 = args570[8];
-                    merged_J_583 = args570[9];
-                    merged_K_584 = args570[10];
-                    merged_L_585 = args570[11];
-                    merged_M_586 = args570[12];
-                    merged_N_587 = args570[13];
-                    merged_O_588 = args570[14];
-                    merged_P_589 = args570[15];
-                    merged_Q_590 = args570[16];
-                    merged_R_591 = args570[17];
-                    return result572;
-                });
-            }
-            else if (Same(temp343, 19L))
-            {
-                result344 = new Closure(19, args592 =>
+                        merged_A_574 = args570[0];
+                        merged_B_575 = args570[1];
+                        merged_C_576 = args570[2];
+                        merged_D_577 = args570[3];
+                        merged_E_578 = args570[4];
+                        merged_F_579 = args570[5];
+                        merged_G_580 = args570[6];
+                        merged_H_581 = args570[7];
+                        merged_I_582 = args570[8];
+                        merged_J_583 = args570[9];
+                        merged_K_584 = args570[10];
+                        merged_L_585 = args570[11];
+                        merged_M_586 = args570[12];
+                        merged_N_587 = args570[13];
+                        merged_O_588 = args570[14];
+                        merged_P_589 = args570[15];
+                        merged_Q_590 = args570[16];
+                        merged_R_591 = args570[17];
+
+                        return result572;
+                    }
+                    );
+                }
+                else if (Same(temp343, 19L))
                 {
-                    object result594;
-                    object merged_A_596;
-                    object merged_B_597;
-                    object merged_C_598;
-                    object merged_D_599;
-                    object merged_E_600;
-                    object merged_F_601;
-                    object merged_G_602;
-                    object merged_H_603;
-                    object merged_I_604;
-                    object merged_J_605;
-                    object merged_K_606;
-                    object merged_L_607;
-                    object merged_M_608;
-                    object merged_N_609;
-                    object merged_O_610;
-                    object merged_P_611;
-                    object merged_Q_612;
-                    object merged_R_613;
-                    object merged_S_614;
-                        object temp595 = ListOn(Empty, new object[] { args592[0], args592[1], args592[2], args592[3], args592[4], args592[5], args592[6], args592[7], args592[8], args592[9], args592[10], args592[11], args592[12], args592[13], args592[14], args592[15], args592[16], args592[17], args592[18] });
+                    result344 = new Closure(
+                        19,
+                        args592 =>
+                    {
+                        object result594;
+                        object merged_A_596;
+                        object merged_B_597;
+                        object merged_C_598;
+                        object merged_D_599;
+                        object merged_E_600;
+                        object merged_F_601;
+                        object merged_G_602;
+                        object merged_H_603;
+                        object merged_I_604;
+                        object merged_J_605;
+                        object merged_K_606;
+                        object merged_L_607;
+                        object merged_M_608;
+                        object merged_N_609;
+                        object merged_O_610;
+                        object merged_P_611;
+                        object merged_Q_612;
+                        object merged_R_613;
+                        object merged_S_614;
+                        object temp595 = ListOn(
+                            Empty,
+                            new object[] { args592[0], args592[1], args592[2], args592[3], args592[4], args592[5], args592[6], args592[7], args592[8], args592[9], args592[10], args592[11], args592[12], args592[13], args592[14], args592[15], args592[16], args592[17], args592[18] }
+                        );
                         result594 = Pass_erl_eval.Run_eval_fun_2(temp595, temp340);
-                    merged_A_596 = args592[0];
-                    merged_B_597 = args592[1];
-                    merged_C_598 = args592[2];
-                    merged_D_599 = args592[3];
-                    merged_E_600 = args592[4];
-                    merged_F_601 = args592[5];
-                    merged_G_602 = args592[6];
-                    merged_H_603 = args592[7];
-                    merged_I_604 = args592[8];
-                    merged_J_605 = args592[9];
-                    merged_K_606 = args592[10];
-                    merged_L_607 = args592[11];
-                    merged_M_608 = args592[12];
-                    merged_N_609 = args592[13];
-                    merged_O_610 = args592[14];
-                    merged_P_611 = args592[15];
-                    merged_Q_612 = args592[16];
-                    merged_R_613 = args592[17];
-                    merged_S_614 = args592[18];
-                    return result594;
-                });
-            }
-            else if (Same(temp343, 20L))
-            {
-                result344 = new Closure(20, args615 =>
+                        merged_A_596 = args592[0];
+                        merged_B_597 = args592[1];
+                        merged_C_598 = args592[2];
+                        merged_D_599 = args592[3];
+                        merged_E_600 = args592[4];
+                        merged_F_601 = args592[5];
+                        merged_G_602 = args592[6];
+                        merged_H_603 = args592[7];
+                        merged_I_604 = args592[8];
+                        merged_J_605 = args592[9];
+                        merged_K_606 = args592[10];
+                        merged_L_607 = args592[11];
+                        merged_M_608 = args592[12];
+                        merged_N_609 = args592[13];
+                        merged_O_610 = args592[14];
+                        merged_P_611 = args592[15];
+                        merged_Q_612 = args592[16];
+                        merged_R_613 = args592[17];
+                        merged_S_614 = args592[18];
+
+                        return result594;
+                    }
+                    );
+                }
+                else if (Same(temp343, 20L))
                 {
-                    object result617;
-                    object merged_A_619;
-                    object merged_B_620;
-                    object merged_C_621;
-                    object merged_D_622;
-                    object merged_E_623;
-                    object merged_F_624;
-                    object merged_G_625;
-                    object merged_H_626;
-                    object merged_I_627;
-                    object merged_J_628;
-                    object merged_K_629;
-                    object merged_L_630;
-                    object merged_M_631;
-                    object merged_N_632;
-                    object merged_O_633;
-                    object merged_P_634;
-                    object merged_Q_635;
-                    object merged_R_636;
-                    object merged_S_637;
-                    object merged_T_638;
-                        object temp618 = ListOn(Empty, new object[] { args615[0], args615[1], args615[2], args615[3], args615[4], args615[5], args615[6], args615[7], args615[8], args615[9], args615[10], args615[11], args615[12], args615[13], args615[14], args615[15], args615[16], args615[17], args615[18], args615[19] });
+                    result344 = new Closure(
+                        20,
+                        args615 =>
+                    {
+                        object result617;
+                        object merged_A_619;
+                        object merged_B_620;
+                        object merged_C_621;
+                        object merged_D_622;
+                        object merged_E_623;
+                        object merged_F_624;
+                        object merged_G_625;
+                        object merged_H_626;
+                        object merged_I_627;
+                        object merged_J_628;
+                        object merged_K_629;
+                        object merged_L_630;
+                        object merged_M_631;
+                        object merged_N_632;
+                        object merged_O_633;
+                        object merged_P_634;
+                        object merged_Q_635;
+                        object merged_R_636;
+                        object merged_S_637;
+                        object merged_T_638;
+                        object temp618 = ListOn(
+                            Empty,
+                            new object[] { args615[0], args615[1], args615[2], args615[3], args615[4], args615[5], args615[6], args615[7], args615[8], args615[9], args615[10], args615[11], args615[12], args615[13], args615[14], args615[15], args615[16], args615[17], args615[18], args615[19] }
+                        );
                         result617 = Pass_erl_eval.Run_eval_fun_2(temp618, temp340);
-                    merged_A_619 = args615[0];
-                    merged_B_620 = args615[1];
-                    merged_C_621 = args615[2];
-                    merged_D_622 = args615[3];
-                    merged_E_623 = args615[4];
-                    merged_F_624 = args615[5];
-                    merged_G_625 = args615[6];
-                    merged_H_626 = args615[7];
-                    merged_I_627 = args615[8];
-                    merged_J_628 = args615[9];
-                    merged_K_629 = args615[10];
-                    merged_L_630 = args615[11];
-                    merged_M_631 = args615[12];
-                    merged_N_632 = args615[13];
-                    merged_O_633 = args615[14];
-                    merged_P_634 = args615[15];
-                    merged_Q_635 = args615[16];
-                    merged_R_636 = args615[17];
-                    merged_S_637 = args615[18];
-                    merged_T_638 = args615[19];
-                    return result617;
-                });
-            }
-            else
-            {
-                object temp639 = Pass_erl_anno.Run_location_1(tuple336[1]);
-                _ = temp639;
-                object temp640 = Pass_erl_eval.Run_to_terms_1(tuple337[1]);
-                object temp641 = new object[] { "fun", temp639, temp640 };
-                object temp642 = new object[] { "argument_limit", temp641 };
-                _ = temp642;
-                object temp643 = Builtin("erlang", "self", new object[] {  });
-                object temp644 = Builtin("erlang", "process_info", new object[] { temp643, "current_stacktrace" });
-                object temp645 = Builtin("erlang", "element", new object[] { 2L, temp644 });
-                result344 = Pass_erl_eval.Run_apply_error_6(temp642, temp645, tuple336[1], arg1, arg3, arg4);
-            }
-            object temp646 = result344;
-            _ = temp646;
-            return Pass_erl_eval.Run_ret_expr_3(temp646, arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple647 && tuple647[0] is "named_fun")
-        {
-            object temp648 = Pass_erl_eval.Run_fun_used_bindings_4(arg0, tuple647[3], arg1, arg5);
-            if (!(temp648 is object[] { Length: 2 } tuple649))
-            {
-                throw Failure("badmatch", temp648);
-            }
-            _ = temp648;
-            object temp650 = new object[] { tuple647[1], tuple649[0], arg2, arg3, tuple649[1], tuple647[3], tuple647[2] };
-            _ = temp650;
-            object temp651 = Builtin("erlang", "hd", new object[] { tuple647[3] });
-            object temp652 = Builtin("erlang", "element", new object[] { 3L, temp651 });
-            object temp653 = Builtin("erlang", "length", new object[] { temp652 });
-            object result654;
-            if (Same(temp653, 0L))
-            {
-                object callback656 = null!;
-                callback656 = new Closure(0, args655 =>
+                        merged_A_619 = args615[0];
+                        merged_B_620 = args615[1];
+                        merged_C_621 = args615[2];
+                        merged_D_622 = args615[3];
+                        merged_E_623 = args615[4];
+                        merged_F_624 = args615[5];
+                        merged_G_625 = args615[6];
+                        merged_H_626 = args615[7];
+                        merged_I_627 = args615[8];
+                        merged_J_628 = args615[9];
+                        merged_K_629 = args615[10];
+                        merged_L_630 = args615[11];
+                        merged_M_631 = args615[12];
+                        merged_N_632 = args615[13];
+                        merged_O_633 = args615[14];
+                        merged_P_634 = args615[15];
+                        merged_Q_635 = args615[16];
+                        merged_R_636 = args615[17];
+                        merged_S_637 = args615[18];
+                        merged_T_638 = args615[19];
+
+                        return result617;
+                    }
+                    );
+                }
+                else
                 {
-                    object result657;
-                        object temp658 = ListOn(Empty, new object[] {  });
+                    object temp639 = Pass_erl_anno.Run_location_1(tuple336[1]);
+                    _ = temp639;
+                    object temp640 = Pass_erl_eval.Run_to_terms_1(tuple337[1]);
+                    object temp641 = new object[] { "fun", temp639, temp640 };
+                    object temp642 = new object[] { "argument_limit", temp641 };
+                    _ = temp642;
+                    object temp643 = Builtin("erlang", "self", new object[] { });
+                    object temp644 = Builtin("erlang", "process_info", new object[] { temp643, "current_stacktrace" });
+                    object temp645 = Builtin("erlang", "element", new object[] { 2L, temp644 });
+                    result344 = Pass_erl_eval.Run_apply_error_6(
+                        temp642,
+                        temp645,
+                        tuple336[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                object temp646 = result344;
+                _ = temp646;
+
+                return Pass_erl_eval.Run_ret_expr_3(temp646, arg1, arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple647 && tuple647[0] is "named_fun")
+            {
+                object temp648 = Pass_erl_eval.Run_fun_used_bindings_4(
+                    arg0,
+                    tuple647[3],
+                    arg1,
+                    arg5
+                );
+                if (!(temp648 is object[] { Length: 2 } tuple649))
+                {
+                    throw Failure("badmatch", temp648);
+                }
+                _ = temp648;
+                object temp650 = new object[] { tuple647[1], tuple649[0], arg2, arg3, tuple649[1], tuple647[3], tuple647[2] };
+                _ = temp650;
+                object temp651 = Builtin("erlang", "hd", new object[] { tuple647[3] });
+                object temp652 = Builtin("erlang", "element", new object[] { 3L, temp651 });
+                object temp653 = Builtin("erlang", "length", new object[] { temp652 });
+                object result654;
+                if (Same(temp653, 0L))
+                {
+                    object callback656 = null!;
+                    callback656 = new Closure(
+                        0,
+                        args655 =>
+                    {
+                        object result657;
+                        object temp658 = ListOn(Empty, new object[] { });
                         result657 = Pass_erl_eval.Run_eval_named_fun_3(temp658, callback656, temp650);
-                    return result657;
-                });
-                result654 = callback656;
-            }
-            else if (Same(temp653, 1L))
-            {
-                object callback660 = null!;
-                callback660 = new Closure(1, args659 =>
+
+                        return result657;
+                    }
+                    );
+                    result654 = callback656;
+                }
+                else if (Same(temp653, 1L))
                 {
-                    object result661;
-                    object merged_A_663;
+                    object callback660 = null!;
+                    callback660 = new Closure(
+                        1,
+                        args659 =>
+                    {
+                        object result661;
+                        object merged_A_663;
                         object temp662 = new Link(args659[0], Empty);
                         result661 = Pass_erl_eval.Run_eval_named_fun_3(temp662, callback660, temp650);
-                    merged_A_663 = args659[0];
-                    return result661;
-                });
-                result654 = callback660;
-            }
-            else if (Same(temp653, 2L))
-            {
-                object callback665 = null!;
-                callback665 = new Closure(2, args664 =>
+                        merged_A_663 = args659[0];
+
+                        return result661;
+                    }
+                    );
+                    result654 = callback660;
+                }
+                else if (Same(temp653, 2L))
                 {
-                    object result666;
-                    object merged_A_668;
-                    object merged_B_669;
+                    object callback665 = null!;
+                    callback665 = new Closure(
+                        2,
+                        args664 =>
+                    {
+                        object result666;
+                        object merged_A_668;
+                        object merged_B_669;
                         object temp667 = ListOn(Empty, new object[] { args664[0], args664[1] });
                         result666 = Pass_erl_eval.Run_eval_named_fun_3(temp667, callback665, temp650);
-                    merged_A_668 = args664[0];
-                    merged_B_669 = args664[1];
-                    return result666;
-                });
-                result654 = callback665;
-            }
-            else if (Same(temp653, 3L))
-            {
-                object callback671 = null!;
-                callback671 = new Closure(3, args670 =>
+                        merged_A_668 = args664[0];
+                        merged_B_669 = args664[1];
+
+                        return result666;
+                    }
+                    );
+                    result654 = callback665;
+                }
+                else if (Same(temp653, 3L))
                 {
-                    object result672;
-                    object merged_A_674;
-                    object merged_B_675;
-                    object merged_C_676;
+                    object callback671 = null!;
+                    callback671 = new Closure(
+                        3,
+                        args670 =>
+                    {
+                        object result672;
+                        object merged_A_674;
+                        object merged_B_675;
+                        object merged_C_676;
                         object temp673 = ListOn(Empty, new object[] { args670[0], args670[1], args670[2] });
                         result672 = Pass_erl_eval.Run_eval_named_fun_3(temp673, callback671, temp650);
-                    merged_A_674 = args670[0];
-                    merged_B_675 = args670[1];
-                    merged_C_676 = args670[2];
-                    return result672;
-                });
-                result654 = callback671;
-            }
-            else if (Same(temp653, 4L))
-            {
-                object callback678 = null!;
-                callback678 = new Closure(4, args677 =>
+                        merged_A_674 = args670[0];
+                        merged_B_675 = args670[1];
+                        merged_C_676 = args670[2];
+
+                        return result672;
+                    }
+                    );
+                    result654 = callback671;
+                }
+                else if (Same(temp653, 4L))
                 {
-                    object result679;
-                    object merged_A_681;
-                    object merged_B_682;
-                    object merged_C_683;
-                    object merged_D_684;
+                    object callback678 = null!;
+                    callback678 = new Closure(
+                        4,
+                        args677 =>
+                    {
+                        object result679;
+                        object merged_A_681;
+                        object merged_B_682;
+                        object merged_C_683;
+                        object merged_D_684;
                         object temp680 = ListOn(Empty, new object[] { args677[0], args677[1], args677[2], args677[3] });
                         result679 = Pass_erl_eval.Run_eval_named_fun_3(temp680, callback678, temp650);
-                    merged_A_681 = args677[0];
-                    merged_B_682 = args677[1];
-                    merged_C_683 = args677[2];
-                    merged_D_684 = args677[3];
-                    return result679;
-                });
-                result654 = callback678;
-            }
-            else if (Same(temp653, 5L))
-            {
-                object callback686 = null!;
-                callback686 = new Closure(5, args685 =>
+                        merged_A_681 = args677[0];
+                        merged_B_682 = args677[1];
+                        merged_C_683 = args677[2];
+                        merged_D_684 = args677[3];
+
+                        return result679;
+                    }
+                    );
+                    result654 = callback678;
+                }
+                else if (Same(temp653, 5L))
                 {
-                    object result687;
-                    object merged_A_689;
-                    object merged_B_690;
-                    object merged_C_691;
-                    object merged_D_692;
-                    object merged_E_693;
+                    object callback686 = null!;
+                    callback686 = new Closure(
+                        5,
+                        args685 =>
+                    {
+                        object result687;
+                        object merged_A_689;
+                        object merged_B_690;
+                        object merged_C_691;
+                        object merged_D_692;
+                        object merged_E_693;
                         object temp688 = ListOn(Empty, new object[] { args685[0], args685[1], args685[2], args685[3], args685[4] });
                         result687 = Pass_erl_eval.Run_eval_named_fun_3(temp688, callback686, temp650);
-                    merged_A_689 = args685[0];
-                    merged_B_690 = args685[1];
-                    merged_C_691 = args685[2];
-                    merged_D_692 = args685[3];
-                    merged_E_693 = args685[4];
-                    return result687;
-                });
-                result654 = callback686;
-            }
-            else if (Same(temp653, 6L))
-            {
-                object callback695 = null!;
-                callback695 = new Closure(6, args694 =>
+                        merged_A_689 = args685[0];
+                        merged_B_690 = args685[1];
+                        merged_C_691 = args685[2];
+                        merged_D_692 = args685[3];
+                        merged_E_693 = args685[4];
+
+                        return result687;
+                    }
+                    );
+                    result654 = callback686;
+                }
+                else if (Same(temp653, 6L))
                 {
-                    object result696;
-                    object merged_A_698;
-                    object merged_B_699;
-                    object merged_C_700;
-                    object merged_D_701;
-                    object merged_E_702;
-                    object merged_F_703;
+                    object callback695 = null!;
+                    callback695 = new Closure(
+                        6,
+                        args694 =>
+                    {
+                        object result696;
+                        object merged_A_698;
+                        object merged_B_699;
+                        object merged_C_700;
+                        object merged_D_701;
+                        object merged_E_702;
+                        object merged_F_703;
                         object temp697 = ListOn(Empty, new object[] { args694[0], args694[1], args694[2], args694[3], args694[4], args694[5] });
                         result696 = Pass_erl_eval.Run_eval_named_fun_3(temp697, callback695, temp650);
-                    merged_A_698 = args694[0];
-                    merged_B_699 = args694[1];
-                    merged_C_700 = args694[2];
-                    merged_D_701 = args694[3];
-                    merged_E_702 = args694[4];
-                    merged_F_703 = args694[5];
-                    return result696;
-                });
-                result654 = callback695;
-            }
-            else if (Same(temp653, 7L))
-            {
-                object callback705 = null!;
-                callback705 = new Closure(7, args704 =>
+                        merged_A_698 = args694[0];
+                        merged_B_699 = args694[1];
+                        merged_C_700 = args694[2];
+                        merged_D_701 = args694[3];
+                        merged_E_702 = args694[4];
+                        merged_F_703 = args694[5];
+
+                        return result696;
+                    }
+                    );
+                    result654 = callback695;
+                }
+                else if (Same(temp653, 7L))
                 {
-                    object result706;
-                    object merged_A_708;
-                    object merged_B_709;
-                    object merged_C_710;
-                    object merged_D_711;
-                    object merged_E_712;
-                    object merged_F_713;
-                    object merged_G_714;
+                    object callback705 = null!;
+                    callback705 = new Closure(
+                        7,
+                        args704 =>
+                    {
+                        object result706;
+                        object merged_A_708;
+                        object merged_B_709;
+                        object merged_C_710;
+                        object merged_D_711;
+                        object merged_E_712;
+                        object merged_F_713;
+                        object merged_G_714;
                         object temp707 = ListOn(Empty, new object[] { args704[0], args704[1], args704[2], args704[3], args704[4], args704[5], args704[6] });
                         result706 = Pass_erl_eval.Run_eval_named_fun_3(temp707, callback705, temp650);
-                    merged_A_708 = args704[0];
-                    merged_B_709 = args704[1];
-                    merged_C_710 = args704[2];
-                    merged_D_711 = args704[3];
-                    merged_E_712 = args704[4];
-                    merged_F_713 = args704[5];
-                    merged_G_714 = args704[6];
-                    return result706;
-                });
-                result654 = callback705;
-            }
-            else if (Same(temp653, 8L))
-            {
-                object callback716 = null!;
-                callback716 = new Closure(8, args715 =>
+                        merged_A_708 = args704[0];
+                        merged_B_709 = args704[1];
+                        merged_C_710 = args704[2];
+                        merged_D_711 = args704[3];
+                        merged_E_712 = args704[4];
+                        merged_F_713 = args704[5];
+                        merged_G_714 = args704[6];
+
+                        return result706;
+                    }
+                    );
+                    result654 = callback705;
+                }
+                else if (Same(temp653, 8L))
                 {
-                    object result717;
-                    object merged_A_719;
-                    object merged_B_720;
-                    object merged_C_721;
-                    object merged_D_722;
-                    object merged_E_723;
-                    object merged_F_724;
-                    object merged_G_725;
-                    object merged_H_726;
+                    object callback716 = null!;
+                    callback716 = new Closure(
+                        8,
+                        args715 =>
+                    {
+                        object result717;
+                        object merged_A_719;
+                        object merged_B_720;
+                        object merged_C_721;
+                        object merged_D_722;
+                        object merged_E_723;
+                        object merged_F_724;
+                        object merged_G_725;
+                        object merged_H_726;
                         object temp718 = ListOn(Empty, new object[] { args715[0], args715[1], args715[2], args715[3], args715[4], args715[5], args715[6], args715[7] });
                         result717 = Pass_erl_eval.Run_eval_named_fun_3(temp718, callback716, temp650);
-                    merged_A_719 = args715[0];
-                    merged_B_720 = args715[1];
-                    merged_C_721 = args715[2];
-                    merged_D_722 = args715[3];
-                    merged_E_723 = args715[4];
-                    merged_F_724 = args715[5];
-                    merged_G_725 = args715[6];
-                    merged_H_726 = args715[7];
-                    return result717;
-                });
-                result654 = callback716;
-            }
-            else if (Same(temp653, 9L))
-            {
-                object callback728 = null!;
-                callback728 = new Closure(9, args727 =>
+                        merged_A_719 = args715[0];
+                        merged_B_720 = args715[1];
+                        merged_C_721 = args715[2];
+                        merged_D_722 = args715[3];
+                        merged_E_723 = args715[4];
+                        merged_F_724 = args715[5];
+                        merged_G_725 = args715[6];
+                        merged_H_726 = args715[7];
+
+                        return result717;
+                    }
+                    );
+                    result654 = callback716;
+                }
+                else if (Same(temp653, 9L))
                 {
-                    object result729;
-                    object merged_A_731;
-                    object merged_B_732;
-                    object merged_C_733;
-                    object merged_D_734;
-                    object merged_E_735;
-                    object merged_F_736;
-                    object merged_G_737;
-                    object merged_H_738;
-                    object merged_I_739;
+                    object callback728 = null!;
+                    callback728 = new Closure(
+                        9,
+                        args727 =>
+                    {
+                        object result729;
+                        object merged_A_731;
+                        object merged_B_732;
+                        object merged_C_733;
+                        object merged_D_734;
+                        object merged_E_735;
+                        object merged_F_736;
+                        object merged_G_737;
+                        object merged_H_738;
+                        object merged_I_739;
                         object temp730 = ListOn(Empty, new object[] { args727[0], args727[1], args727[2], args727[3], args727[4], args727[5], args727[6], args727[7], args727[8] });
                         result729 = Pass_erl_eval.Run_eval_named_fun_3(temp730, callback728, temp650);
-                    merged_A_731 = args727[0];
-                    merged_B_732 = args727[1];
-                    merged_C_733 = args727[2];
-                    merged_D_734 = args727[3];
-                    merged_E_735 = args727[4];
-                    merged_F_736 = args727[5];
-                    merged_G_737 = args727[6];
-                    merged_H_738 = args727[7];
-                    merged_I_739 = args727[8];
-                    return result729;
-                });
-                result654 = callback728;
-            }
-            else if (Same(temp653, 10L))
-            {
-                object callback741 = null!;
-                callback741 = new Closure(10, args740 =>
+                        merged_A_731 = args727[0];
+                        merged_B_732 = args727[1];
+                        merged_C_733 = args727[2];
+                        merged_D_734 = args727[3];
+                        merged_E_735 = args727[4];
+                        merged_F_736 = args727[5];
+                        merged_G_737 = args727[6];
+                        merged_H_738 = args727[7];
+                        merged_I_739 = args727[8];
+
+                        return result729;
+                    }
+                    );
+                    result654 = callback728;
+                }
+                else if (Same(temp653, 10L))
                 {
-                    object result742;
-                    object merged_A_744;
-                    object merged_B_745;
-                    object merged_C_746;
-                    object merged_D_747;
-                    object merged_E_748;
-                    object merged_F_749;
-                    object merged_G_750;
-                    object merged_H_751;
-                    object merged_I_752;
-                    object merged_J_753;
-                        object temp743 = ListOn(Empty, new object[] { args740[0], args740[1], args740[2], args740[3], args740[4], args740[5], args740[6], args740[7], args740[8], args740[9] });
+                    object callback741 = null!;
+                    callback741 = new Closure(
+                        10,
+                        args740 =>
+                    {
+                        object result742;
+                        object merged_A_744;
+                        object merged_B_745;
+                        object merged_C_746;
+                        object merged_D_747;
+                        object merged_E_748;
+                        object merged_F_749;
+                        object merged_G_750;
+                        object merged_H_751;
+                        object merged_I_752;
+                        object merged_J_753;
+                        object temp743 = ListOn(
+                            Empty,
+                            new object[] { args740[0], args740[1], args740[2], args740[3], args740[4], args740[5], args740[6], args740[7], args740[8], args740[9] }
+                        );
                         result742 = Pass_erl_eval.Run_eval_named_fun_3(temp743, callback741, temp650);
-                    merged_A_744 = args740[0];
-                    merged_B_745 = args740[1];
-                    merged_C_746 = args740[2];
-                    merged_D_747 = args740[3];
-                    merged_E_748 = args740[4];
-                    merged_F_749 = args740[5];
-                    merged_G_750 = args740[6];
-                    merged_H_751 = args740[7];
-                    merged_I_752 = args740[8];
-                    merged_J_753 = args740[9];
-                    return result742;
-                });
-                result654 = callback741;
-            }
-            else if (Same(temp653, 11L))
-            {
-                object callback755 = null!;
-                callback755 = new Closure(11, args754 =>
+                        merged_A_744 = args740[0];
+                        merged_B_745 = args740[1];
+                        merged_C_746 = args740[2];
+                        merged_D_747 = args740[3];
+                        merged_E_748 = args740[4];
+                        merged_F_749 = args740[5];
+                        merged_G_750 = args740[6];
+                        merged_H_751 = args740[7];
+                        merged_I_752 = args740[8];
+                        merged_J_753 = args740[9];
+
+                        return result742;
+                    }
+                    );
+                    result654 = callback741;
+                }
+                else if (Same(temp653, 11L))
                 {
-                    object result756;
-                    object merged_A_758;
-                    object merged_B_759;
-                    object merged_C_760;
-                    object merged_D_761;
-                    object merged_E_762;
-                    object merged_F_763;
-                    object merged_G_764;
-                    object merged_H_765;
-                    object merged_I_766;
-                    object merged_J_767;
-                    object merged_K_768;
-                        object temp757 = ListOn(Empty, new object[] { args754[0], args754[1], args754[2], args754[3], args754[4], args754[5], args754[6], args754[7], args754[8], args754[9], args754[10] });
+                    object callback755 = null!;
+                    callback755 = new Closure(
+                        11,
+                        args754 =>
+                    {
+                        object result756;
+                        object merged_A_758;
+                        object merged_B_759;
+                        object merged_C_760;
+                        object merged_D_761;
+                        object merged_E_762;
+                        object merged_F_763;
+                        object merged_G_764;
+                        object merged_H_765;
+                        object merged_I_766;
+                        object merged_J_767;
+                        object merged_K_768;
+                        object temp757 = ListOn(
+                            Empty,
+                            new object[] { args754[0], args754[1], args754[2], args754[3], args754[4], args754[5], args754[6], args754[7], args754[8], args754[9], args754[10] }
+                        );
                         result756 = Pass_erl_eval.Run_eval_named_fun_3(temp757, callback755, temp650);
-                    merged_A_758 = args754[0];
-                    merged_B_759 = args754[1];
-                    merged_C_760 = args754[2];
-                    merged_D_761 = args754[3];
-                    merged_E_762 = args754[4];
-                    merged_F_763 = args754[5];
-                    merged_G_764 = args754[6];
-                    merged_H_765 = args754[7];
-                    merged_I_766 = args754[8];
-                    merged_J_767 = args754[9];
-                    merged_K_768 = args754[10];
-                    return result756;
-                });
-                result654 = callback755;
-            }
-            else if (Same(temp653, 12L))
-            {
-                object callback770 = null!;
-                callback770 = new Closure(12, args769 =>
+                        merged_A_758 = args754[0];
+                        merged_B_759 = args754[1];
+                        merged_C_760 = args754[2];
+                        merged_D_761 = args754[3];
+                        merged_E_762 = args754[4];
+                        merged_F_763 = args754[5];
+                        merged_G_764 = args754[6];
+                        merged_H_765 = args754[7];
+                        merged_I_766 = args754[8];
+                        merged_J_767 = args754[9];
+                        merged_K_768 = args754[10];
+
+                        return result756;
+                    }
+                    );
+                    result654 = callback755;
+                }
+                else if (Same(temp653, 12L))
                 {
-                    object result771;
-                    object merged_A_773;
-                    object merged_B_774;
-                    object merged_C_775;
-                    object merged_D_776;
-                    object merged_E_777;
-                    object merged_F_778;
-                    object merged_G_779;
-                    object merged_H_780;
-                    object merged_I_781;
-                    object merged_J_782;
-                    object merged_K_783;
-                    object merged_L_784;
-                        object temp772 = ListOn(Empty, new object[] { args769[0], args769[1], args769[2], args769[3], args769[4], args769[5], args769[6], args769[7], args769[8], args769[9], args769[10], args769[11] });
+                    object callback770 = null!;
+                    callback770 = new Closure(
+                        12,
+                        args769 =>
+                    {
+                        object result771;
+                        object merged_A_773;
+                        object merged_B_774;
+                        object merged_C_775;
+                        object merged_D_776;
+                        object merged_E_777;
+                        object merged_F_778;
+                        object merged_G_779;
+                        object merged_H_780;
+                        object merged_I_781;
+                        object merged_J_782;
+                        object merged_K_783;
+                        object merged_L_784;
+                        object temp772 = ListOn(
+                            Empty,
+                            new object[] { args769[0], args769[1], args769[2], args769[3], args769[4], args769[5], args769[6], args769[7], args769[8], args769[9], args769[10], args769[11] }
+                        );
                         result771 = Pass_erl_eval.Run_eval_named_fun_3(temp772, callback770, temp650);
-                    merged_A_773 = args769[0];
-                    merged_B_774 = args769[1];
-                    merged_C_775 = args769[2];
-                    merged_D_776 = args769[3];
-                    merged_E_777 = args769[4];
-                    merged_F_778 = args769[5];
-                    merged_G_779 = args769[6];
-                    merged_H_780 = args769[7];
-                    merged_I_781 = args769[8];
-                    merged_J_782 = args769[9];
-                    merged_K_783 = args769[10];
-                    merged_L_784 = args769[11];
-                    return result771;
-                });
-                result654 = callback770;
-            }
-            else if (Same(temp653, 13L))
-            {
-                object callback786 = null!;
-                callback786 = new Closure(13, args785 =>
+                        merged_A_773 = args769[0];
+                        merged_B_774 = args769[1];
+                        merged_C_775 = args769[2];
+                        merged_D_776 = args769[3];
+                        merged_E_777 = args769[4];
+                        merged_F_778 = args769[5];
+                        merged_G_779 = args769[6];
+                        merged_H_780 = args769[7];
+                        merged_I_781 = args769[8];
+                        merged_J_782 = args769[9];
+                        merged_K_783 = args769[10];
+                        merged_L_784 = args769[11];
+
+                        return result771;
+                    }
+                    );
+                    result654 = callback770;
+                }
+                else if (Same(temp653, 13L))
                 {
-                    object result787;
-                    object merged_A_789;
-                    object merged_B_790;
-                    object merged_C_791;
-                    object merged_D_792;
-                    object merged_E_793;
-                    object merged_F_794;
-                    object merged_G_795;
-                    object merged_H_796;
-                    object merged_I_797;
-                    object merged_J_798;
-                    object merged_K_799;
-                    object merged_L_800;
-                    object merged_M_801;
-                        object temp788 = ListOn(Empty, new object[] { args785[0], args785[1], args785[2], args785[3], args785[4], args785[5], args785[6], args785[7], args785[8], args785[9], args785[10], args785[11], args785[12] });
+                    object callback786 = null!;
+                    callback786 = new Closure(
+                        13,
+                        args785 =>
+                    {
+                        object result787;
+                        object merged_A_789;
+                        object merged_B_790;
+                        object merged_C_791;
+                        object merged_D_792;
+                        object merged_E_793;
+                        object merged_F_794;
+                        object merged_G_795;
+                        object merged_H_796;
+                        object merged_I_797;
+                        object merged_J_798;
+                        object merged_K_799;
+                        object merged_L_800;
+                        object merged_M_801;
+                        object temp788 = ListOn(
+                            Empty,
+                            new object[] { args785[0], args785[1], args785[2], args785[3], args785[4], args785[5], args785[6], args785[7], args785[8], args785[9], args785[10], args785[11], args785[12] }
+                        );
                         result787 = Pass_erl_eval.Run_eval_named_fun_3(temp788, callback786, temp650);
-                    merged_A_789 = args785[0];
-                    merged_B_790 = args785[1];
-                    merged_C_791 = args785[2];
-                    merged_D_792 = args785[3];
-                    merged_E_793 = args785[4];
-                    merged_F_794 = args785[5];
-                    merged_G_795 = args785[6];
-                    merged_H_796 = args785[7];
-                    merged_I_797 = args785[8];
-                    merged_J_798 = args785[9];
-                    merged_K_799 = args785[10];
-                    merged_L_800 = args785[11];
-                    merged_M_801 = args785[12];
-                    return result787;
-                });
-                result654 = callback786;
-            }
-            else if (Same(temp653, 14L))
-            {
-                object callback803 = null!;
-                callback803 = new Closure(14, args802 =>
+                        merged_A_789 = args785[0];
+                        merged_B_790 = args785[1];
+                        merged_C_791 = args785[2];
+                        merged_D_792 = args785[3];
+                        merged_E_793 = args785[4];
+                        merged_F_794 = args785[5];
+                        merged_G_795 = args785[6];
+                        merged_H_796 = args785[7];
+                        merged_I_797 = args785[8];
+                        merged_J_798 = args785[9];
+                        merged_K_799 = args785[10];
+                        merged_L_800 = args785[11];
+                        merged_M_801 = args785[12];
+
+                        return result787;
+                    }
+                    );
+                    result654 = callback786;
+                }
+                else if (Same(temp653, 14L))
                 {
-                    object result804;
-                    object merged_A_806;
-                    object merged_B_807;
-                    object merged_C_808;
-                    object merged_D_809;
-                    object merged_E_810;
-                    object merged_F_811;
-                    object merged_G_812;
-                    object merged_H_813;
-                    object merged_I_814;
-                    object merged_J_815;
-                    object merged_K_816;
-                    object merged_L_817;
-                    object merged_M_818;
-                    object merged_N_819;
-                        object temp805 = ListOn(Empty, new object[] { args802[0], args802[1], args802[2], args802[3], args802[4], args802[5], args802[6], args802[7], args802[8], args802[9], args802[10], args802[11], args802[12], args802[13] });
+                    object callback803 = null!;
+                    callback803 = new Closure(
+                        14,
+                        args802 =>
+                    {
+                        object result804;
+                        object merged_A_806;
+                        object merged_B_807;
+                        object merged_C_808;
+                        object merged_D_809;
+                        object merged_E_810;
+                        object merged_F_811;
+                        object merged_G_812;
+                        object merged_H_813;
+                        object merged_I_814;
+                        object merged_J_815;
+                        object merged_K_816;
+                        object merged_L_817;
+                        object merged_M_818;
+                        object merged_N_819;
+                        object temp805 = ListOn(
+                            Empty,
+                            new object[] { args802[0], args802[1], args802[2], args802[3], args802[4], args802[5], args802[6], args802[7], args802[8], args802[9], args802[10], args802[11], args802[12], args802[13] }
+                        );
                         result804 = Pass_erl_eval.Run_eval_named_fun_3(temp805, callback803, temp650);
-                    merged_A_806 = args802[0];
-                    merged_B_807 = args802[1];
-                    merged_C_808 = args802[2];
-                    merged_D_809 = args802[3];
-                    merged_E_810 = args802[4];
-                    merged_F_811 = args802[5];
-                    merged_G_812 = args802[6];
-                    merged_H_813 = args802[7];
-                    merged_I_814 = args802[8];
-                    merged_J_815 = args802[9];
-                    merged_K_816 = args802[10];
-                    merged_L_817 = args802[11];
-                    merged_M_818 = args802[12];
-                    merged_N_819 = args802[13];
-                    return result804;
-                });
-                result654 = callback803;
-            }
-            else if (Same(temp653, 15L))
-            {
-                object callback821 = null!;
-                callback821 = new Closure(15, args820 =>
+                        merged_A_806 = args802[0];
+                        merged_B_807 = args802[1];
+                        merged_C_808 = args802[2];
+                        merged_D_809 = args802[3];
+                        merged_E_810 = args802[4];
+                        merged_F_811 = args802[5];
+                        merged_G_812 = args802[6];
+                        merged_H_813 = args802[7];
+                        merged_I_814 = args802[8];
+                        merged_J_815 = args802[9];
+                        merged_K_816 = args802[10];
+                        merged_L_817 = args802[11];
+                        merged_M_818 = args802[12];
+                        merged_N_819 = args802[13];
+
+                        return result804;
+                    }
+                    );
+                    result654 = callback803;
+                }
+                else if (Same(temp653, 15L))
                 {
-                    object result822;
-                    object merged_A_824;
-                    object merged_B_825;
-                    object merged_C_826;
-                    object merged_D_827;
-                    object merged_E_828;
-                    object merged_F_829;
-                    object merged_G_830;
-                    object merged_H_831;
-                    object merged_I_832;
-                    object merged_J_833;
-                    object merged_K_834;
-                    object merged_L_835;
-                    object merged_M_836;
-                    object merged_N_837;
-                    object merged_O_838;
-                        object temp823 = ListOn(Empty, new object[] { args820[0], args820[1], args820[2], args820[3], args820[4], args820[5], args820[6], args820[7], args820[8], args820[9], args820[10], args820[11], args820[12], args820[13], args820[14] });
+                    object callback821 = null!;
+                    callback821 = new Closure(
+                        15,
+                        args820 =>
+                    {
+                        object result822;
+                        object merged_A_824;
+                        object merged_B_825;
+                        object merged_C_826;
+                        object merged_D_827;
+                        object merged_E_828;
+                        object merged_F_829;
+                        object merged_G_830;
+                        object merged_H_831;
+                        object merged_I_832;
+                        object merged_J_833;
+                        object merged_K_834;
+                        object merged_L_835;
+                        object merged_M_836;
+                        object merged_N_837;
+                        object merged_O_838;
+                        object temp823 = ListOn(
+                            Empty,
+                            new object[] { args820[0], args820[1], args820[2], args820[3], args820[4], args820[5], args820[6], args820[7], args820[8], args820[9], args820[10], args820[11], args820[12], args820[13], args820[14] }
+                        );
                         result822 = Pass_erl_eval.Run_eval_named_fun_3(temp823, callback821, temp650);
-                    merged_A_824 = args820[0];
-                    merged_B_825 = args820[1];
-                    merged_C_826 = args820[2];
-                    merged_D_827 = args820[3];
-                    merged_E_828 = args820[4];
-                    merged_F_829 = args820[5];
-                    merged_G_830 = args820[6];
-                    merged_H_831 = args820[7];
-                    merged_I_832 = args820[8];
-                    merged_J_833 = args820[9];
-                    merged_K_834 = args820[10];
-                    merged_L_835 = args820[11];
-                    merged_M_836 = args820[12];
-                    merged_N_837 = args820[13];
-                    merged_O_838 = args820[14];
-                    return result822;
-                });
-                result654 = callback821;
-            }
-            else if (Same(temp653, 16L))
-            {
-                object callback840 = null!;
-                callback840 = new Closure(16, args839 =>
+                        merged_A_824 = args820[0];
+                        merged_B_825 = args820[1];
+                        merged_C_826 = args820[2];
+                        merged_D_827 = args820[3];
+                        merged_E_828 = args820[4];
+                        merged_F_829 = args820[5];
+                        merged_G_830 = args820[6];
+                        merged_H_831 = args820[7];
+                        merged_I_832 = args820[8];
+                        merged_J_833 = args820[9];
+                        merged_K_834 = args820[10];
+                        merged_L_835 = args820[11];
+                        merged_M_836 = args820[12];
+                        merged_N_837 = args820[13];
+                        merged_O_838 = args820[14];
+
+                        return result822;
+                    }
+                    );
+                    result654 = callback821;
+                }
+                else if (Same(temp653, 16L))
                 {
-                    object result841;
-                    object merged_A_843;
-                    object merged_B_844;
-                    object merged_C_845;
-                    object merged_D_846;
-                    object merged_E_847;
-                    object merged_F_848;
-                    object merged_G_849;
-                    object merged_H_850;
-                    object merged_I_851;
-                    object merged_J_852;
-                    object merged_K_853;
-                    object merged_L_854;
-                    object merged_M_855;
-                    object merged_N_856;
-                    object merged_O_857;
-                    object merged_P_858;
-                        object temp842 = ListOn(Empty, new object[] { args839[0], args839[1], args839[2], args839[3], args839[4], args839[5], args839[6], args839[7], args839[8], args839[9], args839[10], args839[11], args839[12], args839[13], args839[14], args839[15] });
+                    object callback840 = null!;
+                    callback840 = new Closure(
+                        16,
+                        args839 =>
+                    {
+                        object result841;
+                        object merged_A_843;
+                        object merged_B_844;
+                        object merged_C_845;
+                        object merged_D_846;
+                        object merged_E_847;
+                        object merged_F_848;
+                        object merged_G_849;
+                        object merged_H_850;
+                        object merged_I_851;
+                        object merged_J_852;
+                        object merged_K_853;
+                        object merged_L_854;
+                        object merged_M_855;
+                        object merged_N_856;
+                        object merged_O_857;
+                        object merged_P_858;
+                        object temp842 = ListOn(
+                            Empty,
+                            new object[] { args839[0], args839[1], args839[2], args839[3], args839[4], args839[5], args839[6], args839[7], args839[8], args839[9], args839[10], args839[11], args839[12], args839[13], args839[14], args839[15] }
+                        );
                         result841 = Pass_erl_eval.Run_eval_named_fun_3(temp842, callback840, temp650);
-                    merged_A_843 = args839[0];
-                    merged_B_844 = args839[1];
-                    merged_C_845 = args839[2];
-                    merged_D_846 = args839[3];
-                    merged_E_847 = args839[4];
-                    merged_F_848 = args839[5];
-                    merged_G_849 = args839[6];
-                    merged_H_850 = args839[7];
-                    merged_I_851 = args839[8];
-                    merged_J_852 = args839[9];
-                    merged_K_853 = args839[10];
-                    merged_L_854 = args839[11];
-                    merged_M_855 = args839[12];
-                    merged_N_856 = args839[13];
-                    merged_O_857 = args839[14];
-                    merged_P_858 = args839[15];
-                    return result841;
-                });
-                result654 = callback840;
-            }
-            else if (Same(temp653, 17L))
-            {
-                object callback860 = null!;
-                callback860 = new Closure(17, args859 =>
+                        merged_A_843 = args839[0];
+                        merged_B_844 = args839[1];
+                        merged_C_845 = args839[2];
+                        merged_D_846 = args839[3];
+                        merged_E_847 = args839[4];
+                        merged_F_848 = args839[5];
+                        merged_G_849 = args839[6];
+                        merged_H_850 = args839[7];
+                        merged_I_851 = args839[8];
+                        merged_J_852 = args839[9];
+                        merged_K_853 = args839[10];
+                        merged_L_854 = args839[11];
+                        merged_M_855 = args839[12];
+                        merged_N_856 = args839[13];
+                        merged_O_857 = args839[14];
+                        merged_P_858 = args839[15];
+
+                        return result841;
+                    }
+                    );
+                    result654 = callback840;
+                }
+                else if (Same(temp653, 17L))
                 {
-                    object result861;
-                    object merged_A_863;
-                    object merged_B_864;
-                    object merged_C_865;
-                    object merged_D_866;
-                    object merged_E_867;
-                    object merged_F_868;
-                    object merged_G_869;
-                    object merged_H_870;
-                    object merged_I_871;
-                    object merged_J_872;
-                    object merged_K_873;
-                    object merged_L_874;
-                    object merged_M_875;
-                    object merged_N_876;
-                    object merged_O_877;
-                    object merged_P_878;
-                    object merged_Q_879;
-                        object temp862 = ListOn(Empty, new object[] { args859[0], args859[1], args859[2], args859[3], args859[4], args859[5], args859[6], args859[7], args859[8], args859[9], args859[10], args859[11], args859[12], args859[13], args859[14], args859[15], args859[16] });
+                    object callback860 = null!;
+                    callback860 = new Closure(
+                        17,
+                        args859 =>
+                    {
+                        object result861;
+                        object merged_A_863;
+                        object merged_B_864;
+                        object merged_C_865;
+                        object merged_D_866;
+                        object merged_E_867;
+                        object merged_F_868;
+                        object merged_G_869;
+                        object merged_H_870;
+                        object merged_I_871;
+                        object merged_J_872;
+                        object merged_K_873;
+                        object merged_L_874;
+                        object merged_M_875;
+                        object merged_N_876;
+                        object merged_O_877;
+                        object merged_P_878;
+                        object merged_Q_879;
+                        object temp862 = ListOn(
+                            Empty,
+                            new object[] { args859[0], args859[1], args859[2], args859[3], args859[4], args859[5], args859[6], args859[7], args859[8], args859[9], args859[10], args859[11], args859[12], args859[13], args859[14], args859[15], args859[16] }
+                        );
                         result861 = Pass_erl_eval.Run_eval_named_fun_3(temp862, callback860, temp650);
-                    merged_A_863 = args859[0];
-                    merged_B_864 = args859[1];
-                    merged_C_865 = args859[2];
-                    merged_D_866 = args859[3];
-                    merged_E_867 = args859[4];
-                    merged_F_868 = args859[5];
-                    merged_G_869 = args859[6];
-                    merged_H_870 = args859[7];
-                    merged_I_871 = args859[8];
-                    merged_J_872 = args859[9];
-                    merged_K_873 = args859[10];
-                    merged_L_874 = args859[11];
-                    merged_M_875 = args859[12];
-                    merged_N_876 = args859[13];
-                    merged_O_877 = args859[14];
-                    merged_P_878 = args859[15];
-                    merged_Q_879 = args859[16];
-                    return result861;
-                });
-                result654 = callback860;
-            }
-            else if (Same(temp653, 18L))
-            {
-                object callback881 = null!;
-                callback881 = new Closure(18, args880 =>
+                        merged_A_863 = args859[0];
+                        merged_B_864 = args859[1];
+                        merged_C_865 = args859[2];
+                        merged_D_866 = args859[3];
+                        merged_E_867 = args859[4];
+                        merged_F_868 = args859[5];
+                        merged_G_869 = args859[6];
+                        merged_H_870 = args859[7];
+                        merged_I_871 = args859[8];
+                        merged_J_872 = args859[9];
+                        merged_K_873 = args859[10];
+                        merged_L_874 = args859[11];
+                        merged_M_875 = args859[12];
+                        merged_N_876 = args859[13];
+                        merged_O_877 = args859[14];
+                        merged_P_878 = args859[15];
+                        merged_Q_879 = args859[16];
+
+                        return result861;
+                    }
+                    );
+                    result654 = callback860;
+                }
+                else if (Same(temp653, 18L))
                 {
-                    object result882;
-                    object merged_A_884;
-                    object merged_B_885;
-                    object merged_C_886;
-                    object merged_D_887;
-                    object merged_E_888;
-                    object merged_F_889;
-                    object merged_G_890;
-                    object merged_H_891;
-                    object merged_I_892;
-                    object merged_J_893;
-                    object merged_K_894;
-                    object merged_L_895;
-                    object merged_M_896;
-                    object merged_N_897;
-                    object merged_O_898;
-                    object merged_P_899;
-                    object merged_Q_900;
-                    object merged_R_901;
-                        object temp883 = ListOn(Empty, new object[] { args880[0], args880[1], args880[2], args880[3], args880[4], args880[5], args880[6], args880[7], args880[8], args880[9], args880[10], args880[11], args880[12], args880[13], args880[14], args880[15], args880[16], args880[17] });
+                    object callback881 = null!;
+                    callback881 = new Closure(
+                        18,
+                        args880 =>
+                    {
+                        object result882;
+                        object merged_A_884;
+                        object merged_B_885;
+                        object merged_C_886;
+                        object merged_D_887;
+                        object merged_E_888;
+                        object merged_F_889;
+                        object merged_G_890;
+                        object merged_H_891;
+                        object merged_I_892;
+                        object merged_J_893;
+                        object merged_K_894;
+                        object merged_L_895;
+                        object merged_M_896;
+                        object merged_N_897;
+                        object merged_O_898;
+                        object merged_P_899;
+                        object merged_Q_900;
+                        object merged_R_901;
+                        object temp883 = ListOn(
+                            Empty,
+                            new object[] { args880[0], args880[1], args880[2], args880[3], args880[4], args880[5], args880[6], args880[7], args880[8], args880[9], args880[10], args880[11], args880[12], args880[13], args880[14], args880[15], args880[16], args880[17] }
+                        );
                         result882 = Pass_erl_eval.Run_eval_named_fun_3(temp883, callback881, temp650);
-                    merged_A_884 = args880[0];
-                    merged_B_885 = args880[1];
-                    merged_C_886 = args880[2];
-                    merged_D_887 = args880[3];
-                    merged_E_888 = args880[4];
-                    merged_F_889 = args880[5];
-                    merged_G_890 = args880[6];
-                    merged_H_891 = args880[7];
-                    merged_I_892 = args880[8];
-                    merged_J_893 = args880[9];
-                    merged_K_894 = args880[10];
-                    merged_L_895 = args880[11];
-                    merged_M_896 = args880[12];
-                    merged_N_897 = args880[13];
-                    merged_O_898 = args880[14];
-                    merged_P_899 = args880[15];
-                    merged_Q_900 = args880[16];
-                    merged_R_901 = args880[17];
-                    return result882;
-                });
-                result654 = callback881;
-            }
-            else if (Same(temp653, 19L))
-            {
-                object callback903 = null!;
-                callback903 = new Closure(19, args902 =>
+                        merged_A_884 = args880[0];
+                        merged_B_885 = args880[1];
+                        merged_C_886 = args880[2];
+                        merged_D_887 = args880[3];
+                        merged_E_888 = args880[4];
+                        merged_F_889 = args880[5];
+                        merged_G_890 = args880[6];
+                        merged_H_891 = args880[7];
+                        merged_I_892 = args880[8];
+                        merged_J_893 = args880[9];
+                        merged_K_894 = args880[10];
+                        merged_L_895 = args880[11];
+                        merged_M_896 = args880[12];
+                        merged_N_897 = args880[13];
+                        merged_O_898 = args880[14];
+                        merged_P_899 = args880[15];
+                        merged_Q_900 = args880[16];
+                        merged_R_901 = args880[17];
+
+                        return result882;
+                    }
+                    );
+                    result654 = callback881;
+                }
+                else if (Same(temp653, 19L))
                 {
-                    object result904;
-                    object merged_A_906;
-                    object merged_B_907;
-                    object merged_C_908;
-                    object merged_D_909;
-                    object merged_E_910;
-                    object merged_F_911;
-                    object merged_G_912;
-                    object merged_H_913;
-                    object merged_I_914;
-                    object merged_J_915;
-                    object merged_K_916;
-                    object merged_L_917;
-                    object merged_M_918;
-                    object merged_N_919;
-                    object merged_O_920;
-                    object merged_P_921;
-                    object merged_Q_922;
-                    object merged_R_923;
-                    object merged_S_924;
-                        object temp905 = ListOn(Empty, new object[] { args902[0], args902[1], args902[2], args902[3], args902[4], args902[5], args902[6], args902[7], args902[8], args902[9], args902[10], args902[11], args902[12], args902[13], args902[14], args902[15], args902[16], args902[17], args902[18] });
+                    object callback903 = null!;
+                    callback903 = new Closure(
+                        19,
+                        args902 =>
+                    {
+                        object result904;
+                        object merged_A_906;
+                        object merged_B_907;
+                        object merged_C_908;
+                        object merged_D_909;
+                        object merged_E_910;
+                        object merged_F_911;
+                        object merged_G_912;
+                        object merged_H_913;
+                        object merged_I_914;
+                        object merged_J_915;
+                        object merged_K_916;
+                        object merged_L_917;
+                        object merged_M_918;
+                        object merged_N_919;
+                        object merged_O_920;
+                        object merged_P_921;
+                        object merged_Q_922;
+                        object merged_R_923;
+                        object merged_S_924;
+                        object temp905 = ListOn(
+                            Empty,
+                            new object[] { args902[0], args902[1], args902[2], args902[3], args902[4], args902[5], args902[6], args902[7], args902[8], args902[9], args902[10], args902[11], args902[12], args902[13], args902[14], args902[15], args902[16], args902[17], args902[18] }
+                        );
                         result904 = Pass_erl_eval.Run_eval_named_fun_3(temp905, callback903, temp650);
-                    merged_A_906 = args902[0];
-                    merged_B_907 = args902[1];
-                    merged_C_908 = args902[2];
-                    merged_D_909 = args902[3];
-                    merged_E_910 = args902[4];
-                    merged_F_911 = args902[5];
-                    merged_G_912 = args902[6];
-                    merged_H_913 = args902[7];
-                    merged_I_914 = args902[8];
-                    merged_J_915 = args902[9];
-                    merged_K_916 = args902[10];
-                    merged_L_917 = args902[11];
-                    merged_M_918 = args902[12];
-                    merged_N_919 = args902[13];
-                    merged_O_920 = args902[14];
-                    merged_P_921 = args902[15];
-                    merged_Q_922 = args902[16];
-                    merged_R_923 = args902[17];
-                    merged_S_924 = args902[18];
-                    return result904;
-                });
-                result654 = callback903;
-            }
-            else if (Same(temp653, 20L))
-            {
-                object callback926 = null!;
-                callback926 = new Closure(20, args925 =>
+                        merged_A_906 = args902[0];
+                        merged_B_907 = args902[1];
+                        merged_C_908 = args902[2];
+                        merged_D_909 = args902[3];
+                        merged_E_910 = args902[4];
+                        merged_F_911 = args902[5];
+                        merged_G_912 = args902[6];
+                        merged_H_913 = args902[7];
+                        merged_I_914 = args902[8];
+                        merged_J_915 = args902[9];
+                        merged_K_916 = args902[10];
+                        merged_L_917 = args902[11];
+                        merged_M_918 = args902[12];
+                        merged_N_919 = args902[13];
+                        merged_O_920 = args902[14];
+                        merged_P_921 = args902[15];
+                        merged_Q_922 = args902[16];
+                        merged_R_923 = args902[17];
+                        merged_S_924 = args902[18];
+
+                        return result904;
+                    }
+                    );
+                    result654 = callback903;
+                }
+                else if (Same(temp653, 20L))
                 {
-                    object result927;
-                    object merged_A_929;
-                    object merged_B_930;
-                    object merged_C_931;
-                    object merged_D_932;
-                    object merged_E_933;
-                    object merged_F_934;
-                    object merged_G_935;
-                    object merged_H_936;
-                    object merged_I_937;
-                    object merged_J_938;
-                    object merged_K_939;
-                    object merged_L_940;
-                    object merged_M_941;
-                    object merged_N_942;
-                    object merged_O_943;
-                    object merged_P_944;
-                    object merged_Q_945;
-                    object merged_R_946;
-                    object merged_S_947;
-                    object merged_T_948;
-                        object temp928 = ListOn(Empty, new object[] { args925[0], args925[1], args925[2], args925[3], args925[4], args925[5], args925[6], args925[7], args925[8], args925[9], args925[10], args925[11], args925[12], args925[13], args925[14], args925[15], args925[16], args925[17], args925[18], args925[19] });
+                    object callback926 = null!;
+                    callback926 = new Closure(
+                        20,
+                        args925 =>
+                    {
+                        object result927;
+                        object merged_A_929;
+                        object merged_B_930;
+                        object merged_C_931;
+                        object merged_D_932;
+                        object merged_E_933;
+                        object merged_F_934;
+                        object merged_G_935;
+                        object merged_H_936;
+                        object merged_I_937;
+                        object merged_J_938;
+                        object merged_K_939;
+                        object merged_L_940;
+                        object merged_M_941;
+                        object merged_N_942;
+                        object merged_O_943;
+                        object merged_P_944;
+                        object merged_Q_945;
+                        object merged_R_946;
+                        object merged_S_947;
+                        object merged_T_948;
+                        object temp928 = ListOn(
+                            Empty,
+                            new object[] { args925[0], args925[1], args925[2], args925[3], args925[4], args925[5], args925[6], args925[7], args925[8], args925[9], args925[10], args925[11], args925[12], args925[13], args925[14], args925[15], args925[16], args925[17], args925[18], args925[19] }
+                        );
                         result927 = Pass_erl_eval.Run_eval_named_fun_3(temp928, callback926, temp650);
-                    merged_A_929 = args925[0];
-                    merged_B_930 = args925[1];
-                    merged_C_931 = args925[2];
-                    merged_D_932 = args925[3];
-                    merged_E_933 = args925[4];
-                    merged_F_934 = args925[5];
-                    merged_G_935 = args925[6];
-                    merged_H_936 = args925[7];
-                    merged_I_937 = args925[8];
-                    merged_J_938 = args925[9];
-                    merged_K_939 = args925[10];
-                    merged_L_940 = args925[11];
-                    merged_M_941 = args925[12];
-                    merged_N_942 = args925[13];
-                    merged_O_943 = args925[14];
-                    merged_P_944 = args925[15];
-                    merged_Q_945 = args925[16];
-                    merged_R_946 = args925[17];
-                    merged_S_947 = args925[18];
-                    merged_T_948 = args925[19];
-                    return result927;
-                });
-                result654 = callback926;
+                        merged_A_929 = args925[0];
+                        merged_B_930 = args925[1];
+                        merged_C_931 = args925[2];
+                        merged_D_932 = args925[3];
+                        merged_E_933 = args925[4];
+                        merged_F_934 = args925[5];
+                        merged_G_935 = args925[6];
+                        merged_H_936 = args925[7];
+                        merged_I_937 = args925[8];
+                        merged_J_938 = args925[9];
+                        merged_K_939 = args925[10];
+                        merged_L_940 = args925[11];
+                        merged_M_941 = args925[12];
+                        merged_N_942 = args925[13];
+                        merged_O_943 = args925[14];
+                        merged_P_944 = args925[15];
+                        merged_Q_945 = args925[16];
+                        merged_R_946 = args925[17];
+                        merged_S_947 = args925[18];
+                        merged_T_948 = args925[19];
+
+                        return result927;
+                    }
+                    );
+                    result654 = callback926;
+                }
+                else
+                {
+                    object temp949 = Pass_erl_anno.Run_location_1(tuple647[1]);
+                    _ = temp949;
+                    object temp950 = Pass_erl_eval.Run_to_terms_1(tuple647[3]);
+                    object temp951 = new object[] { "named_fun", temp949, tuple647[2], temp950 };
+                    object temp952 = new object[] { "argument_limit", temp951 };
+                    _ = temp952;
+                    object temp953 = Builtin("erlang", "self", new object[] { });
+                    object temp954 = Builtin("erlang", "process_info", new object[] { temp953, "current_stacktrace" });
+                    object temp955 = Builtin("erlang", "element", new object[] { 2L, temp954 });
+                    result654 = Pass_erl_eval.Run_apply_error_6(
+                        temp952,
+                        temp955,
+                        tuple647[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                object temp956 = result654;
+                _ = temp956;
+
+                return Pass_erl_eval.Run_ret_expr_3(temp956, arg1, arg4);
             }
-            else
+            if (arg0 is object[] { Length: 4 } tuple957 && tuple957[0] is "call" && tuple957[2] is object[] { Length: 4 } tuple958 && tuple958[0] is "remote" && tuple958[2] is object[] { Length: 3 } tuple959 && tuple959[0] is "atom" && tuple959[2] is "qlc" && tuple958[3] is object[] { Length: 3 } tuple960 && tuple960[0] is "atom" && tuple960[2] is "q" && tuple957[3] is Link cons961 && cons961.Head is object[] { Length: 4 } tuple962 && tuple962[0] is "lc" && Guard(() =>
             {
-                object temp949 = Pass_erl_anno.Run_location_1(tuple647[1]);
-                _ = temp949;
-                object temp950 = Pass_erl_eval.Run_to_terms_1(tuple647[3]);
-                object temp951 = new object[] { "named_fun", temp949, tuple647[2], temp950 };
-                object temp952 = new object[] { "argument_limit", temp951 };
-                _ = temp952;
-                object temp953 = Builtin("erlang", "self", new object[] {  });
-                object temp954 = Builtin("erlang", "process_info", new object[] { temp953, "current_stacktrace" });
-                object temp955 = Builtin("erlang", "element", new object[] { 2L, temp954 });
-                result654 = Pass_erl_eval.Run_apply_error_6(temp952, temp955, tuple647[1], arg1, arg3, arg4);
+                object temp963 = Builtin("erlang", "length", new object[] { cons961.Tail });
+
+                return Binary("=\u003C", temp963, 1L);
+            }))
+            {
+                object temp964 = Pass_erl_eval.Run_find_maxline_1(cons961.Head);
+                _ = temp964;
+                object temp965 = Pass_erl_eval.Run_hide_calls_2(cons961.Head, temp964);
+                if (!(temp965 is object[] { Length: 2 } tuple966))
+                {
+                    throw Failure("badmatch", temp965);
+                }
+                _ = temp965;
+                object temp967 = Builtin("qlc", "transform_from_evaluator", new object[] { tuple966[0], arg1 });
+                if (temp967 is object[] { Length: 2 } tuple969 && tuple969[0] is "ok" && tuple969[1] is object[] { Length: 4 } tuple970 && tuple970[0] is "call" && tuple970[3] is Link cons971 && ReferenceEquals(cons971.Tail, Empty))
+                {
+                    object temp972 = Pass_erl_eval.Run_unhide_calls_3(cons971.Head, temp964, tuple966[1]);
+                    _ = temp972;
+                    object temp973 = new Link(temp972, cons961.Tail);
+                    object temp974 = new object[] { "call", tuple970[1], tuple970[2], temp973 };
+                    next0 = temp974;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    continue;
+                }
+                if (temp967 is object[] { Length: 2 } tuple975 && tuple975[0] is "not_ok")
+                {
+                    return Pass_erl_eval.Run_ret_expr_3(tuple975[1], arg1, arg4);
+                }
+                throw Failure("case_clause", temp967);
             }
-            object temp956 = result654;
-            _ = temp956;
-            return Pass_erl_eval.Run_ret_expr_3(temp956, arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple957 && tuple957[0] is "call" && tuple957[2] is object[] { Length: 4 } tuple958 && tuple958[0] is "remote" && tuple958[2] is object[] { Length: 3 } tuple959 && tuple959[0] is "atom" && tuple959[2] is "qlc" && tuple958[3] is object[] { Length: 3 } tuple960 && tuple960[0] is "atom" && tuple960[2] is "q" && tuple957[3] is Link cons961 && cons961.Head is object[] { Length: 4 } tuple962 && tuple962[0] is "lc" && Guard(() =>
-        {
-            object temp963 = Builtin("erlang", "length", new object[] { cons961.Tail });
-            return Binary("=\u003C", temp963, 1L);
-        }))
-        {
-            object temp964 = Pass_erl_eval.Run_find_maxline_1(cons961.Head);
-            _ = temp964;
-            object temp965 = Pass_erl_eval.Run_hide_calls_2(cons961.Head, temp964);
-            if (!(temp965 is object[] { Length: 2 } tuple966))
+            if (arg0 is object[] { Length: 4 } tuple976 && tuple976[0] is "call" && tuple976[2] is object[] { Length: 4 } tuple977 && tuple977[0] is "remote" && tuple977[2] is object[] { Length: 4 } tuple978 && tuple978[0] is "record_field" && tuple978[2] is object[] { Length: 3 } tuple979 && tuple979[0] is "atom" && tuple979[2] is "" && tuple978[3] is object[] { Length: 3 } tuple980 && tuple980[0] is "atom" && tuple980[2] is "qlc" && tuple977[3] is object[] { Length: 3 } tuple981 && tuple981[0] is "atom" && tuple981[2] is "q" && tuple976[3] is Link cons982 && cons982.Head is object[] { Length: 4 } tuple983 && tuple983[0] is "lc" && Guard(() =>
             {
-                throw Failure("badmatch", temp965);
-            }
-            _ = temp965;
-            object temp967 = Builtin("qlc", "transform_from_evaluator", new object[] { tuple966[0], arg1 });
-            if (temp967 is object[] { Length: 2 } tuple969 && tuple969[0] is "ok" && tuple969[1] is object[] { Length: 4 } tuple970 && tuple970[0] is "call" && tuple970[3] is Link cons971 && ReferenceEquals(cons971.Tail, Empty))
+                object temp984 = Builtin("erlang", "length", new object[] { cons982.Tail });
+
+                return Binary("=\u003C", temp984, 1L);
+            }))
             {
-                object temp972 = Pass_erl_eval.Run_unhide_calls_3(cons971.Head, temp964, tuple966[1]);
-                _ = temp972;
-                object temp973 = new Link(temp972, cons961.Tail);
-                object temp974 = new object[] { "call", tuple970[1], tuple970[2], temp973 };
-                next0 = temp974;
+                object temp985 = new object[] { "remote", tuple977[1], tuple978[3], tuple977[3] };
+                object temp986 = new object[] { "call", tuple976[1], temp985, tuple976[3] };
+                next0 = temp986;
                 next1 = arg1;
                 next2 = arg2;
                 next3 = arg3;
@@ -2308,478 +3147,768 @@ internal static partial class Pass_erl_eval
                 next5 = arg5;
                 continue;
             }
-            if (temp967 is object[] { Length: 2 } tuple975 && tuple975[0] is "not_ok")
+            if (arg0 is object[] { Length: 4 } tuple987 && tuple987[0] is "call" && tuple987[2] is object[] { Length: 4 } tuple988 && tuple988[0] is "remote")
             {
-                return Pass_erl_eval.Run_ret_expr_3(tuple975[1], arg1, arg4);
-            }
-            throw Failure("case_clause", temp967);
-        }
-        if (arg0 is object[] { Length: 4 } tuple976 && tuple976[0] is "call" && tuple976[2] is object[] { Length: 4 } tuple977 && tuple977[0] is "remote" && tuple977[2] is object[] { Length: 4 } tuple978 && tuple978[0] is "record_field" && tuple978[2] is object[] { Length: 3 } tuple979 && tuple979[0] is "atom" && tuple979[2] is "" && tuple978[3] is object[] { Length: 3 } tuple980 && tuple980[0] is "atom" && tuple980[2] is "qlc" && tuple977[3] is object[] { Length: 3 } tuple981 && tuple981[0] is "atom" && tuple981[2] is "q" && tuple976[3] is Link cons982 && cons982.Head is object[] { Length: 4 } tuple983 && tuple983[0] is "lc" && Guard(() =>
-        {
-            object temp984 = Builtin("erlang", "length", new object[] { cons982.Tail });
-            return Binary("=\u003C", temp984, 1L);
-        }))
-        {
-            object temp985 = new object[] { "remote", tuple977[1], tuple978[3], tuple977[3] };
-            object temp986 = new object[] { "call", tuple976[1], temp985, tuple976[3] };
-            next0 = temp986;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = arg5;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple987 && tuple987[0] is "call" && tuple987[2] is object[] { Length: 4 } tuple988 && tuple988[0] is "remote")
-        {
-            object temp989 = Pass_erl_eval.Run_expr_6(tuple988[2], arg1, arg2, arg3, "none", arg5);
-            if (!(temp989 is object[] { Length: 3 } tuple990 && tuple990[0] is "value"))
-            {
-                throw Failure("badmatch", temp989);
-            }
-            _ = temp989;
-            object temp991 = Pass_erl_eval.Run_expr_6(tuple988[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp991 is object[] { Length: 3 } tuple992 && tuple992[0] is "value"))
-            {
-                throw Failure("badmatch", temp991);
-            }
-            _ = temp991;
-            object temp993 = Pass_erl_eval.Run_merge_bindings_4(tuple990[2], tuple992[2], tuple987[1], arg3);
-            object temp994 = Pass_erl_eval.Run_expr_list_5(tuple987[3], temp993, arg2, arg3, arg5);
-            if (!(temp994 is object[] { Length: 2 } tuple995))
-            {
-                throw Failure("badmatch", temp994);
-            }
-            _ = temp994;
-            object temp996 = Builtin("erlang", "is_atom", new object[] { tuple990[1] });
-            object temp998 = (Truth(temp996) ? Evaluate(() =>
-            {
-                object temp997 = Builtin("erlang", "length", new object[] { tuple995[0] });
-                return Pass_erl_internal.Run_bif_3(tuple990[1], tuple992[1], temp997);
-            }) : "false");
-            if (temp998 is "true")
-            {
-                return Transfer(() => Pass_erl_eval.Step_Run_bif_6(tuple992[1], tuple995[0], tuple987[1], tuple995[1], arg3, arg4));
-            }
-            if (temp998 is "false")
-            {
-                return Pass_erl_eval.Run_do_apply_7(tuple990[1], tuple992[1], tuple995[0], tuple987[1], tuple995[1], arg3, arg4);
-            }
-            throw Failure("case_clause", temp998);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1000 && tuple1000[0] is "call" && tuple1000[2] is object[] { Length: 3 } tuple1001 && tuple1001[0] is "atom")
-        {
-            object temp1002 = Builtin("erlang", "length", new object[] { tuple1000[3] });
-            object temp1003 = Pass_erl_internal.Run_bif_2(tuple1001[2], temp1002);
-            if (temp1003 is "true")
-            {
-                object temp1005 = Pass_erl_eval.Run_expr_list_4(tuple1000[3], arg1, arg2, arg3);
-                if (!(temp1005 is object[] { Length: 2 } tuple1006))
+                object temp989 = Pass_erl_eval.Run_expr_6(
+                    tuple988[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp989 is object[] { Length: 3 } tuple990 && tuple990[0] is "value"))
                 {
-                    throw Failure("badmatch", temp1005);
+                    throw Failure("badmatch", temp989);
                 }
-                _ = temp1005;
-                return Transfer(() => Pass_erl_eval.Step_Run_bif_6(tuple1001[2], tuple1006[0], tuple1000[1], tuple1006[1], arg3, arg4));
-            }
-            if (temp1003 is "false")
-            {
-                return Transfer(() => Pass_erl_eval.Step_Run_local_func_8(tuple1001[2], tuple1000[3], tuple1000[1], arg1, arg2, arg3, arg4, arg5));
-            }
-            throw Failure("case_clause", temp1003);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1007 && tuple1007[0] is "call")
-        {
-            object temp1008 = Pass_erl_eval.Run_expr_6(tuple1007[2], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1008 is object[] { Length: 3 } tuple1009 && tuple1009[0] is "value"))
-            {
-                throw Failure("badmatch", temp1008);
-            }
-            _ = temp1008;
-            object temp1010 = Pass_erl_eval.Run_expr_list_5(tuple1007[3], tuple1009[2], arg2, arg3, arg5);
-            if (!(temp1010 is object[] { Length: 2 } tuple1011))
-            {
-                throw Failure("badmatch", temp1010);
-            }
-            _ = temp1010;
-            object temp1012 = tuple1009[1];
-            if (temp1012 is object[] { Length: 2 } tuple1014 && Guard(() =>
-            {
-                object temp1015 = Builtin("erlang", "is_atom", new object[] { tuple1014[0] });
-                return (Truth(temp1015) ? Evaluate(() =>
+                _ = temp989;
+                object temp991 = Pass_erl_eval.Run_expr_6(
+                    tuple988[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp991 is object[] { Length: 3 } tuple992 && tuple992[0] is "value"))
                 {
-                    return Builtin("erlang", "is_atom", new object[] { tuple1014[1] });
+                    throw Failure("badmatch", temp991);
+                }
+                _ = temp991;
+                object temp993 = Pass_erl_eval.Run_merge_bindings_4(
+                    tuple990[2],
+                    tuple992[2],
+                    tuple987[1],
+                    arg3
+                );
+                object temp994 = Pass_erl_eval.Run_expr_list_5(
+                    tuple987[3],
+                    temp993,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp994 is object[] { Length: 2 } tuple995))
+                {
+                    throw Failure("badmatch", temp994);
+                }
+                _ = temp994;
+                object temp996 = Builtin("erlang", "is_atom", new object[] { tuple990[1] });
+                object temp998 = (Truth(temp996) ? Evaluate(() =>
+                {
+                    object temp997 = Builtin("erlang", "length", new object[] { tuple995[0] });
+
+                    return Pass_erl_internal.Run_bif_3(tuple990[1], tuple992[1], temp997);
                 }) : "false");
-            }))
-            {
-                object temp1016 = new object[] { "badfun", tuple1009[1] };
-                object temp1017 = Builtin("erlang", "self", new object[] {  });
-                object temp1018 = Builtin("erlang", "process_info", new object[] { temp1017, "current_stacktrace" });
-                object temp1019 = Builtin("erlang", "element", new object[] { 2L, temp1018 });
-                return Pass_erl_eval.Run_apply_error_6(temp1016, temp1019, tuple1007[1], arg1, arg3, arg4);
-            }
-                return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(tuple1009[1], tuple1011[0], tuple1007[1], tuple1011[1], arg3, arg4));
-        }
-        if (arg0 is object[] { Length: 3 } tuple1020 && tuple1020[0] is "catch")
-        {
-            object tried1021;
-            try
-            {
-                tried1021 = Pass_erl_eval.Run_expr_6(tuple1020[2], arg1, arg2, arg3, "none", arg5);
-            }
-            catch (Fault exc1022)
-            {
-                object temp1023 = exc1022.Triple;
-                if (temp1023 is object[] { Length: 3 } tuple1025 && tuple1025[0] is "throw")
+                if (temp998 is "true")
                 {
-                    return Pass_erl_eval.Run_ret_expr_3(tuple1025[1], arg1, arg4);
+                    return Transfer(() => Pass_erl_eval.Step_Run_bif_6(
+                        tuple992[1],
+                        tuple995[0],
+                        tuple987[1],
+                        tuple995[1],
+                        arg3,
+                        arg4
+                    ));
                 }
-                if (temp1023 is object[] { Length: 3 } tuple1026 && tuple1026[0] is "exit")
+                if (temp998 is "false")
                 {
-                    object temp1027 = new object[] { "EXIT", tuple1026[1] };
-                    return Pass_erl_eval.Run_ret_expr_3(temp1027, arg1, arg4);
+                    return Pass_erl_eval.Run_do_apply_7(
+                        tuple990[1],
+                        tuple992[1],
+                        tuple995[0],
+                        tuple987[1],
+                        tuple995[1],
+                        arg3,
+                        arg4
+                    );
                 }
-                if (temp1023 is object[] { Length: 3 } tuple1028 && tuple1028[0] is "error")
+                throw Failure("case_clause", temp998);
+            }
+            if (arg0 is object[] { Length: 4 } tuple1000 && tuple1000[0] is "call" && tuple1000[2] is object[] { Length: 3 } tuple1001 && tuple1001[0] is "atom")
+            {
+                object temp1002 = Builtin("erlang", "length", new object[] { tuple1000[3] });
+                object temp1003 = Pass_erl_internal.Run_bif_2(tuple1001[2], temp1002);
+                if (temp1003 is "true")
                 {
-                    object temp1029 = new object[] { tuple1028[1], tuple1028[2] };
-                    object temp1030 = new object[] { "EXIT", temp1029 };
-                    return Pass_erl_eval.Run_ret_expr_3(temp1030, arg1, arg4);
+                    object temp1005 = Pass_erl_eval.Run_expr_list_4(
+                        tuple1000[3],
+                        arg1,
+                        arg2,
+                        arg3
+                    );
+                    if (!(temp1005 is object[] { Length: 2 } tuple1006))
+                    {
+                        throw Failure("badmatch", temp1005);
+                    }
+                    _ = temp1005;
+
+                    return Transfer(() => Pass_erl_eval.Step_Run_bif_6(
+                        tuple1001[2],
+                        tuple1006[0],
+                        tuple1000[1],
+                        tuple1006[1],
+                        arg3,
+                        arg4
+                    ));
                 }
-                throw;
-            }
-            if (tried1021 is object[] { Length: 3 } tuple1032 && tuple1032[0] is "value")
-            {
-                return Pass_erl_eval.Run_ret_expr_3(tuple1032[1], tuple1032[2], arg4);
-            }
-            throw Failure("try_clause", tried1021);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1033 && tuple1033[0] is "match")
-        {
-            object temp1034 = Pass_erl_eval.Run_expr_6(tuple1033[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1034 is object[] { Length: 3 } tuple1035 && tuple1035[0] is "value"))
-            {
-                throw Failure("badmatch", temp1034);
-            }
-            _ = temp1034;
-            object temp1036 = Pass_erl_eval.Run_match_6(tuple1033[2], tuple1035[1], tuple1033[1], tuple1035[2], tuple1035[2], arg3);
-            if (temp1036 is object[] { Length: 2 } tuple1038 && tuple1038[0] is "match")
-            {
-                return Pass_erl_eval.Run_ret_expr_3(tuple1035[1], tuple1038[1], arg4);
-            }
-            if (temp1036 is "nomatch")
-            {
-                object temp1039 = new object[] { "badmatch", tuple1035[1] };
-                object temp1040 = Builtin("erlang", "self", new object[] {  });
-                object temp1041 = Builtin("erlang", "process_info", new object[] { temp1040, "current_stacktrace" });
-                object temp1042 = Builtin("erlang", "element", new object[] { 2L, temp1041 });
-                return Pass_erl_eval.Run_apply_error_6(temp1039, temp1042, tuple1033[1], arg1, arg3, arg4);
-            }
-            throw Failure("case_clause", temp1036);
-        }
-        if (arg0 is object[] { Length: 3 } tuple1043 && tuple1043[0] is "maybe")
-        {
-            object temp1044 = Pass_erl_eval.Run_maybe_match_exprs_4(tuple1043[2], arg1, arg2, arg3);
-            if (!(temp1044 is object[] { Length: 2 } tuple1045))
-            {
-                throw Failure("badmatch", temp1044);
-            }
-            _ = temp1044;
-            return Pass_erl_eval.Run_ret_expr_3(tuple1045[1], arg1, arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1046 && tuple1046[0] is "maybe" && tuple1046[3] is object[] { Length: 3 } tuple1047 && tuple1047[0] is "else")
-        {
-            object temp1048 = Pass_erl_eval.Run_maybe_match_exprs_4(tuple1046[2], arg1, arg2, arg3);
-            if (temp1048 is object[] { Length: 2 } tuple1050 && tuple1050[0] is "success")
-            {
-                return Pass_erl_eval.Run_ret_expr_3(tuple1050[1], arg1, arg4);
-            }
-            if (temp1048 is object[] { Length: 2 } tuple1051 && tuple1051[0] is "failure")
-            {
-                object temp1052 = new Link(tuple1051[1], Empty);
-                object temp1053 = Pass_erl_eval.Run_match_clause_5(tuple1047[2], temp1052, arg1, arg2, arg3);
-                if (temp1053 is object[] { Length: 2 } tuple1055)
+                if (temp1003 is "false")
                 {
-                    return Transfer(() => Pass_erl_eval.Step_Run_exprs_6(tuple1055[0], tuple1055[1], arg2, arg3, arg4, arg5));
+                    return Transfer(() => Pass_erl_eval.Step_Run_local_func_8(
+                        tuple1001[2],
+                        tuple1000[3],
+                        tuple1000[1],
+                        arg1,
+                        arg2,
+                        arg3,
+                        arg4,
+                        arg5
+                    ));
                 }
-                if (temp1053 is "nomatch")
+                throw Failure("case_clause", temp1003);
+            }
+            if (arg0 is object[] { Length: 4 } tuple1007 && tuple1007[0] is "call")
+            {
+                object temp1008 = Pass_erl_eval.Run_expr_6(
+                    tuple1007[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1008 is object[] { Length: 3 } tuple1009 && tuple1009[0] is "value"))
                 {
-                    object temp1056 = new object[] { "else_clause", tuple1051[1] };
-                    object temp1057 = Builtin("erlang", "self", new object[] {  });
-                    object temp1058 = Builtin("erlang", "process_info", new object[] { temp1057, "current_stacktrace" });
-                    object temp1059 = Builtin("erlang", "element", new object[] { 2L, temp1058 });
-                    return Pass_erl_eval.Run_apply_error_6(temp1056, temp1059, tuple1046[1], arg1, arg3, arg4);
+                    throw Failure("badmatch", temp1008);
                 }
-                throw Failure("case_clause", temp1053);
-            }
-            throw Failure("case_clause", temp1048);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1060 && tuple1060[0] is "op")
-        {
-            object temp1061 = Pass_erl_eval.Run_expr_6(tuple1060[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1061 is object[] { Length: 3 } tuple1062 && tuple1062[0] is "value"))
-            {
-                throw Failure("badmatch", temp1061);
-            }
-            _ = temp1061;
-            return Pass_erl_eval.Run_eval_op_6(tuple1060[2], tuple1062[1], tuple1060[1], tuple1062[2], arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple1063 && tuple1063[0] is "op" && tuple1063[2] is "andalso")
-        {
-            object temp1064 = Pass_erl_eval.Run_expr_6(tuple1063[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1064 is object[] { Length: 3 } tuple1065 && tuple1065[0] is "value"))
-            {
-                throw Failure("badmatch", temp1064);
-            }
-            _ = temp1064;
-            object temp1066 = tuple1065[1];
-            object result1067;
-            if (temp1066 is "true")
-            {
-                object temp1068 = Pass_erl_eval.Run_expr_6(tuple1063[4], tuple1065[2], arg2, arg3, "none", arg5);
-                if (!(temp1068 is object[] { Length: 3 } tuple1069 && tuple1069[0] is "value"))
+                _ = temp1008;
+                object temp1010 = Pass_erl_eval.Run_expr_list_5(
+                    tuple1007[3],
+                    tuple1009[2],
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp1010 is object[] { Length: 2 } tuple1011))
                 {
-                    throw Failure("badmatch", temp1068);
+                    throw Failure("badmatch", temp1010);
                 }
-                _ = temp1068;
-                result1067 = tuple1069[1];
-            }
-            else if (temp1066 is "false")
-            {
-                result1067 = "false";
-            }
-            else
-            {
-                object temp1070 = new object[] { "badarg", tuple1065[1] };
-                object temp1071 = Builtin("erlang", "self", new object[] {  });
-                object temp1072 = Builtin("erlang", "process_info", new object[] { temp1071, "current_stacktrace" });
-                object temp1073 = Builtin("erlang", "element", new object[] { 2L, temp1072 });
-                result1067 = Pass_erl_eval.Run_apply_error_6(temp1070, temp1073, tuple1063[1], arg1, arg3, arg4);
-            }
-            object temp1074 = result1067;
-            _ = temp1074;
-            return Pass_erl_eval.Run_ret_expr_3(temp1074, tuple1065[2], arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple1075 && tuple1075[0] is "op" && tuple1075[2] is "orelse")
-        {
-            object temp1076 = Pass_erl_eval.Run_expr_6(tuple1075[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1076 is object[] { Length: 3 } tuple1077 && tuple1077[0] is "value"))
-            {
-                throw Failure("badmatch", temp1076);
-            }
-            _ = temp1076;
-            object temp1078 = tuple1077[1];
-            object result1079;
-            if (temp1078 is "true")
-            {
-                result1079 = "true";
-            }
-            else if (temp1078 is "false")
-            {
-                object temp1080 = Pass_erl_eval.Run_expr_6(tuple1075[4], tuple1077[2], arg2, arg3, "none", arg5);
-                if (!(temp1080 is object[] { Length: 3 } tuple1081 && tuple1081[0] is "value"))
+                _ = temp1010;
+                object temp1012 = tuple1009[1];
+                if (temp1012 is object[] { Length: 2 } tuple1014 && Guard(() =>
                 {
-                    throw Failure("badmatch", temp1080);
+                    object temp1015 = Builtin("erlang", "is_atom", new object[] { tuple1014[0] });
+
+                    return (Truth(temp1015) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_atom", new object[] { tuple1014[1] });
+                    }) : "false");
+                }))
+                {
+                    object temp1016 = new object[] { "badfun", tuple1009[1] };
+                    object temp1017 = Builtin("erlang", "self", new object[] { });
+                    object temp1018 = Builtin("erlang", "process_info", new object[] { temp1017, "current_stacktrace" });
+                    object temp1019 = Builtin("erlang", "element", new object[] { 2L, temp1018 });
+
+                    return Pass_erl_eval.Run_apply_error_6(
+                        temp1016,
+                        temp1019,
+                        tuple1007[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
                 }
-                _ = temp1080;
-                result1079 = tuple1081[1];
+
+                return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(
+                    tuple1009[1],
+                    tuple1011[0],
+                    tuple1007[1],
+                    tuple1011[1],
+                    arg3,
+                    arg4
+                ));
             }
-            else
+            if (arg0 is object[] { Length: 3 } tuple1020 && tuple1020[0] is "catch")
             {
-                object temp1082 = new object[] { "badarg", tuple1077[1] };
-                object temp1083 = Builtin("erlang", "self", new object[] {  });
-                object temp1084 = Builtin("erlang", "process_info", new object[] { temp1083, "current_stacktrace" });
-                object temp1085 = Builtin("erlang", "element", new object[] { 2L, temp1084 });
-                result1079 = Pass_erl_eval.Run_apply_error_6(temp1082, temp1085, tuple1075[1], arg1, arg3, arg4);
+                object tried1021;
+                try
+                {
+                    tried1021 = Pass_erl_eval.Run_expr_6(
+                        tuple1020[2],
+                        arg1,
+                        arg2,
+                        arg3,
+                        "none",
+                        arg5
+                    );
+                }
+                catch (Fault exc1022)
+                {
+                    object temp1023 = exc1022.Triple;
+                    if (temp1023 is object[] { Length: 3 } tuple1025 && tuple1025[0] is "throw")
+                    {
+                        return Pass_erl_eval.Run_ret_expr_3(tuple1025[1], arg1, arg4);
+                    }
+                    if (temp1023 is object[] { Length: 3 } tuple1026 && tuple1026[0] is "exit")
+                    {
+                        object temp1027 = new object[] { "EXIT", tuple1026[1] };
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp1027, arg1, arg4);
+                    }
+                    if (temp1023 is object[] { Length: 3 } tuple1028 && tuple1028[0] is "error")
+                    {
+                        object temp1029 = new object[] { tuple1028[1], tuple1028[2] };
+                        object temp1030 = new object[] { "EXIT", temp1029 };
+
+                        return Pass_erl_eval.Run_ret_expr_3(temp1030, arg1, arg4);
+                    }
+                    throw;
+                }
+                if (tried1021 is object[] { Length: 3 } tuple1032 && tuple1032[0] is "value")
+                {
+                    return Pass_erl_eval.Run_ret_expr_3(tuple1032[1], tuple1032[2], arg4);
+                }
+                throw Failure("try_clause", tried1021);
             }
-            object temp1086 = result1079;
-            _ = temp1086;
-            return Pass_erl_eval.Run_ret_expr_3(temp1086, tuple1077[2], arg4);
-        }
-        if (arg0 is object[] { Length: 5 } tuple1087 && tuple1087[0] is "op")
-        {
-            object temp1088 = Pass_erl_eval.Run_expr_6(tuple1087[3], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1088 is object[] { Length: 3 } tuple1089 && tuple1089[0] is "value"))
+            if (arg0 is object[] { Length: 4 } tuple1033 && tuple1033[0] is "match")
             {
-                throw Failure("badmatch", temp1088);
+                object temp1034 = Pass_erl_eval.Run_expr_6(
+                    tuple1033[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1034 is object[] { Length: 3 } tuple1035 && tuple1035[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1034);
+                }
+                _ = temp1034;
+                object temp1036 = Pass_erl_eval.Run_match_6(
+                    tuple1033[2],
+                    tuple1035[1],
+                    tuple1033[1],
+                    tuple1035[2],
+                    tuple1035[2],
+                    arg3
+                );
+                if (temp1036 is object[] { Length: 2 } tuple1038 && tuple1038[0] is "match")
+                {
+                    return Pass_erl_eval.Run_ret_expr_3(tuple1035[1], tuple1038[1], arg4);
+                }
+                if (temp1036 is "nomatch")
+                {
+                    object temp1039 = new object[] { "badmatch", tuple1035[1] };
+                    object temp1040 = Builtin("erlang", "self", new object[] { });
+                    object temp1041 = Builtin("erlang", "process_info", new object[] { temp1040, "current_stacktrace" });
+                    object temp1042 = Builtin("erlang", "element", new object[] { 2L, temp1041 });
+
+                    return Pass_erl_eval.Run_apply_error_6(
+                        temp1039,
+                        temp1042,
+                        tuple1033[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                throw Failure("case_clause", temp1036);
             }
-            _ = temp1088;
-            object temp1090 = Pass_erl_eval.Run_expr_6(tuple1087[4], arg1, arg2, arg3, "none", arg5);
-            if (!(temp1090 is object[] { Length: 3 } tuple1091 && tuple1091[0] is "value"))
+            if (arg0 is object[] { Length: 3 } tuple1043 && tuple1043[0] is "maybe")
             {
-                throw Failure("badmatch", temp1090);
+                object temp1044 = Pass_erl_eval.Run_maybe_match_exprs_4(
+                    tuple1043[2],
+                    arg1,
+                    arg2,
+                    arg3
+                );
+                if (!(temp1044 is object[] { Length: 2 } tuple1045))
+                {
+                    throw Failure("badmatch", temp1044);
+                }
+                _ = temp1044;
+
+                return Pass_erl_eval.Run_ret_expr_3(tuple1045[1], arg1, arg4);
             }
-            _ = temp1090;
-            object temp1092 = Pass_erl_eval.Run_merge_bindings_4(tuple1089[2], tuple1091[2], tuple1087[1], arg3);
-            return Pass_erl_eval.Run_eval_op_7(tuple1087[2], tuple1089[1], tuple1091[1], tuple1087[1], temp1092, arg3, arg4);
-        }
-        if (arg0 is object[] { Length: 3 } tuple1093 && tuple1093[0] is "bin")
-        {
-            object temp1099 = new Closure(2, args1094 =>
+            if (arg0 is object[] { Length: 4 } tuple1046 && tuple1046[0] is "maybe" && tuple1046[3] is object[] { Length: 3 } tuple1047 && tuple1047[0] is "else")
             {
-                object result1096;
-                object merged_E_1097;
-                object merged_B_1098;
-                    result1096 = Pass_erl_eval.Run_expr_6(args1094[0], args1094[1], arg2, arg3, "none", arg5);
-                merged_E_1097 = args1094[0];
-                merged_B_1098 = args1094[1];
-                return result1096;
-            });
-            _ = temp1099;
-            object temp1106 = new Closure(3, args1100 =>
-            {
-                object result1102;
-                object merged_A_1103;
-                object merged_R_1104;
-                object merged_S_1105;
-                    result1102 = Pass_erl_eval.Run_apply_error_6(args1100[1], args1100[2], args1100[0], arg1, arg3, arg4);
-                merged_A_1103 = args1100[0];
-                merged_R_1104 = args1100[1];
-                merged_S_1105 = args1100[2];
-                return result1102;
-            });
-            _ = temp1106;
-            object temp1107 = Pass_eval_bits.Run_expr_grp_4(tuple1093[2], arg1, temp1099, temp1106);
-            if (!(temp1107 is object[] { Length: 3 } tuple1108 && tuple1108[0] is "value"))
-            {
-                throw Failure("badmatch", temp1107);
+                object temp1048 = Pass_erl_eval.Run_maybe_match_exprs_4(
+                    tuple1046[2],
+                    arg1,
+                    arg2,
+                    arg3
+                );
+                if (temp1048 is object[] { Length: 2 } tuple1050 && tuple1050[0] is "success")
+                {
+                    return Pass_erl_eval.Run_ret_expr_3(tuple1050[1], arg1, arg4);
+                }
+                if (temp1048 is object[] { Length: 2 } tuple1051 && tuple1051[0] is "failure")
+                {
+                    object temp1052 = new Link(tuple1051[1], Empty);
+                    object temp1053 = Pass_erl_eval.Run_match_clause_5(
+                        tuple1047[2],
+                        temp1052,
+                        arg1,
+                        arg2,
+                        arg3
+                    );
+                    if (temp1053 is object[] { Length: 2 } tuple1055)
+                    {
+                        return Transfer(() => Pass_erl_eval.Step_Run_exprs_6(
+                            tuple1055[0],
+                            tuple1055[1],
+                            arg2,
+                            arg3,
+                            arg4,
+                            arg5
+                        ));
+                    }
+                    if (temp1053 is "nomatch")
+                    {
+                        object temp1056 = new object[] { "else_clause", tuple1051[1] };
+                        object temp1057 = Builtin("erlang", "self", new object[] { });
+                        object temp1058 = Builtin("erlang", "process_info", new object[] { temp1057, "current_stacktrace" });
+                        object temp1059 = Builtin("erlang", "element", new object[] { 2L, temp1058 });
+
+                        return Pass_erl_eval.Run_apply_error_6(
+                            temp1056,
+                            temp1059,
+                            tuple1046[1],
+                            arg1,
+                            arg3,
+                            arg4
+                        );
+                    }
+                    throw Failure("case_clause", temp1053);
+                }
+                throw Failure("case_clause", temp1048);
             }
-            _ = temp1107;
-            return Pass_erl_eval.Run_ret_expr_3(tuple1108[1], tuple1108[2], arg4);
-        }
-        if (arg0 is object[] { Length: 4 } tuple1109 && tuple1109[0] is "remote")
-        {
-            object temp1110 = new object[] { "badexpr", ":" };
-            object temp1111 = Builtin("erlang", "self", new object[] {  });
-            object temp1112 = Builtin("erlang", "process_info", new object[] { temp1111, "current_stacktrace" });
-            object temp1113 = Builtin("erlang", "element", new object[] { 2L, temp1112 });
-            return Pass_erl_eval.Run_apply_error_6(temp1110, temp1113, tuple1109[1], arg1, arg3, arg4);
-        }
-        throw NoClause("erl_eval", "expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (arg0 is object[] { Length: 4 } tuple1060 && tuple1060[0] is "op")
+            {
+                object temp1061 = Pass_erl_eval.Run_expr_6(
+                    tuple1060[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1061 is object[] { Length: 3 } tuple1062 && tuple1062[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1061);
+                }
+                _ = temp1061;
+
+                return Pass_erl_eval.Run_eval_op_6(
+                    tuple1060[2],
+                    tuple1062[1],
+                    tuple1060[1],
+                    tuple1062[2],
+                    arg3,
+                    arg4
+                );
+            }
+            if (arg0 is object[] { Length: 5 } tuple1063 && tuple1063[0] is "op" && tuple1063[2] is "andalso")
+            {
+                object temp1064 = Pass_erl_eval.Run_expr_6(
+                    tuple1063[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1064 is object[] { Length: 3 } tuple1065 && tuple1065[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1064);
+                }
+                _ = temp1064;
+                object temp1066 = tuple1065[1];
+                object result1067;
+                if (temp1066 is "true")
+                {
+                    object temp1068 = Pass_erl_eval.Run_expr_6(
+                        tuple1063[4],
+                        tuple1065[2],
+                        arg2,
+                        arg3,
+                        "none",
+                        arg5
+                    );
+                    if (!(temp1068 is object[] { Length: 3 } tuple1069 && tuple1069[0] is "value"))
+                    {
+                        throw Failure("badmatch", temp1068);
+                    }
+                    _ = temp1068;
+                    result1067 = tuple1069[1];
+                }
+                else if (temp1066 is "false")
+                {
+                    result1067 = "false";
+                }
+                else
+                {
+                    object temp1070 = new object[] { "badarg", tuple1065[1] };
+                    object temp1071 = Builtin("erlang", "self", new object[] { });
+                    object temp1072 = Builtin("erlang", "process_info", new object[] { temp1071, "current_stacktrace" });
+                    object temp1073 = Builtin("erlang", "element", new object[] { 2L, temp1072 });
+                    result1067 = Pass_erl_eval.Run_apply_error_6(
+                        temp1070,
+                        temp1073,
+                        tuple1063[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                object temp1074 = result1067;
+                _ = temp1074;
+
+                return Pass_erl_eval.Run_ret_expr_3(temp1074, tuple1065[2], arg4);
+            }
+            if (arg0 is object[] { Length: 5 } tuple1075 && tuple1075[0] is "op" && tuple1075[2] is "orelse")
+            {
+                object temp1076 = Pass_erl_eval.Run_expr_6(
+                    tuple1075[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1076 is object[] { Length: 3 } tuple1077 && tuple1077[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1076);
+                }
+                _ = temp1076;
+                object temp1078 = tuple1077[1];
+                object result1079;
+                if (temp1078 is "true")
+                {
+                    result1079 = "true";
+                }
+                else if (temp1078 is "false")
+                {
+                    object temp1080 = Pass_erl_eval.Run_expr_6(
+                        tuple1075[4],
+                        tuple1077[2],
+                        arg2,
+                        arg3,
+                        "none",
+                        arg5
+                    );
+                    if (!(temp1080 is object[] { Length: 3 } tuple1081 && tuple1081[0] is "value"))
+                    {
+                        throw Failure("badmatch", temp1080);
+                    }
+                    _ = temp1080;
+                    result1079 = tuple1081[1];
+                }
+                else
+                {
+                    object temp1082 = new object[] { "badarg", tuple1077[1] };
+                    object temp1083 = Builtin("erlang", "self", new object[] { });
+                    object temp1084 = Builtin("erlang", "process_info", new object[] { temp1083, "current_stacktrace" });
+                    object temp1085 = Builtin("erlang", "element", new object[] { 2L, temp1084 });
+                    result1079 = Pass_erl_eval.Run_apply_error_6(
+                        temp1082,
+                        temp1085,
+                        tuple1075[1],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                }
+                object temp1086 = result1079;
+                _ = temp1086;
+
+                return Pass_erl_eval.Run_ret_expr_3(temp1086, tuple1077[2], arg4);
+            }
+            if (arg0 is object[] { Length: 5 } tuple1087 && tuple1087[0] is "op")
+            {
+                object temp1088 = Pass_erl_eval.Run_expr_6(
+                    tuple1087[3],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1088 is object[] { Length: 3 } tuple1089 && tuple1089[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1088);
+                }
+                _ = temp1088;
+                object temp1090 = Pass_erl_eval.Run_expr_6(
+                    tuple1087[4],
+                    arg1,
+                    arg2,
+                    arg3,
+                    "none",
+                    arg5
+                );
+                if (!(temp1090 is object[] { Length: 3 } tuple1091 && tuple1091[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1090);
+                }
+                _ = temp1090;
+                object temp1092 = Pass_erl_eval.Run_merge_bindings_4(
+                    tuple1089[2],
+                    tuple1091[2],
+                    tuple1087[1],
+                    arg3
+                );
+
+                return Pass_erl_eval.Run_eval_op_7(
+                    tuple1087[2],
+                    tuple1089[1],
+                    tuple1091[1],
+                    tuple1087[1],
+                    temp1092,
+                    arg3,
+                    arg4
+                );
+            }
+            if (arg0 is object[] { Length: 3 } tuple1093 && tuple1093[0] is "bin")
+            {
+                object temp1099 = new Closure(
+                    2,
+                    args1094 =>
+                {
+                    object result1096;
+                    object merged_E_1097;
+                    object merged_B_1098;
+                    result1096 = Pass_erl_eval.Run_expr_6(
+                        args1094[0],
+                        args1094[1],
+                        arg2,
+                        arg3,
+                        "none",
+                        arg5
+                    );
+                    merged_E_1097 = args1094[0];
+                    merged_B_1098 = args1094[1];
+
+                    return result1096;
+                }
+                );
+                _ = temp1099;
+                object temp1106 = new Closure(
+                    3,
+                    args1100 =>
+                {
+                    object result1102;
+                    object merged_A_1103;
+                    object merged_R_1104;
+                    object merged_S_1105;
+                    result1102 = Pass_erl_eval.Run_apply_error_6(
+                        args1100[1],
+                        args1100[2],
+                        args1100[0],
+                        arg1,
+                        arg3,
+                        arg4
+                    );
+                    merged_A_1103 = args1100[0];
+                    merged_R_1104 = args1100[1];
+                    merged_S_1105 = args1100[2];
+
+                    return result1102;
+                }
+                );
+                _ = temp1106;
+                object temp1107 = Pass_eval_bits.Run_expr_grp_4(
+                    tuple1093[2],
+                    arg1,
+                    temp1099,
+                    temp1106
+                );
+                if (!(temp1107 is object[] { Length: 3 } tuple1108 && tuple1108[0] is "value"))
+                {
+                    throw Failure("badmatch", temp1107);
+                }
+                _ = temp1107;
+
+                return Pass_erl_eval.Run_ret_expr_3(tuple1108[1], tuple1108[2], arg4);
+            }
+            if (arg0 is object[] { Length: 4 } tuple1109 && tuple1109[0] is "remote")
+            {
+                object temp1110 = new object[] { "badexpr", ":" };
+                object temp1111 = Builtin("erlang", "self", new object[] { });
+                object temp1112 = Builtin("erlang", "process_info", new object[] { temp1111, "current_stacktrace" });
+                object temp1113 = Builtin("erlang", "element", new object[] { 2L, temp1112 });
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    temp1110,
+                    temp1113,
+                    tuple1109[1],
+                    arg1,
+                    arg3,
+                    arg4
+                );
+            }
+            throw NoClause("erl_eval", "expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
     // erl_eval:apply_error/6
-    internal static object Run_apply_error_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_apply_error_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = ListOn(Empty, new object[] { "error", arg0, arg1 });
-            return Pass_erl_eval.Run_do_apply_7("erlang", "raise", temp2, arg2, arg3, arg4, arg5);
+        object temp2 = ListOn(Empty, new object[] { "error", arg0, arg1 });
+
+        return Pass_erl_eval.Run_do_apply_7(
+            "erlang",
+            "raise",
+            temp2,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        );
     }
 
     // erl_eval:find_maxline/1
     internal static object Run_find_maxline_1(object arg0)
     {
-            _ = Builtin("erlang", "put", new object[] { "$erl_eval_max_line", 0L });
-            object temp13 = new Closure(1, args2 =>
+        _ = Builtin("erlang", "put", new object[] { "$erl_eval_max_line", 0L });
+        object temp13 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_A_12;
+            object temp5 = Pass_erl_anno.Run_is_anno_1(args2[0]);
+            object result6;
+            if (temp5 is "true")
             {
-                object result4;
-                object merged_A_12;
-                    object temp5 = Pass_erl_anno.Run_is_anno_1(args2[0]);
-                    object result6;
-                    if (temp5 is "true")
+                object temp7 = Pass_erl_anno.Run_line_1(args2[0]);
+                _ = temp7;
+                object temp8 = Builtin("erlang", "is_integer", new object[] { temp7 });
+                object temp10 = (Truth(temp8) ? Evaluate(() =>
                     {
-                        object temp7 = Pass_erl_anno.Run_line_1(args2[0]);
-                        _ = temp7;
-                        object temp8 = Builtin("erlang", "is_integer", new object[] { temp7 });
-                        object temp10 = (Truth(temp8) ? Evaluate(() =>
-                        {
-                            object temp9 = Builtin("erlang", "get", new object[] { "$erl_eval_max_line" });
-                            return Binary("\u003E", temp7, temp9);
-                        }) : "false");
-                        object result11;
-                        if (temp10 is "true")
-                        {
-                            result11 = Builtin("erlang", "put", new object[] { "$erl_eval_max_line", temp7 });
-                        }
-                        else if (temp10 is "false")
-                        {
-                            result11 = "ok";
-                        }
-                        else
-                        {
-                            throw Failure("case_clause", temp10);
-                        }
-                        result6 = result11;
-                    }
-                    else if (temp5 is "false")
-                    {
-                        result6 = "ok";
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp5);
-                    }
-                    result4 = result6;
-                merged_A_12 = args2[0];
-                return result4;
-            });
-            _ = temp13;
-            object temp14 = Pass_erl_parse.Run_map_anno_2(temp13, arg0);
-            _ = temp14;
-            return Builtin("erlang", "erase", new object[] { "$erl_eval_max_line" });
-    }
+                        object temp9 = Builtin("erlang", "get", new object[] { "$erl_eval_max_line" });
 
-    // erl_eval:fun_used_bindings/4
-    internal static object Run_fun_used_bindings_4(object arg0, object arg1, object arg2, object arg3)
-    {
-            object temp2 = arg3;
-            object result3;
-            object merged_UsedAndFUVs_13;
-            if (temp2 is Table map4 && map4.Find(arg1, out var entry5))
-            {
-                result3 = entry5;
-                merged_UsedAndFUVs_13 = entry5;
-            }
-            else if (temp2 is Table map6)
-            {
-                object temp7 = new Link(arg0, Empty);
-                object temp8 = Pass_erl_eval.Run_bindings_1(arg2);
-                object temp9 = Pass_erl_lint.Run_used_vars_2(temp7, temp8);
-                _ = temp9;
-                object temp10 = Builtin("maps", "to_list", new object[] { temp9 });
-                if (!(temp10 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && ReferenceEquals(cons11.Tail, Empty)))
+                        return Binary("\u003E", temp7, temp9);
+                    }) : "false");
+                object result11;
+                if (temp10 is "true")
                 {
-                    throw Failure("badmatch", temp10);
+                    result11 = Builtin("erlang", "put", new object[] { "$erl_eval_max_line", temp7 });
                 }
-                _ = temp10;
-                result3 = tuple12[1];
-                merged_UsedAndFUVs_13 = tuple12[1];
+                else if (temp10 is "false")
+                {
+                    result11 = "ok";
+                }
+                else
+                {
+                    throw Failure("case_clause", temp10);
+                }
+                result6 = result11;
+            }
+            else if (temp5 is "false")
+            {
+                result6 = "ok";
             }
             else
             {
-                throw Failure("case_clause", temp2);
+                throw Failure("case_clause", temp5);
             }
-            object temp14 = result3;
-            if (!(temp14 is object[] { Length: 2 } tuple15))
+            result4 = result6;
+            merged_A_12 = args2[0];
+
+            return result4;
+        }
+        );
+        _ = temp13;
+        object temp14 = Pass_erl_parse.Run_map_anno_2(temp13, arg0);
+        _ = temp14;
+
+        return Builtin("erlang", "erase", new object[] { "$erl_eval_max_line" });
+    }
+
+    // erl_eval:fun_used_bindings/4
+    internal static object Run_fun_used_bindings_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        object temp2 = arg3;
+        object result3;
+        object merged_UsedAndFUVs_13;
+        if (temp2 is Table map4 && map4.Find(arg1, out var entry5))
+        {
+            result3 = entry5;
+            merged_UsedAndFUVs_13 = entry5;
+        }
+        else if (temp2 is Table map6)
+        {
+            object temp7 = new Link(arg0, Empty);
+            object temp8 = Pass_erl_eval.Run_bindings_1(arg2);
+            object temp9 = Pass_erl_lint.Run_used_vars_2(temp7, temp8);
+            _ = temp9;
+            object temp10 = Builtin("maps", "to_list", new object[] { temp9 });
+            if (!(temp10 is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && ReferenceEquals(cons11.Tail, Empty)))
             {
-                throw Failure("badmatch", temp14);
+                throw Failure("badmatch", temp10);
             }
-            _ = temp14;
-            object temp21 = new Closure(2, args16 =>
-            {
-                object result18;
-                object merged_K_19;
-                object merged__V_20;
-                    result18 = Builtin("lists", "member", new object[] { args16[0], tuple15[0] });
-                merged_K_19 = args16[0];
-                merged__V_20 = args16[1];
-                return result18;
-            });
-            object temp22 = Pass_erl_eval.Run_filter_bindings_2(temp21, arg2);
-            return new object[] { temp22, tuple15[1] };
+            _ = temp10;
+            result3 = tuple12[1];
+            merged_UsedAndFUVs_13 = tuple12[1];
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        object temp14 = result3;
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        object temp21 = new Closure(
+            2,
+            args16 =>
+        {
+            object result18;
+            object merged_K_19;
+            object merged__V_20;
+            result18 = Builtin("lists", "member", new object[] { args16[0], tuple15[0] });
+            merged_K_19 = args16[0];
+            merged__V_20 = args16[1];
+
+            return result18;
+        }
+        );
+        object temp22 = Pass_erl_eval.Run_filter_bindings_2(temp21, arg2);
+
+        return new object[] { temp22, tuple15[1] };
     }
 
     // erl_eval:hide_calls/2
     internal static object Run_hide_calls_2(object arg0, object arg1)
     {
-            object temp2 = Binary("\u002B", arg1, 1L);
-            _ = temp2;
-            object temp3 = Builtin("maps", "new", new object[] {  });
-            object temp4 = Pass_erl_eval.Run_hide_3(arg0, temp2, temp3);
-            if (!(temp4 is object[] { Length: 3 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            return new object[] { tuple5[0], tuple5[2] };
+        object temp2 = Binary("\u002B", arg1, 1L);
+        _ = temp2;
+        object temp3 = Builtin("maps", "new", new object[] { });
+        object temp4 = Pass_erl_eval.Run_hide_3(arg0, temp2, temp3);
+        if (!(temp4 is object[] { Length: 3 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+
+        return new object[] { tuple5[0], tuple5[2] };
     }
 
     // erl_eval:hide/3
@@ -2818,6 +3947,7 @@ internal static partial class Pass_erl_eval
             object temp14 = Binary("\u002B", tuple5[1], 1L);
             object temp15 = new object[] { "call", tuple2[2] };
             object temp16 = Builtin("maps", "put", new object[] { tuple5[1], temp15, tuple5[2] });
+
             return new object[] { temp13, temp14, temp16 };
         }
         if (Guard(() =>
@@ -2833,6 +3963,7 @@ internal static partial class Pass_erl_eval
             }
             _ = temp18;
             object temp20 = Builtin("erlang", "list_to_tuple", new object[] { tuple19[0] });
+
             return new object[] { temp20, tuple19[1], tuple19[2] };
         }
         if (arg0 is Link cons21)
@@ -2850,9 +3981,11 @@ internal static partial class Pass_erl_eval
             }
             _ = temp24;
             object temp26 = new Link(tuple23[0], tuple25[0]);
+
             return new object[] { temp26, tuple25[1], tuple25[2] };
         }
-            return new object[] { arg0, arg1, arg2 };
+
+        return new object[] { arg0, arg1, arg2 };
     }
 
     // erl_eval:unhide_calls/3
@@ -2879,6 +4012,7 @@ internal static partial class Pass_erl_eval
                 }
                 _ = temp8;
                 object temp10 = Pass_erl_eval.Run_unhide_calls_3(tuple2[3], arg1, arg2);
+
                 return new object[] { "call", tuple3[1], tuple9[1], temp10 };
             }
             if (Guard(() =>
@@ -2887,6 +4021,7 @@ internal static partial class Pass_erl_eval
             }))
             {
                 object temp11 = Pass_erl_eval.Run_unhide_calls_3(tuple2[3], arg1, arg2);
+
                 return new object[] { "call", tuple2[1], tuple2[2], temp11 };
             }
             throw Failure("if_clause");
@@ -2898,23 +4033,53 @@ internal static partial class Pass_erl_eval
         {
             object temp12 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
             object temp13 = Pass_erl_eval.Run_unhide_calls_3(temp12, arg1, arg2);
+
             return Builtin("erlang", "list_to_tuple", new object[] { temp13 });
         }
         if (arg0 is Link cons14)
         {
             object temp15 = Pass_erl_eval.Run_unhide_calls_3(cons14.Head, arg1, arg2);
+
             return TransferCons(temp15, () => Pass_erl_eval.Step_Run_unhide_calls_3(cons14.Tail, arg1, arg2));
         }
-            return arg0;
+
+        return arg0;
     }
 
     // erl_eval:local_func/8
-    internal static object Run_local_func_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_local_func_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_local_func_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_local_func_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_local_func_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Step_Run_local_func_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -2926,98 +4091,134 @@ internal static partial class Pass_erl_eval
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg4 is object[] { Length: 2 } tuple2 && tuple2[0] is "value" && arg6 is "value")
-        {
-            object temp3 = new object[] { "value", tuple2[1] };
-            object temp4 = Pass_erl_eval.Run_expr_list_5(arg1, arg3, temp3, arg5, arg7);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg4 is object[] { Length: 2 } tuple2 && tuple2[0] is "value" && arg6 is "value")
             {
-                throw Failure("badmatch", temp4);
+                object temp3 = new object[] { "value", tuple2[1] };
+                object temp4 = Pass_erl_eval.Run_expr_list_5(
+                    arg1,
+                    arg3,
+                    temp3,
+                    arg5,
+                    arg7
+                );
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = tuple2[1];
+
+                return Apply(temp6, new object[] { arg0, tuple5[0] });
             }
-            _ = temp4;
-            object temp6 = tuple2[1];
-            return Apply(temp6, new object[] { arg0, tuple5[0] });
-        }
-        if (arg4 is object[] { Length: 2 } tuple7 && tuple7[0] is "value")
-        {
-            object temp8 = new object[] { "value", tuple7[1] };
-            object temp9 = Pass_erl_eval.Run_expr_list_5(arg1, arg3, temp8, arg5, arg7);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
+            if (arg4 is object[] { Length: 2 } tuple7 && tuple7[0] is "value")
             {
-                throw Failure("badmatch", temp9);
+                object temp8 = new object[] { "value", tuple7[1] };
+                object temp9 = Pass_erl_eval.Run_expr_list_5(
+                    arg1,
+                    arg3,
+                    temp8,
+                    arg5,
+                    arg7
+                );
+                if (!(temp9 is object[] { Length: 2 } tuple10))
+                {
+                    throw Failure("badmatch", temp9);
+                }
+                _ = temp9;
+                object temp11 = tuple7[1];
+                object temp12 = Apply(temp11, new object[] { arg0, tuple10[0] });
+
+                return Pass_erl_eval.Run_ret_expr_3(temp12, tuple10[1], arg6);
             }
-            _ = temp9;
-            object temp11 = tuple7[1];
-            object temp12 = Apply(temp11, new object[] { arg0, tuple10[0] });
-            return Pass_erl_eval.Run_ret_expr_3(temp12, tuple10[1], arg6);
-        }
-        if (arg4 is object[] { Length: 3 } tuple13 && tuple13[0] is "value")
-        {
-            object temp20 = new Closure(2, args14 =>
+            if (arg4 is object[] { Length: 3 } tuple13 && tuple13[0] is "value")
             {
-                object result16;
-                object merged_Name_18;
-                object merged_Args_19;
+                object temp20 = new Closure(
+                    2,
+                    args14 =>
+                {
+                    object result16;
+                    object merged_Name_18;
+                    object merged_Args_19;
                     object temp17 = ListOn(tuple13[2], new object[] { args14[0], args14[1] });
                     result16 = Builtin("erlang", "apply", new object[] { tuple13[1], temp17 });
-                merged_Name_18 = args14[0];
-                merged_Args_19 = args14[1];
-                return result16;
-            });
-            _ = temp20;
-            object temp21 = new object[] { "value", temp20 };
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = temp21;
-            next5 = arg5;
-            next6 = arg6;
-            next7 = arg7;
-            continue;
-        }
-        if (arg4 is object[] { Length: 2 } tuple22 && tuple22[0] is "eval")
-        {
-            object temp23 = tuple22[1];
-            object temp24 = Apply(temp23, new object[] { arg0, arg1, arg3 });
-            return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp24, arg2, arg6));
-        }
-        if (arg4 is object[] { Length: 3 } tuple25 && tuple25[0] is "eval")
-        {
-            object temp26 = ListOn(tuple25[2], new object[] { arg0, arg1, arg3 });
-            object temp27 = Builtin("erlang", "apply", new object[] { tuple25[1], temp26 });
-            return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp27, arg2, arg6));
-        }
-        if (arg4 is object[] { Length: 2 } tuple28)
-        {
-            object temp29 = new object[] { tuple28[0], tuple28[1] };
-            object temp30 = Pass_erl_eval.Run_expr_list_5(arg1, arg3, temp29, arg5, arg7);
-            if (!(temp30 is object[] { Length: 2 } tuple31))
-            {
-                throw Failure("badmatch", temp30);
+                    merged_Name_18 = args14[0];
+                    merged_Args_19 = args14[1];
+
+                    return result16;
+                }
+                );
+                _ = temp20;
+                object temp21 = new object[] { "value", temp20 };
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp21;
+                next5 = arg5;
+                next6 = arg6;
+                next7 = arg7;
+                continue;
             }
-            _ = temp30;
-            object temp32 = ListOn(Empty, new object[] { arg0, tuple31[0] });
-            object temp33 = Builtin("erlang", "apply", new object[] { tuple28[0], tuple28[1], temp32 });
-            return Pass_erl_eval.Run_ret_expr_3(temp33, tuple31[1], arg6);
-        }
-        if (arg4 is object[] { Length: 3 } tuple34)
-        {
-            object temp35 = ListOn(tuple34[2], new object[] { arg0, arg1 });
-            object temp36 = Builtin("erlang", "apply", new object[] { tuple34[0], tuple34[1], temp35 });
-            return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp36, arg2, arg6));
-        }
-        if (arg4 is "none")
-        {
-            object temp37 = Builtin("erlang", "length", new object[] { arg1 });
-            object temp38 = new object[] { "erl_eval", arg0, temp37 };
-            object temp39 = Builtin("erlang", "self", new object[] {  });
-            object temp40 = Builtin("erlang", "process_info", new object[] { temp39, "current_stacktrace" });
-            object temp41 = Builtin("erlang", "element", new object[] { 2L, temp40 });
-            object temp42 = new Link(temp38, temp41);
-            return Pass_erl_eval.Run_apply_error_6("undef", temp42, arg2, arg3, arg5, arg6);
-        }
-        throw NoClause("erl_eval", "local_func", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
+            if (arg4 is object[] { Length: 2 } tuple22 && tuple22[0] is "eval")
+            {
+                object temp23 = tuple22[1];
+                object temp24 = Apply(temp23, new object[] { arg0, arg1, arg3 });
+
+                return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp24, arg2, arg6));
+            }
+            if (arg4 is object[] { Length: 3 } tuple25 && tuple25[0] is "eval")
+            {
+                object temp26 = ListOn(tuple25[2], new object[] { arg0, arg1, arg3 });
+                object temp27 = Builtin("erlang", "apply", new object[] { tuple25[1], temp26 });
+
+                return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp27, arg2, arg6));
+            }
+            if (arg4 is object[] { Length: 2 } tuple28)
+            {
+                object temp29 = new object[] { tuple28[0], tuple28[1] };
+                object temp30 = Pass_erl_eval.Run_expr_list_5(
+                    arg1,
+                    arg3,
+                    temp29,
+                    arg5,
+                    arg7
+                );
+                if (!(temp30 is object[] { Length: 2 } tuple31))
+                {
+                    throw Failure("badmatch", temp30);
+                }
+                _ = temp30;
+                object temp32 = ListOn(Empty, new object[] { arg0, tuple31[0] });
+                object temp33 = Builtin("erlang", "apply", new object[] { tuple28[0], tuple28[1], temp32 });
+
+                return Pass_erl_eval.Run_ret_expr_3(temp33, tuple31[1], arg6);
+            }
+            if (arg4 is object[] { Length: 3 } tuple34)
+            {
+                object temp35 = ListOn(tuple34[2], new object[] { arg0, arg1 });
+                object temp36 = Builtin("erlang", "apply", new object[] { tuple34[0], tuple34[1], temp35 });
+
+                return Transfer(() => Pass_erl_eval.Step_Run_local_func2_3(temp36, arg2, arg6));
+            }
+            if (arg4 is "none")
+            {
+                object temp37 = Builtin("erlang", "length", new object[] { arg1 });
+                object temp38 = new object[] { "erl_eval", arg0, temp37 };
+                object temp39 = Builtin("erlang", "self", new object[] { });
+                object temp40 = Builtin("erlang", "process_info", new object[] { temp39, "current_stacktrace" });
+                object temp41 = Builtin("erlang", "element", new object[] { 2L, temp40 });
+                object temp42 = new Link(temp38, temp41);
+
+                return Pass_erl_eval.Run_apply_error_6(
+                    "undef",
+                    temp42,
+                    arg2,
+                    arg3,
+                    arg5,
+                    arg6
+                );
+            }
+            throw NoClause("erl_eval", "local_func", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
         }
     }
 
@@ -3035,18 +4236,46 @@ internal static partial class Pass_erl_eval
         }
         if (arg0 is object[] { Length: 4 } tuple3 && tuple3[0] is "eval")
         {
-            return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(tuple3[1], tuple3[2], arg1, tuple3[3], "none", arg2));
+            return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(
+                tuple3[1],
+                tuple3[2],
+                arg1,
+                tuple3[3],
+                "none",
+                arg2
+            ));
         }
         throw NoClause("erl_eval", "local_func2", new object[] { arg0, arg1, arg2 });
     }
 
     // erl_eval:bif/6
-    internal static object Run_bif_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_bif_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_bif_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_bif_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_bif_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_bif_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -3056,206 +4285,321 @@ internal static partial class Pass_erl_eval
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is "apply" && arg1 is Link cons2 && cons2.Head is "erlang" && cons2.Tail is Link cons3 && cons3.Head is "apply" && cons3.Tail is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = "apply";
-            next1 = cons4.Head;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = arg5;
-            continue;
-        }
-        if (arg0 is "apply" && arg1 is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
-        {
-            return Pass_erl_eval.Run_do_apply_7(cons5.Head, cons6.Head, cons7.Head, arg2, arg3, arg4, arg5);
-        }
-        if (arg0 is "apply" && arg1 is Link cons8 && cons8.Tail is Link cons9 && ReferenceEquals(cons9.Tail, Empty))
-        {
-            return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(cons8.Head, cons9.Head, arg2, arg3, arg4, arg5));
-        }
-            return Pass_erl_eval.Run_do_apply_7("erlang", arg0, arg1, arg2, arg3, arg4, arg5);
+            if (arg0 is "apply" && arg1 is Link cons2 && cons2.Head is "erlang" && cons2.Tail is Link cons3 && cons3.Head is "apply" && cons3.Tail is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = "apply";
+                next1 = cons4.Head;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = arg5;
+                continue;
+            }
+            if (arg0 is "apply" && arg1 is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty))
+            {
+                return Pass_erl_eval.Run_do_apply_7(
+                    cons5.Head,
+                    cons6.Head,
+                    cons7.Head,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+            }
+            if (arg0 is "apply" && arg1 is Link cons8 && cons8.Tail is Link cons9 && ReferenceEquals(cons9.Tail, Empty))
+            {
+                return Transfer(() => Pass_erl_eval.Step_Run_do_apply_6(
+                    cons8.Head,
+                    cons9.Head,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                ));
+            }
+
+            return Pass_erl_eval.Run_do_apply_7(
+                "erlang",
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
     }
 
     // erl_eval:do_apply/6
-    internal static object Run_do_apply_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_do_apply_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_do_apply_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_do_apply_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_do_apply_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_do_apply_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object result2;
-            if (Guard(() =>
+        object result2;
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_function", new object[] { arg0 });
+        }))
+        {
+            object temp3 = Builtin("erlang", "fun_info", new object[] { arg0, "module" });
+            object temp4 = Builtin("erlang", "fun_info", new object[] { arg0, "env" });
+            object temp5 = new object[] { temp3, temp4 };
+            object result6;
+            if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is object[] { Length: 2 } tuple8 && tuple8[0] is "module" && tuple8[1] is "erl_eval" && tuple7[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "env" && Guard(() =>
             {
-                return Builtin("erlang", "is_function", new object[] { arg0 });
+                object temp10 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", tuple9[1], temp10);
             }))
             {
-                object temp3 = Builtin("erlang", "fun_info", new object[] { arg0, "module" });
-                object temp4 = Builtin("erlang", "fun_info", new object[] { arg0, "env" });
-                object temp5 = new object[] { temp3, temp4 };
-                object result6;
-                if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is object[] { Length: 2 } tuple8 && tuple8[0] is "module" && tuple8[1] is "erl_eval" && tuple7[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "env" && Guard(() =>
-                {
-                    object temp10 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", tuple9[1], temp10);
-                }))
-                {
-                    result6 = new object[] { "env", tuple9[1] };
-                }
-                else
-                {
-                    result6 = "no_env";
-                }
-                result2 = result6;
+                result6 = new object[] { "env", tuple9[1] };
+            }
+            else
+            {
+                result6 = "no_env";
+            }
+            result2 = result6;
+        }
+        else if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            result2 = "no_env";
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp11 = result2;
+        _ = temp11;
+        object temp12 = new object[] { temp11, arg4 };
+        if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 2 } tuple15 && tuple15[0] is "env" && tuple15[1] is Link cons16 && cons16.Head is object[] { Length: 6 } tuple17 && ReferenceEquals(cons16.Tail, Empty))
+        {
+            object result18;
+            if (Guard(() =>
+            {
+                return Binary("=:=", arg5, "none");
+            }))
+            {
+                result18 = arg3;
             }
             else if (Guard(() =>
             {
                 return "true";
             }))
             {
-                result2 = "no_env";
+                result18 = arg5;
             }
             else
             {
                 throw Failure("if_clause");
             }
-            object temp11 = result2;
-            _ = temp11;
-            object temp12 = new object[] { temp11, arg4 };
-            if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 2 } tuple15 && tuple15[0] is "env" && tuple15[1] is Link cons16 && cons16.Head is object[] { Length: 6 } tuple17 && ReferenceEquals(cons16.Tail, Empty))
+            object temp19 = result18;
+            _ = temp19;
+            object temp20 = Builtin("erlang", "fun_info", new object[] { arg0, "arity" });
+            object temp21 = Builtin("erlang", "length", new object[] { arg1 });
+            object temp22 = new object[] { temp20, temp21 };
+            if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is object[] { Length: 2 } tuple25 && tuple25[0] is "arity" && Same(tuple24[1], tuple25[1]))
             {
-                object result18;
-                if (Guard(() =>
-                {
-                    return Binary("=:=", arg5, "none");
-                }))
-                {
-                    result18 = arg3;
-                }
-                else if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    result18 = arg5;
-                }
-                else
-                {
-                    throw Failure("if_clause");
-                }
-                object temp19 = result18;
-                _ = temp19;
-                object temp20 = Builtin("erlang", "fun_info", new object[] { arg0, "arity" });
-                object temp21 = Builtin("erlang", "length", new object[] { arg1 });
-                object temp22 = new object[] { temp20, temp21 };
-                if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is object[] { Length: 2 } tuple25 && tuple25[0] is "arity" && Same(tuple24[1], tuple25[1]))
-                {
-                    return Transfer(() => Pass_erl_eval.Step_Run_eval_fun_8(tuple17[5], arg1, tuple17[0], tuple17[1], tuple17[2], tuple17[3], temp19, tuple17[4]));
-                }
-                    object temp26 = new object[] { arg0, arg1 };
-                    object temp27 = new object[] { "badarity", temp26 };
-                    object temp28 = Builtin("erlang", "self", new object[] {  });
-                    object temp29 = Builtin("erlang", "process_info", new object[] { temp28, "current_stacktrace" });
-                    object temp30 = Builtin("erlang", "element", new object[] { 2L, temp29 });
-                    return Pass_erl_eval.Run_apply_error_6(temp27, temp30, arg2, arg3, arg4, arg5);
+                return Transfer(() => Pass_erl_eval.Step_Run_eval_fun_8(
+                    tuple17[5],
+                    arg1,
+                    tuple17[0],
+                    tuple17[1],
+                    tuple17[2],
+                    tuple17[3],
+                    temp19,
+                    tuple17[4]
+                ));
             }
-            if (temp12 is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && tuple32[0] is "env" && tuple32[1] is Link cons33 && cons33.Head is object[] { Length: 7 } tuple34 && ReferenceEquals(cons33.Tail, Empty))
+            object temp26 = new object[] { arg0, arg1 };
+            object temp27 = new object[] { "badarity", temp26 };
+            object temp28 = Builtin("erlang", "self", new object[] { });
+            object temp29 = Builtin("erlang", "process_info", new object[] { temp28, "current_stacktrace" });
+            object temp30 = Builtin("erlang", "element", new object[] { 2L, temp29 });
+
+            return Pass_erl_eval.Run_apply_error_6(
+                temp27,
+                temp30,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
+        }
+        if (temp12 is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && tuple32[0] is "env" && tuple32[1] is Link cons33 && cons33.Head is object[] { Length: 7 } tuple34 && ReferenceEquals(cons33.Tail, Empty))
+        {
+            object result35;
+            if (Guard(() =>
             {
-                object result35;
-                if (Guard(() =>
-                {
-                    return Binary("=:=", arg5, "none");
-                }))
-                {
-                    result35 = arg3;
-                }
-                else if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    result35 = arg5;
-                }
-                else
-                {
-                    throw Failure("if_clause");
-                }
-                object temp36 = result35;
-                _ = temp36;
-                object temp37 = Builtin("erlang", "fun_info", new object[] { arg0, "arity" });
-                object temp38 = Builtin("erlang", "length", new object[] { arg1 });
-                object temp39 = new object[] { temp37, temp38 };
-                if (temp39 is object[] { Length: 2 } tuple41 && tuple41[0] is object[] { Length: 2 } tuple42 && tuple42[0] is "arity" && Same(tuple41[1], tuple42[1]))
-                {
-                    return Transfer(() => Pass_erl_eval.Step_Run_eval_named_fun_10(tuple34[5], arg1, tuple34[0], tuple34[1], tuple34[2], tuple34[3], tuple34[6], arg0, temp36, tuple34[4]));
-                }
-                    object temp43 = new object[] { arg0, arg1 };
-                    object temp44 = new object[] { "badarity", temp43 };
-                    object temp45 = Builtin("erlang", "self", new object[] {  });
-                    object temp46 = Builtin("erlang", "process_info", new object[] { temp45, "current_stacktrace" });
-                    object temp47 = Builtin("erlang", "element", new object[] { 2L, temp46 });
-                    return Pass_erl_eval.Run_apply_error_6(temp44, temp47, arg2, arg3, arg4, arg5);
-            }
-            if (temp12 is object[] { Length: 2 } tuple48 && tuple48[0] is "no_env" && tuple48[1] is "none" && Guard(() =>
-            {
-                return Binary("=:=", arg5, "value");
+                return Binary("=:=", arg5, "none");
             }))
             {
-                return Builtin("erlang", "apply", new object[] { arg0, arg1 });
+                result35 = arg3;
             }
-            if (temp12 is object[] { Length: 2 } tuple49 && tuple49[0] is "no_env" && tuple49[1] is "none")
+            else if (Guard(() =>
             {
-                object temp50 = Builtin("erlang", "apply", new object[] { arg0, arg1 });
-                return Pass_erl_eval.Run_ret_expr_3(temp50, arg3, arg5);
-            }
-            if (temp12 is object[] { Length: 2 } tuple51 && tuple51[0] is "no_env" && tuple51[1] is object[] { Length: 2 } tuple52 && tuple52[0] is "value" && Guard(() =>
-            {
-                return Binary("=:=", arg5, "value");
+                return "true";
             }))
             {
-                return Pass_erl_eval.Run_do_apply_4(tuple52[1], arg2, arg0, arg1);
+                result35 = arg5;
             }
-            if (temp12 is object[] { Length: 2 } tuple53 && tuple53[0] is "no_env" && tuple53[1] is object[] { Length: 2 } tuple54 && tuple54[0] is "value")
+            else
             {
-                object temp55 = Pass_erl_eval.Run_do_apply_4(tuple54[1], arg2, arg0, arg1);
-                return Pass_erl_eval.Run_ret_expr_3(temp55, arg3, arg5);
+                throw Failure("if_clause");
             }
-            throw Failure("case_clause", temp12);
+            object temp36 = result35;
+            _ = temp36;
+            object temp37 = Builtin("erlang", "fun_info", new object[] { arg0, "arity" });
+            object temp38 = Builtin("erlang", "length", new object[] { arg1 });
+            object temp39 = new object[] { temp37, temp38 };
+            if (temp39 is object[] { Length: 2 } tuple41 && tuple41[0] is object[] { Length: 2 } tuple42 && tuple42[0] is "arity" && Same(tuple41[1], tuple42[1]))
+            {
+                return Transfer(() => Pass_erl_eval.Step_Run_eval_named_fun_10(
+                    tuple34[5],
+                    arg1,
+                    tuple34[0],
+                    tuple34[1],
+                    tuple34[2],
+                    tuple34[3],
+                    tuple34[6],
+                    arg0,
+                    temp36,
+                    tuple34[4]
+                ));
+            }
+            object temp43 = new object[] { arg0, arg1 };
+            object temp44 = new object[] { "badarity", temp43 };
+            object temp45 = Builtin("erlang", "self", new object[] { });
+            object temp46 = Builtin("erlang", "process_info", new object[] { temp45, "current_stacktrace" });
+            object temp47 = Builtin("erlang", "element", new object[] { 2L, temp46 });
+
+            return Pass_erl_eval.Run_apply_error_6(
+                temp44,
+                temp47,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
+        }
+        if (temp12 is object[] { Length: 2 } tuple48 && tuple48[0] is "no_env" && tuple48[1] is "none" && Guard(() =>
+        {
+            return Binary("=:=", arg5, "value");
+        }))
+        {
+            return Builtin("erlang", "apply", new object[] { arg0, arg1 });
+        }
+        if (temp12 is object[] { Length: 2 } tuple49 && tuple49[0] is "no_env" && tuple49[1] is "none")
+        {
+            object temp50 = Builtin("erlang", "apply", new object[] { arg0, arg1 });
+
+            return Pass_erl_eval.Run_ret_expr_3(temp50, arg3, arg5);
+        }
+        if (temp12 is object[] { Length: 2 } tuple51 && tuple51[0] is "no_env" && tuple51[1] is object[] { Length: 2 } tuple52 && tuple52[0] is "value" && Guard(() =>
+        {
+            return Binary("=:=", arg5, "value");
+        }))
+        {
+            return Pass_erl_eval.Run_do_apply_4(
+                tuple52[1],
+                arg2,
+                arg0,
+                arg1
+            );
+        }
+        if (temp12 is object[] { Length: 2 } tuple53 && tuple53[0] is "no_env" && tuple53[1] is object[] { Length: 2 } tuple54 && tuple54[0] is "value")
+        {
+            object temp55 = Pass_erl_eval.Run_do_apply_4(
+                tuple54[1],
+                arg2,
+                arg0,
+                arg1
+            );
+
+            return Pass_erl_eval.Run_ret_expr_3(temp55, arg3, arg5);
+        }
+        throw Failure("case_clause", temp12);
     }
 
     // erl_eval:do_apply/7
-    internal static object Run_do_apply_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_do_apply_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg5;
-            if (temp2 is "none" && Guard(() =>
-            {
-                return Binary("=:=", arg6, "value");
-            }))
-            {
-                return Builtin("erlang", "apply", new object[] { arg0, arg1, arg2 });
-            }
-            if (temp2 is "none")
-            {
-                object temp4 = Builtin("erlang", "apply", new object[] { arg0, arg1, arg2 });
-                return Pass_erl_eval.Run_ret_expr_3(temp4, arg4, arg6);
-            }
-            if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "value" && Guard(() =>
-            {
-                return Binary("=:=", arg6, "value");
-            }))
-            {
-                object temp6 = new object[] { arg0, arg1 };
-                return Pass_erl_eval.Run_do_apply_4(tuple5[1], arg3, temp6, arg2);
-            }
-            if (temp2 is object[] { Length: 2 } tuple7 && tuple7[0] is "value")
-            {
-                object temp8 = new object[] { arg0, arg1 };
-                object temp9 = Pass_erl_eval.Run_do_apply_4(tuple7[1], arg3, temp8, arg2);
-                return Pass_erl_eval.Run_ret_expr_3(temp9, arg4, arg6);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = arg5;
+        if (temp2 is "none" && Guard(() =>
+        {
+            return Binary("=:=", arg6, "value");
+        }))
+        {
+            return Builtin("erlang", "apply", new object[] { arg0, arg1, arg2 });
+        }
+        if (temp2 is "none")
+        {
+            object temp4 = Builtin("erlang", "apply", new object[] { arg0, arg1, arg2 });
+
+            return Pass_erl_eval.Run_ret_expr_3(temp4, arg4, arg6);
+        }
+        if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "value" && Guard(() =>
+        {
+            return Binary("=:=", arg6, "value");
+        }))
+        {
+            object temp6 = new object[] { arg0, arg1 };
+
+            return Pass_erl_eval.Run_do_apply_4(
+                tuple5[1],
+                arg3,
+                temp6,
+                arg2
+            );
+        }
+        if (temp2 is object[] { Length: 2 } tuple7 && tuple7[0] is "value")
+        {
+            object temp8 = new object[] { arg0, arg1 };
+            object temp9 = Pass_erl_eval.Run_do_apply_4(
+                tuple7[1],
+                arg3,
+                temp8,
+                arg2
+            );
+
+            return Pass_erl_eval.Run_ret_expr_3(temp9, arg4, arg6);
+        }
+        throw Failure("case_clause", temp2);
     }
 
 }

@@ -25,7 +25,7 @@ internal static class BeamRetiredProjectionStatusChecks
         await BeamPassProbe.Verify(
             "beam_retired_projection_status",
             source,
-            "3cb89934b042d509f5d8b82e041422e92b74eb5efe8f1de28766ea98467c6c80"
+            "b72fa538c92afb817ed2ae2739d33c61777d59589da7c6c737b1d8ea2056efbb"
         );
     }
 }

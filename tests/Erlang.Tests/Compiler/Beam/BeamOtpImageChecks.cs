@@ -8,7 +8,7 @@ namespace Erlang.Tests;
 internal static class BeamOtpImageChecks
 {
     internal const string TestName = "compiler/beam/prepared-exports-defer-to-the-invoking-runtime";
-    private const string Different = "A complete BEAM differs from deterministic OTP-29.1.1 output.";
+    private const string Different = "A complete BEAM differs from deterministic OTP-29.2.1 output.";
     private const string IncorrectExport = "A prepared external function lost its identity or resolved before invocation.";
     private const string InvalidDecoding = "Unbound ETF decoding accepted an external function without a factory.";
 

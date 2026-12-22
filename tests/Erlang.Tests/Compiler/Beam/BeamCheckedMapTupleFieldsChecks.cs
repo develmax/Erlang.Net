@@ -26,7 +26,7 @@ internal static class BeamCheckedMapTupleFieldsChecks
         await BeamPassProbe.Verify(
             "beam_checked_map_tuple_fields",
             source,
-            "b9bd38b80ecba3c4bdf87dd8d4d61d622e3b563c9e3b00cf1fdec69ca5582b8e"
+            "01c845fdc5c70cbd6500c0282acc6df09da4644e3a80eb795f2934ddc0a7b3c5"
         );
     }
 }

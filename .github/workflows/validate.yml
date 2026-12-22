@@ -631,14 +631,14 @@ jobs:
           if (!(Test-Path tools/Native/Erlang.NifNativeBackend/bin/Debug/net10.0/Erlang.NifNativeBackend.dll) -or !(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Native map501 requires successful host/provider preparation; dependent native execution was not started'
           }
-          python -B tools/Native/Erlang.NifMapCreation501Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 079C5F452DAC6362CF0180AD4E6B4FEF3B6159BBF318A135B22D64A64A870E78 --output artifacts/native-map501/ci --runtime-version 10.0.11 --check-golden
+          python -B tools/Native/Erlang.NifMapCreation501Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 DC5D3565A9BBC1B9D9C8954E7E28C3EA8C4F4E8A181D63494830D3A0E66B77C0 --output artifacts/native-map501/ci --runtime-version 10.0.11 --check-golden
           if ($LASTEXITCODE -ne 0) { throw 'Native map501 original/ordinary/reviewed comparison failed; inspect all phase receipts' }
       - name: Compare native map lookup with pinned OTP and both loaders
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Map lookup503 preparation unavailable; dependent native execution was not started.' }
-          python -B tools/Native/Erlang.NifMapValue503Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 D1A9BE80F21C40E7FD8D84489401BF18F673EA14A5A383FB0170C11766EA204A --output artifacts/native-map503/ci --check-golden
+          python -B tools/Native/Erlang.NifMapValue503Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 253DEDD43AC4113C641157CFB25D1045B8710650062B5B9BB86FAD800109824F --output artifacts/native-map503/ci --check-golden
           if ($LASTEXITCODE -ne 0) { throw 'Native map lookup503 comparison failed; independent route results are retained.' }
       - name: Compare the complete native map family with pinned OTP and both loaders
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
@@ -659,7 +659,7 @@ jobs:
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Collision504 provider preparation missing; dependent execution skipped' }
-          python -B tools/Native/Erlang.NifMapCollision504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 39C958D19676F0445AD297053F4460B3AB9F48EC36F4D33FDDA7421FF24A5D2D --output artifacts/native-map504/collision-ci --check-golden
+          python -B tools/Native/Erlang.NifMapCollision504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 97ABB5C45A8EEF6E901DA67F9C4A96FC816DAF778CE1FCF38A943622CB010184 --output artifacts/native-map504/collision-ci --check-golden
           if ($LASTEXITCODE -ne 0) { throw 'Source-exact collision504 original/ordinary/reviewed comparison failed' }
       - name: Compare materialized native maps after return with pinned OTP
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
@@ -975,7 +975,7 @@ jobs:
           $env:DOTNET_PROCESSOR_COUNT = '2'
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 B6F8D5B46EBD94F2A61C11C0BBD7140FC85CE713B96F9C781F5918DA3EF0F372 --output artifacts/owned506/regex613-original *> artifacts/owned506/regex613-original.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 CE06D1E67708863B885AD911933B694727DF7446B6BA12A9220CA47254EB62A2 --output artifacts/owned506/regex613-original *> artifacts/owned506/regex613-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh regex original modes failed; all independent receipts are retained' }
       - name: Capture the three existing managed regex groups in one owned source window
         id: regex613-managed
@@ -1007,7 +1007,7 @@ jobs:
           $env:DOTNET_PROCESSOR_COUNT = '2'
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-binary619-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/binary619-reuse-plan.json --plan-sha256 0E58CB1E7CB10D4F650F06289D20E29FE0B67A7A4DCF0EB6F39B2D90BA9189C4 --output artifacts/owned506/binary619-original *> artifacts/owned506/binary619-original.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-binary619-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/binary619-reuse-plan.json --plan-sha256 BECF45636FED9BD4BB510FC1269849896545DC198B7D75D3E60A966C1CC9DC2B --output artifacts/owned506/binary619-original *> artifacts/owned506/binary619-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh binary original modes failed; independent receipts are retained' }
       - name: Capture existing managed binary390 in one owned current-source window
         id: binary619-managed

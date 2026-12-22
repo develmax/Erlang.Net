@@ -25,10 +25,17 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_gen_ber_bin_v2
 {
     // asn1ct_gen_ber_bin_v2:gen_inlined_dec_funs1/5
-    internal static object Run_gen_inlined_dec_funs1_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_gen_inlined_dec_funs1_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -37,176 +44,187 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typefield")
-        {
-            _ = Pass_asn1ct_gen.Run_emit_1(arg3);
-            object temp4 = ListOn(Empty, new object[] { Text(";"), "nl" });
-            _ = temp4;
-            object temp5 = tuple3[2];
-            object result6;
-            if (temp5 is "OPTIONAL")
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typefield")
             {
-                result6 = "opt_or_default";
-            }
-            else if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "DEFAULT")
-            {
-                result6 = "opt_or_default";
-            }
-            else
-            {
-                result6 = "mandatory";
-            }
-            object temp8 = result6;
-            _ = temp8;
-            object temp9 = ListOn(Empty, new object[] { arg4, tuple3[1], arg2 });
-            _ = temp9;
-            object temp10 = Asn1Services.Call("lists", "keyfind", new object[] { tuple3[1], 1L, arg0 });
-            object result11;
-            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[1] is object[] { Length: 6 } tuple13 && tuple13[0] is "type")
-            {
-                result11 = Pass_asn1ct_gen_ber_bin_v2.Run_emit_inner_of_decfun_3(tuple12[1], temp8, temp9);
-            }
-            else if (temp10 is object[] { Length: 2 } tuple14 && tuple14[1] is object[] { Length: 5 } tuple15 && tuple15[0] is "typedef")
-            {
-                object temp16 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
-                object temp17 = new object[] { "asis", tuple3[1] };
-                object temp18 = ListOn(Empty, new object[] { temp16, temp17, Text(" -\u003E"), "nl" });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp18);
-                result11 = Pass_asn1ct_gen_ber_bin_v2.Run_emit_inner_of_decfun_3(tuple14[1], temp8, temp9);
-            }
-            else if (temp10 is object[] { Length: 2 } tuple19 && tuple19[1] is object[] { Length: 4 } tuple20 && tuple20[0] is "Externaltypereference")
-            {
-                object temp21 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
-                object temp22 = new object[] { "asis", tuple3[1] };
-                object temp23 = ListOn(Empty, new object[] { temp21, temp22, Text(" -\u003E"), "nl" });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp23);
-                object temp24 = Asn1Services.Call("erlang", "get", new object[] { "currmod" });
-                _ = temp24;
-                object result25;
-                if (Guard(() =>
+                _ = Pass_asn1ct_gen.Run_emit_1(arg3);
+                object temp4 = ListOn(Empty, new object[] { Text(";"), "nl" });
+                _ = temp4;
+                object temp5 = tuple3[2];
+                object result6;
+                if (temp5 is "OPTIONAL")
                 {
-                    return Binary("=:=", tuple20[2], temp24);
-                }))
-                {
-                    object temp26 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
-                    object temp27 = ListOn(Empty, new object[] { temp26, Text("\u0027dec_"), tuple20[3], Text("\u0027(Bytes)") });
-                    result25 = Pass_asn1ct_gen.Run_emit_1(temp27);
+                    result6 = "opt_or_default";
                 }
-                else if (Guard(() =>
+                else if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "DEFAULT")
                 {
-                    return "true";
-                }))
-                {
-                    object temp28 = Pass_asn1_db.Run_dbget_2(tuple20[2], tuple20[3]);
-                    if (!(temp28 is object[] { Length: 5 } tuple29 && tuple29[0] is "typedef"))
-                    {
-                        throw Failure("badmatch", temp28);
-                    }
-                    _ = temp28;
-                    object temp30 = Record(tuple29[4], "type", 6)[1];
-                    _ = temp30;
-                    var items31 = new List<object>();
-                    object temp32 = temp30;
-                    foreach (object item33 in Each(temp32))
-                    {
-                        object temp34 = Record(item33, "tag", 5)[1];
-                        object temp35 = Pass_asn1ct_gen_ber_bin_v2.Run_decode_class_1(temp34);
-                        object temp36 = Binary("bsl", temp35, 10L);
-                        object temp37 = Record(item33, "tag", 5)[2];
-                        items31.Add(Binary("\u002B", temp36, temp37));
-                    }
-                    object temp38 = From(items31);
-                    _ = temp38;
-                    object temp39 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
-                    object temp40 = new object[] { "asis", temp38 };
-                    object temp41 = ListOn(Empty, new object[] { temp39, Text("\u0027"), tuple20[2], Text("\u0027:\u0027dec_"), tuple20[3], Text("\u0027(Bytes, "), temp40, Text(")") });
-                    result25 = Pass_asn1ct_gen.Run_emit_1(temp41);
+                    result6 = "opt_or_default";
                 }
                 else
                 {
-                    throw Failure("if_clause");
+                    result6 = "mandatory";
                 }
-                _ = result25;
-                result11 = 0L;
+                object temp8 = result6;
+                _ = temp8;
+                object temp9 = ListOn(Empty, new object[] { arg4, tuple3[1], arg2 });
+                _ = temp9;
+                object temp10 = Asn1Services.Call("lists", "keyfind", new object[] { tuple3[1], 1L, arg0 });
+                object result11;
+                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[1] is object[] { Length: 6 } tuple13 && tuple13[0] is "type")
+                {
+                    result11 = Pass_asn1ct_gen_ber_bin_v2.Run_emit_inner_of_decfun_3(tuple12[1], temp8, temp9);
+                }
+                else if (temp10 is object[] { Length: 2 } tuple14 && tuple14[1] is object[] { Length: 5 } tuple15 && tuple15[0] is "typedef")
+                {
+                    object temp16 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
+                    object temp17 = new object[] { "asis", tuple3[1] };
+                    object temp18 = ListOn(Empty, new object[] { temp16, temp17, Text(" -\u003E"), "nl" });
+                    _ = Pass_asn1ct_gen.Run_emit_1(temp18);
+                    result11 = Pass_asn1ct_gen_ber_bin_v2.Run_emit_inner_of_decfun_3(tuple14[1], temp8, temp9);
+                }
+                else if (temp10 is object[] { Length: 2 } tuple19 && tuple19[1] is object[] { Length: 4 } tuple20 && tuple20[0] is "Externaltypereference")
+                {
+                    object temp21 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
+                    object temp22 = new object[] { "asis", tuple3[1] };
+                    object temp23 = ListOn(Empty, new object[] { temp21, temp22, Text(" -\u003E"), "nl" });
+                    _ = Pass_asn1ct_gen.Run_emit_1(temp23);
+                    object temp24 = Asn1Services.Call("erlang", "get", new object[] { "currmod" });
+                    _ = temp24;
+                    object result25;
+                    if (Guard(() =>
+                    {
+                        return Binary("=:=", tuple20[2], temp24);
+                    }))
+                    {
+                        object temp26 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
+                        object temp27 = ListOn(Empty, new object[] { temp26, Text("\u0027dec_"), tuple20[3], Text("\u0027(Bytes)") });
+                        result25 = Pass_asn1ct_gen.Run_emit_1(temp27);
+                    }
+                    else if (Guard(() =>
+                    {
+                        return "true";
+                    }))
+                    {
+                        object temp28 = Pass_asn1_db.Run_dbget_2(tuple20[2], tuple20[3]);
+                        if (!(temp28 is object[] { Length: 5 } tuple29 && tuple29[0] is "typedef"))
+                        {
+                            throw Failure("badmatch", temp28);
+                        }
+                        _ = temp28;
+                        object temp30 = Record(tuple29[4], "type", 6)[1];
+                        _ = temp30;
+                        var items31 = new List<object>();
+                        object temp32 = temp30;
+                        foreach (object item33 in Each(temp32))
+                        {
+                            object temp34 = Record(item33, "tag", 5)[1];
+                            object temp35 = Pass_asn1ct_gen_ber_bin_v2.Run_decode_class_1(temp34);
+                            object temp36 = Binary("bsl", temp35, 10L);
+                            object temp37 = Record(item33, "tag", 5)[2];
+                            items31.Add(Binary("\u002B", temp36, temp37));
+                        }
+                        object temp38 = From(items31);
+                        _ = temp38;
+                        object temp39 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
+                        object temp40 = new object[] { "asis", temp38 };
+                        object temp41 = ListOn(
+                            Empty,
+                            new object[] { temp39, Text("\u0027"), tuple20[2], Text("\u0027:\u0027dec_"), tuple20[3], Text("\u0027(Bytes, "), temp40, Text(")") }
+                        );
+                        result25 = Pass_asn1ct_gen.Run_emit_1(temp41);
+                    }
+                    else
+                    {
+                        throw Failure("if_clause");
+                    }
+                    _ = result25;
+                    result11 = 0L;
+                }
+                else if (temp10 is "false")
+                {
+                    object temp42 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
+                    object temp43 = new object[] { "asis", tuple3[1] };
+                    object temp44 = ListOn(Empty, new object[] { temp42, temp43, Text(" -\u003E"), "nl" });
+                    _ = Pass_asn1ct_gen.Run_emit_1(temp44);
+                    _ = Pass_asn1ct_gen_ber_bin_v2.Run_emit_dec_open_type_1(11L);
+                    result11 = 0L;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp10);
+                }
+                object temp45 = result11;
+                _ = temp45;
+                object temp46 = Binary("\u002B", arg4, temp45);
+                next0 = arg0;
+                next1 = cons2.Tail;
+                next2 = arg2;
+                next3 = temp4;
+                next4 = temp46;
+                continue;
             }
-            else if (temp10 is "false")
+            if (arg1 is Link cons47)
             {
-                object temp42 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
-                object temp43 = new object[] { "asis", tuple3[1] };
-                object temp44 = ListOn(Empty, new object[] { temp42, temp43, Text(" -\u003E"), "nl" });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp44);
-                _ = Pass_asn1ct_gen_ber_bin_v2.Run_emit_dec_open_type_1(11L);
-                result11 = 0L;
+                next0 = arg0;
+                next1 = cons47.Tail;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                continue;
             }
-            else
+            if (ReferenceEquals(arg1, Empty))
             {
-                throw Failure("case_clause", temp10);
+                object temp48 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(6L);
+                object temp49 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(3L);
+                object temp50 = ListOn(Empty, new object[] { "nl", temp48, Text("end"), "nl", temp49, Text("end;"), "nl" });
+                _ = Pass_asn1ct_gen.Run_emit_1(temp50);
+
+                return arg4;
             }
-            object temp45 = result11;
-            _ = temp45;
-            object temp46 = Binary("\u002B", arg4, temp45);
-            next0 = arg0;
-            next1 = cons2.Tail;
-            next2 = arg2;
-            next3 = temp4;
-            next4 = temp46;
-            continue;
-        }
-        if (arg1 is Link cons47)
-        {
-            next0 = arg0;
-            next1 = cons47.Tail;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            object temp48 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(6L);
-            object temp49 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(3L);
-            object temp50 = ListOn(Empty, new object[] { "nl", temp48, Text("end"), "nl", temp49, Text("end;"), "nl" });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp50);
-            return arg4;
-        }
-        throw NoClause("asn1ct_gen_ber_bin_v2", "gen_inlined_dec_funs1", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("asn1ct_gen_ber_bin_v2", "gen_inlined_dec_funs1", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // asn1ct_gen_ber_bin_v2:emit_dec_open_type/1
     internal static object Run_emit_dec_open_type_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_asn1ct.Run_use_legacy_types_0();
-            object result4;
-            if (temp3 is "false")
-            {
-                object temp5 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
-                object temp6 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
-                object temp7 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
-                object temp8 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
-                object temp9 = new Link(Text("Bytes"), Empty);
-                object temp10 = new object[] { "call", "ber", "ber_encode", temp9 };
-                result4 = ListOn(Empty, new object[] { temp2, Text("case Bytes of"), "nl", temp2, temp5, Text("Bin when is_binary(Bin) -\u003E "), "nl", temp2, temp6, Text("{asn1_OPENTYPE,Bin};"), "nl", temp2, temp7, Text("_ -\u003E"), "nl", temp2, temp8, Text("{asn1_OPENTYPE,"), temp10, Text("}"), "nl", temp2, Text("end") });
-            }
-            else if (temp3 is "true")
-            {
-                object temp11 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
-                object temp12 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
-                object temp13 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
-                object temp14 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
-                object temp15 = new Link(Text("Bytes"), Empty);
-                object temp16 = new object[] { "call", "ber", "ber_encode", temp15 };
-                result4 = ListOn(Empty, new object[] { temp2, Text("case Bytes of"), "nl", temp2, temp11, Text("Bin when is_binary(Bin) -\u003E "), "nl", temp2, temp12, Text("Bin;"), "nl", temp2, temp13, Text("_ -\u003E"), "nl", temp2, temp14, temp16, "nl", temp2, Text("end") });
-            }
-            else
-            {
-                throw Failure("case_clause", temp3);
-            }
-            object temp17 = result4;
-            _ = temp17;
-            return Pass_asn1ct_gen.Run_emit_1(temp17);
+        object temp2 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_asn1ct.Run_use_legacy_types_0();
+        object result4;
+        if (temp3 is "false")
+        {
+            object temp5 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
+            object temp6 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
+            object temp7 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
+            object temp8 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
+            object temp9 = new Link(Text("Bytes"), Empty);
+            object temp10 = new object[] { "call", "ber", "ber_encode", temp9 };
+            result4 = ListOn(
+                Empty,
+                new object[] { temp2, Text("case Bytes of"), "nl", temp2, temp5, Text("Bin when is_binary(Bin) -\u003E "), "nl", temp2, temp6, Text("{asn1_OPENTYPE,Bin};"), "nl", temp2, temp7, Text("_ -\u003E"), "nl", temp2, temp8, Text("{asn1_OPENTYPE,"), temp10, Text("}"), "nl", temp2, Text("end") }
+            );
+        }
+        else if (temp3 is "true")
+        {
+            object temp11 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
+            object temp12 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
+            object temp13 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(2L);
+            object temp14 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(4L);
+            object temp15 = new Link(Text("Bytes"), Empty);
+            object temp16 = new object[] { "call", "ber", "ber_encode", temp15 };
+            result4 = ListOn(
+                Empty,
+                new object[] { temp2, Text("case Bytes of"), "nl", temp2, temp11, Text("Bin when is_binary(Bin) -\u003E "), "nl", temp2, temp12, Text("Bin;"), "nl", temp2, temp13, Text("_ -\u003E"), "nl", temp2, temp14, temp16, "nl", temp2, Text("end") }
+            );
+        }
+        else
+        {
+            throw Failure("case_clause", temp3);
+        }
+        object temp17 = result4;
+        _ = temp17;
+
+        return Pass_asn1ct_gen.Run_emit_1(temp17);
     }
 
     // asn1ct_gen_ber_bin_v2:emit_inner_of_decfun/3
@@ -234,6 +252,7 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
                 object temp16 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
                 _ = Pass_asn1ct_gen.Run_emit_1(temp16);
                 _ = Pass_asn1ct_gen_ber_bin_v2.Run_gen_dec_prim_3(tuple2[4], Text("Bytes"), temp12);
+
                 return 0L;
             }
             if (temp13 is object[] { Length: 2 } tuple17 && tuple17[0] is "constructed" && tuple17[1] is "bif")
@@ -243,19 +262,25 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
                 object temp20 = new object[] { "asis", temp12 };
                 object temp21 = ListOn(Empty, new object[] { temp18, Text("\u0027dec_"), temp19, Text("\u0027(Bytes, "), temp20, Text(")") });
                 _ = Pass_asn1ct_gen.Run_emit_1(temp21);
+
                 return 1L;
             }
-                object temp22 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
-                object temp23 = new object[] { "asis", temp12 };
-                object temp24 = ListOn(Empty, new object[] { temp22, Text("\u0027"), tuple3[0], Text("\u0027:\u0027dec_"), tuple3[1], Text("\u0027(Bytes, "), temp23, Text(")") });
-                _ = Pass_asn1ct_gen.Run_emit_1(temp24);
-                return 0L;
+            object temp22 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
+            object temp23 = new object[] { "asis", temp12 };
+            object temp24 = ListOn(
+                Empty,
+                new object[] { temp22, Text("\u0027"), tuple3[0], Text("\u0027:\u0027dec_"), tuple3[1], Text("\u0027(Bytes, "), temp23, Text(")") }
+            );
+            _ = Pass_asn1ct_gen.Run_emit_1(temp24);
+
+            return 0L;
         }
         if (arg0 is object[] { Length: 5 } tuple25 && tuple25[0] is "typedef")
         {
             object temp26 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
             object temp27 = ListOn(Empty, new object[] { temp26, Text("\u0027dec_"), tuple25[3], Text("\u0027(Bytes)") });
             _ = Pass_asn1ct_gen.Run_emit_1(temp27);
+
             return 0L;
         }
         if (arg0 is object[] { Length: 6 } tuple28 && tuple28[0] is "type")
@@ -304,7 +329,10 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
                 object temp53 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(9L);
                 object temp54 = Pass_asn1ct_gen_ber_bin_v2.Run_indent_1(12L);
                 object temp55 = new object[] { "asis", temp37 };
-                object temp56 = ListOn(Empty, new object[] { temp53, tuple52[3], Text(" -\u003E"), "nl", temp54, tuple52[2], Text(":\u0027dec_"), tuple52[3], Text("\u0027(Bytes, "), temp55, Text(")") });
+                object temp56 = ListOn(
+                    Empty,
+                    new object[] { temp53, tuple52[3], Text(" -\u003E"), "nl", temp54, tuple52[2], Text(":\u0027dec_"), tuple52[3], Text("\u0027(Bytes, "), temp55, Text(")") }
+                );
                 result43 = Pass_asn1ct_gen.Run_emit_1(temp56);
             }
             else
@@ -312,6 +340,7 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
                 throw Failure("case_clause", temp42);
             }
             _ = result43;
+
             return 0L;
         }
         throw NoClause("asn1ct_gen_ber_bin_v2", "emit_inner_of_decfun", new object[] { arg0, arg1, arg2 });
@@ -324,22 +353,22 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "ok";
-        }
-        if (arg1 is Link cons2)
-        {
-            _ = Pass_asn1ct_gen_ber_bin_v2.Run_gen_encode_user_3(arg0, cons2.Head, "false");
-            object temp3 = Record(cons2.Head, "typedef", 5)[3];
-            object temp4 = ListOn(Empty, new object[] { "nl", "nl", Text("\u0027dec_"), temp3, Text("\u0027(Tlv, TagIn) -\u003E"), "nl" });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp4);
-            _ = Pass_asn1ct_gen_ber_bin_v2.Run_gen_decode_user_2(arg0, cons2.Head);
-            next0 = arg0;
-            next1 = cons2.Tail;
-            continue;
-        }
-        throw NoClause("asn1ct_gen_ber_bin_v2", "gen_internal_funcs", new object[] { arg0, arg1 });
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "ok";
+            }
+            if (arg1 is Link cons2)
+            {
+                _ = Pass_asn1ct_gen_ber_bin_v2.Run_gen_encode_user_3(arg0, cons2.Head, "false");
+                object temp3 = Record(cons2.Head, "typedef", 5)[3];
+                object temp4 = ListOn(Empty, new object[] { "nl", "nl", Text("\u0027dec_"), temp3, Text("\u0027(Tlv, TagIn) -\u003E"), "nl" });
+                _ = Pass_asn1ct_gen.Run_emit_1(temp4);
+                _ = Pass_asn1ct_gen_ber_bin_v2.Run_gen_decode_user_2(arg0, cons2.Head);
+                next0 = arg0;
+                next1 = cons2.Tail;
+                continue;
+            }
+            throw NoClause("asn1ct_gen_ber_bin_v2", "gen_internal_funcs", new object[] { arg0, arg1 });
         }
     }
 
@@ -376,10 +405,12 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             if (Same(temp4, tuple2[2]))
             {
                 object temp6 = ListOn(Empty, new object[] { Text("\u0027"), arg1, Text("_"), tuple2[3], Text("\u0027") });
+
                 return Asn1Services.Call("lists", "concat", new object[] { temp6 });
             }
-                object temp7 = ListOn(Empty, new object[] { Text("\u0027"), tuple2[2], Text("\u0027:\u0027"), arg1, Text("_"), tuple2[3], Text("\u0027") });
-                return Asn1Services.Call("lists", "concat", new object[] { temp7 });
+            object temp7 = ListOn(Empty, new object[] { Text("\u0027"), tuple2[2], Text("\u0027:\u0027"), arg1, Text("_"), tuple2[3], Text("\u0027") });
+
+            return Asn1Services.Call("lists", "concat", new object[] { temp7 });
         }
         throw NoClause("asn1ct_gen_ber_bin_v2", "mkfuncname", new object[] { arg0, arg1 });
     }
@@ -387,24 +418,24 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
     // asn1ct_gen_ber_bin_v2:get_size_constraint/1
     internal static object Run_get_size_constraint_1(object arg0)
     {
-            object temp2 = Asn1Services.Call("lists", "keyfind", new object[] { "SizeConstraint", 1L, arg0 });
-            if (temp2 is "false")
-            {
-                return ListOn(Empty, new object[] {  });
-            }
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is object[] { Length: 2 } tuple5 && ReferenceEquals(tuple5[1], Empty))
-            {
-                return ListOn(Empty, new object[] {  });
-            }
-            if (temp2 is object[] { Length: 2 } tuple6 && tuple6[1] is object[] { Length: 2 } tuple7 && Same(tuple7[1], tuple7[0]))
-            {
-                return tuple7[0];
-            }
-            if (temp2 is object[] { Length: 2 } tuple8 && tuple8[1] is object[] { Length: 2 } tuple9)
-            {
-                return tuple8[1];
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Asn1Services.Call("lists", "keyfind", new object[] { "SizeConstraint", 1L, arg0 });
+        if (temp2 is "false")
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is object[] { Length: 2 } tuple5 && ReferenceEquals(tuple5[1], Empty))
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        if (temp2 is object[] { Length: 2 } tuple6 && tuple6[1] is object[] { Length: 2 } tuple7 && Same(tuple7[1], tuple7[0]))
+        {
+            return tuple7[0];
+        }
+        if (temp2 is object[] { Length: 2 } tuple8 && tuple8[1] is object[] { Length: 2 } tuple9)
+        {
+            return tuple8[1];
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_gen_ber_bin_v2:get_class_fields/1
@@ -418,22 +449,23 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
         {
             return tuple3[1];
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // asn1ct_gen_ber_bin_v2:get_object_field/2
     internal static object Run_get_object_field_2(object arg0, object arg1)
     {
-            object temp2 = Asn1Services.Call("lists", "keysearch", new object[] { arg0, 1L, arg1 });
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "value")
-            {
-                return tuple4[1];
-            }
-            if (temp2 is "false")
-            {
-                return "false";
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Asn1Services.Call("lists", "keysearch", new object[] { arg0, 1L, arg1 });
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "value")
+        {
+            return tuple4[1];
+        }
+        if (temp2 is "false")
+        {
+            return "false";
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_gen_ber_bin_v2:tag_to_integer/1
@@ -446,15 +478,18 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             {
                 return Binary("=\u003C", 0L, tuple2[2]);
             }) : "false");
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 object temp5 = Binary("bsl", 1L, 16L);
+
                 return Binary("=\u003C", tuple2[2], temp5);
             }) : "false");
         }))
         {
             object temp6 = Pass_asn1ct_gen_ber_bin_v2.Run_decode_class_1(tuple2[1]);
             object temp7 = Binary("bsl", temp6, 10L);
+
             return Binary("bor", temp7, tuple2[2]);
         }
         throw NoClause("asn1ct_gen_ber_bin_v2", "tag_to_integer", new object[] { arg0 });
@@ -471,21 +506,79 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             object temp2 = Binary("bsr", arg0, 6L);
             object temp3 = Binary("bsr", arg1, 5L);
             object temp4 = arg2;
-            return BuildBits(new BitString[] { Segment(temp2, "integer", 2L, 1, "big", false, false), Segment(temp3, "integer", 1L, 1, "big", false, false), Segment(temp4, "integer", 5L, 1, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp2,
+                "integer",
+                2L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp3,
+                "integer",
+                1L,
+                1,
+                "big",
+                false,
+                false
+            ), Segment(
+                temp4,
+                "integer",
+                5L,
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
-            object temp5 = Pass_asn1ct_gen_ber_bin_v2.Run_mk_object_val_1(arg2);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = Asn1Services.Call("erlang", "list_to_binary", new object[] { tuple6[0] });
-            _ = temp7;
-            object temp8 = Binary("bsr", arg0, 6L);
-            object temp9 = Binary("bsr", arg1, 5L);
-            object temp10 = 31L;
-            object temp11 = temp7;
-            return BuildBits(new BitString[] { Segment(temp8, "integer", 2L, 1, "big", false, false), Segment(temp9, "integer", 1L, 1, "big", false, false), Segment(temp10, "integer", 5L, 1, "big", false, false), Segment(temp11, "binary", null, 8, "big", false, false) });
+        object temp5 = Pass_asn1ct_gen_ber_bin_v2.Run_mk_object_val_1(arg2);
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Asn1Services.Call("erlang", "list_to_binary", new object[] { tuple6[0] });
+        _ = temp7;
+        object temp8 = Binary("bsr", arg0, 6L);
+        object temp9 = Binary("bsr", arg1, 5L);
+        object temp10 = 31L;
+        object temp11 = temp7;
+
+        return BuildBits(new BitString[] { Segment(
+            temp8,
+            "integer",
+            2L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp9,
+            "integer",
+            1L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp10,
+            "integer",
+            5L,
+            1,
+            "big",
+            false,
+            false
+        ), Segment(
+            temp11,
+            "binary",
+            null,
+            8,
+            "big",
+            false,
+            false
+        ) });
     }
 
     // asn1ct_gen_ber_bin_v2:mk_object_val/1
@@ -498,12 +591,14 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
         {
             object temp2 = Binary("band", 255L, arg0);
             object temp3 = new Link(temp2, Empty);
+
             return new object[] { temp3, 1L };
         }
-            object temp4 = Binary("bsr", arg0, 7L);
-            object temp5 = Binary("band", arg0, 127L);
-            object temp6 = new Link(temp5, Empty);
-            return Pass_asn1ct_gen_ber_bin_v2.Run_mk_object_val_3(temp4, temp6, 1L);
+        object temp4 = Binary("bsr", arg0, 7L);
+        object temp5 = Binary("band", arg0, 127L);
+        object temp6 = new Link(temp5, Empty);
+
+        return Pass_asn1ct_gen_ber_bin_v2.Run_mk_object_val_3(temp4, temp6, 1L);
     }
 
     // asn1ct_gen_ber_bin_v2:mk_object_val/3
@@ -514,10 +609,10 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Same(arg0, 0L))
-        {
-            return new object[] { arg1, arg2 };
-        }
+            if (Same(arg0, 0L))
+            {
+                return new object[] { arg1, arg2 };
+            }
             object temp2 = Binary("bsr", arg0, 7L);
             object temp3 = Binary("band", arg0, 127L);
             object temp4 = Binary("bor", temp3, 128L);
@@ -538,7 +633,9 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
             return Asn1Services.Call("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp6 = new Closure(1, args2 =>
+            object temp6 = new Closure(
+                1,
+                args2 =>
             {
                 object result4;
                 if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is "ExtensionAdditionGroup")
@@ -553,8 +650,11 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
                 {
                     result4 = "true";
                 }
+
                 return result4;
-            });
+            }
+            );
+
             return Asn1Services.Call("lists", "filter", new object[] { temp6, arg0 });
         }
         throw NoClause("asn1ct_gen_ber_bin_v2", "extaddgroup2sequence", new object[] { arg0 });
@@ -563,31 +663,34 @@ internal static partial class Pass_asn1ct_gen_ber_bin_v2
     // asn1ct_gen_ber_bin_v2:call/2
     internal static object Run_call_2(object arg0, object arg1)
     {
-            return Pass_asn1ct_func.Run_call_3("ber", arg0, arg1);
+        return Pass_asn1ct_func.Run_call_3("ber", arg0, arg1);
     }
 
     // asn1ct_gen_ber_bin_v2:enc_func/1
     internal static object Run_enc_func_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("enc_"), arg0 });
-            object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
-            return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
+        object temp2 = ListOn(Empty, new object[] { Text("enc_"), arg0 });
+        object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
+
+        return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
     }
 
     // asn1ct_gen_ber_bin_v2:dec_func/1
     internal static object Run_dec_func_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("dec_"), arg0 });
-            object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
-            return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
+        object temp2 = ListOn(Empty, new object[] { Text("dec_"), arg0 });
+        object temp3 = Asn1Services.Call("lists", "concat", new object[] { temp2 });
+
+        return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp3 });
     }
 
     // asn1ct_gen_ber_bin_v2:asis_atom/1
     internal static object Run_asis_atom_1(object arg0)
     {
-            object temp2 = Asn1Services.Call("lists", "concat", new object[] { arg0 });
-            object temp3 = Asn1Services.Call("erlang", "list_to_atom", new object[] { temp2 });
-            return new object[] { "asis", temp3 };
+        object temp2 = Asn1Services.Call("lists", "concat", new object[] { arg0 });
+        object temp3 = Asn1Services.Call("erlang", "list_to_atom", new object[] { temp2 });
+
+        return new object[] { "asis", temp3 };
     }
 
 }

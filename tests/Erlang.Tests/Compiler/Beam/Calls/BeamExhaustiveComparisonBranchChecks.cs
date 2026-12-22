@@ -27,7 +27,7 @@ internal static class BeamExhaustiveComparisonBranchChecks
         await BeamPassProbe.Verify(
             "beam_exhaustive_comparison_branch",
             source,
-            "3267a326a7a9a2528f00c1041c9362c08a7228e8788704a732af5a6bec98cf71"
+            "7ad08e7fde259995049859afd788da932461538395f733173277375619898468"
         );
     }
 }

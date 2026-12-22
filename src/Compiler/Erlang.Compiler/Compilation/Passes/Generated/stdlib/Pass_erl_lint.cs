@@ -26,63 +26,77 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_lint
 {
     // erl_lint:value_option/7
-    internal static object Run_value_option_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_value_option_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp6 = new Closure(2, args2 =>
+        object temp6 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 2 } tuple5 && Guard(() =>
             {
-                object result4;
-                if (args2[0] is object[] { Length: 2 } tuple5 && Guard(() =>
-                {
-                    return Binary("=:=", tuple5[0], arg0);
-                }))
-                {
-                    result4 = tuple5[1];
-                }
-                else if (Guard(() =>
-                {
-                    return Binary("=:=", args2[0], arg2);
-                }))
-                {
-                    result4 = arg3;
-                }
-                else if (Guard(() =>
-                {
-                    return Binary("=:=", args2[0], arg4);
-                }))
-                {
-                    result4 = arg5;
-                }
-                else
-                {
-                    result4 = args2[1];
-                }
-                return result4;
-            });
-            return Builtin("lists", "foldl", new object[] { temp6, arg1, arg6 });
+                return Binary("=:=", tuple5[0], arg0);
+            }))
+            {
+                result4 = tuple5[1];
+            }
+            else if (Guard(() =>
+            {
+                return Binary("=:=", args2[0], arg2);
+            }))
+            {
+                result4 = arg3;
+            }
+            else if (Guard(() =>
+            {
+                return Binary("=:=", args2[0], arg4);
+            }))
+            {
+                result4 = arg5;
+            }
+            else
+            {
+                result4 = args2[1];
+            }
+
+            return result4;
+        }
+        );
+
+        return Builtin("lists", "foldl", new object[] { temp6, arg1, arg6 });
     }
 
     // erl_lint:format_error/1
     internal static object Run_format_error_1(object arg0)
     {
-            object temp2 = Pass_erl_lint.Run_format_error_1_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { tuple4[1] });
-            }))
-            {
-                return Pass_io_lib.Run_format_2(tuple4[0], tuple4[1]);
-            }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_binary", new object[] { temp2 });
-            }))
-            {
-                return Builtin("unicode", "characters_to_list", new object[] { temp2 });
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_erl_lint.Run_format_error_1_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple4[1] });
+        }))
+        {
+            return Pass_io_lib.Run_format_2(tuple4[0], tuple4[1]);
+        }
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_binary", new object[] { temp2 });
+        }))
+        {
+            return Builtin("unicode", "characters_to_list", new object[] { temp2 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_lint:format_error_1/1
@@ -91,992 +105,1202 @@ internal static partial class Pass_erl_lint
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is "undefined_module")
-        {
-            return new BitString(Convert.FromBase64String("bm8gbW9kdWxlIGRlZmluaXRpb24="), 160);
-        }
-        if (arg0 is "redefine_module")
-        {
-            return new BitString(Convert.FromBase64String("cmVkZWZpbmluZyBtb2R1bGU="), 136);
-        }
-        if (arg0 is "pmod_unsupported")
-        {
-            return new BitString(Convert.FromBase64String("cGFyYW1ldGVyaXplZCBtb2R1bGVzIGFyZSBubyBsb25nZXIgc3VwcG9ydGVk"), 360);
-        }
-        if (arg0 is "non_latin1_module_unsupported")
-        {
-            return new BitString(Convert.FromBase64String("bW9kdWxlIG5hbWVzIHdpdGggbm9uLWxhdGluMSBjaGFyYWN0ZXJzIGFyZSBub3Qgc3VwcG9ydGVk"), 456);
-        }
-        if (arg0 is "empty_module_name")
-        {
-            return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3Qgbm90IGJlIGVtcHR5"), 264);
-        }
-        if (arg0 is "bad_module_name")
-        {
-            return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3QgYmUgYW4gYXRvbQ=="), 248);
-        }
-        if (arg0 is "blank_module_name")
-        {
-            return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3QgY29udGFpbiBhdCBsZWFzdCBvbmUgdmlzaWJsZSBjaGFyYWN0ZXI="), 472);
-        }
-        if (arg0 is "ctrl_chars_in_module_name")
-        {
-            return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3Qgbm90IGNvbnRhaW4gY29udHJvbCBjaGFyYWN0ZXJz"), 408);
-        }
-        if (arg0 is "invalid_call")
-        {
-            return new BitString(Convert.FromBase64String("aW52YWxpZCBmdW5jdGlvbiBjYWxs"), 168);
-        }
-        if (arg0 is "invalid_record")
-        {
-            return new BitString(Convert.FromBase64String("aW52YWxpZCByZWNvcmQgZXhwcmVzc2lvbg=="), 200);
-        }
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "future_feature")
-        {
-            object temp3 = new BitString(Convert.FromBase64String("YXRvbSAnfnAnIGlzIHJlc2VydmVkIGluIHRoZSBleHBlcmltZW50YWwgZmVhdHVyZSAnfnAn"), 432);
-            object temp4 = ListOn(Empty, new object[] { tuple2[2], tuple2[1] });
-            return new object[] { temp3, temp4 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "attribute")
-        {
-            object temp6 = new BitString(Convert.FromBase64String("YXR0cmlidXRlIH50dyBhZnRlciBmdW5jdGlvbiBkZWZpbml0aW9ucw=="), 320);
-            object temp7 = new Link(tuple5[1], Empty);
-            return new object[] { temp6, temp7 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple8 && tuple8[0] is "missing_qlc_hrl")
-        {
-            object temp9 = new BitString(Convert.FromBase64String("cWxjOnEvfncgY2FsbGVkLCBidXQgInFsYy5ocmwiIG5vdCBpbmNsdWRlZA=="), 344);
-            object temp10 = new Link(tuple8[1], Empty);
-            return new object[] { temp9, temp10 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple11 && tuple11[0] is "redefine_import" && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is object[] { Length: 2 } tuple13)
-        {
-            object temp14 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgaW1wb3J0ZWQgZnJvbSB\u002Bdw=="), 320);
-            object temp15 = ListOn(Empty, new object[] { tuple13[0], tuple13[1], tuple12[1] });
-            return new object[] { temp14, temp15 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple16 && tuple16[0] is "bad_inline" && tuple16[1] is object[] { Length: 2 } tuple17)
-        {
-            object temp18 = new BitString(Convert.FromBase64String("aW5saW5lZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVk"), 264);
-            object temp19 = ListOn(Empty, new object[] { tuple17[0], tuple17[1] });
-            return new object[] { temp18, temp19 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "bad_inline" && tuple20[1] is object[] { Length: 2 } tuple21)
-        {
-            object temp22 = new BitString(Convert.FromBase64String("aW5saW5lZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVkLCBkaWQgeW91IG1lYW4gfnM/"), 408);
-            object temp23 = Pass_erl_lint.Run_format_fa_1(tuple20[2]);
-            object temp24 = ListOn(Empty, new object[] { tuple21[0], tuple21[1], temp23 });
-            return new object[] { temp22, temp24 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple25 && tuple25[0] is "undefined_nif" && tuple25[1] is object[] { Length: 2 } tuple26)
-        {
-            object temp27 = new BitString(Convert.FromBase64String("bmlmIH50dy9\u002BdyB1bmRlZmluZWQ="), 160);
-            object temp28 = ListOn(Empty, new object[] { tuple26[0], tuple26[1] });
-            return new object[] { temp27, temp28 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple29 && tuple29[0] is "undefined_nif" && tuple29[1] is object[] { Length: 2 } tuple30)
-        {
-            object temp31 = new BitString(Convert.FromBase64String("bmlmIH50dy9\u002BdyB1bmRlZmluZWQsIGRpZCB5b3UgbWVhbiB\u002Bcz8="), 304);
-            object temp32 = Pass_erl_lint.Run_format_fa_1(tuple29[2]);
-            object temp33 = ListOn(Empty, new object[] { tuple30[0], tuple30[1], temp32 });
-            return new object[] { temp31, temp33 };
-        }
-        if (arg0 is "no_load_nif")
-        {
-            object temp34 = new BitString(Convert.FromBase64String("bmlmcyBkZWZpbmVkLCBidXQgbm8gY2FsbCB0byBlcmxhbmc6bG9hZF9uaWYvMg=="), 368);
-            object temp35 = ListOn(Empty, new object[] {  });
-            return new object[] { temp34, temp35 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple36 && tuple36[0] is "invalid_deprecated")
-        {
-            object temp37 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGRlcHJlY2F0ZWQgYXR0cmlidXRlIH50dw=="), 296);
-            object temp38 = new Link(tuple36[1], Empty);
-            return new object[] { temp37, temp38 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple39 && tuple39[0] is "bad_deprecated" && tuple39[1] is object[] { Length: 2 } tuple40)
-        {
-            object temp41 = new BitString(Convert.FromBase64String("ZGVwcmVjYXRlZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVkIG9yIG5vdCBleHBvcnRlZA=="), 416);
-            object temp42 = ListOn(Empty, new object[] { tuple40[0], tuple40[1] });
-            return new object[] { temp41, temp42 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple43 && tuple43[0] is "invalid_removed")
-        {
-            object temp44 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHJlbW92ZWQgYXR0cmlidXRlIH50dw=="), 272);
-            object temp45 = new Link(tuple43[1], Empty);
-            return new object[] { temp44, temp45 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple46 && tuple46[0] is "bad_removed" && tuple46[1] is object[] { Length: 2 } tuple47 && (Guard(() =>
-        {
-            return Binary("=:=", tuple47[0], "_");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple47[1], "_");
-        })))
-        {
-            object temp48 = new BitString(Convert.FromBase64String("YXQgbGVhc3Qgb25lIGZ1bmN0aW9uIG1hdGNoaW5nIH50dy9\u002BdyBpcyBzdGlsbCBleHBvcnRlZA=="), 440);
-            object temp49 = ListOn(Empty, new object[] { tuple47[0], tuple47[1] });
-            return new object[] { temp48, temp49 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple50 && tuple50[0] is "bad_removed" && tuple50[1] is object[] { Length: 2 } tuple51)
-        {
-            object temp52 = new BitString(Convert.FromBase64String("cmVtb3ZlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgc3RpbGwgZXhwb3J0ZWQ="), 328);
-            object temp53 = ListOn(Empty, new object[] { tuple51[0], tuple51[1] });
-            return new object[] { temp52, temp53 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple54 && tuple54[0] is "invalid_unsafe")
-        {
-            object temp55 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHVuc2FmZSBhdHRyaWJ1dGUgfnR3"), 264);
-            object temp56 = new Link(tuple54[1], Empty);
-            return new object[] { temp55, temp56 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple57 && tuple57[0] is "bad_unsafe" && tuple57[1] is object[] { Length: 2 } tuple58)
-        {
-            object temp59 = new BitString(Convert.FromBase64String("dW5zYWZlIGZ1bmN0aW9uIH50dy9\u002BdyB1bmRlZmluZWQgb3Igbm90IGV4cG9ydGVk"), 384);
-            object temp60 = ListOn(Empty, new object[] { tuple58[0], tuple58[1] });
-            return new object[] { temp59, temp60 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple61 && tuple61[0] is "invalid_fa_attribute")
-        {
-            object temp62 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGF0dHJpYnV0ZSB\u002BdHc="), 208);
-            object temp63 = new Link(tuple61[1], Empty);
-            return new object[] { temp62, temp63 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple64 && tuple64[0] is "bad_nowarn_unused_function" && tuple64[1] is object[] { Length: 2 } tuple65)
-        {
-            object temp66 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
-            object temp67 = ListOn(Empty, new object[] { tuple65[0], tuple65[1] });
-            return new object[] { temp66, temp67 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple68 && tuple68[0] is "bad_nowarn_unused_function" && tuple68[1] is object[] { Length: 2 } tuple69)
-        {
-            object temp70 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
-            object temp71 = Pass_erl_lint.Run_format_fa_1(tuple68[2]);
-            object temp72 = ListOn(Empty, new object[] { tuple69[0], tuple69[1], temp71 });
-            return new object[] { temp70, temp72 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple73 && tuple73[0] is "bad_nowarn_bif_clash" && tuple73[1] is object[] { Length: 2 } tuple74)
-        {
-            object temp75 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
-            object temp76 = ListOn(Empty, new object[] { tuple74[0], tuple74[1] });
-            return new object[] { temp75, temp76 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple77 && tuple77[0] is "bad_nowarn_bif_clash" && tuple77[1] is object[] { Length: 2 } tuple78)
-        {
-            object temp79 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
-            object temp80 = Pass_erl_lint.Run_format_fa_1(tuple77[2]);
-            object temp81 = ListOn(Empty, new object[] { tuple78[0], tuple78[1], temp80 });
-            return new object[] { temp79, temp81 };
-        }
-        if (arg0 is "disallowed_nowarn_bif_clash")
-        {
-            return new BitString(Convert.FromBase64String("Y29tcGlsZSBkaXJlY3RpdmUgbm93YXJuX2JpZl9jbGFzaCBpcyBubyBsb25nZXIgYWxsb3dlZCAtLQp1c2UgZXhwbGljaXQgbW9kdWxlIG5hbWVzIG9yIC1jb21waWxlKHtub19hdXRvX2ltcG9ydCwgW0YvQV19KQ=="), 968);
-        }
-        if (arg0 is object[] { Length: 2 } tuple82 && tuple82[0] is "bad_on_load")
-        {
-            object temp83 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIG9uX2xvYWQgYXR0cmlidXRlOiB\u002BdHc="), 280);
-            object temp84 = new Link(tuple82[1], Empty);
-            return new object[] { temp83, temp84 };
-        }
-        if (arg0 is "multiple_on_loads")
-        {
-            return new BitString(Convert.FromBase64String("bW9yZSB0aGFuIG9uZSBvbl9sb2FkIGF0dHJpYnV0ZQ=="), 248);
-        }
-        if (arg0 is object[] { Length: 2 } tuple85 && tuple85[0] is "bad_on_load_arity" && tuple85[1] is object[] { Length: 2 } tuple86)
-        {
-            object temp87 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGhhcyB3cm9uZyBhcml0eSAobXVzdCBiZSAwKQ=="), 344);
-            object temp88 = ListOn(Empty, new object[] { tuple86[0], tuple86[1] });
-            return new object[] { temp87, temp88 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple89 && tuple89[1] is "duplicate_doc_attribute")
-        {
-            object temp90 = new BitString(Convert.FromBase64String("cmVkZWZpbmluZyBkb2N1bWVudGF0aW9uIGF0dHJpYnV0ZSAofnApIHByZXZpb3VzbHkgc2V0IGF0IGxpbmUgfnA="), 520);
-            object temp91 = ListOn(Empty, new object[] { tuple89[0], tuple89[2] });
-            return new object[] { temp90, temp91 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple92 && tuple92[0] is "undefined_on_load" && tuple92[1] is object[] { Length: 2 } tuple93)
-        {
-            object temp94 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
-            object temp95 = ListOn(Empty, new object[] { tuple93[0], tuple93[1] });
-            return new object[] { temp94, temp95 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple96 && tuple96[0] is "undefined_on_load" && tuple96[1] is object[] { Length: 2 } tuple97)
-        {
-            object temp98 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH50cy9\u002Bdz8="), 376);
-            object temp99 = ListOn(Empty, new object[] { tuple97[0], tuple97[1], tuple96[2], tuple97[1] });
-            return new object[] { temp98, temp99 };
-        }
-        if (arg0 is "nif_inline")
-        {
-            return new BitString(Convert.FromBase64String("aW5saW5pbmcgaXMgZW5hYmxlZCAtIGxvY2FsIGNhbGxzIHRvIE5JRnMgbWF5IGNhbGwgdGhlaXIgRXJsYW5nIGltcGxlbWVudGF0aW9uIGluc3RlYWQ="), 688);
-        }
-        if (arg0 is "bad_export_record")
-        {
-            return new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIC1leHBvcnRfcmVjb3JkKCk7IGV4cGVjdGVkIGEgbGlzdCBvZiByZWNvcmQgbmFtZXM="), 496);
-        }
-        if (arg0 is "export_all")
-        {
-            return new BitString(Convert.FromBase64String("ZXhwb3J0X2FsbCBmbGFnIGVuYWJsZWQgLSBhbGwgZnVuY3Rpb25zIHdpbGwgYmUgZXhwb3J0ZWQ="), 448);
-        }
-        if (arg0 is object[] { Length: 2 } tuple100 && tuple100[0] is "duplicated_export" && tuple100[1] is object[] { Length: 2 } tuple101)
-        {
-            object temp102 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgZXhwb3J0ZWQ="), 256);
-            object temp103 = ListOn(Empty, new object[] { tuple101[0], tuple101[1] });
-            return new object[] { temp102, temp103 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple104 && tuple104[0] is "unused_import" && tuple104[1] is object[] { Length: 2 } tuple105 && tuple105[0] is object[] { Length: 2 } tuple106)
-        {
-            object temp107 = new BitString(Convert.FromBase64String("aW1wb3J0IH53On50dy9\u002BdyBpcyB1bnVzZWQ="), 208);
-            object temp108 = ListOn(Empty, new object[] { tuple105[1], tuple106[0], tuple106[1] });
-            return new object[] { temp107, temp108 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple109 && tuple109[0] is "undefined_function" && tuple109[1] is object[] { Length: 2 } tuple110)
-        {
-            object temp111 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
-            object temp112 = ListOn(Empty, new object[] { tuple110[0], tuple110[1] });
-            return new object[] { temp111, temp112 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple113 && tuple113[0] is "undefined_function" && tuple113[1] is object[] { Length: 2 } tuple114)
-        {
-            object temp115 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
-            object temp116 = Pass_erl_lint.Run_format_fa_1(tuple113[2]);
-            object temp117 = ListOn(Empty, new object[] { tuple114[0], tuple114[1], temp116 });
-            return new object[] { temp115, temp117 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple118 && tuple118[0] is "redefine_function" && tuple118[1] is object[] { Length: 2 } tuple119)
-        {
-            object temp120 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
-            object temp121 = ListOn(Empty, new object[] { tuple119[0], tuple119[1] });
-            return new object[] { temp120, temp121 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple122 && tuple122[0] is "define_import" && tuple122[1] is object[] { Length: 2 } tuple123)
-        {
-            object temp124 = new BitString(Convert.FromBase64String("ZGVmaW5pbmcgaW1wb3J0ZWQgZnVuY3Rpb24gfnR3L353"), 264);
-            object temp125 = ListOn(Empty, new object[] { tuple123[0], tuple123[1] });
-            return new object[] { temp124, temp125 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple126 && tuple126[0] is "fun_import" && tuple126[1] is object[] { Length: 2 } tuple127)
-        {
-            object temp128 = new BitString(Convert.FromBase64String("Y3JlYXRpbmcgYSBmdW4gZnJvbSBpbXBvcnRlZCBuYW1lIH50dy9\u002BdyBpcyBub3QgYWxsb3dlZA=="), 440);
-            object temp129 = ListOn(Empty, new object[] { tuple127[0], tuple127[1] });
-            return new object[] { temp128, temp129 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple130 && tuple130[0] is "unused_function" && tuple130[1] is object[] { Length: 2 } tuple131)
-        {
-            object temp132 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGlzIHVudXNlZA=="), 200);
-            object temp133 = ListOn(Empty, new object[] { tuple131[0], tuple131[1] });
-            return new object[] { temp132, temp133 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple134 && tuple134[0] is "unexported_function")
-        {
-            object temp135 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnRzIGlzIG5vdCBleHBvcnRlZA=="), 224);
-            object temp136 = Pass_erl_lint.Run_format_mfa_1(tuple134[1]);
-            object temp137 = new Link(temp136, Empty);
-            return new object[] { temp135, temp137 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple138 && tuple138[0] is "call_to_redefined_bif" && tuple138[1] is object[] { Length: 2 } tuple139)
-        {
-            object temp140 = new BitString(Convert.FromBase64String("YW1iaWd1b3VzIGNhbGwgb2Ygb3ZlcnJpZGRlbiBhdXRvLWltcG9ydGVkIEJJRiB\u002Bdy9\u002BdyAtLQp1c2UgZXJsYW5nOn53L353IG9yICItY29tcGlsZSh7bm9fYXV0b19pbXBvcnQsW353L353XX0pLiIgdG8gcmVzb2x2ZSBuYW1lIGNsYXNo"), 1080);
-            object temp141 = ListOn(Empty, new object[] { tuple139[0], tuple139[1], tuple139[0], tuple139[1], tuple139[0], tuple139[1] });
-            return new object[] { temp140, temp141 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple142 && tuple142[0] is "redefine_bif_import" && tuple142[1] is object[] { Length: 2 } tuple143)
-        {
-            object temp144 = new BitString(Convert.FromBase64String("aW1wb3J0IGRpcmVjdGl2ZSBvdmVycmlkZXMgYXV0by1pbXBvcnRlZCBCSUYgfncvfncgLS0KdXNlICItY29tcGlsZSh7bm9fYXV0b19pbXBvcnQsW353L353XX0pLiIgdG8gcmVzb2x2ZSBuYW1lIGNsYXNo"), 936);
-            object temp145 = ListOn(Empty, new object[] { tuple143[0], tuple143[1], tuple143[0], tuple143[1] });
-            return new object[] { temp144, temp145 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple146 && tuple146[0] is "obsolete_bool_op")
-        {
-            object temp147 = new BitString(Convert.FromBase64String("b3BlcmF0b3IsIHdoaWNoIGFsd2F5cyBldmFsdWF0ZXMgYm90aCBzaWRlcywgY291bGQgYmUKcmVtb3ZlZCBpbiBhIGZ1dHVyZSB2ZXJzaW9uIG9mIEVybGFuZy9PVFAuCk5vdGUgdGhhdCB0aGUgJ2FuZCcgYW5kICdvcicgb3BlcmF0b3JzIGhhdmUgdW5leHBlY3RlZCBwcmVjZWRlbmNlLCBzbwp0aGF0IGUuZy4gYFggPiAzIG9yIGlzX3R1cGxlKFgpYCBwYXJzZXMgYXMgYFggPiAoMyBvciBpc190dXBsZShYKSlgLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX29ic29sZXRlX2Jvb2xfb3AnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"), 2664);
-            object temp148 = Binary("\u002B\u002B", Text(" "), temp147);
-            object temp149 = Binary("\u002B\u002B", tuple146[1], temp148);
-            object temp150 = Binary("\u002B\u002B", Text(" instead.\nThe "), temp149);
-            object temp151 = Binary("\u002B\u002B", tuple146[2], temp150);
-            object temp152 = Binary("\u002B\u002B", Text("use the short circuiting "), temp151);
-            _ = temp152;
-            object temp153 = new object[] { "deprecated", tuple146[1], temp152 };
-            next0 = temp153;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple154 && tuple154[0] is "deprecated" && Guard(() =>
-        {
-            return Builtin("erlang", "is_tuple", new object[] { tuple154[1] });
-        }))
-        {
-            object temp155 = Pass_erl_lint.Run_format_mfa_1(tuple154[1]);
-            object temp156 = new object[] { "deprecated", temp155, tuple154[2], tuple154[3] };
-            next0 = temp156;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple157 && tuple157[0] is "deprecated")
-        {
-            object temp158 = new BitString(Convert.FromBase64String("fnMgaXMgZGVwcmVjYXRlZCBhbmQgd2lsbCBiZSByZW1vdmVkIGluIH5zOyB\u002Bcw=="), 368);
-            object temp159 = Pass_erl_lint.Run_format_obsolete_1(tuple157[2]);
-            object temp160 = ListOn(Empty, new object[] { tuple157[1], tuple157[3], temp159 });
-            return new object[] { temp158, temp160 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple161 && tuple161[0] is "deprecated" && Guard(() =>
-        {
-            return Builtin("erlang", "is_tuple", new object[] { tuple161[1] });
-        }))
-        {
-            object temp162 = Pass_erl_lint.Run_format_mfa_1(tuple161[1]);
-            object temp163 = new object[] { "deprecated", temp162, tuple161[2] };
-            next0 = temp163;
-            continue;
-        }
-        if (arg0 is object[] { Length: 3 } tuple164 && tuple164[0] is "deprecated")
-        {
-            object temp165 = new BitString(Convert.FromBase64String("fnMgaXMgZGVwcmVjYXRlZDsgfnM="), 160);
-            object temp166 = Pass_erl_lint.Run_format_obsolete_1(tuple164[2]);
-            object temp167 = ListOn(Empty, new object[] { tuple164[1], temp166 });
-            return new object[] { temp165, temp167 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple168 && tuple168[0] is "unsafe")
-        {
-            object temp169 = new BitString(Convert.FromBase64String("fnMgaXMgdW5zYWZlIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IH5z"), 336);
-            object temp170 = Pass_erl_lint.Run_format_mfa_1(tuple168[1]);
-            object temp171 = Pass_erl_lint.Run_format_obsolete_1(tuple168[2]);
-            object temp172 = ListOn(Empty, new object[] { temp170, tuple168[3], temp171 });
-            return new object[] { temp169, temp172 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple173 && tuple173[0] is "unsafe")
-        {
-            object temp174 = new BitString(Convert.FromBase64String("fnMgaXMgdW5zYWZlOyB\u002Bcw=="), 128);
-            object temp175 = Pass_erl_lint.Run_format_mfa_1(tuple173[1]);
-            object temp176 = Pass_erl_lint.Run_format_obsolete_1(tuple173[2]);
-            object temp177 = ListOn(Empty, new object[] { temp175, temp176 });
-            return new object[] { temp174, temp177 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple178 && tuple178[0] is "deprecated_type" && tuple178[1] is object[] { Length: 3 } tuple179)
-        {
-            object temp180 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnA6fnB\u002BcyBpcyBkZXByZWNhdGVkIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IH5z"), 480);
-            object temp181 = Pass_erl_lint.Run_gen_type_paren_1(tuple179[2]);
-            object temp182 = Pass_erl_lint.Run_format_obsolete_1(tuple178[2]);
-            object temp183 = ListOn(Empty, new object[] { tuple179[0], tuple179[1], temp181, tuple178[3], temp182 });
-            return new object[] { temp180, temp183 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple184 && tuple184[0] is "deprecated_type" && tuple184[1] is object[] { Length: 3 } tuple185)
-        {
-            object temp186 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnA6fnB\u002BcyBpcyBkZXByZWNhdGVkOyB\u002Bcw=="), 272);
-            object temp187 = Pass_erl_lint.Run_gen_type_paren_1(tuple185[2]);
-            object temp188 = Pass_erl_lint.Run_format_obsolete_1(tuple184[2]);
-            object temp189 = ListOn(Empty, new object[] { tuple185[0], tuple185[1], temp187, temp188 });
-            return new object[] { temp186, temp189 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple190 && tuple190[0] is "deprecated_callback" && tuple190[1] is object[] { Length: 3 } tuple191)
-        {
-            object temp192 = new BitString(Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5wOn5wfnMgaXMgZGVwcmVjYXRlZCBhbmQgd2lsbCBiZSByZW1vdmVkIGluIH5zOyB\u002Bcw=="), 512);
-            object temp193 = Pass_erl_lint.Run_gen_type_paren_1(tuple191[2]);
-            object temp194 = Pass_erl_lint.Run_format_obsolete_1(tuple190[2]);
-            object temp195 = ListOn(Empty, new object[] { tuple191[0], tuple191[1], temp193, tuple190[3], temp194 });
-            return new object[] { temp192, temp195 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple196 && tuple196[0] is "deprecated_callback" && tuple196[1] is object[] { Length: 3 } tuple197)
-        {
-            object temp198 = new BitString(Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5wOn5wfnMgaXMgZGVwcmVjYXRlZDsgfnM="), 304);
-            object temp199 = Pass_erl_lint.Run_gen_type_paren_1(tuple197[2]);
-            object temp200 = Pass_erl_lint.Run_format_obsolete_1(tuple196[2]);
-            object temp201 = ListOn(Empty, new object[] { tuple197[0], tuple197[1], temp199, temp200 });
-            return new object[] { temp198, temp201 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple202 && tuple202[0] is "removed")
-        {
-            object temp203 = new BitString(Convert.FromBase64String("Y2FsbCB0byB\u002BcyB3aWxsIGZhaWwsIHNpbmNlIGl0IHdhcyByZW1vdmVkIGluIH5zOyB1c2UgfnM="), 448);
-            object temp204 = Pass_erl_lint.Run_format_mfa_1(tuple202[1]);
-            object temp205 = Pass_erl_lint.Run_format_mfa_1(tuple202[2]);
-            object temp206 = ListOn(Empty, new object[] { temp204, tuple202[3], temp205 });
-            return new object[] { temp203, temp206 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple207 && tuple207[0] is "removed")
-        {
-            object temp208 = new BitString(Convert.FromBase64String("fnMgaXMgcmVtb3ZlZDsgfnM="), 136);
-            object temp209 = Pass_erl_lint.Run_format_mfa_1(tuple207[1]);
-            object temp210 = Pass_erl_lint.Run_format_obsolete_1(tuple207[2]);
-            object temp211 = ListOn(Empty, new object[] { temp209, temp210 });
-            return new object[] { temp208, temp211 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple212 && tuple212[0] is "removed_type")
-        {
-            object temp213 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnMgaXMgcmVtb3ZlZDsgfnM="), 208);
-            object temp214 = Pass_erl_lint.Run_format_mna_1(tuple212[1]);
-            object temp215 = Pass_erl_lint.Run_format_obsolete_1(tuple212[2]);
-            object temp216 = ListOn(Empty, new object[] { temp214, temp215 });
-            return new object[] { temp213, temp216 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple217 && tuple217[0] is "removed_callback")
-        {
-            object temp218 = new BitString(Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5zIGlzIHJlbW92ZWQ7IH5z"), 240);
-            object temp219 = Pass_erl_lint.Run_format_mna_1(tuple217[1]);
-            object temp220 = Pass_erl_lint.Run_format_obsolete_1(tuple217[2]);
-            object temp221 = ListOn(Empty, new object[] { temp219, temp220 });
-            return new object[] { temp218, temp221 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple222 && tuple222[0] is "obsolete_guard" && tuple222[1] is object[] { Length: 2 } tuple223)
-        {
-            object temp224 = new BitString(Convert.FromBase64String("fnAvfnAgYXMgYSB0eXBlIHRlc3QgaXMgb2Jzb2xldGUgYW5kIHdpbGwgYmUKcmVtb3ZlZCBpbiBPVFAgMzA7IHVzZSBpc19\u002BcC9\u002BcCBpbnN0ZWFkLg=="), 680);
-            object temp225 = ListOn(Empty, new object[] { tuple223[0], tuple223[1], tuple223[0], tuple223[1] });
-            return new object[] { temp224, temp225 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple226 && tuple226[0] is "obsolete_guard_overridden")
-        {
-            object temp227 = new BitString(Convert.FromBase64String("b2Jzb2xldGUgfnMvMSAobWVhbmluZyBpc19\u002Bcy8xKSBpcyBpbGxlZ2FsIHdoZW4gdGhlcmUgaXMgYQpsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiBuYW1lZCBpc19\u002BcC8x"), 768);
-            object temp228 = ListOn(Empty, new object[] { tuple226[1], tuple226[1], tuple226[1] });
-            return new object[] { temp227, temp228 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple229 && tuple229[0] is "too_many_arguments")
-        {
-            object temp230 = new BitString(Convert.FromBase64String("dG9vIG1hbnkgYXJndW1lbnRzICh\u002BdykgLS0gbWF4aW11bSBhbGxvd2VkIGlzIH53"), 384);
-            object temp231 = ListOn(Empty, new object[] { tuple229[1], 255L });
-            return new object[] { temp230, temp231 };
-        }
-        if (arg0 is "update_literal")
-        {
-            return new BitString(Convert.FromBase64String("ZXhwcmVzc2lvbiB1cGRhdGVzIGEgbGl0ZXJhbA=="), 224);
-        }
-        if (arg0 is "illegal_zip_generator")
-        {
-            return new BitString(Convert.FromBase64String("b25seSBnZW5lcmF0b3JzIGFyZSBhbGxvd2VkIGluIGEgemlwIGdlbmVyYXRvci4="), 376);
-        }
-        if (arg0 is "compr_assign")
-        {
-            return new BitString(Convert.FromBase64String("bWF0Y2hlcyB1c2luZyAnPScgYXJlIG5vdCBhbGxvd2VkIGluIGNvbXByZWhlbnNpb24gcXVhbGlmaWVycwp1bmxlc3MgdGhlIGV4cGVyaW1lbnRhbCAnY29tcHJfYXNzaWduJyBsYW5ndWFnZSBmZWF0dXJlIGlzIGVuYWJsZWQuCldpdGggJ2NvbXByX2Fzc2lnbicgZW5hYmxlZCwgYSBtYXRjaCAnUCA9IEUnIHdpbGwgYmVoYXZlIGFzIGEKc3RyaWN0IGdlbmVyYXRvciAnUCA8Oi0gW0VdJy4i"), 1776);
-        }
-        if (arg0 is "illegal_map_exact_in_comprehension")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBtYXAgYXNzb2NpYXRpb24sIGRpZCB5b3UgbWVhbiB0byB1c2UgYD0\u002BYD8="), 400);
-        }
-        if (arg0 is "illegal_map_assoc_in_pattern")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBwYXR0ZXJuLCBkaWQgeW91IG1lYW4gdG8gdXNlIGA6PWA/"), 336);
-        }
-        if (arg0 is "illegal_pattern")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBwYXR0ZXJu"), 120);
-        }
-        if (arg0 is "illegal_expr")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBleHByZXNzaW9u"), 144);
-        }
-        if (arg0 is object[] { Length: 2 } tuple232 && tuple232[0] is "illegal_guard_local_call" && tuple232[1] is object[] { Length: 2 } tuple233)
-        {
-            object temp234 = new BitString(Convert.FromBase64String("Y2FsbCB0byBsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgaWxsZWdhbCBpbiBndWFyZA=="), 464);
-            object temp235 = ListOn(Empty, new object[] { tuple233[0], tuple233[1] });
-            return new object[] { temp234, temp235 };
-        }
-        if (arg0 is "illegal_guard_expr")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBndWFyZCBleHByZXNzaW9u"), 192);
-        }
-        if (arg0 is "match_float_zero")
-        {
-            return new BitString(Convert.FromBase64String("bWF0Y2hpbmcgb24gdGhlIGZsb2F0IDAuMCB3aWxsIG5vIGxvbmdlciBhbHNvIG1hdGNoIC0wLjAgaW4gT1RQIDI3LgpJZiB5b3Ugc3BlY2lmaWNhbGx5IGludGVuZCB0byBtYXRjaCAwLjAgYWxvbmUsIHdyaXRlICswLjAgaW5zdGVhZC4="), 1072);
-        }
-        if (arg0 is "illegal_map_construction")
-        {
-            return new BitString(Convert.FromBase64String("b25seSBhc3NvY2lhdGlvbiBvcGVyYXRvcnMgJz0\u002BJyBhcmUgYWxsb3dlZCBpbiBtYXAgY29uc3RydWN0aW9u"), 504);
-        }
-        if (arg0 is object[] { Length: 2 } tuple236 && tuple236[0] is "undefined_record")
-        {
-            object temp237 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyB1bmRlZmluZWQ="), 160);
-            object temp238 = new Link(tuple236[1], Empty);
-            return new object[] { temp237, temp238 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple239 && tuple239[0] is "undefined_record")
-        {
-            object temp240 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyB1bmRlZmluZWQsIGRpZCB5b3UgbWVhbiB\u002BdHM/"), 312);
-            object temp241 = ListOn(Empty, new object[] { tuple239[1], tuple239[2] });
-            return new object[] { temp240, temp241 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple242 && tuple242[0] is "redefine_record")
-        {
-            object temp243 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBhbHJlYWR5IGRlZmluZWQ="), 208);
-            object temp244 = new Link(tuple242[1], Empty);
-            return new object[] { temp243, temp244 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple245 && tuple245[0] is "redefine_field")
-        {
-            object temp246 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGFscmVhZHkgZGVmaW5lZCBpbiByZWNvcmQgfnRz"), 312);
-            object temp247 = Pass_erl_lint.Run_format_record_name_1(tuple245[1]);
-            object temp248 = ListOn(Empty, new object[] { tuple245[2], temp247 });
-            return new object[] { temp246, temp248 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple249 && tuple249[0] is "redefine_imported_record" && tuple249[1] is object[] { Length: 2 } tuple250)
-        {
-            object temp251 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBhbHJlYWR5IGltcG9ydGVkIGZyb20gfnc="), 280);
-            object temp252 = ListOn(Empty, new object[] { tuple250[1], tuple250[0] });
-            return new object[] { temp251, temp252 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple253 && tuple253[0] is "redefine_local_record")
-        {
-            object temp254 = new BitString(Convert.FromBase64String("cmVjb3JkIH50cyBpcyBhbHJlYWR5IGRlZmluZWQgbG9jYWxseQ=="), 296);
-            object temp255 = Pass_erl_lint.Run_format_record_name_1(tuple253[1]);
-            object temp256 = new Link(temp255, Empty);
-            return new object[] { temp254, temp256 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple257 && tuple257[0] is "undefined_native_record")
-        {
-            object temp258 = new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZCB\u002BdHcgdW5kZWZpbmVk"), 216);
-            object temp259 = new Link(tuple257[1], Empty);
-            return new object[] { temp258, temp259 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple260 && tuple260[0] is "novalue")
-        {
-            object temp261 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGlzIG5vdCBpbml0aWFsaXplZCBpbiBuYXRpdmUgcmVjb3JkIH50cw=="), 392);
-            object temp262 = Pass_erl_lint.Run_format_record_name_1(tuple260[1]);
-            object temp263 = ListOn(Empty, new object[] { tuple260[2], temp262 });
-            return new object[] { temp261, temp263 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple264 && tuple264[0] is "illegal_native_record_default")
-        {
-            object temp265 = new BitString(Convert.FromBase64String("aWxsZWdhbCBkZWZhdWx0IHZhbHVlIGZvciBmaWVsZCB\u002BdHcgaW4gbmF0aXZlIHJlY29yZCB\u002BdHc="), 448);
-            object temp266 = ListOn(Empty, new object[] { tuple264[2], tuple264[1] });
-            return new object[] { temp265, temp266 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple267 && tuple267[0] is "native_record_illegal_record_index")
-        {
-            object temp268 = new BitString(Convert.FromBase64String("c3ludGF4ICN\u002BdHcufnR3IGlzIG9ubHkgc3VwcG9ydGVkIGZvciB0dXBsZSByZWNvcmRz"), 408);
-            object temp269 = ListOn(Empty, new object[] { tuple267[1], tuple267[2] });
-            return new object[] { temp268, temp269 };
-        }
-        if (arg0 is "native_record_in_guard")
-        {
-            return new BitString(Convert.FromBase64String("Y3JlYXRpbmcgYSByZWNvcmQgaW4gYSBndWFyZCBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="), 512);
-        }
-        if (arg0 is "native_record_illegal_multi_field_init")
-        {
-            return new BitString(Convert.FromBase64String("bXVsdGktZmllbGQgaW5pdGlhbGl6YXRpb24gKGFzc2lnbmluZyB0byBfKSBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="), 632);
-        }
-        if (arg0 is object[] { Length: 2 } tuple270 && tuple270[0] is "native_record_already_exported")
-        {
-            object temp271 = new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZCB\u002BdHcgYWxyZWFkeSBleHBvcnRlZA=="), 272);
-            object temp272 = new Link(tuple270[1], Empty);
-            return new object[] { temp271, temp272 };
-        }
-        if (arg0 is "native_record_field_types")
-        {
-            return new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZHMgZG8gbm90IGFsbG93IHNwZWNpYWwgZmllbGQgdHlwZXM="), 376);
-        }
-        if (arg0 is "tuple_record_export")
-        {
-            return new BitString(Convert.FromBase64String("dHVwbGUgcmVjb3JkcyBjYW5ub3QgYmUgZXhwb3J0ZWQ7IG9ubHkgbmF0aXZlIHJlY29yZHMgY2Fu"), 456);
-        }
-        if (arg0 is "bad_multi_field_init")
-        {
-            object temp273 = new BitString(Convert.FromBase64String("J18nIGluaXRpYWxpemVzIG5vIG9taXR0ZWQgZmllbGRz"), 264);
-            object temp274 = ListOn(Empty, new object[] {  });
-            return new object[] { temp273, temp274 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple275 && tuple275[0] is "undefined_field")
-        {
-            object temp276 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IHVuZGVmaW5lZCBpbiByZWNvcmQgfnRz"), 264);
-            object temp277 = Pass_erl_lint.Run_format_record_name_1(tuple275[1]);
-            object temp278 = ListOn(Empty, new object[] { tuple275[2], temp277 });
-            return new object[] { temp276, temp278 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple279 && tuple279[0] is "undefined_field")
-        {
-            object temp280 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IHVuZGVmaW5lZCBpbiByZWNvcmQgfnR3LCBkaWQgeW91IG1lYW4gfnRzPw=="), 416);
-            object temp281 = Pass_erl_lint.Run_format_record_name_1(tuple279[1]);
-            object temp282 = ListOn(Empty, new object[] { tuple279[2], temp281, tuple279[3] });
-            return new object[] { temp280, temp282 };
-        }
-        if (arg0 is "native_record_illegal_record_info")
-        {
-            return new BitString(Convert.FromBase64String("cmVjb3JkX2luZm8vMiBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="), 392);
-        }
-        if (arg0 is "illegal_record_info")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCByZWNvcmQgaW5mbw=="), 152);
-        }
-        if (arg0 is object[] { Length: 3 } tuple283 && tuple283[0] is "field_name_is_variable")
-        {
-            object temp284 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGlzIG5vdCBhbiBhdG9tIG9yIF8gaW4gcmVjb3JkIH50dw=="), 344);
-            object temp285 = ListOn(Empty, new object[] { tuple283[2], tuple283[1] });
-            return new object[] { temp284, temp285 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple286 && tuple286[0] is "wildcard_in_update")
-        {
-            object temp287 = new BitString(Convert.FromBase64String("bWVhbmluZ2xlc3MgdXNlIG9mIF8gaW4gdXBkYXRlIG9mIHJlY29yZCB\u002BdHc="), 352);
-            object temp288 = new Link(tuple286[1], Empty);
-            return new object[] { temp287, temp288 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple289 && tuple289[0] is "unused_record")
-        {
-            object temp290 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBpcyB1bnVzZWQ="), 160);
-            object temp291 = new Link(tuple289[1], Empty);
-            return new object[] { temp290, temp291 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple292 && tuple292[0] is "untyped_record")
-        {
-            object temp293 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBoYXMgZmllbGQocykgd2l0aG91dCB0eXBlIGluZm9ybWF0aW9u"), 384);
-            object temp294 = new Link(tuple292[1], Empty);
-            return new object[] { temp293, temp294 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple295 && tuple295[0] is "native_record_header")
-        {
-            object temp296 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBpcyBkZWZpbmVkIGluIGEgaGVhZGVyIGZpbGU="), 304);
-            object temp297 = new Link(tuple295[1], Empty);
-            return new object[] { temp296, temp297 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple298 && tuple298[0] is "unbound_var")
-        {
-            object temp299 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW5ib3VuZA=="), 176);
-            object temp300 = new Link(tuple298[1], Empty);
-            return new object[] { temp299, temp300 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple301 && tuple301[0] is "unbound_var")
-        {
-            object temp302 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW5ib3VuZCwgZGlkIHlvdSBtZWFuICd\u002Bcyc/"), 336);
-            object temp303 = ListOn(Empty, new object[] { tuple301[1], tuple301[2] });
-            return new object[] { temp302, temp303 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple304 && tuple304[0] is "unsafe_var" && tuple304[2] is object[] { Length: 2 } tuple305)
-        {
-            object temp306 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgdW5zYWZlIGluIH53IH5z"), 216);
-            object temp307 = Pass_erl_lint.Run_format_where_1(tuple305[1]);
-            object temp308 = ListOn(Empty, new object[] { tuple304[1], tuple305[0], temp307 });
-            return new object[] { temp306, temp308 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple309 && tuple309[0] is "export_var_subexpr" && tuple309[2] is object[] { Length: 2 } tuple310)
-        {
-            object temp311 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgZXhwb3J0ZWQgZnJvbSB\u002BdyB\u002Bcy4KRXhwb3J0aW5nIGJpbmRpbmdzIGZyb20gc3ViZXhwcmVzc2lvbnMgb3RoZXIgdGhhbiBibG9jayBleHByZXNzaW9ucyBpcwpkZXByZWNhdGVkIGFuZCBtYXkgeWllbGQgYW4gZXJyb3IgaW4gYSBmdXR1cmUgdmVyc2lvbiBvZiBFcmxhbmcvT1RQLgpQbGVhc2UgbW92ZSB0aGUgYmluZGluZyBvZiB\u002BdyBvdXQgb2YgdGhlIH53LgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX2V4cG9ydF92YXJfc3ViZXhwcicgY2FuIGJlIHVzZWQgdG8gc3VwcHJlc3MKd2FybmluZ3MgaW4gc2VsZWN0ZWQgbW9kdWxlcy4="), 2536);
-            object temp312 = Pass_erl_lint.Run_format_where_1(tuple310[1]);
-            object temp313 = ListOn(Empty, new object[] { tuple309[1], tuple310[0], temp312, tuple309[1], tuple310[0] });
-            return new object[] { temp311, temp313 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple314 && tuple314[0] is "exported_var" && tuple314[2] is object[] { Length: 2 } tuple315)
-        {
-            object temp316 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgZXhwb3J0ZWQgZnJvbSB\u002BdyB\u002Bcw=="), 248);
-            object temp317 = Pass_erl_lint.Run_format_where_1(tuple315[1]);
-            object temp318 = ListOn(Empty, new object[] { tuple314[1], tuple315[0], temp317 });
-            return new object[] { temp316, temp318 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple319 && tuple319[0] is "match_underscore_var")
-        {
-            object temp320 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgYWxyZWFkeSBib3VuZC4gSWYgeW91IG1lYW4gdG8gaWdub3JlIHRoaXMKdmFsdWUsIHVzZSAnXycgb3IgYSBkaWZmZXJlbnQgdW5kZXJzY29yZS1wcmVmaXhlZCBuYW1l"), 888);
-            object temp321 = new Link(tuple319[1], Empty);
-            return new object[] { temp320, temp321 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple322 && tuple322[0] is "match_underscore_var_pat")
-        {
-            object temp323 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgYm91bmQgbXVsdGlwbGUgdGltZXMgaW4gdGhpcyBwYXR0ZXJuLgpJZiB5b3UgbWVhbiB0byBpZ25vcmUgdGhpcyB2YWx1ZSwgdXNlICdfJyBvcgphIGRpZmZlcmVudCB1bmRlcnNjb3JlLXByZWZpeGVkIG5hbWU="), 1072);
-            object temp324 = new Link(tuple322[1], Empty);
-            return new object[] { temp323, temp324 };
-        }
-        if (arg0 is "match_alias_pats")
-        {
-            return new BitString(Convert.FromBase64String("YSBwYXR0ZXJuIGBQMT1QMmAgd2hlcmUgYm90aCBzaWRlcyBhcmUgY29uc3RydWN0b3JzCm1heSB5aWVsZCBhbiBlcnJvciBpbiBhIGZ1dHVyZSB2ZXJzaW9uIG9mIEVybGFuZy9PVFAuCk5vdGUgdGhhdCBhIHBhdHRlcm4gc3VjaCBhcyBge2EsQn09e1ksWn0gLT4gLi4uYCBjYW4gYWx3YXlzIGJlCndyaXR0ZW4gaW4gYSB1bmlmaWVkIGZvcm0gYHthPVksQj1afSAtPiAuLi5gLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX21hdGNoX2FsaWFzX3BhdHMnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"), 2496);
-        }
-        if (arg0 is object[] { Length: 3 } tuple325 && tuple325[0] is "shadowed_var")
-        {
-            object temp326 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgc2hhZG93ZWQgaW4gfnc="), 208);
-            object temp327 = ListOn(Empty, new object[] { tuple325[1], tuple325[2] });
-            return new object[] { temp326, temp327 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple328 && tuple328[0] is "unused_var")
-        {
-            object temp329 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW51c2Vk"), 168);
-            object temp330 = new Link(tuple328[1], Empty);
-            return new object[] { temp329, temp330 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple331 && tuple331[0] is "variable_in_record_def")
-        {
-            object temp332 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaW4gcmVjb3JkIGRlZmluaXRpb24="), 256);
-            object temp333 = new Link(tuple331[1], Empty);
-            return new object[] { temp332, temp333 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple334 && tuple334[0] is "stacktrace_guard")
-        {
-            object temp335 = new BitString(Convert.FromBase64String("c3RhY2t0cmFjZSB2YXJpYWJsZSB\u002BdyBtdXN0IG5vdCBiZSB1c2VkIGluIGEgZ3VhcmQ="), 400);
-            object temp336 = new Link(tuple334[1], Empty);
-            return new object[] { temp335, temp336 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple337 && tuple337[0] is "stacktrace_bound")
-        {
-            object temp338 = new BitString(Convert.FromBase64String("c3RhY2t0cmFjZSB2YXJpYWJsZSB\u002BdyBtdXN0IG5vdCBiZSBwcmV2aW91c2x5IGJvdW5k"), 408);
-            object temp339 = new Link(tuple337[1], Empty);
-            return new object[] { temp338, temp339 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple340 && tuple340[0] is "undefined_bittype")
-        {
-            object temp341 = new BitString(Convert.FromBase64String("Yml0IHR5cGUgfnR3IHVuZGVmaW5lZA=="), 176);
-            object temp342 = new Link(tuple340[1], Empty);
-            return new object[] { temp341, temp342 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple343 && tuple343[0] is "bittype_mismatch")
-        {
-            object temp344 = new BitString(Convert.FromBase64String("Y29uZmxpY3QgaW4gfnMgc3BlY2lmaWNhdGlvbiBmb3IgYml0IGZpZWxkOiAnfnAnIGFuZCAnfnAn"), 456);
-            object temp345 = ListOn(Empty, new object[] { tuple343[3], tuple343[1], tuple343[2] });
-            return new object[] { temp344, temp345 };
-        }
-        if (arg0 is "bittype_unit")
-        {
-            return new BitString(Convert.FromBase64String("YSBiaXQgdW5pdCBzaXplIG11c3Qgbm90IGJlIHNwZWNpZmllZCB1bmxlc3MgYSBzaXplIGlzIHNwZWNpZmllZCB0b28="), 544);
-        }
-        if (arg0 is "illegal_bitsize")
-        {
-            return new BitString(Convert.FromBase64String("aWxsZWdhbCBiaXQgc2l6ZQ=="), 128);
-        }
-        if (arg0 is object[] { Length: 2 } tuple346 && tuple346[0] is "illegal_bitsize_local_call" && tuple346[1] is object[] { Length: 2 } tuple347)
-        {
-            object temp348 = new BitString(Convert.FromBase64String("Y2FsbCB0byBsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgaWxsZWdhbAppbiBhIHNpemUgZXhwcmVzc2lvbiBmb3IgYSBiaW5hcnkgc2VnbWVudA=="), 728);
-            object temp349 = ListOn(Empty, new object[] { tuple347[0], tuple347[1] });
-            return new object[] { temp348, temp349 };
-        }
-        if (arg0 is "non_integer_bitsize")
-        {
-            return new BitString(Convert.FromBase64String("YSBzaXplIGV4cHJlc3Npb24gaW4gYSBwYXR0ZXJuIGV2YWx1YXRlcyB0byBhIG5vbi1pbnRlZ2VyIHZhbHVlOwp0aGlzIHBhdHRlcm4gY2Fubm90IHBvc3NpYmx5IG1hdGNo"), 792);
-        }
-        if (arg0 is "unsized_binary_not_at_end")
-        {
-            return new BitString(Convert.FromBase64String("YSBiaW5hcnkgZmllbGQgd2l0aG91dCBzaXplIGlzIG9ubHkgYWxsb3dlZCBhdCB0aGUgZW5kIG9mIGEgYmluYXJ5IHBhdHRlcm4="), 592);
-        }
-        if (arg0 is "typed_literal_string")
-        {
-            return new BitString(Convert.FromBase64String("YSBsaXRlcmFsIHN0cmluZyBpbiBhIGJpbmFyeSBwYXR0ZXJuIG11c3Qgbm90IGhhdmUgYSB0eXBlIG9yIGEgc2l6ZQ=="), 536);
-        }
-        if (arg0 is "utf_bittype_size_or_unit")
-        {
-            return new BitString(Convert.FromBase64String("bmVpdGhlciBzaXplIG5vciB1bml0IG11c3QgYmUgZ2l2ZW4gZm9yIHNlZ21lbnRzIG9mIHR5cGUgdXRmOC91dGYxNi91dGYzMg=="), 584);
-        }
-        if (arg0 is object[] { Length: 2 } tuple350 && tuple350[0] is "bad_bitsize")
-        {
-            object temp351 = new BitString(Convert.FromBase64String("YmFkIH5zIGJpdCBzaXpl"), 120);
-            object temp352 = new Link(tuple350[1], Empty);
-            return new object[] { temp351, temp352 };
-        }
-        if (arg0 is "unsized_binary_in_bin_gen_pattern")
-        {
-            return new BitString(Convert.FromBase64String("YmluYXJ5IGZpZWxkcyB3aXRob3V0IHNpemUgYXJlIG5vdCBhbGxvd2VkIGluIHBhdHRlcm5zIG9mIGJpdCBzdHJpbmcgZ2VuZXJhdG9ycw=="), 632);
-        }
-        if (arg0 is object[] { Length: 5 } tuple353 && tuple353[0] is "conflicting_behaviours" && tuple353[1] is object[] { Length: 2 } tuple354)
-        {
-            object temp355 = new BitString(Convert.FromBase64String("Y29uZmxpY3RpbmcgYmVoYXZpb3VycyAtLSBjYWxsYmFjayB\u002BdHcvfncgcmVxdWlyZWQgYnkgYm90aCAnfnAnIGFuZCAnfnAnIH5z"), 600);
-            object temp356 = Pass_erl_lint.Run_format_where_1(tuple353[3]);
-            object temp357 = ListOn(Empty, new object[] { tuple354[0], tuple354[1], tuple353[2], tuple353[4], temp356 });
-            return new object[] { temp355, temp357 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple358 && tuple358[0] is "undefined_behaviour_func" && tuple358[1] is object[] { Length: 2 } tuple359)
-        {
-            object temp360 = new BitString(Convert.FromBase64String("dW5kZWZpbmVkIGNhbGxiYWNrIGZ1bmN0aW9uIH50dy9\u002BdyAoYmVoYXZpb3VyICd\u002Bdycp"), 408);
-            object temp361 = ListOn(Empty, new object[] { tuple359[0], tuple359[1], tuple358[2] });
-            return new object[] { temp360, temp361 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple362 && tuple362[0] is "undefined_behaviour")
-        {
-            object temp363 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH50dyB1bmRlZmluZWQ="), 184);
-            object temp364 = new Link(tuple362[1], Empty);
-            return new object[] { temp363, temp364 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple365 && tuple365[0] is "undefined_behaviour_callbacks")
-        {
-            object temp366 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IGNhbGxiYWNrIGZ1bmN0aW9ucyBhcmUgdW5kZWZpbmVk"), 360);
-            object temp367 = new Link(tuple365[1], Empty);
-            return new object[] { temp366, temp367 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple368 && tuple368[0] is "ill_defined_behaviour_callbacks")
-        {
-            object temp369 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IGNhbGxiYWNrIGZ1bmN0aW9ucyBlcnJvbmVvdXNseSBkZWZpbmVk"), 408);
-            object temp370 = new Link(tuple368[1], Empty);
-            return new object[] { temp369, temp370 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple371 && tuple371[0] is "ill_defined_optional_callbacks")
-        {
-            object temp372 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IG9wdGlvbmFsIGNhbGxiYWNrIGZ1bmN0aW9ucyBlcnJvbmVvdXNseSBkZWZpbmVk"), 480);
-            object temp373 = new Link(tuple371[1], Empty);
-            return new object[] { temp372, temp373 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple374 && tuple374[0] is "behaviour_info" && tuple374[1] is object[] { Length: 3 } tuple375)
-        {
-            object temp376 = new BitString(Convert.FromBase64String("Y2Fubm90IGRlZmluZSBjYWxsYmFjayBhdHRpYnV0ZSBmb3IgfnR3L353IHdoZW4gYmVoYXZpb3VyX2luZm8gaXMgZGVmaW5lZA=="), 584);
-            object temp377 = ListOn(Empty, new object[] { tuple375[1], tuple375[2] });
-            return new object[] { temp376, temp377 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple378 && tuple378[0] is "redefine_optional_callback" && tuple378[1] is object[] { Length: 2 } tuple379)
-        {
-            object temp380 = new BitString(Convert.FromBase64String("b3B0aW9uYWwgY2FsbGJhY2sgfnR3L353IGR1cGxpY2F0ZWQ="), 280);
-            object temp381 = ListOn(Empty, new object[] { tuple379[0], tuple379[1] });
-            return new object[] { temp380, temp381 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple382 && tuple382[0] is "undefined_callback" && tuple382[1] is object[] { Length: 3 } tuple383)
-        {
-            object temp384 = new BitString(Convert.FromBase64String("Y2FsbGJhY2sgfnR3L353IGlzIHVuZGVmaW5lZA=="), 224);
-            object temp385 = ListOn(Empty, new object[] { tuple383[1], tuple383[2] });
-            return new object[] { temp384, temp385 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple386 && tuple386[0] is "singleton_typevar")
-        {
-            object temp387 = new BitString(Convert.FromBase64String("dHlwZSB2YXJpYWJsZSB\u002BdyBpcyBvbmx5IHVzZWQgb25jZSAoaXMgdW5ib3VuZCk="), 376);
-            object temp388 = new Link(tuple386[1], Empty);
-            return new object[] { temp387, temp388 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple389 && tuple389[0] is "bad_export_type")
-        {
-            object temp390 = new BitString(Convert.FromBase64String("YmFkIGV4cG9ydF90eXBlIGRlY2xhcmF0aW9u"), 216);
-            object temp391 = ListOn(Empty, new object[] {  });
-            return new object[] { temp390, temp391 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple392 && tuple392[0] is "duplicated_export_type" && tuple392[1] is object[] { Length: 2 } tuple393)
-        {
-            object temp394 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHcvfncgYWxyZWFkeSBleHBvcnRlZA=="), 224);
-            object temp395 = ListOn(Empty, new object[] { tuple393[0], tuple393[1] });
-            return new object[] { temp394, temp395 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple396 && tuple396[0] is "undefined_type" && tuple396[1] is object[] { Length: 2 } tuple397)
-        {
-            object temp398 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyB1bmRlZmluZWQ="), 160);
-            object temp399 = Pass_erl_lint.Run_gen_type_paren_1(tuple397[1]);
-            object temp400 = ListOn(Empty, new object[] { tuple397[0], temp399 });
-            return new object[] { temp398, temp400 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple401 && tuple401[0] is "unused_type" && tuple401[1] is object[] { Length: 2 } tuple402)
-        {
-            object temp403 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyBpcyB1bnVzZWQ="), 160);
-            object temp404 = Pass_erl_lint.Run_gen_type_paren_1(tuple402[1]);
-            object temp405 = ListOn(Empty, new object[] { tuple402[0], temp404 });
-            return new object[] { temp403, temp405 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple406 && tuple406[0] is "redefine_builtin_type" && tuple406[1] is object[] { Length: 2 } tuple407)
-        {
-            object temp408 = new BitString(Convert.FromBase64String("bG9jYWwgcmVkZWZpbml0aW9uIG9mIGJ1aWx0LWluIHR5cGU6IH53fnM="), 328);
-            object temp409 = Pass_erl_lint.Run_gen_type_paren_1(tuple407[1]);
-            object temp410 = ListOn(Empty, new object[] { tuple407[0], temp409 });
-            return new object[] { temp408, temp410 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple411 && tuple411[0] is "renamed_type")
-        {
-            object temp412 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdygpIGlzIG5vdyBjYWxsZWQgfncoKTsgcGxlYXNlIHVzZSB0aGUgbmV3IG5hbWUgaW5zdGVhZA=="), 488);
-            object temp413 = ListOn(Empty, new object[] { tuple411[1], tuple411[2] });
-            return new object[] { temp412, temp413 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple414 && tuple414[0] is "redefine_type" && tuple414[1] is object[] { Length: 2 } tuple415)
-        {
-            object temp416 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyBhbHJlYWR5IGRlZmluZWQ="), 208);
-            object temp417 = Pass_erl_lint.Run_gen_type_paren_1(tuple415[1]);
-            object temp418 = ListOn(Empty, new object[] { tuple415[0], temp417 });
-            return new object[] { temp416, temp418 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple419 && tuple419[0] is "type_syntax")
-        {
-            object temp420 = new BitString(Convert.FromBase64String("YmFkIH50dyB0eXBl"), 96);
-            object temp421 = new Link(tuple419[1], Empty);
-            return new object[] { temp420, temp421 };
-        }
-        if (arg0 is "old_abstract_code")
-        {
-            return new BitString(Convert.FromBase64String("YWJzdHJhY3QgY29kZSBnZW5lcmF0ZWQgYmVmb3JlIEVybGFuZy9PVFAgMTkuMCBhbmQKaGF2aW5nIHR5cGVkIHJlY29yZCBmaWVsZHMgY2Fubm90IGJlIGNvbXBpbGVk"), 768);
-        }
-        if (arg0 is object[] { Length: 2 } tuple422 && tuple422[0] is "redefine_spec" && tuple422[1] is object[] { Length: 3 } tuple423)
-        {
-            object temp424 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgfnR3On50dy9\u002BdyBhbHJlYWR5IGRlZmluZWQ="), 280);
-            object temp425 = ListOn(Empty, new object[] { tuple423[0], tuple423[1], tuple423[2] });
-            return new object[] { temp424, temp425 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple426 && tuple426[0] is "redefine_spec" && tuple426[1] is object[] { Length: 2 } tuple427)
-        {
-            object temp428 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
-            object temp429 = ListOn(Empty, new object[] { tuple427[0], tuple427[1] });
-            return new object[] { temp428, temp429 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple430 && tuple430[0] is "redefine_callback" && tuple430[1] is object[] { Length: 2 } tuple431)
-        {
-            object temp432 = new BitString(Convert.FromBase64String("Y2FsbGJhY2sgfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
-            object temp433 = ListOn(Empty, new object[] { tuple431[0], tuple431[1] });
-            return new object[] { temp432, temp433 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple434 && tuple434[0] is "bad_callback" && tuple434[1] is object[] { Length: 3 } tuple435)
-        {
-            object temp436 = new BitString(Convert.FromBase64String("ZXhwbGljaXQgbW9kdWxlIG5vdCBhbGxvd2VkIGZvciBjYWxsYmFjayB\u002BdHc6fnR3L353"), 408);
-            object temp437 = ListOn(Empty, new object[] { tuple435[0], tuple435[1], tuple435[2] });
-            return new object[] { temp436, temp437 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple438 && tuple438[0] is "bad_module" && tuple438[1] is object[] { Length: 3 } tuple439)
-        {
-            object temp440 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgZnVuY3Rpb24gfnc6fnR3L353IGZyb20gb3RoZXIgbW9kdWxl"), 360);
-            object temp441 = ListOn(Empty, new object[] { tuple439[0], tuple439[1], tuple439[2] });
-            return new object[] { temp440, temp441 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple442 && tuple442[0] is "spec_fun_undefined" && tuple442[1] is object[] { Length: 2 } tuple443)
-        {
-            object temp444 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgdW5kZWZpbmVkIGZ1bmN0aW9uIH50dy9\u002Bdw=="), 272);
-            object temp445 = ListOn(Empty, new object[] { tuple443[0], tuple443[1] });
-            return new object[] { temp444, temp445 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple446 && tuple446[0] is "missing_spec" && tuple446[1] is object[] { Length: 2 } tuple447)
-        {
-            object temp448 = new BitString(Convert.FromBase64String("bWlzc2luZyBzcGVjaWZpY2F0aW9uIGZvciBmdW5jdGlvbiB\u002BdHcvfnc="), 328);
-            object temp449 = ListOn(Empty, new object[] { tuple447[0], tuple447[1] });
-            return new object[] { temp448, temp449 };
-        }
-        if (arg0 is "spec_wrong_arity")
-        {
-            return new BitString(Convert.FromBase64String("c3BlYyBoYXMgd3JvbmcgYXJpdHk="), 160);
-        }
-        if (arg0 is "callback_wrong_arity")
-        {
-            return new BitString(Convert.FromBase64String("Y2FsbGJhY2sgaGFzIHdyb25nIGFyaXR5"), 192);
-        }
-        if (arg0 is object[] { Length: 4 } tuple450 && tuple450[0] is "deprecated_builtin_type" && tuple450[1] is object[] { Length: 2 } tuple451)
-        {
-            object temp452 = tuple450[2];
-            object result453;
-            object merged_Mod_460;
-            object merged_NewName_461;
-            if (temp452 is object[] { Length: 2 } tuple454)
+            if (arg0 is "undefined_module")
             {
-                object temp455 = new BitString(Convert.FromBase64String("dXNlIH53On53L353"), 96);
-                object temp456 = ListOn(Empty, new object[] { tuple454[0], tuple454[1], tuple451[1] });
-                result453 = Pass_io_lib.Run_format_2(temp455, temp456);
-                merged_Mod_460 = tuple454[0];
-                merged_NewName_461 = tuple454[1];
+                return new BitString(Convert.FromBase64String("bm8gbW9kdWxlIGRlZmluaXRpb24="), 160);
             }
-            else if (temp452 is object[] { Length: 3 } tuple457)
+            if (arg0 is "redefine_module")
             {
-                object temp458 = new BitString(Convert.FromBase64String("dXNlIH53On53L353IG9yIHByZWZlcmFibHkgfnc6fncvfnc="), 280);
-                object temp459 = ListOn(Empty, new object[] { tuple457[0], tuple457[1], tuple451[1], tuple457[0], tuple457[1], tuple457[2] });
-                result453 = Pass_io_lib.Run_format_2(temp458, temp459);
-                merged_Mod_460 = tuple457[0];
-                merged_NewName_461 = tuple457[1];
+                return new BitString(Convert.FromBase64String("cmVkZWZpbmluZyBtb2R1bGU="), 136);
             }
-            else
+            if (arg0 is "pmod_unsupported")
             {
-                throw Failure("case_clause", temp452);
+                return new BitString(Convert.FromBase64String("cGFyYW1ldGVyaXplZCBtb2R1bGVzIGFyZSBubyBsb25nZXIgc3VwcG9ydGVk"), 360);
             }
-            object temp462 = result453;
-            _ = temp462;
-            object temp463 = new BitString(Convert.FromBase64String("dHlwZSB\u002Bdy9\u002BdyBpcyBkZXByZWNhdGVkIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IHVzZSB\u002Bcw=="), 464);
-            object temp464 = ListOn(Empty, new object[] { tuple451[0], tuple451[1], tuple450[3], temp462 });
-            return new object[] { temp463, temp464 };
-        }
-        if (arg0 is "deprecated_catch")
-        {
-            return new BitString(Convert.FromBase64String("J2NhdGNoIC4uLicgaXMgZGVwcmVjYXRlZDsgcGxlYXNlIHVzZSAndHJ5IC4uLiBjYXRjaCAuLi4gZW5kJyBpbnN0ZWFkLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX2RlcHJlY2F0ZWRfY2F0Y2gnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"), 1344);
-        }
-        if (arg0 is object[] { Length: 2 } tuple465 && tuple465[0] is "not_exported_opaque" && tuple465[1] is object[] { Length: 2 } tuple466)
-        {
-            object temp467 = new BitString(Convert.FromBase64String("b3BhcXVlIHR5cGUgfnR3fnMgaXMgbm90IGV4cG9ydGVk"), 264);
-            object temp468 = Pass_erl_lint.Run_gen_type_paren_1(tuple466[1]);
-            object temp469 = ListOn(Empty, new object[] { tuple466[0], temp468 });
-            return new object[] { temp467, temp469 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple470 && tuple470[0] is "bad_dialyzer_attribute")
-        {
-            object temp471 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGRpYWx5emVyIGF0dHJpYnV0ZTogfnR3"), 288);
-            object temp472 = new Link(tuple470[1], Empty);
-            return new object[] { temp471, temp472 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple473 && tuple473[0] is "bad_dialyzer_option")
-        {
-            object temp474 = new BitString(Convert.FromBase64String("dW5rbm93biBkaWFseXplciB3YXJuaW5nIG9wdGlvbjogfnR3"), 288);
-            object temp475 = new Link(tuple473[1], Empty);
-            return new object[] { temp474, temp475 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple476 && tuple476[0] is "format_error" && tuple476[1] is object[] { Length: 2 } tuple477)
-        {
-            return new object[] { tuple477[0], tuple477[1] };
-        }
-        throw NoClause("erl_lint", "format_error_1", new object[] { arg0 });
+            if (arg0 is "non_latin1_module_unsupported")
+            {
+                return new BitString(Convert.FromBase64String("bW9kdWxlIG5hbWVzIHdpdGggbm9uLWxhdGluMSBjaGFyYWN0ZXJzIGFyZSBub3Qgc3VwcG9ydGVk"), 456);
+            }
+            if (arg0 is "empty_module_name")
+            {
+                return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3Qgbm90IGJlIGVtcHR5"), 264);
+            }
+            if (arg0 is "bad_module_name")
+            {
+                return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3QgYmUgYW4gYXRvbQ=="), 248);
+            }
+            if (arg0 is "blank_module_name")
+            {
+                return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3QgY29udGFpbiBhdCBsZWFzdCBvbmUgdmlzaWJsZSBjaGFyYWN0ZXI="), 472);
+            }
+            if (arg0 is "ctrl_chars_in_module_name")
+            {
+                return new BitString(Convert.FromBase64String("dGhlIG1vZHVsZSBuYW1lIG11c3Qgbm90IGNvbnRhaW4gY29udHJvbCBjaGFyYWN0ZXJz"), 408);
+            }
+            if (arg0 is "invalid_call")
+            {
+                return new BitString(Convert.FromBase64String("aW52YWxpZCBmdW5jdGlvbiBjYWxs"), 168);
+            }
+            if (arg0 is "invalid_record")
+            {
+                return new BitString(Convert.FromBase64String("aW52YWxpZCByZWNvcmQgZXhwcmVzc2lvbg=="), 200);
+            }
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "future_feature")
+            {
+                object temp3 = new BitString(Convert.FromBase64String("YXRvbSAnfnAnIGlzIHJlc2VydmVkIGluIHRoZSBleHBlcmltZW50YWwgZmVhdHVyZSAnfnAn"), 432);
+                object temp4 = ListOn(Empty, new object[] { tuple2[2], tuple2[1] });
+
+                return new object[] { temp3, temp4 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "attribute")
+            {
+                object temp6 = new BitString(Convert.FromBase64String("YXR0cmlidXRlIH50dyBhZnRlciBmdW5jdGlvbiBkZWZpbml0aW9ucw=="), 320);
+                object temp7 = new Link(tuple5[1], Empty);
+
+                return new object[] { temp6, temp7 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple8 && tuple8[0] is "missing_qlc_hrl")
+            {
+                object temp9 = new BitString(Convert.FromBase64String("cWxjOnEvfncgY2FsbGVkLCBidXQgInFsYy5ocmwiIG5vdCBpbmNsdWRlZA=="), 344);
+                object temp10 = new Link(tuple8[1], Empty);
+
+                return new object[] { temp9, temp10 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple11 && tuple11[0] is "redefine_import" && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is object[] { Length: 2 } tuple13)
+            {
+                object temp14 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgaW1wb3J0ZWQgZnJvbSB\u002Bdw=="), 320);
+                object temp15 = ListOn(Empty, new object[] { tuple13[0], tuple13[1], tuple12[1] });
+
+                return new object[] { temp14, temp15 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple16 && tuple16[0] is "bad_inline" && tuple16[1] is object[] { Length: 2 } tuple17)
+            {
+                object temp18 = new BitString(Convert.FromBase64String("aW5saW5lZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVk"), 264);
+                object temp19 = ListOn(Empty, new object[] { tuple17[0], tuple17[1] });
+
+                return new object[] { temp18, temp19 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "bad_inline" && tuple20[1] is object[] { Length: 2 } tuple21)
+            {
+                object temp22 = new BitString(Convert.FromBase64String("aW5saW5lZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVkLCBkaWQgeW91IG1lYW4gfnM/"), 408);
+                object temp23 = Pass_erl_lint.Run_format_fa_1(tuple20[2]);
+                object temp24 = ListOn(Empty, new object[] { tuple21[0], tuple21[1], temp23 });
+
+                return new object[] { temp22, temp24 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple25 && tuple25[0] is "undefined_nif" && tuple25[1] is object[] { Length: 2 } tuple26)
+            {
+                object temp27 = new BitString(Convert.FromBase64String("bmlmIH50dy9\u002BdyB1bmRlZmluZWQ="), 160);
+                object temp28 = ListOn(Empty, new object[] { tuple26[0], tuple26[1] });
+
+                return new object[] { temp27, temp28 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple29 && tuple29[0] is "undefined_nif" && tuple29[1] is object[] { Length: 2 } tuple30)
+            {
+                object temp31 = new BitString(Convert.FromBase64String("bmlmIH50dy9\u002BdyB1bmRlZmluZWQsIGRpZCB5b3UgbWVhbiB\u002Bcz8="), 304);
+                object temp32 = Pass_erl_lint.Run_format_fa_1(tuple29[2]);
+                object temp33 = ListOn(Empty, new object[] { tuple30[0], tuple30[1], temp32 });
+
+                return new object[] { temp31, temp33 };
+            }
+            if (arg0 is "no_load_nif")
+            {
+                object temp34 = new BitString(Convert.FromBase64String("bmlmcyBkZWZpbmVkLCBidXQgbm8gY2FsbCB0byBlcmxhbmc6bG9hZF9uaWYvMg=="), 368);
+                object temp35 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp34, temp35 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple36 && tuple36[0] is "invalid_deprecated")
+            {
+                object temp37 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGRlcHJlY2F0ZWQgYXR0cmlidXRlIH50dw=="), 296);
+                object temp38 = new Link(tuple36[1], Empty);
+
+                return new object[] { temp37, temp38 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple39 && tuple39[0] is "bad_deprecated" && tuple39[1] is object[] { Length: 2 } tuple40)
+            {
+                object temp41 = new BitString(Convert.FromBase64String("ZGVwcmVjYXRlZCBmdW5jdGlvbiB\u002BdHcvfncgdW5kZWZpbmVkIG9yIG5vdCBleHBvcnRlZA=="), 416);
+                object temp42 = ListOn(Empty, new object[] { tuple40[0], tuple40[1] });
+
+                return new object[] { temp41, temp42 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple43 && tuple43[0] is "invalid_removed")
+            {
+                object temp44 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHJlbW92ZWQgYXR0cmlidXRlIH50dw=="), 272);
+                object temp45 = new Link(tuple43[1], Empty);
+
+                return new object[] { temp44, temp45 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple46 && tuple46[0] is "bad_removed" && tuple46[1] is object[] { Length: 2 } tuple47 && (Guard(() =>
+            {
+                return Binary("=:=", tuple47[0], "_");
+            }) || Guard(() =>
+            {
+                return Binary("=:=", tuple47[1], "_");
+            })))
+            {
+                object temp48 = new BitString(Convert.FromBase64String("YXQgbGVhc3Qgb25lIGZ1bmN0aW9uIG1hdGNoaW5nIH50dy9\u002BdyBpcyBzdGlsbCBleHBvcnRlZA=="), 440);
+                object temp49 = ListOn(Empty, new object[] { tuple47[0], tuple47[1] });
+
+                return new object[] { temp48, temp49 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple50 && tuple50[0] is "bad_removed" && tuple50[1] is object[] { Length: 2 } tuple51)
+            {
+                object temp52 = new BitString(Convert.FromBase64String("cmVtb3ZlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgc3RpbGwgZXhwb3J0ZWQ="), 328);
+                object temp53 = ListOn(Empty, new object[] { tuple51[0], tuple51[1] });
+
+                return new object[] { temp52, temp53 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple54 && tuple54[0] is "invalid_unsafe")
+            {
+                object temp55 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIHVuc2FmZSBhdHRyaWJ1dGUgfnR3"), 264);
+                object temp56 = new Link(tuple54[1], Empty);
+
+                return new object[] { temp55, temp56 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple57 && tuple57[0] is "bad_unsafe" && tuple57[1] is object[] { Length: 2 } tuple58)
+            {
+                object temp59 = new BitString(Convert.FromBase64String("dW5zYWZlIGZ1bmN0aW9uIH50dy9\u002BdyB1bmRlZmluZWQgb3Igbm90IGV4cG9ydGVk"), 384);
+                object temp60 = ListOn(Empty, new object[] { tuple58[0], tuple58[1] });
+
+                return new object[] { temp59, temp60 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple61 && tuple61[0] is "invalid_fa_attribute")
+            {
+                object temp62 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGF0dHJpYnV0ZSB\u002BdHc="), 208);
+                object temp63 = new Link(tuple61[1], Empty);
+
+                return new object[] { temp62, temp63 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple64 && tuple64[0] is "bad_nowarn_unused_function" && tuple64[1] is object[] { Length: 2 } tuple65)
+            {
+                object temp66 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
+                object temp67 = ListOn(Empty, new object[] { tuple65[0], tuple65[1] });
+
+                return new object[] { temp66, temp67 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple68 && tuple68[0] is "bad_nowarn_unused_function" && tuple68[1] is object[] { Length: 2 } tuple69)
+            {
+                object temp70 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
+                object temp71 = Pass_erl_lint.Run_format_fa_1(tuple68[2]);
+                object temp72 = ListOn(Empty, new object[] { tuple69[0], tuple69[1], temp71 });
+
+                return new object[] { temp70, temp72 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple73 && tuple73[0] is "bad_nowarn_bif_clash" && tuple73[1] is object[] { Length: 2 } tuple74)
+            {
+                object temp75 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
+                object temp76 = ListOn(Empty, new object[] { tuple74[0], tuple74[1] });
+
+                return new object[] { temp75, temp76 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple77 && tuple77[0] is "bad_nowarn_bif_clash" && tuple77[1] is object[] { Length: 2 } tuple78)
+            {
+                object temp79 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
+                object temp80 = Pass_erl_lint.Run_format_fa_1(tuple77[2]);
+                object temp81 = ListOn(Empty, new object[] { tuple78[0], tuple78[1], temp80 });
+
+                return new object[] { temp79, temp81 };
+            }
+            if (arg0 is "disallowed_nowarn_bif_clash")
+            {
+                return new BitString(
+                    Convert.FromBase64String("Y29tcGlsZSBkaXJlY3RpdmUgbm93YXJuX2JpZl9jbGFzaCBpcyBubyBsb25nZXIgYWxsb3dlZCAtLQp1c2UgZXhwbGljaXQgbW9kdWxlIG5hbWVzIG9yIC1jb21waWxlKHtub19hdXRvX2ltcG9ydCwgW0YvQV19KQ=="),
+                    968
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple82 && tuple82[0] is "bad_on_load")
+            {
+                object temp83 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIG9uX2xvYWQgYXR0cmlidXRlOiB\u002BdHc="), 280);
+                object temp84 = new Link(tuple82[1], Empty);
+
+                return new object[] { temp83, temp84 };
+            }
+            if (arg0 is "multiple_on_loads")
+            {
+                return new BitString(Convert.FromBase64String("bW9yZSB0aGFuIG9uZSBvbl9sb2FkIGF0dHJpYnV0ZQ=="), 248);
+            }
+            if (arg0 is object[] { Length: 2 } tuple85 && tuple85[0] is "bad_on_load_arity" && tuple85[1] is object[] { Length: 2 } tuple86)
+            {
+                object temp87 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGhhcyB3cm9uZyBhcml0eSAobXVzdCBiZSAwKQ=="), 344);
+                object temp88 = ListOn(Empty, new object[] { tuple86[0], tuple86[1] });
+
+                return new object[] { temp87, temp88 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple89 && tuple89[1] is "duplicate_doc_attribute")
+            {
+                object temp90 = new BitString(
+                    Convert.FromBase64String("cmVkZWZpbmluZyBkb2N1bWVudGF0aW9uIGF0dHJpYnV0ZSAofnApIHByZXZpb3VzbHkgc2V0IGF0IGxpbmUgfnA="),
+                    520
+                );
+                object temp91 = ListOn(Empty, new object[] { tuple89[0], tuple89[2] });
+
+                return new object[] { temp90, temp91 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple92 && tuple92[0] is "undefined_on_load" && tuple92[1] is object[] { Length: 2 } tuple93)
+            {
+                object temp94 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
+                object temp95 = ListOn(Empty, new object[] { tuple93[0], tuple93[1] });
+
+                return new object[] { temp94, temp95 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple96 && tuple96[0] is "undefined_on_load" && tuple96[1] is object[] { Length: 2 } tuple97)
+            {
+                object temp98 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH50cy9\u002Bdz8="), 376);
+                object temp99 = ListOn(Empty, new object[] { tuple97[0], tuple97[1], tuple96[2], tuple97[1] });
+
+                return new object[] { temp98, temp99 };
+            }
+            if (arg0 is "nif_inline")
+            {
+                return new BitString(
+                    Convert.FromBase64String("aW5saW5pbmcgaXMgZW5hYmxlZCAtIGxvY2FsIGNhbGxzIHRvIE5JRnMgbWF5IGNhbGwgdGhlaXIgRXJsYW5nIGltcGxlbWVudGF0aW9uIGluc3RlYWQ="),
+                    688
+                );
+            }
+            if (arg0 is "bad_export_record")
+            {
+                return new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIC1leHBvcnRfcmVjb3JkKCk7IGV4cGVjdGVkIGEgbGlzdCBvZiByZWNvcmQgbmFtZXM="), 496);
+            }
+            if (arg0 is "export_all")
+            {
+                return new BitString(Convert.FromBase64String("ZXhwb3J0X2FsbCBmbGFnIGVuYWJsZWQgLSBhbGwgZnVuY3Rpb25zIHdpbGwgYmUgZXhwb3J0ZWQ="), 448);
+            }
+            if (arg0 is object[] { Length: 2 } tuple100 && tuple100[0] is "duplicated_export" && tuple100[1] is object[] { Length: 2 } tuple101)
+            {
+                object temp102 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgZXhwb3J0ZWQ="), 256);
+                object temp103 = ListOn(Empty, new object[] { tuple101[0], tuple101[1] });
+
+                return new object[] { temp102, temp103 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple104 && tuple104[0] is "unused_import" && tuple104[1] is object[] { Length: 2 } tuple105 && tuple105[0] is object[] { Length: 2 } tuple106)
+            {
+                object temp107 = new BitString(Convert.FromBase64String("aW1wb3J0IH53On50dy9\u002BdyBpcyB1bnVzZWQ="), 208);
+                object temp108 = ListOn(Empty, new object[] { tuple105[1], tuple106[0], tuple106[1] });
+
+                return new object[] { temp107, temp108 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple109 && tuple109[0] is "undefined_function" && tuple109[1] is object[] { Length: 2 } tuple110)
+            {
+                object temp111 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZA=="), 200);
+                object temp112 = ListOn(Empty, new object[] { tuple110[0], tuple110[1] });
+
+                return new object[] { temp111, temp112 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple113 && tuple113[0] is "undefined_function" && tuple113[1] is object[] { Length: 2 } tuple114)
+            {
+                object temp115 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IHVuZGVmaW5lZCwgZGlkIHlvdSBtZWFuIH5zPw=="), 344);
+                object temp116 = Pass_erl_lint.Run_format_fa_1(tuple113[2]);
+                object temp117 = ListOn(Empty, new object[] { tuple114[0], tuple114[1], temp116 });
+
+                return new object[] { temp115, temp117 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple118 && tuple118[0] is "redefine_function" && tuple118[1] is object[] { Length: 2 } tuple119)
+            {
+                object temp120 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
+                object temp121 = ListOn(Empty, new object[] { tuple119[0], tuple119[1] });
+
+                return new object[] { temp120, temp121 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple122 && tuple122[0] is "define_import" && tuple122[1] is object[] { Length: 2 } tuple123)
+            {
+                object temp124 = new BitString(Convert.FromBase64String("ZGVmaW5pbmcgaW1wb3J0ZWQgZnVuY3Rpb24gfnR3L353"), 264);
+                object temp125 = ListOn(Empty, new object[] { tuple123[0], tuple123[1] });
+
+                return new object[] { temp124, temp125 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple126 && tuple126[0] is "fun_import" && tuple126[1] is object[] { Length: 2 } tuple127)
+            {
+                object temp128 = new BitString(Convert.FromBase64String("Y3JlYXRpbmcgYSBmdW4gZnJvbSBpbXBvcnRlZCBuYW1lIH50dy9\u002BdyBpcyBub3QgYWxsb3dlZA=="), 440);
+                object temp129 = ListOn(Empty, new object[] { tuple127[0], tuple127[1] });
+
+                return new object[] { temp128, temp129 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple130 && tuple130[0] is "unused_function" && tuple130[1] is object[] { Length: 2 } tuple131)
+            {
+                object temp132 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnR3L353IGlzIHVudXNlZA=="), 200);
+                object temp133 = ListOn(Empty, new object[] { tuple131[0], tuple131[1] });
+
+                return new object[] { temp132, temp133 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple134 && tuple134[0] is "unexported_function")
+            {
+                object temp135 = new BitString(Convert.FromBase64String("ZnVuY3Rpb24gfnRzIGlzIG5vdCBleHBvcnRlZA=="), 224);
+                object temp136 = Pass_erl_lint.Run_format_mfa_1(tuple134[1]);
+                object temp137 = new Link(temp136, Empty);
+
+                return new object[] { temp135, temp137 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple138 && tuple138[0] is "call_to_redefined_bif" && tuple138[1] is object[] { Length: 2 } tuple139)
+            {
+                object temp140 = new BitString(
+                    Convert.FromBase64String("YW1iaWd1b3VzIGNhbGwgb2Ygb3ZlcnJpZGRlbiBhdXRvLWltcG9ydGVkIEJJRiB\u002Bdy9\u002BdyAtLQp1c2UgZXJsYW5nOn53L353IG9yICItY29tcGlsZSh7bm9fYXV0b19pbXBvcnQsW353L353XX0pLiIgdG8gcmVzb2x2ZSBuYW1lIGNsYXNo"),
+                    1080
+                );
+                object temp141 = ListOn(Empty, new object[] { tuple139[0], tuple139[1], tuple139[0], tuple139[1], tuple139[0], tuple139[1] });
+
+                return new object[] { temp140, temp141 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple142 && tuple142[0] is "redefine_bif_import" && tuple142[1] is object[] { Length: 2 } tuple143)
+            {
+                object temp144 = new BitString(
+                    Convert.FromBase64String("aW1wb3J0IGRpcmVjdGl2ZSBvdmVycmlkZXMgYXV0by1pbXBvcnRlZCBCSUYgfncvfncgLS0KdXNlICItY29tcGlsZSh7bm9fYXV0b19pbXBvcnQsW353L353XX0pLiIgdG8gcmVzb2x2ZSBuYW1lIGNsYXNo"),
+                    936
+                );
+                object temp145 = ListOn(Empty, new object[] { tuple143[0], tuple143[1], tuple143[0], tuple143[1] });
+
+                return new object[] { temp144, temp145 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple146 && tuple146[0] is "obsolete_bool_op")
+            {
+                object temp147 = new BitString(
+                    Convert.FromBase64String("b3BlcmF0b3IsIHdoaWNoIGFsd2F5cyBldmFsdWF0ZXMgYm90aCBzaWRlcywgY291bGQgYmUKcmVtb3ZlZCBpbiBhIGZ1dHVyZSB2ZXJzaW9uIG9mIEVybGFuZy9PVFAuCk5vdGUgdGhhdCB0aGUgJ2FuZCcgYW5kICdvcicgb3BlcmF0b3JzIGhhdmUgdW5leHBlY3RlZCBwcmVjZWRlbmNlLCBzbwp0aGF0IGUuZy4gYFggPiAzIG9yIGlzX3R1cGxlKFgpYCBwYXJzZXMgYXMgYFggPiAoMyBvciBpc190dXBsZShYKSlgLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX29ic29sZXRlX2Jvb2xfb3AnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"),
+                    2664
+                );
+                object temp148 = Binary("\u002B\u002B", Text(" "), temp147);
+                object temp149 = Binary("\u002B\u002B", tuple146[1], temp148);
+                object temp150 = Binary("\u002B\u002B", Text(" instead.\nThe "), temp149);
+                object temp151 = Binary("\u002B\u002B", tuple146[2], temp150);
+                object temp152 = Binary("\u002B\u002B", Text("use the short circuiting "), temp151);
+                _ = temp152;
+                object temp153 = new object[] { "deprecated", tuple146[1], temp152 };
+                next0 = temp153;
+                continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple154 && tuple154[0] is "deprecated" && Guard(() =>
+            {
+                return Builtin("erlang", "is_tuple", new object[] { tuple154[1] });
+            }))
+            {
+                object temp155 = Pass_erl_lint.Run_format_mfa_1(tuple154[1]);
+                object temp156 = new object[] { "deprecated", temp155, tuple154[2], tuple154[3] };
+                next0 = temp156;
+                continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple157 && tuple157[0] is "deprecated")
+            {
+                object temp158 = new BitString(Convert.FromBase64String("fnMgaXMgZGVwcmVjYXRlZCBhbmQgd2lsbCBiZSByZW1vdmVkIGluIH5zOyB\u002Bcw=="), 368);
+                object temp159 = Pass_erl_lint.Run_format_obsolete_1(tuple157[2]);
+                object temp160 = ListOn(Empty, new object[] { tuple157[1], tuple157[3], temp159 });
+
+                return new object[] { temp158, temp160 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple161 && tuple161[0] is "deprecated" && Guard(() =>
+            {
+                return Builtin("erlang", "is_tuple", new object[] { tuple161[1] });
+            }))
+            {
+                object temp162 = Pass_erl_lint.Run_format_mfa_1(tuple161[1]);
+                object temp163 = new object[] { "deprecated", temp162, tuple161[2] };
+                next0 = temp163;
+                continue;
+            }
+            if (arg0 is object[] { Length: 3 } tuple164 && tuple164[0] is "deprecated")
+            {
+                object temp165 = new BitString(Convert.FromBase64String("fnMgaXMgZGVwcmVjYXRlZDsgfnM="), 160);
+                object temp166 = Pass_erl_lint.Run_format_obsolete_1(tuple164[2]);
+                object temp167 = ListOn(Empty, new object[] { tuple164[1], temp166 });
+
+                return new object[] { temp165, temp167 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple168 && tuple168[0] is "unsafe")
+            {
+                object temp169 = new BitString(Convert.FromBase64String("fnMgaXMgdW5zYWZlIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IH5z"), 336);
+                object temp170 = Pass_erl_lint.Run_format_mfa_1(tuple168[1]);
+                object temp171 = Pass_erl_lint.Run_format_obsolete_1(tuple168[2]);
+                object temp172 = ListOn(Empty, new object[] { temp170, tuple168[3], temp171 });
+
+                return new object[] { temp169, temp172 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple173 && tuple173[0] is "unsafe")
+            {
+                object temp174 = new BitString(Convert.FromBase64String("fnMgaXMgdW5zYWZlOyB\u002Bcw=="), 128);
+                object temp175 = Pass_erl_lint.Run_format_mfa_1(tuple173[1]);
+                object temp176 = Pass_erl_lint.Run_format_obsolete_1(tuple173[2]);
+                object temp177 = ListOn(Empty, new object[] { temp175, temp176 });
+
+                return new object[] { temp174, temp177 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple178 && tuple178[0] is "deprecated_type" && tuple178[1] is object[] { Length: 3 } tuple179)
+            {
+                object temp180 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnA6fnB\u002BcyBpcyBkZXByZWNhdGVkIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IH5z"), 480);
+                object temp181 = Pass_erl_lint.Run_gen_type_paren_1(tuple179[2]);
+                object temp182 = Pass_erl_lint.Run_format_obsolete_1(tuple178[2]);
+                object temp183 = ListOn(Empty, new object[] { tuple179[0], tuple179[1], temp181, tuple178[3], temp182 });
+
+                return new object[] { temp180, temp183 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple184 && tuple184[0] is "deprecated_type" && tuple184[1] is object[] { Length: 3 } tuple185)
+            {
+                object temp186 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnA6fnB\u002BcyBpcyBkZXByZWNhdGVkOyB\u002Bcw=="), 272);
+                object temp187 = Pass_erl_lint.Run_gen_type_paren_1(tuple185[2]);
+                object temp188 = Pass_erl_lint.Run_format_obsolete_1(tuple184[2]);
+                object temp189 = ListOn(Empty, new object[] { tuple185[0], tuple185[1], temp187, temp188 });
+
+                return new object[] { temp186, temp189 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple190 && tuple190[0] is "deprecated_callback" && tuple190[1] is object[] { Length: 3 } tuple191)
+            {
+                object temp192 = new BitString(
+                    Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5wOn5wfnMgaXMgZGVwcmVjYXRlZCBhbmQgd2lsbCBiZSByZW1vdmVkIGluIH5zOyB\u002Bcw=="),
+                    512
+                );
+                object temp193 = Pass_erl_lint.Run_gen_type_paren_1(tuple191[2]);
+                object temp194 = Pass_erl_lint.Run_format_obsolete_1(tuple190[2]);
+                object temp195 = ListOn(Empty, new object[] { tuple191[0], tuple191[1], temp193, tuple190[3], temp194 });
+
+                return new object[] { temp192, temp195 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple196 && tuple196[0] is "deprecated_callback" && tuple196[1] is object[] { Length: 3 } tuple197)
+            {
+                object temp198 = new BitString(Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5wOn5wfnMgaXMgZGVwcmVjYXRlZDsgfnM="), 304);
+                object temp199 = Pass_erl_lint.Run_gen_type_paren_1(tuple197[2]);
+                object temp200 = Pass_erl_lint.Run_format_obsolete_1(tuple196[2]);
+                object temp201 = ListOn(Empty, new object[] { tuple197[0], tuple197[1], temp199, temp200 });
+
+                return new object[] { temp198, temp201 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple202 && tuple202[0] is "removed")
+            {
+                object temp203 = new BitString(Convert.FromBase64String("Y2FsbCB0byB\u002BcyB3aWxsIGZhaWwsIHNpbmNlIGl0IHdhcyByZW1vdmVkIGluIH5zOyB1c2UgfnM="), 448);
+                object temp204 = Pass_erl_lint.Run_format_mfa_1(tuple202[1]);
+                object temp205 = Pass_erl_lint.Run_format_mfa_1(tuple202[2]);
+                object temp206 = ListOn(Empty, new object[] { temp204, tuple202[3], temp205 });
+
+                return new object[] { temp203, temp206 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple207 && tuple207[0] is "removed")
+            {
+                object temp208 = new BitString(Convert.FromBase64String("fnMgaXMgcmVtb3ZlZDsgfnM="), 136);
+                object temp209 = Pass_erl_lint.Run_format_mfa_1(tuple207[1]);
+                object temp210 = Pass_erl_lint.Run_format_obsolete_1(tuple207[2]);
+                object temp211 = ListOn(Empty, new object[] { temp209, temp210 });
+
+                return new object[] { temp208, temp211 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple212 && tuple212[0] is "removed_type")
+            {
+                object temp213 = new BitString(Convert.FromBase64String("dGhlIHR5cGUgfnMgaXMgcmVtb3ZlZDsgfnM="), 208);
+                object temp214 = Pass_erl_lint.Run_format_mna_1(tuple212[1]);
+                object temp215 = Pass_erl_lint.Run_format_obsolete_1(tuple212[2]);
+                object temp216 = ListOn(Empty, new object[] { temp214, temp215 });
+
+                return new object[] { temp213, temp216 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple217 && tuple217[0] is "removed_callback")
+            {
+                object temp218 = new BitString(Convert.FromBase64String("dGhlIGNhbGxiYWNrIH5zIGlzIHJlbW92ZWQ7IH5z"), 240);
+                object temp219 = Pass_erl_lint.Run_format_mna_1(tuple217[1]);
+                object temp220 = Pass_erl_lint.Run_format_obsolete_1(tuple217[2]);
+                object temp221 = ListOn(Empty, new object[] { temp219, temp220 });
+
+                return new object[] { temp218, temp221 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple222 && tuple222[0] is "obsolete_guard" && tuple222[1] is object[] { Length: 2 } tuple223)
+            {
+                object temp224 = new BitString(
+                    Convert.FromBase64String("fnAvfnAgYXMgYSB0eXBlIHRlc3QgaXMgb2Jzb2xldGUgYW5kIHdpbGwgYmUKcmVtb3ZlZCBpbiBPVFAgMzA7IHVzZSBpc19\u002BcC9\u002BcCBpbnN0ZWFkLg=="),
+                    680
+                );
+                object temp225 = ListOn(Empty, new object[] { tuple223[0], tuple223[1], tuple223[0], tuple223[1] });
+
+                return new object[] { temp224, temp225 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple226 && tuple226[0] is "obsolete_guard_overridden")
+            {
+                object temp227 = new BitString(
+                    Convert.FromBase64String("b2Jzb2xldGUgfnMvMSAobWVhbmluZyBpc19\u002Bcy8xKSBpcyBpbGxlZ2FsIHdoZW4gdGhlcmUgaXMgYQpsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiBuYW1lZCBpc19\u002BcC8x"),
+                    768
+                );
+                object temp228 = ListOn(Empty, new object[] { tuple226[1], tuple226[1], tuple226[1] });
+
+                return new object[] { temp227, temp228 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple229 && tuple229[0] is "too_many_arguments")
+            {
+                object temp230 = new BitString(Convert.FromBase64String("dG9vIG1hbnkgYXJndW1lbnRzICh\u002BdykgLS0gbWF4aW11bSBhbGxvd2VkIGlzIH53"), 384);
+                object temp231 = ListOn(Empty, new object[] { tuple229[1], 255L });
+
+                return new object[] { temp230, temp231 };
+            }
+            if (arg0 is "update_literal")
+            {
+                return new BitString(Convert.FromBase64String("ZXhwcmVzc2lvbiB1cGRhdGVzIGEgbGl0ZXJhbA=="), 224);
+            }
+            if (arg0 is "illegal_zip_generator")
+            {
+                return new BitString(Convert.FromBase64String("b25seSBnZW5lcmF0b3JzIGFyZSBhbGxvd2VkIGluIGEgemlwIGdlbmVyYXRvci4="), 376);
+            }
+            if (arg0 is "compr_assign")
+            {
+                return new BitString(
+                    Convert.FromBase64String("bWF0Y2hlcyB1c2luZyAnPScgYXJlIG5vdCBhbGxvd2VkIGluIGNvbXByZWhlbnNpb24gcXVhbGlmaWVycwp1bmxlc3MgdGhlIGV4cGVyaW1lbnRhbCAnY29tcHJfYXNzaWduJyBsYW5ndWFnZSBmZWF0dXJlIGlzIGVuYWJsZWQuCldpdGggJ2NvbXByX2Fzc2lnbicgZW5hYmxlZCwgYSBtYXRjaCAnUCA9IEUnIHdpbGwgYmVoYXZlIGFzIGEKc3RyaWN0IGdlbmVyYXRvciAnUCA8Oi0gW0VdJy4i"),
+                    1776
+                );
+            }
+            if (arg0 is "illegal_map_exact_in_comprehension")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBtYXAgYXNzb2NpYXRpb24sIGRpZCB5b3UgbWVhbiB0byB1c2UgYD0\u002BYD8="), 400);
+            }
+            if (arg0 is "illegal_map_assoc_in_pattern")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBwYXR0ZXJuLCBkaWQgeW91IG1lYW4gdG8gdXNlIGA6PWA/"), 336);
+            }
+            if (arg0 is "illegal_pattern")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBwYXR0ZXJu"), 120);
+            }
+            if (arg0 is "illegal_expr")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBleHByZXNzaW9u"), 144);
+            }
+            if (arg0 is object[] { Length: 2 } tuple232 && tuple232[0] is "illegal_guard_local_call" && tuple232[1] is object[] { Length: 2 } tuple233)
+            {
+                object temp234 = new BitString(Convert.FromBase64String("Y2FsbCB0byBsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgaWxsZWdhbCBpbiBndWFyZA=="), 464);
+                object temp235 = ListOn(Empty, new object[] { tuple233[0], tuple233[1] });
+
+                return new object[] { temp234, temp235 };
+            }
+            if (arg0 is "illegal_guard_expr")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBndWFyZCBleHByZXNzaW9u"), 192);
+            }
+            if (arg0 is "match_float_zero")
+            {
+                return new BitString(
+                    Convert.FromBase64String("bWF0Y2hpbmcgb24gdGhlIGZsb2F0IDAuMCB3aWxsIG5vIGxvbmdlciBhbHNvIG1hdGNoIC0wLjAgaW4gT1RQIDI3LgpJZiB5b3Ugc3BlY2lmaWNhbGx5IGludGVuZCB0byBtYXRjaCAwLjAgYWxvbmUsIHdyaXRlICswLjAgaW5zdGVhZC4="),
+                    1072
+                );
+            }
+            if (arg0 is "illegal_map_construction")
+            {
+                return new BitString(
+                    Convert.FromBase64String("b25seSBhc3NvY2lhdGlvbiBvcGVyYXRvcnMgJz0\u002BJyBhcmUgYWxsb3dlZCBpbiBtYXAgY29uc3RydWN0aW9u"),
+                    504
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple236 && tuple236[0] is "undefined_record")
+            {
+                object temp237 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyB1bmRlZmluZWQ="), 160);
+                object temp238 = new Link(tuple236[1], Empty);
+
+                return new object[] { temp237, temp238 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple239 && tuple239[0] is "undefined_record")
+            {
+                object temp240 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyB1bmRlZmluZWQsIGRpZCB5b3UgbWVhbiB\u002BdHM/"), 312);
+                object temp241 = ListOn(Empty, new object[] { tuple239[1], tuple239[2] });
+
+                return new object[] { temp240, temp241 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple242 && tuple242[0] is "redefine_record")
+            {
+                object temp243 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBhbHJlYWR5IGRlZmluZWQ="), 208);
+                object temp244 = new Link(tuple242[1], Empty);
+
+                return new object[] { temp243, temp244 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple245 && tuple245[0] is "redefine_field")
+            {
+                object temp246 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGFscmVhZHkgZGVmaW5lZCBpbiByZWNvcmQgfnRz"), 312);
+                object temp247 = Pass_erl_lint.Run_format_record_name_1(tuple245[1]);
+                object temp248 = ListOn(Empty, new object[] { tuple245[2], temp247 });
+
+                return new object[] { temp246, temp248 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple249 && tuple249[0] is "redefine_imported_record" && tuple249[1] is object[] { Length: 2 } tuple250)
+            {
+                object temp251 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBhbHJlYWR5IGltcG9ydGVkIGZyb20gfnc="), 280);
+                object temp252 = ListOn(Empty, new object[] { tuple250[1], tuple250[0] });
+
+                return new object[] { temp251, temp252 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple253 && tuple253[0] is "redefine_local_record")
+            {
+                object temp254 = new BitString(Convert.FromBase64String("cmVjb3JkIH50cyBpcyBhbHJlYWR5IGRlZmluZWQgbG9jYWxseQ=="), 296);
+                object temp255 = Pass_erl_lint.Run_format_record_name_1(tuple253[1]);
+                object temp256 = new Link(temp255, Empty);
+
+                return new object[] { temp254, temp256 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple257 && tuple257[0] is "undefined_native_record")
+            {
+                object temp258 = new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZCB\u002BdHcgdW5kZWZpbmVk"), 216);
+                object temp259 = new Link(tuple257[1], Empty);
+
+                return new object[] { temp258, temp259 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple260 && tuple260[0] is "novalue")
+            {
+                object temp261 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGlzIG5vdCBpbml0aWFsaXplZCBpbiBuYXRpdmUgcmVjb3JkIH50cw=="), 392);
+                object temp262 = Pass_erl_lint.Run_format_record_name_1(tuple260[1]);
+                object temp263 = ListOn(Empty, new object[] { tuple260[2], temp262 });
+
+                return new object[] { temp261, temp263 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple264 && tuple264[0] is "illegal_native_record_default")
+            {
+                object temp265 = new BitString(Convert.FromBase64String("aWxsZWdhbCBkZWZhdWx0IHZhbHVlIGZvciBmaWVsZCB\u002BdHcgaW4gbmF0aXZlIHJlY29yZCB\u002BdHc="), 448);
+                object temp266 = ListOn(Empty, new object[] { tuple264[2], tuple264[1] });
+
+                return new object[] { temp265, temp266 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple267 && tuple267[0] is "native_record_illegal_record_index")
+            {
+                object temp268 = new BitString(Convert.FromBase64String("c3ludGF4ICN\u002BdHcufnR3IGlzIG9ubHkgc3VwcG9ydGVkIGZvciB0dXBsZSByZWNvcmRz"), 408);
+                object temp269 = ListOn(Empty, new object[] { tuple267[1], tuple267[2] });
+
+                return new object[] { temp268, temp269 };
+            }
+            if (arg0 is "native_record_in_guard")
+            {
+                return new BitString(
+                    Convert.FromBase64String("Y3JlYXRpbmcgYSByZWNvcmQgaW4gYSBndWFyZCBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="),
+                    512
+                );
+            }
+            if (arg0 is "native_record_illegal_multi_field_init")
+            {
+                return new BitString(
+                    Convert.FromBase64String("bXVsdGktZmllbGQgaW5pdGlhbGl6YXRpb24gKGFzc2lnbmluZyB0byBfKSBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="),
+                    632
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple270 && tuple270[0] is "native_record_already_exported")
+            {
+                object temp271 = new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZCB\u002BdHcgYWxyZWFkeSBleHBvcnRlZA=="), 272);
+                object temp272 = new Link(tuple270[1], Empty);
+
+                return new object[] { temp271, temp272 };
+            }
+            if (arg0 is "native_record_field_types")
+            {
+                return new BitString(Convert.FromBase64String("bmF0aXZlIHJlY29yZHMgZG8gbm90IGFsbG93IHNwZWNpYWwgZmllbGQgdHlwZXM="), 376);
+            }
+            if (arg0 is "tuple_record_export")
+            {
+                return new BitString(Convert.FromBase64String("dHVwbGUgcmVjb3JkcyBjYW5ub3QgYmUgZXhwb3J0ZWQ7IG9ubHkgbmF0aXZlIHJlY29yZHMgY2Fu"), 456);
+            }
+            if (arg0 is "bad_multi_field_init")
+            {
+                object temp273 = new BitString(Convert.FromBase64String("J18nIGluaXRpYWxpemVzIG5vIG9taXR0ZWQgZmllbGRz"), 264);
+                object temp274 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp273, temp274 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple275 && tuple275[0] is "undefined_field")
+            {
+                object temp276 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IHVuZGVmaW5lZCBpbiByZWNvcmQgfnRz"), 264);
+                object temp277 = Pass_erl_lint.Run_format_record_name_1(tuple275[1]);
+                object temp278 = ListOn(Empty, new object[] { tuple275[2], temp277 });
+
+                return new object[] { temp276, temp278 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple279 && tuple279[0] is "undefined_field")
+            {
+                object temp280 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IHVuZGVmaW5lZCBpbiByZWNvcmQgfnR3LCBkaWQgeW91IG1lYW4gfnRzPw=="), 416);
+                object temp281 = Pass_erl_lint.Run_format_record_name_1(tuple279[1]);
+                object temp282 = ListOn(Empty, new object[] { tuple279[2], temp281, tuple279[3] });
+
+                return new object[] { temp280, temp282 };
+            }
+            if (arg0 is "native_record_illegal_record_info")
+            {
+                return new BitString(Convert.FromBase64String("cmVjb3JkX2luZm8vMiBpcyBvbmx5IHN1cHBvcnRlZCBmb3IgdHVwbGUgcmVjb3Jkcw=="), 392);
+            }
+            if (arg0 is "illegal_record_info")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCByZWNvcmQgaW5mbw=="), 152);
+            }
+            if (arg0 is object[] { Length: 3 } tuple283 && tuple283[0] is "field_name_is_variable")
+            {
+                object temp284 = new BitString(Convert.FromBase64String("ZmllbGQgfnR3IGlzIG5vdCBhbiBhdG9tIG9yIF8gaW4gcmVjb3JkIH50dw=="), 344);
+                object temp285 = ListOn(Empty, new object[] { tuple283[2], tuple283[1] });
+
+                return new object[] { temp284, temp285 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple286 && tuple286[0] is "wildcard_in_update")
+            {
+                object temp287 = new BitString(Convert.FromBase64String("bWVhbmluZ2xlc3MgdXNlIG9mIF8gaW4gdXBkYXRlIG9mIHJlY29yZCB\u002BdHc="), 352);
+                object temp288 = new Link(tuple286[1], Empty);
+
+                return new object[] { temp287, temp288 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple289 && tuple289[0] is "unused_record")
+            {
+                object temp290 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBpcyB1bnVzZWQ="), 160);
+                object temp291 = new Link(tuple289[1], Empty);
+
+                return new object[] { temp290, temp291 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple292 && tuple292[0] is "untyped_record")
+            {
+                object temp293 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBoYXMgZmllbGQocykgd2l0aG91dCB0eXBlIGluZm9ybWF0aW9u"), 384);
+                object temp294 = new Link(tuple292[1], Empty);
+
+                return new object[] { temp293, temp294 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple295 && tuple295[0] is "native_record_header")
+            {
+                object temp296 = new BitString(Convert.FromBase64String("cmVjb3JkIH50dyBpcyBkZWZpbmVkIGluIGEgaGVhZGVyIGZpbGU="), 304);
+                object temp297 = new Link(tuple295[1], Empty);
+
+                return new object[] { temp296, temp297 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple298 && tuple298[0] is "unbound_var")
+            {
+                object temp299 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW5ib3VuZA=="), 176);
+                object temp300 = new Link(tuple298[1], Empty);
+
+                return new object[] { temp299, temp300 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple301 && tuple301[0] is "unbound_var")
+            {
+                object temp302 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW5ib3VuZCwgZGlkIHlvdSBtZWFuICd\u002Bcyc/"), 336);
+                object temp303 = ListOn(Empty, new object[] { tuple301[1], tuple301[2] });
+
+                return new object[] { temp302, temp303 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple304 && tuple304[0] is "unsafe_var" && tuple304[2] is object[] { Length: 2 } tuple305)
+            {
+                object temp306 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgdW5zYWZlIGluIH53IH5z"), 216);
+                object temp307 = Pass_erl_lint.Run_format_where_1(tuple305[1]);
+                object temp308 = ListOn(Empty, new object[] { tuple304[1], tuple305[0], temp307 });
+
+                return new object[] { temp306, temp308 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple309 && tuple309[0] is "export_var_subexpr" && tuple309[2] is object[] { Length: 2 } tuple310)
+            {
+                object temp311 = new BitString(
+                    Convert.FromBase64String("dmFyaWFibGUgfncgZXhwb3J0ZWQgZnJvbSB\u002BdyB\u002Bcy4KRXhwb3J0aW5nIGJpbmRpbmdzIGZyb20gc3ViZXhwcmVzc2lvbnMgb3RoZXIgdGhhbiBibG9jayBleHByZXNzaW9ucyBpcwpkZXByZWNhdGVkIGFuZCBtYXkgeWllbGQgYW4gZXJyb3IgaW4gYSBmdXR1cmUgdmVyc2lvbiBvZiBFcmxhbmcvT1RQLgpQbGVhc2UgbW92ZSB0aGUgYmluZGluZyBvZiB\u002BdyBvdXQgb2YgdGhlIH53LgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX2V4cG9ydF92YXJfc3ViZXhwcicgY2FuIGJlIHVzZWQgdG8gc3VwcHJlc3MKd2FybmluZ3MgaW4gc2VsZWN0ZWQgbW9kdWxlcy4="),
+                    2536
+                );
+                object temp312 = Pass_erl_lint.Run_format_where_1(tuple310[1]);
+                object temp313 = ListOn(Empty, new object[] { tuple309[1], tuple310[0], temp312, tuple309[1], tuple310[0] });
+
+                return new object[] { temp311, temp313 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple314 && tuple314[0] is "exported_var" && tuple314[2] is object[] { Length: 2 } tuple315)
+            {
+                object temp316 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgZXhwb3J0ZWQgZnJvbSB\u002BdyB\u002Bcw=="), 248);
+                object temp317 = Pass_erl_lint.Run_format_where_1(tuple315[1]);
+                object temp318 = ListOn(Empty, new object[] { tuple314[1], tuple315[0], temp317 });
+
+                return new object[] { temp316, temp318 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple319 && tuple319[0] is "match_underscore_var")
+            {
+                object temp320 = new BitString(
+                    Convert.FromBase64String("dmFyaWFibGUgfncgaXMgYWxyZWFkeSBib3VuZC4gSWYgeW91IG1lYW4gdG8gaWdub3JlIHRoaXMKdmFsdWUsIHVzZSAnXycgb3IgYSBkaWZmZXJlbnQgdW5kZXJzY29yZS1wcmVmaXhlZCBuYW1l"),
+                    888
+                );
+                object temp321 = new Link(tuple319[1], Empty);
+
+                return new object[] { temp320, temp321 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple322 && tuple322[0] is "match_underscore_var_pat")
+            {
+                object temp323 = new BitString(
+                    Convert.FromBase64String("dmFyaWFibGUgfncgaXMgYm91bmQgbXVsdGlwbGUgdGltZXMgaW4gdGhpcyBwYXR0ZXJuLgpJZiB5b3UgbWVhbiB0byBpZ25vcmUgdGhpcyB2YWx1ZSwgdXNlICdfJyBvcgphIGRpZmZlcmVudCB1bmRlcnNjb3JlLXByZWZpeGVkIG5hbWU="),
+                    1072
+                );
+                object temp324 = new Link(tuple322[1], Empty);
+
+                return new object[] { temp323, temp324 };
+            }
+            if (arg0 is "match_alias_pats")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YSBwYXR0ZXJuIGBQMT1QMmAgd2hlcmUgYm90aCBzaWRlcyBhcmUgY29uc3RydWN0b3JzCm1heSB5aWVsZCBhbiBlcnJvciBpbiBhIGZ1dHVyZSB2ZXJzaW9uIG9mIEVybGFuZy9PVFAuCk5vdGUgdGhhdCBhIHBhdHRlcm4gc3VjaCBhcyBge2EsQn09e1ksWn0gLT4gLi4uYCBjYW4gYWx3YXlzIGJlCndyaXR0ZW4gaW4gYSB1bmlmaWVkIGZvcm0gYHthPVksQj1afSAtPiAuLi5gLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX21hdGNoX2FsaWFzX3BhdHMnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"),
+                    2496
+                );
+            }
+            if (arg0 is object[] { Length: 3 } tuple325 && tuple325[0] is "shadowed_var")
+            {
+                object temp326 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgc2hhZG93ZWQgaW4gfnc="), 208);
+                object temp327 = ListOn(Empty, new object[] { tuple325[1], tuple325[2] });
+
+                return new object[] { temp326, temp327 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple328 && tuple328[0] is "unused_var")
+            {
+                object temp329 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaXMgdW51c2Vk"), 168);
+                object temp330 = new Link(tuple328[1], Empty);
+
+                return new object[] { temp329, temp330 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple331 && tuple331[0] is "variable_in_record_def")
+            {
+                object temp332 = new BitString(Convert.FromBase64String("dmFyaWFibGUgfncgaW4gcmVjb3JkIGRlZmluaXRpb24="), 256);
+                object temp333 = new Link(tuple331[1], Empty);
+
+                return new object[] { temp332, temp333 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple334 && tuple334[0] is "stacktrace_guard")
+            {
+                object temp335 = new BitString(Convert.FromBase64String("c3RhY2t0cmFjZSB2YXJpYWJsZSB\u002BdyBtdXN0IG5vdCBiZSB1c2VkIGluIGEgZ3VhcmQ="), 400);
+                object temp336 = new Link(tuple334[1], Empty);
+
+                return new object[] { temp335, temp336 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple337 && tuple337[0] is "stacktrace_bound")
+            {
+                object temp338 = new BitString(Convert.FromBase64String("c3RhY2t0cmFjZSB2YXJpYWJsZSB\u002BdyBtdXN0IG5vdCBiZSBwcmV2aW91c2x5IGJvdW5k"), 408);
+                object temp339 = new Link(tuple337[1], Empty);
+
+                return new object[] { temp338, temp339 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple340 && tuple340[0] is "undefined_bittype")
+            {
+                object temp341 = new BitString(Convert.FromBase64String("Yml0IHR5cGUgfnR3IHVuZGVmaW5lZA=="), 176);
+                object temp342 = new Link(tuple340[1], Empty);
+
+                return new object[] { temp341, temp342 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple343 && tuple343[0] is "bittype_mismatch")
+            {
+                object temp344 = new BitString(Convert.FromBase64String("Y29uZmxpY3QgaW4gfnMgc3BlY2lmaWNhdGlvbiBmb3IgYml0IGZpZWxkOiAnfnAnIGFuZCAnfnAn"), 456);
+                object temp345 = ListOn(Empty, new object[] { tuple343[3], tuple343[1], tuple343[2] });
+
+                return new object[] { temp344, temp345 };
+            }
+            if (arg0 is "bittype_unit")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YSBiaXQgdW5pdCBzaXplIG11c3Qgbm90IGJlIHNwZWNpZmllZCB1bmxlc3MgYSBzaXplIGlzIHNwZWNpZmllZCB0b28="),
+                    544
+                );
+            }
+            if (arg0 is "illegal_bitsize")
+            {
+                return new BitString(Convert.FromBase64String("aWxsZWdhbCBiaXQgc2l6ZQ=="), 128);
+            }
+            if (arg0 is object[] { Length: 2 } tuple346 && tuple346[0] is "illegal_bitsize_local_call" && tuple346[1] is object[] { Length: 2 } tuple347)
+            {
+                object temp348 = new BitString(
+                    Convert.FromBase64String("Y2FsbCB0byBsb2NhbC9pbXBvcnRlZCBmdW5jdGlvbiB\u002BdHcvfncgaXMgaWxsZWdhbAppbiBhIHNpemUgZXhwcmVzc2lvbiBmb3IgYSBiaW5hcnkgc2VnbWVudA=="),
+                    728
+                );
+                object temp349 = ListOn(Empty, new object[] { tuple347[0], tuple347[1] });
+
+                return new object[] { temp348, temp349 };
+            }
+            if (arg0 is "non_integer_bitsize")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YSBzaXplIGV4cHJlc3Npb24gaW4gYSBwYXR0ZXJuIGV2YWx1YXRlcyB0byBhIG5vbi1pbnRlZ2VyIHZhbHVlOwp0aGlzIHBhdHRlcm4gY2Fubm90IHBvc3NpYmx5IG1hdGNo"),
+                    792
+                );
+            }
+            if (arg0 is "unsized_binary_not_at_end")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YSBiaW5hcnkgZmllbGQgd2l0aG91dCBzaXplIGlzIG9ubHkgYWxsb3dlZCBhdCB0aGUgZW5kIG9mIGEgYmluYXJ5IHBhdHRlcm4="),
+                    592
+                );
+            }
+            if (arg0 is "typed_literal_string")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YSBsaXRlcmFsIHN0cmluZyBpbiBhIGJpbmFyeSBwYXR0ZXJuIG11c3Qgbm90IGhhdmUgYSB0eXBlIG9yIGEgc2l6ZQ=="),
+                    536
+                );
+            }
+            if (arg0 is "utf_bittype_size_or_unit")
+            {
+                return new BitString(
+                    Convert.FromBase64String("bmVpdGhlciBzaXplIG5vciB1bml0IG11c3QgYmUgZ2l2ZW4gZm9yIHNlZ21lbnRzIG9mIHR5cGUgdXRmOC91dGYxNi91dGYzMg=="),
+                    584
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple350 && tuple350[0] is "bad_bitsize")
+            {
+                object temp351 = new BitString(Convert.FromBase64String("YmFkIH5zIGJpdCBzaXpl"), 120);
+                object temp352 = new Link(tuple350[1], Empty);
+
+                return new object[] { temp351, temp352 };
+            }
+            if (arg0 is "unsized_binary_in_bin_gen_pattern")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YmluYXJ5IGZpZWxkcyB3aXRob3V0IHNpemUgYXJlIG5vdCBhbGxvd2VkIGluIHBhdHRlcm5zIG9mIGJpdCBzdHJpbmcgZ2VuZXJhdG9ycw=="),
+                    632
+                );
+            }
+            if (arg0 is object[] { Length: 5 } tuple353 && tuple353[0] is "conflicting_behaviours" && tuple353[1] is object[] { Length: 2 } tuple354)
+            {
+                object temp355 = new BitString(
+                    Convert.FromBase64String("Y29uZmxpY3RpbmcgYmVoYXZpb3VycyAtLSBjYWxsYmFjayB\u002BdHcvfncgcmVxdWlyZWQgYnkgYm90aCAnfnAnIGFuZCAnfnAnIH5z"),
+                    600
+                );
+                object temp356 = Pass_erl_lint.Run_format_where_1(tuple353[3]);
+                object temp357 = ListOn(Empty, new object[] { tuple354[0], tuple354[1], tuple353[2], tuple353[4], temp356 });
+
+                return new object[] { temp355, temp357 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple358 && tuple358[0] is "undefined_behaviour_func" && tuple358[1] is object[] { Length: 2 } tuple359)
+            {
+                object temp360 = new BitString(Convert.FromBase64String("dW5kZWZpbmVkIGNhbGxiYWNrIGZ1bmN0aW9uIH50dy9\u002BdyAoYmVoYXZpb3VyICd\u002Bdycp"), 408);
+                object temp361 = ListOn(Empty, new object[] { tuple359[0], tuple359[1], tuple358[2] });
+
+                return new object[] { temp360, temp361 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple362 && tuple362[0] is "undefined_behaviour")
+            {
+                object temp363 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH50dyB1bmRlZmluZWQ="), 184);
+                object temp364 = new Link(tuple362[1], Empty);
+
+                return new object[] { temp363, temp364 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple365 && tuple365[0] is "undefined_behaviour_callbacks")
+            {
+                object temp366 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IGNhbGxiYWNrIGZ1bmN0aW9ucyBhcmUgdW5kZWZpbmVk"), 360);
+                object temp367 = new Link(tuple365[1], Empty);
+
+                return new object[] { temp366, temp367 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple368 && tuple368[0] is "ill_defined_behaviour_callbacks")
+            {
+                object temp369 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IGNhbGxiYWNrIGZ1bmN0aW9ucyBlcnJvbmVvdXNseSBkZWZpbmVk"), 408);
+                object temp370 = new Link(tuple368[1], Empty);
+
+                return new object[] { temp369, temp370 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple371 && tuple371[0] is "ill_defined_optional_callbacks")
+            {
+                object temp372 = new BitString(Convert.FromBase64String("YmVoYXZpb3VyIH53IG9wdGlvbmFsIGNhbGxiYWNrIGZ1bmN0aW9ucyBlcnJvbmVvdXNseSBkZWZpbmVk"), 480);
+                object temp373 = new Link(tuple371[1], Empty);
+
+                return new object[] { temp372, temp373 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple374 && tuple374[0] is "behaviour_info" && tuple374[1] is object[] { Length: 3 } tuple375)
+            {
+                object temp376 = new BitString(
+                    Convert.FromBase64String("Y2Fubm90IGRlZmluZSBjYWxsYmFjayBhdHRpYnV0ZSBmb3IgfnR3L353IHdoZW4gYmVoYXZpb3VyX2luZm8gaXMgZGVmaW5lZA=="),
+                    584
+                );
+                object temp377 = ListOn(Empty, new object[] { tuple375[1], tuple375[2] });
+
+                return new object[] { temp376, temp377 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple378 && tuple378[0] is "redefine_optional_callback" && tuple378[1] is object[] { Length: 2 } tuple379)
+            {
+                object temp380 = new BitString(Convert.FromBase64String("b3B0aW9uYWwgY2FsbGJhY2sgfnR3L353IGR1cGxpY2F0ZWQ="), 280);
+                object temp381 = ListOn(Empty, new object[] { tuple379[0], tuple379[1] });
+
+                return new object[] { temp380, temp381 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple382 && tuple382[0] is "undefined_callback" && tuple382[1] is object[] { Length: 3 } tuple383)
+            {
+                object temp384 = new BitString(Convert.FromBase64String("Y2FsbGJhY2sgfnR3L353IGlzIHVuZGVmaW5lZA=="), 224);
+                object temp385 = ListOn(Empty, new object[] { tuple383[1], tuple383[2] });
+
+                return new object[] { temp384, temp385 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple386 && tuple386[0] is "singleton_typevar")
+            {
+                object temp387 = new BitString(Convert.FromBase64String("dHlwZSB2YXJpYWJsZSB\u002BdyBpcyBvbmx5IHVzZWQgb25jZSAoaXMgdW5ib3VuZCk="), 376);
+                object temp388 = new Link(tuple386[1], Empty);
+
+                return new object[] { temp387, temp388 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple389 && tuple389[0] is "bad_export_type")
+            {
+                object temp390 = new BitString(Convert.FromBase64String("YmFkIGV4cG9ydF90eXBlIGRlY2xhcmF0aW9u"), 216);
+                object temp391 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp390, temp391 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple392 && tuple392[0] is "duplicated_export_type" && tuple392[1] is object[] { Length: 2 } tuple393)
+            {
+                object temp394 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHcvfncgYWxyZWFkeSBleHBvcnRlZA=="), 224);
+                object temp395 = ListOn(Empty, new object[] { tuple393[0], tuple393[1] });
+
+                return new object[] { temp394, temp395 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple396 && tuple396[0] is "undefined_type" && tuple396[1] is object[] { Length: 2 } tuple397)
+            {
+                object temp398 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyB1bmRlZmluZWQ="), 160);
+                object temp399 = Pass_erl_lint.Run_gen_type_paren_1(tuple397[1]);
+                object temp400 = ListOn(Empty, new object[] { tuple397[0], temp399 });
+
+                return new object[] { temp398, temp400 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple401 && tuple401[0] is "unused_type" && tuple401[1] is object[] { Length: 2 } tuple402)
+            {
+                object temp403 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyBpcyB1bnVzZWQ="), 160);
+                object temp404 = Pass_erl_lint.Run_gen_type_paren_1(tuple402[1]);
+                object temp405 = ListOn(Empty, new object[] { tuple402[0], temp404 });
+
+                return new object[] { temp403, temp405 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple406 && tuple406[0] is "redefine_builtin_type" && tuple406[1] is object[] { Length: 2 } tuple407)
+            {
+                object temp408 = new BitString(Convert.FromBase64String("bG9jYWwgcmVkZWZpbml0aW9uIG9mIGJ1aWx0LWluIHR5cGU6IH53fnM="), 328);
+                object temp409 = Pass_erl_lint.Run_gen_type_paren_1(tuple407[1]);
+                object temp410 = ListOn(Empty, new object[] { tuple407[0], temp409 });
+
+                return new object[] { temp408, temp410 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple411 && tuple411[0] is "renamed_type")
+            {
+                object temp412 = new BitString(
+                    Convert.FromBase64String("dHlwZSB\u002BdygpIGlzIG5vdyBjYWxsZWQgfncoKTsgcGxlYXNlIHVzZSB0aGUgbmV3IG5hbWUgaW5zdGVhZA=="),
+                    488
+                );
+                object temp413 = ListOn(Empty, new object[] { tuple411[1], tuple411[2] });
+
+                return new object[] { temp412, temp413 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple414 && tuple414[0] is "redefine_type" && tuple414[1] is object[] { Length: 2 } tuple415)
+            {
+                object temp416 = new BitString(Convert.FromBase64String("dHlwZSB\u002BdHd\u002BcyBhbHJlYWR5IGRlZmluZWQ="), 208);
+                object temp417 = Pass_erl_lint.Run_gen_type_paren_1(tuple415[1]);
+                object temp418 = ListOn(Empty, new object[] { tuple415[0], temp417 });
+
+                return new object[] { temp416, temp418 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple419 && tuple419[0] is "type_syntax")
+            {
+                object temp420 = new BitString(Convert.FromBase64String("YmFkIH50dyB0eXBl"), 96);
+                object temp421 = new Link(tuple419[1], Empty);
+
+                return new object[] { temp420, temp421 };
+            }
+            if (arg0 is "old_abstract_code")
+            {
+                return new BitString(
+                    Convert.FromBase64String("YWJzdHJhY3QgY29kZSBnZW5lcmF0ZWQgYmVmb3JlIEVybGFuZy9PVFAgMTkuMCBhbmQKaGF2aW5nIHR5cGVkIHJlY29yZCBmaWVsZHMgY2Fubm90IGJlIGNvbXBpbGVk"),
+                    768
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple422 && tuple422[0] is "redefine_spec" && tuple422[1] is object[] { Length: 3 } tuple423)
+            {
+                object temp424 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgfnR3On50dy9\u002BdyBhbHJlYWR5IGRlZmluZWQ="), 280);
+                object temp425 = ListOn(Empty, new object[] { tuple423[0], tuple423[1], tuple423[2] });
+
+                return new object[] { temp424, temp425 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple426 && tuple426[0] is "redefine_spec" && tuple426[1] is object[] { Length: 2 } tuple427)
+            {
+                object temp428 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
+                object temp429 = ListOn(Empty, new object[] { tuple427[0], tuple427[1] });
+
+                return new object[] { temp428, temp429 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple430 && tuple430[0] is "redefine_callback" && tuple430[1] is object[] { Length: 2 } tuple431)
+            {
+                object temp432 = new BitString(Convert.FromBase64String("Y2FsbGJhY2sgfnR3L353IGFscmVhZHkgZGVmaW5lZA=="), 248);
+                object temp433 = ListOn(Empty, new object[] { tuple431[0], tuple431[1] });
+
+                return new object[] { temp432, temp433 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple434 && tuple434[0] is "bad_callback" && tuple434[1] is object[] { Length: 3 } tuple435)
+            {
+                object temp436 = new BitString(Convert.FromBase64String("ZXhwbGljaXQgbW9kdWxlIG5vdCBhbGxvd2VkIGZvciBjYWxsYmFjayB\u002BdHc6fnR3L353"), 408);
+                object temp437 = ListOn(Empty, new object[] { tuple435[0], tuple435[1], tuple435[2] });
+
+                return new object[] { temp436, temp437 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple438 && tuple438[0] is "bad_module" && tuple438[1] is object[] { Length: 3 } tuple439)
+            {
+                object temp440 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgZnVuY3Rpb24gfnc6fnR3L353IGZyb20gb3RoZXIgbW9kdWxl"), 360);
+                object temp441 = ListOn(Empty, new object[] { tuple439[0], tuple439[1], tuple439[2] });
+
+                return new object[] { temp440, temp441 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple442 && tuple442[0] is "spec_fun_undefined" && tuple442[1] is object[] { Length: 2 } tuple443)
+            {
+                object temp444 = new BitString(Convert.FromBase64String("c3BlYyBmb3IgdW5kZWZpbmVkIGZ1bmN0aW9uIH50dy9\u002Bdw=="), 272);
+                object temp445 = ListOn(Empty, new object[] { tuple443[0], tuple443[1] });
+
+                return new object[] { temp444, temp445 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple446 && tuple446[0] is "missing_spec" && tuple446[1] is object[] { Length: 2 } tuple447)
+            {
+                object temp448 = new BitString(Convert.FromBase64String("bWlzc2luZyBzcGVjaWZpY2F0aW9uIGZvciBmdW5jdGlvbiB\u002BdHcvfnc="), 328);
+                object temp449 = ListOn(Empty, new object[] { tuple447[0], tuple447[1] });
+
+                return new object[] { temp448, temp449 };
+            }
+            if (arg0 is "spec_wrong_arity")
+            {
+                return new BitString(Convert.FromBase64String("c3BlYyBoYXMgd3JvbmcgYXJpdHk="), 160);
+            }
+            if (arg0 is "callback_wrong_arity")
+            {
+                return new BitString(Convert.FromBase64String("Y2FsbGJhY2sgaGFzIHdyb25nIGFyaXR5"), 192);
+            }
+            if (arg0 is object[] { Length: 4 } tuple450 && tuple450[0] is "deprecated_builtin_type" && tuple450[1] is object[] { Length: 2 } tuple451)
+            {
+                object temp452 = tuple450[2];
+                object result453;
+                object merged_Mod_460;
+                object merged_NewName_461;
+                if (temp452 is object[] { Length: 2 } tuple454)
+                {
+                    object temp455 = new BitString(Convert.FromBase64String("dXNlIH53On53L353"), 96);
+                    object temp456 = ListOn(Empty, new object[] { tuple454[0], tuple454[1], tuple451[1] });
+                    result453 = Pass_io_lib.Run_format_2(temp455, temp456);
+                    merged_Mod_460 = tuple454[0];
+                    merged_NewName_461 = tuple454[1];
+                }
+                else if (temp452 is object[] { Length: 3 } tuple457)
+                {
+                    object temp458 = new BitString(Convert.FromBase64String("dXNlIH53On53L353IG9yIHByZWZlcmFibHkgfnc6fncvfnc="), 280);
+                    object temp459 = ListOn(Empty, new object[] { tuple457[0], tuple457[1], tuple451[1], tuple457[0], tuple457[1], tuple457[2] });
+                    result453 = Pass_io_lib.Run_format_2(temp458, temp459);
+                    merged_Mod_460 = tuple457[0];
+                    merged_NewName_461 = tuple457[1];
+                }
+                else
+                {
+                    throw Failure("case_clause", temp452);
+                }
+                object temp462 = result453;
+                _ = temp462;
+                object temp463 = new BitString(
+                    Convert.FromBase64String("dHlwZSB\u002Bdy9\u002BdyBpcyBkZXByZWNhdGVkIGFuZCB3aWxsIGJlIHJlbW92ZWQgaW4gfnM7IHVzZSB\u002Bcw=="),
+                    464
+                );
+                object temp464 = ListOn(Empty, new object[] { tuple451[0], tuple451[1], tuple450[3], temp462 });
+
+                return new object[] { temp463, temp464 };
+            }
+            if (arg0 is "deprecated_catch")
+            {
+                return new BitString(
+                    Convert.FromBase64String("J2NhdGNoIC4uLicgaXMgZGVwcmVjYXRlZDsgcGxlYXNlIHVzZSAndHJ5IC4uLiBjYXRjaCAuLi4gZW5kJyBpbnN0ZWFkLgpDb21waWxlIGRpcmVjdGl2ZSAnbm93YXJuX2RlcHJlY2F0ZWRfY2F0Y2gnIGNhbiBiZSB1c2VkIHRvIHN1cHByZXNzCndhcm5pbmdzIGluIHNlbGVjdGVkIG1vZHVsZXMu"),
+                    1344
+                );
+            }
+            if (arg0 is object[] { Length: 2 } tuple465 && tuple465[0] is "not_exported_opaque" && tuple465[1] is object[] { Length: 2 } tuple466)
+            {
+                object temp467 = new BitString(Convert.FromBase64String("b3BhcXVlIHR5cGUgfnR3fnMgaXMgbm90IGV4cG9ydGVk"), 264);
+                object temp468 = Pass_erl_lint.Run_gen_type_paren_1(tuple466[1]);
+                object temp469 = ListOn(Empty, new object[] { tuple466[0], temp468 });
+
+                return new object[] { temp467, temp469 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple470 && tuple470[0] is "bad_dialyzer_attribute")
+            {
+                object temp471 = new BitString(Convert.FromBase64String("YmFkbHkgZm9ybWVkIGRpYWx5emVyIGF0dHJpYnV0ZTogfnR3"), 288);
+                object temp472 = new Link(tuple470[1], Empty);
+
+                return new object[] { temp471, temp472 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple473 && tuple473[0] is "bad_dialyzer_option")
+            {
+                object temp474 = new BitString(Convert.FromBase64String("dW5rbm93biBkaWFseXplciB3YXJuaW5nIG9wdGlvbjogfnR3"), 288);
+                object temp475 = new Link(tuple473[1], Empty);
+
+                return new object[] { temp474, temp475 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple476 && tuple476[0] is "format_error" && tuple476[1] is object[] { Length: 2 } tuple477)
+            {
+                return new object[] { tuple477[0], tuple477[1] };
+            }
+            throw NoClause("erl_lint", "format_error_1", new object[] { arg0 });
         }
     }
 
@@ -1086,6 +1310,7 @@ internal static partial class Pass_erl_lint
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -1104,14 +1329,14 @@ internal static partial class Pass_erl_lint
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg0, 0L))
-        {
-            return Binary("\u002B\u002B", Text("("), arg1);
-        }
-        if (Same(arg0, 1L))
-        {
-            return Binary("\u002B\u002B", Text("(_"), arg1);
-        }
+            if (Same(arg0, 0L))
+            {
+                return Binary("\u002B\u002B", Text("("), arg1);
+            }
+            if (Same(arg0, 1L))
+            {
+                return Binary("\u002B\u002B", Text("(_"), arg1);
+            }
             object temp2 = Binary("-", arg0, 1L);
             object temp3 = Binary("\u002B\u002B", Text(",_"), arg1);
             next0 = temp2;
@@ -1139,6 +1364,7 @@ internal static partial class Pass_erl_lint
                 throw Failure("badmatch", temp9);
             }
             _ = temp9;
+
             return Pass_erl_lint.Run_format_mf_3(tuple2[0], tuple2[1], cons10.Tail);
         }
         if (arg0 is object[] { Length: 3 } tuple11 && Guard(() =>
@@ -1147,6 +1373,7 @@ internal static partial class Pass_erl_lint
         }))
         {
             object temp12 = Builtin("erlang", "integer_to_list", new object[] { tuple11[2] });
+
             return Pass_erl_lint.Run_format_mf_3(tuple11[0], tuple11[1], temp12);
         }
         throw NoClause("erl_lint", "format_mfa", new object[] { arg0 });
@@ -1173,6 +1400,7 @@ internal static partial class Pass_erl_lint
             _ = temp9;
             object temp11 = Builtin("erlang", "atom_to_list", new object[] { tuple2[0] });
             object temp12 = Binary("\u002B\u002B", Text("/"), cons10.Tail);
+
             return Binary("\u002B\u002B", temp11, temp12);
         }
         throw NoClause("erl_lint", "format_fa", new object[] { arg0 });
@@ -1184,6 +1412,7 @@ internal static partial class Pass_erl_lint
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_atom", new object[] { arg1 });
@@ -1195,6 +1424,7 @@ internal static partial class Pass_erl_lint
             object temp5 = Binary("\u002B\u002B", Text("/"), arg2);
             object temp6 = Binary("\u002B\u002B", temp4, temp5);
             object temp7 = Binary("\u002B\u002B", Text(":"), temp6);
+
             return Binary("\u002B\u002B", temp3, temp7);
         }
         throw NoClause("erl_lint", "format_mf", new object[] { arg0, arg1, arg2 });
@@ -1213,6 +1443,7 @@ internal static partial class Pass_erl_lint
             object temp5 = Pass_erl_lint.Run_gen_type_paren_1(tuple2[2]);
             object temp6 = Binary("\u002B\u002B", temp4, temp5);
             object temp7 = Binary("\u002B\u002B", Text(":"), temp6);
+
             return Binary("\u002B\u002B", temp3, temp7);
         }
         throw NoClause("erl_lint", "format_mna", new object[] { arg0 });
@@ -1227,11 +1458,13 @@ internal static partial class Pass_erl_lint
         }))
         {
             object temp2 = new Link(arg0, Empty);
+
             return Pass_io_lib.Run_format_2(Text("(line ~p)"), temp2);
         }
         if (arg0 is object[] { Length: 2 } tuple3 && Guard(() =>
         {
             object temp4 = Builtin("erlang", "is_integer", new object[] { tuple3[0] });
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple3[1] });
@@ -1239,6 +1472,7 @@ internal static partial class Pass_erl_lint
         }))
         {
             object temp5 = ListOn(Empty, new object[] { tuple3[0], tuple3[1] });
+
             return Pass_io_lib.Run_format_2(Text("(line ~p, column ~p)"), temp5);
         }
         throw NoClause("erl_lint", "format_where", new object[] { arg0 });
@@ -1251,6 +1485,7 @@ internal static partial class Pass_erl_lint
         {
             object temp3 = new BitString(Convert.FromBase64String("I350dzp\u002BdHc="), 64);
             object temp4 = ListOn(Empty, new object[] { tuple2[0], tuple2[1] });
+
             return Pass_io_lib.Run_format_2(temp3, temp4);
         }
         if (Guard(() =>
@@ -1260,6 +1495,7 @@ internal static partial class Pass_erl_lint
         {
             object temp5 = new BitString(Convert.FromBase64String("fnRz"), 24);
             object temp6 = new Link(arg0, Empty);
+
             return Pass_io_lib.Run_format_2(temp5, temp6);
         }
         throw NoClause("erl_lint", "format_record_name", new object[] { arg0 });
@@ -1301,232 +1537,255 @@ internal static partial class Pass_erl_lint
     // erl_lint:pseudolocals/0
     internal static object Run_pseudolocals_0()
     {
-            object temp2 = new object[] { "module_info", 0L };
-            object temp3 = new object[] { "module_info", 1L };
-            object temp4 = new object[] { "record_info", 2L };
-            return ListOn(Empty, new object[] { temp2, temp3, temp4 });
+        object temp2 = new object[] { "module_info", 0L };
+        object temp3 = new object[] { "module_info", 1L };
+        object temp4 = new object[] { "record_info", 2L };
+
+        return ListOn(Empty, new object[] { temp2, temp3, temp4 });
     }
 
     // erl_lint:exprs_opt/3
     internal static object Run_exprs_opt_3(object arg0, object arg1, object arg2)
     {
-            object temp18 = new Closure(2, args2 =>
+        object temp18 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_St1_16;
+            object merged_Vs1_17;
+            if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "record" && args2[1] is object[] { Length: 2 } tuple7)
             {
-                object result4;
-                object merged_St1_16;
-                object merged_Vs1_17;
-                if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "record" && args2[1] is object[] { Length: 2 } tuple7)
-                {
-                    object temp8 = Pass_erl_lint.Run_set_file_2(tuple5[1], Text("none"));
-                    _ = temp8;
-                    object temp9 = Pass_erl_lint.Run_attribute_state_2(temp8, tuple7[0]);
-                    result4 = new object[] { temp9, tuple7[1] };
-                    merged_St1_16 = tuple7[0];
-                    merged_Vs1_17 = tuple7[1];
-                }
-                else if (args2[0] is object[] { Length: 2 } tuple10 && args2[1] is object[] { Length: 2 } tuple11)
-                {
-                    object temp12 = ListOn(Empty, new object[] {  });
-                    object temp13 = new object[] { "bound", "unused", temp12 };
-                    object temp14 = new object[] { tuple10[0], temp13 };
-                    object temp15 = new Link(temp14, tuple11[1]);
-                    result4 = new object[] { tuple11[0], temp15 };
-                    merged_St1_16 = tuple11[0];
-                    merged_Vs1_17 = tuple11[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp19 = Pass_erl_lint.Run_start_2(Text("nofile"), arg2);
-            object temp20 = ListOn(Empty, new object[] {  });
-            object temp21 = new object[] { temp19, temp20 };
-            object temp22 = Builtin("lists", "foldl", new object[] { temp18, temp21, arg1 });
-            if (!(temp22 is object[] { Length: 2 } tuple23))
-            {
-                throw Failure("badmatch", temp22);
+                object temp8 = Pass_erl_lint.Run_set_file_2(tuple5[1], Text("none"));
+                _ = temp8;
+                object temp9 = Pass_erl_lint.Run_attribute_state_2(temp8, tuple7[0]);
+                result4 = new object[] { temp9, tuple7[1] };
+                merged_St1_16 = tuple7[0];
+                merged_Vs1_17 = tuple7[1];
             }
-            _ = temp22;
-            object temp24 = Pass_orddict.Run_from_list_1(tuple23[1]);
-            _ = temp24;
-            object temp25 = Pass_erl_lint.Run_set_file_2(arg0, Text("nofile"));
-            object temp26 = Pass_erl_lint.Run_exprs_3(temp25, temp24, tuple23[0]);
-            if (!(temp26 is object[] { Length: 2 } tuple27))
+            else if (args2[0] is object[] { Length: 2 } tuple10 && args2[1] is object[] { Length: 2 } tuple11)
             {
-                throw Failure("badmatch", temp26);
+                object temp12 = ListOn(Empty, new object[] { });
+                object temp13 = new object[] { "bound", "unused", temp12 };
+                object temp14 = new object[] { tuple10[0], temp13 };
+                object temp15 = new Link(temp14, tuple11[1]);
+                result4 = new object[] { tuple11[0], temp15 };
+                merged_St1_16 = tuple11[0];
+                merged_Vs1_17 = tuple11[1];
             }
-            _ = temp26;
-            return Pass_erl_lint.Run_return_status_1(tuple27[1]);
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp19 = Pass_erl_lint.Run_start_2(Text("nofile"), arg2);
+        object temp20 = ListOn(Empty, new object[] { });
+        object temp21 = new object[] { temp19, temp20 };
+        object temp22 = Builtin("lists", "foldl", new object[] { temp18, temp21, arg1 });
+        if (!(temp22 is object[] { Length: 2 } tuple23))
+        {
+            throw Failure("badmatch", temp22);
+        }
+        _ = temp22;
+        object temp24 = Pass_orddict.Run_from_list_1(tuple23[1]);
+        _ = temp24;
+        object temp25 = Pass_erl_lint.Run_set_file_2(arg0, Text("nofile"));
+        object temp26 = Pass_erl_lint.Run_exprs_3(temp25, temp24, tuple23[0]);
+        if (!(temp26 is object[] { Length: 2 } tuple27))
+        {
+            throw Failure("badmatch", temp26);
+        }
+        _ = temp26;
+
+        return Pass_erl_lint.Run_return_status_1(tuple27[1]);
     }
 
     // erl_lint:used_vars/2
     internal static object Run_used_vars_2(object arg0, object arg1)
     {
-            object temp12 = new Closure(2, args2 =>
+        object temp12 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_Vs0_11;
+            if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "record")
             {
-                object result4;
-                object merged_Vs0_11;
-                if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "record")
-                {
-                    result4 = args2[1];
-                    merged_Vs0_11 = args2[1];
-                }
-                else if (args2[0] is object[] { Length: 2 } tuple7)
-                {
-                    object temp8 = ListOn(Empty, new object[] {  });
-                    object temp9 = new object[] { "bound", "unused", temp8 };
-                    object temp10 = new object[] { tuple7[0], temp9 };
-                    result4 = new Link(temp10, args2[1]);
-                    merged_Vs0_11 = args2[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp13 = ListOn(Empty, new object[] {  });
-            object temp14 = Builtin("lists", "foldl", new object[] { temp12, temp13, arg1 });
-            _ = temp14;
-            object temp15 = Pass_orddict.Run_from_list_1(temp14);
-            _ = temp15;
-            object temp16 = Pass_erl_lint.Run_start_0();
-            object temp17 = Builtin("maps", "new", new object[] {  });
-            var record18 = (object[])Record(temp16, "lint", 45).Clone();
-            record18[30] = temp17;
-            object temp19 = record18;
-            _ = temp19;
-            object temp20 = Pass_erl_lint.Run_exprs_3(arg0, temp15, temp19);
-            if (!(temp20 is object[] { Length: 2 } tuple21))
-            {
-                throw Failure("badmatch", temp20);
+                result4 = args2[1];
+                merged_Vs0_11 = args2[1];
             }
-            _ = temp20;
-            return Record(tuple21[1], "lint", 45)[30];
+            else if (args2[0] is object[] { Length: 2 } tuple7)
+            {
+                object temp8 = ListOn(Empty, new object[] { });
+                object temp9 = new object[] { "bound", "unused", temp8 };
+                object temp10 = new object[] { tuple7[0], temp9 };
+                result4 = new Link(temp10, args2[1]);
+                merged_Vs0_11 = args2[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp13 = ListOn(Empty, new object[] { });
+        object temp14 = Builtin("lists", "foldl", new object[] { temp12, temp13, arg1 });
+        _ = temp14;
+        object temp15 = Pass_orddict.Run_from_list_1(temp14);
+        _ = temp15;
+        object temp16 = Pass_erl_lint.Run_start_0();
+        object temp17 = Builtin("maps", "new", new object[] { });
+        var record18 = (object[])Record(temp16, "lint", 45).Clone();
+        record18[30] = temp17;
+        object temp19 = record18;
+        _ = temp19;
+        object temp20 = Pass_erl_lint.Run_exprs_3(arg0, temp15, temp19);
+        if (!(temp20 is object[] { Length: 2 } tuple21))
+        {
+            throw Failure("badmatch", temp20);
+        }
+        _ = temp20;
+
+        return Record(tuple21[1], "lint", 45)[30];
     }
 
     // erl_lint:module/3
     internal static object Run_module_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_erl_lint.Run_compiler_options_1(arg0);
-            object temp3 = Binary("\u002B\u002B", arg2, temp2);
-            _ = temp3;
-            object temp4 = Pass_erl_lint.Run_start_2(arg1, temp3);
-            object temp5 = Pass_erl_lint.Run_forms_2(arg0, temp4);
-            _ = temp5;
-            return Pass_erl_lint.Run_return_status_1(temp5);
+        object temp2 = Pass_erl_lint.Run_compiler_options_1(arg0);
+        object temp3 = Binary("\u002B\u002B", arg2, temp2);
+        _ = temp3;
+        object temp4 = Pass_erl_lint.Run_start_2(arg1, temp3);
+        object temp5 = Pass_erl_lint.Run_forms_2(arg0, temp4);
+        _ = temp5;
+
+        return Pass_erl_lint.Run_return_status_1(temp5);
     }
 
     // erl_lint:compiler_options/1
     internal static object Run_compiler_options_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
-                {
-                    continue;
-                }
-                items2.Add(tuple5[3]);
+                continue;
             }
-            object temp6 = From(items2);
-            return Builtin("lists", "flatten", new object[] { temp6 });
+            items2.Add(tuple5[3]);
+        }
+        object temp6 = From(items2);
+
+        return Builtin("lists", "flatten", new object[] { temp6 });
     }
 
     // erl_lint:start/0
     internal static object Run_start_0()
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_erl_lint.Run_start_2(Text("nofile"), temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_lint.Run_start_2(Text("nofile"), temp2);
     }
 
     // erl_lint:start/2
     internal static object Run_start_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = Pass_erl_lint.Run_bool_options_0();
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = Pass_erl_lint.Run_bool_options_0();
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[1] is "true"))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[1] is "true"))
-                {
-                    continue;
-                }
-                items2.Add(tuple5[0]);
+                continue;
             }
-            object temp6 = From(items2);
-            _ = temp6;
-            object temp7 = Pass_ordsets.Run_from_list_1(temp6);
-            _ = temp7;
-            object temp8 = Pass_erl_lint.Run_parse_options_2(arg1, temp7);
-            _ = temp8;
-            object temp9 = Pass_ordsets.Run_is_element_2("unused_function", temp8);
-            object result10;
-            if (temp9 is "true")
-            {
-                object temp11 = new object[] { "module_info", 1L };
-                object temp12 = Pass_erl_lint.Run_pseudolocals_0();
-                result10 = Table.Empty.Set(temp11, temp12, false);
-            }
-            else if (temp9 is "false")
-            {
-                result10 = "undefined";
-            }
-            else
-            {
-                throw Failure("case_clause", temp9);
-            }
-            object temp13 = result10;
-            _ = temp13;
-            object temp14 = ListOn(Empty, new object[] {  });
-            object temp15 = new object[] { "module_info", 0L };
-            object temp16 = new object[] { "module_info", 1L };
-            object temp17 = ListOn(Empty, new object[] { temp15, temp16 });
-            object temp18 = Pass_gb_sets.Run_from_list_1(temp17);
-            object temp19 = ListOn(Empty, new object[] {  });
-            object temp20 = Table.Empty;
-            object temp21 = Builtin("maps", "new", new object[] {  });
-            object temp22 = Pass_gb_sets.Run_empty_0();
-            object temp23 = Pass_gb_sets.Run_empty_0();
-            object temp24 = new object[] { "set", temp23 };
-            object temp25 = Table.Empty;
-            object temp26 = Pass_erl_lint.Run_pseudolocals_0();
-            object temp27 = Pass_gb_sets.Run_from_list_1(temp26);
-            object temp28 = ListOn(Empty, new object[] {  });
-            object temp29 = Pass_erl_anno.Run_new_1(0L);
-            object temp30 = ListOn(Empty, new object[] {  });
-            object temp31 = Pass_gb_sets.Run_empty_0();
-            object temp32 = Pass_gb_sets.Run_empty_0();
-            object temp33 = Pass_gb_sets.Run_empty_0();
-            object temp34 = ListOn(Empty, new object[] {  });
-            object temp35 = ListOn(Empty, new object[] {  });
-            object temp36 = Pass_erl_lint.Run_value_option_7("warn_format", 1L, "warn_format", 1L, "nowarn_format", 0L, arg1);
-            object temp37 = Pass_erl_lint.Run_nowarn_function_2("nowarn_bif_clash", arg1);
-            object temp38 = ListOn(Empty, new object[] {  });
-            object temp39 = ListOn(Empty, new object[] {  });
-            var items40 = new List<object>();
-            object temp41 = Pass_erl_lint.Run_pseudolocals_0();
-            foreach (object item42 in Each(temp41))
-            {
-                items40.Add(new object[] { item42, 0L });
-            }
-            object temp43 = From(items40);
-            object temp44 = ListOn(Empty, new object[] {  });
-            object temp45 = Pass_gb_sets.Run_new_0();
-            object temp46 = Builtin("maps", "new", new object[] {  });
-            object temp47 = new object[] { "usage", temp13, temp44, temp45, temp46 };
-            object temp48 = Builtin("maps", "new", new object[] {  });
-            object temp49 = Pass_sets.Run_new_0();
-            object temp50 = Builtin("maps", "new", new object[] {  });
-            object temp51 = Builtin("maps", "new", new object[] {  });
-            object temp52 = Builtin("maps", "new", new object[] {  });
-            object temp53 = Pass_gb_sets.Run_empty_0();
-            object temp54 = ListOn(Empty, new object[] {  });
-            object temp55 = Pass_proplists.Run_get_value_3("features", arg1, temp54);
-            object temp56 = Pass_erl_lint.Run_feature_keywords_0();
-            return new object[] { "lint", "start", "", temp14, temp18, temp19, temp20, arg1, temp21, temp22, temp24, temp25, temp27, temp28, temp29, temp30, temp31, temp32, temp33, temp34, temp35, temp36, temp8, temp37, temp38, temp39, arg0, "false", "false", temp43, "undefined", temp47, temp48, temp49, temp50, temp51, temp52, temp53, temp55, temp56, "none", "guard", "false", "false", "false" };
+            items2.Add(tuple5[0]);
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+        object temp7 = Pass_ordsets.Run_from_list_1(temp6);
+        _ = temp7;
+        object temp8 = Pass_erl_lint.Run_parse_options_2(arg1, temp7);
+        _ = temp8;
+        object temp9 = Pass_ordsets.Run_is_element_2("unused_function", temp8);
+        object result10;
+        if (temp9 is "true")
+        {
+            object temp11 = new object[] { "module_info", 1L };
+            object temp12 = Pass_erl_lint.Run_pseudolocals_0();
+            result10 = Table.Empty.Set(temp11, temp12, false);
+        }
+        else if (temp9 is "false")
+        {
+            result10 = "undefined";
+        }
+        else
+        {
+            throw Failure("case_clause", temp9);
+        }
+        object temp13 = result10;
+        _ = temp13;
+        object temp14 = ListOn(Empty, new object[] { });
+        object temp15 = new object[] { "module_info", 0L };
+        object temp16 = new object[] { "module_info", 1L };
+        object temp17 = ListOn(Empty, new object[] { temp15, temp16 });
+        object temp18 = Pass_gb_sets.Run_from_list_1(temp17);
+        object temp19 = ListOn(Empty, new object[] { });
+        object temp20 = Table.Empty;
+        object temp21 = Builtin("maps", "new", new object[] { });
+        object temp22 = Pass_gb_sets.Run_empty_0();
+        object temp23 = Pass_gb_sets.Run_empty_0();
+        object temp24 = new object[] { "set", temp23 };
+        object temp25 = Table.Empty;
+        object temp26 = Pass_erl_lint.Run_pseudolocals_0();
+        object temp27 = Pass_gb_sets.Run_from_list_1(temp26);
+        object temp28 = ListOn(Empty, new object[] { });
+        object temp29 = Pass_erl_anno.Run_new_1(0L);
+        object temp30 = ListOn(Empty, new object[] { });
+        object temp31 = Pass_gb_sets.Run_empty_0();
+        object temp32 = Pass_gb_sets.Run_empty_0();
+        object temp33 = Pass_gb_sets.Run_empty_0();
+        object temp34 = ListOn(Empty, new object[] { });
+        object temp35 = ListOn(Empty, new object[] { });
+        object temp36 = Pass_erl_lint.Run_value_option_7(
+            "warn_format",
+            1L,
+            "warn_format",
+            1L,
+            "nowarn_format",
+            0L,
+            arg1
+        );
+        object temp37 = Pass_erl_lint.Run_nowarn_function_2("nowarn_bif_clash", arg1);
+        object temp38 = ListOn(Empty, new object[] { });
+        object temp39 = ListOn(Empty, new object[] { });
+        var items40 = new List<object>();
+        object temp41 = Pass_erl_lint.Run_pseudolocals_0();
+        foreach (object item42 in Each(temp41))
+        {
+            items40.Add(new object[] { item42, 0L });
+        }
+        object temp43 = From(items40);
+        object temp44 = ListOn(Empty, new object[] { });
+        object temp45 = Pass_gb_sets.Run_new_0();
+        object temp46 = Builtin("maps", "new", new object[] { });
+        object temp47 = new object[] { "usage", temp13, temp44, temp45, temp46 };
+        object temp48 = Builtin("maps", "new", new object[] { });
+        object temp49 = Pass_sets.Run_new_0();
+        object temp50 = Builtin("maps", "new", new object[] { });
+        object temp51 = Builtin("maps", "new", new object[] { });
+        object temp52 = Builtin("maps", "new", new object[] { });
+        object temp53 = Pass_gb_sets.Run_empty_0();
+        object temp54 = ListOn(Empty, new object[] { });
+        object temp55 = Pass_proplists.Run_get_value_3("features", arg1, temp54);
+        object temp56 = Pass_erl_lint.Run_feature_keywords_0();
+
+        return new object[] { "lint", "start", "", temp14, temp18, temp19, temp20, arg1, temp21, temp22, temp24, temp25, temp27, temp28, temp29, temp30, temp31, temp32, temp33, temp34, temp35, temp36, temp8, temp37, temp38, temp39, arg0, "false", "false", temp43, "undefined", temp47, temp48, temp49, temp50, temp51, temp52, temp53, temp55, temp56, "none", "guard", "false", "false", "false" };
     }
 
     // erl_lint:parse_options/2
@@ -1536,159 +1795,293 @@ internal static partial class Pass_erl_lint
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Builtin("erlang", "atom_to_binary", new object[] { cons2.Head });
-            object result4;
-            if (temp3 is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "integer", null, 1, "big", false, out var field7) && Same(field7, 119L) && ReadBits(bits5, ref offset6, "integer", null, 1, "big", false, out var field8) && Same(field8, 97L) && ReadBits(bits5, ref offset6, "integer", null, 1, "big", false, out var field9) && Same(field9, 114L) && ReadBits(bits5, ref offset6, "integer", null, 1, "big", false, out var field10) && Same(field10, 110L) && ReadBits(bits5, ref offset6, "integer", null, 1, "big", false, out var field11) && Same(field11, 95L) && ReadBits(bits5, ref offset6, "binary", null, 8, "big", false, out var field12) && offset6 == bits5.BitLength)
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                result4 = new object[] { field12, "true" };
-            }
-            else if (temp3 is BitString bits13 && StartBits(out var offset14) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field15) && Same(field15, 110L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field16) && Same(field16, 111L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field17) && Same(field17, 119L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field18) && Same(field18, 97L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field19) && Same(field19, 114L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field20) && Same(field20, 110L) && ReadBits(bits13, ref offset14, "integer", null, 1, "big", false, out var field21) && Same(field21, 95L) && ReadBits(bits13, ref offset14, "binary", null, 8, "big", false, out var field22) && offset14 == bits13.BitLength)
+                return Builtin("erlang", "is_atom", new object[] { cons2.Head });
+            }))
             {
-                result4 = new object[] { field22, "false" };
-            }
-            else
-            {
-                result4 = new object[] { "none", "none" };
-            }
-            object temp23 = result4;
-            if (!(temp23 is object[] { Length: 2 } tuple24))
-            {
-                throw Failure("badmatch", temp23);
-            }
-            _ = temp23;
-            object temp31 = Evaluate(() =>
-            {
-                object tried25;
-                try
+                object temp3 = Builtin("erlang", "atom_to_binary", new object[] { cons2.Head });
+                object result4;
+                if (temp3 is BitString bits5 && StartBits(out var offset6) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field7
+                ) && Same(field7, 119L) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field8
+                ) && Same(field8, 97L) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field9
+                ) && Same(field9, 114L) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field10
+                ) && Same(field10, 110L) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field11
+                ) && Same(field11, 95L) && ReadBits(
+                    bits5,
+                    ref offset6,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    out var field12
+                ) && offset6 == bits5.BitLength)
                 {
-                    tried25 = Builtin("erlang", "binary_to_existing_atom", new object[] { tuple24[0] });
+                    result4 = new object[] { field12, "true" };
                 }
-                catch (Fault exc27)
+                else if (temp3 is BitString bits13 && StartBits(out var offset14) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field15
+                ) && Same(field15, 110L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field16
+                ) && Same(field16, 111L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field17
+                ) && Same(field17, 119L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field18
+                ) && Same(field18, 97L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field19
+                ) && Same(field19, 114L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field20
+                ) && Same(field20, 110L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "integer",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    out var field21
+                ) && Same(field21, 95L) && ReadBits(
+                    bits13,
+                    ref offset14,
+                    "binary",
+                    null,
+                    8,
+                    "big",
+                    false,
+                    out var field22
+                ) && offset14 == bits13.BitLength)
                 {
-                    object temp28 = exc27.Triple;
-                    object result29;
-                    if (temp28 is object[] { Length: 3 } tuple30)
-                    {
-                        result29 = ListOn(Empty, new object[] {  });
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                    tried25 = result29;
-                }
-                return tried25;
-            });
-            _ = temp31;
-            object temp38 = Evaluate(() =>
-            {
-                object temp32 = Builtin("erlang", "is_atom", new object[] { temp31 });
-                if (!(temp32 is "true"))
-                {
-                    object result33;
-                        result33 = arg1;
-                    return result33;
-                }
-                _ = temp32;
-                object temp34 = Pass_erl_lint.Run_bool_options_0();
-                object temp35 = Builtin("lists", "keymember", new object[] { temp31, 1L, temp34 });
-                if (!(temp35 is "true"))
-                {
-                    object result36;
-                        result36 = arg1;
-                    return result36;
-                }
-                _ = temp35;
-                object result37;
-                if (Guard(() =>
-                {
-                    return tuple24[1];
-                }))
-                {
-                    result37 = Pass_ordsets.Run_add_element_2(temp31, arg1);
-                }
-                else if (Guard(() =>
-                {
-                    return Unary("not", tuple24[1]);
-                }))
-                {
-                    result37 = Pass_ordsets.Run_del_element_2(temp31, arg1);
+                    result4 = new object[] { field22, "false" };
                 }
                 else
                 {
-                    throw Failure("if_clause");
+                    result4 = new object[] { "none", "none" };
                 }
-                return result37;
-            });
-            _ = temp38;
-            next0 = cons2.Tail;
-            next1 = temp38;
-            continue;
-        }
-        if (arg0 is Link cons39)
-        {
-            next0 = cons39.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_lint", "parse_options", new object[] { arg0, arg1 });
+                object temp23 = result4;
+                if (!(temp23 is object[] { Length: 2 } tuple24))
+                {
+                    throw Failure("badmatch", temp23);
+                }
+                _ = temp23;
+                object temp31 = Evaluate(() =>
+                {
+                    object tried25;
+                    try
+                    {
+                        tried25 = Builtin("erlang", "binary_to_existing_atom", new object[] { tuple24[0] });
+                    }
+                    catch (Fault exc27)
+                    {
+                        object temp28 = exc27.Triple;
+                        object result29;
+                        if (temp28 is object[] { Length: 3 } tuple30)
+                        {
+                            result29 = ListOn(Empty, new object[] { });
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                        tried25 = result29;
+                    }
+
+                    return tried25;
+                });
+                _ = temp31;
+                object temp38 = Evaluate(() =>
+                {
+                    object temp32 = Builtin("erlang", "is_atom", new object[] { temp31 });
+                    if (!(temp32 is "true"))
+                    {
+                        object result33;
+                        result33 = arg1;
+
+                        return result33;
+                    }
+                    _ = temp32;
+                    object temp34 = Pass_erl_lint.Run_bool_options_0();
+                    object temp35 = Builtin("lists", "keymember", new object[] { temp31, 1L, temp34 });
+                    if (!(temp35 is "true"))
+                    {
+                        object result36;
+                        result36 = arg1;
+
+                        return result36;
+                    }
+                    _ = temp35;
+                    object result37;
+                    if (Guard(() =>
+                    {
+                        return tuple24[1];
+                    }))
+                    {
+                        result37 = Pass_ordsets.Run_add_element_2(temp31, arg1);
+                    }
+                    else if (Guard(() =>
+                    {
+                        return Unary("not", tuple24[1]);
+                    }))
+                    {
+                        result37 = Pass_ordsets.Run_del_element_2(temp31, arg1);
+                    }
+                    else
+                    {
+                        throw Failure("if_clause");
+                    }
+
+                    return result37;
+                });
+                _ = temp38;
+                next0 = cons2.Tail;
+                next1 = temp38;
+                continue;
+            }
+            if (arg0 is Link cons39)
+            {
+                next0 = cons39.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_lint", "parse_options", new object[] { arg0, arg1 });
         }
     }
 
     // erl_lint:bool_options/0
     internal static object Run_bool_options_0()
     {
-            object temp2 = new object[] { "unused_vars", "true" };
-            object temp3 = new object[] { "underscore_match", "true" };
-            object temp4 = new object[] { "export_all", "true" };
-            object temp5 = new object[] { "export_vars", "false" };
-            object temp6 = new object[] { "export_var_subexpr", "true" };
-            object temp7 = new object[] { "shadow_vars", "true" };
-            object temp8 = new object[] { "unused_import", "false" };
-            object temp9 = new object[] { "unused_function", "true" };
-            object temp10 = new object[] { "unused_type", "true" };
-            object temp11 = new object[] { "bif_clash", "true" };
-            object temp12 = new object[] { "unused_record", "true" };
-            object temp13 = new object[] { "deprecated_function", "true" };
-            object temp14 = new object[] { "deprecated_type", "true" };
-            object temp15 = new object[] { "deprecated_callback", "true" };
-            object temp16 = new object[] { "deprecated_catch", "true" };
-            object temp17 = new object[] { "obsolete_guard", "true" };
-            object temp18 = new object[] { "obsolete_bool_op", "false" };
-            object temp19 = new object[] { "untyped_record", "false" };
-            object temp20 = new object[] { "missing_spec", "false" };
-            object temp21 = new object[] { "missing_spec_documented", "false" };
-            object temp22 = new object[] { "missing_spec_all", "false" };
-            object temp23 = new object[] { "removed", "true" };
-            object temp24 = new object[] { "nif_inline", "true" };
-            object temp25 = new object[] { "keywords", "false" };
-            object temp26 = new object[] { "redefined_builtin_type", "true" };
-            object temp27 = new object[] { "match_float_zero", "true" };
-            object temp28 = new object[] { "match_alias_pats", "true" };
-            object temp29 = new object[] { "update_literal", "true" };
-            object temp30 = new object[] { "behaviours", "true" };
-            object temp31 = new object[] { "conflicting_behaviours", "true" };
-            object temp32 = new object[] { "undefined_behaviour_func", "true" };
-            object temp33 = new object[] { "undefined_behaviour", "true" };
-            object temp34 = new object[] { "undefined_behaviour_callbacks", "true" };
-            object temp35 = new object[] { "ill_defined_behaviour_callbacks", "true" };
-            object temp36 = new object[] { "ill_defined_optional_callbacks", "true" };
-            object temp37 = new object[] { "unexported_function", "true" };
-            object temp38 = new object[] { "novalue", "true" };
-            object temp39 = new object[] { "undefined_field", "true" };
-            object temp40 = new object[] { "unsafe_function", "true" };
-            object temp41 = new object[] { "possibly_unsafe_function", "false" };
-            object temp42 = new object[] { "native_record_header", "true" };
-            return ListOn(Empty, new object[] { temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14, temp15, temp16, temp17, temp18, temp19, temp20, temp21, temp22, temp23, temp24, temp25, temp26, temp27, temp28, temp29, temp30, temp31, temp32, temp33, temp34, temp35, temp36, temp37, temp38, temp39, temp40, temp41, temp42 });
+        object temp2 = new object[] { "unused_vars", "true" };
+        object temp3 = new object[] { "underscore_match", "true" };
+        object temp4 = new object[] { "export_all", "true" };
+        object temp5 = new object[] { "export_vars", "false" };
+        object temp6 = new object[] { "export_var_subexpr", "true" };
+        object temp7 = new object[] { "shadow_vars", "true" };
+        object temp8 = new object[] { "unused_import", "false" };
+        object temp9 = new object[] { "unused_function", "true" };
+        object temp10 = new object[] { "unused_type", "true" };
+        object temp11 = new object[] { "bif_clash", "true" };
+        object temp12 = new object[] { "unused_record", "true" };
+        object temp13 = new object[] { "deprecated_function", "true" };
+        object temp14 = new object[] { "deprecated_type", "true" };
+        object temp15 = new object[] { "deprecated_callback", "true" };
+        object temp16 = new object[] { "deprecated_catch", "true" };
+        object temp17 = new object[] { "obsolete_guard", "true" };
+        object temp18 = new object[] { "obsolete_bool_op", "false" };
+        object temp19 = new object[] { "untyped_record", "false" };
+        object temp20 = new object[] { "missing_spec", "false" };
+        object temp21 = new object[] { "missing_spec_documented", "false" };
+        object temp22 = new object[] { "missing_spec_all", "false" };
+        object temp23 = new object[] { "removed", "true" };
+        object temp24 = new object[] { "nif_inline", "true" };
+        object temp25 = new object[] { "keywords", "false" };
+        object temp26 = new object[] { "redefined_builtin_type", "true" };
+        object temp27 = new object[] { "match_float_zero", "true" };
+        object temp28 = new object[] { "match_alias_pats", "true" };
+        object temp29 = new object[] { "update_literal", "true" };
+        object temp30 = new object[] { "behaviours", "true" };
+        object temp31 = new object[] { "conflicting_behaviours", "true" };
+        object temp32 = new object[] { "undefined_behaviour_func", "true" };
+        object temp33 = new object[] { "undefined_behaviour", "true" };
+        object temp34 = new object[] { "undefined_behaviour_callbacks", "true" };
+        object temp35 = new object[] { "ill_defined_behaviour_callbacks", "true" };
+        object temp36 = new object[] { "ill_defined_optional_callbacks", "true" };
+        object temp37 = new object[] { "unexported_function", "true" };
+        object temp38 = new object[] { "novalue", "true" };
+        object temp39 = new object[] { "undefined_field", "true" };
+        object temp40 = new object[] { "unsafe_function", "true" };
+        object temp41 = new object[] { "possibly_unsafe_function", "false" };
+        object temp42 = new object[] { "native_record_header", "true" };
+
+        return ListOn(
+            Empty,
+            new object[] { temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14, temp15, temp16, temp17, temp18, temp19, temp20, temp21, temp22, temp23, temp24, temp25, temp26, temp27, temp28, temp29, temp30, temp31, temp32, temp33, temp34, temp35, temp36, temp37, temp38, temp39, temp40, temp41, temp42 }
+        );
     }
 
     // erl_lint:is_warn_enabled/2
@@ -1704,132 +2097,148 @@ internal static partial class Pass_erl_lint
     // erl_lint:return_status/1
     internal static object Run_return_status_1(object arg0)
     {
-            object temp2 = Record(arg0, "lint", 45)[25];
-            object temp3 = Pass_erl_lint.Run_pack_warnings_1(temp2);
-            _ = temp3;
-            object temp4 = Record(arg0, "lint", 45)[24];
-            object temp5 = Pass_erl_lint.Run_pack_errors_1(temp4);
-            if (ReferenceEquals(temp5, Empty))
-            {
-                return new object[] { "ok", temp3 };
-            }
-                return new object[] { "error", temp5, temp3 };
+        object temp2 = Record(arg0, "lint", 45)[25];
+        object temp3 = Pass_erl_lint.Run_pack_warnings_1(temp2);
+        _ = temp3;
+        object temp4 = Record(arg0, "lint", 45)[24];
+        object temp5 = Pass_erl_lint.Run_pack_errors_1(temp4);
+        if (ReferenceEquals(temp5, Empty))
+        {
+            return new object[] { "ok", temp3 };
+        }
+
+        return new object[] { "error", temp5, temp3 };
     }
 
     // erl_lint:pack_errors/1
     internal static object Run_pack_errors_1(object arg0)
     {
-            object temp12 = new Closure(2, args2 =>
+        object temp12 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_File_9;
+            object merged_E_10;
+            object merged_I_11;
+            if (args2[0] is object[] { Length: 2 } tuple5)
             {
-                object result4;
-                object merged_File_9;
-                object merged_E_10;
-                object merged_I_11;
-                if (args2[0] is object[] { Length: 2 } tuple5)
-                {
-                    object temp6 = new object[] { args2[1], tuple5[1] };
-                    object temp7 = new object[] { tuple5[0], temp6 };
-                    object temp8 = Binary("-", args2[1], 1L);
-                    result4 = new object[] { temp7, temp8 };
-                    merged_File_9 = tuple5[0];
-                    merged_E_10 = tuple5[1];
-                    merged_I_11 = args2[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp13 = Unary("-", 1L);
-            object temp14 = Builtin("lists", "mapfoldl", new object[] { temp12, temp13, arg0 });
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
+                object temp6 = new object[] { args2[1], tuple5[1] };
+                object temp7 = new object[] { tuple5[0], temp6 };
+                object temp8 = Binary("-", args2[1], 1L);
+                result4 = new object[] { temp7, temp8 };
+                merged_File_9 = tuple5[0];
+                merged_E_10 = tuple5[1];
+                merged_I_11 = args2[1];
             }
-            _ = temp14;
-            object temp30 = new Closure(1, args16 =>
+            else
             {
-                object result18;
-                object merged_File_28;
-                object merged_EIs_29;
-                if (args16[0] is object[] { Length: 2 } tuple19)
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp13 = Unary("-", 1L);
+        object temp14 = Builtin("lists", "mapfoldl", new object[] { temp12, temp13, arg0 });
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        object temp30 = new Closure(
+            1,
+            args16 =>
+        {
+            object result18;
+            object merged_File_28;
+            object merged_EIs_29;
+            if (args16[0] is object[] { Length: 2 } tuple19)
+            {
+                object temp26 = new Closure(
+                    1,
+                    args20 =>
                 {
-                    object temp26 = new Closure(1, args20 =>
+                    object result22;
+                    object merged__I_24;
+                    object merged_E_25;
+                    if (args20[0] is object[] { Length: 2 } tuple23)
                     {
-                        object result22;
-                        object merged__I_24;
-                        object merged_E_25;
-                        if (args20[0] is object[] { Length: 2 } tuple23)
-                        {
-                            result22 = tuple23[1];
-                            merged__I_24 = tuple23[0];
-                            merged_E_25 = tuple23[1];
-                        }
-                        else
-                        {
-                            throw Failure("function_clause");
-                        }
-                        return result22;
-                    });
-                    object temp27 = Builtin("lists", "map", new object[] { temp26, tuple19[1] });
-                    result18 = new object[] { tuple19[0], temp27 };
-                    merged_File_28 = tuple19[0];
-                    merged_EIs_29 = tuple19[1];
+                        result22 = tuple23[1];
+                        merged__I_24 = tuple23[0];
+                        merged_E_25 = tuple23[1];
+                    }
+                    else
+                    {
+                        throw Failure("function_clause");
+                    }
+
+                    return result22;
                 }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result18;
-            });
-            object temp31 = Pass_erl_lint.Run_pack_warnings_1(tuple15[0]);
-            return Builtin("lists", "map", new object[] { temp30, temp31 });
+                );
+                object temp27 = Builtin("lists", "map", new object[] { temp26, tuple19[1] });
+                result18 = new object[] { tuple19[0], temp27 };
+                merged_File_28 = tuple19[0];
+                merged_EIs_29 = tuple19[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result18;
+        }
+        );
+        object temp31 = Pass_erl_lint.Run_pack_warnings_1(tuple15[0]);
+
+        return Builtin("lists", "map", new object[] { temp30, temp31 });
     }
 
     // erl_lint:pack_warnings/1
     internal static object Run_pack_warnings_1(object arg0)
     {
-            var items2 = new List<object>();
-            var items3 = new List<object>();
-            object temp4 = arg0;
-            foreach (object item5 in Each(temp4))
+        var items2 = new List<object>();
+        var items3 = new List<object>();
+        object temp4 = arg0;
+        foreach (object item5 in Each(temp4))
+        {
+            if (!(item5 is object[] { Length: 2 } tuple6))
             {
-                if (!(item5 is object[] { Length: 2 } tuple6))
+                continue;
+            }
+            items3.Add(tuple6[0]);
+        }
+        object temp7 = From(items3);
+        object temp8 = Builtin("lists", "usort", new object[] { temp7 });
+        foreach (object item9 in Each(temp8))
+        {
+            var items10 = new List<object>();
+            object temp11 = arg0;
+            foreach (object item12 in Each(temp11))
+            {
+                if (!(item12 is object[] { Length: 2 } tuple13))
                 {
                     continue;
                 }
-                items3.Add(tuple6[0]);
-            }
-            object temp7 = From(items3);
-            object temp8 = Builtin("lists", "usort", new object[] { temp7 });
-            foreach (object item9 in Each(temp8))
-            {
-                var items10 = new List<object>();
-                object temp11 = arg0;
-                foreach (object item12 in Each(temp11))
+                if (Truth(Binary("=:=", tuple13[0], item9)))
                 {
-                    if (!(item12 is object[] { Length: 2 } tuple13))
-                    {
-                        continue;
-                    }
-                    if (Truth(Binary("=:=", tuple13[0], item9)))
-                    {
-                        items10.Add(tuple13[1]);
-                    }
+                    items10.Add(tuple13[1]);
                 }
-                object temp14 = From(items10);
-                object temp15 = Builtin("lists", "sort", new object[] { temp14 });
-                items2.Add(new object[] { item9, temp15 });
             }
-            return From(items2);
+            object temp14 = From(items10);
+            object temp15 = Builtin("lists", "sort", new object[] { temp14 });
+            items2.Add(new object[] { item9, temp15 });
+        }
+
+        return From(items2);
     }
 
     // erl_lint:add_error/2
     internal static object Run_add_error_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg1, "lint", 45)[26];
-            return Pass_erl_lint.Run_add_lint_error_3(arg0, temp2, arg1);
+        object temp2 = Record(arg1, "lint", 45)[26];
+
+        return Pass_erl_lint.Run_add_lint_error_3(arg0, temp2, arg1);
     }
 
     // erl_lint:add_error/3
@@ -1864,6 +2273,7 @@ internal static partial class Pass_erl_lint
             }
             _ = temp10;
             object temp12 = new object[] { tuple11[1], "erl_lint", temp9 };
+
             return Pass_erl_lint.Run_add_lint_error_3(temp12, tuple11[0], arg2);
         }
         throw NoClause("erl_lint", "add_error", new object[] { arg0, arg1, arg2 });
@@ -1872,129 +2282,141 @@ internal static partial class Pass_erl_lint
     // erl_lint:add_lint_error/3
     internal static object Run_add_lint_error_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg2;
-            object temp3 = new object[] { arg1, arg0 };
-            object temp4 = Record(arg2, "lint", 45)[24];
-            object temp5 = new Link(temp3, temp4);
-            var record6 = (object[])Record(temp2, "lint", 45).Clone();
-            record6[24] = temp5;
-            return record6;
+        object temp2 = arg2;
+        object temp3 = new object[] { arg1, arg0 };
+        object temp4 = Record(arg2, "lint", 45)[24];
+        object temp5 = new Link(temp3, temp4);
+        var record6 = (object[])Record(temp2, "lint", 45).Clone();
+        record6[24] = temp5;
+
+        return record6;
     }
 
     // erl_lint:add_warning/2
     internal static object Run_add_warning_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg1, "lint", 45)[26];
-            return Pass_erl_lint.Run_add_lint_warning_3(arg0, temp2, arg1);
+        object temp2 = Record(arg1, "lint", 45)[26];
+
+        return Pass_erl_lint.Run_add_lint_warning_3(arg0, temp2, arg1);
     }
 
     // erl_lint:add_warning/3
     internal static object Run_add_warning_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_erl_lint.Run_loc_2(arg0, arg2);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = new object[] { tuple3[1], "erl_lint", arg1 };
-            return Pass_erl_lint.Run_add_lint_warning_3(temp4, tuple3[0], arg2);
+        object temp2 = Pass_erl_lint.Run_loc_2(arg0, arg2);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = new object[] { tuple3[1], "erl_lint", arg1 };
+
+        return Pass_erl_lint.Run_add_lint_warning_3(temp4, tuple3[0], arg2);
     }
 
     // erl_lint:add_lint_warning/3
     internal static object Run_add_lint_warning_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg2;
-            object temp3 = new object[] { arg1, arg0 };
-            object temp4 = Record(arg2, "lint", 45)[25];
-            object temp5 = new Link(temp3, temp4);
-            var record6 = (object[])Record(temp2, "lint", 45).Clone();
-            record6[25] = temp5;
-            return record6;
+        object temp2 = arg2;
+        object temp3 = new object[] { arg1, arg0 };
+        object temp4 = Record(arg2, "lint", 45)[25];
+        object temp5 = new Link(temp3, temp4);
+        var record6 = (object[])Record(temp2, "lint", 45).Clone();
+        record6[25] = temp5;
+
+        return record6;
     }
 
     // erl_lint:maybe_add_warning/3
     internal static object Run_maybe_add_warning_3(object arg0, object arg1, object arg2)
     {
-            object result2;
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_tuple", new object[] { arg1 });
-            }))
-            {
-                result2 = Builtin("erlang", "element", new object[] { 1L, arg1 });
-            }
-            else if (Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { arg1 });
-            }))
-            {
-                result2 = arg1;
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp3 = result2;
-            _ = temp3;
-            object temp4 = Pass_erl_lint.Run_is_warn_enabled_2(temp3, arg2);
-            if (temp4 is "true")
-            {
-                return Pass_erl_lint.Run_add_warning_3(arg0, arg1, arg2);
-            }
-            if (temp4 is "false")
-            {
-                return arg2;
-            }
-            throw Failure("case_clause", temp4);
+        object result2;
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_tuple", new object[] { arg1 });
+        }))
+        {
+            result2 = Builtin("erlang", "element", new object[] { 1L, arg1 });
+        }
+        else if (Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { arg1 });
+        }))
+        {
+            result2 = arg1;
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp3 = result2;
+        _ = temp3;
+        object temp4 = Pass_erl_lint.Run_is_warn_enabled_2(temp3, arg2);
+        if (temp4 is "true")
+        {
+            return Pass_erl_lint.Run_add_warning_3(arg0, arg1, arg2);
+        }
+        if (temp4 is "false")
+        {
+            return arg2;
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // erl_lint:loc/2
     internal static object Run_loc_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_anno.Run_location_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_erl_anno.Run_file_1(arg0);
-            if (temp3 is "undefined")
-            {
-                object temp5 = Record(arg1, "lint", 45)[26];
-                return new object[] { temp5, temp2 };
-            }
-                return new object[] { temp3, temp2 };
+        object temp2 = Pass_erl_anno.Run_location_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_erl_anno.Run_file_1(arg0);
+        if (temp3 is "undefined")
+        {
+            object temp5 = Record(arg1, "lint", 45)[26];
+
+            return new object[] { temp5, temp2 };
+        }
+
+        return new object[] { temp3, temp2 };
     }
 
     // erl_lint:forms/2
     internal static object Run_forms_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_lint.Run_eval_file_attribute_2(arg0, arg1);
-            _ = temp2;
-            object temp3 = Pass_erl_lint.Run_local_functions_1(temp2);
-            _ = temp3;
-            object temp4 = Record(arg1, "lint", 45)[7];
-            object temp5 = Pass_erl_lint.Run_auto_import_suppressed_1(temp4);
-            _ = temp5;
-            object temp6 = Pass_erl_lint.Run_disallowed_compile_flags_2(temp2, arg1);
-            _ = temp6;
-            object temp7 = temp6;
-            var record8 = (object[])Record(temp7, "lint", 45).Clone();
-            record8[9] = temp3;
-            record8[10] = temp5;
-            object temp9 = record8;
-            object temp10 = Pass_erl_lint.Run_includes_qlc_hrl_2(temp2, temp9);
-            _ = temp10;
-            object temp11 = Pass_erl_lint.Run_bif_clashes_2(temp2, temp10);
-            _ = temp11;
-            object temp12 = Pass_erl_lint.Run_not_deprecated_2(temp2, temp11);
-            _ = temp12;
-            object temp13 = Pass_erl_lint.Run_not_removed_2(temp2, temp12);
-            _ = temp13;
-            object temp14 = Pass_erl_lint.Run_not_unsafe_2(temp2, temp13);
-            _ = temp14;
-            object temp16 = new Closure(2, args15 => Pass_erl_lint.Run_form_2(args15[0], args15[1]), "erl_lint", "form");
-            object temp17 = Pass_erl_lint.Run_pre_scan_2(temp2, temp14);
-            object temp18 = Builtin("lists", "foldl", new object[] { temp16, temp17, temp2 });
-            _ = temp18;
-            return Pass_erl_lint.Run_post_traversal_check_2(temp2, temp18);
+        object temp2 = Pass_erl_lint.Run_eval_file_attribute_2(arg0, arg1);
+        _ = temp2;
+        object temp3 = Pass_erl_lint.Run_local_functions_1(temp2);
+        _ = temp3;
+        object temp4 = Record(arg1, "lint", 45)[7];
+        object temp5 = Pass_erl_lint.Run_auto_import_suppressed_1(temp4);
+        _ = temp5;
+        object temp6 = Pass_erl_lint.Run_disallowed_compile_flags_2(temp2, arg1);
+        _ = temp6;
+        object temp7 = temp6;
+        var record8 = (object[])Record(temp7, "lint", 45).Clone();
+        record8[9] = temp3;
+        record8[10] = temp5;
+        object temp9 = record8;
+        object temp10 = Pass_erl_lint.Run_includes_qlc_hrl_2(temp2, temp9);
+        _ = temp10;
+        object temp11 = Pass_erl_lint.Run_bif_clashes_2(temp2, temp10);
+        _ = temp11;
+        object temp12 = Pass_erl_lint.Run_not_deprecated_2(temp2, temp11);
+        _ = temp12;
+        object temp13 = Pass_erl_lint.Run_not_removed_2(temp2, temp12);
+        _ = temp13;
+        object temp14 = Pass_erl_lint.Run_not_unsafe_2(temp2, temp13);
+        _ = temp14;
+        object temp16 = new Closure(
+            2,
+            args15 => Pass_erl_lint.Run_form_2(args15[0], args15[1]),
+            "erl_lint",
+            "form"
+        );
+        object temp17 = Pass_erl_lint.Run_pre_scan_2(temp2, temp14);
+        object temp18 = Builtin("lists", "foldl", new object[] { temp16, temp17, temp2 });
+        _ = temp18;
+
+        return Pass_erl_lint.Run_post_traversal_check_2(temp2, temp18);
     }
 
     // erl_lint:pre_scan/2
@@ -2004,76 +2426,79 @@ internal static partial class Pass_erl_lint
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "compile")
-        {
-            object temp4 = Pass_erl_lint.Run_is_warn_enabled_2("export_all", arg1);
-            object temp7 = (Truth(temp4) ? Evaluate(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "compile")
             {
-                object temp5 = new Link(tuple3[3], Empty);
-                object temp6 = Builtin("lists", "flatten", new object[] { temp5 });
-                return Builtin("lists", "member", new object[] { "export_all", temp6 });
-            }) : "false");
-            if (temp7 is "true")
-            {
-                object temp9 = Pass_erl_lint.Run_add_warning_3(tuple3[1], "export_all", arg1);
-                next0 = cons2.Tail;
-                next1 = temp9;
-                continue;
+                object temp4 = Pass_erl_lint.Run_is_warn_enabled_2("export_all", arg1);
+                object temp7 = (Truth(temp4) ? Evaluate(() =>
+                {
+                    object temp5 = new Link(tuple3[3], Empty);
+                    object temp6 = Builtin("lists", "flatten", new object[] { temp5 });
+
+                    return Builtin("lists", "member", new object[] { "export_all", temp6 });
+                }) : "false");
+                if (temp7 is "true")
+                {
+                    object temp9 = Pass_erl_lint.Run_add_warning_3(tuple3[1], "export_all", arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp9;
+                    continue;
+                }
+                if (temp7 is "false")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    continue;
+                }
+                throw Failure("case_clause", temp7);
             }
-            if (temp7 is "false")
+            if (arg0 is Link cons10)
             {
-                next0 = cons2.Tail;
+                next0 = cons10.Tail;
                 next1 = arg1;
                 continue;
             }
-            throw Failure("case_clause", temp7);
-        }
-        if (arg0 is Link cons10)
-        {
-            next0 = cons10.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_lint", "pre_scan", new object[] { arg0, arg1 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_lint", "pre_scan", new object[] { arg0, arg1 });
         }
     }
 
     // erl_lint:includes_qlc_hrl/2
     internal static object Run_includes_qlc_hrl_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "file" && tuple5[3] is object[] { Length: 2 } tuple6))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "file" && tuple5[3] is object[] { Length: 2 } tuple6))
-                {
-                    continue;
-                }
-                object temp7 = Pass_filename.Run_basename_1(tuple6[0]);
-                if (Truth(Binary("=:=", temp7, Text("qlc.hrl"))))
-                {
-                    items2.Add(tuple6[0]);
-                }
+                continue;
             }
-            object temp8 = From(items2);
-            _ = temp8;
-            object temp9 = arg1;
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = Binary("=/=", temp8, temp10);
-            var record12 = (object[])Record(temp9, "lint", 45).Clone();
-            record12[28] = temp11;
-            return record12;
+            object temp7 = Pass_filename.Run_basename_1(tuple6[0]);
+            if (Truth(Binary("=:=", temp7, Text("qlc.hrl"))))
+            {
+                items2.Add(tuple6[0]);
+            }
+        }
+        object temp8 = From(items2);
+        _ = temp8;
+        object temp9 = arg1;
+        object temp10 = ListOn(Empty, new object[] { });
+        object temp11 = Binary("=/=", temp8, temp10);
+        var record12 = (object[])Record(temp9, "lint", 45).Clone();
+        record12[28] = temp11;
+
+        return record12;
     }
 
     // erl_lint:eval_file_attribute/2
     internal static object Run_eval_file_attribute_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg1, "lint", 45)[26];
-            return Pass_erl_lint.Run_eval_file_attr_2(arg0, temp2);
+        object temp2 = Record(arg1, "lint", 45)[26];
+
+        return Pass_erl_lint.Run_eval_file_attr_2(arg0, temp2);
     }
 
     // erl_lint:eval_file_attr/2
@@ -2087,6 +2512,7 @@ internal static partial class Pass_erl_lint
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "file" && tuple3[3] is object[] { Length: 2 } tuple4)
         {
             object temp5 = cons2.Head;
+
             return TransferCons(temp5, () => Pass_erl_lint.Step_Run_eval_file_attr_2(cons2.Tail, tuple4[0]));
         }
         if (arg0 is Link cons6)
@@ -2094,11 +2520,12 @@ internal static partial class Pass_erl_lint
             object temp7 = Pass_erl_lint.Run_set_form_file_2(cons6.Head, arg1);
             _ = temp7;
             object temp8 = temp7;
+
             return TransferCons(temp8, () => Pass_erl_lint.Step_Run_eval_file_attr_2(cons6.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("erl_lint", "eval_file_attr", new object[] { arg0, arg1 });
     }
@@ -2109,14 +2536,17 @@ internal static partial class Pass_erl_lint
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "attribute")
         {
             object temp3 = Pass_erl_anno.Run_set_file_2(arg1, tuple2[1]);
+
             return new object[] { "attribute", temp3, tuple2[2], tuple2[3] };
         }
         if (arg0 is object[] { Length: 5 } tuple4 && tuple4[0] is "function")
         {
             object temp5 = Pass_erl_anno.Run_set_file_2(arg1, tuple4[1]);
+
             return new object[] { "function", temp5, tuple4[2], tuple4[3], tuple4[4] };
         }
-            return arg0;
+
+        return arg0;
     }
 
     // erl_lint:set_file/2
@@ -2133,24 +2563,31 @@ internal static partial class Pass_erl_lint
             {
                 items2.Add(Pass_erl_lint.Run_anno_set_file_2(item4, arg1));
             }
+
             return From(items2);
         }
-            return Pass_erl_lint.Run_anno_set_file_2(arg0, arg1);
+
+        return Pass_erl_lint.Run_anno_set_file_2(arg0, arg1);
     }
 
     // erl_lint:anno_set_file/2
     internal static object Run_anno_set_file_2(object arg0, object arg1)
     {
-            object temp6 = new Closure(1, args2 =>
-            {
-                object result4;
-                object merged_Anno_5;
-                    result4 = Pass_erl_anno.Run_set_file_2(arg1, args2[0]);
-                merged_Anno_5 = args2[0];
-                return result4;
-            });
-            _ = temp6;
-            return Pass_erl_parse.Run_map_anno_2(temp6, arg0);
+        object temp6 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_Anno_5;
+            result4 = Pass_erl_anno.Run_set_file_2(arg1, args2[0]);
+            merged_Anno_5 = args2[0];
+
+            return result4;
+        }
+        );
+        _ = temp6;
+
+        return Pass_erl_parse.Run_map_anno_2(temp6, arg0);
     }
 
     // erl_lint:form/2
@@ -2169,6 +2606,7 @@ internal static partial class Pass_erl_lint
             object temp6 = arg1;
             var record7 = (object[])Record(temp6, "lint", 45).Clone();
             record7[26] = tuple5[0];
+
             return record7;
         }
         if (arg0 is object[] { Length: 4 } tuple8 && tuple8[0] is "attribute" && tuple8[2] is "compile")
@@ -2206,6 +2644,7 @@ internal static partial class Pass_erl_lint
             var record6 = (object[])Record(temp5, "lint", 45).Clone();
             record6[1] = "attribute";
             object temp7 = record6;
+
             return Pass_erl_lint.Run_attribute_state_2(arg0, temp7);
         }
         if (arg0 is object[] { Length: 4 } tuple8 && tuple8[0] is "attribute" && tuple8[2] is "module")
@@ -2220,27 +2659,29 @@ internal static partial class Pass_erl_lint
             record13[1] = "attribute";
             object temp14 = record13;
             _ = temp14;
+
             return Pass_erl_lint.Run_check_module_name_3(tuple8[3], tuple8[1], temp14);
         }
-            object temp15 = arg0;
-            object result16;
-            if (temp15 is object[] { Length: 2 } tuple17 && tuple17[0] is "eof")
-            {
-                result16 = Pass_erl_anno.Run_new_1(tuple17[1]);
-            }
-            else
-            {
-                result16 = Builtin("erlang", "element", new object[] { 2L, arg0 });
-            }
-            object temp18 = result16;
-            _ = temp18;
-            object temp19 = Pass_erl_lint.Run_add_error_3(temp18, "undefined_module", arg1);
-            _ = temp19;
-            object temp20 = temp19;
-            var record21 = (object[])Record(temp20, "lint", 45).Clone();
-            record21[1] = "attribute";
-            object temp22 = record21;
-            return Pass_erl_lint.Run_attribute_state_2(arg0, temp22);
+        object temp15 = arg0;
+        object result16;
+        if (temp15 is object[] { Length: 2 } tuple17 && tuple17[0] is "eof")
+        {
+            result16 = Pass_erl_anno.Run_new_1(tuple17[1]);
+        }
+        else
+        {
+            result16 = Builtin("erlang", "element", new object[] { 2L, arg0 });
+        }
+        object temp18 = result16;
+        _ = temp18;
+        object temp19 = Pass_erl_lint.Run_add_error_3(temp18, "undefined_module", arg1);
+        _ = temp19;
+        object temp20 = temp19;
+        var record21 = (object[])Record(temp20, "lint", 45).Clone();
+        record21[1] = "attribute";
+        object temp22 = record21;
+
+        return Pass_erl_lint.Run_attribute_state_2(arg0, temp22);
     }
 
     // erl_lint:attribute_state/2
@@ -2272,11 +2713,23 @@ internal static partial class Pass_erl_lint
         }
         if (arg0 is object[] { Length: 4 } tuple9 && tuple9[0] is "attribute" && tuple9[2] is "record" && tuple9[3] is object[] { Length: 2 } tuple10)
         {
-            return Pass_erl_lint.Run_record_def_5(tuple9[1], "tuple", tuple10[0], tuple10[1], arg1);
+            return Pass_erl_lint.Run_record_def_5(
+                tuple9[1],
+                "tuple",
+                tuple10[0],
+                tuple10[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple11 && tuple11[0] is "attribute" && tuple11[2] is "native_record" && tuple11[3] is object[] { Length: 2 } tuple12)
         {
-            return Pass_erl_lint.Run_record_def_5(tuple11[1], "native", tuple12[0], tuple12[1], arg1);
+            return Pass_erl_lint.Run_record_def_5(
+                tuple11[1],
+                "native",
+                tuple12[0],
+                tuple12[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple13 && tuple13[0] is "attribute" && tuple13[2] is "behaviour")
         {
@@ -2287,6 +2740,7 @@ internal static partial class Pass_erl_lint
             object temp18 = Binary("\u002B\u002B", temp15, temp17);
             var record19 = (object[])Record(temp14, "lint", 45).Clone();
             record19[3] = temp18;
+
             return record19;
         }
         if (arg0 is object[] { Length: 4 } tuple20 && tuple20[0] is "attribute" && tuple20[2] is "behavior")
@@ -2298,6 +2752,7 @@ internal static partial class Pass_erl_lint
             object temp25 = Binary("\u002B\u002B", temp22, temp24);
             var record26 = (object[])Record(temp21, "lint", 45).Clone();
             record26[3] = temp25;
+
             return record26;
         }
         if (arg0 is object[] { Length: 4 } tuple27 && tuple27[0] is "attribute" && tuple27[2] is "type" && tuple27[3] is object[] { Length: 3 } tuple28)
@@ -2306,7 +2761,15 @@ internal static partial class Pass_erl_lint
             object temp30 = new object[] { "type", tuple28[0], temp29 };
             object temp31 = Pass_erl_lint.Run_untrack_doc_2(temp30, arg1);
             _ = temp31;
-            return Pass_erl_lint.Run_type_def_6("type", tuple27[1], tuple28[0], tuple28[1], tuple28[2], temp31);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "type",
+                tuple27[1],
+                tuple28[0],
+                tuple28[1],
+                tuple28[2],
+                temp31
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple32 && tuple32[0] is "attribute" && tuple32[2] is "opaque" && tuple32[3] is object[] { Length: 3 } tuple33)
         {
@@ -2314,24 +2777,51 @@ internal static partial class Pass_erl_lint
             object temp35 = new object[] { "type", tuple33[0], temp34 };
             object temp36 = Pass_erl_lint.Run_untrack_doc_2(temp35, arg1);
             _ = temp36;
-            return Pass_erl_lint.Run_type_def_6("opaque", tuple32[1], tuple33[0], tuple33[1], tuple33[2], temp36);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "opaque",
+                tuple32[1],
+                tuple33[0],
+                tuple33[1],
+                tuple33[2],
+                temp36
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple37 && tuple37[0] is "attribute" && tuple37[2] is "nominal" && tuple37[3] is object[] { Length: 3 } tuple38)
         {
             object temp39 = Pass_erl_lint.Run_untrack_doc_2(arg0, arg1);
             _ = temp39;
-            return Pass_erl_lint.Run_type_def_6("nominal", tuple37[1], tuple38[0], tuple38[1], tuple38[2], temp39);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "nominal",
+                tuple37[1],
+                tuple38[0],
+                tuple38[1],
+                tuple38[2],
+                temp39
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple40 && tuple40[0] is "attribute" && tuple40[2] is "spec" && tuple40[3] is object[] { Length: 2 } tuple41)
         {
-            return Pass_erl_lint.Run_spec_decl_4(tuple40[1], tuple41[0], tuple41[1], arg1);
+            return Pass_erl_lint.Run_spec_decl_4(
+                tuple40[1],
+                tuple41[0],
+                tuple41[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple42 && tuple42[0] is "attribute" && tuple42[2] is "callback" && tuple42[3] is object[] { Length: 2 } tuple43)
         {
             object temp44 = new object[] { "callback", tuple43[0] };
             object temp45 = Pass_erl_lint.Run_untrack_doc_2(temp44, arg1);
             _ = temp45;
-            return Pass_erl_lint.Run_callback_decl_4(tuple42[1], tuple43[0], tuple43[1], temp45);
+
+            return Pass_erl_lint.Run_callback_decl_4(
+                tuple42[1],
+                tuple43[0],
+                tuple43[1],
+                temp45
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple46 && tuple46[0] is "attribute" && tuple46[2] is "optional_callbacks")
         {
@@ -2353,11 +2843,12 @@ internal static partial class Pass_erl_lint
         {
             return arg1;
         }
-            object temp51 = arg1;
-            var record52 = (object[])Record(temp51, "lint", 45).Clone();
-            record52[1] = "function";
-            object temp53 = record52;
-            return Pass_erl_lint.Run_function_state_2(arg0, temp53);
+        object temp51 = arg1;
+        var record52 = (object[])Record(temp51, "lint", 45).Clone();
+        record52[1] = "function";
+        object temp53 = record52;
+
+        return Pass_erl_lint.Run_function_state_2(arg0, temp53);
     }
 
     // erl_lint:track_doc/2
@@ -2366,12 +2857,15 @@ internal static partial class Pass_erl_lint
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "attribute" && arg1 is object[] { Length: 45 } tuple3 && tuple3[0] is "lint" && Guard(() =>
         {
             object temp4 = Builtin("erlang", "is_list", new object[] { tuple2[3] });
+
             return (Truth(temp4) ? "true" : Evaluate(() =>
             {
                 object temp5 = Builtin("erlang", "is_binary", new object[] { tuple2[3] });
+
                 return (Truth(temp5) ? "true" : Evaluate(() =>
                 {
                     object temp6 = Binary("=:=", tuple2[3], "false");
+
                     return (Truth(temp6) ? "true" : Evaluate(() =>
                     {
                         return Binary("=:=", tuple2[3], "hidden");
@@ -2385,6 +2879,7 @@ internal static partial class Pass_erl_lint
             {
                 object temp10 = Pass_erl_anno.Run_line_1(tuple9[1]);
                 object temp11 = new object[] { tuple2[2], "duplicate_doc_attribute", temp10 };
+
                 return Pass_erl_lint.Run_add_error_3(tuple2[1], temp11, arg1);
             }
             if (temp7 is "false")
@@ -2394,11 +2889,18 @@ internal static partial class Pass_erl_lint
                 {
                     return Binary("=:=", tuple2[3], "false");
                 }));
-                return Pass_erl_lint.Run_update_doc_attr_4(tuple2[2], tuple2[1], temp13, arg1);
+
+                return Pass_erl_lint.Run_update_doc_attr_4(
+                    tuple2[2],
+                    tuple2[1],
+                    temp13,
+                    arg1
+                );
             }
             throw Failure("case_clause", temp7);
         }
-            return arg1;
+
+        return arg1;
     }
 
     // erl_lint:get_doc_attr/2
@@ -2416,7 +2918,12 @@ internal static partial class Pass_erl_lint
     }
 
     // erl_lint:update_doc_attr/4
-    internal static object Run_update_doc_attr_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_update_doc_attr_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is "moduledoc" && arg3 is object[] { Length: 45 } tuple2 && tuple2[0] is "lint")
         {
@@ -2424,6 +2931,7 @@ internal static partial class Pass_erl_lint
             object temp4 = new object[] { "true", arg1, arg2 };
             var record5 = (object[])Record(temp3, "lint", 45).Clone();
             record5[44] = temp4;
+
             return record5;
         }
         if (arg0 is "doc" && arg3 is object[] { Length: 45 } tuple6 && tuple6[0] is "lint")
@@ -2432,6 +2940,7 @@ internal static partial class Pass_erl_lint
             object temp8 = new object[] { "true", arg1, arg2 };
             var record9 = (object[])Record(temp7, "lint", 45).Clone();
             record9[43] = temp8;
+
             return record9;
         }
         throw NoClause("erl_lint", "update_doc_attr", new object[] { arg0, arg1, arg2, arg3 });
@@ -2444,43 +2953,46 @@ internal static partial class Pass_erl_lint
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "callback" && tuple2[1] is object[] { Length: 3 } tuple3)
-        {
-            object temp4 = new object[] { "callback", tuple3[1], tuple3[2] };
-            next0 = temp4;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "callback" && tuple5[1] is object[] { Length: 2 } tuple6)
-        {
-            object temp7 = new object[] { "callback", tuple6[0], tuple6[1] };
-            next0 = temp7;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "function" && arg1 is object[] { Length: 45 } tuple9 && tuple9[0] is "lint" && tuple9[43] is object[] { Length: 3 } tuple10 && tuple10[2] is "true")
-        {
-            object temp11 = arg1;
-            object temp12 = new object[] { tuple8[1], tuple8[2] };
-            object temp13 = Pass_sets.Run_add_element_2(temp12, tuple9[33]);
-            var record14 = (object[])Record(temp11, "lint", 45).Clone();
-            record14[33] = temp13;
-            record14[43] = "false";
-            return record14;
-        }
-        if (arg0 is object[] { Length: 3 } tuple15 && tuple15[0] is "function" && arg1 is object[] { Length: 45 } tuple16 && tuple16[0] is "lint" && tuple16[44] is object[] { Length: 3 } tuple17 && tuple17[2] is "true")
-        {
-            object temp18 = arg1;
-            object temp19 = new object[] { tuple15[1], tuple15[2] };
-            object temp20 = Pass_sets.Run_add_element_2(temp19, tuple16[33]);
-            var record21 = (object[])Record(temp18, "lint", 45).Clone();
-            record21[33] = temp20;
-            record21[43] = "false";
-            return record21;
-        }
+            if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "callback" && tuple2[1] is object[] { Length: 3 } tuple3)
+            {
+                object temp4 = new object[] { "callback", tuple3[1], tuple3[2] };
+                next0 = temp4;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "callback" && tuple5[1] is object[] { Length: 2 } tuple6)
+            {
+                object temp7 = new object[] { "callback", tuple6[0], tuple6[1] };
+                next0 = temp7;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "function" && arg1 is object[] { Length: 45 } tuple9 && tuple9[0] is "lint" && tuple9[43] is object[] { Length: 3 } tuple10 && tuple10[2] is "true")
+            {
+                object temp11 = arg1;
+                object temp12 = new object[] { tuple8[1], tuple8[2] };
+                object temp13 = Pass_sets.Run_add_element_2(temp12, tuple9[33]);
+                var record14 = (object[])Record(temp11, "lint", 45).Clone();
+                record14[33] = temp13;
+                record14[43] = "false";
+
+                return record14;
+            }
+            if (arg0 is object[] { Length: 3 } tuple15 && tuple15[0] is "function" && arg1 is object[] { Length: 45 } tuple16 && tuple16[0] is "lint" && tuple16[44] is object[] { Length: 3 } tuple17 && tuple17[2] is "true")
+            {
+                object temp18 = arg1;
+                object temp19 = new object[] { tuple15[1], tuple15[2] };
+                object temp20 = Pass_sets.Run_add_element_2(temp19, tuple16[33]);
+                var record21 = (object[])Record(temp18, "lint", 45).Clone();
+                record21[33] = temp20;
+                record21[43] = "false";
+
+                return record21;
+            }
             object temp22 = arg1;
             var record23 = (object[])Record(temp22, "lint", 45).Clone();
             record23[43] = "false";
+
             return record23;
         }
     }
@@ -2490,11 +3002,23 @@ internal static partial class Pass_erl_lint
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "attribute" && tuple2[2] is "record" && tuple2[3] is object[] { Length: 2 } tuple3)
         {
-            return Pass_erl_lint.Run_record_def_5(tuple2[1], "tuple", tuple3[0], tuple3[1], arg1);
+            return Pass_erl_lint.Run_record_def_5(
+                tuple2[1],
+                "tuple",
+                tuple3[0],
+                tuple3[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute" && tuple4[2] is "native_record" && tuple4[3] is object[] { Length: 2 } tuple5)
         {
-            return Pass_erl_lint.Run_record_def_5(tuple4[1], "native", tuple5[0], tuple5[1], arg1);
+            return Pass_erl_lint.Run_record_def_5(
+                tuple4[1],
+                "native",
+                tuple5[0],
+                tuple5[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple6 && tuple6[0] is "attribute" && tuple6[2] is "import_record")
         {
@@ -2506,7 +3030,15 @@ internal static partial class Pass_erl_lint
             object temp10 = new object[] { "type", tuple8[0], temp9 };
             object temp11 = Pass_erl_lint.Run_untrack_doc_2(temp10, arg1);
             _ = temp11;
-            return Pass_erl_lint.Run_type_def_6("type", tuple7[1], tuple8[0], tuple8[1], tuple8[2], temp11);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "type",
+                tuple7[1],
+                tuple8[0],
+                tuple8[1],
+                tuple8[2],
+                temp11
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple12 && tuple12[0] is "attribute" && tuple12[2] is "opaque" && tuple12[3] is object[] { Length: 3 } tuple13)
         {
@@ -2514,17 +3046,38 @@ internal static partial class Pass_erl_lint
             object temp15 = new object[] { "type", tuple13[0], temp14 };
             object temp16 = Pass_erl_lint.Run_untrack_doc_2(temp15, arg1);
             _ = temp16;
-            return Pass_erl_lint.Run_type_def_6("opaque", tuple12[1], tuple13[0], tuple13[1], tuple13[2], temp16);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "opaque",
+                tuple12[1],
+                tuple13[0],
+                tuple13[1],
+                tuple13[2],
+                temp16
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple17 && tuple17[0] is "attribute" && tuple17[2] is "nominal" && tuple17[3] is object[] { Length: 3 } tuple18)
         {
             object temp19 = Pass_erl_lint.Run_untrack_doc_2(arg0, arg1);
             _ = temp19;
-            return Pass_erl_lint.Run_type_def_6("nominal", tuple17[1], tuple18[0], tuple18[1], tuple18[2], temp19);
+
+            return Pass_erl_lint.Run_type_def_6(
+                "nominal",
+                tuple17[1],
+                tuple18[0],
+                tuple18[1],
+                tuple18[2],
+                temp19
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple20 && tuple20[0] is "attribute" && tuple20[2] is "spec" && tuple20[3] is object[] { Length: 2 } tuple21)
         {
-            return Pass_erl_lint.Run_spec_decl_4(tuple20[1], tuple21[0], tuple21[1], arg1);
+            return Pass_erl_lint.Run_spec_decl_4(
+                tuple20[1],
+                tuple21[0],
+                tuple21[1],
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple22 && tuple22[0] is "attribute" && tuple22[2] is "doc")
         {
@@ -2541,6 +3094,7 @@ internal static partial class Pass_erl_lint
         if (arg0 is object[] { Length: 4 } tuple25 && tuple25[0] is "attribute")
         {
             object temp26 = new object[] { "attribute", tuple25[2] };
+
             return Pass_erl_lint.Run_add_error_3(tuple25[1], temp26, arg1);
         }
         if (arg0 is object[] { Length: 5 } tuple27 && tuple27[0] is "function")
@@ -2548,7 +3102,14 @@ internal static partial class Pass_erl_lint
             object temp28 = new object[] { "function", tuple27[2], tuple27[3] };
             object temp29 = Pass_erl_lint.Run_untrack_doc_2(temp28, arg1);
             _ = temp29;
-            return Pass_erl_lint.Run_function_5(tuple27[1], tuple27[2], tuple27[3], tuple27[4], temp29);
+
+            return Pass_erl_lint.Run_function_5(
+                tuple27[1],
+                tuple27[2],
+                tuple27[3],
+                tuple27[4],
+                temp29
+            );
         }
         if (arg0 is object[] { Length: 2 } tuple30 && tuple30[0] is "eof")
         {
@@ -2560,7 +3121,7 @@ internal static partial class Pass_erl_lint
     // erl_lint:eof/2
     internal static object Run_eof_2(object arg0, object arg1)
     {
-            return arg1;
+        return arg1;
     }
 
     // erl_lint:bif_clashes/2
@@ -2589,6 +3150,7 @@ internal static partial class Pass_erl_lint
             object temp10 = arg1;
             var record11 = (object[])Record(temp10, "lint", 45).Clone();
             record11[15] = temp9;
+
             return record11;
         }
         throw NoClause("erl_lint", "bif_clashes", new object[] { arg0, arg1 });
@@ -2657,7 +3219,9 @@ internal static partial class Pass_erl_lint
             }
             object temp28 = From(items23);
             _ = temp28;
-            object temp36 = new Closure(2, args29 =>
+            object temp36 = new Closure(
+                2,
+                args29 =>
             {
                 object result31;
                 object merged_M_33;
@@ -2674,14 +3238,17 @@ internal static partial class Pass_erl_lint
                 {
                     throw Failure("function_clause");
                 }
+
                 return result31;
-            });
+            }
+            );
             object temp37 = Builtin("lists", "foldl", new object[] { temp36, arg1, temp28 });
             _ = temp37;
             object temp38 = temp37;
             object temp39 = Pass_gb_sets.Run_from_list_1(temp22);
             var record40 = (object[])Record(temp38, "lint", 45).Clone();
             record40[16] = temp39;
+
             return record40;
         }
         throw NoClause("erl_lint", "not_deprecated", new object[] { arg0, arg1 });
@@ -2735,7 +3302,9 @@ internal static partial class Pass_erl_lint
             }
             object temp22 = From(items15);
             _ = temp22;
-            object temp32 = new Closure(2, args23 =>
+            object temp32 = new Closure(
+                2,
+                args23 =>
             {
                 object result25;
                 object merged_M_29;
@@ -2759,14 +3328,17 @@ internal static partial class Pass_erl_lint
                 {
                     throw Failure("function_clause");
                 }
+
                 return result25;
-            });
+            }
+            );
             object temp33 = Builtin("lists", "foldl", new object[] { temp32, arg1, temp14 });
             _ = temp33;
             object temp34 = temp33;
             object temp35 = Pass_gb_sets.Run_from_list_1(temp22);
             var record36 = (object[])Record(temp34, "lint", 45).Clone();
             record36[17] = temp35;
+
             return record36;
         }
         throw NoClause("erl_lint", "not_removed", new object[] { arg0, arg1 });
@@ -2835,7 +3407,9 @@ internal static partial class Pass_erl_lint
             }
             object temp28 = From(items23);
             _ = temp28;
-            object temp36 = new Closure(2, args29 =>
+            object temp36 = new Closure(
+                2,
+                args29 =>
             {
                 object result31;
                 object merged_M_33;
@@ -2852,14 +3426,17 @@ internal static partial class Pass_erl_lint
                 {
                     throw Failure("function_clause");
                 }
+
                 return result31;
-            });
+            }
+            );
             object temp37 = Builtin("lists", "foldl", new object[] { temp36, arg1, temp28 });
             _ = temp37;
             object temp38 = temp37;
             object temp39 = Pass_gb_sets.Run_from_list_1(temp22);
             var record40 = (object[])Record(temp38, "lint", 45).Clone();
             record40[18] = temp39;
+
             return record40;
         }
         throw NoClause("erl_lint", "not_unsafe", new object[] { arg0, arg1 });
@@ -2868,221 +3445,231 @@ internal static partial class Pass_erl_lint
     // erl_lint:disallowed_compile_flags/2
     internal static object Run_disallowed_compile_flags_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile" && tuple5[3] is "nowarn_bif_clash"))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile" && tuple5[3] is "nowarn_bif_clash"))
+                continue;
+            }
+            object temp6 = Pass_erl_lint.Run_loc_2(tuple5[1], arg1);
+            object temp7 = new Link(temp6, Empty);
+            foreach (object item8 in Each(temp7))
+            {
+                if (!(item8 is object[] { Length: 2 } tuple9))
                 {
                     continue;
                 }
-                object temp6 = Pass_erl_lint.Run_loc_2(tuple5[1], arg1);
-                object temp7 = new Link(temp6, Empty);
-                foreach (object item8 in Each(temp7))
-                {
-                    if (!(item8 is object[] { Length: 2 } tuple9))
-                    {
-                        continue;
-                    }
-                    object temp10 = Record(arg1, "lint", 45)[26];
-                    object temp11 = new object[] { tuple9[1], "erl_lint", "disallowed_nowarn_bif_clash" };
-                    items2.Add(new object[] { temp10, temp11 });
-                }
+                object temp10 = Record(arg1, "lint", 45)[26];
+                object temp11 = new object[] { tuple9[1], "erl_lint", "disallowed_nowarn_bif_clash" };
+                items2.Add(new object[] { temp10, temp11 });
             }
-            object temp12 = From(items2);
-            _ = temp12;
-            var items13 = new List<object>();
-            object temp14 = arg0;
-            foreach (object item15 in Each(temp14))
+        }
+        object temp12 = From(items2);
+        _ = temp12;
+        var items13 = new List<object>();
+        object temp14 = arg0;
+        foreach (object item15 in Each(temp14))
+        {
+            if (!(item15 is object[] { Length: 4 } tuple16 && tuple16[0] is "attribute" && tuple16[2] is "compile" && tuple16[3] is object[] { Length: 2 } tuple17 && tuple17[0] is "nowarn_bif_clash" && tuple17[1] is object[] { Length: 2 } tuple18))
             {
-                if (!(item15 is object[] { Length: 4 } tuple16 && tuple16[0] is "attribute" && tuple16[2] is "compile" && tuple16[3] is object[] { Length: 2 } tuple17 && tuple17[0] is "nowarn_bif_clash" && tuple17[1] is object[] { Length: 2 } tuple18))
+                continue;
+            }
+            object temp19 = Pass_erl_lint.Run_loc_2(tuple16[1], arg1);
+            object temp20 = new Link(temp19, Empty);
+            foreach (object item21 in Each(temp20))
+            {
+                if (!(item21 is object[] { Length: 2 } tuple22))
                 {
                     continue;
                 }
-                object temp19 = Pass_erl_lint.Run_loc_2(tuple16[1], arg1);
-                object temp20 = new Link(temp19, Empty);
-                foreach (object item21 in Each(temp20))
-                {
-                    if (!(item21 is object[] { Length: 2 } tuple22))
-                    {
-                        continue;
-                    }
-                    object temp23 = Record(arg1, "lint", 45)[26];
-                    object temp24 = new object[] { tuple22[1], "erl_lint", "disallowed_nowarn_bif_clash" };
-                    items13.Add(new object[] { temp23, temp24 });
-                }
+                object temp23 = Record(arg1, "lint", 45)[26];
+                object temp24 = new object[] { tuple22[1], "erl_lint", "disallowed_nowarn_bif_clash" };
+                items13.Add(new object[] { temp23, temp24 });
             }
-            object temp25 = From(items13);
-            _ = temp25;
-            object temp26 = Unary("not", Pass_erl_lint.Run_is_warn_enabled_2("bif_clash", arg1));
-            _ = temp26;
-            object result27;
-            if (Guard(() =>
+        }
+        object temp25 = From(items13);
+        _ = temp25;
+        object temp26 = Unary("not", Pass_erl_lint.Run_is_warn_enabled_2("bif_clash", arg1));
+        _ = temp26;
+        object result27;
+        if (Guard(() =>
+        {
+            object temp28 = temp26;
+
+            return (Truth(temp28) ? Evaluate(() =>
             {
-                object temp28 = temp26;
-                return (Truth(temp28) ? Evaluate(() =>
-                {
-                    object temp29 = ListOn(Empty, new object[] {  });
-                    return Binary("=:=", temp12, temp29);
-                }) : "false");
-            }))
-            {
-                object temp30 = Record(arg1, "lint", 45)[26];
-                object temp31 = new object[] { "erl_lint", "disallowed_nowarn_bif_clash" };
-                object temp32 = new object[] { temp30, temp31 };
-                object temp33 = Record(arg1, "lint", 45)[24];
-                result27 = new Link(temp32, temp33);
-            }
-            else if (Guard(() =>
-            {
-                return temp26;
-            }))
-            {
-                object temp34 = Record(arg1, "lint", 45)[24];
-                object temp35 = Binary("\u002B\u002B", temp25, temp34);
-                result27 = Binary("\u002B\u002B", temp12, temp35);
-            }
-            else if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp36 = Record(arg1, "lint", 45)[24];
-                result27 = Binary("\u002B\u002B", temp25, temp36);
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp37 = result27;
-            _ = temp37;
-            object temp38 = arg1;
-            var record39 = (object[])Record(temp38, "lint", 45).Clone();
-            record39[24] = temp37;
-            return record39;
+                object temp29 = ListOn(Empty, new object[] { });
+
+                return Binary("=:=", temp12, temp29);
+            }) : "false");
+        }))
+        {
+            object temp30 = Record(arg1, "lint", 45)[26];
+            object temp31 = new object[] { "erl_lint", "disallowed_nowarn_bif_clash" };
+            object temp32 = new object[] { temp30, temp31 };
+            object temp33 = Record(arg1, "lint", 45)[24];
+            result27 = new Link(temp32, temp33);
+        }
+        else if (Guard(() =>
+        {
+            return temp26;
+        }))
+        {
+            object temp34 = Record(arg1, "lint", 45)[24];
+            object temp35 = Binary("\u002B\u002B", temp25, temp34);
+            result27 = Binary("\u002B\u002B", temp12, temp35);
+        }
+        else if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            object temp36 = Record(arg1, "lint", 45)[24];
+            result27 = Binary("\u002B\u002B", temp25, temp36);
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp37 = result27;
+        _ = temp37;
+        object temp38 = arg1;
+        var record39 = (object[])Record(temp38, "lint", 45).Clone();
+        record39[24] = temp37;
+
+        return record39;
     }
 
     // erl_lint:post_traversal_check/2
     internal static object Run_post_traversal_check_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_lint.Run_check_behaviour_1(arg1);
-            _ = temp2;
-            object temp3 = Pass_erl_lint.Run_check_deprecated_2(arg0, temp2);
-            _ = temp3;
-            object temp4 = Pass_erl_lint.Run_check_imports_2(arg0, temp3);
-            _ = temp4;
-            object temp5 = Pass_erl_lint.Run_check_inlines_2(arg0, temp4);
-            _ = temp5;
-            object temp6 = Pass_erl_lint.Run_check_undefined_functions_1(temp5);
-            _ = temp6;
-            object temp7 = Pass_erl_lint.Run_check_unused_functions_2(arg0, temp6);
-            _ = temp7;
-            object temp8 = Pass_erl_lint.Run_check_bif_clashes_2(arg0, temp7);
-            _ = temp8;
-            object temp9 = Pass_erl_lint.Run_check_specs_without_function_1(temp8);
-            _ = temp9;
-            object temp10 = Pass_erl_lint.Run_check_functions_without_spec_2(arg0, temp9);
-            _ = temp10;
-            object temp11 = Pass_erl_lint.Run_check_undefined_types_1(temp10);
-            _ = temp11;
-            object temp12 = Pass_erl_lint.Run_check_unused_types_2(arg0, temp11);
-            _ = temp12;
-            object temp13 = Pass_erl_lint.Run_check_untyped_records_2(arg0, temp12);
-            _ = temp13;
-            object temp14 = Pass_erl_lint.Run_check_on_load_1(temp13);
-            _ = temp14;
-            object temp15 = Pass_erl_lint.Run_check_export_record_2(arg0, temp14);
-            _ = temp15;
-            object temp16 = Pass_erl_lint.Run_check_unused_records_2(arg0, temp15);
-            _ = temp16;
-            object temp17 = Pass_erl_lint.Run_check_native_records_header_2(arg0, temp16);
-            _ = temp17;
-            object temp18 = Pass_erl_lint.Run_check_local_opaque_types_1(temp17);
-            _ = temp18;
-            object temp19 = Pass_erl_lint.Run_check_dialyzer_attribute_2(arg0, temp18);
-            _ = temp19;
-            object temp20 = Pass_erl_lint.Run_check_callback_information_1(temp19);
-            _ = temp20;
-            object temp21 = Pass_erl_lint.Run_check_nifs_2(arg0, temp20);
-            _ = temp21;
-            object temp22 = Pass_erl_lint.Run_check_unexported_functions_1(temp21);
-            _ = temp22;
-            object temp23 = Pass_erl_lint.Run_check_removed_2(arg0, temp22);
-            _ = temp23;
-            return Pass_erl_lint.Run_check_unsafe_2(arg0, temp23);
+        object temp2 = Pass_erl_lint.Run_check_behaviour_1(arg1);
+        _ = temp2;
+        object temp3 = Pass_erl_lint.Run_check_deprecated_2(arg0, temp2);
+        _ = temp3;
+        object temp4 = Pass_erl_lint.Run_check_imports_2(arg0, temp3);
+        _ = temp4;
+        object temp5 = Pass_erl_lint.Run_check_inlines_2(arg0, temp4);
+        _ = temp5;
+        object temp6 = Pass_erl_lint.Run_check_undefined_functions_1(temp5);
+        _ = temp6;
+        object temp7 = Pass_erl_lint.Run_check_unused_functions_2(arg0, temp6);
+        _ = temp7;
+        object temp8 = Pass_erl_lint.Run_check_bif_clashes_2(arg0, temp7);
+        _ = temp8;
+        object temp9 = Pass_erl_lint.Run_check_specs_without_function_1(temp8);
+        _ = temp9;
+        object temp10 = Pass_erl_lint.Run_check_functions_without_spec_2(arg0, temp9);
+        _ = temp10;
+        object temp11 = Pass_erl_lint.Run_check_undefined_types_1(temp10);
+        _ = temp11;
+        object temp12 = Pass_erl_lint.Run_check_unused_types_2(arg0, temp11);
+        _ = temp12;
+        object temp13 = Pass_erl_lint.Run_check_untyped_records_2(arg0, temp12);
+        _ = temp13;
+        object temp14 = Pass_erl_lint.Run_check_on_load_1(temp13);
+        _ = temp14;
+        object temp15 = Pass_erl_lint.Run_check_export_record_2(arg0, temp14);
+        _ = temp15;
+        object temp16 = Pass_erl_lint.Run_check_unused_records_2(arg0, temp15);
+        _ = temp16;
+        object temp17 = Pass_erl_lint.Run_check_native_records_header_2(arg0, temp16);
+        _ = temp17;
+        object temp18 = Pass_erl_lint.Run_check_local_opaque_types_1(temp17);
+        _ = temp18;
+        object temp19 = Pass_erl_lint.Run_check_dialyzer_attribute_2(arg0, temp18);
+        _ = temp19;
+        object temp20 = Pass_erl_lint.Run_check_callback_information_1(temp19);
+        _ = temp20;
+        object temp21 = Pass_erl_lint.Run_check_nifs_2(arg0, temp20);
+        _ = temp21;
+        object temp22 = Pass_erl_lint.Run_check_unexported_functions_1(temp21);
+        _ = temp22;
+        object temp23 = Pass_erl_lint.Run_check_removed_2(arg0, temp22);
+        _ = temp23;
+
+        return Pass_erl_lint.Run_check_unsafe_2(arg0, temp23);
     }
 
     // erl_lint:check_behaviour/1
     internal static object Run_check_behaviour_1(object arg0)
     {
-            object temp2 = Pass_erl_lint.Run_is_warn_enabled_2("behaviours", arg0);
-            if (temp2 is "true")
-            {
-                object temp4 = Record(arg0, "lint", 45)[3];
-                return Pass_erl_lint.Run_behaviour_check_2(temp4, arg0);
-            }
-            if (temp2 is "false")
-            {
-                return arg0;
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_erl_lint.Run_is_warn_enabled_2("behaviours", arg0);
+        if (temp2 is "true")
+        {
+            object temp4 = Record(arg0, "lint", 45)[3];
+
+            return Pass_erl_lint.Run_behaviour_check_2(temp4, arg0);
+        }
+        if (temp2 is "false")
+        {
+            return arg0;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_lint:behaviour_check/2
     internal static object Run_behaviour_check_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_erl_lint.Run_all_behaviour_callbacks_3(arg0, temp2, arg1);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_erl_lint.Run_all_behaviour_callbacks_3(arg0, temp2, arg1);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_erl_lint.Run_behaviour_missing_callbacks_2(tuple4[0], tuple4[1]);
+        _ = temp5;
+        object temp6 = Pass_erl_lint.Run_exports_1(arg1);
+        _ = temp6;
+        object temp16 = new Closure(
+            2,
+            args7 =>
+        {
+            object result9;
+            object merged_Bfs_14;
+            object merged_OBfs_15;
+            var items10 = new List<object>();
+            object temp11 = args7[0];
+            foreach (object item12 in Each(temp11))
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_erl_lint.Run_behaviour_missing_callbacks_2(tuple4[0], tuple4[1]);
-            _ = temp5;
-            object temp6 = Pass_erl_lint.Run_exports_1(arg1);
-            _ = temp6;
-            object temp16 = new Closure(2, args7 =>
-            {
-                object result9;
-                object merged_Bfs_14;
-                object merged_OBfs_15;
-                    var items10 = new List<object>();
-                    object temp11 = args7[0];
-                    foreach (object item12 in Each(temp11))
+                object temp13 = Unary("not", Builtin("lists", "member", new object[] { item12, args7[1] }));
+                if (Truth((Truth(temp13) ? "true" : Evaluate(() =>
                     {
-                        object temp13 = Unary("not", Builtin("lists", "member", new object[] { item12, args7[1] }));
-                        if (Truth((Truth(temp13) ? "true" : Evaluate(() =>
-                        {
-                            return Pass_gb_sets.Run_is_member_2(item12, temp6);
-                        }))))
-                        {
-                            items10.Add(item12);
-                        }
-                    }
-                    result9 = From(items10);
-                merged_Bfs_14 = args7[0];
-                merged_OBfs_15 = args7[1];
-                return result9;
-            });
-            _ = temp16;
-            var items17 = new List<object>();
-            object temp18 = tuple4[0];
-            foreach (object item19 in Each(temp18))
-            {
-                if (!(item19 is object[] { Length: 3 } tuple20))
+                        return Pass_gb_sets.Run_is_member_2(item12, temp6);
+                    }))))
                 {
-                    continue;
+                    items10.Add(item12);
                 }
-                object temp21 = temp16;
-                object temp22 = Apply(temp21, new object[] { tuple20[1], tuple20[2] });
-                items17.Add(new object[] { tuple20[0], temp22 });
             }
-            object temp23 = From(items17);
-            _ = temp23;
-            object temp24 = Pass_erl_lint.Run_behaviour_conflicting_2(temp23, temp5);
-            _ = temp24;
-            return Pass_erl_lint.Run_behaviour_deprecated_3(tuple4[0], temp6, temp24);
+            result9 = From(items10);
+            merged_Bfs_14 = args7[0];
+            merged_OBfs_15 = args7[1];
+
+            return result9;
+        }
+        );
+        _ = temp16;
+        var items17 = new List<object>();
+        object temp18 = tuple4[0];
+        foreach (object item19 in Each(temp18))
+        {
+            if (!(item19 is object[] { Length: 3 } tuple20))
+            {
+                continue;
+            }
+            object temp21 = temp16;
+            object temp22 = Apply(temp21, new object[] { tuple20[1], tuple20[2] });
+            items17.Add(new object[] { tuple20[0], temp22 });
+        }
+        object temp23 = From(items17);
+        _ = temp23;
+        object temp24 = Pass_erl_lint.Run_behaviour_conflicting_2(temp23, temp5);
+        _ = temp24;
+
+        return Pass_erl_lint.Run_behaviour_deprecated_3(tuple4[0], temp6, temp24);
     }
 
     // erl_lint:all_behaviour_callbacks/3
@@ -3093,28 +3680,29 @@ internal static partial class Pass_erl_lint
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_erl_lint.Run_behaviour_callbacks_3(tuple3[0], tuple3[1], arg2);
-            if (!(temp4 is object[] { Length: 3 } tuple5))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                throw Failure("badmatch", temp4);
+                object temp4 = Pass_erl_lint.Run_behaviour_callbacks_3(tuple3[0], tuple3[1], arg2);
+                if (!(temp4 is object[] { Length: 3 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = new object[] { tuple3[0], tuple3[1] };
+                object temp7 = new object[] { temp6, tuple5[0], tuple5[1] };
+                object temp8 = new Link(temp7, arg1);
+                next0 = cons2.Tail;
+                next1 = temp8;
+                next2 = tuple5[2];
+                continue;
             }
-            _ = temp4;
-            object temp6 = new object[] { tuple3[0], tuple3[1] };
-            object temp7 = new object[] { temp6, tuple5[0], tuple5[1] };
-            object temp8 = new Link(temp7, arg1);
-            next0 = cons2.Tail;
-            next1 = temp8;
-            next2 = tuple5[2];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp9 = Builtin("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp9, arg2 };
-        }
-        throw NoClause("erl_lint", "all_behaviour_callbacks", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp9 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp9, arg2 };
+            }
+            throw NoClause("erl_lint", "all_behaviour_callbacks", new object[] { arg0, arg1, arg2 });
         }
     }
 

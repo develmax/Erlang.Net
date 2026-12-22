@@ -28,7 +28,7 @@ internal static class BeamClosedTaggedAtomGuardChecks
         await BeamPassProbe.Verify(
             "beam_closed_tagged_atom_guard",
             source,
-            "4058e1b6e415c8159db7f46cf78954d2620b29eb7f0a04b151839c404bf0d500"
+            "edb7dc266e14265d91a68e5539785087098af1622e066ab310b22fb900ba6d28"
         );
     }
 }

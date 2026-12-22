@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_flatten
 {
     // beam_flatten:module/2
@@ -40,6 +41,7 @@ internal static partial class Pass_beam_flatten
             }
             object temp6 = From(items3);
             object temp7 = new object[] { tuple2[0], tuple2[1], tuple2[2], tuple2[3], temp6, tuple2[5] };
+
             return new object[] { "ok", temp7 };
         }
         throw NoClause("beam_flatten", "module", new object[] { arg0, arg1 });
@@ -52,6 +54,7 @@ internal static partial class Pass_beam_flatten
         {
             object temp3 = Pass_beam_flatten.Run_block_1(tuple2[4]);
             _ = temp3;
+
             return new object[] { "function", tuple2[1], tuple2[2], tuple2[3], temp3 };
         }
         throw NoClause("beam_flatten", "function", new object[] { arg0 });
@@ -60,8 +63,9 @@ internal static partial class Pass_beam_flatten
     // beam_flatten:block/1
     internal static object Run_block_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_flatten.Run_block_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_flatten.Run_block_2(arg0, temp2);
     }
 
     // beam_flatten:block/2
@@ -71,25 +75,25 @@ internal static partial class Pass_beam_flatten
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "block")
-        {
-            object temp4 = Pass_beam_flatten.Run_norm_block_2(tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = new Link(cons5.Head, arg1);
-            next0 = cons5.Tail;
-            next1 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_flatten", "block", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "block")
+            {
+                object temp4 = Pass_beam_flatten.Run_norm_block_2(tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                object temp6 = new Link(cons5.Head, arg1);
+                next0 = cons5.Tail;
+                next1 = temp6;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("beam_flatten", "block", new object[] { arg0, arg1 });
         }
     }
 
@@ -100,27 +104,27 @@ internal static partial class Pass_beam_flatten
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && ReferenceEquals(tuple3[1], Empty) && ReferenceEquals(tuple3[2], Empty) && tuple3[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "alloc")
-        {
-            object temp5 = Pass_beam_flatten.Run_norm_allocate_2(tuple4[2], tuple4[1]);
-            object temp6 = Builtin("lists", "reverse", new object[] { temp5, arg1 });
-            next0 = cons2.Tail;
-            next1 = temp6;
-            continue;
-        }
-        if (arg0 is Link cons7)
-        {
-            object temp8 = Pass_beam_flatten.Run_norm_1(cons7.Head);
-            object temp9 = new Link(temp8, arg1);
-            next0 = cons7.Tail;
-            next1 = temp9;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_flatten", "norm_block", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && ReferenceEquals(tuple3[1], Empty) && ReferenceEquals(tuple3[2], Empty) && tuple3[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "alloc")
+            {
+                object temp5 = Pass_beam_flatten.Run_norm_allocate_2(tuple4[2], tuple4[1]);
+                object temp6 = Builtin("lists", "reverse", new object[] { temp5, arg1 });
+                next0 = cons2.Tail;
+                next1 = temp6;
+                continue;
+            }
+            if (arg0 is Link cons7)
+            {
+                object temp8 = Pass_beam_flatten.Run_norm_1(cons7.Head);
+                object temp9 = new Link(temp8, arg1);
+                next0 = cons7.Tail;
+                next1 = temp9;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_flatten", "norm_block", new object[] { arg0, arg1 });
         }
     }
 
@@ -154,6 +158,7 @@ internal static partial class Pass_beam_flatten
         if (arg0 is object[] { Length: 4 } tuple22 && tuple22[0] is "set" && tuple22[1] is Link cons23 && ReferenceEquals(cons23.Tail, Empty) && tuple22[3] is "put_tuple2")
         {
             object temp24 = new object[] { "list", tuple22[2] };
+
             return new object[] { "put_tuple2", cons23.Head, temp24 };
         }
         if (arg0 is object[] { Length: 4 } tuple25 && tuple25[0] is "set" && tuple25[1] is Link cons26 && ReferenceEquals(cons26.Tail, Empty) && tuple25[2] is Link cons27 && ReferenceEquals(cons27.Tail, Empty) && tuple25[3] is object[] { Length: 2 } tuple28 && tuple28[0] is "get_tuple_element")
@@ -171,6 +176,7 @@ internal static partial class Pass_beam_flatten
         if (arg0 is object[] { Length: 4 } tuple35 && tuple35[0] is "set" && tuple35[1] is Link cons36 && ReferenceEquals(cons36.Tail, Empty) && tuple35[2] is Link cons37 && tuple35[3] is object[] { Length: 3 } tuple38 && tuple38[0] is "alloc" && tuple38[2] is object[] { Length: 3 } tuple39 && tuple39[0] is "put_map")
         {
             object temp40 = new object[] { "list", cons37.Tail };
+
             return new object[] { "put_map", tuple39[2], tuple39[1], cons37.Head, cons36.Head, tuple38[1], temp40 };
         }
         if (arg0 is object[] { Length: 4 } tuple41 && tuple41[0] is "set" && ReferenceEquals(tuple41[1], Empty) && ReferenceEquals(tuple41[2], Empty) && tuple41[3] is "remove_message")
@@ -202,16 +208,19 @@ internal static partial class Pass_beam_flatten
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[1] is "nostack" && ReferenceEquals(tuple2[3], Empty))
         {
             object temp3 = new object[] { "test_heap", tuple2[2], arg1 };
+
             return new Link(temp3, Empty);
         }
         if (arg0 is object[] { Length: 4 } tuple4 && tuple4[0] is "nozero" && Same(tuple4[2], 0L))
         {
             object temp5 = new object[] { "allocate", tuple4[1], arg1 };
+
             return new Link(temp5, tuple4[3]);
         }
         if (arg0 is object[] { Length: 4 } tuple6 && tuple6[0] is "nozero")
         {
             object temp7 = new object[] { "allocate_heap", tuple6[1], tuple6[2], arg1 };
+
             return new Link(temp7, tuple6[3]);
         }
         throw NoClause("beam_flatten", "norm_allocate", new object[] { arg0, arg1 });
@@ -235,6 +244,7 @@ internal static partial class Pass_beam_flatten
             object temp7 = result4;
             _ = temp7;
             object temp8 = new object[] { "atom", temp7 };
+
             return new object[] { "debug_line", temp8, tuple2[1], tuple2[2], tuple2[3], tuple2[4] };
         }
         throw NoClause("beam_flatten", "norm_debug_line", new object[] { arg0 });

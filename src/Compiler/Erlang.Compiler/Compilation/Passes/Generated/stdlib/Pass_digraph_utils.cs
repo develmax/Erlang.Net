@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_digraph_utils
 {
     // digraph_utils:reachable/2
@@ -35,57 +36,100 @@ internal static partial class Pass_digraph_utils
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(3, args2 => Pass_digraph_utils.Run_out_3(args2[0], args2[1], args2[2]), "digraph_utils", "out");
-            object temp4 = Pass_digraph_utils.Run_forest_4(arg1, temp3, arg0, "first");
+            object temp3 = new Closure(
+                3,
+                args2 => Pass_digraph_utils.Run_out_3(args2[0], args2[1], args2[2]),
+                "digraph_utils",
+                "out"
+            );
+            object temp4 = Pass_digraph_utils.Run_forest_4(
+                arg1,
+                temp3,
+                arg0,
+                "first"
+            );
+
             return Builtin("lists", "append", new object[] { temp4 });
         }
         throw NoClause("digraph_utils", "reachable", new object[] { arg0, arg1 });
     }
 
     // digraph_utils:forest/4
-    internal static object Run_forest_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_forest_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_sets.Run_new_0();
-            _ = temp2;
-            object temp10 = new Closure(2, args3 =>
+        object temp2 = Pass_sets.Run_new_0();
+        _ = temp2;
+        object temp10 = new Closure(
+            2,
+            args3 =>
+        {
+            object result5;
+            object merged_V_7;
+            object merged_T0_8;
+            object merged_LL_9;
+            if (args3[1] is object[] { Length: 2 } tuple6)
             {
-                object result5;
-                object merged_V_7;
-                object merged_T0_8;
-                object merged_LL_9;
-                if (args3[1] is object[] { Length: 2 } tuple6)
-                {
-                    result5 = Pass_digraph_utils.Run_pretraverse_6(arg3, args3[0], arg1, arg0, tuple6[0], tuple6[1]);
-                    merged_V_7 = args3[0];
-                    merged_T0_8 = tuple6[0];
-                    merged_LL_9 = tuple6[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result5;
-            });
-            _ = temp10;
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp12 = new object[] { temp2, temp11 };
-            object temp13 = Builtin("lists", "foldl", new object[] { temp10, temp12, arg2 });
-            if (!(temp13 is object[] { Length: 2 } tuple14))
-            {
-                throw Failure("badmatch", temp13);
+                result5 = Pass_digraph_utils.Run_pretraverse_6(
+                    arg3,
+                    args3[0],
+                    arg1,
+                    arg0,
+                    tuple6[0],
+                    tuple6[1]
+                );
+                merged_V_7 = args3[0];
+                merged_T0_8 = tuple6[0];
+                merged_LL_9 = tuple6[1];
             }
-            _ = temp13;
-            return tuple14[1];
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result5;
+        }
+        );
+        _ = temp10;
+        object temp11 = ListOn(Empty, new object[] { });
+        object temp12 = new object[] { temp2, temp11 };
+        object temp13 = Builtin("lists", "foldl", new object[] { temp10, temp12, arg2 });
+        if (!(temp13 is object[] { Length: 2 } tuple14))
+        {
+            throw Failure("badmatch", temp13);
+        }
+        _ = temp13;
+
+        return tuple14[1];
     }
 
     // digraph_utils:pretraverse/6
-    internal static object Run_pretraverse_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_pretraverse_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg0 is "first")
         {
             object temp2 = new Link(arg1, Empty);
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_digraph_utils.Run_ptraverse_6(temp2, arg2, arg3, arg4, temp3, arg5);
+            object temp3 = ListOn(Empty, new object[] { });
+
+            return Pass_digraph_utils.Run_ptraverse_6(
+                temp2,
+                arg2,
+                arg3,
+                arg4,
+                temp3,
+                arg5
+            );
         }
         if (arg0 is "not_first")
         {
@@ -93,10 +137,18 @@ internal static partial class Pass_digraph_utils
             if (temp4 is "false")
             {
                 object temp6 = arg2;
-                object temp7 = ListOn(Empty, new object[] {  });
+                object temp7 = ListOn(Empty, new object[] { });
                 object temp8 = Apply(temp6, new object[] { arg3, arg1, temp7 });
-                object temp9 = ListOn(Empty, new object[] {  });
-                return Pass_digraph_utils.Run_ptraverse_6(temp8, arg2, arg3, arg4, temp9, arg5);
+                object temp9 = ListOn(Empty, new object[] { });
+
+                return Pass_digraph_utils.Run_ptraverse_6(
+                    temp8,
+                    arg2,
+                    arg3,
+                    arg4,
+                    temp9,
+                    arg5
+                );
             }
             if (temp4 is "true")
             {
@@ -108,7 +160,14 @@ internal static partial class Pass_digraph_utils
     }
 
     // digraph_utils:ptraverse/6
-    internal static object Run_ptraverse_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Run_ptraverse_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -118,54 +177,56 @@ internal static partial class Pass_digraph_utils
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sets.Run_is_element_2(cons2.Head, arg3);
-            if (temp3 is "false")
+            if (arg0 is Link cons2)
             {
-                object temp5 = Pass_sets.Run_add_element_2(cons2.Head, arg3);
-                _ = temp5;
-                object temp6 = arg1;
-                object temp7 = Apply(temp6, new object[] { arg2, cons2.Head, cons2.Tail });
-                object temp8 = new Link(cons2.Head, arg4);
-                next0 = temp7;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = temp5;
-                next4 = temp8;
-                next5 = arg5;
-                continue;
+                object temp3 = Pass_sets.Run_is_element_2(cons2.Head, arg3);
+                if (temp3 is "false")
+                {
+                    object temp5 = Pass_sets.Run_add_element_2(cons2.Head, arg3);
+                    _ = temp5;
+                    object temp6 = arg1;
+                    object temp7 = Apply(temp6, new object[] { arg2, cons2.Head, cons2.Tail });
+                    object temp8 = new Link(cons2.Head, arg4);
+                    next0 = temp7;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp5;
+                    next4 = temp8;
+                    next5 = arg5;
+                    continue;
+                }
+                if (temp3 is "true")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "true")
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg4, Empty))
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                continue;
+                return new object[] { arg3, arg5 };
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg4, Empty))
-        {
-            return new object[] { arg3, arg5 };
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp9 = new Link(arg4, arg5);
-            return new object[] { arg3, temp9 };
-        }
-        throw NoClause("digraph_utils", "ptraverse", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp9 = new Link(arg4, arg5);
+
+                return new object[] { arg3, temp9 };
+            }
+            throw NoClause("digraph_utils", "ptraverse", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
     // digraph_utils:out/3
     internal static object Run_out_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_digraph.Run_out_neighbours_2(arg0, arg1);
-            return Binary("\u002B\u002B", temp2, arg2);
+        object temp2 = Pass_digraph.Run_out_neighbours_2(arg0, arg1);
+
+        return Binary("\u002B\u002B", temp2, arg2);
     }
 
 }

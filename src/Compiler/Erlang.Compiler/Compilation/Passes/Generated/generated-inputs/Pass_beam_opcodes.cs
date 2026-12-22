@@ -5,12 +5,13 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_opcodes
 {
     // beam_opcodes:format_number/0
     internal static object Run_format_number_0()
     {
-            return 0L;
+        return 0L;
     }
 
     // beam_opcodes:opcode/2
@@ -544,8 +545,9 @@ internal static partial class Pass_beam_opcodes
         {
             return 191L;
         }
-            object temp2 = ListOn(Empty, new object[] { arg0, arg1 });
-            return Builtin("erlang", "error", new object[] { "badarg", temp2 });
+        object temp2 = ListOn(Empty, new object[] { arg0, arg1 });
+
+        return Builtin("erlang", "error", new object[] { "badarg", temp2 });
     }
 
 }

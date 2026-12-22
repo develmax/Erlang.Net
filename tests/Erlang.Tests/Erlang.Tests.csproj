@@ -812,7 +812,7 @@
     <Compile Include="../../tools/Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs" Link="Compiler/Beam/BeamCorpusDiagnostics.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Resources/Compiler/otp-29.1.1-compiler.tsv" LogicalName="Erlang.Tests.Compiler.PinnedOtp2911" />
+    <EmbeddedResource Include="Resources/Compiler/otp-29.2.1-compiler.tsv" LogicalName="Erlang.Tests.Compiler.PinnedOtp2921" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../tools/Compiler/Erlang.CompilerPasses/PassClosure.cs" Link="Compiler/Beam/PassClosure.cs" />

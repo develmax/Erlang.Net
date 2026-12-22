@@ -58,7 +58,7 @@ internal static class BeamOrderedListBinaryPrefixRetryChecks
         await BeamPassProbe.Verify(
             "beam_ordered_list_binary_prefix_retry",
             source,
-            "e068ea844de823781e73685905a17f60f48c034778a83d6e0c2a5ad71f2124ec"
+            "34149032a5aedac1fe23fc88895f327f75b2d3deb257f5de213c6e30f64b384a"
         );
     }
 

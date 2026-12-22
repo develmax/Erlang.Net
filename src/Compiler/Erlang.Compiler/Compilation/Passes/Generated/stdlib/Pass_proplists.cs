@@ -26,6 +26,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_proplists
 {
     // proplists:property/1
@@ -38,7 +39,8 @@ internal static partial class Pass_proplists
         {
             return tuple2[0];
         }
-            return arg0;
+
+        return arg0;
     }
 
     // proplists:property/2
@@ -51,19 +53,21 @@ internal static partial class Pass_proplists
         {
             return arg0;
         }
-            return new object[] { arg0, arg1 };
+
+        return new object[] { arg0, arg1 };
     }
 
     // proplists:compact/1
     internal static object Run_compact_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_proplists.Run_property_1(item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_proplists.Run_property_1(item4));
+        }
+
+        return From(items2);
     }
 
     // proplists:is_defined/2
@@ -73,55 +77,58 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", cons2.Head, arg0);
-                }) : "false");
-            }))
-            {
-                return "true";
-            }
-            if (Guard(() =>
-            {
-                object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-                object temp6 = Binary("\u003E=", temp5, 1L);
-                return (Truth(temp6) ? Evaluate(() =>
+                    object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", cons2.Head, arg0);
+                    }) : "false");
+                }))
                 {
-                    object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    return Binary("=:=", temp7, arg0);
-                }) : "false");
-            }))
-            {
-                return "true";
+                    return "true";
+                }
+                if (Guard(() =>
+                {
+                    object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+                    object temp6 = Binary("\u003E=", temp5, 1L);
+
+                    return (Truth(temp6) ? Evaluate(() =>
+                    {
+                        object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                        return Binary("=:=", temp7, arg0);
+                    }) : "false");
+                }))
+                {
+                    return "true";
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                return "false";
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("proplists", "is_defined", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "is_defined", new object[] { arg0, arg1 });
         }
     }
 
     // proplists:get_value/2
     internal static object Run_get_value_2(object arg0, object arg1)
     {
-            return Pass_proplists.Run_get_value_3(arg0, arg1, "undefined");
+        return Pass_proplists.Run_get_value_3(arg0, arg1, "undefined");
     }
 
     // proplists:get_value/3
@@ -132,54 +139,58 @@ internal static partial class Pass_proplists
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", cons2.Head, arg0);
-                }) : "false");
-            }))
-            {
-                return "true";
-            }
-            if (Guard(() =>
-            {
-                object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-                object temp6 = Binary("\u003E=", temp5, 1L);
-                return (Truth(temp6) ? Evaluate(() =>
+                    object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", cons2.Head, arg0);
+                    }) : "false");
+                }))
                 {
-                    object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    return Binary("=:=", temp7, arg0);
-                }) : "false");
-            }))
-            {
-                object temp8 = cons2.Head;
-                if (temp8 is object[] { Length: 2 } tuple10)
-                {
-                    return tuple10[1];
+                    return "true";
                 }
+                if (Guard(() =>
+                {
+                    object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+                    object temp6 = Binary("\u003E=", temp5, 1L);
+
+                    return (Truth(temp6) ? Evaluate(() =>
+                    {
+                        object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                        return Binary("=:=", temp7, arg0);
+                    }) : "false");
+                }))
+                {
+                    object temp8 = cons2.Head;
+                    if (temp8 is object[] { Length: 2 } tuple10)
+                    {
+                        return tuple10[1];
+                    }
+
                     return arg2;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = arg2;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = arg2;
-                continue;
+                return arg2;
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("proplists", "get_value", new object[] { arg0, arg1, arg2 });
+            throw NoClause("proplists", "get_value", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -195,57 +206,62 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", cons2.Head, arg0);
-                }) : "false");
-            }))
-            {
-                object temp5 = "true";
-                return TransferCons(temp5, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
-            }
-            if (Guard(() =>
-            {
-                object temp6 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-                object temp7 = Binary("\u003E=", temp6, 1L);
-                return (Truth(temp7) ? Evaluate(() =>
+                    object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", cons2.Head, arg0);
+                    }) : "false");
+                }))
                 {
-                    object temp8 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    return Binary("=:=", temp8, arg0);
-                }) : "false");
-            }))
-            {
-                object temp9 = cons2.Head;
-                if (temp9 is object[] { Length: 2 } tuple11)
-                {
-                    object temp12 = tuple11[1];
-                    return TransferCons(temp12, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
+                    object temp5 = "true";
+
+                    return TransferCons(temp5, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
                 }
+                if (Guard(() =>
+                {
+                    object temp6 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+                    object temp7 = Binary("\u003E=", temp6, 1L);
+
+                    return (Truth(temp7) ? Evaluate(() =>
+                    {
+                        object temp8 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                        return Binary("=:=", temp8, arg0);
+                    }) : "false");
+                }))
+                {
+                    object temp9 = cons2.Head;
+                    if (temp9 is object[] { Length: 2 } tuple11)
+                    {
+                        object temp12 = tuple11[1];
+
+                        return TransferCons(temp12, () => Pass_proplists.Step_Run_get_all_values_2(arg0, cons2.Tail));
+                    }
                     next0 = arg0;
                     next1 = cons2.Tail;
                     continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                return ListOn(Empty, new object[] { });
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("proplists", "get_all_values", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "get_all_values", new object[] { arg0, arg1 });
         }
     }
 
@@ -256,53 +272,57 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", cons2.Head, arg0);
-                }) : "false");
-            }))
-            {
-                return "true";
-            }
-            if (Guard(() =>
-            {
-                object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-                object temp6 = Binary("\u003E=", temp5, 1L);
-                return (Truth(temp6) ? Evaluate(() =>
-                {
-                    object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    return Binary("=:=", temp7, arg0);
-                }) : "false");
-            }))
-            {
-                object temp8 = cons2.Head;
-                if (temp8 is object[] { Length: 2 } tuple10 && tuple10[1] is "true")
+                    object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", cons2.Head, arg0);
+                    }) : "false");
+                }))
                 {
                     return "true";
                 }
+                if (Guard(() =>
+                {
+                    object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+                    object temp6 = Binary("\u003E=", temp5, 1L);
+
+                    return (Truth(temp6) ? Evaluate(() =>
+                    {
+                        object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                        return Binary("=:=", temp7, arg0);
+                    }) : "false");
+                }))
+                {
+                    object temp8 = cons2.Head;
+                    if (temp8 is object[] { Length: 2 } tuple10 && tuple10[1] is "true")
+                    {
+                        return "true";
+                    }
+
                     return "false";
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                return "false";
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("proplists", "get_bool", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "get_bool", new object[] { arg0, arg1 });
         }
     }
 
@@ -318,64 +338,69 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", cons2.Head, arg0);
-                }) : "false");
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
-            }
-            if (Guard(() =>
-            {
-                object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-                object temp6 = Binary("\u003E=", temp5, 1L);
-                return (Truth(temp6) ? Evaluate(() =>
+                    object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", cons2.Head, arg0);
+                    }) : "false");
+                }))
                 {
-                    object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    return Binary("=:=", temp7, arg0);
-                }) : "false");
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+                    object temp6 = Binary("\u003E=", temp5, 1L);
+
+                    return (Truth(temp6) ? Evaluate(() =>
+                    {
+                        object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                        return Binary("=:=", temp7, arg0);
+                    }) : "false");
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp8 = cons2.Head;
+
+                    return TransferCons(temp8, () => Pass_proplists.Step_Run_delete_2(arg0, cons2.Tail));
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                object temp8 = cons2.Head;
-                return TransferCons(temp8, () => Pass_proplists.Step_Run_delete_2(arg0, cons2.Tail));
+                return ListOn(Empty, new object[] { });
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("proplists", "delete", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "delete", new object[] { arg0, arg1 });
         }
     }
 
     // proplists:substitute_aliases/2
     internal static object Run_substitute_aliases_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg1;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_proplists.Run_substitute_aliases_1_2(arg0, item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_proplists.Run_substitute_aliases_1_2(arg0, item4));
+        }
+
+        return From(items2);
     }
 
     // proplists:substitute_aliases_1/2
@@ -385,62 +410,67 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            if (Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp5 = Builtin("erlang", "is_atom", new object[] { arg1 });
-                return (Truth(temp5) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", arg1, tuple3[0]);
-                }) : "false");
-            }))
-            {
-                return Pass_proplists.Run_property_2(tuple3[1], "true");
-            }
-            if (Guard(() =>
-            {
-                object temp6 = Builtin("erlang", "tuple_size", new object[] { arg1 });
-                object temp7 = Binary("\u003E=", temp6, 1L);
-                return (Truth(temp7) ? Evaluate(() =>
+                    object temp5 = Builtin("erlang", "is_atom", new object[] { arg1 });
+
+                    return (Truth(temp5) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", arg1, tuple3[0]);
+                    }) : "false");
+                }))
                 {
-                    object temp8 = Builtin("erlang", "element", new object[] { 1L, arg1 });
-                    return Binary("=:=", temp8, tuple3[0]);
-                }) : "false");
-            }))
-            {
-                object temp9 = Builtin("erlang", "setelement", new object[] { 1L, arg1, tuple3[1] });
-                return Pass_proplists.Run_property_1(temp9);
+                    return Pass_proplists.Run_property_2(tuple3[1], "true");
+                }
+                if (Guard(() =>
+                {
+                    object temp6 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+                    object temp7 = Binary("\u003E=", temp6, 1L);
+
+                    return (Truth(temp7) ? Evaluate(() =>
+                    {
+                        object temp8 = Builtin("erlang", "element", new object[] { 1L, arg1 });
+
+                        return Binary("=:=", temp8, tuple3[0]);
+                    }) : "false");
+                }))
+                {
+                    object temp9 = Builtin("erlang", "setelement", new object[] { 1L, arg1, tuple3[1] });
+
+                    return Pass_proplists.Run_property_1(temp9);
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                continue;
+                return arg1;
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("proplists", "substitute_aliases_1", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "substitute_aliases_1", new object[] { arg0, arg1 });
         }
     }
 
     // proplists:substitute_negations/2
     internal static object Run_substitute_negations_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg1;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_proplists.Run_substitute_negations_1_2(arg0, item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_proplists.Run_substitute_negations_1_2(arg0, item4));
+        }
+
+        return From(items2);
     }
 
     // proplists:substitute_negations_1/2
@@ -450,57 +480,61 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            if (Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp5 = Builtin("erlang", "is_atom", new object[] { arg1 });
-                return (Truth(temp5) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=:=", arg1, tuple3[0]);
-                }) : "false");
-            }))
-            {
-                return Pass_proplists.Run_property_2(tuple3[1], "false");
-            }
-            if (Guard(() =>
-            {
-                object temp6 = Builtin("erlang", "tuple_size", new object[] { arg1 });
-                object temp7 = Binary("\u003E=", temp6, 1L);
-                return (Truth(temp7) ? Evaluate(() =>
-                {
-                    object temp8 = Builtin("erlang", "element", new object[] { 1L, arg1 });
-                    return Binary("=:=", temp8, tuple3[0]);
-                }) : "false");
-            }))
-            {
-                object temp9 = arg1;
-                if (temp9 is object[] { Length: 2 } tuple11 && tuple11[1] is "true")
+                    object temp5 = Builtin("erlang", "is_atom", new object[] { arg1 });
+
+                    return (Truth(temp5) ? Evaluate(() =>
+                    {
+                        return Binary("=:=", arg1, tuple3[0]);
+                    }) : "false");
+                }))
                 {
                     return Pass_proplists.Run_property_2(tuple3[1], "false");
                 }
-                if (temp9 is object[] { Length: 2 } tuple12 && tuple12[1] is "false")
+                if (Guard(() =>
                 {
+                    object temp6 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+                    object temp7 = Binary("\u003E=", temp6, 1L);
+
+                    return (Truth(temp7) ? Evaluate(() =>
+                    {
+                        object temp8 = Builtin("erlang", "element", new object[] { 1L, arg1 });
+
+                        return Binary("=:=", temp8, tuple3[0]);
+                    }) : "false");
+                }))
+                {
+                    object temp9 = arg1;
+                    if (temp9 is object[] { Length: 2 } tuple11 && tuple11[1] is "true")
+                    {
+                        return Pass_proplists.Run_property_2(tuple3[1], "false");
+                    }
+                    if (temp9 is object[] { Length: 2 } tuple12 && tuple12[1] is "false")
+                    {
+                        return Pass_proplists.Run_property_2(tuple3[1], "true");
+                    }
+
                     return Pass_proplists.Run_property_2(tuple3[1], "true");
                 }
-                    return Pass_proplists.Run_property_2(tuple3[1], "true");
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                return "true";
-            }))
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                continue;
+                return arg1;
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("proplists", "substitute_negations_1", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "substitute_negations_1", new object[] { arg0, arg1 });
         }
     }
 
@@ -527,6 +561,7 @@ internal static partial class Pass_proplists
             _ = temp7;
             object temp8 = Pass_proplists.Run_key_uniq_1(temp7);
             object temp9 = Pass_proplists.Run_expand_0_2(temp8, arg1);
+
             return Pass_proplists.Run_flatten_1(temp9);
         }
         throw NoClause("proplists", "expand", new object[] { arg0, arg1 });
@@ -539,84 +574,127 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_proplists.Run_expand_1_3(tuple3[0], tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("proplists", "expand_0", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = Pass_proplists.Run_expand_1_3(tuple3[0], tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("proplists", "expand_0", new object[] { arg0, arg1 });
         }
     }
 
     // proplists:expand_1/3
     internal static object Run_expand_1_3(object arg0, object arg1, object arg2)
     {
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { arg0 });
-            }))
-            {
-                return Pass_proplists.Run_expand_2_4(arg0, arg0, arg1, arg2);
-            }
-            if (Guard(() =>
-            {
-                object temp3 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-                return Binary("\u003E=", temp3, 1L);
-            }))
-            {
-                object temp4 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-                return Pass_proplists.Run_expand_2_4(temp4, arg0, arg1, arg2);
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return arg2;
-            }
-            throw Failure("if_clause");
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { arg0 });
+        }))
+        {
+            return Pass_proplists.Run_expand_2_4(
+                arg0,
+                arg0,
+                arg1,
+                arg2
+            );
+        }
+        if (Guard(() =>
+        {
+            object temp3 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
+            return Binary("\u003E=", temp3, 1L);
+        }))
+        {
+            object temp4 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+
+            return Pass_proplists.Run_expand_2_4(
+                temp4,
+                arg0,
+                arg1,
+                arg2
+            );
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            return arg2;
+        }
+        throw Failure("if_clause");
     }
 
     // proplists:expand_2/4
-    internal static object Run_expand_2_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_expand_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_expand_2_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_expand_2_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_expand_2_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_expand_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg3 is Link cons2)
         {
             if (Guard(() =>
             {
                 object temp4 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
                 return (Truth(temp4) ? Evaluate(() =>
                 {
                     return Binary("=:=", cons2.Head, arg0);
                 }) : "false");
             }))
             {
-                return Pass_proplists.Run_expand_3_5(arg0, arg1, cons2.Head, arg2, cons2.Tail);
+                return Pass_proplists.Run_expand_3_5(
+                    arg0,
+                    arg1,
+                    cons2.Head,
+                    arg2,
+                    cons2.Tail
+                );
             }
             if (Guard(() =>
             {
                 object temp5 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
                 object temp6 = Binary("\u003E=", temp5, 1L);
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     object temp7 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
                     return Binary("=:=", temp7, arg0);
                 }) : "false");
             }))
             {
                 object temp8 = Pass_proplists.Run_property_1(cons2.Head);
-                return Pass_proplists.Run_expand_3_5(arg0, arg1, temp8, arg2, cons2.Tail);
+
+                return Pass_proplists.Run_expand_3_5(
+                    arg0,
+                    arg1,
+                    temp8,
+                    arg2,
+                    cons2.Tail
+                );
             }
             if (Guard(() =>
             {
@@ -624,36 +702,49 @@ internal static partial class Pass_proplists
             }))
             {
                 object temp9 = cons2.Head;
-                return TransferCons(temp9, () => Pass_proplists.Step_Run_expand_2_4(arg0, arg1, arg2, cons2.Tail));
+
+                return TransferCons(temp9, () => Pass_proplists.Step_Run_expand_2_4(
+                    arg0,
+                    arg1,
+                    arg2,
+                    cons2.Tail
+                ));
             }
             throw Failure("if_clause");
         }
         if (ReferenceEquals(arg3, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("proplists", "expand_2", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // proplists:expand_3/5
-    internal static object Run_expand_3_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_expand_3_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            if (Guard(() =>
-            {
-                return Binary("=:=", arg1, arg2);
-            }))
-            {
-                object temp3 = Pass_proplists.Run_delete_2(arg0, arg4);
-                return new Link(arg3, temp3);
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return new Link(arg2, arg4);
-            }
-            throw Failure("if_clause");
+        if (Guard(() =>
+        {
+            return Binary("=:=", arg1, arg2);
+        }))
+        {
+            object temp3 = Pass_proplists.Run_delete_2(arg0, arg4);
+
+            return new Link(arg3, temp3);
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            return new Link(arg2, arg4);
+        }
+        throw Failure("if_clause");
     }
 
     // proplists:key_uniq/1
@@ -663,11 +754,12 @@ internal static partial class Pass_proplists
         {
             object temp4 = new object[] { tuple3[0], tuple3[1] };
             object temp5 = Pass_proplists.Run_key_uniq_1_2(tuple3[0], cons2.Tail);
+
             return new Link(temp4, temp5);
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("proplists", "key_uniq", new object[] { arg0 });
     }
@@ -684,32 +776,33 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            if (Guard(() =>
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                return Binary("=:=", arg0, tuple3[0]);
-            }))
-            {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                if (Guard(() =>
+                {
+                    return Binary("=:=", arg0, tuple3[0]);
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp5 = new object[] { tuple3[0], tuple3[1] };
+
+                    return TransferCons(temp5, () => Pass_proplists.Step_Run_key_uniq_1_2(tuple3[0], cons2.Tail));
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (ReferenceEquals(arg1, Empty))
             {
-                return "true";
-            }))
-            {
-                object temp5 = new object[] { tuple3[0], tuple3[1] };
-                return TransferCons(temp5, () => Pass_proplists.Step_Run_key_uniq_1_2(tuple3[0], cons2.Tail));
+                return ListOn(Empty, new object[] { });
             }
-            throw Failure("if_clause");
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("proplists", "key_uniq_1", new object[] { arg0, arg1 });
+            throw NoClause("proplists", "key_uniq_1", new object[] { arg0, arg1 });
         }
     }
 
@@ -727,16 +820,18 @@ internal static partial class Pass_proplists
         }))
         {
             object temp3 = Pass_proplists.Run_flatten_1(cons2.Tail);
+
             return Binary("\u002B\u002B", cons2.Head, temp3);
         }
         if (arg0 is Link cons4)
         {
             object temp5 = cons4.Head;
+
             return TransferCons(temp5, () => Pass_proplists.Step_Run_flatten_1(cons4.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("proplists", "flatten", new object[] { arg0 });
     }
@@ -744,8 +839,9 @@ internal static partial class Pass_proplists
     // proplists:normalize/2
     internal static object Run_normalize_2(object arg0, object arg1)
     {
-            object temp2 = Pass_proplists.Run_apply_stages_2(arg0, arg1);
-            return Pass_proplists.Run_compact_1(temp2);
+        object temp2 = Pass_proplists.Run_apply_stages_2(arg0, arg1);
+
+        return Pass_proplists.Run_compact_1(temp2);
     }
 
     // proplists:apply_stages/2
@@ -755,82 +851,88 @@ internal static partial class Pass_proplists
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "aliases")
-        {
-            object temp4 = Pass_proplists.Run_substitute_aliases_2(tuple3[1], arg0);
-            next0 = temp4;
-            next1 = cons2.Tail;
-            continue;
-        }
-        if (arg1 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "expand")
-        {
-            object temp7 = Pass_proplists.Run_expand_2(tuple6[1], arg0);
-            next0 = temp7;
-            next1 = cons5.Tail;
-            continue;
-        }
-        if (arg1 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "negations")
-        {
-            object temp10 = Pass_proplists.Run_substitute_negations_2(tuple9[1], arg0);
-            next0 = temp10;
-            next1 = cons8.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return arg0;
-        }
-        throw NoClause("proplists", "apply_stages", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "aliases")
+            {
+                object temp4 = Pass_proplists.Run_substitute_aliases_2(tuple3[1], arg0);
+                next0 = temp4;
+                next1 = cons2.Tail;
+                continue;
+            }
+            if (arg1 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "expand")
+            {
+                object temp7 = Pass_proplists.Run_expand_2(tuple6[1], arg0);
+                next0 = temp7;
+                next1 = cons5.Tail;
+                continue;
+            }
+            if (arg1 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "negations")
+            {
+                object temp10 = Pass_proplists.Run_substitute_negations_2(tuple9[1], arg0);
+                next0 = temp10;
+                next1 = cons8.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return arg0;
+            }
+            throw NoClause("proplists", "apply_stages", new object[] { arg0, arg1 });
         }
     }
 
     // proplists:to_map/1
     internal static object Run_to_map_1(object arg0)
     {
-            object temp11 = new Closure(2, args2 =>
+        object temp11 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_M_10;
+            if (args2[0] is object[] { Length: 2 } tuple5)
             {
-                object result4;
-                object merged_M_10;
-                if (args2[0] is object[] { Length: 2 } tuple5)
-                {
-                    object temp6 = args2[1];
-                    result4 = ExpectMap(temp6).Set(tuple5[0], tuple5[1], false);
-                    merged_M_10 = args2[1];
-                }
-                else if (Guard(() =>
-                {
-                    object temp7 = Builtin("erlang", "tuple_size", new object[] { args2[0] });
-                    return Binary("=\u003C", 1L, temp7);
-                }))
-                {
-                    object temp8 = Builtin("erlang", "element", new object[] { 1L, args2[0] });
-                    result4 = Builtin("maps", "remove", new object[] { temp8, args2[1] });
-                    merged_M_10 = args2[1];
-                }
-                else if (Guard(() =>
-                {
-                    return Builtin("erlang", "is_atom", new object[] { args2[0] });
-                }))
-                {
-                    object temp9 = args2[1];
-                    result4 = ExpectMap(temp9).Set(args2[0], "true", false);
-                    merged_M_10 = args2[1];
-                }
-                else
-                {
-                    result4 = args2[1];
-                    merged_M_10 = args2[1];
-                }
-                return result4;
-            });
-            object temp12 = Table.Empty;
-            return Builtin("lists", "foldr", new object[] { temp11, temp12, arg0 });
+                object temp6 = args2[1];
+                result4 = ExpectMap(temp6).Set(tuple5[0], tuple5[1], false);
+                merged_M_10 = args2[1];
+            }
+            else if (Guard(() =>
+            {
+                object temp7 = Builtin("erlang", "tuple_size", new object[] { args2[0] });
+
+                return Binary("=\u003C", 1L, temp7);
+            }))
+            {
+                object temp8 = Builtin("erlang", "element", new object[] { 1L, args2[0] });
+                result4 = Builtin("maps", "remove", new object[] { temp8, args2[1] });
+                merged_M_10 = args2[1];
+            }
+            else if (Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { args2[0] });
+            }))
+            {
+                object temp9 = args2[1];
+                result4 = ExpectMap(temp9).Set(args2[0], "true", false);
+                merged_M_10 = args2[1];
+            }
+            else
+            {
+                result4 = args2[1];
+                merged_M_10 = args2[1];
+            }
+
+            return result4;
+        }
+        );
+        object temp12 = Table.Empty;
+
+        return Builtin("lists", "foldr", new object[] { temp11, temp12, arg0 });
     }
 
     // proplists:from_map/1
     internal static object Run_from_map_1(object arg0)
     {
-            return Builtin("maps", "to_list", new object[] { arg0 });
+        return Builtin("maps", "to_list", new object[] { arg0 });
     }
 
 }

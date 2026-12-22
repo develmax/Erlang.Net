@@ -29,7 +29,7 @@ internal static class BeamLiteralGuardedTryFrameChecks
         await BeamPassProbe.Verify(
             "beam_literal_guarded_try_frame",
             source,
-            "b46e0951f20ed322043c2d3f568b19a916a9864cf25366a99573befdcd535e96"
+            "0688475cf101bb5ff8d8c6329f8b87451b56b7352d71eac4016341592cfba048"
         );
     }
 }

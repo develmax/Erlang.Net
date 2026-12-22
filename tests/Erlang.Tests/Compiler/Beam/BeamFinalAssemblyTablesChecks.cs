@@ -30,7 +30,7 @@ internal static class BeamFinalAssemblyTablesChecks
         await BeamPassProbe.Verify(
             "beam_final_assembly_tables",
             source,
-            "e0188595fcc33e030c31442dd5c984f59780ab089db07dabd5833f5b44baeafb",
+            "e55e57c2809d094f3687f05083977e644429d4b8a28af5575347eea205aec8d9",
             "remote_early",
             "remote_late"
         );
@@ -57,7 +57,7 @@ internal static class BeamFinalAssemblyTablesChecks
         await BeamPassProbe.Verify(
             "beam_final_assembly_tables_types",
             source,
-            "9a24985af1176c8a98b5f607d9a6f5e169fcab4d59d7c182e57d1442afc27c39"
+            "3a8b8ffdedfaa6c9855bc2da13ab13f995bef32ede60cdd8b4bcea39ea7c688d"
         );
     }
 
@@ -77,7 +77,7 @@ internal static class BeamFinalAssemblyTablesChecks
         await BeamPassProbe.Verify(
             "beam_final_assembly_tables_one",
             source,
-            "2346ed1bb0c384df59277112b3da9fb44f4ca8bd9220eae246b83a5bb3f28ab0"
+            "831eae4572289159bd28b6c102f1ddc03949749eaa1de9ac298164b995ed3121"
         );
     }
 }

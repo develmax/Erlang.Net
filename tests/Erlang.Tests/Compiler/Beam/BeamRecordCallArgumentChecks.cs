@@ -28,7 +28,7 @@ internal static class BeamRecordCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_record_call_argument",
             source,
-            "bbcc939d4b53cbcef9012f594f5088293327a314e097667cead837f3727e3707"
+            "1d26755ebdda548302da19d5c90db00adf85713bfc8fc87906ce93f304f00b80"
         );
     }
 }

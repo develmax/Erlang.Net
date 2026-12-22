@@ -26,28 +26,30 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_cerl_clauses
 {
     // cerl_clauses:is_catchall/1
     internal static object Run_is_catchall_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_clause_pats_1(arg0);
-            object temp3 = Pass_cerl_clauses.Run_all_vars_1(temp2);
-            if (temp3 is "true")
+        object temp2 = Pass_cerl.Run_clause_pats_1(arg0);
+        object temp3 = Pass_cerl_clauses.Run_all_vars_1(temp2);
+        if (temp3 is "true")
+        {
+            object temp5 = Pass_cerl.Run_clause_guard_1(arg0);
+            object temp6 = Pass_cerl_clauses.Run_eval_guard_1(temp5);
+            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "value" && tuple8[1] is "true")
             {
-                object temp5 = Pass_cerl.Run_clause_guard_1(arg0);
-                object temp6 = Pass_cerl_clauses.Run_eval_guard_1(temp5);
-                if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "value" && tuple8[1] is "true")
-                {
-                    return "true";
-                }
-                    return "false";
+                return "true";
             }
-            if (temp3 is "false")
-            {
-                return "false";
-            }
-            throw Failure("case_clause", temp3);
+
+            return "false";
+        }
+        if (temp3 is "false")
+        {
+            return "false";
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_clauses:all_vars/1
@@ -56,25 +58,25 @@ internal static partial class Pass_cerl_clauses
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl.Run_is_c_var_1(cons2.Head);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                next0 = cons2.Tail;
-                continue;
+                object temp3 = Pass_cerl.Run_is_c_var_1(cons2.Head);
+                if (temp3 is "true")
+                {
+                    next0 = cons2.Tail;
+                    continue;
+                }
+                if (temp3 is "false")
+                {
+                    return "false";
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                return "false";
+                return "true";
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("cerl_clauses", "all_vars", new object[] { arg0 });
+            throw NoClause("cerl_clauses", "all_vars", new object[] { arg0 });
         }
     }
 
@@ -84,25 +86,25 @@ internal static partial class Pass_cerl_clauses
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl_clauses.Run_is_catchall_1(cons2.Head);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                return "true";
+                object temp3 = Pass_cerl_clauses.Run_is_catchall_1(cons2.Head);
+                if (temp3 is "true")
+                {
+                    return "true";
+                }
+                if (temp3 is "false")
+                {
+                    next0 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                continue;
+                return "false";
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("cerl_clauses", "any_catchall", new object[] { arg0 });
+            throw NoClause("cerl_clauses", "any_catchall", new object[] { arg0 });
         }
     }
 
@@ -116,6 +118,7 @@ internal static partial class Pass_cerl_clauses
             if (temp2 is "literal")
             {
                 object temp4 = Pass_cerl.Run_concrete_1(arg0);
+
                 return new object[] { "value", temp4 };
             }
             if (temp2 is "values")
@@ -126,7 +129,8 @@ internal static partial class Pass_cerl_clauses
                     next0 = cons7.Head;
                     continue;
                 }
-                    return "none";
+
+                return "none";
             }
             if (temp2 is "try")
             {
@@ -152,15 +156,17 @@ internal static partial class Pass_cerl_clauses
                 next0 = temp11;
                 continue;
             }
-                return "none";
+
+            return "none";
         }
     }
 
     // cerl_clauses:reduce/2
     internal static object Run_reduce_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_clauses.Run_reduce_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_clauses.Run_reduce_3(arg0, arg1, temp2);
     }
 
     // cerl_clauses:reduce/3
@@ -171,74 +177,79 @@ internal static partial class Pass_cerl_clauses
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl.Run_clause_pats_1(cons2.Head);
-            _ = temp3;
-            object temp4 = Pass_cerl_clauses.Run_match_list_2(temp3, arg1);
-            if (temp4 is "none")
+            if (arg0 is Link cons2)
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                continue;
-            }
-            if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "false")
-            {
-                object temp7 = new Link(cons2.Head, arg2);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp7;
-                continue;
-            }
-            if (temp4 is object[] { Length: 2 } tuple8 && tuple8[0] is "true")
-            {
-                object temp9 = Pass_cerl.Run_clause_guard_1(cons2.Head);
-                object temp10 = Pass_cerl_clauses.Run_eval_guard_1(temp9);
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "value" && tuple12[1] is "true" && Guard(() =>
-                {
-                    object temp13 = ListOn(Empty, new object[] {  });
-                    return Binary("=:=", arg2, temp13);
-                }))
-                {
-                    object temp14 = new object[] { cons2.Head, tuple8[1] };
-                    return new object[] { "true", temp14 };
-                }
-                if (temp10 is object[] { Length: 2 } tuple15 && tuple15[0] is "value" && tuple15[1] is "true")
-                {
-                    object temp16 = new Link(cons2.Head, arg2);
-                    object temp17 = Builtin("lists", "reverse", new object[] { temp16 });
-                    return new object[] { "false", temp17 };
-                }
-                if (temp10 is object[] { Length: 2 } tuple18 && tuple18[0] is "value" && tuple18[1] is "false")
+                object temp3 = Pass_cerl.Run_clause_pats_1(cons2.Head);
+                _ = temp3;
+                object temp4 = Pass_cerl_clauses.Run_match_list_2(temp3, arg1);
+                if (temp4 is "none")
                 {
                     next0 = cons2.Tail;
                     next1 = arg1;
                     next2 = arg2;
                     continue;
                 }
+                if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "false")
+                {
+                    object temp7 = new Link(cons2.Head, arg2);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp7;
+                    continue;
+                }
+                if (temp4 is object[] { Length: 2 } tuple8 && tuple8[0] is "true")
+                {
+                    object temp9 = Pass_cerl.Run_clause_guard_1(cons2.Head);
+                    object temp10 = Pass_cerl_clauses.Run_eval_guard_1(temp9);
+                    if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "value" && tuple12[1] is "true" && Guard(() =>
+                    {
+                        object temp13 = ListOn(Empty, new object[] { });
+
+                        return Binary("=:=", arg2, temp13);
+                    }))
+                    {
+                        object temp14 = new object[] { cons2.Head, tuple8[1] };
+
+                        return new object[] { "true", temp14 };
+                    }
+                    if (temp10 is object[] { Length: 2 } tuple15 && tuple15[0] is "value" && tuple15[1] is "true")
+                    {
+                        object temp16 = new Link(cons2.Head, arg2);
+                        object temp17 = Builtin("lists", "reverse", new object[] { temp16 });
+
+                        return new object[] { "false", temp17 };
+                    }
+                    if (temp10 is object[] { Length: 2 } tuple18 && tuple18[0] is "value" && tuple18[1] is "false")
+                    {
+                        next0 = cons2.Tail;
+                        next1 = arg1;
+                        next2 = arg2;
+                        continue;
+                    }
                     object temp19 = new Link(cons2.Head, arg2);
                     next0 = cons2.Tail;
                     next1 = arg1;
                     next2 = temp19;
                     continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp20 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { "false", temp20 };
-        }
-        throw NoClause("cerl_clauses", "reduce", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp20 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { "false", temp20 };
+            }
+            throw NoClause("cerl_clauses", "reduce", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // cerl_clauses:match/2
     internal static object Run_match_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_clauses.Run_match_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_clauses.Run_match_3(arg0, arg1, temp2);
     }
 
     // cerl_clauses:match/3
@@ -254,6 +265,7 @@ internal static partial class Pass_cerl_clauses
             {
                 object temp4 = new object[] { arg0, arg1 };
                 object temp5 = new Link(temp4, arg2);
+
                 return new object[] { "true", temp5 };
             }
             if (temp2 is "alias")
@@ -304,7 +316,8 @@ internal static partial class Pass_cerl_clauses
                     {
                         return "none";
                     }
-                        return new object[] { "false", arg2 };
+
+                    return new object[] { "false", arg2 };
                 }
                 throw Failure("if_clause");
             }
@@ -315,34 +328,35 @@ internal static partial class Pass_cerl_clauses
                 {
                     return new object[] { "false", arg2 };
                 }
-                    object temp18 = Pass_cerl.Run_type_1(arg1);
-                    if (temp18 is "literal")
-                    {
-                        object temp20 = Pass_cerl.Run_concrete_1(arg1);
-                        object temp21 = Builtin("erlang", "is_map", new object[] { temp20 });
-                        if (temp21 is "false")
-                        {
-                            return "none";
-                        }
-                        if (temp21 is "true")
-                        {
-                            return new object[] { "false", arg2 };
-                        }
-                        throw Failure("case_clause", temp21);
-                    }
-                    if (temp18 is "cons")
+                object temp18 = Pass_cerl.Run_type_1(arg1);
+                if (temp18 is "literal")
+                {
+                    object temp20 = Pass_cerl.Run_concrete_1(arg1);
+                    object temp21 = Builtin("erlang", "is_map", new object[] { temp20 });
+                    if (temp21 is "false")
                     {
                         return "none";
                     }
-                    if (temp18 is "record")
+                    if (temp21 is "true")
                     {
-                        return "none";
-                    }
-                    if (temp18 is "tuple")
-                    {
-                        return "none";
-                    }
                         return new object[] { "false", arg2 };
+                    }
+                    throw Failure("case_clause", temp21);
+                }
+                if (temp18 is "cons")
+                {
+                    return "none";
+                }
+                if (temp18 is "record")
+                {
+                    return "none";
+                }
+                if (temp18 is "tuple")
+                {
+                    return "none";
+                }
+
+                return new object[] { "false", arg2 };
             }
             if (temp2 is "record")
             {
@@ -351,26 +365,28 @@ internal static partial class Pass_cerl_clauses
                 {
                     return new object[] { "false", arg2 };
                 }
-                    object temp25 = Pass_cerl.Run_type_1(arg1);
-                    if (temp25 is "literal")
-                    {
-                        return "none";
-                    }
-                    if (temp25 is "cons")
-                    {
-                        return "none";
-                    }
-                    if (temp25 is "map")
-                    {
-                        return "none";
-                    }
-                    if (temp25 is "tuple")
-                    {
-                        return "none";
-                    }
-                        return new object[] { "false", arg2 };
+                object temp25 = Pass_cerl.Run_type_1(arg1);
+                if (temp25 is "literal")
+                {
+                    return "none";
+                }
+                if (temp25 is "cons")
+                {
+                    return "none";
+                }
+                if (temp25 is "map")
+                {
+                    return "none";
+                }
+                if (temp25 is "tuple")
+                {
+                    return "none";
+                }
+
+                return new object[] { "false", arg2 };
             }
-                return Pass_cerl_clauses.Run_match_1_3(arg0, arg1, arg2);
+
+            return Pass_cerl_clauses.Run_match_1_3(arg0, arg1, arg2);
         }
     }
 
@@ -429,6 +445,7 @@ internal static partial class Pass_cerl_clauses
                     {
                         object temp21 = Pass_cerl.Run_data_es_1(arg0);
                         object temp22 = Pass_cerl.Run_data_es_1(arg1);
+
                         return Pass_cerl_clauses.Run_match_list_3(temp21, temp22, arg2);
                     }
                     if (Guard(() =>
@@ -462,7 +479,8 @@ internal static partial class Pass_cerl_clauses
     {
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
+
             return new object[] { "true", temp2 };
         }
         if (ReferenceEquals(arg1, Empty))
@@ -474,11 +492,13 @@ internal static partial class Pass_cerl_clauses
                 items3.Add("any");
             }
             object temp6 = From(items3);
-            object temp7 = ListOn(Empty, new object[] {  });
+            object temp7 = ListOn(Empty, new object[] { });
+
             return Pass_cerl_clauses.Run_match_list_3(arg0, temp6, temp7);
         }
-            object temp8 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_clauses.Run_match_list_3(arg0, arg1, temp8);
+        object temp8 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_clauses.Run_match_list_3(arg0, arg1, temp8);
     }
 
     // cerl_clauses:match_list/3
@@ -489,40 +509,40 @@ internal static partial class Pass_cerl_clauses
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_cerl_clauses.Run_match_3(cons2.Head, cons3.Head, arg2);
-            if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "true")
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                next0 = cons2.Tail;
-                next1 = cons3.Tail;
-                next2 = tuple6[1];
-                continue;
-            }
-            if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "false")
-            {
-                object temp8 = Pass_cerl_clauses.Run_match_list_3(cons2.Tail, cons3.Tail, tuple7[1]);
-                if (temp8 is object[] { Length: 2 } tuple10)
+                object temp4 = Pass_cerl_clauses.Run_match_3(cons2.Head, cons3.Head, arg2);
+                if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "true")
                 {
-                    return new object[] { "false", tuple10[1] };
+                    next0 = cons2.Tail;
+                    next1 = cons3.Tail;
+                    next2 = tuple6[1];
+                    continue;
                 }
-                if (temp8 is "none")
+                if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "false")
+                {
+                    object temp8 = Pass_cerl_clauses.Run_match_list_3(cons2.Tail, cons3.Tail, tuple7[1]);
+                    if (temp8 is object[] { Length: 2 } tuple10)
+                    {
+                        return new object[] { "false", tuple10[1] };
+                    }
+                    if (temp8 is "none")
+                    {
+                        return "none";
+                    }
+                    throw Failure("case_clause", temp8);
+                }
+                if (temp4 is "none")
                 {
                     return "none";
                 }
-                throw Failure("case_clause", temp8);
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is "none")
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
             {
-                return "none";
+                return new object[] { "true", arg2 };
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return new object[] { "true", arg2 };
-        }
-        throw NoClause("cerl_clauses", "match_list", new object[] { arg0, arg1, arg2 });
+            throw NoClause("cerl_clauses", "match_list", new object[] { arg0, arg1, arg2 });
         }
     }
 

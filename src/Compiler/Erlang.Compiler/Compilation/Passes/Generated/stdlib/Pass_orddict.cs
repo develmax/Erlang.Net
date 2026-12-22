@@ -25,12 +25,13 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_orddict
 {
     // orddict:new/0
     internal static object Run_new_0()
     {
-            return ListOn(Empty, new object[] {  });
+        return ListOn(Empty, new object[] { });
     }
 
     // orddict:is_key/2
@@ -40,38 +41,38 @@ internal static partial class Pass_orddict
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003C", arg0, tuple3[0]);
-        }))
-        {
-            return "false";
-        }
-        if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("\u003E", arg0, tuple5[0]);
-        }))
-        {
-            next0 = arg0;
-            next1 = cons4.Tail;
-            continue;
-        }
-        if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7)
-        {
-            return "true";
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("orddict", "is_key", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003C", arg0, tuple3[0]);
+            }))
+            {
+                return "false";
+            }
+            if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("\u003E", arg0, tuple5[0]);
+            }))
+            {
+                next0 = arg0;
+                next1 = cons4.Tail;
+                continue;
+            }
+            if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7)
+            {
+                return "true";
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "false";
+            }
+            throw NoClause("orddict", "is_key", new object[] { arg0, arg1 });
         }
     }
 
     // orddict:to_list/1
     internal static object Run_to_list_1(object arg0)
     {
-            return arg0;
+        return arg0;
     }
 
     // orddict:from_list/1
@@ -79,15 +80,16 @@ internal static partial class Pass_orddict
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && ReferenceEquals(cons2.Tail, Empty))
         {
             return arg0;
         }
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_orddict.Run_reverse_pairs_2(arg0, temp4);
-            return Builtin("lists", "ukeysort", new object[] { 1L, temp5 });
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Pass_orddict.Run_reverse_pairs_2(arg0, temp4);
+
+        return Builtin("lists", "ukeysort", new object[] { 1L, temp5 });
     }
 
     // orddict:find/2
@@ -97,31 +99,31 @@ internal static partial class Pass_orddict
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003C", arg0, tuple3[0]);
-        }))
-        {
-            return "error";
-        }
-        if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("\u003E", arg0, tuple5[0]);
-        }))
-        {
-            next0 = arg0;
-            next1 = cons4.Tail;
-            continue;
-        }
-        if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7)
-        {
-            return new object[] { "ok", tuple7[1] };
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "error";
-        }
-        throw NoClause("orddict", "find", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003C", arg0, tuple3[0]);
+            }))
+            {
+                return "error";
+            }
+            if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("\u003E", arg0, tuple5[0]);
+            }))
+            {
+                next0 = arg0;
+                next1 = cons4.Tail;
+                continue;
+            }
+            if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7)
+            {
+                return new object[] { "ok", tuple7[1] };
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "error";
+            }
+            throw NoClause("orddict", "find", new object[] { arg0, arg1 });
         }
     }
 
@@ -139,6 +141,7 @@ internal static partial class Pass_orddict
         }))
         {
             object temp4 = new object[] { arg0, arg1 };
+
             return new Link(temp4, arg2);
         }
         if (arg2 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && Guard(() =>
@@ -147,16 +150,19 @@ internal static partial class Pass_orddict
         }))
         {
             object temp7 = cons5.Head;
+
             return TransferCons(temp7, () => Pass_orddict.Step_Run_store_3(arg0, arg1, cons5.Tail));
         }
         if (arg2 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
         {
             object temp10 = new object[] { arg0, arg1 };
+
             return new Link(temp10, cons8.Tail);
         }
         if (ReferenceEquals(arg2, Empty))
         {
             object temp11 = new object[] { arg0, arg1 };
+
             return new Link(temp11, Empty);
         }
         throw NoClause("orddict", "store", new object[] { arg0, arg1, arg2 });
@@ -174,31 +180,32 @@ internal static partial class Pass_orddict
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = arg0;
-            object temp5 = Apply(temp4, new object[] { tuple3[0], tuple3[1] });
-            if (temp5 is "true")
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp7 = cons2.Head;
-                return TransferCons(temp7, () => Pass_orddict.Step_Run_filter_2(arg0, cons2.Tail));
+                object temp4 = arg0;
+                object temp5 = Apply(temp4, new object[] { tuple3[0], tuple3[1] });
+                if (temp5 is "true")
+                {
+                    object temp7 = cons2.Head;
+
+                    return TransferCons(temp7, () => Pass_orddict.Step_Run_filter_2(arg0, cons2.Tail));
+                }
+                if (temp5 is "false")
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("case_clause", temp5);
             }
-            if (temp5 is "false")
+            if (ReferenceEquals(arg1, Empty) && Guard(() =>
             {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                continue;
+                return Builtin("erlang", "is_function", new object[] { arg0, 2L });
+            }))
+            {
+                return ListOn(Empty, new object[] { });
             }
-            throw Failure("case_clause", temp5);
-        }
-        if (ReferenceEquals(arg1, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_function", new object[] { arg0, 2L });
-        }))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("orddict", "filter", new object[] { arg0, arg1 });
+            throw NoClause("orddict", "filter", new object[] { arg0, arg1 });
         }
     }
 
@@ -217,6 +224,7 @@ internal static partial class Pass_orddict
         {
             object temp6 = cons2.Head;
             object temp7 = new Link(cons4.Head, cons4.Tail);
+
             return TransferCons(temp6, () => Pass_orddict.Step_Run_merge_3(arg0, cons2.Tail, temp7));
         }
         if (arg1 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && arg2 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && Guard(() =>
@@ -226,6 +234,7 @@ internal static partial class Pass_orddict
         {
             object temp12 = cons10.Head;
             object temp13 = new Link(cons8.Head, cons8.Tail);
+
             return TransferCons(temp12, () => Pass_orddict.Step_Run_merge_3(arg0, temp13, cons10.Tail));
         }
         if (arg1 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && arg2 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17)
@@ -233,6 +242,7 @@ internal static partial class Pass_orddict
             object temp18 = arg0;
             object temp19 = Apply(temp18, new object[] { tuple15[0], tuple15[1], tuple17[1] });
             object temp20 = new object[] { tuple15[0], temp19 };
+
             return TransferCons(temp20, () => Pass_orddict.Step_Run_merge_3(arg0, cons14.Tail, cons16.Tail));
         }
         if (ReferenceEquals(arg1, Empty) && Guard(() =>
@@ -259,18 +269,18 @@ internal static partial class Pass_orddict
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = new Link(cons2.Head, arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("orddict", "reverse_pairs", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = new Link(cons2.Head, arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("orddict", "reverse_pairs", new object[] { arg0, arg1 });
         }
     }
 

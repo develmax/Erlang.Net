@@ -24,7 +24,7 @@ internal static class BeamRetainedCallResultOrderChecks
         await BeamPassProbe.Verify(
             "beam_retained_call_result_order",
             source,
-            "7f4a54d8aa20e0b23f55567838aec6a1108e4b7695babcd9b911655953155c41"
+            "069f139f6773ee034d70cb96b676d15588659c272b5ba032d7fb3b83c372f43a"
         );
     }
 }

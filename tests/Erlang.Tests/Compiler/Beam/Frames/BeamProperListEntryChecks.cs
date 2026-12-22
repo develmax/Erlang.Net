@@ -74,7 +74,7 @@ internal static class BeamProperListEntryChecks
         await BeamPassProbe.Verify(
             "beam_proper_list_entry",
             source,
-            "ae4654865271ab5c8ad8f23b5ffbd53a1eb2a2b8cc90569252492c9079cea5af",
+            "3d4e323bc508f94dd9e951e48dd73cd2e08a64c96275760439981811931d7e4e",
             "lists",
             "other"
         );

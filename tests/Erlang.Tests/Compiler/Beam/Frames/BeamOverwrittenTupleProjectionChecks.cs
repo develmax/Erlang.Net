@@ -24,7 +24,7 @@ internal static class BeamOverwrittenTupleProjectionChecks
         await BeamPassProbe.Verify(
             "beam_overwritten_tuple_projection",
             source,
-            "c32acc8d4c690d087698c4123415b124f9b49afbdefa99494a44a6530b4372c3"
+            "1e02127c738612cf59d260c198a02dd59e2b535e13eb1273964d5043e0519454"
         );
     }
 }

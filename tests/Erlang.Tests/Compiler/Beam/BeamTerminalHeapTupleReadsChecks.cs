@@ -37,7 +37,7 @@ internal static class BeamTerminalHeapTupleReadsChecks
         await BeamPassProbe.Verify(
             "beam_terminal_heap_tuple_reads",
             source,
-            "27d0dc165bc25401646586fb2f5f7026856c52c17d46124e219cdd3d7945b92a"
+            "a048c7f6d8e40dfac9b6812d4708d9afd1e775dbe9c0d8a6d4145aa88addedea"
         );
 
         await CheckExecution();

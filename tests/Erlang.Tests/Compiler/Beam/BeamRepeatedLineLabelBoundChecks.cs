@@ -27,7 +27,7 @@ internal static class BeamRepeatedLineLabelBoundChecks
         await BeamPassProbe.Verify(
             "beam_repeated_line_label_bound",
             source,
-            "bac5b56b205a61fac6f80ecb2336d8fe6d68974c8e0e7c83a2b94f65376588b6"
+            "8e4612c218de35a3fe7c140c9b46b3483295078c66e87cbcd2bd9a5387941bc8"
         );
     }
 }

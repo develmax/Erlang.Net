@@ -22,7 +22,7 @@ internal static class BeamRetiredCallRootsChecks
         await BeamPassProbe.Verify(
             "beam_retired_call_roots",
             source,
-            "b9ba8de428caca52d5bd9b345463dd2b484b131443e1e95946637c0fee64521b"
+            "c1647b47c4f54beda502dbac3b927d55a0ab83da7af6e6db720d5b6671017c6d"
         );
     }
 }

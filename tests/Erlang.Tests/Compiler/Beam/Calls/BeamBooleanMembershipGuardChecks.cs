@@ -26,7 +26,7 @@ internal static class BeamBooleanMembershipGuardChecks
         await BeamPassProbe.Verify(
             "beam_boolean_membership_guard",
             source,
-            "0318ba11349568de37c917ff07dcd3831565c8265c287fb34ad1ae2bb041122f"
+            "fb6d9c373dd00f32963cefdab899a88b237d3b64b38170d8e783595007fa3361"
         );
     }
 }

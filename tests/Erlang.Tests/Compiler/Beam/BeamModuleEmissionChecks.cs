@@ -461,7 +461,7 @@ internal static class BeamModuleEmissionChecks
         CompareHeaderFixture("beam_header_docs_probe", "beam_docs_types.hrl", "include");
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamModule("-module(custom). -compile(no_ssa_opt).", "custom.erl"),
-            "1330a8aa7e118c996a42939d1f728b92afef96667a7a67ddaf28fe4bd85c9c60"
+            "9653c9b0cccc6108fa0040489379bc2a650a5f312f7527037da57887435743d3"
         );
         RejectUnsupported("-module(custom). -compile(no_bsm3).");
         _ = CodeGeneration.CompileBeamModule("-module(custom). -export([f/1]). f(X) -> X = g(), io:write(X). g() -> ok.", "custom.erl");
@@ -11560,15 +11560,15 @@ internal static class BeamModuleEmissionChecks
         // documentation. Compare both complete deterministic images.
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamModule(Encoding.UTF8.GetString(Read(file)), file),
-            "80ac4a5a2d5006ca62af039eb92274c9bc3fb7f513c0fad5cd9ff62877704e28"
+            "fd2b4323381c8c0f58bc02ae23d57df9e2b344617f1796cd9e2d3fe069dbd451"
         );
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamModule(source, file),
-            "b519baf7a20ac31df6755215593dd1560e677e06156b3408bbaa5e8888073bb1"
+            "12faa1e0b37df793e1a157c731ba83d0e40fa8b60ec5fb4da8cf8cd966b4cf7a"
         );
         BeamOtpImageChecks.Require(
             CodeGeneration.CompileBeamModule("-module(custom). -compile({nowarn_hidden_doc,[answer/256]}).", "custom.erl"),
-            "f398464c5027adff7ec2ca02f1968ff3997dbcb5d38b6c22e5a9668386338243"
+            "74e7d014e032b8432ef843c1e1b2a415f759bda9bb5cc647ebc190d315f10d9c"
         );
         RejectCompileOption("{nowarn_hidden_doc,[answer/-1]}", CompilerDiagnosticCodes.Syntax, "erl_parse");
         RejectCompileOption(

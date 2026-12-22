@@ -37,3622 +37,10919 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_parse
 {
     // erl_parse:yeccgoto_fun_expr/7
-    internal static object Run_yeccgoto_fun_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_fun_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_fun_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_fun_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_fun_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_fun_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_54_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_fun_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_fun_type/7
-    internal static object Run_yeccgoto_fun_type_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_fun_type_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_fun_type_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_fun_type_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_fun_type_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_fun_type_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 617L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(625L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(
+                625L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 622L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(625L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(
+                625L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 649L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_650_7(650L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_650_7(
+                650L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 749L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(625L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_625_7(
+                625L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_fun_type", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_function/7
-    internal static object Run_yeccgoto_function_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_function_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_function_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_function_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_function_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_function_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 0L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_3_7(3L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_3_7(
+                3L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_function", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_function_call/7
-    internal static object Run_yeccgoto_function_call_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_function_call_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_function_call_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_function_call_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_function_call_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_function_call_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_53_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_function_call", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_function_clause/7
-    internal static object Run_yeccgoto_function_clause_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_function_clause_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_function_clause_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_function_clause_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_function_clause_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_function_clause_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 0L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_2_7(2L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_2_7(
+                2L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 805L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_2_7(2L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_2_7(
+                2L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_function_clause", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_function_clauses/7
-    internal static object Run_yeccgoto_function_clauses_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_function_clauses_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_function_clauses_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_function_clauses_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_function_clauses_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_function_clauses_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 0L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_1_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_1_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 805L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_806_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_806_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_function_clauses", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_guard/7
-    internal static object Run_yeccgoto_guard_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_guard_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_guard_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_guard_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_guard_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_guard_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_92_7(367L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_92_7(
+                367L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_126_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_126_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_129_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_129_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_92_7(367L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_92_7(
+                367L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_guard", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_if_clause/7
-    internal static object Run_yeccgoto_if_clause_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_if_clause_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_if_clause_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_if_clause_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_if_clause_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_if_clause_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_366_7(366L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_366_7(
+                366L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_366_7(366L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_366_7(
+                366L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_if_clause", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_if_clauses/7
-    internal static object Run_yeccgoto_if_clauses_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_if_clauses_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_if_clauses_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_if_clauses_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_if_clauses_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_if_clauses_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_365_7(365L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_365_7(
+                365L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_370_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_370_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_if_clauses", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_if_expr/7
-    internal static object Run_yeccgoto_if_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_if_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_if_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_if_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_if_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_if_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_52_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_if_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_integer_or_var/7
-    internal static object Run_yeccgoto_integer_or_var_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_integer_or_var_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_integer_or_var_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_integer_or_var_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_integer_or_var_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_integer_or_var_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 387L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_388_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_388_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_integer_or_var", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_lc_expr/7
-    internal static object Run_yeccgoto_lc_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_lc_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_lc_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_lc_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_lc_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_lc_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_430_7(430L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_430_7(
+                430L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(415L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_415_7(
+                415L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_lc_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_lc_exprs/7
-    internal static object Run_yeccgoto_lc_exprs_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_lc_exprs_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_lc_exprs_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_lc_exprs_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_lc_exprs_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_lc_exprs_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_414_7(414L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_414_7(
+                414L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_428_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_428_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_439_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_439_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_448_7(448L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_448_7(
+                448L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_465_7(465L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_465_7(
+                465L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_472_7(472L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_472_7(
+                472L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_494_7(494L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_494_7(
+                494L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_lc_exprs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_list/7
-    internal static object Run_yeccgoto_list_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_list_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_list_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_list_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_list_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_list_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 10L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 15L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 25L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 81L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 310L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 313L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 314L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 315L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 316L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 318L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 327L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 334L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 606L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_20_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_51_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_list", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_list_comprehension/7
-    internal static object Run_yeccgoto_list_comprehension_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_list_comprehension_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_list_comprehension_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_list_comprehension_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_list_comprehension_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_list_comprehension_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_50_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_list_comprehension", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_list_op/7
-    internal static object Run_yeccgoto_list_op_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_list_op_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_list_op_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_list_op_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_list_op_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_list_op_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 18L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 58L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 83L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 130L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 131L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 132L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 133L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 137L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 138L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 302L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 303L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 304L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 307L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 311L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 319L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 321L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 322L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 323L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 324L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 328L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 344L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 349L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 354L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 357L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 397L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 398L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 404L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 416L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 420L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 421L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 424L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 425L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 434L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 435L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 437L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 440L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 443L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 462L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 475L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 497L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 507L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 509L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 582L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 591L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 593L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 594L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 609L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(314L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_15_7(
+                314L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 765L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 789L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 793L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(90L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_46_7(
+                90L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_list_op", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_comprehension/7
-    internal static object Run_yeccgoto_map_comprehension_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_comprehension_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_comprehension_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_comprehension_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_comprehension_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_comprehension_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_49_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_comprehension", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_expr/7
-    internal static object Run_yeccgoto_map_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(48L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_48_7(
+                48L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_field/7
-    internal static object Run_yeccgoto_map_field_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_field_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_field_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_field_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_field_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_field_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_461_7(461L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_461_7(
+                461L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(468L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(
+                468L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(468L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(
+                468L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_549_7(549L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_549_7(
+                549L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(468L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(
+                468L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(468L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_468_7(
+                468L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_field", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_field_assoc/7
-    internal static object Run_yeccgoto_map_field_assoc_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_field_assoc_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_field_assoc_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_field_assoc_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_field_assoc_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_field_assoc_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_460_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_field_assoc", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_field_exact/7
-    internal static object Run_yeccgoto_map_field_exact_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_field_exact_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_field_exact_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_field_exact_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_field_exact_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_field_exact_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(413L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_413_7(
+                413L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_459_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_field_exact", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_fields/7
-    internal static object Run_yeccgoto_map_fields_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_fields_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_fields_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_fields_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_fields_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_fields_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_467_7(467L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_467_7(
+                467L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_470_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_470_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_548_7(548L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_548_7(
+                548L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_552_7(552L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_552_7(
+                552L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_548_7(548L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_548_7(
+                548L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_fields", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_key/7
-    internal static object Run_yeccgoto_map_key_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_key_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_key_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_key_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_key_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_key_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(412L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_412_7(
+                412L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(458L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_458_7(
+                458L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_key", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_pair_type/7
-    internal static object Run_yeccgoto_map_pair_type_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_pair_type_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_pair_type_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_pair_type_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_pair_type_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_pair_type_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 701L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_704_7(704L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_704_7(
+                704L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 706L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_704_7(704L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_704_7(
+                704L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_pair_type", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_pair_types/7
-    internal static object Run_yeccgoto_map_pair_types_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_pair_types_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_pair_types_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_pair_types_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_pair_types_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_pair_types_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 701L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_703_7(703L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_703_7(
+                703L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 706L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_707_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_707_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_pair_types", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_pat_expr/7
-    internal static object Run_yeccgoto_map_pat_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_pat_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_pat_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_pat_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_pat_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_pat_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 10L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 15L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 25L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 81L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 310L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 313L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 314L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 315L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 316L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 318L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 327L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 334L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 606L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_19_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_pat_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_map_tuple/7
-    internal static object Run_yeccgoto_map_tuple_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_map_tuple_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_map_tuple_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_map_tuple_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_map_tuple_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_map_tuple_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 23L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_598_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_598_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 63L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_515_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_515_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 562L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_568_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_568_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 580L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_581_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_581_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_map_tuple", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_maybe_expr/7
-    internal static object Run_yeccgoto_maybe_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_maybe_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_maybe_expr_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_maybe_expr_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_maybe_expr_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_maybe_expr_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 29L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 30L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 40L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 46L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 65L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 66L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 67L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 68L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 69L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 70L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 72L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 74L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 75L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 80L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 82L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 86L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 89L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 90L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 91L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 94L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 95L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 96L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 104L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 106L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 114L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 122L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 124L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 128L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 140L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 141L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 336L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 343L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 347L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 356L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 361L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 369L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 399L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 407L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 409L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 410L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 418L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 419L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 422L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 423L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 426L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 427L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 432L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 433L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 436L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 438L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 445L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 447L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 450L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 457L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 463L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 464L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 469L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 471L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 474L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 476L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 481L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 493L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 506L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 508L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 547L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 551L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 561L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 570L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 592L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 612L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 759L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 762L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 766L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 770L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 777L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 780L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 785L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 791L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 794L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 801L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_47_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_maybe_expr", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_maybe_match/7
-    internal static object Run_yeccgoto_maybe_match_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_maybe_match_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_maybe_match_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_maybe_match_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_maybe_match_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_maybe_match_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(353L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(
+                353L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(353L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(
+                353L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(353L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_353_7(
+                353L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_maybe_match", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_parse:yeccgoto_maybe_match_exprs/7
-    internal static object Run_yeccgoto_maybe_match_exprs_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccgoto_maybe_match_exprs_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccgoto_maybe_match_exprs_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccgoto_maybe_match_exprs_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccgoto_maybe_match_exprs_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccgoto_maybe_match_exprs_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg0, 73L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_352_7(352L, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_352_7(
+                352L,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 355L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_358_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_358_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (Same(arg0, 359L))
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_360_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_360_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         throw NoClause("erl_parse", "yeccgoto_maybe_match_exprs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }

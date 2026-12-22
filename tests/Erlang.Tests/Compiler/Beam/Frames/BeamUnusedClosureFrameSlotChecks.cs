@@ -23,7 +23,7 @@ internal static class BeamUnusedClosureFrameSlotChecks
         await BeamPassProbe.Verify(
             "beam_unused_closure_frame_slot",
             source,
-            "08295125fec54a7d6f6dd29c024ffa5c0fa5887283bf4c30daccda2acb587949"
+            "baa7f1d7804d85e6101f304628c18e3203857d96f72f243fdee58328302d51e9"
         );
     }
 }

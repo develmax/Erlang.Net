@@ -25,12 +25,13 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_anno
 {
     // erl_anno:to_term/1
     internal static object Run_to_term_1(object arg0)
     {
-            return arg0;
+        return arg0;
     }
 
     // erl_anno:new/1
@@ -39,6 +40,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -54,9 +56,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -66,14 +70,15 @@ internal static partial class Pass_erl_anno
         {
             return Pass_erl_anno.Run_new_location_1(arg0);
         }
-            object temp7 = new Link(arg0, Empty);
-            return Builtin("erlang", "error", new object[] { "badarg", temp7 });
+        object temp7 = new Link(arg0, Empty);
+
+        return Builtin("erlang", "error", new object[] { "badarg", temp7 });
     }
 
     // erl_anno:new_location/1
     internal static object Run_new_location_1(object arg0)
     {
-            return arg0;
+        return arg0;
     }
 
     // erl_anno:is_anno/1
@@ -82,6 +87,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -97,9 +103,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -109,18 +117,19 @@ internal static partial class Pass_erl_anno
         {
             return "true";
         }
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = Binary("=/=", arg0, temp7);
-            if (!Truth(temp8))
-            {
-                return temp8;
-            }
-            object temp9 = Pass_erl_anno.Run_is_anno1_1(arg0);
-            if (!Truth(temp9))
-            {
-                return temp9;
-            }
-            return Builtin("lists", "keymember", new object[] { "location", 1L, arg0 });
+        object temp7 = ListOn(Empty, new object[] { });
+        object temp8 = Binary("=/=", arg0, temp7);
+        if (!Truth(temp8))
+        {
+            return temp8;
+        }
+        object temp9 = Pass_erl_anno.Run_is_anno1_1(arg0);
+        if (!Truth(temp9))
+        {
+            return temp9;
+        }
+
+        return Builtin("lists", "keymember", new object[] { "location", 1L, arg0 });
     }
 
     // erl_anno:is_anno1/1
@@ -129,17 +138,18 @@ internal static partial class Pass_erl_anno
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_erl_anno.Run_is_anno2_2(tuple3[0], tuple3[1]);
-            if (!Truth(temp4))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                return temp4;
+                object temp4 = Pass_erl_anno.Run_is_anno2_2(tuple3[0], tuple3[1]);
+                if (!Truth(temp4))
+                {
+                    return temp4;
+                }
+                next0 = cons2.Tail;
+                continue;
             }
-            next0 = cons2.Tail;
-            continue;
-        }
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp5 = ListOn(Empty, new object[] { });
+
             return Binary("=:=", arg0, temp5);
         }
     }
@@ -150,6 +160,7 @@ internal static partial class Pass_erl_anno
         if (arg0 is "location" && Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg1, 0L);
@@ -165,9 +176,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -180,6 +193,7 @@ internal static partial class Pass_erl_anno
         if (arg0 is "end_location" && Guard(() =>
         {
             object temp7 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp7) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg1, 0L);
@@ -195,9 +209,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple8[0], 0L);
             }) : "false");
+
             return (Truth(temp10) ? Evaluate(() =>
             {
                 object temp11 = Builtin("erlang", "is_integer", new object[] { tuple8[1] });
+
                 return (Truth(temp11) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple8[1], 1L);
@@ -223,24 +239,26 @@ internal static partial class Pass_erl_anno
         {
             return Pass_erl_anno.Run_is_string_1(arg1);
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_anno:is_filename/1
     internal static object Run_is_filename_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "is_list", new object[] { arg0 });
-            if (Truth(temp2))
-            {
-                return temp2;
-            }
-            return Builtin("erlang", "is_binary", new object[] { arg0 });
+        object temp2 = Builtin("erlang", "is_list", new object[] { arg0 });
+        if (Truth(temp2))
+        {
+            return temp2;
+        }
+
+        return Builtin("erlang", "is_binary", new object[] { arg0 });
     }
 
     // erl_anno:is_string/1
     internal static object Run_is_string_1(object arg0)
     {
-            return Builtin("erlang", "is_list", new object[] { arg0 });
+        return Builtin("erlang", "is_list", new object[] { arg0 });
     }
 
     // erl_anno:end_location/1
@@ -249,6 +267,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -264,9 +283,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -276,22 +297,24 @@ internal static partial class Pass_erl_anno
         {
             return "undefined";
         }
-            object temp7 = Pass_erl_anno.Run_anno_info_2(arg0, "end_location");
-            if (temp7 is "undefined")
+        object temp7 = Pass_erl_anno.Run_anno_info_2(arg0, "end_location");
+        if (temp7 is "undefined")
+        {
+            object temp9 = Pass_erl_anno.Run_text_1(arg0);
+            if (temp9 is "undefined")
             {
-                object temp9 = Pass_erl_anno.Run_text_1(arg0);
-                if (temp9 is "undefined")
-                {
-                    return "undefined";
-                }
-                    object temp11 = Pass_erl_anno.Run_location_1(arg0);
-                    if (temp11 is object[] { Length: 2 } tuple13)
-                    {
-                        return Pass_erl_anno.Run_end_location_3(temp9, tuple13[0], tuple13[1]);
-                    }
-                        return Pass_erl_anno.Run_end_location_2(temp9, temp11);
+                return "undefined";
             }
-                return temp7;
+            object temp11 = Pass_erl_anno.Run_location_1(arg0);
+            if (temp11 is object[] { Length: 2 } tuple13)
+            {
+                return Pass_erl_anno.Run_end_location_3(temp9, tuple13[0], tuple13[1]);
+            }
+
+            return Pass_erl_anno.Run_end_location_2(temp9, temp11);
+        }
+
+        return temp7;
     }
 
     // erl_anno:file/1
@@ -300,6 +323,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -315,9 +339,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -327,7 +353,8 @@ internal static partial class Pass_erl_anno
         {
             return "undefined";
         }
-            return Pass_erl_anno.Run_anno_info_2(arg0, "file");
+
+        return Pass_erl_anno.Run_anno_info_2(arg0, "file");
     }
 
     // erl_anno:generated/1
@@ -336,6 +363,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -351,9 +379,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -363,18 +393,20 @@ internal static partial class Pass_erl_anno
         {
             return "false";
         }
-            return Pass_erl_anno.Run_anno_info_3(arg0, "generated", "false");
+
+        return Pass_erl_anno.Run_anno_info_3(arg0, "generated", "false");
     }
 
     // erl_anno:line/1
     internal static object Run_line_1(object arg0)
     {
-            object temp2 = Pass_erl_anno.Run_location_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4)
-            {
-                return tuple4[0];
-            }
-                return temp2;
+        object temp2 = Pass_erl_anno.Run_location_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4)
+        {
+            return tuple4[0];
+        }
+
+        return temp2;
     }
 
     // erl_anno:location/1
@@ -383,6 +415,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -398,9 +431,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -410,7 +445,8 @@ internal static partial class Pass_erl_anno
         {
             return arg0;
         }
-            return Pass_erl_anno.Run_anno_info_3(arg0, "location", 0L);
+
+        return Pass_erl_anno.Run_anno_info_3(arg0, "location", 0L);
     }
 
     // erl_anno:record/1
@@ -419,6 +455,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -434,9 +471,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -446,7 +485,8 @@ internal static partial class Pass_erl_anno
         {
             return "false";
         }
-            return Pass_erl_anno.Run_anno_info_3(arg0, "record", "false");
+
+        return Pass_erl_anno.Run_anno_info_3(arg0, "record", "false");
     }
 
     // erl_anno:text/1
@@ -455,6 +495,7 @@ internal static partial class Pass_erl_anno
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -470,9 +511,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -482,19 +525,20 @@ internal static partial class Pass_erl_anno
         {
             return "undefined";
         }
-            return Pass_erl_anno.Run_anno_info_2(arg0, "text");
+
+        return Pass_erl_anno.Run_anno_info_2(arg0, "text");
     }
 
     // erl_anno:set_file/2
     internal static object Run_set_file_2(object arg0, object arg1)
     {
-            return Pass_erl_anno.Run_set_3("file", arg0, arg1);
+        return Pass_erl_anno.Run_set_3("file", arg0, arg1);
     }
 
     // erl_anno:set_generated/2
     internal static object Run_set_generated_2(object arg0, object arg1)
     {
-            return Pass_erl_anno.Run_set_3("generated", arg0, arg1);
+        return Pass_erl_anno.Run_set_3("generated", arg0, arg1);
     }
 
     // erl_anno:set_location/2
@@ -511,6 +555,7 @@ internal static partial class Pass_erl_anno
             {
                 return Builtin("erlang", "is_integer", new object[] { arg0 });
             }) : "false");
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -529,6 +574,7 @@ internal static partial class Pass_erl_anno
             object temp9 = (Truth(temp7) ? Evaluate(() =>
             {
                 object temp8 = Builtin("erlang", "is_integer", new object[] { tuple5[1] });
+
                 return (Truth(temp8) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple5[1], 1L);
@@ -538,6 +584,7 @@ internal static partial class Pass_erl_anno
             {
                 return Builtin("erlang", "is_integer", new object[] { arg0 });
             }) : "false");
+
             return (Truth(temp10) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg0, 0L);
@@ -561,9 +608,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple11[0], 0L);
             }) : "false");
+
             return (Truth(temp15) ? Evaluate(() =>
             {
                 object temp16 = Builtin("erlang", "is_integer", new object[] { tuple11[1] });
+
                 return (Truth(temp16) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple11[1], 1L);
@@ -583,6 +632,7 @@ internal static partial class Pass_erl_anno
             object temp22 = (Truth(temp20) ? Evaluate(() =>
             {
                 object temp21 = Builtin("erlang", "is_integer", new object[] { tuple18[1] });
+
                 return (Truth(temp21) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple18[1], 1L);
@@ -596,9 +646,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple17[0], 0L);
             }) : "false");
+
             return (Truth(temp24) ? Evaluate(() =>
             {
                 object temp25 = Builtin("erlang", "is_integer", new object[] { tuple17[1] });
+
                 return (Truth(temp25) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple17[1], 1L);
@@ -608,123 +660,134 @@ internal static partial class Pass_erl_anno
         {
             return Pass_erl_anno.Run_new_location_1(arg0);
         }
-            return Pass_erl_anno.Run_set_3("location", arg0, arg1);
+
+        return Pass_erl_anno.Run_set_3("location", arg0, arg1);
     }
 
     // erl_anno:set_end_location/2
     internal static object Run_set_end_location_2(object arg0, object arg1)
     {
-            return Pass_erl_anno.Run_set_3("end_location", arg0, arg1);
+        return Pass_erl_anno.Run_set_3("end_location", arg0, arg1);
     }
 
     // erl_anno:set_record/2
     internal static object Run_set_record_2(object arg0, object arg1)
     {
-            return Pass_erl_anno.Run_set_3("record", arg0, arg1);
+        return Pass_erl_anno.Run_set_3("record", arg0, arg1);
     }
 
     // erl_anno:set_text/2
     internal static object Run_set_text_2(object arg0, object arg1)
     {
-            return Pass_erl_anno.Run_set_3("text", arg0, arg1);
+        return Pass_erl_anno.Run_set_3("text", arg0, arg1);
     }
 
     // erl_anno:set/3
     internal static object Run_set_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_erl_anno.Run_is_settable_2(arg0, arg1);
-            object temp3 = new object[] { temp2, arg2 };
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "true" && Guard(() =>
+        object temp2 = Pass_erl_anno.Run_is_settable_2(arg0, arg1);
+        object temp3 = new object[] { temp2, arg2 };
+        if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "true" && Guard(() =>
+        {
+            object temp6 = Builtin("erlang", "is_integer", new object[] { tuple5[1] });
+
+            return (Truth(temp6) ? Evaluate(() =>
             {
-                object temp6 = Builtin("erlang", "is_integer", new object[] { tuple5[1] });
-                return (Truth(temp6) ? Evaluate(() =>
+                return Binary("\u003E=", tuple5[1], 0L);
+            }) : "false");
+        }))
+        {
+            object temp7 = new object[] { "location", tuple5[1] };
+            object temp8 = new Link(temp7, Empty);
+
+            return Pass_erl_anno.Run_set_anno_3(arg0, arg1, temp8);
+        }
+        if (temp3 is object[] { Length: 2 } tuple9 && tuple9[0] is "true" && tuple9[1] is object[] { Length: 2 } tuple10 && Guard(() =>
+        {
+            object temp11 = Builtin("erlang", "is_integer", new object[] { tuple10[0] });
+            object temp12 = (Truth(temp11) ? Evaluate(() =>
+            {
+                return Binary("\u003E=", tuple10[0], 0L);
+            }) : "false");
+
+            return (Truth(temp12) ? Evaluate(() =>
+            {
+                object temp13 = Builtin("erlang", "is_integer", new object[] { tuple10[1] });
+
+                return (Truth(temp13) ? Evaluate(() =>
                 {
-                    return Binary("\u003E=", tuple5[1], 0L);
+                    return Binary("\u003E=", tuple10[1], 1L);
                 }) : "false");
-            }))
+            }) : "false");
+        }))
+        {
+            object temp14 = new object[] { "location", tuple9[1] };
+            object temp15 = new Link(temp14, Empty);
+
+            return Pass_erl_anno.Run_set_anno_3(arg0, arg1, temp15);
+        }
+        if (temp3 is object[] { Length: 2 } tuple16 && tuple16[0] is "true" && Guard(() =>
+        {
+            object temp17 = Builtin("erlang", "is_list", new object[] { tuple16[1] });
+
+            return (Truth(temp17) ? Evaluate(() =>
             {
-                object temp7 = new object[] { "location", tuple5[1] };
-                object temp8 = new Link(temp7, Empty);
-                return Pass_erl_anno.Run_set_anno_3(arg0, arg1, temp8);
-            }
-            if (temp3 is object[] { Length: 2 } tuple9 && tuple9[0] is "true" && tuple9[1] is object[] { Length: 2 } tuple10 && Guard(() =>
-            {
-                object temp11 = Builtin("erlang", "is_integer", new object[] { tuple10[0] });
-                object temp12 = (Truth(temp11) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple10[0], 0L);
-                }) : "false");
-                return (Truth(temp12) ? Evaluate(() =>
-                {
-                    object temp13 = Builtin("erlang", "is_integer", new object[] { tuple10[1] });
-                    return (Truth(temp13) ? Evaluate(() =>
-                    {
-                        return Binary("\u003E=", tuple10[1], 1L);
-                    }) : "false");
-                }) : "false");
-            }))
-            {
-                object temp14 = new object[] { "location", tuple9[1] };
-                object temp15 = new Link(temp14, Empty);
-                return Pass_erl_anno.Run_set_anno_3(arg0, arg1, temp15);
-            }
-            if (temp3 is object[] { Length: 2 } tuple16 && tuple16[0] is "true" && Guard(() =>
-            {
-                object temp17 = Builtin("erlang", "is_list", new object[] { tuple16[1] });
-                return (Truth(temp17) ? Evaluate(() =>
-                {
-                    object temp18 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", tuple16[1], temp18);
-                }) : "false");
-            }))
-            {
-                return Pass_erl_anno.Run_set_anno_3(arg0, arg1, arg2);
-            }
-                object temp19 = ListOn(Empty, new object[] { arg0, arg1, arg2 });
-                return Builtin("erlang", "error", new object[] { "badarg", temp19 });
+                object temp18 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", tuple16[1], temp18);
+            }) : "false");
+        }))
+        {
+            return Pass_erl_anno.Run_set_anno_3(arg0, arg1, arg2);
+        }
+        object temp19 = ListOn(Empty, new object[] { arg0, arg1, arg2 });
+
+        return Builtin("erlang", "error", new object[] { "badarg", temp19 });
     }
 
     // erl_anno:set_anno/3
     internal static object Run_set_anno_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_erl_anno.Run_default_2(arg0, arg1);
-            if (temp2 is "true")
+        object temp2 = Pass_erl_anno.Run_default_2(arg0, arg1);
+        if (temp2 is "true")
+        {
+            return Pass_erl_anno.Run_reset_2(arg2, arg0);
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_erl_anno.Run_anno_info_2(arg2, arg0);
+            object result5;
+            if (temp4 is "undefined")
             {
-                return Pass_erl_anno.Run_reset_2(arg2, arg0);
+                object temp6 = new object[] { arg0, arg1 };
+                result5 = new Link(temp6, arg2);
             }
-            if (temp2 is "false")
+            else
             {
-                object temp4 = Pass_erl_anno.Run_anno_info_2(arg2, arg0);
-                object result5;
-                if (temp4 is "undefined")
-                {
-                    object temp6 = new object[] { arg0, arg1 };
-                    result5 = new Link(temp6, arg2);
-                }
-                else
-                {
-                    object temp7 = new object[] { arg0, arg1 };
-                    result5 = Builtin("lists", "keyreplace", new object[] { arg0, 1L, arg2, temp7 });
-                }
-                object temp8 = result5;
-                _ = temp8;
-                return Pass_erl_anno.Run_reset_simplify_1(temp8);
+                object temp7 = new object[] { arg0, arg1 };
+                result5 = Builtin("lists", "keyreplace", new object[] { arg0, 1L, arg2, temp7 });
             }
-            throw Failure("case_clause", temp2);
+            object temp8 = result5;
+            _ = temp8;
+
+            return Pass_erl_anno.Run_reset_simplify_1(temp8);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_anno:reset/2
     internal static object Run_reset_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("lists", "keydelete", new object[] { arg1, 1L, arg0 });
-            _ = temp2;
-            return Pass_erl_anno.Run_reset_simplify_1(temp2);
+        object temp2 = Builtin("lists", "keydelete", new object[] { arg1, 1L, arg0 });
+        _ = temp2;
+
+        return Pass_erl_anno.Run_reset_simplify_1(temp2);
     }
 
     // erl_anno:reset_simplify/1
     internal static object Run_reset_simplify_1(object arg0)
     {
-            return Pass_erl_anno.Run_simplify_1(arg0);
+        return Pass_erl_anno.Run_simplify_1(arg0);
     }
 
     // erl_anno:simplify/1
@@ -734,65 +797,68 @@ internal static partial class Pass_erl_anno
         {
             return tuple3[1];
         }
-            return arg0;
+
+        return arg0;
     }
 
     // erl_anno:anno_info/3
     internal static object Run_anno_info_3(object arg0, object arg1, object arg2)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Builtin("lists", "keyfind", new object[] { arg1, 1L, arg0 });
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6)
             {
-                tried2 = Builtin("lists", "keyfind", new object[] { arg1, 1L, arg0 });
+                object temp7 = ListOn(Empty, new object[] { arg0, arg1, arg2 });
+
+                return Builtin("erlang", "error", new object[] { "badarg", temp7 });
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6)
-                {
-                    object temp7 = ListOn(Empty, new object[] { arg0, arg1, arg2 });
-                    return Builtin("erlang", "error", new object[] { "badarg", temp7 });
-                }
-                throw;
-            }
-            if (tried2 is "false")
-            {
-                return arg2;
-            }
-            if (tried2 is object[] { Length: 2 } tuple9 && Same(tuple9[0], arg1))
-            {
-                return tuple9[1];
-            }
-            throw Failure("try_clause", tried2);
+            throw;
+        }
+        if (tried2 is "false")
+        {
+            return arg2;
+        }
+        if (tried2 is object[] { Length: 2 } tuple9 && Same(tuple9[0], arg1))
+        {
+            return tuple9[1];
+        }
+        throw Failure("try_clause", tried2);
     }
 
     // erl_anno:anno_info/2
     internal static object Run_anno_info_2(object arg0, object arg1)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Builtin("lists", "keyfind", new object[] { arg1, 1L, arg0 });
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6)
             {
-                tried2 = Builtin("lists", "keyfind", new object[] { arg1, 1L, arg0 });
+                object temp7 = ListOn(Empty, new object[] { arg0, arg1 });
+
+                return Builtin("erlang", "error", new object[] { "badarg", temp7 });
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6)
-                {
-                    object temp7 = ListOn(Empty, new object[] { arg0, arg1 });
-                    return Builtin("erlang", "error", new object[] { "badarg", temp7 });
-                }
-                throw;
-            }
-            if (tried2 is object[] { Length: 2 } tuple9 && Same(tuple9[0], arg1))
-            {
-                return tuple9[1];
-            }
-            if (tried2 is "false")
-            {
-                return "undefined";
-            }
-            throw Failure("try_clause", tried2);
+            throw;
+        }
+        if (tried2 is object[] { Length: 2 } tuple9 && Same(tuple9[0], arg1))
+        {
+            return tuple9[1];
+        }
+        if (tried2 is "false")
+        {
+            return "undefined";
+        }
+        throw Failure("try_clause", tried2);
     }
 
     // erl_anno:end_location/3
@@ -803,27 +869,27 @@ internal static partial class Pass_erl_anno
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Same(arg0, Empty))
-        {
-            return new object[] { arg1, arg2 };
-        }
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L))
-        {
-            object temp3 = Binary("\u002B", arg1, 1L);
-            next0 = cons2.Tail;
-            next1 = temp3;
-            next2 = 1L;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            object temp5 = Binary("\u002B", arg2, 1L);
-            next0 = cons4.Tail;
-            next1 = arg1;
-            next2 = temp5;
-            continue;
-        }
-        throw NoClause("erl_anno", "end_location", new object[] { arg0, arg1, arg2 });
+            if (Same(arg0, Empty))
+            {
+                return new object[] { arg1, arg2 };
+            }
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L))
+            {
+                object temp3 = Binary("\u002B", arg1, 1L);
+                next0 = cons2.Tail;
+                next1 = temp3;
+                next2 = 1L;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                object temp5 = Binary("\u002B", arg2, 1L);
+                next0 = cons4.Tail;
+                next1 = arg1;
+                next2 = temp5;
+                continue;
+            }
+            throw NoClause("erl_anno", "end_location", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -834,24 +900,24 @@ internal static partial class Pass_erl_anno
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg0, Empty))
-        {
-            return arg1;
-        }
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L))
-        {
-            object temp3 = Binary("\u002B", arg1, 1L);
-            next0 = cons2.Tail;
-            next1 = temp3;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            next0 = cons4.Tail;
-            next1 = arg1;
-            continue;
-        }
-        throw NoClause("erl_anno", "end_location", new object[] { arg0, arg1 });
+            if (Same(arg0, Empty))
+            {
+                return arg1;
+            }
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L))
+            {
+                object temp3 = Binary("\u002B", arg1, 1L);
+                next0 = cons2.Tail;
+                next1 = temp3;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                next0 = cons4.Tail;
+                next1 = arg1;
+                continue;
+            }
+            throw NoClause("erl_anno", "end_location", new object[] { arg0, arg1 });
         }
     }
 
@@ -875,6 +941,7 @@ internal static partial class Pass_erl_anno
         if (arg0 is "location" && Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg1, 0L);
@@ -890,9 +957,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple3[0], 0L);
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple3[1], 1L);
@@ -905,6 +974,7 @@ internal static partial class Pass_erl_anno
         if (arg0 is "end_location" && Guard(() =>
         {
             object temp7 = Builtin("erlang", "is_integer", new object[] { arg1 });
+
             return (Truth(temp7) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg1, 0L);
@@ -920,9 +990,11 @@ internal static partial class Pass_erl_anno
             {
                 return Binary("\u003E=", tuple8[0], 0L);
             }) : "false");
+
             return (Truth(temp10) ? Evaluate(() =>
             {
                 object temp11 = Builtin("erlang", "is_integer", new object[] { tuple8[1] });
+
                 return (Truth(temp11) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple8[1], 1L);
@@ -946,7 +1018,8 @@ internal static partial class Pass_erl_anno
         {
             return Pass_erl_anno.Run_is_string_1(arg1);
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_anno:default/2
@@ -960,7 +1033,8 @@ internal static partial class Pass_erl_anno
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
 }

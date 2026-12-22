@@ -25,37 +25,39 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_ordsets
 {
     // ordsets:new/0
     internal static object Run_new_0()
     {
-            return ListOn(Empty, new object[] {  });
+        return ListOn(Empty, new object[] { });
     }
 
     // ordsets:size/1
     internal static object Run_size_1(object arg0)
     {
-            return Builtin("erlang", "length", new object[] { arg0 });
+        return Builtin("erlang", "length", new object[] { arg0 });
     }
 
     // ordsets:is_empty/1
     internal static object Run_is_empty_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Binary("=:=", arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Binary("=:=", arg0, temp2);
     }
 
     // ordsets:to_list/1
     internal static object Run_to_list_1(object arg0)
     {
-            return arg0;
+        return arg0;
     }
 
     // ordsets:from_list/1
     internal static object Run_from_list_1(object arg0)
     {
-            return Builtin("lists", "usort", new object[] { arg0 });
+        return Builtin("lists", "usort", new object[] { arg0 });
     }
 
     // ordsets:is_element/2
@@ -65,31 +67,31 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && Guard(() =>
-        {
-            return Binary("\u003E", arg0, cons2.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = cons2.Tail;
-            continue;
-        }
-        if (arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("\u003C", arg0, cons3.Head);
-        }))
-        {
-            return "false";
-        }
-        if (arg1 is Link cons4)
-        {
-            return "true";
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("ordsets", "is_element", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && Guard(() =>
+            {
+                return Binary("\u003E", arg0, cons2.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = cons2.Tail;
+                continue;
+            }
+            if (arg1 is Link cons3 && Guard(() =>
+            {
+                return Binary("\u003C", arg0, cons3.Head);
+            }))
+            {
+                return "false";
+            }
+            if (arg1 is Link cons4)
+            {
+                return "true";
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "false";
+            }
+            throw NoClause("ordsets", "is_element", new object[] { arg0, arg1 });
         }
     }
 
@@ -107,6 +109,7 @@ internal static partial class Pass_ordsets
         }))
         {
             object temp3 = cons2.Head;
+
             return TransferCons(temp3, () => Pass_ordsets.Step_Run_add_element_2(arg0, cons2.Tail));
         }
         if (arg1 is Link cons4 && Guard(() =>
@@ -141,6 +144,7 @@ internal static partial class Pass_ordsets
         }))
         {
             object temp3 = cons2.Head;
+
             return TransferCons(temp3, () => Pass_ordsets.Step_Run_del_element_2(arg0, cons2.Tail));
         }
         if (arg1 is Link cons4 && Guard(() =>
@@ -156,7 +160,7 @@ internal static partial class Pass_ordsets
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("ordsets", "del_element", new object[] { arg0, arg1 });
     }
@@ -175,6 +179,7 @@ internal static partial class Pass_ordsets
         }))
         {
             object temp4 = cons2.Head;
+
             return TransferCons(temp4, () => Pass_ordsets.Step_Run_union_2(cons2.Tail, arg1));
         }
         if (arg0 is Link cons5 && arg1 is Link cons6 && Guard(() =>
@@ -183,11 +188,13 @@ internal static partial class Pass_ordsets
         }))
         {
             object temp7 = cons6.Head;
+
             return TransferCons(temp7, () => Pass_ordsets.Step_Run_union_2(cons6.Tail, arg0));
         }
         if (arg0 is Link cons8 && arg1 is Link cons9)
         {
             object temp10 = cons8.Head;
+
             return TransferCons(temp10, () => Pass_ordsets.Step_Run_union_2(cons8.Tail, cons9.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
@@ -204,7 +211,7 @@ internal static partial class Pass_ordsets
     // ordsets:union/1
     internal static object Run_union_1(object arg0)
     {
-            return Builtin("lists", "umerge", new object[] { arg0 });
+        return Builtin("lists", "umerge", new object[] { arg0 });
     }
 
     // ordsets:intersection/2
@@ -219,38 +226,39 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("\u003C", cons2.Head, cons3.Head);
-        }))
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
-        {
-            return Binary("\u003E", cons4.Head, cons5.Head);
-        }))
-        {
-            next0 = cons5.Tail;
-            next1 = arg0;
-            continue;
-        }
-        if (arg0 is Link cons6 && arg1 is Link cons7)
-        {
-            object temp8 = cons6.Head;
-            return TransferCons(temp8, () => Pass_ordsets.Step_Run_intersection_2(cons6.Tail, cons7.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("ordsets", "intersection", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
+            {
+                return Binary("\u003C", cons2.Head, cons3.Head);
+            }))
+            {
+                next0 = cons2.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
+            {
+                return Binary("\u003E", cons4.Head, cons5.Head);
+            }))
+            {
+                next0 = cons5.Tail;
+                next1 = arg0;
+                continue;
+            }
+            if (arg0 is Link cons6 && arg1 is Link cons7)
+            {
+                object temp8 = cons6.Head;
+
+                return TransferCons(temp8, () => Pass_ordsets.Step_Run_intersection_2(cons6.Tail, cons7.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("ordsets", "intersection", new object[] { arg0, arg1 });
         }
     }
 
@@ -260,6 +268,7 @@ internal static partial class Pass_ordsets
         if (arg0 is Link cons2 && cons2.Tail is Link cons3)
         {
             object temp4 = Pass_ordsets.Run_intersection_2(cons2.Head, cons3.Head);
+
             return Pass_ordsets.Run_intersection1_2(temp4, cons3.Tail);
         }
         if (arg0 is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
@@ -276,18 +285,18 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2)
-        {
-            object temp3 = Pass_ordsets.Run_intersection_2(arg0, cons2.Head);
-            next0 = temp3;
-            next1 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return arg0;
-        }
-        throw NoClause("ordsets", "intersection1", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2)
+            {
+                object temp3 = Pass_ordsets.Run_intersection_2(arg0, cons2.Head);
+                next0 = temp3;
+                next1 = cons2.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return arg0;
+            }
+            throw NoClause("ordsets", "intersection1", new object[] { arg0, arg1 });
         }
     }
 
@@ -298,37 +307,37 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("\u003C", cons2.Head, cons3.Head);
-        }))
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
-        {
-            return Binary("\u003E", cons4.Head, cons5.Head);
-        }))
-        {
-            next0 = cons5.Tail;
-            next1 = arg0;
-            continue;
-        }
-        if (arg0 is Link cons6 && arg1 is Link cons7)
-        {
-            return "false";
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("ordsets", "is_disjoint", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
+            {
+                return Binary("\u003C", cons2.Head, cons3.Head);
+            }))
+            {
+                next0 = cons2.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
+            {
+                return Binary("\u003E", cons4.Head, cons5.Head);
+            }))
+            {
+                next0 = cons5.Tail;
+                next1 = arg0;
+                continue;
+            }
+            if (arg0 is Link cons6 && arg1 is Link cons7)
+            {
+                return "false";
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "true";
+            }
+            throw NoClause("ordsets", "is_disjoint", new object[] { arg0, arg1 });
         }
     }
 
@@ -344,38 +353,39 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("\u003C", cons2.Head, cons3.Head);
-        }))
-        {
-            object temp4 = cons2.Head;
-            return TransferCons(temp4, () => Pass_ordsets.Step_Run_subtract_2(cons2.Tail, arg1));
-        }
-        if (arg0 is Link cons5 && arg1 is Link cons6 && Guard(() =>
-        {
-            return Binary("\u003E", cons5.Head, cons6.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = cons6.Tail;
-            continue;
-        }
-        if (arg0 is Link cons7 && arg1 is Link cons8)
-        {
-            next0 = cons7.Tail;
-            next1 = cons8.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return arg0;
-        }
-        throw NoClause("ordsets", "subtract", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
+            {
+                return Binary("\u003C", cons2.Head, cons3.Head);
+            }))
+            {
+                object temp4 = cons2.Head;
+
+                return TransferCons(temp4, () => Pass_ordsets.Step_Run_subtract_2(cons2.Tail, arg1));
+            }
+            if (arg0 is Link cons5 && arg1 is Link cons6 && Guard(() =>
+            {
+                return Binary("\u003E", cons5.Head, cons6.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = cons6.Tail;
+                continue;
+            }
+            if (arg0 is Link cons7 && arg1 is Link cons8)
+            {
+                next0 = cons7.Tail;
+                next1 = cons8.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return arg0;
+            }
+            throw NoClause("ordsets", "subtract", new object[] { arg0, arg1 });
         }
     }
 
@@ -386,37 +396,37 @@ internal static partial class Pass_ordsets
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("\u003C", cons2.Head, cons3.Head);
-        }))
-        {
-            return "false";
-        }
-        if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
-        {
-            return Binary("\u003E", cons4.Head, cons5.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = cons5.Tail;
-            continue;
-        }
-        if (arg0 is Link cons6 && arg1 is Link cons7)
-        {
-            next0 = cons6.Tail;
-            next1 = cons7.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("ordsets", "is_subset", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
+            {
+                return Binary("\u003C", cons2.Head, cons3.Head);
+            }))
+            {
+                return "false";
+            }
+            if (arg0 is Link cons4 && arg1 is Link cons5 && Guard(() =>
+            {
+                return Binary("\u003E", cons4.Head, cons5.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = cons5.Tail;
+                continue;
+            }
+            if (arg0 is Link cons6 && arg1 is Link cons7)
+            {
+                next0 = cons6.Tail;
+                next1 = cons7.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "false";
+            }
+            throw NoClause("ordsets", "is_subset", new object[] { arg0, arg1 });
         }
     }
 

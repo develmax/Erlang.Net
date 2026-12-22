@@ -27,7 +27,7 @@ internal static class BeamClosedCatchEmptyStackThrowChecks
         await BeamPassProbe.Verify(
             "beam_closed_catch_empty_stack_throw",
             source,
-            "5e4378ed8ab7d48dd361dabb49d53b25ac5c9bf2d2bf2a485b10ec59d241d629"
+            "b1cde9efdce83407ad2eec367b1a8f8282210b2df93f263359670937292f6d57"
         );
     }
 }

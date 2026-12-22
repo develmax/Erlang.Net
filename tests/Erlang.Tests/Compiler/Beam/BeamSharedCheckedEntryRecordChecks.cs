@@ -61,7 +61,7 @@ internal static class BeamSharedCheckedEntryRecordChecks
         await BeamPassProbe.Verify(
             "beam_shared_checked_entry_record",
             source,
-            "2f1ea59442368308a9feb9fc3f4e8964fa025d8b7a52a4b0b69d2e47dce682da"
+            "a749372552254409d85dbc3459d48e4f607260504287b541272cd49a0087c266"
         );
     }
 

@@ -52,7 +52,7 @@ internal static class BeamAtomicProjectionFrameChecks
         await BeamPassProbe.Verify(
             "beam_atomic_projection_frame",
             source,
-            "575d73ea85dafd24124f776000e6535eebb7ed394c41e82eb80f13350f40ffaa"
+            "23cafbd5d5f230e309770de83d0b2b86f6630ca1ad479586ddd9dceb782491af"
         );
 
         await CheckExecution();

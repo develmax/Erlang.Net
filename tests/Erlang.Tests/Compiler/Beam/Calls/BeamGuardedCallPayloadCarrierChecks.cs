@@ -27,7 +27,7 @@ internal static class BeamGuardedCallPayloadCarrierChecks
         await BeamPassProbe.Verify(
             "beam_guarded_call_payload_carrier",
             source,
-            "00c7679042e1a582fd6710feb570853fc0b744adc6f6bdd3bbdc4e9035904f73"
+            "01b3fc5731e20626b1583235e350cad5c3bb82dceb58bfed796a32652ddf9aba"
         );
     }
 }

@@ -65,7 +65,7 @@ internal static class BeamNonAllocatingEntryDefinitionsChecks
         await BeamPassProbe.Verify(
             "beam_non_allocating_entry_definitions",
             source,
-            "780f248fc986697a226818fef9a82448a51ee91d0643a8196f9807cfe706775e"
+            "7d3dcb0440e0d5ae2eeacb66639d099969be4cde5b4c23a9ccd489398ff96454"
         );
     }
 

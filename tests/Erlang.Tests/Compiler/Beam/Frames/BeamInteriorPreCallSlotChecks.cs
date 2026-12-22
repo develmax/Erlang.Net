@@ -24,7 +24,7 @@ internal static class BeamInteriorPreCallSlotChecks
         await BeamPassProbe.Verify(
             "beam_interior_pre_call_slot",
             source,
-            "e6850687533c31d65715810313b506eb089fb120901bf1d87148069c3ea0de7d"
+            "02893fb7715057a43c368d5bef53ee390f4ff4552efb482fb436fc20003d1a26"
         );
     }
 }

@@ -83,7 +83,7 @@ internal static class BeamNestedSavedRecordChecks
         await BeamPassProbe.Verify(
             "beam_nested_saved_record",
             source,
-            "57571b7314756282f201db8ec79116ba82e5b8450f331c1828b4d2ec0a171368"
+            "07404b32bc38a68928f47375b7bf8e0d75b00592a72e3f814a041c6dd5479fcb"
         );
     }
 

@@ -26,7 +26,7 @@ internal static class BeamJoinedConsRootChecks
         await BeamPassProbe.Verify(
             "beam_joined_cons_root",
             source,
-            "d7f6a8dedbef87519403796e5c1837eb1f4e9db965f598dc8b121e42f32ac872"
+            "bc8a33319f6fc57c4f4a09e27ce9702ccaaa9a1b19835ebeddb8c6e30d663838"
         );
     }
 }

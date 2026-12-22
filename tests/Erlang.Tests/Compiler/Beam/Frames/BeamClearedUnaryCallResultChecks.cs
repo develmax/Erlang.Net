@@ -24,7 +24,7 @@ internal static class BeamClearedUnaryCallResultChecks
         await BeamPassProbe.Verify(
             "beam_cleared_unary_call_result",
             source,
-            "5ab41ad6c574e1eeb6a6129293a8f89eced9c949c2ebe5463cc43ec93da81bf6"
+            "56e29eba46c5a93ca93cb4f971a82170f138700b2df2611223ad60caaba604dc"
         );
     }
 }

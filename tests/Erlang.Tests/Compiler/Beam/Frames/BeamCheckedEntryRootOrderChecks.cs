@@ -54,7 +54,7 @@ internal static class BeamCheckedEntryRootOrderChecks
         await BeamPassProbe.Verify(
             "beam_checked_entry_root_order",
             source,
-            "7fafc083ec5b2e50fd60c3c3bdd4312e11561b40cbc61b210ab3cf23a348dab6"
+            "310385f5b01fb17fab855b12c83a9b517edbe2fbf733af30c77ab6081128e000"
         );
     }
 

@@ -24,7 +24,7 @@ internal static class BeamRetainedListFieldChecks
         await BeamPassProbe.Verify(
             "beam_retained_list_field",
             source,
-            "1f65c14151d616b140233140c60285af654a2cae2b13dbed395658476ca11c67"
+            "3f985e99b083d128a9e875751db7d96877de0820e10718f7685268ad60c9f9c3"
         );
     }
 }

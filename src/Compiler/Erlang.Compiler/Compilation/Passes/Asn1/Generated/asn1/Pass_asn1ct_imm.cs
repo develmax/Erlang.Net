@@ -25,79 +25,83 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_imm
 {
     // asn1ct_imm:dec_slim_cg/2
     internal static object Run_dec_slim_cg_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_imm.Run_optimize_alignment_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            _ = Pass_asn1ct_name.Run_new_1("v");
-            object temp4 = Pass_asn1ct_name.Run_curr_1("v");
-            object temp5 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp4 });
-            object temp6 = Binary("\u002B\u002B", temp5, Text("@"));
-            if (!(temp6 is Link cons7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Binary("-", 97L, 65L);
-            object temp9 = Binary("-", cons7.Head, temp8);
-            object temp10 = new Link(temp9, cons7.Tail);
-            _ = temp10;
-            object temp11 = new object[] { "st", 0L, temp10 };
-            _ = temp11;
-            object temp12 = Pass_asn1ct_imm.Run_flatten_3(tuple3[0], arg1, temp11);
-            if (!(temp12 is object[] { Length: 3 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            _ = Pass_asn1ct_imm.Run_dcg_list_outside_1(tuple13[1]);
-            return tuple13[0];
+        object temp2 = Pass_asn1ct_imm.Run_optimize_alignment_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        _ = Pass_asn1ct_name.Run_new_1("v");
+        object temp4 = Pass_asn1ct_name.Run_curr_1("v");
+        object temp5 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp4 });
+        object temp6 = Binary("\u002B\u002B", temp5, Text("@"));
+        if (!(temp6 is Link cons7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Binary("-", 97L, 65L);
+        object temp9 = Binary("-", cons7.Head, temp8);
+        object temp10 = new Link(temp9, cons7.Tail);
+        _ = temp10;
+        object temp11 = new object[] { "st", 0L, temp10 };
+        _ = temp11;
+        object temp12 = Pass_asn1ct_imm.Run_flatten_3(tuple3[0], arg1, temp11);
+        if (!(temp12 is object[] { Length: 3 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        _ = Pass_asn1ct_imm.Run_dcg_list_outside_1(tuple13[1]);
+
+        return tuple13[0];
     }
 
     // asn1ct_imm:dec_code_gen/2
     internal static object Run_dec_code_gen_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("begin"), "nl" });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp2);
-            object temp3 = Pass_asn1ct_imm.Run_dec_slim_cg_2(arg0, arg1);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = ListOn(Empty, new object[] { Text(","), "nl", Text("{"), tuple4[0], Text(","), tuple4[1], Text("}"), "nl", Text("end") });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp5);
-            return "ok";
+        object temp2 = ListOn(Empty, new object[] { Text("begin"), "nl" });
+        _ = Pass_asn1ct_gen.Run_emit_1(temp2);
+        object temp3 = Pass_asn1ct_imm.Run_dec_slim_cg_2(arg0, arg1);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = ListOn(Empty, new object[] { Text(","), "nl", Text("{"), tuple4[0], Text(","), tuple4[1], Text("}"), "nl", Text("end") });
+        _ = Pass_asn1ct_gen.Run_emit_1(temp5);
+
+        return "ok";
     }
 
     // asn1ct_imm:optimize_alignment/1
     internal static object Run_optimize_alignment_1(object arg0)
     {
-            return Pass_asn1ct_imm.Run_opt_al_2(arg0, "unknown");
+        return Pass_asn1ct_imm.Run_opt_al_2(arg0, "unknown");
     }
 
     // asn1ct_imm:optimize_alignment/2
     internal static object Run_optimize_alignment_2(object arg0, object arg1)
     {
-            return Pass_asn1ct_imm.Run_opt_al_2(arg0, arg1);
+        return Pass_asn1ct_imm.Run_opt_al_2(arg0, arg1);
     }
 
     // asn1ct_imm:per_dec_boolean/0
     internal static object Run_per_dec_boolean_0()
     {
-            object temp2 = new Link(1L, Empty);
-            object temp3 = new object[] { "get_bits", 1L, temp2 };
-            object temp4 = new object[] { 0L, "false" };
-            object temp5 = new object[] { 1L, "true" };
-            object temp6 = ListOn(Empty, new object[] { temp4, temp5 });
-            return new object[] { "map", temp3, temp6 };
+        object temp2 = new Link(1L, Empty);
+        object temp3 = new object[] { "get_bits", 1L, temp2 };
+        object temp4 = new object[] { 0L, "false" };
+        object temp5 = new object[] { 1L, "true" };
+        object temp6 = ListOn(Empty, new object[] { temp4, temp5 });
+
+        return new object[] { "map", temp3, temp6 };
     }
 
     // asn1ct_imm:per_dec_enumerated/2
@@ -107,51 +111,55 @@ internal static partial class Pass_asn1ct_imm
         {
             return new object[] { "value", tuple3[0] };
         }
-            object temp4 = Asn1Services.Call("erlang", "length", new object[] { arg0 });
-            object temp5 = Binary("-", temp4, 1L);
-            _ = temp5;
-            object temp6 = new object[] { 0L, temp5 };
-            object temp7 = new object[] { "ValueRange", temp6 };
-            object temp8 = new Link(temp7, Empty);
-            _ = temp8;
-            object temp9 = Pass_asn1ct_imm.Run_per_dec_integer_2(temp8, arg1);
-            _ = temp9;
-            object temp10 = new Link("enum_error", Empty);
-            object temp11 = Pass_asn1ct_imm.Run_per_dec_enumerated_fix_list_3(arg0, temp10, 0L);
-            _ = temp11;
-            object temp12 = Pass_asn1ct_imm.Run_opt_map_2(temp11, temp9);
-            return new object[] { "map", temp9, temp12 };
+        object temp4 = Asn1Services.Call("erlang", "length", new object[] { arg0 });
+        object temp5 = Binary("-", temp4, 1L);
+        _ = temp5;
+        object temp6 = new object[] { 0L, temp5 };
+        object temp7 = new object[] { "ValueRange", temp6 };
+        object temp8 = new Link(temp7, Empty);
+        _ = temp8;
+        object temp9 = Pass_asn1ct_imm.Run_per_dec_integer_2(temp8, arg1);
+        _ = temp9;
+        object temp10 = new Link("enum_error", Empty);
+        object temp11 = Pass_asn1ct_imm.Run_per_dec_enumerated_fix_list_3(arg0, temp10, 0L);
+        _ = temp11;
+        object temp12 = Pass_asn1ct_imm.Run_opt_map_2(temp11, temp9);
+
+        return new object[] { "map", temp9, temp12 };
     }
 
     // asn1ct_imm:per_dec_enumerated/3
     internal static object Run_per_dec_enumerated_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_per_dec_enumerated_2(arg0, arg2);
-            _ = temp2;
-            object temp3 = new Link("enum_default", Empty);
-            object temp4 = Pass_asn1ct_imm.Run_per_dec_enumerated_fix_list_3(arg1, temp3, 0L);
-            _ = temp4;
-            object temp5 = Pass_asn1ct_imm.Run_per_dec_normally_small_number_1(arg2);
-            object temp6 = new object[] { "map", temp5, temp4 };
-            _ = temp6;
-            return Pass_asn1ct_imm.Run_bit_case_2(temp2, temp6);
+        object temp2 = Pass_asn1ct_imm.Run_per_dec_enumerated_2(arg0, arg2);
+        _ = temp2;
+        object temp3 = new Link("enum_default", Empty);
+        object temp4 = Pass_asn1ct_imm.Run_per_dec_enumerated_fix_list_3(arg1, temp3, 0L);
+        _ = temp4;
+        object temp5 = Pass_asn1ct_imm.Run_per_dec_normally_small_number_1(arg2);
+        object temp6 = new object[] { "map", temp5, temp4 };
+        _ = temp6;
+
+        return Pass_asn1ct_imm.Run_bit_case_2(temp2, temp6);
     }
 
     // asn1ct_imm:per_dec_extension_map/1
     internal static object Run_per_dec_extension_map_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_imm.Run_per_dec_normally_small_length_1(arg0);
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] { 1L, "bitstring" });
-            return new object[] { "get_bits", temp2, temp3 };
+        object temp2 = Pass_asn1ct_imm.Run_per_dec_normally_small_length_1(arg0);
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { 1L, "bitstring" });
+
+        return new object[] { "get_bits", temp2, temp3 };
     }
 
     // asn1ct_imm:per_dec_integer/2
     internal static object Run_per_dec_integer_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg0);
-            _ = temp2;
-            return Pass_asn1ct_imm.Run_per_dec_integer_1_2(temp2, arg1);
+        object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg0);
+        _ = temp2;
+
+        return Pass_asn1ct_imm.Run_per_dec_integer_1_2(temp2, arg1);
     }
 
     // asn1ct_imm:per_dec_length/3
@@ -168,17 +176,20 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp4 = Pass_asn1ct_imm.Run_per_dec_length_3(tuple3[0], arg1, arg2);
             object temp5 = Pass_asn1ct_imm.Run_per_dec_length_3("no", arg1, arg2);
+
             return Pass_asn1ct_imm.Run_bit_case_2(temp4, temp5);
         }
         if (arg0 is object[] { Length: 2 } tuple6 && tuple6[0] is object[] { Length: 2 } tuple7 && ReferenceEquals(tuple6[1], Empty))
         {
             object temp8 = Pass_asn1ct_imm.Run_per_dec_length_3(tuple6[0], arg1, arg2);
             object temp9 = Pass_asn1ct_imm.Run_per_dec_length_3("no", arg1, arg2);
+
             return Pass_asn1ct_imm.Run_bit_case_2(temp8, temp9);
         }
         if (arg0 is object[] { Length: 2 } tuple10 && Guard(() =>
         {
             object temp11 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple10[0] });
+
             return (Truth(temp11) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_integer", new object[] { tuple10[0] });
@@ -197,97 +208,130 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:per_dec_named_integer/3
     internal static object Run_per_dec_named_integer_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_per_dec_integer_2(arg0, arg2);
-            _ = temp2;
-            var items3 = new List<object>();
-            object temp4 = arg1;
-            foreach (object item5 in Each(temp4))
+        object temp2 = Pass_asn1ct_imm.Run_per_dec_integer_2(arg0, arg2);
+        _ = temp2;
+        var items3 = new List<object>();
+        object temp4 = arg1;
+        foreach (object item5 in Each(temp4))
+        {
+            if (!(item5 is object[] { Length: 2 } tuple6))
             {
-                if (!(item5 is object[] { Length: 2 } tuple6))
-                {
-                    continue;
-                }
-                items3.Add(new object[] { tuple6[1], tuple6[0] });
+                continue;
             }
-            object temp7 = From(items3);
-            object temp8 = new Link("integer_default", Empty);
-            object temp9 = Binary("\u002B\u002B", temp7, temp8);
-            _ = temp9;
-            object temp10 = Pass_asn1ct_imm.Run_opt_map_2(temp9, temp2);
-            return new object[] { "map", temp2, temp10 };
+            items3.Add(new object[] { tuple6[1], tuple6[0] });
+        }
+        object temp7 = From(items3);
+        object temp8 = new Link("integer_default", Empty);
+        object temp9 = Binary("\u002B\u002B", temp7, temp8);
+        _ = temp9;
+        object temp10 = Pass_asn1ct_imm.Run_opt_map_2(temp9, temp2);
+
+        return new object[] { "map", temp2, temp10 };
     }
 
     // asn1ct_imm:per_dec_k_m_string/3
     internal static object Run_per_dec_k_m_string_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
-            _ = temp2;
-            object temp3 = Pass_asn1ct_imm.Run_string_num_bits_3(arg0, arg1, arg2);
-            _ = temp3;
-            object temp4 = Pass_asn1ct_imm.Run_dec_string_4(temp2, temp3, arg2, "k_m_string");
-            _ = temp4;
-            object temp5 = Pass_asn1ct_imm.Run_char_tab_3(arg1, arg0, temp3);
-            _ = temp5;
-            return Pass_asn1ct_imm.Run_convert_string_3(temp3, temp5, temp4);
+        object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
+        _ = temp2;
+        object temp3 = Pass_asn1ct_imm.Run_string_num_bits_3(arg0, arg1, arg2);
+        _ = temp3;
+        object temp4 = Pass_asn1ct_imm.Run_dec_string_4(
+            temp2,
+            temp3,
+            arg2,
+            "k_m_string"
+        );
+        _ = temp4;
+        object temp5 = Pass_asn1ct_imm.Run_char_tab_3(arg1, arg0, temp3);
+        _ = temp5;
+
+        return Pass_asn1ct_imm.Run_convert_string_3(temp3, temp5, temp4);
     }
 
     // asn1ct_imm:per_dec_octet_string/2
     internal static object Run_per_dec_octet_string_2(object arg0, object arg1)
     {
-            return Pass_asn1ct_imm.Run_dec_string_4(arg0, 8L, arg1, "OCTET STRING");
+        return Pass_asn1ct_imm.Run_dec_string_4(
+            arg0,
+            8L,
+            arg1,
+            "OCTET STRING"
+        );
     }
 
     // asn1ct_imm:per_dec_raw_bitstring/2
     internal static object Run_per_dec_raw_bitstring_2(object arg0, object arg1)
     {
-            return Pass_asn1ct_imm.Run_dec_string_4(arg0, 1L, arg1, "BIT STRING");
+        return Pass_asn1ct_imm.Run_dec_string_4(
+            arg0,
+            1L,
+            arg1,
+            "BIT STRING"
+        );
     }
 
     // asn1ct_imm:per_dec_open_type/1
     internal static object Run_per_dec_open_type_1(object arg0)
     {
-            return Pass_asn1ct_imm.Run_dec_string_4("no", 8L, arg0, "open_type");
+        return Pass_asn1ct_imm.Run_dec_string_4(
+            "no",
+            8L,
+            arg0,
+            "open_type"
+        );
     }
 
     // asn1ct_imm:per_dec_real/1
     internal static object Run_per_dec_real_1(object arg0)
     {
-            object temp10 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_V_8;
-                object merged_Buf_9;
-                    object temp5 = new Link(args2[0], Empty);
-                    object temp6 = new object[] { "call", "real_common", "decode_real", temp5 };
-                    object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
-                    result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
-                merged_V_8 = args2[0];
-                merged_Buf_9 = args2[1];
-                return result4;
-            });
-            _ = temp10;
-            object temp11 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("true", arg0);
-            object temp12 = new object[] { "align", arg0 };
-            object temp13 = ListOn(Empty, new object[] { 8L, "binary", temp12 });
-            object temp14 = new object[] { "get_bits", temp11, temp13 };
-            return new object[] { "call", temp10, temp14 };
+        object temp10 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_V_8;
+            object merged_Buf_9;
+            object temp5 = new Link(args2[0], Empty);
+            object temp6 = new object[] { "call", "real_common", "decode_real", temp5 };
+            object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
+            result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
+            merged_V_8 = args2[0];
+            merged_Buf_9 = args2[1];
+
+            return result4;
+        }
+        );
+        _ = temp10;
+        object temp11 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("true", arg0);
+        object temp12 = new object[] { "align", arg0 };
+        object temp13 = ListOn(Empty, new object[] { 8L, "binary", temp12 });
+        object temp14 = new object[] { "get_bits", temp11, temp13 };
+
+        return new object[] { "call", temp10, temp14 };
     }
 
     // asn1ct_imm:per_dec_restricted_string/1
     internal static object Run_per_dec_restricted_string_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("true", arg0);
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] { 8L, "binary" });
-            return new object[] { "get_bits", temp2, temp3 };
+        object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("true", arg0);
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { 8L, "binary" });
+
+        return new object[] { "get_bits", temp2, temp3 };
     }
 
     // asn1ct_imm:per_enc_bit_string/4
-    internal static object Run_per_enc_bit_string_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_bit_string_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (ReferenceEquals(arg1, Empty))
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
             object temp3 = new Link("bits", Empty);
             object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(temp2, temp3);
             if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && ReferenceEquals(cons6.Head, Empty) && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
@@ -299,73 +343,94 @@ internal static partial class Pass_asn1ct_imm
             _ = temp8;
             object temp9 = new Link(arg0, Empty);
             object temp10 = new object[] { "call", "erlang", "bit_size", temp9, cons7.Head };
-            object temp11 = Pass_asn1ct_imm.Run_per_enc_length_6(arg0, 1L, cons7.Head, temp8, arg3, "BIT STRING");
+            object temp11 = Pass_asn1ct_imm.Run_per_enc_length_6(
+                arg0,
+                1L,
+                cons7.Head,
+                temp8,
+                arg3,
+                "BIT STRING"
+            );
             object temp12 = new Link(temp10, temp11);
+
             return Binary("\u002B\u002B", tuple5[0], temp12);
         }
-            object temp13 = ListOn(Empty, new object[] { "bs", "bits", "positions" });
-            object temp14 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp13);
-            if (!(temp14 is object[] { Length: 2 } tuple15 && tuple15[1] is Link cons16 && cons16.Tail is Link cons17 && cons17.Tail is Link cons18 && cons18.Tail is Link cons19 && ReferenceEquals(cons19.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            object temp20 = Asn1Services.Call("lists", "keysort", new object[] { 2L, arg1 });
-            _ = temp20;
-            object temp21 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
-            _ = temp21;
-            object temp22 = Pass_asn1ct_imm.Run_constr_min_size_1(temp21);
-            object result23;
-            if (temp22 is "no")
-            {
-                result23 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                result23 = new Link(temp22, Empty);
-            }
-            object temp24 = result23;
-            _ = temp24;
-            object temp25 = temp24;
-            object result26;
-            if (ReferenceEquals(temp25, Empty))
-            {
-                object temp27 = new Link(cons16.Head, Empty);
-                result26 = new object[] { "call", "per_common", "bs_drop_trailing_zeroes", temp27 };
-            }
-            else if (temp25 is Link cons28 && Same(cons28.Head, 0L) && ReferenceEquals(cons28.Tail, Empty))
-            {
-                object temp29 = new Link(cons16.Head, Empty);
-                result26 = new object[] { "call", "per_common", "bs_drop_trailing_zeroes", temp29 };
-            }
-            else if (temp25 is Link cons30 && ReferenceEquals(cons30.Tail, Empty))
-            {
-                object temp31 = ListOn(Empty, new object[] { cons16.Head, cons30.Head });
-                result26 = new object[] { "call", "per_common", "adjust_trailing_zeroes", temp31 };
-            }
-            else
-            {
-                throw Failure("case_clause", temp25);
-            }
-            object temp32 = result26;
-            _ = temp32;
-            object temp33 = Pass_asn1ct_imm.Run_bit_string_name2pos_fun_2(temp20, cons16.Head);
-            object temp34 = new Link(temp33, Empty);
-            object temp35 = new Link(cons19.Head, temp24);
-            object temp36 = new object[] { "call", "per_common", "bitstring_from_positions", temp35 };
-            object temp37 = new Link(temp36, Empty);
-            object temp38 = new object[] { cons19.Head, temp37 };
-            object temp39 = new Link(temp32, Empty);
-            object temp40 = new object[] { "try", temp34, temp38, temp39, cons17.Head };
-            object temp41 = new Link(cons17.Head, Empty);
-            object temp42 = new object[] { "call", "erlang", "bit_size", temp41, cons18.Head };
-            object temp43 = Pass_asn1ct_imm.Run_per_enc_length_6(cons17.Head, 1L, cons18.Head, temp21, arg3, "BIT STRING");
-            object temp44 = ListOn(temp43, new object[] { temp40, temp42 });
-            return Binary("\u002B\u002B", tuple15[0], temp44);
+        object temp13 = ListOn(Empty, new object[] { "bs", "bits", "positions" });
+        object temp14 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp13);
+        if (!(temp14 is object[] { Length: 2 } tuple15 && tuple15[1] is Link cons16 && cons16.Tail is Link cons17 && cons17.Tail is Link cons18 && cons18.Tail is Link cons19 && ReferenceEquals(cons19.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        object temp20 = Asn1Services.Call("lists", "keysort", new object[] { 2L, arg1 });
+        _ = temp20;
+        object temp21 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
+        _ = temp21;
+        object temp22 = Pass_asn1ct_imm.Run_constr_min_size_1(temp21);
+        object result23;
+        if (temp22 is "no")
+        {
+            result23 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            result23 = new Link(temp22, Empty);
+        }
+        object temp24 = result23;
+        _ = temp24;
+        object temp25 = temp24;
+        object result26;
+        if (ReferenceEquals(temp25, Empty))
+        {
+            object temp27 = new Link(cons16.Head, Empty);
+            result26 = new object[] { "call", "per_common", "bs_drop_trailing_zeroes", temp27 };
+        }
+        else if (temp25 is Link cons28 && Same(cons28.Head, 0L) && ReferenceEquals(cons28.Tail, Empty))
+        {
+            object temp29 = new Link(cons16.Head, Empty);
+            result26 = new object[] { "call", "per_common", "bs_drop_trailing_zeroes", temp29 };
+        }
+        else if (temp25 is Link cons30 && ReferenceEquals(cons30.Tail, Empty))
+        {
+            object temp31 = ListOn(Empty, new object[] { cons16.Head, cons30.Head });
+            result26 = new object[] { "call", "per_common", "adjust_trailing_zeroes", temp31 };
+        }
+        else
+        {
+            throw Failure("case_clause", temp25);
+        }
+        object temp32 = result26;
+        _ = temp32;
+        object temp33 = Pass_asn1ct_imm.Run_bit_string_name2pos_fun_2(temp20, cons16.Head);
+        object temp34 = new Link(temp33, Empty);
+        object temp35 = new Link(cons19.Head, temp24);
+        object temp36 = new object[] { "call", "per_common", "bitstring_from_positions", temp35 };
+        object temp37 = new Link(temp36, Empty);
+        object temp38 = new object[] { cons19.Head, temp37 };
+        object temp39 = new Link(temp32, Empty);
+        object temp40 = new object[] { "try", temp34, temp38, temp39, cons17.Head };
+        object temp41 = new Link(cons17.Head, Empty);
+        object temp42 = new object[] { "call", "erlang", "bit_size", temp41, cons18.Head };
+        object temp43 = Pass_asn1ct_imm.Run_per_enc_length_6(
+            cons17.Head,
+            1L,
+            cons18.Head,
+            temp21,
+            arg3,
+            "BIT STRING"
+        );
+        object temp44 = ListOn(temp43, new object[] { temp40, temp42 });
+
+        return Binary("\u002B\u002B", tuple15[0], temp44);
     }
 
     // asn1ct_imm:per_enc_legacy_bit_string/4
-    internal static object Run_per_enc_legacy_bit_string_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_legacy_bit_string_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (ReferenceEquals(arg1, Empty))
         {
@@ -382,7 +447,7 @@ internal static partial class Pass_asn1ct_imm
             object result10;
             if (temp9 is "no")
             {
-                result10 = ListOn(Empty, new object[] {  });
+                result10 = ListOn(Empty, new object[] { });
             }
             else
             {
@@ -394,106 +459,124 @@ internal static partial class Pass_asn1ct_imm
             object temp13 = new object[] { "call", "per_common", "to_bitstring", temp12, cons6.Head };
             object temp14 = new Link(cons6.Head, Empty);
             object temp15 = new object[] { "call", "erlang", "bit_size", temp14, cons7.Head };
-            object temp16 = Pass_asn1ct_imm.Run_per_enc_length_6(cons6.Head, 1L, cons7.Head, temp8, arg3, "BIT STRING");
+            object temp16 = Pass_asn1ct_imm.Run_per_enc_length_6(
+                cons6.Head,
+                1L,
+                cons7.Head,
+                temp8,
+                arg3,
+                "BIT STRING"
+            );
             object temp17 = ListOn(temp16, new object[] { temp13, temp15 });
+
             return Binary("\u002B\u002B", tuple4[0], temp17);
         }
-            object temp18 = ListOn(Empty, new object[] { "bs", "bits", "positions" });
-            object temp19 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp18);
-            if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is Link cons21 && cons21.Tail is Link cons22 && cons22.Tail is Link cons23 && cons23.Tail is Link cons24 && ReferenceEquals(cons24.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp19);
-            }
-            _ = temp19;
-            object temp25 = Asn1Services.Call("lists", "keysort", new object[] { 2L, arg1 });
-            _ = temp25;
-            object temp26 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
-            _ = temp26;
-            object temp27 = Pass_asn1ct_imm.Run_constr_min_size_1(temp26);
-            object result28;
-            if (temp27 is "no")
-            {
-                result28 = ListOn(Empty, new object[] {  });
-            }
-            else if (Same(temp27, 0L))
-            {
-                result28 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                result28 = new Link(temp27, Empty);
-            }
-            object temp29 = result28;
-            _ = temp29;
-            object temp30 = Pass_asn1ct_imm.Run_bit_string_name2pos_fun_2(temp25, cons21.Head);
-            object temp31 = new Link(temp30, Empty);
-            object temp32 = new Link(cons24.Head, temp29);
-            object temp33 = new object[] { "call", "per_common", "bitstring_from_positions", temp32 };
-            object temp34 = new Link(temp33, Empty);
-            object temp35 = new object[] { cons24.Head, temp34 };
-            object temp36 = new Link(cons21.Head, temp29);
-            object temp37 = new object[] { "call", "per_common", "to_named_bitstring", temp36 };
-            object temp38 = new Link(temp37, Empty);
-            object temp39 = new object[] { "try", temp31, temp35, temp38, cons22.Head };
-            object temp40 = new Link(cons22.Head, Empty);
-            object temp41 = new object[] { "call", "erlang", "bit_size", temp40, cons23.Head };
-            object temp42 = Pass_asn1ct_imm.Run_per_enc_length_6(cons22.Head, 1L, cons23.Head, temp26, arg3, "BIT STRING");
-            object temp43 = ListOn(temp42, new object[] { temp39, temp41 });
-            return Binary("\u002B\u002B", tuple20[0], temp43);
+        object temp18 = ListOn(Empty, new object[] { "bs", "bits", "positions" });
+        object temp19 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp18);
+        if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is Link cons21 && cons21.Tail is Link cons22 && cons22.Tail is Link cons23 && cons23.Tail is Link cons24 && ReferenceEquals(cons24.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp19);
+        }
+        _ = temp19;
+        object temp25 = Asn1Services.Call("lists", "keysort", new object[] { 2L, arg1 });
+        _ = temp25;
+        object temp26 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
+        _ = temp26;
+        object temp27 = Pass_asn1ct_imm.Run_constr_min_size_1(temp26);
+        object result28;
+        if (temp27 is "no")
+        {
+            result28 = ListOn(Empty, new object[] { });
+        }
+        else if (Same(temp27, 0L))
+        {
+            result28 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            result28 = new Link(temp27, Empty);
+        }
+        object temp29 = result28;
+        _ = temp29;
+        object temp30 = Pass_asn1ct_imm.Run_bit_string_name2pos_fun_2(temp25, cons21.Head);
+        object temp31 = new Link(temp30, Empty);
+        object temp32 = new Link(cons24.Head, temp29);
+        object temp33 = new object[] { "call", "per_common", "bitstring_from_positions", temp32 };
+        object temp34 = new Link(temp33, Empty);
+        object temp35 = new object[] { cons24.Head, temp34 };
+        object temp36 = new Link(cons21.Head, temp29);
+        object temp37 = new object[] { "call", "per_common", "to_named_bitstring", temp36 };
+        object temp38 = new Link(temp37, Empty);
+        object temp39 = new object[] { "try", temp31, temp35, temp38, cons22.Head };
+        object temp40 = new Link(cons22.Head, Empty);
+        object temp41 = new object[] { "call", "erlang", "bit_size", temp40, cons23.Head };
+        object temp42 = Pass_asn1ct_imm.Run_per_enc_length_6(
+            cons22.Head,
+            1L,
+            cons23.Head,
+            temp26,
+            arg3,
+            "BIT STRING"
+        );
+        object temp43 = ListOn(temp42, new object[] { temp39, temp41 });
+
+        return Binary("\u002B\u002B", tuple20[0], temp43);
     }
 
     // asn1ct_imm:per_enc_boolean/2
     internal static object Run_per_enc_boolean_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp6 = new object[] { "eq", cons5.Head, "false" };
-            object temp7 = new Link(1L, Empty);
-            object temp8 = new object[] { "put_bits", 0L, 1L, temp7 };
-            object temp9 = ListOn(Empty, new object[] { temp6, temp8 });
-            object temp10 = new object[] { "eq", cons5.Head, "true" };
-            object temp11 = new Link(1L, Empty);
-            object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
-            object temp13 = ListOn(Empty, new object[] { temp10, temp12 });
-            object temp14 = new object[] { "illegal_boolean", cons5.Head };
-            object temp15 = new object[] { "error", temp14 };
-            object temp16 = ListOn(Empty, new object[] { "_", temp15 });
-            object temp17 = ListOn(Empty, new object[] { temp9, temp13, temp16 });
-            object temp18 = Pass_asn1ct_imm.Run_build_cond_1(temp17);
-            return Binary("\u002B\u002B", tuple4[0], temp18);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp6 = new object[] { "eq", cons5.Head, "false" };
+        object temp7 = new Link(1L, Empty);
+        object temp8 = new object[] { "put_bits", 0L, 1L, temp7 };
+        object temp9 = ListOn(Empty, new object[] { temp6, temp8 });
+        object temp10 = new object[] { "eq", cons5.Head, "true" };
+        object temp11 = new Link(1L, Empty);
+        object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
+        object temp13 = ListOn(Empty, new object[] { temp10, temp12 });
+        object temp14 = new object[] { "illegal_boolean", cons5.Head };
+        object temp15 = new object[] { "error", temp14 };
+        object temp16 = ListOn(Empty, new object[] { "_", temp15 });
+        object temp17 = ListOn(Empty, new object[] { temp9, temp13, temp16 });
+        object temp18 = Pass_asn1ct_imm.Run_build_cond_1(temp17);
+
+        return Binary("\u002B\u002B", tuple4[0], temp18);
     }
 
     // asn1ct_imm:per_enc_choice/3
     internal static object Run_per_enc_choice_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        var items6 = new List<object>();
+        object temp7 = arg1;
+        foreach (object item8 in Each(temp7))
+        {
+            if (!(item8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp3);
+                continue;
             }
-            _ = temp3;
-            var items6 = new List<object>();
-            object temp7 = arg1;
-            foreach (object item8 in Each(temp7))
-            {
-                if (!(item8 is object[] { Length: 2 } tuple9))
-                {
-                    continue;
-                }
-                object temp10 = new object[] { "eq", cons5.Head, tuple9[0] };
-                object temp11 = Pass_asn1ct_imm.Run_opt_choice_1(tuple9[1]);
-                items6.Add(new Link(temp10, temp11));
-            }
-            object temp12 = From(items6);
-            _ = temp12;
-            object temp13 = Pass_asn1ct_imm.Run_build_cond_1(temp12);
-            return Binary("\u002B\u002B", tuple4[0], temp13);
+            object temp10 = new object[] { "eq", cons5.Head, tuple9[0] };
+            object temp11 = Pass_asn1ct_imm.Run_opt_choice_1(tuple9[1]);
+            items6.Add(new Link(temp10, temp11));
+        }
+        object temp12 = From(items6);
+        _ = temp12;
+        object temp13 = Pass_asn1ct_imm.Run_build_cond_1(temp12);
+
+        return Binary("\u002B\u002B", tuple4[0], temp13);
     }
 
     // asn1ct_imm:per_enc_enumerated/3
@@ -501,7 +584,7 @@ internal static partial class Pass_asn1ct_imm
     {
         if (arg1 is object[] { Length: 2 } tuple2)
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
             object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp3);
             if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && ReferenceEquals(cons6.Tail, Empty)))
             {
@@ -513,7 +596,13 @@ internal static partial class Pass_asn1ct_imm
             object temp8 = new Link(1L, Empty);
             object temp9 = new object[] { "put_bits", 0L, 1L, temp8 };
             object temp10 = new Link(temp9, Empty);
-            object temp11 = Pass_asn1ct_imm.Run_per_enc_enumerated_root_5(tuple2[0], temp10, cons6.Head, temp7, arg2);
+            object temp11 = Pass_asn1ct_imm.Run_per_enc_enumerated_root_5(
+                tuple2[0],
+                temp10,
+                cons6.Head,
+                temp7,
+                arg2
+            );
             _ = temp11;
             object temp12 = Pass_asn1ct_imm.Run_per_enc_enumerated_ext_3(tuple2[1], cons6.Head, arg2);
             _ = temp12;
@@ -522,260 +611,312 @@ internal static partial class Pass_asn1ct_imm
             object temp15 = Binary("\u002B\u002B", temp11, temp14);
             object temp16 = new object[] { "cond", temp15 };
             object temp17 = new Link(temp16, Empty);
+
             return Binary("\u002B\u002B", tuple5[0], temp17);
         }
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp18);
-            if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is Link cons21 && ReferenceEquals(cons21.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp19);
-            }
-            _ = temp19;
-            object temp22 = Pass_asn1ct_imm.Run_enumerated_constraint_1(arg1);
-            _ = temp22;
-            object temp23 = ListOn(Empty, new object[] {  });
-            object temp24 = Pass_asn1ct_imm.Run_per_enc_enumerated_root_5(arg1, temp23, cons21.Head, temp22, arg2);
-            _ = temp24;
-            object temp25 = Pass_asn1ct_imm.Run_enumerated_error_1(cons21.Head);
-            object temp26 = Binary("\u002B\u002B", temp24, temp25);
-            object temp27 = new object[] { "cond", temp26 };
-            object temp28 = new Link(temp27, Empty);
-            return Binary("\u002B\u002B", tuple20[0], temp28);
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp18);
+        if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is Link cons21 && ReferenceEquals(cons21.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp19);
+        }
+        _ = temp19;
+        object temp22 = Pass_asn1ct_imm.Run_enumerated_constraint_1(arg1);
+        _ = temp22;
+        object temp23 = ListOn(Empty, new object[] { });
+        object temp24 = Pass_asn1ct_imm.Run_per_enc_enumerated_root_5(
+            arg1,
+            temp23,
+            cons21.Head,
+            temp22,
+            arg2
+        );
+        _ = temp24;
+        object temp25 = Pass_asn1ct_imm.Run_enumerated_error_1(cons21.Head);
+        object temp26 = Binary("\u002B\u002B", temp24, temp25);
+        object temp27 = new object[] { "cond", temp26 };
+        object temp28 = new Link(temp27, Empty);
+
+        return Binary("\u002B\u002B", tuple20[0], temp28);
     }
 
     // asn1ct_imm:enumerated_error/1
     internal static object Run_enumerated_error_1(object arg0)
     {
-            object temp2 = new object[] { "illegal_enumerated", arg0 };
-            object temp3 = new object[] { "error", temp2 };
-            object temp4 = ListOn(Empty, new object[] { "_", temp3 });
-            return new Link(temp4, Empty);
+        object temp2 = new object[] { "illegal_enumerated", arg0 };
+        object temp3 = new object[] { "error", temp2 };
+        object temp4 = ListOn(Empty, new object[] { "_", temp3 });
+
+        return new Link(temp4, Empty);
     }
 
     // asn1ct_imm:per_enc_integer/3
     internal static object Run_per_enc_integer_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp6 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg1);
-            _ = temp6;
-            object temp7 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(cons5.Head, temp6, arg2);
-            return Binary("\u002B\u002B", tuple4[0], temp7);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp6 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg1);
+        _ = temp6;
+        object temp7 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(cons5.Head, temp6, arg2);
+
+        return Binary("\u002B\u002B", tuple4[0], temp7);
     }
 
     // asn1ct_imm:per_enc_integer/4
-    internal static object Run_per_enc_integer_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_integer_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp6 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg2);
+        _ = temp6;
+        var items7 = new List<object>();
+        object temp8 = arg1;
+        foreach (object item9 in Each(temp8))
+        {
+            if (!(item9 is object[] { Length: 2 } tuple10))
             {
-                throw Failure("badmatch", temp3);
+                continue;
             }
-            _ = temp3;
-            object temp6 = Pass_asn1ct_imm.Run_effective_constraint_2("integer", arg2);
-            _ = temp6;
-            var items7 = new List<object>();
-            object temp8 = arg1;
-            foreach (object item9 in Each(temp8))
-            {
-                if (!(item9 is object[] { Length: 2 } tuple10))
-                {
-                    continue;
-                }
-                object temp11 = new object[] { "eq", cons5.Head, tuple10[0] };
-                object temp12 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(tuple10[1], temp6, arg3);
-                items7.Add(new Link(temp11, temp12));
-            }
-            object temp13 = From(items7);
-            _ = temp13;
-            object temp14 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(cons5.Head, temp6, arg3);
-            if (temp14 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "cond" && ReferenceEquals(cons16.Tail, Empty))
-            {
-                object temp18 = Binary("\u002B\u002B", temp13, tuple17[1]);
-                object temp19 = new object[] { "cond", temp18 };
-                object temp20 = new Link(temp19, Empty);
-                return Binary("\u002B\u002B", tuple4[0], temp20);
-            }
-                object temp21 = new Link("_", temp14);
-                object temp22 = new Link(temp21, Empty);
-                object temp23 = Binary("\u002B\u002B", temp13, temp22);
-                object temp24 = new object[] { "cond", temp23 };
-                object temp25 = new Link(temp24, Empty);
-                return Binary("\u002B\u002B", tuple4[0], temp25);
+            object temp11 = new object[] { "eq", cons5.Head, tuple10[0] };
+            object temp12 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(tuple10[1], temp6, arg3);
+            items7.Add(new Link(temp11, temp12));
+        }
+        object temp13 = From(items7);
+        _ = temp13;
+        object temp14 = Pass_asn1ct_imm.Run_per_enc_integer_1_3(cons5.Head, temp6, arg3);
+        if (temp14 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "cond" && ReferenceEquals(cons16.Tail, Empty))
+        {
+            object temp18 = Binary("\u002B\u002B", temp13, tuple17[1]);
+            object temp19 = new object[] { "cond", temp18 };
+            object temp20 = new Link(temp19, Empty);
+
+            return Binary("\u002B\u002B", tuple4[0], temp20);
+        }
+        object temp21 = new Link("_", temp14);
+        object temp22 = new Link(temp21, Empty);
+        object temp23 = Binary("\u002B\u002B", temp13, temp22);
+        object temp24 = new object[] { "cond", temp23 };
+        object temp25 = new Link(temp24, Empty);
+
+        return Binary("\u002B\u002B", tuple4[0], temp25);
     }
 
     // asn1ct_imm:per_enc_null/2
     internal static object Run_per_enc_null_2(object arg0, object arg1)
     {
-            return ListOn(Empty, new object[] {  });
+        return ListOn(Empty, new object[] { });
     }
 
     // asn1ct_imm:per_enc_k_m_string/4
-    internal static object Run_per_enc_k_m_string_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_k_m_string_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = ListOn(Empty, new object[] { "bin", "len" });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        object temp2 = ListOn(Empty, new object[] { "bin", "len" });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
+        _ = temp8;
+        object temp9 = Pass_asn1ct_imm.Run_string_num_bits_3(arg1, arg2, arg3);
+        _ = temp9;
+        object temp10 = Pass_asn1ct_imm.Run_char_tab_3(arg2, arg1, temp9);
+        _ = temp10;
+        object temp11 = temp9;
+        object result12;
+        if (Same(temp11, 16L))
+        {
+            object temp13 = new Link(cons5.Head, Empty);
+            result12 = new object[] { "call", "per_common", "encode_chars_16bit", temp13, cons6.Head };
+        }
+        else if (Same(temp11, 32L))
+        {
+            object temp14 = new Link(cons5.Head, Empty);
+            result12 = new object[] { "call", "per_common", "encode_big_chars", temp14, cons6.Head };
+        }
+        else if (Same(temp11, 8L))
+        {
+            object temp15 = new Link(cons5.Head, Empty);
+            result12 = new object[] { "call", "erlang", "list_to_binary", temp15, cons6.Head };
+        }
+        else
+        {
+            object temp16 = Pass_asn1ct_imm.Run_enc_char_tab_1(temp10);
+            object result17;
+            if (temp16 is "notab")
             {
-                throw Failure("badmatch", temp3);
+                object temp18 = ListOn(Empty, new object[] { cons5.Head, temp9 });
+                result17 = new object[] { "call", "per_common", "encode_chars", temp18, cons6.Head };
             }
-            _ = temp3;
-            object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg2);
-            _ = temp8;
-            object temp9 = Pass_asn1ct_imm.Run_string_num_bits_3(arg1, arg2, arg3);
-            _ = temp9;
-            object temp10 = Pass_asn1ct_imm.Run_char_tab_3(arg2, arg1, temp9);
-            _ = temp10;
-            object temp11 = temp9;
-            object result12;
-            if (Same(temp11, 16L))
+            else if (temp16 is object[] { Length: 2 } tuple19 && tuple19[0] is "tab")
             {
-                object temp13 = new Link(cons5.Head, Empty);
-                result12 = new object[] { "call", "per_common", "encode_chars_16bit", temp13, cons6.Head };
+                object temp20 = ListOn(Empty, new object[] { cons5.Head, temp9, tuple19[1] });
+                result17 = new object[] { "call", "per_common", "encode_chars", temp20, cons6.Head };
             }
-            else if (Same(temp11, 32L))
+            else if (temp16 is object[] { Length: 2 } tuple21 && tuple21[0] is "compact_map")
             {
-                object temp14 = new Link(cons5.Head, Empty);
-                result12 = new object[] { "call", "per_common", "encode_big_chars", temp14, cons6.Head };
-            }
-            else if (Same(temp11, 8L))
-            {
-                object temp15 = new Link(cons5.Head, Empty);
-                result12 = new object[] { "call", "erlang", "list_to_binary", temp15, cons6.Head };
-            }
-            else
-            {
-                object temp16 = Pass_asn1ct_imm.Run_enc_char_tab_1(temp10);
-                object result17;
-                if (temp16 is "notab")
-                {
-                    object temp18 = ListOn(Empty, new object[] { cons5.Head, temp9 });
-                    result17 = new object[] { "call", "per_common", "encode_chars", temp18, cons6.Head };
-                }
-                else if (temp16 is object[] { Length: 2 } tuple19 && tuple19[0] is "tab")
-                {
-                    object temp20 = ListOn(Empty, new object[] { cons5.Head, temp9, tuple19[1] });
-                    result17 = new object[] { "call", "per_common", "encode_chars", temp20, cons6.Head };
-                }
-                else if (temp16 is object[] { Length: 2 } tuple21 && tuple21[0] is "compact_map")
-                {
-                    object temp22 = ListOn(Empty, new object[] { cons5.Head, temp9, tuple21[1] });
-                    result17 = new object[] { "call", "per_common", "encode_chars_compact_map", temp22, cons6.Head };
-                }
-                else
-                {
-                    throw Failure("case_clause", temp16);
-                }
-                result12 = result17;
-            }
-            object temp23 = result12;
-            _ = temp23;
-            object temp24 = temp9;
-            object result25;
-            if (Same(temp24, 8L))
-            {
-                object temp26 = new Link(cons6.Head, Empty);
-                object temp27 = new object[] { "call", "erlang", "byte_size", temp26, cons7.Head };
-                object temp28 = ListOn(Empty, new object[] { temp23, temp27 });
-                result25 = Binary("\u002B\u002B", tuple4[0], temp28);
+                object temp22 = ListOn(Empty, new object[] { cons5.Head, temp9, tuple21[1] });
+                result17 = new object[] { "call", "per_common", "encode_chars_compact_map", temp22, cons6.Head };
             }
             else
             {
-                object temp29 = new Link(cons5.Head, Empty);
-                object temp30 = new object[] { "call", "erlang", "length", temp29, cons7.Head };
-                object temp31 = ListOn(Empty, new object[] { temp30, temp23 });
-                result25 = Binary("\u002B\u002B", tuple4[0], temp31);
+                throw Failure("case_clause", temp16);
             }
-            object temp32 = result25;
-            object temp33 = Pass_asn1ct_imm.Run_per_enc_length_6(cons6.Head, temp9, cons7.Head, temp8, arg3, "k_m_string");
-            return Binary("\u002B\u002B", temp32, temp33);
+            result12 = result17;
+        }
+        object temp23 = result12;
+        _ = temp23;
+        object temp24 = temp9;
+        object result25;
+        if (Same(temp24, 8L))
+        {
+            object temp26 = new Link(cons6.Head, Empty);
+            object temp27 = new object[] { "call", "erlang", "byte_size", temp26, cons7.Head };
+            object temp28 = ListOn(Empty, new object[] { temp23, temp27 });
+            result25 = Binary("\u002B\u002B", tuple4[0], temp28);
+        }
+        else
+        {
+            object temp29 = new Link(cons5.Head, Empty);
+            object temp30 = new object[] { "call", "erlang", "length", temp29, cons7.Head };
+            object temp31 = ListOn(Empty, new object[] { temp30, temp23 });
+            result25 = Binary("\u002B\u002B", tuple4[0], temp31);
+        }
+        object temp32 = result25;
+        object temp33 = Pass_asn1ct_imm.Run_per_enc_length_6(
+            cons6.Head,
+            temp9,
+            cons7.Head,
+            temp8,
+            arg3,
+            "k_m_string"
+        );
+
+        return Binary("\u002B\u002B", temp32, temp33);
     }
 
     // asn1ct_imm:per_enc_open_type/2
     internal static object Run_per_enc_open_type_2(object arg0, object arg1)
     {
-            object temp2 = arg1;
-            object result3;
-            if (temp2 is "true")
-            {
-                object temp4 = ListOn(Empty, new object[] { 1L, "align" });
-                object temp5 = new object[] { "put_bits", 0L, 0L, temp4 };
-                object temp6 = new Link(temp5, Empty);
-                result3 = Binary("\u002B\u002B", arg0, temp6);
-            }
-            else if (temp2 is "false")
-            {
-                result3 = arg0;
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            object temp7 = result3;
-            _ = temp7;
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = ListOn(Empty, new object[] { "output", "len", "bin" });
-            object temp10 = Pass_asn1ct_imm.Run_mk_vars_2(temp8, temp9);
-            if (!(temp10 is object[] { Length: 2 } tuple11 && ReferenceEquals(tuple11[0], Empty) && tuple11[1] is Link cons12 && ReferenceEquals(cons12.Head, Empty) && cons12.Tail is Link cons13 && cons13.Tail is Link cons14 && cons14.Tail is Link cons15 && ReferenceEquals(cons15.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            object temp16 = new object[] { "list", temp7, cons13.Head };
-            object temp17 = Pass_asn1ct_imm.Run_enc_mod_1(arg1);
-            object temp18 = new Link(cons13.Head, Empty);
-            object temp19 = new object[] { "call", temp17, "complete", temp18, cons15.Head };
-            object temp20 = new Link(cons15.Head, Empty);
-            object temp21 = new object[] { "call", "erlang", "byte_size", temp20, cons14.Head };
-            object temp22 = Pass_asn1ct_imm.Run_per_enc_length_4(cons15.Head, 8L, cons14.Head, arg1);
-            return ListOn(temp22, new object[] { temp16, temp19, temp21 });
+        object temp2 = arg1;
+        object result3;
+        if (temp2 is "true")
+        {
+            object temp4 = ListOn(Empty, new object[] { 1L, "align" });
+            object temp5 = new object[] { "put_bits", 0L, 0L, temp4 };
+            object temp6 = new Link(temp5, Empty);
+            result3 = Binary("\u002B\u002B", arg0, temp6);
+        }
+        else if (temp2 is "false")
+        {
+            result3 = arg0;
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        object temp7 = result3;
+        _ = temp7;
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = ListOn(Empty, new object[] { "output", "len", "bin" });
+        object temp10 = Pass_asn1ct_imm.Run_mk_vars_2(temp8, temp9);
+        if (!(temp10 is object[] { Length: 2 } tuple11 && ReferenceEquals(tuple11[0], Empty) && tuple11[1] is Link cons12 && ReferenceEquals(cons12.Head, Empty) && cons12.Tail is Link cons13 && cons13.Tail is Link cons14 && cons14.Tail is Link cons15 && ReferenceEquals(cons15.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        object temp16 = new object[] { "list", temp7, cons13.Head };
+        object temp17 = Pass_asn1ct_imm.Run_enc_mod_1(arg1);
+        object temp18 = new Link(cons13.Head, Empty);
+        object temp19 = new object[] { "call", temp17, "complete", temp18, cons15.Head };
+        object temp20 = new Link(cons15.Head, Empty);
+        object temp21 = new object[] { "call", "erlang", "byte_size", temp20, cons14.Head };
+        object temp22 = Pass_asn1ct_imm.Run_per_enc_length_4(
+            cons15.Head,
+            8L,
+            cons14.Head,
+            arg1
+        );
+
+        return ListOn(temp22, new object[] { temp16, temp19, temp21 });
     }
 
     // asn1ct_imm:per_enc_octet_string/3
     internal static object Run_per_enc_octet_string_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = new Link("len", Empty);
-            object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(temp2, temp3);
-            if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && ReferenceEquals(cons6.Head, Empty) && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
-            _ = temp8;
-            object temp9 = new Link(arg0, Empty);
-            object temp10 = new object[] { "call", "erlang", "byte_size", temp9, cons7.Head };
-            object temp11 = Pass_asn1ct_imm.Run_per_enc_length_6(arg0, 8L, cons7.Head, temp8, arg2, "OCTET STRING");
-            object temp12 = new Link(temp10, temp11);
-            return Binary("\u002B\u002B", tuple5[0], temp12);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = new Link("len", Empty);
+        object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(temp2, temp3);
+        if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && ReferenceEquals(cons6.Head, Empty) && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
+        _ = temp8;
+        object temp9 = new Link(arg0, Empty);
+        object temp10 = new object[] { "call", "erlang", "byte_size", temp9, cons7.Head };
+        object temp11 = Pass_asn1ct_imm.Run_per_enc_length_6(
+            arg0,
+            8L,
+            cons7.Head,
+            temp8,
+            arg2,
+            "OCTET STRING"
+        );
+        object temp12 = new Link(temp10, temp11);
+
+        return Binary("\u002B\u002B", tuple5[0], temp12);
     }
 
     // asn1ct_imm:per_enc_legacy_octet_string/3
     internal static object Run_per_enc_legacy_octet_string_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] { "bin", "len" });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
-            _ = temp8;
-            object temp9 = new Link(cons5.Head, Empty);
-            object temp10 = new object[] { "call", "erlang", "iolist_to_binary", temp9, cons6.Head };
-            object temp11 = new Link(cons6.Head, Empty);
-            object temp12 = new object[] { "call", "erlang", "byte_size", temp11, cons7.Head };
-            object temp13 = Pass_asn1ct_imm.Run_per_enc_length_6(cons6.Head, 8L, cons7.Head, temp8, arg2, "OCTET STRING");
-            object temp14 = ListOn(temp13, new object[] { temp10, temp12 });
-            return Binary("\u002B\u002B", tuple4[0], temp14);
+        object temp2 = ListOn(Empty, new object[] { "bin", "len" });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp8 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
+        _ = temp8;
+        object temp9 = new Link(cons5.Head, Empty);
+        object temp10 = new object[] { "call", "erlang", "iolist_to_binary", temp9, cons6.Head };
+        object temp11 = new Link(cons6.Head, Empty);
+        object temp12 = new object[] { "call", "erlang", "byte_size", temp11, cons7.Head };
+        object temp13 = Pass_asn1ct_imm.Run_per_enc_length_6(
+            cons6.Head,
+            8L,
+            cons7.Head,
+            temp8,
+            arg2,
+            "OCTET STRING"
+        );
+        object temp14 = ListOn(temp13, new object[] { temp10, temp12 });
+
+        return Binary("\u002B\u002B", tuple4[0], temp14);
     }
 
     // asn1ct_imm:per_enc_restricted_string/3
@@ -794,8 +935,14 @@ internal static partial class Pass_asn1ct_imm
             object temp10 = new object[] { "call", tuple2[0], tuple2[1], temp9, cons7.Head };
             object temp11 = new Link(cons7.Head, Empty);
             object temp12 = new object[] { "call", "erlang", "byte_size", temp11, cons8.Head };
-            object temp13 = Pass_asn1ct_imm.Run_per_enc_length_4(cons7.Head, 8L, cons8.Head, arg2);
+            object temp13 = Pass_asn1ct_imm.Run_per_enc_length_4(
+                cons7.Head,
+                8L,
+                cons8.Head,
+                arg2
+            );
             object temp14 = ListOn(temp13, new object[] { temp10, temp12 });
+
             return Binary("\u002B\u002B", tuple5[0], temp14);
         }
         throw NoClause("asn1ct_imm", "per_enc_restricted_string", new object[] { arg0, arg1, arg2 });
@@ -804,43 +951,50 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:per_enc_small_number/2
     internal static object Run_per_enc_small_number_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "lt", arg0, 64L };
-            object temp3 = new Link(1L, Empty);
-            object temp4 = new object[] { "put_bits", arg0, 7L, temp3 };
-            object temp5 = ListOn(Empty, new object[] { temp2, temp4 });
-            object temp6 = new Link(1L, Empty);
-            object temp7 = new object[] { "put_bits", 1L, 1L, temp6 };
-            object temp8 = Pass_asn1ct_imm.Run_per_enc_unsigned_2(arg0, arg1);
-            object temp9 = ListOn(temp8, new object[] { "_", temp7 });
-            object temp10 = ListOn(Empty, new object[] { temp5, temp9 });
-            return Pass_asn1ct_imm.Run_build_cond_1(temp10);
+        object temp2 = new object[] { "lt", arg0, 64L };
+        object temp3 = new Link(1L, Empty);
+        object temp4 = new object[] { "put_bits", arg0, 7L, temp3 };
+        object temp5 = ListOn(Empty, new object[] { temp2, temp4 });
+        object temp6 = new Link(1L, Empty);
+        object temp7 = new object[] { "put_bits", 1L, 1L, temp6 };
+        object temp8 = Pass_asn1ct_imm.Run_per_enc_unsigned_2(arg0, arg1);
+        object temp9 = ListOn(temp8, new object[] { "_", temp7 });
+        object temp10 = ListOn(Empty, new object[] { temp5, temp9 });
+
+        return Pass_asn1ct_imm.Run_build_cond_1(temp10);
     }
 
     // asn1ct_imm:per_enc_extension_bit/2
     internal static object Run_per_enc_extension_bit_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = new object[] { "eq", cons5.Head, temp6 };
-            object temp8 = new Link(1L, Empty);
-            object temp9 = new object[] { "put_bits", 0L, 1L, temp8 };
-            object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
-            object temp11 = new Link(1L, Empty);
-            object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
-            object temp13 = ListOn(Empty, new object[] { "_", temp12 });
-            object temp14 = ListOn(Empty, new object[] { temp10, temp13 });
-            object temp15 = Pass_asn1ct_imm.Run_build_cond_1(temp14);
-            return Binary("\u002B\u002B", tuple4[0], temp15);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp6 = ListOn(Empty, new object[] { });
+        object temp7 = new object[] { "eq", cons5.Head, temp6 };
+        object temp8 = new Link(1L, Empty);
+        object temp9 = new object[] { "put_bits", 0L, 1L, temp8 };
+        object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
+        object temp11 = new Link(1L, Empty);
+        object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
+        object temp13 = ListOn(Empty, new object[] { "_", temp12 });
+        object temp14 = ListOn(Empty, new object[] { temp10, temp13 });
+        object temp15 = Pass_asn1ct_imm.Run_build_cond_1(temp14);
+
+        return Binary("\u002B\u002B", tuple4[0], temp15);
     }
 
     // asn1ct_imm:per_enc_extensions/4
-    internal static object Run_per_enc_extensions_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_extensions_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (Guard(() =>
         {
@@ -887,55 +1041,62 @@ internal static partial class Pass_asn1ct_imm
             object temp26 = new object[] { "var", Text("Extensions") };
             object temp27 = new object[] { "list", temp25, temp26 };
             object temp28 = ListOn(Empty, new object[] { temp18, temp27 });
+
             return Binary("\u002B\u002B", tuple5[0], temp28);
         }
         throw NoClause("asn1ct_imm", "per_enc_extensions", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // asn1ct_imm:per_enc_extensions_map/4
-    internal static object Run_per_enc_extensions_map_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_extensions_map_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Asn1Services.Call("erlang", "length", new object[] { arg1 });
-            _ = temp2;
-            object temp3 = new Link("bitmap", Empty);
-            object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp3);
-            if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp8 = Pass_asn1ct_imm.Run_per_enc_small_length_2(temp2, arg3);
-            _ = temp8;
-            object temp9 = temp2;
-            object result10;
-            if (Same(temp9, 1L))
-            {
-                object temp11 = new Link(1L, Empty);
-                object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
-                result10 = new Link(temp12, Empty);
-            }
-            else
-            {
-                object temp13 = new Link(1L, Empty);
-                object temp14 = new object[] { "put_bits", cons7.Head, temp2, temp13 };
-                result10 = new Link(temp14, Empty);
-            }
-            object temp15 = result10;
-            _ = temp15;
-            object temp16 = Pass_asn1ct_imm.Run_extensions_bitmap_2(arg1, arg2);
-            _ = temp16;
-            object temp17 = new object[] { "assign", cons7.Head, temp16 };
-            object temp18 = new object[] { "eq", cons7.Head, 0L };
-            object temp19 = new Link(temp18, Empty);
-            object temp20 = Binary("\u002B\u002B", temp8, temp15);
-            object temp21 = new Link("_", temp20);
-            object temp22 = ListOn(Empty, new object[] { temp19, temp21 });
-            object temp23 = new object[] { "cond", temp22 };
-            object temp24 = new Link(temp23, Empty);
-            object temp25 = new object[] { "var", Text("Extensions") };
-            object temp26 = new object[] { "list", temp24, temp25 };
-            object temp27 = ListOn(Empty, new object[] { temp17, temp26 });
-            return Binary("\u002B\u002B", tuple5[0], temp27);
+        object temp2 = Asn1Services.Call("erlang", "length", new object[] { arg1 });
+        _ = temp2;
+        object temp3 = new Link("bitmap", Empty);
+        object temp4 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp3);
+        if (!(temp4 is object[] { Length: 2 } tuple5 && tuple5[1] is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp8 = Pass_asn1ct_imm.Run_per_enc_small_length_2(temp2, arg3);
+        _ = temp8;
+        object temp9 = temp2;
+        object result10;
+        if (Same(temp9, 1L))
+        {
+            object temp11 = new Link(1L, Empty);
+            object temp12 = new object[] { "put_bits", 1L, 1L, temp11 };
+            result10 = new Link(temp12, Empty);
+        }
+        else
+        {
+            object temp13 = new Link(1L, Empty);
+            object temp14 = new object[] { "put_bits", cons7.Head, temp2, temp13 };
+            result10 = new Link(temp14, Empty);
+        }
+        object temp15 = result10;
+        _ = temp15;
+        object temp16 = Pass_asn1ct_imm.Run_extensions_bitmap_2(arg1, arg2);
+        _ = temp16;
+        object temp17 = new object[] { "assign", cons7.Head, temp16 };
+        object temp18 = new object[] { "eq", cons7.Head, 0L };
+        object temp19 = new Link(temp18, Empty);
+        object temp20 = Binary("\u002B\u002B", temp8, temp15);
+        object temp21 = new Link("_", temp20);
+        object temp22 = ListOn(Empty, new object[] { temp19, temp21 });
+        object temp23 = new object[] { "cond", temp22 };
+        object temp24 = new Link(temp23, Empty);
+        object temp25 = new object[] { "var", Text("Extensions") };
+        object temp26 = new object[] { "list", temp24, temp25 };
+        object temp27 = ListOn(Empty, new object[] { temp17, temp26 });
+
+        return Binary("\u002B\u002B", tuple5[0], temp27);
     }
 
     // asn1ct_imm:per_enc_optional/2
@@ -964,11 +1125,12 @@ internal static partial class Pass_asn1ct_imm
             object temp12 = new Link(temp11, Empty);
             object temp13 = Binary("\u002B\u002B", temp10, temp12);
             object temp14 = new object[] { "cond", temp13 };
+
             return new Link(temp14, Empty);
         }
         if (arg1 is object[] { Length: 4 } tuple15 && tuple15[0] is "call")
         {
-            object temp16 = ListOn(Empty, new object[] {  });
+            object temp16 = ListOn(Empty, new object[] { });
             object temp17 = new Link("tmp", Empty);
             object temp18 = Pass_asn1ct_imm.Run_mk_vars_2(temp16, temp17);
             if (!(temp18 is object[] { Length: 2 } tuple19 && ReferenceEquals(tuple19[0], Empty) && tuple19[1] is Link cons20 && ReferenceEquals(cons20.Head, Empty) && cons20.Tail is Link cons21 && ReferenceEquals(cons21.Tail, Empty)))
@@ -989,107 +1151,128 @@ internal static partial class Pass_asn1ct_imm
             object temp30 = ListOn(Empty, new object[] { "_", temp25 });
             object temp31 = ListOn(Empty, new object[] { temp29, temp30 });
             object temp32 = new object[] { "cond", temp31 };
+
             return ListOn(Empty, new object[] { temp27, temp32 });
         }
         throw NoClause("asn1ct_imm", "per_enc_optional", new object[] { arg0, arg1 });
     }
 
     // asn1ct_imm:per_enc_sof/5
-    internal static object Run_per_enc_sof_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_per_enc_sof_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
-            if (temp2 is "no")
-            {
-                return Pass_asn1ct_imm.Run_per_enc_sof_fragmented_4(arg0, arg2, arg3, arg4);
-            }
-                object temp4 = new Link("len", Empty);
-                object temp5 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp4);
-                if (!(temp5 is object[] { Length: 2 } tuple6 && tuple6[1] is Link cons7 && cons7.Tail is Link cons8 && ReferenceEquals(cons8.Tail, Empty)))
-                {
-                    throw Failure("badmatch", temp5);
-                }
-                _ = temp5;
-                object temp9 = Pass_asn1ct_imm.Run_enc_sof_length_3(cons8.Head, temp2, arg4);
-                _ = temp9;
-                object temp10 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg2 });
-                object temp11 = new object[] { "var", temp10 };
-                object temp12 = new object[] { "lc", arg3, temp11, cons7.Head };
-                object temp13 = new Link(temp12, Empty);
-                _ = temp13;
-                object temp14 = Pass_asn1ct_imm.Run_opt_lc_2(temp13, temp9);
-                _ = temp14;
-                object temp15 = new Link(cons7.Head, Empty);
-                object temp16 = new object[] { "call", "erlang", "length", temp15, cons8.Head };
-                object temp17 = new Link(temp16, Empty);
-                object temp18 = Binary("\u002B\u002B", tuple6[0], temp17);
-                _ = temp18;
-                object temp19 = temp9;
-                if (temp19 is Link cons21 && cons21.Head is object[] { Length: 2 } tuple22 && tuple22[0] is "cond" && tuple22[1] is Link cons23 && cons23.Head is Link cons24 && ReferenceEquals(cons23.Tail, Empty) && ReferenceEquals(cons21.Tail, Empty))
-                {
-                    object temp25 = Binary("\u002B\u002B", cons24.Tail, temp14);
-                    object temp26 = new Link(cons24.Head, temp25);
-                    object temp27 = new Link(temp26, Empty);
-                    object temp28 = new object[] { "cond", temp27 };
-                    object temp29 = new Link(temp28, Empty);
-                    return Binary("\u002B\u002B", temp18, temp29);
-                }
-                if (temp19 is Link cons30 && cons30.Head is object[] { Length: 4 } tuple31 && tuple31[0] is "sub" && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is "cond" && tuple33[1] is Link cons34 && cons34.Head is Link cons35 && ReferenceEquals(cons34.Tail, Empty) && ReferenceEquals(cons32.Tail, Empty))
-                {
-                    object temp36 = Binary("\u002B\u002B", cons35.Tail, temp14);
-                    object temp37 = new Link(cons35.Head, temp36);
-                    object temp38 = new Link(temp37, Empty);
-                    object temp39 = new object[] { "cond", temp38 };
-                    object temp40 = ListOn(Empty, new object[] { cons30.Head, temp39 });
-                    return Binary("\u002B\u002B", temp18, temp40);
-                }
-                    object temp41 = Binary("\u002B\u002B", temp19, temp14);
-                    return Binary("\u002B\u002B", temp18, temp41);
+        object temp2 = Pass_asn1ct_imm.Run_effective_constraint_2("bitstring", arg1);
+        if (temp2 is "no")
+        {
+            return Pass_asn1ct_imm.Run_per_enc_sof_fragmented_4(
+                arg0,
+                arg2,
+                arg3,
+                arg4
+            );
+        }
+        object temp4 = new Link("len", Empty);
+        object temp5 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp4);
+        if (!(temp5 is object[] { Length: 2 } tuple6 && tuple6[1] is Link cons7 && cons7.Tail is Link cons8 && ReferenceEquals(cons8.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp9 = Pass_asn1ct_imm.Run_enc_sof_length_3(cons8.Head, temp2, arg4);
+        _ = temp9;
+        object temp10 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg2 });
+        object temp11 = new object[] { "var", temp10 };
+        object temp12 = new object[] { "lc", arg3, temp11, cons7.Head };
+        object temp13 = new Link(temp12, Empty);
+        _ = temp13;
+        object temp14 = Pass_asn1ct_imm.Run_opt_lc_2(temp13, temp9);
+        _ = temp14;
+        object temp15 = new Link(cons7.Head, Empty);
+        object temp16 = new object[] { "call", "erlang", "length", temp15, cons8.Head };
+        object temp17 = new Link(temp16, Empty);
+        object temp18 = Binary("\u002B\u002B", tuple6[0], temp17);
+        _ = temp18;
+        object temp19 = temp9;
+        if (temp19 is Link cons21 && cons21.Head is object[] { Length: 2 } tuple22 && tuple22[0] is "cond" && tuple22[1] is Link cons23 && cons23.Head is Link cons24 && ReferenceEquals(cons23.Tail, Empty) && ReferenceEquals(cons21.Tail, Empty))
+        {
+            object temp25 = Binary("\u002B\u002B", cons24.Tail, temp14);
+            object temp26 = new Link(cons24.Head, temp25);
+            object temp27 = new Link(temp26, Empty);
+            object temp28 = new object[] { "cond", temp27 };
+            object temp29 = new Link(temp28, Empty);
+
+            return Binary("\u002B\u002B", temp18, temp29);
+        }
+        if (temp19 is Link cons30 && cons30.Head is object[] { Length: 4 } tuple31 && tuple31[0] is "sub" && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is "cond" && tuple33[1] is Link cons34 && cons34.Head is Link cons35 && ReferenceEquals(cons34.Tail, Empty) && ReferenceEquals(cons32.Tail, Empty))
+        {
+            object temp36 = Binary("\u002B\u002B", cons35.Tail, temp14);
+            object temp37 = new Link(cons35.Head, temp36);
+            object temp38 = new Link(temp37, Empty);
+            object temp39 = new object[] { "cond", temp38 };
+            object temp40 = ListOn(Empty, new object[] { cons30.Head, temp39 });
+
+            return Binary("\u002B\u002B", temp18, temp40);
+        }
+        object temp41 = Binary("\u002B\u002B", temp19, temp14);
+
+        return Binary("\u002B\u002B", temp18, temp41);
     }
 
     // asn1ct_imm:per_enc_sof_fragmented/4
-    internal static object Run_per_enc_sof_fragmented_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_sof_fragmented_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = ListOn(Empty, new object[] { "len", "fn" });
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp8 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
-            object temp9 = new object[] { "var", temp8 };
-            object temp10 = new object[] { "lc", arg2, temp9, cons5.Head };
-            object temp11 = new Link(temp10, Empty);
-            _ = temp11;
-            object temp12 = new Link(cons5.Head, Empty);
-            object temp13 = new object[] { "call", "erlang", "length", temp12, cons6.Head };
-            object temp14 = new Link(temp13, Empty);
-            object temp15 = Binary("\u002B\u002B", tuple4[0], temp14);
-            _ = temp15;
-            object temp16 = Pass_asn1ct_imm.Run_unit_2(1L, arg3);
-            _ = temp16;
-            object temp17 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
-            object temp18 = new object[] { "var", temp17 };
-            object temp19 = new Link(temp18, Empty);
-            object temp20 = new object[] { "fun", temp19, arg2, cons7.Head };
-            object temp21 = Pass_asn1ct_imm.Run_enc_mod_1(arg3);
-            object temp22 = ListOn(Empty, new object[] { cons7.Head, cons5.Head, cons6.Head });
-            object temp23 = new object[] { "call", temp21, "encode_fragmented_sof", temp22 };
-            object temp24 = ListOn(Empty, new object[] { temp20, temp23 });
-            _ = temp24;
-            object temp25 = new object[] { "lt", cons6.Head, 128L };
-            object temp26 = new object[] { "put_bits", cons6.Head, 8L, temp16 };
-            object temp27 = ListOn(temp11, new object[] { temp25, temp26 });
-            object temp28 = new object[] { "lt", cons6.Head, 16384L };
-            object temp29 = new object[] { "put_bits", 2L, 2L, temp16 };
-            object temp30 = new Link(1L, Empty);
-            object temp31 = new object[] { "put_bits", cons6.Head, 14L, temp30 };
-            object temp32 = ListOn(temp11, new object[] { temp28, temp29, temp31 });
-            object temp33 = new Link("_", temp24);
-            object temp34 = ListOn(Empty, new object[] { temp27, temp32, temp33 });
-            object temp35 = Pass_asn1ct_imm.Run_build_cond_1(temp34);
-            _ = temp35;
-            return Binary("\u002B\u002B", temp15, temp35);
+        object temp2 = ListOn(Empty, new object[] { "len", "fn" });
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp8 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
+        object temp9 = new object[] { "var", temp8 };
+        object temp10 = new object[] { "lc", arg2, temp9, cons5.Head };
+        object temp11 = new Link(temp10, Empty);
+        _ = temp11;
+        object temp12 = new Link(cons5.Head, Empty);
+        object temp13 = new object[] { "call", "erlang", "length", temp12, cons6.Head };
+        object temp14 = new Link(temp13, Empty);
+        object temp15 = Binary("\u002B\u002B", tuple4[0], temp14);
+        _ = temp15;
+        object temp16 = Pass_asn1ct_imm.Run_unit_2(1L, arg3);
+        _ = temp16;
+        object temp17 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
+        object temp18 = new object[] { "var", temp17 };
+        object temp19 = new Link(temp18, Empty);
+        object temp20 = new object[] { "fun", temp19, arg2, cons7.Head };
+        object temp21 = Pass_asn1ct_imm.Run_enc_mod_1(arg3);
+        object temp22 = ListOn(Empty, new object[] { cons7.Head, cons5.Head, cons6.Head });
+        object temp23 = new object[] { "call", temp21, "encode_fragmented_sof", temp22 };
+        object temp24 = ListOn(Empty, new object[] { temp20, temp23 });
+        _ = temp24;
+        object temp25 = new object[] { "lt", cons6.Head, 128L };
+        object temp26 = new object[] { "put_bits", cons6.Head, 8L, temp16 };
+        object temp27 = ListOn(temp11, new object[] { temp25, temp26 });
+        object temp28 = new object[] { "lt", cons6.Head, 16384L };
+        object temp29 = new object[] { "put_bits", 2L, 2L, temp16 };
+        object temp30 = new Link(1L, Empty);
+        object temp31 = new object[] { "put_bits", cons6.Head, 14L, temp30 };
+        object temp32 = ListOn(temp11, new object[] { temp28, temp29, temp31 });
+        object temp33 = new Link("_", temp24);
+        object temp34 = ListOn(Empty, new object[] { temp27, temp32, temp33 });
+        object temp35 = Pass_asn1ct_imm.Run_build_cond_1(temp34);
+        _ = temp35;
+
+        return Binary("\u002B\u002B", temp15, temp35);
     }
 
     // asn1ct_imm:enc_absent/3
@@ -1112,6 +1295,7 @@ internal static partial class Pass_asn1ct_imm
             object temp13 = ListOn(Empty, new object[] { temp11, temp12 });
             object temp14 = new object[] { "cond", temp13 };
             object temp15 = ListOn(Empty, new object[] { temp9, temp14 });
+
             return Binary("\u002B\u002B", tuple5[0], temp15);
         }
         if (Guard(() =>
@@ -1119,7 +1303,7 @@ internal static partial class Pass_asn1ct_imm
             return Asn1Services.Call("erlang", "is_list", new object[] { arg1 });
         }))
         {
-            object temp16 = ListOn(Empty, new object[] {  });
+            object temp16 = ListOn(Empty, new object[] { });
             object temp17 = Pass_asn1ct_imm.Run_mk_vars_2(arg0, temp16);
             if (!(temp17 is object[] { Length: 2 } tuple18 && tuple18[1] is Link cons19 && ReferenceEquals(cons19.Tail, Empty)))
             {
@@ -1139,6 +1323,7 @@ internal static partial class Pass_asn1ct_imm
             object temp27 = Binary("\u002B\u002B", temp24, temp26);
             _ = temp27;
             object temp28 = Pass_asn1ct_imm.Run_build_cond_1(temp27);
+
             return Binary("\u002B\u002B", tuple18[0], temp28);
         }
         throw NoClause("asn1ct_imm", "enc_absent", new object[] { arg0, arg1, arg2 });
@@ -1155,109 +1340,114 @@ internal static partial class Pass_asn1ct_imm
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Head, Empty))
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (arg0 is Link cons3 && cons3.Head is Link cons4 && cons4.Head is object[] { Length: 4 } tuple5 && tuple5[0] is "put_bits" && cons3.Tail is Link cons6)
-        {
-            object temp7 = Binary("\u002B\u002B", cons3.Head, cons6.Head);
-            object temp8 = Pass_asn1ct_imm.Run_opt_choice_1(temp7);
-            if (temp8 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "put_bits")
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Head, Empty))
             {
-                object temp12 = new object[] { "block", cons3.Head };
-                return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons3.Tail));
+                next0 = cons2.Tail;
+                continue;
             }
+            if (arg0 is Link cons3 && cons3.Head is Link cons4 && cons4.Head is object[] { Length: 4 } tuple5 && tuple5[0] is "put_bits" && cons3.Tail is Link cons6)
+            {
+                object temp7 = Binary("\u002B\u002B", cons3.Head, cons6.Head);
+                object temp8 = Pass_asn1ct_imm.Run_opt_choice_1(temp7);
+                if (temp8 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "put_bits")
+                {
+                    object temp12 = new object[] { "block", cons3.Head };
+
+                    return TransferCons(temp12, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons3.Tail));
+                }
                 object temp13 = new Link(temp8, cons6.Tail);
                 next0 = temp13;
                 continue;
-        }
-        if (arg0 is Link cons14 && cons14.Tail is Link cons15)
-        {
-            object tried16;
-            try
-            {
-                tried16 = Pass_asn1ct_imm.Run_combine_imms_2(cons14.Head, cons15.Head);
             }
-            catch (Fault exc17)
+            if (arg0 is Link cons14 && cons14.Tail is Link cons15)
             {
-                object temp18 = exc17.Triple;
-                if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "throw" && tuple20[1] is "impossible")
+                object tried16;
+                try
                 {
-                    object temp21 = new object[] { "block", cons14.Head };
-                    return TransferCons(temp21, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons14.Tail));
+                    tried16 = Pass_asn1ct_imm.Run_combine_imms_2(cons14.Head, cons15.Head);
                 }
-                throw;
-            }
+                catch (Fault exc17)
+                {
+                    object temp18 = exc17.Triple;
+                    if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "throw" && tuple20[1] is "impossible")
+                    {
+                        object temp21 = new object[] { "block", cons14.Head };
+
+                        return TransferCons(temp21, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons14.Tail));
+                    }
+                    throw;
+                }
                 object temp23 = new Link(tried16, cons15.Tail);
                 next0 = temp23;
                 continue;
-        }
-        if (arg0 is Link cons24)
-        {
-            object temp25 = new object[] { "block", cons24.Head };
-            return TransferCons(temp25, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons24.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("asn1ct_imm", "enc_append", new object[] { arg0 });
+            }
+            if (arg0 is Link cons24)
+            {
+                object temp25 = new object[] { "block", cons24.Head };
+
+                return TransferCons(temp25, () => Pass_asn1ct_imm.Step_Run_enc_append_1(cons24.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("asn1ct_imm", "enc_append", new object[] { arg0 });
         }
     }
 
     // asn1ct_imm:enc_element/2
     internal static object Run_enc_element_2(object arg0, object arg1)
     {
-            object temp2 = new Link("element", Empty);
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg1, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && ReferenceEquals(tuple4[0], Empty) && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp7 = ListOn(Empty, new object[] { arg0, cons5.Head });
-            object temp8 = new object[] { "call", "erlang", "element", temp7, cons6.Head };
-            object temp9 = new Link(temp8, Empty);
-            return new object[] { temp9, cons6.Head };
+        object temp2 = new Link("element", Empty);
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg1, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && ReferenceEquals(tuple4[0], Empty) && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp7 = ListOn(Empty, new object[] { arg0, cons5.Head });
+        object temp8 = new object[] { "call", "erlang", "element", temp7, cons6.Head };
+        object temp9 = new Link(temp8, Empty);
+
+        return new object[] { temp9, cons6.Head };
     }
 
     // asn1ct_imm:enc_maps_get/2
     internal static object Run_enc_maps_get_2(object arg0, object arg1)
     {
-            object temp2 = new Link("element", Empty);
-            object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg1, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4 && ReferenceEquals(tuple4[0], Empty) && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp7 = cons6.Head;
-            if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "var"))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = ListOn(Empty, new object[] { Text("#{"), arg0, Text(":="), tuple8[1], Text("}") });
-            object temp10 = Asn1Services.Call("lists", "concat", new object[] { temp9 });
-            object temp11 = new object[] { "expr", temp10 };
-            _ = temp11;
-            object temp12 = cons5.Head;
-            if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[0] is "var"))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = new object[] { "assign", temp11, tuple13[1] };
-            object temp15 = new Link(temp14, Empty);
-            return new object[] { temp15, cons6.Head };
+        object temp2 = new Link("element", Empty);
+        object temp3 = Pass_asn1ct_imm.Run_mk_vars_2(arg1, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4 && ReferenceEquals(tuple4[0], Empty) && tuple4[1] is Link cons5 && cons5.Tail is Link cons6 && ReferenceEquals(cons6.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp7 = cons6.Head;
+        if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "var"))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp9 = ListOn(Empty, new object[] { Text("#{"), arg0, Text(":="), tuple8[1], Text("}") });
+        object temp10 = Asn1Services.Call("lists", "concat", new object[] { temp9 });
+        object temp11 = new object[] { "expr", temp10 };
+        _ = temp11;
+        object temp12 = cons5.Head;
+        if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[0] is "var"))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = new object[] { "assign", temp11, tuple13[1] };
+        object temp15 = new Link(temp14, Empty);
+
+        return new object[] { temp15, cons6.Head };
     }
 
     // asn1ct_imm:enc_comment/1
     internal static object Run_enc_comment_1(object arg0)
     {
-            return new object[] { "comment", arg0 };
+        return new object[] { "comment", arg0 };
     }
 
     // asn1ct_imm:enc_cg/2
@@ -1271,6 +1461,7 @@ internal static partial class Pass_asn1ct_imm
             _ = temp3;
             object temp4 = Pass_asn1ct_imm.Run_enc_opt_1(temp3);
             _ = temp4;
+
             return Pass_asn1ct_imm.Run_enc_cg_1(temp4);
         }
         if (arg1 is "true")
@@ -1287,6 +1478,7 @@ internal static partial class Pass_asn1ct_imm
             _ = temp9;
             object temp10 = Pass_asn1ct_imm.Run_enc_opt_1(temp9);
             _ = temp10;
+
             return Pass_asn1ct_imm.Run_enc_cg_1(temp10);
         }
         throw NoClause("asn1ct_imm", "enc_cg", new object[] { arg0, arg1 });
@@ -1308,6 +1500,7 @@ internal static partial class Pass_asn1ct_imm
             {
                 return temp2;
             }
+
             return Binary("\u003E", arg1, 16L);
         }
         if (arg0 is "k_m_string")
@@ -1318,7 +1511,12 @@ internal static partial class Pass_asn1ct_imm
     }
 
     // asn1ct_imm:dec_string/4
-    internal static object Run_dec_string_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_dec_string_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (Guard(() =>
         {
@@ -1335,18 +1533,41 @@ internal static partial class Pass_asn1ct_imm
             _ = temp4;
             object temp5 = new object[] { "align", temp4 };
             object temp6 = ListOn(Empty, new object[] { arg1, "binary", temp5 });
+
             return new object[] { "get_bits", arg0, temp6 };
         }
         if (arg0 is object[] { Length: 2 } tuple7 && tuple7[0] is object[] { Length: 2 } tuple8 && Same(tuple8[1], tuple8[0]) && ReferenceEquals(tuple7[1], Empty))
         {
-            object temp9 = Pass_asn1ct_imm.Run_dec_string_4(tuple8[0], arg1, arg2, arg3);
-            object temp10 = Pass_asn1ct_imm.Run_dec_string_4("no", arg1, arg2, arg3);
+            object temp9 = Pass_asn1ct_imm.Run_dec_string_4(
+                tuple8[0],
+                arg1,
+                arg2,
+                arg3
+            );
+            object temp10 = Pass_asn1ct_imm.Run_dec_string_4(
+                "no",
+                arg1,
+                arg2,
+                arg3
+            );
+
             return Pass_asn1ct_imm.Run_bit_case_2(temp9, temp10);
         }
         if (arg0 is object[] { Length: 2 } tuple11 && tuple11[0] is object[] { Length: 2 } tuple12 && ReferenceEquals(tuple11[1], Empty))
         {
-            object temp13 = Pass_asn1ct_imm.Run_dec_string_4(tuple11[0], arg1, arg2, arg3);
-            object temp14 = Pass_asn1ct_imm.Run_dec_string_4("no", arg1, arg2, arg3);
+            object temp13 = Pass_asn1ct_imm.Run_dec_string_4(
+                tuple11[0],
+                arg1,
+                arg2,
+                arg3
+            );
+            object temp14 = Pass_asn1ct_imm.Run_dec_string_4(
+                "no",
+                arg1,
+                arg2,
+                arg3
+            );
+
             return Pass_asn1ct_imm.Run_bit_case_2(temp13, temp14);
         }
         if (arg0 is object[] { Length: 2 } tuple15)
@@ -1358,59 +1579,66 @@ internal static partial class Pass_asn1ct_imm
             {
                 object temp18 = Binary("*", tuple15[0], arg1);
                 object temp19 = Binary("*", tuple15[1], arg1);
+
                 return Pass_asn1ct_imm.Run_is_aligned_3(arg3, temp18, temp19);
             }) : "false");
             _ = temp20;
             object temp21 = new object[] { "align", temp20 };
             object temp22 = ListOn(Empty, new object[] { arg1, "binary", temp21 });
+
             return new object[] { "get_bits", temp16, temp22 };
         }
-            object temp23 = new object[] { "align", arg2 };
-            object temp24 = new Link(temp23, Empty);
-            _ = temp24;
-            object temp31 = new Closure(2, args25 =>
-            {
-                object result27;
-                object merged_V_29;
-                object merged_Buf_30;
-                    object temp28 = ListOn(Empty, new object[] { args25[0], args25[1], arg1 });
-                    result27 = Pass_asn1ct_func.Run_call_3("per_common", "decode_fragmented", temp28);
-                merged_V_29 = args25[0];
-                merged_Buf_30 = args25[1];
-                return result27;
-            });
-            _ = temp31;
-            object temp32 = new Link(1L, temp24);
-            object temp33 = new object[] { "get_bits", 1L, temp32 };
-            object temp34 = new Link(1L, Empty);
-            object temp35 = new object[] { "get_bits", 7L, temp34 };
-            object temp36 = ListOn(Empty, new object[] { arg1, "binary" });
-            object temp37 = new object[] { "get_bits", temp35, temp36 };
-            object temp38 = new object[] { "value", temp37 };
-            object temp39 = new object[] { "test", temp33, 0L, temp38 };
-            object temp40 = new Link(1L, temp24);
-            object temp41 = new object[] { "get_bits", 1L, temp40 };
-            object temp42 = new Link(1L, Empty);
-            object temp43 = new object[] { "get_bits", 1L, temp42 };
-            object temp44 = new Link(1L, Empty);
-            object temp45 = new object[] { "get_bits", 14L, temp44 };
-            object temp46 = ListOn(Empty, new object[] { arg1, "binary" });
-            object temp47 = new object[] { "get_bits", temp45, temp46 };
-            object temp48 = new object[] { "value", temp47 };
-            object temp49 = new object[] { "test", temp43, 0L, temp48 };
-            object temp50 = new object[] { "test", temp41, 1L, temp49 };
-            object temp51 = new Link(1L, temp24);
-            object temp52 = new object[] { "get_bits", 1L, temp51 };
-            object temp53 = new Link(1L, Empty);
-            object temp54 = new object[] { "get_bits", 1L, temp53 };
-            object temp55 = new Link(1L, Empty);
-            object temp56 = new object[] { "get_bits", 6L, temp55 };
-            object temp57 = new object[] { "call", temp31, temp56 };
-            object temp58 = new object[] { "value", temp57 };
-            object temp59 = new object[] { "test", temp54, 1L, temp58 };
-            object temp60 = new object[] { "test", temp52, 1L, temp59 };
-            object temp61 = ListOn(Empty, new object[] { temp39, temp50, temp60 });
-            return new object[] { "case", temp61 };
+        object temp23 = new object[] { "align", arg2 };
+        object temp24 = new Link(temp23, Empty);
+        _ = temp24;
+        object temp31 = new Closure(
+            2,
+            args25 =>
+        {
+            object result27;
+            object merged_V_29;
+            object merged_Buf_30;
+            object temp28 = ListOn(Empty, new object[] { args25[0], args25[1], arg1 });
+            result27 = Pass_asn1ct_func.Run_call_3("per_common", "decode_fragmented", temp28);
+            merged_V_29 = args25[0];
+            merged_Buf_30 = args25[1];
+
+            return result27;
+        }
+        );
+        _ = temp31;
+        object temp32 = new Link(1L, temp24);
+        object temp33 = new object[] { "get_bits", 1L, temp32 };
+        object temp34 = new Link(1L, Empty);
+        object temp35 = new object[] { "get_bits", 7L, temp34 };
+        object temp36 = ListOn(Empty, new object[] { arg1, "binary" });
+        object temp37 = new object[] { "get_bits", temp35, temp36 };
+        object temp38 = new object[] { "value", temp37 };
+        object temp39 = new object[] { "test", temp33, 0L, temp38 };
+        object temp40 = new Link(1L, temp24);
+        object temp41 = new object[] { "get_bits", 1L, temp40 };
+        object temp42 = new Link(1L, Empty);
+        object temp43 = new object[] { "get_bits", 1L, temp42 };
+        object temp44 = new Link(1L, Empty);
+        object temp45 = new object[] { "get_bits", 14L, temp44 };
+        object temp46 = ListOn(Empty, new object[] { arg1, "binary" });
+        object temp47 = new object[] { "get_bits", temp45, temp46 };
+        object temp48 = new object[] { "value", temp47 };
+        object temp49 = new object[] { "test", temp43, 0L, temp48 };
+        object temp50 = new object[] { "test", temp41, 1L, temp49 };
+        object temp51 = new Link(1L, temp24);
+        object temp52 = new object[] { "get_bits", 1L, temp51 };
+        object temp53 = new Link(1L, Empty);
+        object temp54 = new object[] { "get_bits", 1L, temp53 };
+        object temp55 = new Link(1L, Empty);
+        object temp56 = new object[] { "get_bits", 6L, temp55 };
+        object temp57 = new object[] { "call", temp31, temp56 };
+        object temp58 = new object[] { "value", temp57 };
+        object temp59 = new object[] { "test", temp54, 1L, temp58 };
+        object temp60 = new object[] { "test", temp52, 1L, temp59 };
+        object temp61 = ListOn(Empty, new object[] { temp39, temp50, temp60 });
+
+        return new object[] { "case", temp61 };
     }
 
     // asn1ct_imm:per_dec_enumerated_fix_list/3
@@ -1425,6 +1653,7 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp4 = new object[] { arg2, tuple3[0] };
             object temp5 = Binary("\u002B", arg2, 1L);
+
             return TransferCons(temp4, () => Pass_asn1ct_imm.Step_Run_per_dec_enumerated_fix_list_3(cons2.Tail, arg1, temp5));
         }
         if (ReferenceEquals(arg0, Empty))
@@ -1455,6 +1684,7 @@ internal static partial class Pass_asn1ct_imm
         if (arg0 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "ValueRange" && tuple11[1] is object[] { Length: 2 } tuple12 && ReferenceEquals(cons10.Tail, Empty) && Guard(() =>
         {
             object temp13 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple12[0] });
+
             return (Truth(temp13) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_integer", new object[] { tuple12[1] });
@@ -1470,6 +1700,7 @@ internal static partial class Pass_asn1ct_imm
             _ = temp18;
             object temp19 = Pass_asn1ct_imm.Run_per_dec_integer_2(temp18, arg1);
             object temp20 = Pass_asn1ct_imm.Run_per_dec_unconstrained_1(arg1);
+
             return Pass_asn1ct_imm.Run_bit_case_2(temp19, temp20);
         }
         if (ReferenceEquals(arg0, Empty))
@@ -1482,9 +1713,10 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:per_dec_unconstrained/1
     internal static object Run_per_dec_unconstrained_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg0);
-            object temp3 = ListOn(Empty, new object[] { 8L, "signed" });
-            return new object[] { "get_bits", temp2, temp3 };
+        object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg0);
+        object temp3 = ListOn(Empty, new object[] { 8L, "signed" });
+
+        return new object[] { "get_bits", temp2, temp3 };
     }
 
     // asn1ct_imm:per_dec_constrained/3
@@ -1499,6 +1731,7 @@ internal static partial class Pass_asn1ct_imm
             object temp5 = new Link(1L, Empty);
             object temp6 = new object[] { "get_bits", temp4, temp5 };
             _ = temp6;
+
             return Pass_asn1ct_imm.Run_add_lb_2(arg0, temp6);
         }
         if (arg2 is "true")
@@ -1555,6 +1788,7 @@ internal static partial class Pass_asn1ct_imm
             }
             object temp23 = result9;
             _ = temp23;
+
             return Pass_asn1ct_imm.Run_add_lb_2(arg0, temp23);
         }
         throw NoClause("asn1ct_imm", "per_dec_constrained", new object[] { arg0, arg1, arg2 });
@@ -1567,109 +1801,115 @@ internal static partial class Pass_asn1ct_imm
         {
             return arg1;
         }
-            return new object[] { "add", arg1, arg0 };
+
+        return new object[] { "add", arg1, arg0 };
     }
 
     // asn1ct_imm:per_dec_normally_small_number/1
     internal static object Run_per_dec_normally_small_number_1(object arg0)
     {
-            object temp2 = new Link(1L, Empty);
-            object temp3 = new object[] { "get_bits", 6L, temp2 };
-            _ = temp3;
-            object temp4 = Pass_asn1ct_imm.Run_per_decode_semi_constrained_2(0L, arg0);
-            _ = temp4;
-            return Pass_asn1ct_imm.Run_bit_case_2(temp3, temp4);
+        object temp2 = new Link(1L, Empty);
+        object temp3 = new object[] { "get_bits", 6L, temp2 };
+        _ = temp3;
+        object temp4 = Pass_asn1ct_imm.Run_per_decode_semi_constrained_2(0L, arg0);
+        _ = temp4;
+
+        return Pass_asn1ct_imm.Run_bit_case_2(temp3, temp4);
     }
 
     // asn1ct_imm:per_dec_normally_small_length/1
     internal static object Run_per_dec_normally_small_length_1(object arg0)
     {
-            object temp2 = new Link(1L, Empty);
-            object temp3 = new object[] { "get_bits", 6L, temp2 };
-            object temp4 = new object[] { "add", temp3, 1L };
-            _ = temp4;
-            object temp5 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg0);
-            _ = temp5;
-            return Pass_asn1ct_imm.Run_bit_case_2(temp4, temp5);
+        object temp2 = new Link(1L, Empty);
+        object temp3 = new object[] { "get_bits", 6L, temp2 };
+        object temp4 = new object[] { "add", temp3, 1L };
+        _ = temp4;
+        object temp5 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg0);
+        _ = temp5;
+
+        return Pass_asn1ct_imm.Run_bit_case_2(temp4, temp5);
     }
 
     // asn1ct_imm:per_decode_semi_constrained/2
     internal static object Run_per_decode_semi_constrained_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg1);
-            object temp3 = new Link(8L, Empty);
-            object temp4 = new object[] { "get_bits", temp2, temp3 };
-            return Pass_asn1ct_imm.Run_add_lb_2(arg0, temp4);
+        object temp2 = Pass_asn1ct_imm.Run_decode_unconstrained_length_2("false", arg1);
+        object temp3 = new Link(8L, Empty);
+        object temp4 = new object[] { "get_bits", temp2, temp3 };
+
+        return Pass_asn1ct_imm.Run_add_lb_2(arg0, temp4);
     }
 
     // asn1ct_imm:bit_case/2
     internal static object Run_bit_case_2(object arg0, object arg1)
     {
-            object temp2 = new Link(1L, Empty);
-            object temp3 = new object[] { "get_bits", 1L, temp2 };
-            object temp4 = new object[] { "test", temp3, 0L, arg0 };
-            object temp5 = new Link(1L, Empty);
-            object temp6 = new object[] { "get_bits", 1L, temp5 };
-            object temp7 = new object[] { "test", temp6, 1L, arg1 };
-            object temp8 = ListOn(Empty, new object[] { temp4, temp7 });
-            return new object[] { "case", temp8 };
+        object temp2 = new Link(1L, Empty);
+        object temp3 = new object[] { "get_bits", 1L, temp2 };
+        object temp4 = new object[] { "test", temp3, 0L, arg0 };
+        object temp5 = new Link(1L, Empty);
+        object temp6 = new object[] { "get_bits", 1L, temp5 };
+        object temp7 = new object[] { "test", temp6, 1L, arg1 };
+        object temp8 = ListOn(Empty, new object[] { temp4, temp7 });
+
+        return new object[] { "case", temp8 };
     }
 
     // asn1ct_imm:decode_unconstrained_length/2
     internal static object Run_decode_unconstrained_length_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "align", arg1 };
-            object temp3 = new Link(temp2, Empty);
-            _ = temp3;
-            object temp4 = arg0;
-            object result5;
-            if (temp4 is "false")
-            {
-                result5 = new Link("non_zero", Empty);
-            }
-            else if (temp4 is "true")
-            {
-                result5 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                throw Failure("case_clause", temp4);
-            }
-            object temp6 = result5;
-            _ = temp6;
-            object temp7 = new Link(1L, temp3);
-            object temp8 = new object[] { "get_bits", 1L, temp7 };
-            object temp9 = new Link(1L, temp6);
-            object temp10 = new object[] { "get_bits", 7L, temp9 };
-            object temp11 = new object[] { "value", temp10 };
-            object temp12 = new object[] { "test", temp8, 0L, temp11 };
-            object temp13 = new Link(1L, temp3);
-            object temp14 = new object[] { "get_bits", 1L, temp13 };
-            object temp15 = new Link(1L, Empty);
-            object temp16 = new object[] { "get_bits", 1L, temp15 };
-            object temp17 = new Link(1L, temp6);
-            object temp18 = new object[] { "get_bits", 14L, temp17 };
-            object temp19 = new object[] { "value", temp18 };
-            object temp20 = new object[] { "test", temp16, 0L, temp19 };
-            object temp21 = new object[] { "test", temp14, 1L, temp20 };
-            object temp22 = new Link(1L, temp3);
-            object temp23 = new object[] { "get_bits", 1L, temp22 };
-            object temp24 = new Link(1L, Empty);
-            object temp25 = new object[] { "get_bits", 1L, temp24 };
-            object temp26 = new Link(1L, temp6);
-            object temp27 = new object[] { "get_bits", 6L, temp26 };
-            object temp28 = new object[] { "mul", temp27, 16384L };
-            object temp29 = new object[] { "value", temp28 };
-            object temp30 = new object[] { "test", temp25, 1L, temp29 };
-            object temp31 = new object[] { "test", temp23, 1L, temp30 };
-            object temp32 = ListOn(Empty, new object[] { temp12, temp21, temp31 });
-            return new object[] { "case", temp32 };
+        object temp2 = new object[] { "align", arg1 };
+        object temp3 = new Link(temp2, Empty);
+        _ = temp3;
+        object temp4 = arg0;
+        object result5;
+        if (temp4 is "false")
+        {
+            result5 = new Link("non_zero", Empty);
+        }
+        else if (temp4 is "true")
+        {
+            result5 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            throw Failure("case_clause", temp4);
+        }
+        object temp6 = result5;
+        _ = temp6;
+        object temp7 = new Link(1L, temp3);
+        object temp8 = new object[] { "get_bits", 1L, temp7 };
+        object temp9 = new Link(1L, temp6);
+        object temp10 = new object[] { "get_bits", 7L, temp9 };
+        object temp11 = new object[] { "value", temp10 };
+        object temp12 = new object[] { "test", temp8, 0L, temp11 };
+        object temp13 = new Link(1L, temp3);
+        object temp14 = new object[] { "get_bits", 1L, temp13 };
+        object temp15 = new Link(1L, Empty);
+        object temp16 = new object[] { "get_bits", 1L, temp15 };
+        object temp17 = new Link(1L, temp6);
+        object temp18 = new object[] { "get_bits", 14L, temp17 };
+        object temp19 = new object[] { "value", temp18 };
+        object temp20 = new object[] { "test", temp16, 0L, temp19 };
+        object temp21 = new object[] { "test", temp14, 1L, temp20 };
+        object temp22 = new Link(1L, temp3);
+        object temp23 = new object[] { "get_bits", 1L, temp22 };
+        object temp24 = new Link(1L, Empty);
+        object temp25 = new object[] { "get_bits", 1L, temp24 };
+        object temp26 = new Link(1L, temp6);
+        object temp27 = new object[] { "get_bits", 6L, temp26 };
+        object temp28 = new object[] { "mul", temp27, 16384L };
+        object temp29 = new object[] { "value", temp28 };
+        object temp30 = new object[] { "test", temp25, 1L, temp29 };
+        object temp31 = new object[] { "test", temp23, 1L, temp30 };
+        object temp32 = ListOn(Empty, new object[] { temp12, temp21, temp31 });
+
+        return new object[] { "case", temp32 };
     }
 
     // asn1ct_imm:uper_num_bits/1
     internal static object Run_uper_num_bits_1(object arg0)
     {
-            return Pass_asn1ct_imm.Run_uper_num_bits_3(arg0, 1L, 0L);
+        return Pass_asn1ct_imm.Run_uper_num_bits_3(arg0, 1L, 0L);
     }
 
     // asn1ct_imm:uper_num_bits/3
@@ -1680,13 +1920,13 @@ internal static partial class Pass_asn1ct_imm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Guard(() =>
-        {
-            return Binary("=\u003C", arg0, arg1);
-        }))
-        {
-            return arg2;
-        }
+            if (Guard(() =>
+            {
+                return Binary("=\u003C", arg0, arg1);
+            }))
+            {
+                return arg2;
+            }
             object temp2 = Binary("bsl", arg1, 1L);
             object temp3 = Binary("\u002B", arg2, 1L);
             next0 = arg0;
@@ -1758,16 +1998,16 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:opt_map/2
     internal static object Run_opt_map_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_imm.Run_matched_range_1(arg1);
-            if (temp2 is "unknown")
-            {
-                return arg0;
-            }
-            if (temp2 is object[] { Length: 2 } tuple4)
-            {
-                return Pass_asn1ct_imm.Run_opt_map_1_3(arg0, tuple4[0], tuple4[1]);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_asn1ct_imm.Run_matched_range_1(arg1);
+        if (temp2 is "unknown")
+        {
+            return arg0;
+        }
+        if (temp2 is object[] { Length: 2 } tuple4)
+        {
+            return Pass_asn1ct_imm.Run_opt_map_1_3(arg0, tuple4[0], tuple4[1]);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_imm:opt_map_1/3
@@ -1783,45 +2023,49 @@ internal static partial class Pass_asn1ct_imm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            if (Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp5 = Binary("=:=", tuple3[0], arg1);
-                return (Truth(temp5) ? Evaluate(() =>
+                if (Guard(() =>
                 {
-                    return Binary("=\u003C", tuple3[0], arg2);
-                }) : "false");
-            }))
-            {
-                object temp6 = cons2.Head;
-                object temp7 = Binary("\u002B", arg1, 1L);
-                return TransferCons(temp6, () => Pass_asn1ct_imm.Step_Run_opt_map_1_3(cons2.Tail, temp7, arg2));
-            }
-            if (Guard(() =>
-            {
-                object temp8 = Binary("\u003C", arg1, tuple3[0]);
-                return (Truth(temp8) ? Evaluate(() =>
+                    object temp5 = Binary("=:=", tuple3[0], arg1);
+
+                    return (Truth(temp5) ? Evaluate(() =>
+                    {
+                        return Binary("=\u003C", tuple3[0], arg2);
+                    }) : "false");
+                }))
                 {
-                    return Binary("=\u003C", tuple3[0], arg2);
-                }) : "false");
-            }))
-            {
-                object temp9 = cons2.Head;
-                return TransferCons(temp9, () => Pass_asn1ct_imm.Step_Run_opt_map_1_3(cons2.Tail, arg1, arg2));
+                    object temp6 = cons2.Head;
+                    object temp7 = Binary("\u002B", arg1, 1L);
+
+                    return TransferCons(temp6, () => Pass_asn1ct_imm.Step_Run_opt_map_1_3(cons2.Tail, temp7, arg2));
+                }
+                if (Guard(() =>
+                {
+                    object temp8 = Binary("\u003C", arg1, tuple3[0]);
+
+                    return (Truth(temp8) ? Evaluate(() =>
+                    {
+                        return Binary("=\u003C", tuple3[0], arg2);
+                    }) : "false");
+                }))
+                {
+                    object temp9 = cons2.Head;
+
+                    return TransferCons(temp9, () => Pass_asn1ct_imm.Step_Run_opt_map_1_3(cons2.Tail, arg1, arg2));
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                continue;
-            }
-            throw Failure("if_clause");
-        }
             if (Guard(() =>
             {
                 return Binary("=\u003C", arg1, arg2);
@@ -1834,7 +2078,7 @@ internal static partial class Pass_asn1ct_imm
                 return "true";
             }))
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
             throw Failure("if_clause");
         }
@@ -1859,6 +2103,7 @@ internal static partial class Pass_asn1ct_imm
                 _ = temp7;
                 object temp8 = Binary("bsl", 1L, temp7);
                 object temp9 = Binary("-", temp8, 1L);
+
                 return new object[] { 0L, temp9 };
             }
             if (temp5 is "false")
@@ -1878,52 +2123,55 @@ internal static partial class Pass_asn1ct_imm
             {
                 object temp14 = Binary("\u002B", tuple13[0], tuple10[2]);
                 object temp15 = Binary("\u002B", tuple13[1], tuple10[2]);
+
                 return new object[] { temp14, temp15 };
             }
             throw Failure("case_clause", temp11);
         }
-            return "unknown";
+
+        return "unknown";
     }
 
     // asn1ct_imm:string_num_bits/3
     internal static object Run_string_num_bits_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_get_constraint_2(arg1, "PermittedAlphabet");
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "SingleValue")
+        object temp2 = Pass_asn1ct_imm.Run_get_constraint_2(arg1, "PermittedAlphabet");
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "SingleValue")
+        {
+            object temp5 = Asn1Services.Call("erlang", "length", new object[] { tuple4[1] });
+
+            return Pass_asn1ct_imm.Run_charbits_2(temp5, arg2);
+        }
+        if (temp2 is "no")
+        {
+            object temp6 = arg0;
+            if (temp6 is "IA5String")
             {
-                object temp5 = Asn1Services.Call("erlang", "length", new object[] { tuple4[1] });
-                return Pass_asn1ct_imm.Run_charbits_2(temp5, arg2);
+                return Pass_asn1ct_imm.Run_charbits_2(128L, arg2);
             }
-            if (temp2 is "no")
+            if (temp6 is "VisibleString")
             {
-                object temp6 = arg0;
-                if (temp6 is "IA5String")
-                {
-                    return Pass_asn1ct_imm.Run_charbits_2(128L, arg2);
-                }
-                if (temp6 is "VisibleString")
-                {
-                    return Pass_asn1ct_imm.Run_charbits_2(95L, arg2);
-                }
-                if (temp6 is "PrintableString")
-                {
-                    return Pass_asn1ct_imm.Run_charbits_2(74L, arg2);
-                }
-                if (temp6 is "NumericString")
-                {
-                    return Pass_asn1ct_imm.Run_charbits_2(11L, arg2);
-                }
-                if (temp6 is "UniversalString")
-                {
-                    return 32L;
-                }
-                if (temp6 is "BMPString")
-                {
-                    return 16L;
-                }
-                throw Failure("case_clause", temp6);
+                return Pass_asn1ct_imm.Run_charbits_2(95L, arg2);
             }
-            throw Failure("case_clause", temp2);
+            if (temp6 is "PrintableString")
+            {
+                return Pass_asn1ct_imm.Run_charbits_2(74L, arg2);
+            }
+            if (temp6 is "NumericString")
+            {
+                return Pass_asn1ct_imm.Run_charbits_2(11L, arg2);
+            }
+            if (temp6 is "UniversalString")
+            {
+                return 32L;
+            }
+            if (temp6 is "BMPString")
+            {
+                return 16L;
+            }
+            throw Failure("case_clause", temp6);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_imm:charbits/2
@@ -1937,6 +2185,7 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp2 = Pass_asn1ct_imm.Run_uper_num_bits_1(arg0);
             object temp3 = Pass_asn1ct_imm.Run_uper_num_bits_1(temp2);
+
             return Binary("bsl", 1L, temp3);
         }
         throw NoClause("asn1ct_imm", "charbits", new object[] { arg0, arg1 });
@@ -1954,20 +2203,25 @@ internal static partial class Pass_asn1ct_imm
             return Binary("\u003C", arg0, 8L);
         }))
         {
-            object temp10 = new Closure(2, args2 =>
+            object temp10 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_V_8;
                 object merged_Buf_9;
-                    object temp5 = ListOn(Empty, new object[] { args2[0], arg0 });
-                    object temp6 = new object[] { "call", "per_common", "decode_chars", temp5 };
-                    object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
-                    result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
+                object temp5 = ListOn(Empty, new object[] { args2[0], arg0 });
+                object temp6 = new object[] { "call", "per_common", "decode_chars", temp5 };
+                object temp7 = ListOn(Empty, new object[] { Text("{"), temp6, "com", args2[1], Text("}") });
+                result4 = Pass_asn1ct_gen.Run_emit_1(temp7);
                 merged_V_8 = args2[0];
                 merged_Buf_9 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp10;
+
             return new object[] { "call", temp10, arg2 };
         }
         if (arg1 is "notab" && Guard(() =>
@@ -1975,124 +2229,141 @@ internal static partial class Pass_asn1ct_imm
             return Binary("=:=", arg0, 16L);
         }))
         {
-            object temp19 = new Closure(2, args11 =>
+            object temp19 = new Closure(
+                2,
+                args11 =>
             {
                 object result13;
                 object merged_V_17;
                 object merged_Buf_18;
-                    object temp14 = new Link(args11[0], Empty);
-                    object temp15 = new object[] { "call", "per_common", "decode_chars_16bit", temp14 };
-                    object temp16 = ListOn(Empty, new object[] { Text("{"), temp15, "com", args11[1], Text("}") });
-                    result13 = Pass_asn1ct_gen.Run_emit_1(temp16);
+                object temp14 = new Link(args11[0], Empty);
+                object temp15 = new object[] { "call", "per_common", "decode_chars_16bit", temp14 };
+                object temp16 = ListOn(Empty, new object[] { Text("{"), temp15, "com", args11[1], Text("}") });
+                result13 = Pass_asn1ct_gen.Run_emit_1(temp16);
                 merged_V_17 = args11[0];
                 merged_Buf_18 = args11[1];
+
                 return result13;
-            });
+            }
+            );
             _ = temp19;
+
             return new object[] { "call", temp19, arg2 };
         }
         if (arg1 is "notab")
         {
-            object temp28 = new Closure(2, args20 =>
+            object temp28 = new Closure(
+                2,
+                args20 =>
             {
                 object result22;
                 object merged_V_26;
                 object merged_Buf_27;
-                    object temp23 = ListOn(Empty, new object[] { args20[0], arg0 });
-                    object temp24 = new object[] { "call", "per_common", "decode_big_chars", temp23 };
-                    object temp25 = ListOn(Empty, new object[] { Text("{"), temp24, "com", args20[1], Text("}") });
-                    result22 = Pass_asn1ct_gen.Run_emit_1(temp25);
+                object temp23 = ListOn(Empty, new object[] { args20[0], arg0 });
+                object temp24 = new object[] { "call", "per_common", "decode_big_chars", temp23 };
+                object temp25 = ListOn(Empty, new object[] { Text("{"), temp24, "com", args20[1], Text("}") });
+                result22 = Pass_asn1ct_gen.Run_emit_1(temp25);
                 merged_V_26 = args20[0];
                 merged_Buf_27 = args20[1];
+
                 return result22;
-            });
+            }
+            );
             _ = temp28;
+
             return new object[] { "call", temp28, arg2 };
         }
-            object temp38 = new Closure(2, args29 =>
-            {
-                object result31;
-                object merged_V_36;
-                object merged_Buf_37;
-                    object temp32 = new object[] { "asis", arg1 };
-                    object temp33 = ListOn(Empty, new object[] { args29[0], arg0, temp32 });
-                    object temp34 = new object[] { "call", "per_common", "decode_chars", temp33 };
-                    object temp35 = ListOn(Empty, new object[] { Text("{"), temp34, "com", args29[1], Text("}") });
-                    result31 = Pass_asn1ct_gen.Run_emit_1(temp35);
-                merged_V_36 = args29[0];
-                merged_Buf_37 = args29[1];
-                return result31;
-            });
-            _ = temp38;
-            return new object[] { "call", temp38, arg2 };
+        object temp38 = new Closure(
+            2,
+            args29 =>
+        {
+            object result31;
+            object merged_V_36;
+            object merged_Buf_37;
+            object temp32 = new object[] { "asis", arg1 };
+            object temp33 = ListOn(Empty, new object[] { args29[0], arg0, temp32 });
+            object temp34 = new object[] { "call", "per_common", "decode_chars", temp33 };
+            object temp35 = ListOn(Empty, new object[] { Text("{"), temp34, "com", args29[1], Text("}") });
+            result31 = Pass_asn1ct_gen.Run_emit_1(temp35);
+            merged_V_36 = args29[0];
+            merged_Buf_37 = args29[1];
+
+            return result31;
+        }
+        );
+        _ = temp38;
+
+        return new object[] { "call", temp38, arg2 };
     }
 
     // asn1ct_imm:char_tab/3
     internal static object Run_char_tab_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_get_constraint_2(arg0, "PermittedAlphabet");
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "SingleValue")
+        object temp2 = Pass_asn1ct_imm.Run_get_constraint_2(arg0, "PermittedAlphabet");
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "SingleValue")
+        {
+            return Pass_asn1ct_imm.Run_char_tab_1_2(tuple4[1], arg2);
+        }
+        if (temp2 is "no")
+        {
+            object temp5 = arg1;
+            if (temp5 is "IA5String")
             {
-                return Pass_asn1ct_imm.Run_char_tab_1_2(tuple4[1], arg2);
+                return "notab";
             }
-            if (temp2 is "no")
+            if (temp5 is "VisibleString")
             {
-                object temp5 = arg1;
-                if (temp5 is "IA5String")
-                {
-                    return "notab";
-                }
-                if (temp5 is "VisibleString")
-                {
-                    return "notab";
-                }
-                if (temp5 is "PrintableString")
-                {
-                    object temp7 = Text(" \u0027()\u002B,-./0123456789:=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
-                    _ = temp7;
-                    return Pass_asn1ct_imm.Run_char_tab_1_2(temp7, arg2);
-                }
-                if (temp5 is "NumericString")
-                {
-                    return Pass_asn1ct_imm.Run_char_tab_1_2(Text(" 0123456789"), arg2);
-                }
-                if (temp5 is "UniversalString")
-                {
-                    return "notab";
-                }
-                if (temp5 is "BMPString")
-                {
-                    return "notab";
-                }
-                throw Failure("case_clause", temp5);
+                return "notab";
             }
-            throw Failure("case_clause", temp2);
+            if (temp5 is "PrintableString")
+            {
+                object temp7 = Text(" \u0027()\u002B,-./0123456789:=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
+                _ = temp7;
+
+                return Pass_asn1ct_imm.Run_char_tab_1_2(temp7, arg2);
+            }
+            if (temp5 is "NumericString")
+            {
+                return Pass_asn1ct_imm.Run_char_tab_1_2(Text(" 0123456789"), arg2);
+            }
+            if (temp5 is "UniversalString")
+            {
+                return "notab";
+            }
+            if (temp5 is "BMPString")
+            {
+                return "notab";
+            }
+            throw Failure("case_clause", temp5);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_imm:char_tab_1/2
     internal static object Run_char_tab_1_2(object arg0, object arg1)
     {
-            object temp2 = Asn1Services.Call("lists", "max", new object[] { arg0 });
-            _ = temp2;
-            object temp3 = Binary("bsl", 1L, arg1);
-            object temp4 = Binary("-", temp3, 1L);
-            _ = temp4;
-            if (Guard(() =>
-            {
-                return Binary("=\u003C", temp2, temp4);
-            }))
-            {
-                return "notab";
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp6 = Asn1Services.Call("lists", "sort", new object[] { arg0 });
-                return Asn1Services.Call("erlang", "list_to_tuple", new object[] { temp6 });
-            }
-            throw Failure("if_clause");
+        object temp2 = Asn1Services.Call("lists", "max", new object[] { arg0 });
+        _ = temp2;
+        object temp3 = Binary("bsl", 1L, arg1);
+        object temp4 = Binary("-", temp3, 1L);
+        _ = temp4;
+        if (Guard(() =>
+        {
+            return Binary("=\u003C", temp2, temp4);
+        }))
+        {
+            return "notab";
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            object temp6 = Asn1Services.Call("lists", "sort", new object[] { arg0 });
+
+            return Asn1Services.Call("erlang", "list_to_tuple", new object[] { temp6 });
+        }
+        throw Failure("if_clause");
     }
 
     // asn1ct_imm:opt_al/2
@@ -2111,6 +2382,7 @@ internal static partial class Pass_asn1ct_imm
             object temp6 = Pass_asn1ct_imm.Run_update_al_3(tuple4[1], tuple4[0], temp5);
             _ = temp6;
             object temp7 = new object[] { "get_bits", tuple4[0], temp5 };
+
             return new object[] { temp7, temp6 };
         }
         if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "call")
@@ -2122,6 +2394,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp9;
             object temp11 = new object[] { "call", tuple8[1], tuple10[0] };
+
             return new object[] { temp11, tuple10[1] };
         }
         if (arg0 is object[] { Length: 3 } tuple12 && tuple12[0] is "convert")
@@ -2133,6 +2406,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp13;
             object temp15 = new object[] { "convert", tuple12[1], tuple14[0] };
+
             return new object[] { temp15, tuple14[1] };
         }
         if (arg0 is object[] { Length: 2 } tuple16 && tuple16[0] is "value" && (Guard(() =>
@@ -2154,6 +2428,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp18;
             object temp20 = new object[] { "value", tuple19[0] };
+
             return new object[] { temp20, tuple19[1] };
         }
         if (arg0 is object[] { Length: 3 } tuple21 && tuple21[0] is "add" && Guard(() =>
@@ -2168,6 +2443,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp22;
             object temp24 = new object[] { "add", tuple23[0], tuple21[2] };
+
             return new object[] { temp24, tuple23[1] };
         }
         if (arg0 is object[] { Length: 3 } tuple25 && tuple25[0] is "mul" && Guard(() =>
@@ -2182,6 +2458,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp26;
             object temp28 = new object[] { "mul", tuple27[0], tuple25[2] };
+
             return new object[] { temp28, tuple27[1] };
         }
         if (arg0 is object[] { Length: 4 } tuple29 && tuple29[0] is "test")
@@ -2199,6 +2476,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp32;
             object temp34 = new object[] { "test", tuple31[0], tuple29[2], tuple33[0] };
+
             return new object[] { temp34, tuple33[1] };
         }
         if (arg0 is object[] { Length: 2 } tuple35 && tuple35[0] is "case")
@@ -2210,6 +2488,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp36;
             object temp38 = new object[] { "case", tuple37[0] };
+
             return new object[] { temp38, tuple37[1] };
         }
         if (arg0 is object[] { Length: 3 } tuple39 && tuple39[0] is "map")
@@ -2221,6 +2500,7 @@ internal static partial class Pass_asn1ct_imm
             }
             _ = temp40;
             object temp42 = new object[] { "map", tuple41[0], tuple39[2] };
+
             return new object[] { temp42, tuple41[1] };
         }
         if (Guard(() =>
@@ -2252,11 +2532,13 @@ internal static partial class Pass_asn1ct_imm
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
             object temp8 = Pass_asn1ct_imm.Run_merge_al_2(tuple4[1], tuple6[1]);
+
             return new object[] { temp7, temp8 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp9 = ListOn(Empty, new object[] {  });
+            object temp9 = ListOn(Empty, new object[] { });
+
             return new object[] { temp9, "none" };
         }
         throw NoClause("asn1ct_imm", "opt_al_cs", new object[] { arg0, arg1 });
@@ -2277,18 +2559,18 @@ internal static partial class Pass_asn1ct_imm
         {
             return "unknown";
         }
-            object temp2 = Binary("rem", arg0, 8L);
-            object temp3 = Binary("rem", arg1, 8L);
-            object temp4 = new object[] { temp2, temp3 };
-            if (temp4 is object[] { Length: 2 } tuple6 && Same(tuple6[1], tuple6[0]))
-            {
-                return tuple6[0];
-            }
-            if (temp4 is object[] { Length: 2 } tuple7)
-            {
-                return "unknown";
-            }
-            throw Failure("case_clause", temp4);
+        object temp2 = Binary("rem", arg0, 8L);
+        object temp3 = Binary("rem", arg1, 8L);
+        object temp4 = new object[] { temp2, temp3 };
+        if (temp4 is object[] { Length: 2 } tuple6 && Same(tuple6[1], tuple6[0]))
+        {
+            return tuple6[0];
+        }
+        if (temp4 is object[] { Length: 2 } tuple7)
+        {
+            return "unknown";
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // asn1ct_imm:opt_al_1/2
@@ -2298,106 +2580,110 @@ internal static partial class Pass_asn1ct_imm
         {
             return arg1;
         }
-            object temp2 = Pass_asn1ct_imm.Run_alignment_1(arg1);
-            if (temp2 is "none")
+        object temp2 = Pass_asn1ct_imm.Run_alignment_1(arg1);
+        if (temp2 is "none")
+        {
+            return arg1;
+        }
+        if (temp2 is "full")
+        {
+            object temp4 = Binary("rem", arg0, 8L);
+            if (Same(temp4, 0L))
             {
-                return arg1;
+                return Asn1Services.Call("proplists", "delete", new object[] { "align", arg1 });
             }
-            if (temp2 is "full")
-            {
-                object temp4 = Binary("rem", arg0, 8L);
-                if (Same(temp4, 0L))
-                {
-                    return Asn1Services.Call("proplists", "delete", new object[] { "align", arg1 });
-                }
-                    object temp6 = Asn1Services.Call("proplists", "delete", new object[] { "align", arg1 });
-                    _ = temp6;
-                    object temp7 = Binary("-", 8L, temp4);
-                    object temp8 = new object[] { "align", temp7 };
-                    return new Link(temp8, temp6);
-            }
-            if (Same(temp2, arg0))
-            {
-                return arg1;
-            }
-            throw Failure("case_clause", temp2);
+            object temp6 = Asn1Services.Call("proplists", "delete", new object[] { "align", arg1 });
+            _ = temp6;
+            object temp7 = Binary("-", 8L, temp4);
+            object temp8 = new object[] { "align", temp7 };
+
+            return new Link(temp8, temp6);
+        }
+        if (Same(temp2, arg0))
+        {
+            return arg1;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // asn1ct_imm:update_al/3
     internal static object Run_update_al_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_asn1ct_imm.Run_alignment_1(arg2);
-            object result3;
-            if (temp2 is "none")
+        object temp2 = Pass_asn1ct_imm.Run_alignment_1(arg2);
+        object result3;
+        if (temp2 is "none")
+        {
+            result3 = arg0;
+        }
+        else if (temp2 is "full")
+        {
+            result3 = 0L;
+        }
+        else if (Guard(() =>
+        {
+            return Asn1Services.Call("erlang", "is_integer", new object[] { arg0 });
+        }))
+        {
+            object temp4 = Binary("\u002B", arg0, temp2);
+            object temp5 = Binary("rem", temp4, 8L);
+            if (!(Same(temp5, 0L)))
             {
-                result3 = arg0;
+                throw Failure("badmatch", temp5);
             }
-            else if (temp2 is "full")
+            result3 = temp5;
+        }
+        else
+        {
+            result3 = 0L;
+        }
+        object temp6 = result3;
+        _ = temp6;
+        var items7 = new List<object>();
+        object temp8 = arg2;
+        foreach (object item9 in Each(temp8))
+        {
+            if (Truth(Asn1Services.Call("erlang", "is_integer", new object[] { item9 })))
             {
-                result3 = 0L;
+                items7.Add(item9);
             }
-            else if (Guard(() =>
+        }
+        object temp10 = From(items7);
+        if (!(temp10 is Link cons11 && ReferenceEquals(cons11.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        if (Guard(() =>
+        {
+            object temp13 = Binary("rem", cons11.Head, 8L);
+
+            return Binary("=:=", temp13, 0L);
+        }))
+        {
+            return temp6;
+        }
+        if (Guard(() =>
+        {
+            object temp14 = Asn1Services.Call("erlang", "is_integer", new object[] { temp6 });
+
+            return (Truth(temp14) ? Evaluate(() =>
             {
-                return Asn1Services.Call("erlang", "is_integer", new object[] { arg0 });
-            }))
-            {
-                object temp4 = Binary("\u002B", arg0, temp2);
-                object temp5 = Binary("rem", temp4, 8L);
-                if (!(Same(temp5, 0L)))
-                {
-                    throw Failure("badmatch", temp5);
-                }
-                result3 = temp5;
-            }
-            else
-            {
-                result3 = 0L;
-            }
-            object temp6 = result3;
-            _ = temp6;
-            var items7 = new List<object>();
-            object temp8 = arg2;
-            foreach (object item9 in Each(temp8))
-            {
-                if (Truth(Asn1Services.Call("erlang", "is_integer", new object[] { item9 })))
-                {
-                    items7.Add(item9);
-                }
-            }
-            object temp10 = From(items7);
-            if (!(temp10 is Link cons11 && ReferenceEquals(cons11.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            if (Guard(() =>
-            {
-                object temp13 = Binary("rem", cons11.Head, 8L);
-                return Binary("=:=", temp13, 0L);
-            }))
-            {
-                return temp6;
-            }
-            if (Guard(() =>
-            {
-                object temp14 = Asn1Services.Call("erlang", "is_integer", new object[] { temp6 });
-                return (Truth(temp14) ? Evaluate(() =>
-                {
-                    return Asn1Services.Call("erlang", "is_integer", new object[] { arg1 });
-                }) : "false");
-            }))
-            {
-                object temp15 = Binary("*", cons11.Head, arg1);
-                return Binary("\u002B", temp6, temp15);
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return "unknown";
-            }
-            throw Failure("if_clause");
+                return Asn1Services.Call("erlang", "is_integer", new object[] { arg1 });
+            }) : "false");
+        }))
+        {
+            object temp15 = Binary("*", cons11.Head, arg1);
+
+            return Binary("\u002B", temp6, temp15);
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            return "unknown";
+        }
+        throw Failure("if_clause");
     }
 
     // asn1ct_imm:flatten/3
@@ -2408,228 +2694,239 @@ internal static partial class Pass_asn1ct_imm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "get_bits" && Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_integer", new object[] { tuple2[1] });
-        }))
-        {
-            object temp3 = Pass_asn1ct_imm.Run_new_var_pair_1(arg2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "get_bits" && Guard(() =>
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = new object[] { tuple2[1], arg1 };
-            object temp6 = new object[] { "get_bits", temp5, tuple2[2], tuple4[0] };
-            _ = temp6;
-            object temp7 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_imm.Run_flatten_align_3(temp6, temp7, tuple4[1]);
-        }
-        if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "get_bits")
-        {
-            object temp9 = Pass_asn1ct_imm.Run_flatten_3(tuple8[1], arg1, arg2);
-            if (!(temp9 is object[] { Length: 3 } tuple10))
+                return Asn1Services.Call("erlang", "is_integer", new object[] { tuple2[1] });
+            }))
             {
-                throw Failure("badmatch", temp9);
+                object temp3 = Pass_asn1ct_imm.Run_new_var_pair_1(arg2);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new object[] { tuple2[1], arg1 };
+                object temp6 = new object[] { "get_bits", temp5, tuple2[2], tuple4[0] };
+                _ = temp6;
+                object temp7 = ListOn(Empty, new object[] { });
+
+                return Pass_asn1ct_imm.Run_flatten_align_3(temp6, temp7, tuple4[1]);
             }
-            _ = temp9;
-            object temp11 = Pass_asn1ct_imm.Run_new_var_pair_1(tuple10[2]);
-            if (!(temp11 is object[] { Length: 2 } tuple12))
+            if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "get_bits")
             {
-                throw Failure("badmatch", temp11);
+                object temp9 = Pass_asn1ct_imm.Run_flatten_3(tuple8[1], arg1, arg2);
+                if (!(temp9 is object[] { Length: 3 } tuple10))
+                {
+                    throw Failure("badmatch", temp9);
+                }
+                _ = temp9;
+                object temp11 = Pass_asn1ct_imm.Run_new_var_pair_1(tuple10[2]);
+                if (!(temp11 is object[] { Length: 2 } tuple12))
+                {
+                    throw Failure("badmatch", temp11);
+                }
+                _ = temp11;
+                object temp13 = new object[] { "get_bits", tuple10[0], tuple8[2], tuple12[0] };
+                _ = temp13;
+
+                return Pass_asn1ct_imm.Run_flatten_align_3(temp13, tuple10[1], tuple12[1]);
             }
-            _ = temp11;
-            object temp13 = new object[] { "get_bits", tuple10[0], tuple8[2], tuple12[0] };
-            _ = temp13;
-            return Pass_asn1ct_imm.Run_flatten_align_3(temp13, tuple10[1], tuple12[1]);
-        }
-        if (arg0 is object[] { Length: 4 } tuple14 && tuple14[0] is "test" && tuple14[1] is object[] { Length: 3 } tuple15 && tuple15[0] is "get_bits" && Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_integer", new object[] { tuple15[1] });
-        }))
-        {
-            object temp16 = Pass_asn1ct_imm.Run_new_var_2(Text("Buf"), arg2);
-            if (!(temp16 is object[] { Length: 2 } tuple17))
+            if (arg0 is object[] { Length: 4 } tuple14 && tuple14[0] is "test" && tuple14[1] is object[] { Length: 3 } tuple15 && tuple15[0] is "get_bits" && Guard(() =>
             {
-                throw Failure("badmatch", temp16);
-            }
-            _ = temp16;
-            object temp18 = new object[] { tuple15[1], arg1 };
-            object temp19 = new object[] { tuple14[2], tuple17[0] };
-            object temp20 = new object[] { "get_bits", temp18, tuple15[2], temp19 };
-            _ = temp20;
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = Pass_asn1ct_imm.Run_flatten_align_3(temp20, temp21, tuple17[1]);
-            if (!(temp22 is object[] { Length: 3 } tuple23 && tuple23[0] is object[] { Length: 2 } tuple24))
+                return Asn1Services.Call("erlang", "is_integer", new object[] { tuple15[1] });
+            }))
             {
-                throw Failure("badmatch", temp22);
+                object temp16 = Pass_asn1ct_imm.Run_new_var_2(Text("Buf"), arg2);
+                if (!(temp16 is object[] { Length: 2 } tuple17))
+                {
+                    throw Failure("badmatch", temp16);
+                }
+                _ = temp16;
+                object temp18 = new object[] { tuple15[1], arg1 };
+                object temp19 = new object[] { tuple14[2], tuple17[0] };
+                object temp20 = new object[] { "get_bits", temp18, tuple15[2], temp19 };
+                _ = temp20;
+                object temp21 = ListOn(Empty, new object[] { });
+                object temp22 = Pass_asn1ct_imm.Run_flatten_align_3(temp20, temp21, tuple17[1]);
+                if (!(temp22 is object[] { Length: 3 } tuple23 && tuple23[0] is object[] { Length: 2 } tuple24))
+                {
+                    throw Failure("badmatch", temp22);
+                }
+                _ = temp22;
+                object temp25 = Pass_asn1ct_imm.Run_flatten_3(tuple14[3], tuple24[1], tuple23[2]);
+                if (!(temp25 is object[] { Length: 3 } tuple26))
+                {
+                    throw Failure("badmatch", temp25);
+                }
+                _ = temp25;
+                object temp27 = Binary("\u002B\u002B", tuple23[1], tuple26[1]);
+
+                return new object[] { tuple26[0], temp27, tuple26[2] };
             }
-            _ = temp22;
-            object temp25 = Pass_asn1ct_imm.Run_flatten_3(tuple14[3], tuple24[1], tuple23[2]);
-            if (!(temp25 is object[] { Length: 3 } tuple26))
+            if (arg0 is object[] { Length: 3 } tuple28 && tuple28[0] is "add")
             {
-                throw Failure("badmatch", temp25);
+                object temp29 = Pass_asn1ct_imm.Run_flatten_3(tuple28[1], arg1, arg2);
+                if (!(temp29 is object[] { Length: 3 } tuple30 && tuple30[0] is object[] { Length: 2 } tuple31))
+                {
+                    throw Failure("badmatch", temp29);
+                }
+                _ = temp29;
+                object temp32 = Pass_asn1ct_imm.Run_new_var_2(Text("Add"), tuple30[2]);
+                if (!(temp32 is object[] { Length: 2 } tuple33))
+                {
+                    throw Failure("badmatch", temp32);
+                }
+                _ = temp32;
+                object temp34 = new object[] { tuple33[0], tuple31[1] };
+                object temp35 = new object[] { "add", tuple31[0], tuple28[2], tuple33[0] };
+                object temp36 = new Link(temp35, Empty);
+                object temp37 = Binary("\u002B\u002B", tuple30[1], temp36);
+
+                return new object[] { temp34, temp37, tuple33[1] };
             }
-            _ = temp25;
-            object temp27 = Binary("\u002B\u002B", tuple23[1], tuple26[1]);
-            return new object[] { tuple26[0], temp27, tuple26[2] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple28 && tuple28[0] is "add")
-        {
-            object temp29 = Pass_asn1ct_imm.Run_flatten_3(tuple28[1], arg1, arg2);
-            if (!(temp29 is object[] { Length: 3 } tuple30 && tuple30[0] is object[] { Length: 2 } tuple31))
+            if (arg0 is object[] { Length: 3 } tuple38 && tuple38[0] is "mul")
             {
-                throw Failure("badmatch", temp29);
+                object temp39 = Pass_asn1ct_imm.Run_flatten_3(tuple38[1], arg1, arg2);
+                if (!(temp39 is object[] { Length: 3 } tuple40 && tuple40[0] is object[] { Length: 2 } tuple41))
+                {
+                    throw Failure("badmatch", temp39);
+                }
+                _ = temp39;
+                object temp42 = Pass_asn1ct_imm.Run_new_var_2(Text("Mul"), tuple40[2]);
+                if (!(temp42 is object[] { Length: 2 } tuple43))
+                {
+                    throw Failure("badmatch", temp42);
+                }
+                _ = temp42;
+                object temp44 = new object[] { tuple43[0], tuple41[1] };
+                object temp45 = new object[] { "mul", tuple41[0], tuple38[2], tuple43[0] };
+                object temp46 = new Link(temp45, Empty);
+                object temp47 = Binary("\u002B\u002B", tuple40[1], temp46);
+
+                return new object[] { temp44, temp47, tuple43[1] };
             }
-            _ = temp29;
-            object temp32 = Pass_asn1ct_imm.Run_new_var_2(Text("Add"), tuple30[2]);
-            if (!(temp32 is object[] { Length: 2 } tuple33))
+            if (arg0 is object[] { Length: 2 } tuple48 && tuple48[0] is "case")
             {
-                throw Failure("badmatch", temp32);
+                object temp49 = Pass_asn1ct_imm.Run_new_var_pair_1(arg2);
+                if (!(temp49 is object[] { Length: 2 } tuple50))
+                {
+                    throw Failure("badmatch", temp49);
+                }
+                _ = temp49;
+                object temp51 = Pass_asn1ct_imm.Run_flatten_cs_3(tuple48[1], arg1, tuple50[1]);
+                if (!(temp51 is object[] { Length: 2 } tuple52))
+                {
+                    throw Failure("badmatch", temp51);
+                }
+                _ = temp51;
+                object temp53 = Pass_asn1ct_imm.Run_flatten_hoist_align_1(tuple52[0]);
+                if (!(temp53 is object[] { Length: 2 } tuple54))
+                {
+                    throw Failure("badmatch", temp53);
+                }
+                _ = temp53;
+                object temp55 = new object[] { "case", arg1, tuple54[1], tuple50[0] };
+                object temp56 = new Link(temp55, Empty);
+                object temp57 = Binary("\u002B\u002B", tuple54[0], temp56);
+
+                return new object[] { tuple50[0], temp57, tuple52[1] };
             }
-            _ = temp32;
-            object temp34 = new object[] { tuple33[0], tuple31[1] };
-            object temp35 = new object[] { "add", tuple31[0], tuple28[2], tuple33[0] };
-            object temp36 = new Link(temp35, Empty);
-            object temp37 = Binary("\u002B\u002B", tuple30[1], temp36);
-            return new object[] { temp34, temp37, tuple33[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple38 && tuple38[0] is "mul")
-        {
-            object temp39 = Pass_asn1ct_imm.Run_flatten_3(tuple38[1], arg1, arg2);
-            if (!(temp39 is object[] { Length: 3 } tuple40 && tuple40[0] is object[] { Length: 2 } tuple41))
+            if (arg0 is object[] { Length: 3 } tuple58 && tuple58[0] is "map")
             {
-                throw Failure("badmatch", temp39);
+                object temp59 = Pass_asn1ct_imm.Run_flatten_3(tuple58[1], arg1, arg2);
+                if (!(temp59 is object[] { Length: 3 } tuple60 && tuple60[0] is object[] { Length: 2 } tuple61))
+                {
+                    throw Failure("badmatch", temp59);
+                }
+                _ = temp59;
+                object temp62 = Pass_asn1ct_imm.Run_new_var_2(Text("Int"), tuple60[2]);
+                if (!(temp62 is object[] { Length: 2 } tuple63))
+                {
+                    throw Failure("badmatch", temp62);
+                }
+                _ = temp62;
+                object temp64 = Pass_asn1ct_imm.Run_flatten_map_cs_2(tuple58[2], tuple61[0]);
+                _ = temp64;
+                object temp65 = new object[] { tuple63[0], tuple61[1] };
+                object temp66 = new object[] { tuple63[0], tuple61[1] };
+                object temp67 = new object[] { "map", tuple61[0], temp64, temp66 };
+                object temp68 = new Link(temp67, Empty);
+                object temp69 = Binary("\u002B\u002B", tuple60[1], temp68);
+
+                return new object[] { temp65, temp69, tuple63[1] };
             }
-            _ = temp39;
-            object temp42 = Pass_asn1ct_imm.Run_new_var_2(Text("Mul"), tuple40[2]);
-            if (!(temp42 is object[] { Length: 2 } tuple43))
+            if (arg0 is object[] { Length: 2 } tuple70 && tuple70[0] is "value" && Guard(() =>
             {
-                throw Failure("badmatch", temp42);
-            }
-            _ = temp42;
-            object temp44 = new object[] { tuple43[0], tuple41[1] };
-            object temp45 = new object[] { "mul", tuple41[0], tuple38[2], tuple43[0] };
-            object temp46 = new Link(temp45, Empty);
-            object temp47 = Binary("\u002B\u002B", tuple40[1], temp46);
-            return new object[] { temp44, temp47, tuple43[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple48 && tuple48[0] is "case")
-        {
-            object temp49 = Pass_asn1ct_imm.Run_new_var_pair_1(arg2);
-            if (!(temp49 is object[] { Length: 2 } tuple50))
+                return Asn1Services.Call("erlang", "is_atom", new object[] { tuple70[1] });
+            }))
             {
-                throw Failure("badmatch", temp49);
+                object temp71 = Asn1Services.Call("erlang", "atom_to_list", new object[] { tuple70[1] });
+                object temp72 = Binary("\u002B\u002B", temp71, Text("\u0027"));
+                object temp73 = Binary("\u002B\u002B", Text("\u0027"), temp72);
+                object temp74 = new object[] { temp73, arg1 };
+                object temp75 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp74, temp75, arg2 };
             }
-            _ = temp49;
-            object temp51 = Pass_asn1ct_imm.Run_flatten_cs_3(tuple48[1], arg1, tuple50[1]);
-            if (!(temp51 is object[] { Length: 2 } tuple52))
+            if (arg0 is object[] { Length: 2 } tuple76 && tuple76[0] is "value" && Guard(() =>
             {
-                throw Failure("badmatch", temp51);
-            }
-            _ = temp51;
-            object temp53 = Pass_asn1ct_imm.Run_flatten_hoist_align_1(tuple52[0]);
-            if (!(temp53 is object[] { Length: 2 } tuple54))
+                return Asn1Services.Call("erlang", "is_integer", new object[] { tuple76[1] });
+            }))
             {
-                throw Failure("badmatch", temp53);
+                object temp77 = new object[] { tuple76[1], arg1 };
+                object temp78 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp77, temp78, arg2 };
             }
-            _ = temp53;
-            object temp55 = new object[] { "case", arg1, tuple54[1], tuple50[0] };
-            object temp56 = new Link(temp55, Empty);
-            object temp57 = Binary("\u002B\u002B", tuple54[0], temp56);
-            return new object[] { tuple50[0], temp57, tuple52[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple58 && tuple58[0] is "map")
-        {
-            object temp59 = Pass_asn1ct_imm.Run_flatten_3(tuple58[1], arg1, arg2);
-            if (!(temp59 is object[] { Length: 3 } tuple60 && tuple60[0] is object[] { Length: 2 } tuple61))
+            if (arg0 is object[] { Length: 2 } tuple79 && tuple79[0] is "value")
             {
-                throw Failure("badmatch", temp59);
+                next0 = tuple79[1];
+                next1 = arg1;
+                next2 = arg2;
+                continue;
             }
-            _ = temp59;
-            object temp62 = Pass_asn1ct_imm.Run_new_var_2(Text("Int"), tuple60[2]);
-            if (!(temp62 is object[] { Length: 2 } tuple63))
+            if (arg0 is object[] { Length: 3 } tuple80 && tuple80[0] is "convert")
             {
-                throw Failure("badmatch", temp62);
+                object temp81 = Pass_asn1ct_imm.Run_flatten_3(tuple80[2], arg1, arg2);
+                if (!(temp81 is object[] { Length: 3 } tuple82 && tuple82[0] is object[] { Length: 2 } tuple83))
+                {
+                    throw Failure("badmatch", temp81);
+                }
+                _ = temp81;
+                object temp84 = Pass_asn1ct_imm.Run_new_var_2(Text("Conv"), tuple82[2]);
+                if (!(temp84 is object[] { Length: 2 } tuple85))
+                {
+                    throw Failure("badmatch", temp84);
+                }
+                _ = temp84;
+                object temp86 = new object[] { tuple85[0], tuple83[1] };
+                object temp87 = new object[] { "convert", tuple80[1], tuple83[0], tuple85[0] };
+                object temp88 = new Link(temp87, Empty);
+                object temp89 = Binary("\u002B\u002B", tuple82[1], temp88);
+
+                return new object[] { temp86, temp89, tuple85[1] };
             }
-            _ = temp62;
-            object temp64 = Pass_asn1ct_imm.Run_flatten_map_cs_2(tuple58[2], tuple61[0]);
-            _ = temp64;
-            object temp65 = new object[] { tuple63[0], tuple61[1] };
-            object temp66 = new object[] { tuple63[0], tuple61[1] };
-            object temp67 = new object[] { "map", tuple61[0], temp64, temp66 };
-            object temp68 = new Link(temp67, Empty);
-            object temp69 = Binary("\u002B\u002B", tuple60[1], temp68);
-            return new object[] { temp65, temp69, tuple63[1] };
-        }
-        if (arg0 is object[] { Length: 2 } tuple70 && tuple70[0] is "value" && Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_atom", new object[] { tuple70[1] });
-        }))
-        {
-            object temp71 = Asn1Services.Call("erlang", "atom_to_list", new object[] { tuple70[1] });
-            object temp72 = Binary("\u002B\u002B", temp71, Text("\u0027"));
-            object temp73 = Binary("\u002B\u002B", Text("\u0027"), temp72);
-            object temp74 = new object[] { temp73, arg1 };
-            object temp75 = ListOn(Empty, new object[] {  });
-            return new object[] { temp74, temp75, arg2 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple76 && tuple76[0] is "value" && Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_integer", new object[] { tuple76[1] });
-        }))
-        {
-            object temp77 = new object[] { tuple76[1], arg1 };
-            object temp78 = ListOn(Empty, new object[] {  });
-            return new object[] { temp77, temp78, arg2 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple79 && tuple79[0] is "value")
-        {
-            next0 = tuple79[1];
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is object[] { Length: 3 } tuple80 && tuple80[0] is "convert")
-        {
-            object temp81 = Pass_asn1ct_imm.Run_flatten_3(tuple80[2], arg1, arg2);
-            if (!(temp81 is object[] { Length: 3 } tuple82 && tuple82[0] is object[] { Length: 2 } tuple83))
+            if (arg0 is object[] { Length: 3 } tuple90 && tuple90[0] is "call")
             {
-                throw Failure("badmatch", temp81);
+                object temp91 = Pass_asn1ct_imm.Run_flatten_3(tuple90[2], arg1, arg2);
+                if (!(temp91 is object[] { Length: 3 } tuple92))
+                {
+                    throw Failure("badmatch", temp91);
+                }
+                _ = temp91;
+                object temp93 = Pass_asn1ct_imm.Run_new_var_pair_1(tuple92[2]);
+                if (!(temp93 is object[] { Length: 2 } tuple94))
+                {
+                    throw Failure("badmatch", temp93);
+                }
+                _ = temp93;
+                object temp95 = new object[] { "call", tuple90[1], tuple92[0], tuple94[0] };
+                object temp96 = new Link(temp95, Empty);
+                object temp97 = Binary("\u002B\u002B", tuple92[1], temp96);
+
+                return new object[] { tuple94[0], temp97, tuple94[1] };
             }
-            _ = temp81;
-            object temp84 = Pass_asn1ct_imm.Run_new_var_2(Text("Conv"), tuple82[2]);
-            if (!(temp84 is object[] { Length: 2 } tuple85))
-            {
-                throw Failure("badmatch", temp84);
-            }
-            _ = temp84;
-            object temp86 = new object[] { tuple85[0], tuple83[1] };
-            object temp87 = new object[] { "convert", tuple80[1], tuple83[0], tuple85[0] };
-            object temp88 = new Link(temp87, Empty);
-            object temp89 = Binary("\u002B\u002B", tuple82[1], temp88);
-            return new object[] { temp86, temp89, tuple85[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple90 && tuple90[0] is "call")
-        {
-            object temp91 = Pass_asn1ct_imm.Run_flatten_3(tuple90[2], arg1, arg2);
-            if (!(temp91 is object[] { Length: 3 } tuple92))
-            {
-                throw Failure("badmatch", temp91);
-            }
-            _ = temp91;
-            object temp93 = Pass_asn1ct_imm.Run_new_var_pair_1(tuple92[2]);
-            if (!(temp93 is object[] { Length: 2 } tuple94))
-            {
-                throw Failure("badmatch", temp93);
-            }
-            _ = temp93;
-            object temp95 = new object[] { "call", tuple90[1], tuple92[0], tuple94[0] };
-            object temp96 = new Link(temp95, Empty);
-            object temp97 = Binary("\u002B\u002B", tuple92[1], temp96);
-            return new object[] { tuple94[0], temp97, tuple94[1] };
-        }
-        throw NoClause("asn1ct_imm", "flatten", new object[] { arg0, arg1, arg2 });
+            throw NoClause("asn1ct_imm", "flatten", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2662,11 +2959,13 @@ internal static partial class Pass_asn1ct_imm
             object temp14 = new Link(temp13, Empty);
             object temp15 = Binary("\u002B\u002B", tuple4[1], temp14);
             object temp16 = new Link(temp15, tuple6[0]);
+
             return new object[] { temp16, temp12 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp17 = ListOn(Empty, new object[] {  });
+            object temp17 = ListOn(Empty, new object[] { });
+
             return new object[] { temp17, arg2 };
         }
         throw NoClause("asn1ct_imm", "flatten_cs", new object[] { arg0, arg1, arg2 });
@@ -2675,8 +2974,9 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:flatten_map_cs/2
     internal static object Run_flatten_map_cs_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { arg1, arg0 };
-            return Pass_asn1ct_imm.Run_flatten_map_cs_1_2(arg0, temp2);
+        object temp2 = new object[] { arg1, arg0 };
+
+        return Pass_asn1ct_imm.Run_flatten_map_cs_1_2(arg0, temp2);
     }
 
     // asn1ct_imm:flatten_map_cs_1/2
@@ -2692,28 +2992,32 @@ internal static partial class Pass_asn1ct_imm
             object temp4 = new object[] { "asis", tuple3[0] };
             object temp5 = new object[] { "asis", tuple3[1] };
             object temp6 = new object[] { temp4, temp5 };
+
             return TransferCons(temp6, () => Pass_asn1ct_imm.Step_Run_flatten_map_cs_1_2(cons2.Tail, arg1));
         }
         if (arg0 is Link cons7 && cons7.Head is "integer_default" && ReferenceEquals(cons7.Tail, Empty) && arg1 is object[] { Length: 2 } tuple8)
         {
             object temp9 = new object[] { "_", tuple8[0] };
+
             return new Link(temp9, Empty);
         }
         if (arg0 is Link cons10 && cons10.Head is "enum_default" && ReferenceEquals(cons10.Tail, Empty) && arg1 is object[] { Length: 2 } tuple11)
         {
             object temp12 = ListOn(Empty, new object[] { Text("{asn1_enum,"), tuple11[0], Text("}") });
             object temp13 = new object[] { "_", temp12 };
+
             return new Link(temp13, Empty);
         }
         if (arg0 is Link cons14 && cons14.Head is "enum_error" && ReferenceEquals(cons14.Tail, Empty) && arg1 is object[] { Length: 2 } tuple15)
         {
             object temp16 = ListOn(Empty, new object[] { Text("exit({error,{asn1,{decode_enumerated,"), tuple15[0], Text("}}})") });
             object temp17 = new object[] { "_", temp16 };
+
             return new Link(temp17, Empty);
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("asn1ct_imm", "flatten_map_cs_1", new object[] { arg0, arg1 });
     }
@@ -2724,10 +3028,12 @@ internal static partial class Pass_asn1ct_imm
         if (arg0 is Link cons2 && cons2.Head is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4 && tuple4[0] is "align_bits")
         {
             object temp5 = new Link(cons3.Tail, Empty);
+
             return Pass_asn1ct_imm.Run_flatten_hoist_align_1_3(cons2.Tail, cons3.Head, temp5);
         }
-            object temp6 = ListOn(Empty, new object[] {  });
-            return new object[] { temp6, arg0 };
+        object temp6 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp6, arg0 };
     }
 
     // asn1ct_imm:flatten_hoist_align_1/3
@@ -2738,21 +3044,22 @@ internal static partial class Pass_asn1ct_imm
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is Link cons3 && Same(arg1, cons3.Head))
-        {
-            object temp4 = new Link(cons3.Tail, arg2);
-            next0 = cons2.Tail;
-            next1 = cons3.Head;
-            next2 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp5 = new Link(arg1, Empty);
-            object temp6 = Asn1Services.Call("lists", "reverse", new object[] { arg2 });
-            return new object[] { temp5, temp6 };
-        }
-        throw NoClause("asn1ct_imm", "flatten_hoist_align_1", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is Link cons3 && Same(arg1, cons3.Head))
+            {
+                object temp4 = new Link(cons3.Tail, arg2);
+                next0 = cons2.Tail;
+                next1 = cons3.Head;
+                next2 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp5 = new Link(arg1, Empty);
+                object temp6 = Asn1Services.Call("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { temp5, temp6 };
+            }
+            throw NoClause("asn1ct_imm", "flatten_hoist_align_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2766,7 +3073,13 @@ internal static partial class Pass_asn1ct_imm
             {
                 object temp6 = new Link(arg0, Empty);
                 object temp7 = Binary("\u002B\u002B", arg1, temp6);
-                return Pass_asn1ct_imm.Run_flatten_align_1_4(tuple2[2], tuple2[3], temp7, arg2);
+
+                return Pass_asn1ct_imm.Run_flatten_align_1_4(
+                    tuple2[2],
+                    tuple2[3],
+                    temp7,
+                    arg2
+                );
             }
             if (temp4 is "full")
             {
@@ -2794,11 +3107,18 @@ internal static partial class Pass_asn1ct_imm
                 _ = temp18;
                 object temp19 = ListOn(Empty, new object[] { temp12, temp16, temp18 });
                 object temp20 = Binary("\u002B\u002B", arg1, temp19);
-                return Pass_asn1ct_imm.Run_flatten_align_1_4(tuple2[2], tuple2[3], temp20, tuple11[1]);
+
+                return Pass_asn1ct_imm.Run_flatten_align_1_4(
+                    tuple2[2],
+                    tuple2[3],
+                    temp20,
+                    tuple11[1]
+                );
             }
             if (Guard(() =>
             {
                 object temp21 = Asn1Services.Call("erlang", "is_integer", new object[] { temp4 });
+
                 return (Truth(temp21) ? Evaluate(() =>
                 {
                     return Binary("\u003E", temp4, 0L);
@@ -2821,7 +3141,13 @@ internal static partial class Pass_asn1ct_imm
                 _ = temp29;
                 object temp30 = ListOn(Empty, new object[] { temp27, temp29 });
                 object temp31 = Binary("\u002B\u002B", arg1, temp30);
-                return Pass_asn1ct_imm.Run_flatten_align_1_4(tuple2[2], tuple2[3], temp31, tuple23[1]);
+
+                return Pass_asn1ct_imm.Run_flatten_align_1_4(
+                    tuple2[2],
+                    tuple2[3],
+                    temp31,
+                    tuple23[1]
+                );
             }
             throw Failure("case_clause", temp4);
         }
@@ -2829,7 +3155,12 @@ internal static partial class Pass_asn1ct_imm
     }
 
     // asn1ct_imm:flatten_align_1/4
-    internal static object Run_flatten_align_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_flatten_align_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is object[] { Length: 2 } tuple2)
         {
@@ -2843,6 +3174,7 @@ internal static partial class Pass_asn1ct_imm
                 object temp5 = new object[] { "non_zero", tuple2[0] };
                 object temp6 = new Link(temp5, Empty);
                 object temp7 = Binary("\u002B\u002B", arg2, temp6);
+
                 return new object[] { arg1, temp7, arg3 };
             }
             throw Failure("case_clause", temp3);
@@ -2853,20 +3185,21 @@ internal static partial class Pass_asn1ct_imm
     // asn1ct_imm:new_var_pair/1
     internal static object Run_new_var_pair_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_imm.Run_new_var_2(Text("V"), arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_asn1ct_imm.Run_new_var_2(Text("Buf"), tuple3[1]);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = new object[] { tuple3[0], tuple5[0] };
-            return new object[] { temp6, tuple5[1] };
+        object temp2 = Pass_asn1ct_imm.Run_new_var_2(Text("V"), arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_asn1ct_imm.Run_new_var_2(Text("Buf"), tuple3[1]);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = new object[] { tuple3[0], tuple5[0] };
+
+        return new object[] { temp6, tuple5[1] };
     }
 
     // asn1ct_imm:new_var/2
@@ -2882,6 +3215,7 @@ internal static partial class Pass_asn1ct_imm
             var record8 = (object[])Record(temp6, "st", 3).Clone();
             record8[1] = temp7;
             object temp9 = record8;
+
             return new object[] { temp5, temp9 };
         }
         throw NoClause("asn1ct_imm", "new_var", new object[] { arg0, arg1 });
@@ -2893,35 +3227,35 @@ internal static partial class Pass_asn1ct_imm
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "align" && tuple3[1] is "false")
-        {
-            return "none";
-        }
-        if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "align" && tuple5[1] is "true")
-        {
-            return "full";
-        }
-        if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "align")
-        {
-            return tuple7[1];
-        }
-        if (arg0 is Link cons8)
-        {
-            next0 = cons8.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "none";
-        }
-        throw NoClause("asn1ct_imm", "alignment", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "align" && tuple3[1] is "false")
+            {
+                return "none";
+            }
+            if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "align" && tuple5[1] is "true")
+            {
+                return "full";
+            }
+            if (arg0 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "align")
+            {
+                return tuple7[1];
+            }
+            if (arg0 is Link cons8)
+            {
+                next0 = cons8.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "none";
+            }
+            throw NoClause("asn1ct_imm", "alignment", new object[] { arg0 });
         }
     }
 
     // asn1ct_imm:is_non_zero/1
     internal static object Run_is_non_zero_1(object arg0)
     {
-            return Asn1Services.Call("lists", "member", new object[] { "non_zero", arg0 });
+        return Asn1Services.Call("lists", "member", new object[] { "non_zero", arg0 });
     }
 
     // asn1ct_imm:dcg_list_outside/1
@@ -2936,34 +3270,40 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp4 = ListOn(Empty, new object[] { tuple3[2], Text(" = bit_size("), tuple3[1], Text(") band 7") });
             _ = Pass_asn1ct_gen.Run_emit_1(temp4);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons2.Tail));
         }
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "case")
         {
             _ = Pass_asn1ct_imm.Run_dcg_case_3(tuple6[1], tuple6[2], tuple6[3]);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons5.Tail));
         }
         if (arg0 is Link cons7 && cons7.Head is object[] { Length: 4 } tuple8 && tuple8[0] is "map")
         {
             _ = Pass_asn1ct_imm.Run_dcg_map_3(tuple8[1], tuple8[2], tuple8[3]);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons7.Tail));
         }
         if (arg0 is Link cons9 && cons9.Head is object[] { Length: 4 } tuple10 && tuple10[0] is "add")
         {
             object temp11 = ListOn(Empty, new object[] { tuple10[3], Text(" = "), tuple10[1], Text(" \u002B "), tuple10[2] });
             _ = Pass_asn1ct_gen.Run_emit_1(temp11);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons9.Tail));
         }
         if (arg0 is Link cons12 && cons12.Head is object[] { Length: 4 } tuple13 && tuple13[0] is "mul")
         {
             object temp14 = ListOn(Empty, new object[] { tuple13[3], Text(" = "), tuple13[1], Text(" * "), tuple13[2] });
             _ = Pass_asn1ct_gen.Run_emit_1(temp14);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons12.Tail));
         }
         if (arg0 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "return" && tuple16[1] is object[] { Length: 2 } tuple17)
         {
             object temp18 = ListOn(Empty, new object[] { Text("{"), tuple17[0], Text(","), tuple17[1], Text("}") });
             _ = Pass_asn1ct_gen.Run_emit_1(temp18);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons15.Tail));
         }
         if (arg0 is Link cons19 && cons19.Head is object[] { Length: 4 } tuple20 && tuple20[0] is "call" && tuple20[2] is object[] { Length: 2 } tuple21 && tuple20[3] is object[] { Length: 2 } tuple22)
@@ -2972,6 +3312,7 @@ internal static partial class Pass_asn1ct_imm
             _ = Pass_asn1ct_gen.Run_emit_1(temp23);
             object temp24 = tuple20[1];
             _ = Apply(temp24, new object[] { tuple21[0], tuple21[1] });
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons19.Tail));
         }
         if (arg0 is Link cons25 && cons25.Head is object[] { Length: 4 } tuple26 && tuple26[0] is "convert" && tuple26[1] is object[] { Length: 2 } tuple27)
@@ -2980,12 +3321,14 @@ internal static partial class Pass_asn1ct_imm
             object temp29 = new object[] { "asis", tuple27[1] };
             object temp30 = ListOn(Empty, new object[] { tuple26[3], Text(" = "), temp28, Text(":"), temp29, Text("("), tuple26[2], Text(")") });
             _ = Pass_asn1ct_gen.Run_emit_1(temp30);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons25.Tail));
         }
         if (arg0 is Link cons31 && cons31.Head is object[] { Length: 4 } tuple32 && tuple32[0] is "convert")
         {
             object temp33 = ListOn(Empty, new object[] { tuple32[3], Text(" = "), tuple32[1], Text("("), tuple32[2], Text(")") });
             _ = Pass_asn1ct_gen.Run_emit_1(temp33);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(cons31.Tail));
         }
         if (arg0 is Link cons34 && cons34.Head is object[] { Length: 4 } tuple35 && tuple35[0] is "get_bits" && tuple35[1] is object[] { Length: 2 } tuple36)
@@ -2999,11 +3342,13 @@ internal static partial class Pass_asn1ct_imm
             _ = temp37;
             object temp39 = ListOn(Empty, new object[] { tuple38[1], Text("/bitstring\u003E\u003E = "), tuple36[1] });
             _ = Pass_asn1ct_gen.Run_emit_1(temp39);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_iter_dcg_list_outside_1(tuple38[0]));
         }
         if (ReferenceEquals(arg0, Empty))
         {
             _ = Pass_asn1ct_gen.Run_emit_1(Text("ignore"));
+
             return "ok";
         }
         throw NoClause("asn1ct_imm", "dcg_list_outside", new object[] { arg0 });
@@ -3021,6 +3366,7 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp3 = ListOn(Empty, new object[] { Text(","), "nl" });
             _ = Pass_asn1ct_gen.Run_emit_1(temp3);
+
             return Transfer(() => Pass_asn1ct_imm.Step_Run_dcg_list_outside_1(arg0));
         }
         if (ReferenceEquals(arg0, Empty))
@@ -3038,6 +3384,7 @@ internal static partial class Pass_asn1ct_imm
             object temp3 = ListOn(Empty, new object[] { Text("{"), tuple2[0], Text(","), tuple2[1], Text("} = case "), arg0, Text(" of"), "nl" });
             _ = Pass_asn1ct_gen.Run_emit_1(temp3);
             _ = Pass_asn1ct_imm.Run_dcg_case_cs_1(arg1);
+
             return Pass_asn1ct_gen.Run_emit_1(Text("end"));
         }
         throw NoClause("asn1ct_imm", "dcg_case", new object[] { arg0, arg1, arg2 });
@@ -3049,45 +3396,45 @@ internal static partial class Pass_asn1ct_imm
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            _ = Pass_asn1ct_gen.Run_emit_1(Text("\u003C\u003C"));
-            object temp3 = Pass_asn1ct_imm.Run_dcg_list_inside_2(cons2.Head, "buf");
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                _ = Pass_asn1ct_gen.Run_emit_1(Text("\u003C\u003C"));
+                object temp3 = Pass_asn1ct_imm.Run_dcg_list_inside_2(cons2.Head, "buf");
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = ListOn(Empty, new object[] { tuple4[1], Text("/bitstring\u003E\u003E") });
+                _ = Pass_asn1ct_gen.Run_emit_1(temp5);
+                object temp6 = Pass_asn1ct_imm.Run_dcg_guard_1(tuple4[0]);
+                _ = temp6;
+                _ = Pass_asn1ct_imm.Run_dcg_list_outside_1(temp6);
+                object temp7 = cons2.Tail;
+                object result8;
+                if (ReferenceEquals(temp7, Empty))
+                {
+                    object temp9 = new Link("nl", Empty);
+                    result8 = Pass_asn1ct_gen.Run_emit_1(temp9);
+                }
+                else if (temp7 is Link cons10)
+                {
+                    object temp11 = ListOn(Empty, new object[] { Text(";"), "nl" });
+                    result8 = Pass_asn1ct_gen.Run_emit_1(temp11);
+                }
+                else
+                {
+                    throw Failure("case_clause", temp7);
+                }
+                _ = result8;
+                next0 = cons2.Tail;
+                continue;
             }
-            _ = temp3;
-            object temp5 = ListOn(Empty, new object[] { tuple4[1], Text("/bitstring\u003E\u003E") });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp5);
-            object temp6 = Pass_asn1ct_imm.Run_dcg_guard_1(tuple4[0]);
-            _ = temp6;
-            _ = Pass_asn1ct_imm.Run_dcg_list_outside_1(temp6);
-            object temp7 = cons2.Tail;
-            object result8;
-            if (ReferenceEquals(temp7, Empty))
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp9 = new Link("nl", Empty);
-                result8 = Pass_asn1ct_gen.Run_emit_1(temp9);
+                return "ok";
             }
-            else if (temp7 is Link cons10)
-            {
-                object temp11 = ListOn(Empty, new object[] { Text(";"), "nl" });
-                result8 = Pass_asn1ct_gen.Run_emit_1(temp11);
-            }
-            else
-            {
-                throw Failure("case_clause", temp7);
-            }
-            _ = result8;
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "ok";
-        }
-        throw NoClause("asn1ct_imm", "dcg_case_cs", new object[] { arg0 });
+            throw NoClause("asn1ct_imm", "dcg_case_cs", new object[] { arg0 });
         }
     }
 
@@ -3098,11 +3445,13 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp4 = ListOn(Empty, new object[] { Text(" when "), tuple3[1], Text(" =/= 0 -\u003E"), "nl" });
             _ = Pass_asn1ct_gen.Run_emit_1(temp4);
+
             return cons2.Tail;
         }
-            object temp5 = ListOn(Empty, new object[] { Text(" -\u003E"), "nl" });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp5);
-            return arg0;
+        object temp5 = ListOn(Empty, new object[] { Text(" -\u003E"), "nl" });
+        _ = Pass_asn1ct_gen.Run_emit_1(temp5);
+
+        return arg0;
     }
 
     // asn1ct_imm:dcg_map/3
@@ -3113,6 +3462,7 @@ internal static partial class Pass_asn1ct_imm
             object temp3 = ListOn(Empty, new object[] { tuple2[0], Text(" = case "), arg0, Text(" of"), "nl" });
             _ = Pass_asn1ct_gen.Run_emit_1(temp3);
             _ = Pass_asn1ct_imm.Run_dcg_map_cs_1(arg1);
+
             return Pass_asn1ct_gen.Run_emit_1(Text("end"));
         }
         throw NoClause("asn1ct_imm", "dcg_map", new object[] { arg0, arg1, arg2 });
@@ -3124,19 +3474,20 @@ internal static partial class Pass_asn1ct_imm
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && ReferenceEquals(cons2.Tail, Empty))
-        {
-            object temp4 = ListOn(Empty, new object[] { tuple3[0], Text(" -\u003E "), tuple3[1], "nl" });
-            return Pass_asn1ct_gen.Run_emit_1(temp4);
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6)
-        {
-            object temp7 = ListOn(Empty, new object[] { tuple6[0], Text(" -\u003E "), tuple6[1], Text(";"), "nl" });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp7);
-            next0 = cons5.Tail;
-            continue;
-        }
-        throw NoClause("asn1ct_imm", "dcg_map_cs", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && ReferenceEquals(cons2.Tail, Empty))
+            {
+                object temp4 = ListOn(Empty, new object[] { tuple3[0], Text(" -\u003E "), tuple3[1], "nl" });
+
+                return Pass_asn1ct_gen.Run_emit_1(temp4);
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6)
+            {
+                object temp7 = ListOn(Empty, new object[] { tuple6[0], Text(" -\u003E "), tuple6[1], Text(";"), "nl" });
+                _ = Pass_asn1ct_gen.Run_emit_1(temp7);
+                next0 = cons5.Tail;
+                continue;
+            }
+            throw NoClause("asn1ct_imm", "dcg_map_cs", new object[] { arg0 });
         }
     }
 
@@ -3147,18 +3498,19 @@ internal static partial class Pass_asn1ct_imm
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_bits" && tuple3[1] is object[] { Length: 2 } tuple4 && tuple3[3] is object[] { Length: 2 } tuple5)
-        {
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = Pass_asn1ct_imm.Run_bit_flags_2(tuple3[2], temp6);
-            _ = temp7;
-            object temp8 = Pass_asn1ct_imm.Run_mk_dest_1(tuple5[0]);
-            object temp9 = ListOn(Empty, new object[] { temp8, Text(":"), tuple4[0], temp7, Text(",") });
-            _ = Pass_asn1ct_gen.Run_emit_1(temp9);
-            next0 = cons2.Tail;
-            next1 = tuple5[1];
-            continue;
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_bits" && tuple3[1] is object[] { Length: 2 } tuple4 && tuple3[3] is object[] { Length: 2 } tuple5)
+            {
+                object temp6 = ListOn(Empty, new object[] { });
+                object temp7 = Pass_asn1ct_imm.Run_bit_flags_2(tuple3[2], temp6);
+                _ = temp7;
+                object temp8 = Pass_asn1ct_imm.Run_mk_dest_1(tuple5[0]);
+                object temp9 = ListOn(Empty, new object[] { temp8, Text(":"), tuple4[0], temp7, Text(",") });
+                _ = Pass_asn1ct_gen.Run_emit_1(temp9);
+                next0 = cons2.Tail;
+                next1 = tuple5[1];
+                continue;
+            }
+
             return new object[] { arg0, arg1 };
         }
     }
@@ -3170,53 +3522,54 @@ internal static partial class Pass_asn1ct_imm
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "align")
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons4 && cons4.Head is "non_zero")
-        {
-            next0 = cons4.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons5 && Guard(() =>
-        {
-            return Asn1Services.Call("erlang", "is_integer", new object[] { cons5.Head });
-        }))
-        {
-            object temp6 = Asn1Services.Call("erlang", "integer_to_list", new object[] { cons5.Head });
-            object temp7 = Binary("\u002B\u002B", Text("unit:"), temp6);
-            object temp8 = new Link(temp7, arg1);
-            next0 = cons5.Tail;
-            next1 = temp8;
-            continue;
-        }
-        if (arg0 is Link cons9)
-        {
-            object temp10 = Asn1Services.Call("erlang", "atom_to_list", new object[] { cons9.Head });
-            object temp11 = new Link(temp10, arg1);
-            next0 = cons9.Tail;
-            next1 = temp11;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return Empty;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp12 = Pass_asn1ct_imm.Run_bit_flags_1_2(arg1, Empty);
-            object temp13 = Binary("\u002B\u002B", Text("/"), temp12);
-            if (Same(temp13, Text("/unit:1")))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "align")
             {
-                return ListOn(Empty, new object[] {  });
+                next0 = cons2.Tail;
+                next1 = arg1;
+                continue;
             }
+            if (arg0 is Link cons4 && cons4.Head is "non_zero")
+            {
+                next0 = cons4.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons5 && Guard(() =>
+            {
+                return Asn1Services.Call("erlang", "is_integer", new object[] { cons5.Head });
+            }))
+            {
+                object temp6 = Asn1Services.Call("erlang", "integer_to_list", new object[] { cons5.Head });
+                object temp7 = Binary("\u002B\u002B", Text("unit:"), temp6);
+                object temp8 = new Link(temp7, arg1);
+                next0 = cons5.Tail;
+                next1 = temp8;
+                continue;
+            }
+            if (arg0 is Link cons9)
+            {
+                object temp10 = Asn1Services.Call("erlang", "atom_to_list", new object[] { cons9.Head });
+                object temp11 = new Link(temp10, arg1);
+                next0 = cons9.Tail;
+                next1 = temp11;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return Empty;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp12 = Pass_asn1ct_imm.Run_bit_flags_1_2(arg1, Empty);
+                object temp13 = Binary("\u002B\u002B", Text("/"), temp12);
+                if (Same(temp13, Text("/unit:1")))
+                {
+                    return ListOn(Empty, new object[] { });
+                }
+
                 return temp13;
-        }
-        throw NoClause("asn1ct_imm", "bit_flags", new object[] { arg0, arg1 });
+            }
+            throw NoClause("asn1ct_imm", "bit_flags", new object[] { arg0, arg1 });
         }
     }
 
@@ -3227,11 +3580,12 @@ internal static partial class Pass_asn1ct_imm
         {
             object temp3 = Pass_asn1ct_imm.Run_bit_flags_1_2(cons2.Tail, Text("-"));
             object temp4 = Binary("\u002B\u002B", cons2.Head, temp3);
+
             return Binary("\u002B\u002B", arg1, temp4);
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("asn1ct_imm", "bit_flags_1", new object[] { arg0, arg1 });
     }
@@ -3246,14 +3600,21 @@ internal static partial class Pass_asn1ct_imm
         {
             return Asn1Services.Call("erlang", "integer_to_list", new object[] { arg0 });
         }
-            return arg0;
+
+        return arg0;
     }
 
     // asn1ct_imm:split_off_nonbuilding/1
     internal static object Run_split_off_nonbuilding_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_imm.Run_is_nonbuilding_1(args2[0]), "asn1ct_imm", "is_nonbuilding");
-            return Asn1Services.Call("lists", "splitwith", new object[] { temp3, arg0 });
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_imm.Run_is_nonbuilding_1(args2[0]),
+            "asn1ct_imm",
+            "is_nonbuilding"
+        );
+
+        return Asn1Services.Call("lists", "splitwith", new object[] { temp3, arg0 });
     }
 
     // asn1ct_imm:is_nonbuilding/1
@@ -3295,75 +3656,81 @@ internal static partial class Pass_asn1ct_imm
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // asn1ct_imm:mk_vars/2
     internal static object Run_mk_vars_2(object arg0, object arg1)
     {
-            _ = Pass_asn1ct_name.Run_new_1("enc");
-            object temp2 = Pass_asn1ct_name.Run_curr_1("enc");
-            _ = temp2;
-            object temp3 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp2 });
-            if (!(temp3 is Link cons4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Binary("-", 97L, 65L);
-            object temp6 = Binary("-", cons4.Head, temp5);
-            object temp7 = Binary("\u002B\u002B", cons4.Tail, Text("@"));
-            object temp8 = new Link(temp6, temp7);
-            _ = temp8;
-            object temp9 = arg0;
-            if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "var" && Guard(() =>
-            {
-                return Asn1Services.Call("erlang", "is_list", new object[] { tuple11[1] });
-            }))
-            {
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp13 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
-                object temp14 = new Link(arg0, temp13);
-                return new object[] { temp12, temp14 };
-            }
-            if (ReferenceEquals(temp9, Empty))
-            {
-                object temp15 = ListOn(Empty, new object[] {  });
-                object temp16 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
-                object temp17 = new Link(arg0, temp16);
-                return new object[] { temp15, temp17 };
-            }
-            if (Guard(() =>
-            {
-                return Asn1Services.Call("erlang", "is_integer", new object[] { arg0 });
-            }))
-            {
-                object temp18 = ListOn(Empty, new object[] {  });
-                object temp19 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
-                object temp20 = new Link(arg0, temp19);
-                return new object[] { temp18, temp20 };
-            }
-            throw Failure("case_clause", temp9);
+        _ = Pass_asn1ct_name.Run_new_1("enc");
+        object temp2 = Pass_asn1ct_name.Run_curr_1("enc");
+        _ = temp2;
+        object temp3 = Asn1Services.Call("erlang", "atom_to_list", new object[] { temp2 });
+        if (!(temp3 is Link cons4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Binary("-", 97L, 65L);
+        object temp6 = Binary("-", cons4.Head, temp5);
+        object temp7 = Binary("\u002B\u002B", cons4.Tail, Text("@"));
+        object temp8 = new Link(temp6, temp7);
+        _ = temp8;
+        object temp9 = arg0;
+        if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "var" && Guard(() =>
+        {
+            return Asn1Services.Call("erlang", "is_list", new object[] { tuple11[1] });
+        }))
+        {
+            object temp12 = ListOn(Empty, new object[] { });
+            object temp13 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
+            object temp14 = new Link(arg0, temp13);
+
+            return new object[] { temp12, temp14 };
+        }
+        if (ReferenceEquals(temp9, Empty))
+        {
+            object temp15 = ListOn(Empty, new object[] { });
+            object temp16 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
+            object temp17 = new Link(arg0, temp16);
+
+            return new object[] { temp15, temp17 };
+        }
+        if (Guard(() =>
+        {
+            return Asn1Services.Call("erlang", "is_integer", new object[] { arg0 });
+        }))
+        {
+            object temp18 = ListOn(Empty, new object[] { });
+            object temp19 = Pass_asn1ct_imm.Run_mk_vars_1_2(temp8, arg1);
+            object temp20 = new Link(arg0, temp19);
+
+            return new object[] { temp18, temp20 };
+        }
+        throw Failure("case_clause", temp9);
     }
 
     // asn1ct_imm:mk_vars_1/2
     internal static object Run_mk_vars_1_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg1;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_asn1ct_imm.Run_mk_var_2(arg0, item4));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg1;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_asn1ct_imm.Run_mk_var_2(arg0, item4));
+        }
+
+        return From(items2);
     }
 
     // asn1ct_imm:mk_var/2
     internal static object Run_mk_var_2(object arg0, object arg1)
     {
-            object temp2 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
-            object temp3 = Binary("\u002B\u002B", arg0, temp2);
-            return new object[] { "var", temp3 };
+        object temp2 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg1 });
+        object temp3 = Binary("\u002B\u002B", arg0, temp2);
+
+        return new object[] { "var", temp3 };
     }
 
     // asn1ct_imm:per_enc_integer_1/3
@@ -3375,6 +3742,7 @@ internal static partial class Pass_asn1ct_imm
             object temp3 = new Link("_", temp2);
             object temp4 = new Link(temp3, Empty);
             object temp5 = new object[] { "cond", temp4 };
+
             return new Link(temp5, Empty);
         }
         if (arg1 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is object[] { Length: 2 } tuple8 && tuple8[0] is "SingleValue" && tuple8[1] is Link cons9 && ReferenceEquals(tuple7[1], Empty) && ReferenceEquals(cons6.Tail, Empty))
@@ -3390,7 +3758,12 @@ internal static partial class Pass_asn1ct_imm
             object temp16 = tuple8[1];
             foreach (object item17 in Each(temp16))
             {
-                object temp18 = Pass_asn1ct_imm.Run_per_enc_constrained_4(item17, tuple14[0], tuple14[1], arg2);
+                object temp18 = Pass_asn1ct_imm.Run_per_enc_constrained_4(
+                    item17,
+                    tuple14[0],
+                    tuple14[1],
+                    arg2
+                );
                 if (!(temp18 is object[] { Length: 3 } tuple19 && ReferenceEquals(tuple19[0], Empty)))
                 {
                     throw Failure("badmatch", temp18);
@@ -3410,6 +3783,7 @@ internal static partial class Pass_asn1ct_imm
             object temp28 = new Link(temp27, Empty);
             object temp29 = Binary("\u002B\u002B", temp23, temp28);
             _ = temp29;
+
             return Pass_asn1ct_imm.Run_build_cond_1(temp29);
         }
         if (arg1 is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && ReferenceEquals(tuple31[1], Empty) && ReferenceEquals(cons30.Tail, Empty))
@@ -3429,6 +3803,7 @@ internal static partial class Pass_asn1ct_imm
             object temp41 = ListOn(temp40, new object[] { "_", temp39 });
             object temp42 = ListOn(Empty, new object[] { temp37, temp41 });
             object temp43 = Pass_asn1ct_imm.Run_build_cond_1(temp42);
+
             return Binary("\u002B\u002B", tuple34[0], temp43);
         }
         if (arg1 is Link cons44 && ReferenceEquals(cons44.Tail, Empty))
@@ -3445,6 +3820,7 @@ internal static partial class Pass_asn1ct_imm
             object temp50 = ListOn(Empty, new object[] { "_", temp49 });
             object temp51 = ListOn(Empty, new object[] { temp47, temp50 });
             object temp52 = Pass_asn1ct_imm.Run_build_cond_1(temp51);
+
             return Binary("\u002B\u002B", tuple46[0], temp52);
         }
         throw NoClause("asn1ct_imm", "per_enc_integer_1", new object[] { arg0, arg1, arg2 });
@@ -3458,17 +3834,23 @@ internal static partial class Pass_asn1ct_imm
             return Asn1Services.Call("erlang", "is_integer", new object[] { tuple2[1] });
         }))
         {
-            return Pass_asn1ct_imm.Run_per_enc_constrained_4(arg0, tuple2[1], tuple2[1], arg2);
+            return Pass_asn1ct_imm.Run_per_enc_constrained_4(
+                arg0,
+                tuple2[1],
+                tuple2[1],
+                arg2
+            );
         }
         if (arg1 is object[] { Length: 2 } tuple3 && tuple3[0] is "ValueRange" && tuple3[1] is object[] { Length: 2 } tuple4 && tuple4[0] is "MIN" && Guard(() =>
         {
             return Asn1Services.Call("erlang", "is_integer", new object[] { tuple4[1] });
         }))
         {
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp5 = ListOn(Empty, new object[] { });
             object temp6 = Binary("\u002B", tuple4[1], 1L);
             object temp7 = new object[] { "lt", arg0, temp6 };
             object temp8 = Pass_asn1ct_imm.Run_per_enc_unconstrained_2(arg0, arg2);
+
             return new object[] { temp5, temp7, temp8 };
         }
         if (arg1 is object[] { Length: 2 } tuple9 && tuple9[0] is "ValueRange" && tuple9[1] is object[] { Length: 2 } tuple10 && tuple10[1] is "MAX" && Guard(() =>
@@ -3484,30 +3866,43 @@ internal static partial class Pass_asn1ct_imm
             _ = temp11;
             object temp13 = new object[] { "ge", tuple12[1], 0L };
             object temp14 = Pass_asn1ct_imm.Run_per_enc_unsigned_2(tuple12[1], arg2);
+
             return new object[] { tuple12[0], temp13, temp14 };
         }
         if (arg1 is object[] { Length: 2 } tuple15 && tuple15[0] is "ValueRange" && tuple15[1] is object[] { Length: 2 } tuple16 && Guard(() =>
         {
             object temp17 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple16[0] });
+
             return (Truth(temp17) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_integer", new object[] { tuple16[1] });
             }) : "false");
         }))
         {
-            return Pass_asn1ct_imm.Run_per_enc_constrained_4(arg0, tuple16[0], tuple16[1], arg2);
+            return Pass_asn1ct_imm.Run_per_enc_constrained_4(
+                arg0,
+                tuple16[0],
+                tuple16[1],
+                arg2
+            );
         }
         throw NoClause("asn1ct_imm", "per_enc_integer_2", new object[] { arg0, arg1, arg2 });
     }
 
     // asn1ct_imm:per_enc_constrained/4
-    internal static object Run_per_enc_constrained_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_per_enc_constrained_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (Same(arg2, arg1))
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
             object temp3 = new object[] { "eq", arg0, arg1 };
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return new object[] { temp2, temp3, temp4 };
         }
         if (arg3 is "false")
@@ -3529,6 +3924,7 @@ internal static partial class Pass_asn1ct_imm
             object temp12 = new object[] { "put_bits", tuple6[1], temp9, temp11 };
             object temp13 = new Link(temp12, Empty);
             _ = temp13;
+
             return new object[] { tuple6[0], temp10, temp13 };
         }
         if (arg3 is "true")
@@ -3555,6 +3951,7 @@ internal static partial class Pass_asn1ct_imm
                 object temp22 = new object[] { "put_bits", tuple15[1], temp20, temp21 };
                 object temp23 = new Link(temp22, Empty);
                 _ = temp23;
+
                 return new object[] { tuple15[0], temp18, temp23 };
             }
             if (Guard(() =>
@@ -3568,6 +3965,7 @@ internal static partial class Pass_asn1ct_imm
                 object temp26 = new object[] { "put_bits", tuple15[1], temp24, temp25 };
                 object temp27 = new Link(temp26, Empty);
                 _ = temp27;
+
                 return new object[] { tuple15[0], temp18, temp27 };
             }
             if (Guard(() =>
@@ -3579,6 +3977,7 @@ internal static partial class Pass_asn1ct_imm
                 object temp29 = new object[] { "put_bits", tuple15[1], 16L, temp28 };
                 object temp30 = new Link(temp29, Empty);
                 _ = temp30;
+
                 return new object[] { tuple15[0], temp18, temp30 };
             }
             if (Guard(() =>
@@ -3593,6 +3992,7 @@ internal static partial class Pass_asn1ct_imm
                 object temp34 = Pass_asn1ct_imm.Run_per_num_bits_1(temp33);
                 _ = temp34;
                 object temp35 = Pass_asn1ct_imm.Run_per_enc_constrained_huge_2(temp34, tuple15[1]);
+
                 return new object[] { tuple15[0], temp18, temp35 };
             }
             throw Failure("if_clause");

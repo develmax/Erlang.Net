@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_bifs
 {
     // erl_bifs:is_pure/3
@@ -522,7 +523,8 @@ internal static partial class Pass_erl_bifs
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_bifs:is_safe/3
@@ -696,7 +698,8 @@ internal static partial class Pass_erl_bifs
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_bifs:is_exit_bif/3
@@ -718,7 +721,8 @@ internal static partial class Pass_erl_bifs
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
 }

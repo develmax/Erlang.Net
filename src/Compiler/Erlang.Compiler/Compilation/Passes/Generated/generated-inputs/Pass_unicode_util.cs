@@ -8,6 +8,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_unicode_util
 {
     // unicode_util:lookup/1
@@ -25,6 +26,7 @@ internal static partial class Pass_unicode_util
             }
             _ = temp2;
             object temp4 = Pass_unicode_util.Run_category_2(tuple3[3], arg0);
+
             return Table.Empty.Set("ccc", tuple3[0], false).Set("canon", tuple3[1], false).Set("compat", tuple3[2], false).Set("category", temp4, false);
         }
         throw NoClause("unicode_util", "lookup", new object[] { arg0 });
@@ -33,30 +35,31 @@ internal static partial class Pass_unicode_util
     // unicode_util:lowercase/1
     internal static object Run_lowercase_1(object arg0)
     {
-            object temp2 = Pass_unicode_util.Run_cp_1(arg0);
-            if (temp2 is Link cons4)
+        object temp2 = Pass_unicode_util.Run_cp_1(arg0);
+        if (temp2 is Link cons4)
+        {
+            object temp5 = Pass_unicode_util.Run_case_table_1(cons4.Head);
+            if (temp5 is object[] { Length: 2 } tuple7)
             {
-                object temp5 = Pass_unicode_util.Run_case_table_1(cons4.Head);
-                if (temp5 is object[] { Length: 2 } tuple7)
-                {
-                    return new Link(tuple7[1], cons4.Tail);
-                }
-                if (temp5 is object[] { Length: 4 } tuple8)
-                {
-                    return new Link(tuple8[1], cons4.Tail);
-                }
-                throw Failure("case_clause", temp5);
+                return new Link(tuple7[1], cons4.Tail);
             }
-            if (ReferenceEquals(temp2, Empty))
+            if (temp5 is object[] { Length: 4 } tuple8)
             {
-                return ListOn(Empty, new object[] {  });
+                return new Link(tuple8[1], cons4.Tail);
             }
-            if (temp2 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
-            {
-                object temp10 = new object[] { "badarg", tuple9[1] };
-                return Builtin("erlang", "error", new object[] { temp10 });
-            }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp5);
+        }
+        if (ReferenceEquals(temp2, Empty))
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        if (temp2 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
+        {
+            object temp10 = new object[] { "badarg", tuple9[1] };
+
+            return Builtin("erlang", "error", new object[] { temp10 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // unicode_util:category/2
@@ -66,14 +69,16 @@ internal static partial class Pass_unicode_util
         {
             return Pass_unicode_util.Run_lookup_category_1(arg1);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // unicode_util:pattern_whitespace/0
     internal static object Run_pattern_whitespace_0()
     {
-            object temp2 = ListOn(Empty, new object[] { 13L, 10L });
-            return ListOn(Empty, new object[] { temp2, 9L, 10L, 11L, 12L, 13L, 32L, 133L, 8206L, 8207L, 8232L, 8233L });
+        object temp2 = ListOn(Empty, new object[] { 13L, 10L });
+
+        return ListOn(Empty, new object[] { temp2, 9L, 10L, 11L, 12L, 13L, 32L, 133L, 8206L, 8207L, 8232L, 8233L });
     }
 
     // unicode_util:cp/1
@@ -87,39 +92,66 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
-        }))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
-        {
-            next0 = cons3.Head;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_2(cons4.Head, cons4.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        if (arg0 is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "utf8", null, 1, "big", false, out var field7) && ReadBits(bits5, ref offset6, "binary", null, 8, "big", false, out var field8) && offset6 == bits5.BitLength)
-        {
-            return new Link(field7, field8);
-        }
-        if (arg0 is BitString bits9 && StartBits(out var offset10) && offset10 == bits9.BitLength)
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        if (arg0 is BitString bits11 && StartBits(out var offset12) && ReadBits(bits11, ref offset12, "binary", null, 8, "big", false, out var field13) && offset12 == bits11.BitLength)
-        {
-            return new object[] { "error", field13 };
-        }
-        throw NoClause("unicode_util", "cp", new object[] { arg0 });
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
+            }))
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
+            {
+                next0 = cons3.Head;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_2(cons4.Head, cons4.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            if (arg0 is BitString bits5 && StartBits(out var offset6) && ReadBits(
+                bits5,
+                ref offset6,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field7
+            ) && ReadBits(
+                bits5,
+                ref offset6,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field8
+            ) && offset6 == bits5.BitLength)
+            {
+                return new Link(field7, field8);
+            }
+            if (arg0 is BitString bits9 && StartBits(out var offset10) && offset10 == bits9.BitLength)
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            if (arg0 is BitString bits11 && StartBits(out var offset12) && ReadBits(
+                bits11,
+                ref offset12,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field13
+            ) && offset12 == bits11.BitLength)
+            {
+                return new object[] { "error", field13 };
+            }
+            throw NoClause("unicode_util", "cp", new object[] { arg0 });
         }
     }
 
@@ -135,53 +167,83 @@ internal static partial class Pass_unicode_util
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_1_cont_1(arg1);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons4.Head, 0L, 1114111L });
-        }))
-        {
-            object temp5 = Pass_unicode_util.Run_cpl_cont_2(cons4.Tail, arg1);
-            return new Link(cons4.Head, temp5);
-        }
-        if (arg0 is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-        {
-            next0 = cons6.Head;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons7)
-        {
-            object temp8 = new Link(cons7.Tail, arg1);
-            next0 = cons7.Head;
-            next1 = temp8;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cp_1(arg1));
-        }
-        if (arg0 is BitString bits9 && StartBits(out var offset10) && ReadBits(bits9, ref offset10, "utf8", null, 1, "big", false, out var field11) && ReadBits(bits9, ref offset10, "binary", null, 8, "big", false, out var field12) && offset10 == bits9.BitLength)
-        {
-            return ListOn(arg1, new object[] { field11, field12 });
-        }
-        if (arg0 is BitString bits13 && StartBits(out var offset14) && offset14 == bits13.BitLength)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cp_1(arg1));
-        }
-        if (arg0 is BitString bits15 && StartBits(out var offset16) && ReadBits(bits15, ref offset16, "binary", null, 8, "big", false, out var field17) && offset16 == bits15.BitLength)
-        {
-            object temp18 = new Link(field17, arg1);
-            return new object[] { "error", temp18 };
-        }
-        throw NoClause("unicode_util", "cpl", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_1_cont_1(arg1);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons4.Head, 0L, 1114111L });
+            }))
+            {
+                object temp5 = Pass_unicode_util.Run_cpl_cont_2(cons4.Tail, arg1);
+
+                return new Link(cons4.Head, temp5);
+            }
+            if (arg0 is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+            {
+                next0 = cons6.Head;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons7)
+            {
+                object temp8 = new Link(cons7.Tail, arg1);
+                next0 = cons7.Head;
+                next1 = temp8;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cp_1(arg1));
+            }
+            if (arg0 is BitString bits9 && StartBits(out var offset10) && ReadBits(
+                bits9,
+                ref offset10,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field11
+            ) && ReadBits(
+                bits9,
+                ref offset10,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field12
+            ) && offset10 == bits9.BitLength)
+            {
+                return ListOn(arg1, new object[] { field11, field12 });
+            }
+            if (arg0 is BitString bits13 && StartBits(out var offset14) && offset14 == bits13.BitLength)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cp_1(arg1));
+            }
+            if (arg0 is BitString bits15 && StartBits(out var offset16) && ReadBits(
+                bits15,
+                ref offset16,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field17
+            ) && offset16 == bits15.BitLength)
+            {
+                object temp18 = new Link(field17, arg1);
+
+                return new object[] { "error", temp18 };
+            }
+            throw NoClause("unicode_util", "cpl", new object[] { arg0, arg1 });
         }
     }
 
@@ -197,31 +259,33 @@ internal static partial class Pass_unicode_util
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_cont2_2(cons2.Tail, arg1);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = cons4.Head;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = new Link(cons5.Tail, arg1);
-            next0 = cons5.Head;
-            next1 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont_1(arg1));
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_cont2_2(cons2.Tail, arg1);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = cons4.Head;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                object temp6 = new Link(cons5.Tail, arg1);
+                next0 = cons5.Head;
+                next1 = temp6;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont_1(arg1));
+            }
+
             return new Link(arg0, arg1);
         }
     }
@@ -238,31 +302,33 @@ internal static partial class Pass_unicode_util
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_cont3_2(cons2.Tail, arg1);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = cons4.Head;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = new Link(cons5.Tail, arg1);
-            next0 = cons5.Head;
-            next1 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont2_1(arg1));
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_cont3_2(cons2.Tail, arg1);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = cons4.Head;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                object temp6 = new Link(cons5.Tail, arg1);
+                next0 = cons5.Head;
+                next1 = temp6;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont2_1(arg1));
+            }
+
             return new Link(arg0, arg1);
         }
     }
@@ -279,37 +345,38 @@ internal static partial class Pass_unicode_util
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            return new Link(cons2.Head, arg1);
-        }
-        if (arg0 is Link cons3 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons3.Head });
-        }))
-        {
-            return ListOn(arg1, new object[] { cons3.Head, cons3.Tail });
-        }
-        if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = cons4.Head;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = new Link(cons5.Tail, arg1);
-            next0 = cons5.Head;
-            next1 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont3_1(arg1));
-        }
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                return new Link(cons2.Head, arg1);
+            }
+            if (arg0 is Link cons3 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons3.Head });
+            }))
+            {
+                return ListOn(arg1, new object[] { cons3.Head, cons3.Tail });
+            }
+            if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = cons4.Head;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                object temp6 = new Link(cons5.Tail, arg1);
+                next0 = cons5.Head;
+                next1 = temp6;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_1_cont3_1(arg1));
+            }
+
             return new Link(arg0, arg1);
         }
     }
@@ -325,23 +392,25 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_1_cont2_1(cons2.Tail);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = cons4.Head;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont_2(cons5.Head, cons5.Tail));
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_1_cont2_1(cons2.Tail);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = cons4.Head;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont_2(cons5.Head, cons5.Tail));
+            }
+
             return arg0;
         }
     }
@@ -357,23 +426,25 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_1_cont3_1(cons2.Tail);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-        {
-            next0 = cons4.Head;
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont2_2(cons5.Head, cons5.Tail));
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_1_cont3_1(cons2.Tail);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+            {
+                next0 = cons4.Head;
+                continue;
+            }
+            if (arg0 is Link cons5)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont2_2(cons5.Head, cons5.Tail));
+            }
+
             return arg0;
         }
     }
@@ -389,22 +460,23 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
-        {
-            next0 = cons3.Head;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont3_2(cons4.Head, cons4.Tail));
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
+            {
+                next0 = cons3.Head;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cpl_cont3_2(cons4.Head, cons4.Tail));
+            }
+
             return arg0;
         }
     }
@@ -420,26 +492,27 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
-        {
-            next0 = cons3.Head;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cp_no_binl_2(cons4.Head, cons4.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
+            {
+                next0 = cons3.Head;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cp_no_binl_2(cons4.Head, cons4.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+
             return "binary_found";
         }
     }
@@ -456,39 +529,42 @@ internal static partial class Pass_unicode_util
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Pass_unicode_util.Run_cpl_1_cont_1(arg1);
-            return new Link(cons2.Head, temp3);
-        }
-        if (arg0 is Link cons4 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons4.Head });
-        }))
-        {
-            object temp5 = Pass_unicode_util.Run_cpl_cont_2(cons4.Tail, arg1);
-            return new Link(cons4.Head, temp5);
-        }
-        if (arg0 is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
-        {
-            next0 = cons6.Head;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons7)
-        {
-            object temp8 = new Link(cons7.Tail, arg1);
-            next0 = cons7.Head;
-            next1 = temp8;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_unicode_util.Step_Run_cp_no_bin_1(arg1));
-        }
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Pass_unicode_util.Run_cpl_1_cont_1(arg1);
+
+                return new Link(cons2.Head, temp3);
+            }
+            if (arg0 is Link cons4 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons4.Head });
+            }))
+            {
+                object temp5 = Pass_unicode_util.Run_cpl_cont_2(cons4.Tail, arg1);
+
+                return new Link(cons4.Head, temp5);
+            }
+            if (arg0 is Link cons6 && ReferenceEquals(cons6.Tail, Empty))
+            {
+                next0 = cons6.Head;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons7)
+            {
+                object temp8 = new Link(cons7.Tail, arg1);
+                next0 = cons7.Head;
+                next1 = temp8;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_unicode_util.Step_Run_cp_no_bin_1(arg1));
+            }
+
             return "binary_found";
         }
     }
@@ -499,40 +575,42 @@ internal static partial class Pass_unicode_util
         while (true)
         {
             object arg0 = next0;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
-        }))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons3 && Same(cons3.Head, 13L))
-        {
-            object temp4 = Pass_unicode_util.Run_cp_1(cons3.Tail);
-            if (temp4 is Link cons6 && Same(cons6.Head, 10L))
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp7 = ListOn(Empty, new object[] { 13L, 10L });
-                return new Link(temp7, cons6.Tail);
-            }
                 return arg0;
-        }
-        if (arg0 is Link cons8 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons8.Head, 0L, 255L });
-        }))
-        {
-            object temp9 = cons8.Tail;
-            if (temp9 is Link cons11 && Guard(() =>
+            }
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
             {
-                return Builtin("erlang", "is_integer", new object[] { cons11.Head, 0L, 255L });
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head, 0L, 1114111L });
             }))
             {
                 return arg0;
             }
+            if (arg0 is Link cons3 && Same(cons3.Head, 13L))
+            {
+                object temp4 = Pass_unicode_util.Run_cp_1(cons3.Tail);
+                if (temp4 is Link cons6 && Same(cons6.Head, 10L))
+                {
+                    object temp7 = ListOn(Empty, new object[] { 13L, 10L });
+
+                    return new Link(temp7, cons6.Tail);
+                }
+
+                return arg0;
+            }
+            if (arg0 is Link cons8 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons8.Head, 0L, 255L });
+            }))
+            {
+                object temp9 = cons8.Tail;
+                if (temp9 is Link cons11 && Guard(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { cons11.Head, 0L, 255L });
+                }))
+                {
+                    return arg0;
+                }
                 object temp12 = Pass_unicode_util.Run_cp_no_bin_1(cons8.Tail);
                 if (temp12 is Link cons14 && Guard(() =>
                 {
@@ -545,56 +623,95 @@ internal static partial class Pass_unicode_util
                 {
                     return Pass_unicode_util.Run_gc_1_2(cons8.Tail, cons8.Head);
                 }
-                    return Pass_unicode_util.Run_gc_1_2(temp12, cons8.Head);
-        }
-        if (arg0 is BitString bits15 && StartBits(out var offset16) && offset16 == bits15.BitLength)
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        if (arg0 is BitString bits17 && StartBits(out var offset18) && ReadBits(bits17, ref offset18, "utf8", null, 1, "big", false, out var field19) && ReadBits(bits17, ref offset18, "binary", null, 8, "big", false, out var field20) && offset18 == bits17.BitLength)
-        {
-            if (Guard(() =>
+
+                return Pass_unicode_util.Run_gc_1_2(temp12, cons8.Head);
+            }
+            if (arg0 is BitString bits15 && StartBits(out var offset16) && offset16 == bits15.BitLength)
             {
-                object temp22 = Binary("\u003C", field19, 256L);
-                return (Truth(temp22) ? Evaluate(() =>
-                {
-                    return Binary("=/=", field19, 13L);
-                }) : "false");
-            }))
+                return ListOn(Empty, new object[] { });
+            }
+            if (arg0 is BitString bits17 && StartBits(out var offset18) && ReadBits(
+                bits17,
+                ref offset18,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field19
+            ) && ReadBits(
+                bits17,
+                ref offset18,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field20
+            ) && offset18 == bits17.BitLength)
             {
-                object temp23 = field20;
-                if (temp23 is BitString bits25 && StartBits(out var offset26) && ReadBits(bits25, ref offset26, "utf8", null, 1, "big", false, out var field27) && ReadBits(bits25, ref offset26, "binary", null, 8, "big", false, out var field28) && offset26 == bits25.BitLength && Guard(() =>
+                if (Guard(() =>
                 {
-                    return Binary("\u003C", field27, 256L);
+                    object temp22 = Binary("\u003C", field19, 256L);
+
+                    return (Truth(temp22) ? Evaluate(() =>
+                    {
+                        return Binary("=/=", field19, 13L);
+                    }) : "false");
                 }))
                 {
-                    return new Link(field19, field20);
-                }
+                    object temp23 = field20;
+                    if (temp23 is BitString bits25 && StartBits(out var offset26) && ReadBits(
+                        bits25,
+                        ref offset26,
+                        "utf8",
+                        null,
+                        1,
+                        "big",
+                        false,
+                        out var field27
+                    ) && ReadBits(
+                        bits25,
+                        ref offset26,
+                        "binary",
+                        null,
+                        8,
+                        "big",
+                        false,
+                        out var field28
+                    ) && offset26 == bits25.BitLength && Guard(() =>
+                    {
+                        return Binary("\u003C", field27, 256L);
+                    }))
+                    {
+                        return new Link(field19, field20);
+                    }
+
                     return Pass_unicode_util.Run_gc_1_2(field20, field19);
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    return Pass_unicode_util.Run_gc_1_2(field20, field19);
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (arg0 is Link cons29 && Guard(() =>
             {
-                return "true";
+                return Builtin("erlang", "is_integer", new object[] { cons29.Head, 0L, 1114111L });
             }))
             {
-                return Pass_unicode_util.Run_gc_1_2(field20, field19);
+                return Pass_unicode_util.Run_gc_1_2(cons29.Tail, cons29.Head);
             }
-            throw Failure("if_clause");
-        }
-        if (arg0 is Link cons29 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons29.Head, 0L, 1114111L });
-        }))
-        {
-            return Pass_unicode_util.Run_gc_1_2(cons29.Tail, cons29.Head);
-        }
             object temp30 = Pass_unicode_util.Run_cp_1(arg0);
             if (temp30 is object[] { Length: 2 } tuple32 && tuple32[0] is "error")
             {
                 return temp30;
             }
-                next0 = temp30;
-                continue;
+            next0 = temp30;
+            continue;
         }
     }
 
@@ -607,9 +724,11 @@ internal static partial class Pass_unicode_util
             if (temp2 is Link cons4 && Same(cons4.Head, 10L))
             {
                 object temp5 = ListOn(Empty, new object[] { 13L, 10L });
+
                 return new Link(temp5, cons4.Tail);
             }
-                return new Link(13L, arg0);
+
+            return new Link(13L, arg0);
         }
         if (Same(arg1, 0L))
         {
@@ -874,11 +993,13 @@ internal static partial class Pass_unicode_util
         if (Same(arg1, 169L))
         {
             object temp6 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_ext_pict_2(arg0, temp6);
         }
         if (Same(arg1, 174L))
         {
             object temp7 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_ext_pict_2(arg0, temp7);
         }
         if (Guard(() =>
@@ -894,8 +1015,9 @@ internal static partial class Pass_unicode_util
             {
                 return new Link(arg1, arg0);
             }
-                object temp11 = Pass_unicode_util.Run_cp_1(arg0);
-                return Pass_unicode_util.Run_gc_extend_3(temp11, arg0, arg1);
+            object temp11 = Pass_unicode_util.Run_cp_1(arg0);
+
+            return Pass_unicode_util.Run_gc_extend_3(temp11, arg0, arg1);
         }
         if (Guard(() =>
         {
@@ -903,6 +1025,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp12 = new object[] { "badarg", arg1 };
+
             return Builtin("erlang", "error", new object[] { temp12 });
         }
         if (Same(arg1, 1564L))
@@ -1072,6 +1195,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp13 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_L_2(arg0, temp13);
         }
         if (Guard(() =>
@@ -1080,11 +1204,13 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp14 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_L_2(arg0, temp14);
         }
         if (Same(arg1, 93539L))
         {
             object temp15 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_V_2(arg0, temp15);
         }
         if (Guard(() =>
@@ -1093,6 +1219,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp16 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_V_2(arg0, temp16);
         }
         if (Guard(() =>
@@ -1101,6 +1228,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp17 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_V_2(arg0, temp17);
         }
         if (Guard(() =>
@@ -1109,6 +1237,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp18 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_V_2(arg0, temp18);
         }
         if (Guard(() =>
@@ -1117,6 +1246,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp19 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_T_2(arg0, temp19);
         }
         if (Guard(() =>
@@ -1125,6 +1255,7 @@ internal static partial class Pass_unicode_util
         }))
         {
             object temp20 = new Link(arg1, Empty);
+
             return Pass_unicode_util.Run_gc_h_T_2(arg0, temp20);
         }
         if (Guard(() =>
@@ -1134,7 +1265,8 @@ internal static partial class Pass_unicode_util
         {
             object temp21 = new Link(arg1, arg0);
             _ = temp21;
-            object temp22 = ListOn(Empty, new object[] {  });
+            object temp22 = ListOn(Empty, new object[] { });
+
             return Pass_unicode_util.Run_gc_h_lv_lvt_3(temp21, temp21, temp22);
         }
         if (Guard(() =>
@@ -1144,71 +1276,81 @@ internal static partial class Pass_unicode_util
         {
             return Pass_unicode_util.Run_gc_regional_2(arg0, arg1);
         }
-            object temp23 = Pass_unicode_util.Run_is_ext_pict_1(arg1);
-            if (temp23 is "true")
+        object temp23 = Pass_unicode_util.Run_is_ext_pict_1(arg1);
+        if (temp23 is "true")
+        {
+            object temp25 = new Link(arg1, Empty);
+
+            return Pass_unicode_util.Run_gc_ext_pict_2(arg0, temp25);
+        }
+        if (temp23 is "false")
+        {
+            object temp26 = Pass_unicode_util.Run_is_indic_consonant_1(arg1);
+            if (temp26 is "true")
             {
-                object temp25 = new Link(arg1, Empty);
-                return Pass_unicode_util.Run_gc_ext_pict_2(arg0, temp25);
+                object temp28 = Pass_unicode_util.Run_cp_1(arg0);
+                object temp29 = new Link(arg1, Empty);
+
+                return Pass_unicode_util.Run_gc_indic_4(
+                    temp28,
+                    arg0,
+                    "false",
+                    temp29
+                );
             }
-            if (temp23 is "false")
+            if (temp26 is "false")
             {
-                object temp26 = Pass_unicode_util.Run_is_indic_consonant_1(arg1);
-                if (temp26 is "true")
-                {
-                    object temp28 = Pass_unicode_util.Run_cp_1(arg0);
-                    object temp29 = new Link(arg1, Empty);
-                    return Pass_unicode_util.Run_gc_indic_4(temp28, arg0, "false", temp29);
-                }
-                if (temp26 is "false")
-                {
-                    object temp30 = Pass_unicode_util.Run_cp_1(arg0);
-                    return Pass_unicode_util.Run_gc_extend_3(temp30, arg0, arg1);
-                }
-                throw Failure("case_clause", temp26);
+                object temp30 = Pass_unicode_util.Run_cp_1(arg0);
+
+                return Pass_unicode_util.Run_gc_extend_3(temp30, arg0, arg1);
             }
-            throw Failure("case_clause", temp23);
+            throw Failure("case_clause", temp26);
+        }
+        throw Failure("case_clause", temp23);
     }
 
     // unicode_util:gc_prepend/2
     internal static object Run_gc_prepend_2(object arg0, object arg1)
     {
-            object temp2 = Pass_unicode_util.Run_cp_1(arg0);
-            if (temp2 is Link cons4)
+        object temp2 = Pass_unicode_util.Run_cp_1(arg0);
+        if (temp2 is Link cons4)
+        {
+            object temp5 = Pass_unicode_util.Run_is_control_1(cons4.Head);
+            if (temp5 is "true")
             {
-                object temp5 = Pass_unicode_util.Run_is_control_1(cons4.Head);
-                if (temp5 is "true")
+                return new Link(arg1, arg0);
+            }
+            if (temp5 is "false")
+            {
+                object temp7 = Pass_unicode_util.Run_gc_1_2(cons4.Tail, cons4.Head);
+                if (temp7 is Link cons9 && Guard(() =>
                 {
-                    return new Link(arg1, arg0);
-                }
-                if (temp5 is "false")
+                    return Builtin("erlang", "is_integer", new object[] { cons9.Head });
+                }))
                 {
-                    object temp7 = Pass_unicode_util.Run_gc_1_2(cons4.Tail, cons4.Head);
-                    if (temp7 is Link cons9 && Guard(() =>
-                    {
-                        return Builtin("erlang", "is_integer", new object[] { cons9.Head });
-                    }))
-                    {
-                        object temp10 = ListOn(Empty, new object[] { arg1, cons9.Head });
-                        return new Link(temp10, cons9.Tail);
-                    }
-                    if (temp7 is Link cons11)
-                    {
-                        object temp12 = new Link(arg1, cons11.Head);
-                        return new Link(temp12, cons11.Tail);
-                    }
-                    throw Failure("case_clause", temp7);
+                    object temp10 = ListOn(Empty, new object[] { arg1, cons9.Head });
+
+                    return new Link(temp10, cons9.Tail);
                 }
-                throw Failure("case_clause", temp5);
+                if (temp7 is Link cons11)
+                {
+                    object temp12 = new Link(arg1, cons11.Head);
+
+                    return new Link(temp12, cons11.Tail);
+                }
+                throw Failure("case_clause", temp7);
             }
-            if (ReferenceEquals(temp2, Empty))
-            {
-                return new Link(arg1, Empty);
-            }
-            if (temp2 is object[] { Length: 2 } tuple13 && tuple13[0] is "error")
-            {
-                return new Link(arg1, tuple13[1]);
-            }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp5);
+        }
+        if (ReferenceEquals(temp2, Empty))
+        {
+            return new Link(arg1, Empty);
+        }
+        if (temp2 is object[] { Length: 2 } tuple13 && tuple13[0] is "error")
+        {
+            return new Link(arg1, tuple13[1]);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // unicode_util:is_control/1
@@ -1319,7 +1461,8 @@ internal static partial class Pass_unicode_util
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // unicode_util:gc_extend/3
@@ -1332,9 +1475,10 @@ internal static partial class Pass_unicode_util
             {
                 return new Link(arg2, arg1);
             }
-                object temp5 = Pass_unicode_util.Run_cp_1(cons2.Tail);
-                object temp6 = ListOn(Empty, new object[] { cons2.Head, arg2 });
-                return Pass_unicode_util.Run_gc_extend2_3(temp5, cons2.Tail, temp6);
+            object temp5 = Pass_unicode_util.Run_cp_1(cons2.Tail);
+            object temp6 = ListOn(Empty, new object[] { cons2.Head, arg2 });
+
+            return Pass_unicode_util.Run_gc_extend2_3(temp5, cons2.Tail, temp6);
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -1355,34 +1499,37 @@ internal static partial class Pass_unicode_util
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_unicode_util.Run_is_extend_1(cons2.Head);
-            if (temp3 is "false")
+            if (arg0 is Link cons2)
             {
-                object temp5 = Builtin("lists", "reverse", new object[] { arg2 });
-                return new Link(temp5, arg1);
-            }
+                object temp3 = Pass_unicode_util.Run_is_extend_1(cons2.Head);
+                if (temp3 is "false")
+                {
+                    object temp5 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                    return new Link(temp5, arg1);
+                }
                 object temp6 = Pass_unicode_util.Run_cp_1(cons2.Tail);
                 object temp7 = new Link(cons2.Head, arg2);
                 next0 = temp6;
                 next1 = cons2.Tail;
                 next2 = temp7;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp8 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new Link(temp8, arg1);
-        }
-        if (arg0 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
-        {
-            object temp10 = Builtin("lists", "reverse", new object[] { arg2 });
-            object temp11 = new Link(temp10, Empty);
-            object temp12 = new Link(tuple9[1], Empty);
-            return Binary("\u002B\u002B", temp11, temp12);
-        }
-        throw NoClause("unicode_util", "gc_extend2", new object[] { arg0, arg1, arg2 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp8 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new Link(temp8, arg1);
+            }
+            if (arg0 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
+            {
+                object temp10 = Builtin("lists", "reverse", new object[] { arg2 });
+                object temp11 = new Link(temp10, Empty);
+                object temp12 = new Link(tuple9[1], Empty);
+
+                return Binary("\u002B\u002B", temp11, temp12);
+            }
+            throw NoClause("unicode_util", "gc_extend2", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -3543,7 +3690,8 @@ internal static partial class Pass_unicode_util
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // unicode_util:is_spacing_mark/1
@@ -3779,14 +3927,15 @@ internal static partial class Pass_unicode_util
         {
             return "false";
         }
-            object temp2 = Pass_unicode_util.Run_lookup_1(arg0);
-            if (!(temp2 is Table map3 && map3.Find("category", out var entry4)))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = new object[] { "mark", "spacing_combining" };
-            return Binary("=:=", entry4, temp5);
+        object temp2 = Pass_unicode_util.Run_lookup_1(arg0);
+        if (!(temp2 is Table map3 && map3.Find("category", out var entry4)))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = new object[] { "mark", "spacing_combining" };
+
+        return Binary("=:=", entry4, temp5);
     }
 
     // unicode_util:gc_ext_pict/2
@@ -3797,8 +3946,9 @@ internal static partial class Pass_unicode_util
 
     internal static object Step_Run_gc_ext_pict_2(object arg0, object arg1)
     {
-            object temp2 = Pass_unicode_util.Run_cp_1(arg0);
-            return Transfer(() => Pass_unicode_util.Step_Run_gc_ext_pict_3(temp2, arg0, arg1));
+        object temp2 = Pass_unicode_util.Run_cp_1(arg0);
+
+        return Transfer(() => Pass_unicode_util.Step_Run_gc_ext_pict_3(temp2, arg0, arg1));
     }
 
     // unicode_util:gc_ext_pict/3
@@ -3816,6 +3966,7 @@ internal static partial class Pass_unicode_util
             {
                 object temp5 = Pass_unicode_util.Run_cp_1(cons2.Tail);
                 object temp6 = new Link(cons2.Head, arg2);
+
                 return Transfer(() => Pass_unicode_util.Step_Run_gc_ext_pict_zwj_3(temp5, cons2.Tail, temp6));
             }
             if (temp3 is "true")
@@ -3825,11 +3976,13 @@ internal static partial class Pass_unicode_util
                 {
                     object temp9 = Pass_unicode_util.Run_cp_1(cons2.Tail);
                     object temp10 = new Link(cons2.Head, arg2);
+
                     return Pass_unicode_util.Run_gc_extend2_3(temp9, cons2.Tail, temp10);
                 }
                 if (temp7 is "false")
                 {
                     object temp11 = new Link(cons2.Head, arg2);
+
                     return Transfer(() => Pass_unicode_util.Step_Run_gc_ext_pict_2(cons2.Tail, temp11));
                 }
                 throw Failure("case_clause", temp7);
@@ -3865,6 +4018,7 @@ internal static partial class Pass_unicode_util
             if (temp3 is "true")
             {
                 object temp5 = new Link(cons2.Head, arg2);
+
                 return Transfer(() => Pass_unicode_util.Step_Run_gc_ext_pict_2(cons2.Tail, temp5));
             }
             if (temp3 is "false")
@@ -3874,9 +4028,10 @@ internal static partial class Pass_unicode_util
                 {
                     return Pass_unicode_util.Run_add_acc_2(arg2, arg1);
                 }
-                    object temp8 = Pass_unicode_util.Run_cp_1(cons2.Tail);
-                    object temp9 = new Link(cons2.Head, arg2);
-                    return Pass_unicode_util.Run_gc_extend2_3(temp8, cons2.Tail, temp9);
+                object temp8 = Pass_unicode_util.Run_cp_1(cons2.Tail);
+                object temp9 = new Link(cons2.Head, arg2);
+
+                return Pass_unicode_util.Run_gc_extend2_3(temp8, cons2.Tail, temp9);
             }
             throw Failure("case_clause", temp3);
         }
@@ -4820,23 +4975,26 @@ internal static partial class Pass_unicode_util
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // unicode_util:gc_regional/2
     internal static object Run_gc_regional_2(object arg0, object arg1)
     {
-            object temp2 = Pass_unicode_util.Run_cp_1(arg0);
-            if (temp2 is Link cons4 && Guard(() =>
-            {
-                return Builtin("erlang", "is_integer", new object[] { cons4.Head, 127462L, 127487L });
-            }))
-            {
-                object temp5 = Pass_unicode_util.Run_cp_1(cons4.Tail);
-                object temp6 = ListOn(Empty, new object[] { cons4.Head, arg1 });
-                return Pass_unicode_util.Run_gc_extend2_3(temp5, cons4.Tail, temp6);
-            }
-                return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, arg1);
+        object temp2 = Pass_unicode_util.Run_cp_1(arg0);
+        if (temp2 is Link cons4 && Guard(() =>
+        {
+            return Builtin("erlang", "is_integer", new object[] { cons4.Head, 127462L, 127487L });
+        }))
+        {
+            object temp5 = Pass_unicode_util.Run_cp_1(cons4.Tail);
+            object temp6 = ListOn(Empty, new object[] { cons4.Head, arg1 });
+
+            return Pass_unicode_util.Run_gc_extend2_3(temp5, cons4.Tail, temp6);
+        }
+
+        return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, arg1);
     }
 
     // unicode_util:gc_h_L/2
@@ -4870,6 +5028,7 @@ internal static partial class Pass_unicode_util
             if (temp2 is Link cons8 && Same(cons8.Head, 93539L))
             {
                 object temp9 = new Link(cons8.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_V_2(cons8.Tail, temp9);
             }
             if (temp2 is Link cons10 && Guard(() =>
@@ -4878,6 +5037,7 @@ internal static partial class Pass_unicode_util
             }))
             {
                 object temp11 = new Link(cons10.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_V_2(cons10.Tail, temp11);
             }
             if (temp2 is Link cons12 && Guard(() =>
@@ -4886,6 +5046,7 @@ internal static partial class Pass_unicode_util
             }))
             {
                 object temp13 = new Link(cons12.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_V_2(cons12.Tail, temp13);
             }
             if (temp2 is Link cons14 && Guard(() =>
@@ -4894,9 +5055,11 @@ internal static partial class Pass_unicode_util
             }))
             {
                 object temp15 = new Link(cons14.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_V_2(cons14.Tail, temp15);
             }
-                return Pass_unicode_util.Run_gc_h_lv_lvt_3(temp2, arg0, arg1);
+
+            return Pass_unicode_util.Run_gc_h_lv_lvt_3(temp2, arg0, arg1);
         }
     }
 
@@ -4951,6 +5114,7 @@ internal static partial class Pass_unicode_util
             }))
             {
                 object temp13 = new Link(cons12.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_T_2(cons12.Tail, temp13);
             }
             if (temp2 is Link cons14 && Guard(() =>
@@ -4959,14 +5123,16 @@ internal static partial class Pass_unicode_util
             }))
             {
                 object temp15 = new Link(cons14.Head, arg1);
+
                 return Pass_unicode_util.Run_gc_h_T_2(cons14.Tail, temp15);
             }
-                object temp16 = arg1;
-                if (temp16 is Link cons18 && ReferenceEquals(cons18.Tail, Empty))
-                {
-                    return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, cons18.Head);
-                }
-                    return Pass_unicode_util.Run_gc_extend2_3(temp2, arg0, arg1);
+            object temp16 = arg1;
+            if (temp16 is Link cons18 && ReferenceEquals(cons18.Tail, Empty))
+            {
+                return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, cons18.Head);
+            }
+
+            return Pass_unicode_util.Run_gc_extend2_3(temp2, arg0, arg1);
         }
     }
 
@@ -4998,12 +5164,13 @@ internal static partial class Pass_unicode_util
                 next1 = temp7;
                 continue;
             }
-                object temp8 = arg1;
-                if (temp8 is Link cons10 && ReferenceEquals(cons10.Tail, Empty))
-                {
-                    return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, cons10.Head);
-                }
-                    return Pass_unicode_util.Run_gc_extend2_3(temp2, arg0, arg1);
+            object temp8 = arg1;
+            if (temp8 is Link cons10 && ReferenceEquals(cons10.Tail, Empty))
+            {
+                return Pass_unicode_util.Run_gc_extend_3(temp2, arg0, cons10.Head);
+            }
+
+            return Pass_unicode_util.Run_gc_extend2_3(temp2, arg0, arg1);
         }
     }
 

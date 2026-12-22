@@ -25,7 +25,7 @@ internal static class BeamTrimBeforeCompleteReleaseChecks
         await BeamPassProbe.Verify(
             "beam_trim_before_complete_release",
             source,
-            "eb55c911cc5c8469acc2e1f9cae272bd6bdd7c6b0c3b42825c6a56d0b80845cc"
+            "e1ccf6b06b24c351c2a67b1da70c2c9d5762d54464d06d8bf3c0457a828202f5"
         );
     }
 }

@@ -2612,7 +2612,7 @@
       "Function": "map_size",
       "Arity": 1,
       "Status": "Verified compatible",
-      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.1.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
+      "Scope": "Complete supported valid Erlang term contract audited against pinned OTP-29.2.1: map/nonmap branches, exact key relation, returned binding identity, badmap/badkey and full ordinary/direct/guard/error stack metadata. Includes source-defined interior-node map_size rejection with the whole bound-role protocol. Undefined native lookup on an interior HAMT node is outside the original lookup precondition; valid raw cursors over complete maps remain supported. Not a claim of identical physical representation, timing or whole-module compatibility.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -29126,7 +29126,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReNames.cs",
-      "Sha256": "139CC470062326E25E64BF52E4B7A261B73DF4F37721F678B133F9ECA99E9B01"
+      "Sha256": "971046871937709556690CD32624A0BD572D2C3CFC8A03608D2E92F5BA74B515"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReNative.cs",
@@ -29174,7 +29174,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReSerializedLayout.cs",
-      "Sha256": "FAD16308D70162B5BAC442645F99598F06C5673B51649D368F95AC530889CCF9"
+      "Sha256": "1950F897A11DAF16ED30AD211CD4D2B9F895AFBA370E9F92CD73D021D13AA76D"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReSetLoops411.cs",
@@ -29946,7 +29946,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
-      "Sha256": "6C92E1F8659DA3E165D74753C22560F097E753A95556BAB9EF85962085C07709"
+      "Sha256": "4D6D3D83F9EF9F59C8806A8B188F3D68D2670052ECB52649E0E0B696CFADA184"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridgeNames.cs",

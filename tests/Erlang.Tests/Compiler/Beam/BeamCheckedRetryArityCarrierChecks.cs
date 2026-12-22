@@ -27,7 +27,7 @@ internal static class BeamCheckedRetryArityCarrierChecks
         await BeamPassProbe.Verify(
             "beam_checked_retry_arity_carrier",
             source,
-            "ac7bc0944de8e28b6c63f6a26eecb67c8518ff52e14c618d46e69518b3b60b79"
+            "9356f761f21f7354cb2ee008bc272f545408f0ab04549a33cb393c3080b99923"
         );
     }
 }

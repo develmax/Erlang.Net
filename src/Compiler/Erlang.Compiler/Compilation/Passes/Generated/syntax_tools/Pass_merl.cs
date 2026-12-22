@@ -36,6 +36,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_merl
 {
     // merl:compile/1
@@ -46,8 +47,9 @@ internal static partial class Pass_merl
 
     internal static object Step_Run_compile_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Transfer(() => Pass_merl.Step_Run_compile_2(arg0, temp2));
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Transfer(() => Pass_merl.Step_Run_compile_2(arg0, temp2));
     }
 
     // merl:compile/2
@@ -62,67 +64,72 @@ internal static partial class Pass_merl
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Guard(() =>
-        {
-            return Unary("not", Builtin("erlang", "is_list", new object[] { arg0 }));
-        }))
-        {
-            object temp2 = Pass_merl.Run_type_1(arg0);
-            if (temp2 is "form_list")
+            if (Guard(() =>
             {
-                object temp4 = Pass_erl_syntax.Run_form_list_elements_1(arg0);
-                return Transfer(() => Pass_merl.Step_Run_compile_1(temp4));
-            }
+                return Unary("not", Builtin("erlang", "is_list", new object[] { arg0 }));
+            }))
+            {
+                object temp2 = Pass_merl.Run_type_1(arg0);
+                if (temp2 is "form_list")
+                {
+                    object temp4 = Pass_erl_syntax.Run_form_list_elements_1(arg0);
+
+                    return Transfer(() => Pass_merl.Step_Run_compile_1(temp4));
+                }
                 object temp5 = new Link(arg0, Empty);
                 next0 = temp5;
                 next1 = arg1;
                 continue;
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg1 });
-        }))
-        {
-            object temp6 = Pass_erl_syntax.Run_revert_forms_1(arg0);
-            _ = temp6;
-            object temp7 = ListOn(arg1, new object[] { "verbose", "report_errors", "report_warnings", "binary" });
-            _ = temp7;
-            return Pass_compile.Run_noenv_forms_2(temp6, temp7);
-        }
-        throw NoClause("merl", "compile", new object[] { arg0, arg1 });
+            }
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { arg1 });
+            }))
+            {
+                object temp6 = Pass_erl_syntax.Run_revert_forms_1(arg0);
+                _ = temp6;
+                object temp7 = ListOn(arg1, new object[] { "verbose", "report_errors", "report_warnings", "binary" });
+                _ = temp7;
+
+                return Pass_compile.Run_noenv_forms_2(temp6, temp7);
+            }
+            throw NoClause("merl", "compile", new object[] { arg0, arg1 });
         }
     }
 
     // merl:compile_and_load/1
     internal static object Run_compile_and_load_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_merl.Run_compile_and_load_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_merl.Run_compile_and_load_2(arg0, temp2);
     }
 
     // merl:compile_and_load/2
     internal static object Run_compile_and_load_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_compile_2(arg0, arg1);
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ok")
-            {
-                object temp5 = Builtin("code", "load_binary", new object[] { tuple4[1], Empty, tuple4[2] });
-                _ = temp5;
-                return new object[] { "ok", tuple4[2] };
-            }
-                return temp2;
+        object temp2 = Pass_merl.Run_compile_2(arg0, arg1);
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "ok")
+        {
+            object temp5 = Builtin("code", "load_binary", new object[] { tuple4[1], Empty, tuple4[2] });
+            _ = temp5;
+
+            return new object[] { "ok", tuple4[2] };
+        }
+
+        return temp2;
     }
 
     // merl:var/1
     internal static object Run_var_1(object arg0)
     {
-            return Pass_erl_syntax.Run_variable_1(arg0);
+        return Pass_erl_syntax.Run_variable_1(arg0);
     }
 
     // merl:term/1
     internal static object Run_term_1(object arg0)
     {
-            return Pass_erl_syntax.Run_abstract_1(arg0);
+        return Pass_erl_syntax.Run_abstract_1(arg0);
     }
 
     // merl:print/1
@@ -133,13 +140,20 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(1, args2 => Pass_merl.Run_print_1(args2[0]), "merl", "print");
+            object temp3 = new Closure(
+                1,
+                args2 => Pass_merl.Run_print_1(args2[0]),
+                "merl",
+                "print"
+            );
+
             return Builtin("lists", "foreach", new object[] { temp3, arg0 });
         }
-            object temp4 = Pass_merl.Run_tree_1(arg0);
-            object temp5 = Builtin("erl_prettypr", "format", new object[] { temp4 });
-            _ = Builtin("io", "put_chars", new object[] { temp5 });
-            return Builtin("io", "nl", new object[] {  });
+        object temp4 = Pass_merl.Run_tree_1(arg0);
+        object temp5 = Builtin("erl_prettypr", "format", new object[] { temp4 });
+        _ = Builtin("io", "put_chars", new object[] { temp5 });
+
+        return Builtin("io", "nl", new object[] { });
     }
 
     // merl:show/1
@@ -150,41 +164,53 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(1, args2 => Pass_merl.Run_show_1(args2[0]), "merl", "show");
+            object temp3 = new Closure(
+                1,
+                args2 => Pass_merl.Run_show_1(args2[0]),
+                "merl",
+                "show"
+            );
+
             return Builtin("lists", "foreach", new object[] { temp3, arg0 });
         }
-            object temp4 = Pass_merl.Run_tree_1(arg0);
-            object temp5 = Pass_merl.Run_pp_2(temp4, 0L);
-            _ = Builtin("io", "put_chars", new object[] { temp5 });
-            return Builtin("io", "nl", new object[] {  });
+        object temp4 = Pass_merl.Run_tree_1(arg0);
+        object temp5 = Pass_merl.Run_pp_2(temp4, 0L);
+        _ = Builtin("io", "put_chars", new object[] { temp5 });
+
+        return Builtin("io", "nl", new object[] { });
     }
 
     // merl:pp/2
     internal static object Run_pp_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("lists", "duplicate", new object[] { arg1, 32L });
-            object temp3 = Pass_merl.Run_type_1(arg0);
-            object temp4 = Builtin("erlang", "atom_to_list", new object[] { temp3 });
-            object temp5 = Builtin("erl_syntax_lib", "limit", new object[] { arg0, 3L });
-            object temp6 = Builtin("erl_prettypr", "format", new object[] { temp5 });
-            object temp7 = ListOn(Empty, new object[] { temp4, Text(": "), temp6 });
-            object temp8 = Builtin("lists", "flatten", new object[] { temp7 });
-            object temp9 = Binary("-", 79L, arg1);
-            object temp10 = Pass_merl.Run_limit_2(temp8, temp9);
-            object temp16 = new Closure(1, args11 =>
-            {
-                object result13;
-                object merged_X_15;
-                    object temp14 = ListOn(Empty, new object[] {  });
-                    result13 = Binary("=/=", args11[0], temp14);
-                merged_X_15 = args11[0];
-                return result13;
-            });
-            object temp17 = Pass_merl.Run_subtrees_1(arg0);
-            object temp18 = Builtin("lists", "filter", new object[] { temp16, temp17 });
-            object temp19 = Binary("\u002B", arg1, 2L);
-            object temp20 = Pass_merl.Run_pp_1_2(temp18, temp19);
-            return ListOn(Empty, new object[] { temp2, temp10, 10L, temp20 });
+        object temp2 = Builtin("lists", "duplicate", new object[] { arg1, 32L });
+        object temp3 = Pass_merl.Run_type_1(arg0);
+        object temp4 = Builtin("erlang", "atom_to_list", new object[] { temp3 });
+        object temp5 = Builtin("erl_syntax_lib", "limit", new object[] { arg0, 3L });
+        object temp6 = Builtin("erl_prettypr", "format", new object[] { temp5 });
+        object temp7 = ListOn(Empty, new object[] { temp4, Text(": "), temp6 });
+        object temp8 = Builtin("lists", "flatten", new object[] { temp7 });
+        object temp9 = Binary("-", 79L, arg1);
+        object temp10 = Pass_merl.Run_limit_2(temp8, temp9);
+        object temp16 = new Closure(
+            1,
+            args11 =>
+        {
+            object result13;
+            object merged_X_15;
+            object temp14 = ListOn(Empty, new object[] { });
+            result13 = Binary("=/=", args11[0], temp14);
+            merged_X_15 = args11[0];
+
+            return result13;
+        }
+        );
+        object temp17 = Pass_merl.Run_subtrees_1(arg0);
+        object temp18 = Builtin("lists", "filter", new object[] { temp16, temp17 });
+        object temp19 = Binary("\u002B", arg1, 2L);
+        object temp20 = Pass_merl.Run_pp_1_2(temp18, temp19);
+
+        return ListOn(Empty, new object[] { temp2, temp10, 10L, temp20 });
     }
 
     // merl:pp_1/2
@@ -203,11 +229,12 @@ internal static partial class Pass_merl
         {
             object temp4 = Pass_merl.Run_pp_2_2(cons3.Head, arg1);
             object temp5 = Builtin("lists", "duplicate", new object[] { arg1, 32L });
+
             return TransferCons(temp4, () => TransferCons(temp5, () => TransferCons(Text("\u002B\n"), () => Pass_merl.Step_Run_pp_1_2(cons3.Tail, arg1))));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("merl", "pp_1", new object[] { arg0, arg1 });
     }
@@ -215,13 +242,14 @@ internal static partial class Pass_merl
     // merl:pp_2/2
     internal static object Run_pp_2_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add(Pass_merl.Run_pp_2(item4, arg1));
-            }
-            return From(items2);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add(Pass_merl.Run_pp_2(item4, arg1));
+        }
+
+        return From(items2);
     }
 
     // merl:limit/2
@@ -236,104 +264,107 @@ internal static partial class Pass_merl
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L))
-        {
-            object temp3 = new Link(32L, cons2.Tail);
-            next0 = temp3;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons4 && Same(cons4.Head, 13L))
-        {
-            object temp5 = new Link(32L, cons4.Tail);
-            next0 = temp5;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons6 && Same(cons6.Head, 11L))
-        {
-            object temp7 = new Link(32L, cons6.Tail);
-            next0 = temp7;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons8 && Same(cons8.Head, 9L))
-        {
-            object temp9 = new Link(32L, cons8.Tail);
-            next0 = temp9;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons10 && Same(cons10.Head, 32L) && cons10.Tail is Link cons11 && Same(cons11.Head, 32L))
-        {
-            object temp12 = new Link(32L, cons11.Tail);
-            next0 = temp12;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons13 && Guard(() =>
-        {
-            return Binary("\u003C", cons13.Head, 32L);
-        }))
-        {
-            next0 = cons13.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons14 && Guard(() =>
-        {
-            return Binary("\u003E", arg1, 3L);
-        }))
-        {
-            object temp15 = cons14.Head;
-            object temp16 = Binary("-", arg1, 1L);
-            return TransferCons(temp15, () => Pass_merl.Step_Run_limit_2(cons14.Tail, temp16));
-        }
-        if (arg0 is Link cons17 && cons17.Tail is Link cons18 && cons18.Tail is Link cons19 && cons19.Tail is Link cons20 && Same(arg1, 3L))
-        {
-            return Text("...");
-        }
-        if (Same(arg1, 3L))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons21 && cons21.Tail is Link cons22 && cons22.Tail is Link cons23 && Same(arg1, 2L))
-        {
-            return Text("..");
-        }
-        if (Same(arg1, 2L))
-        {
-            return arg0;
-        }
-        if (arg0 is Link cons24 && cons24.Tail is Link cons25 && Same(arg1, 1L))
-        {
-            return Text(".");
-        }
-        if (Same(arg1, 1L))
-        {
-            return arg0;
-        }
-            return ListOn(Empty, new object[] {  });
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L))
+            {
+                object temp3 = new Link(32L, cons2.Tail);
+                next0 = temp3;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons4 && Same(cons4.Head, 13L))
+            {
+                object temp5 = new Link(32L, cons4.Tail);
+                next0 = temp5;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons6 && Same(cons6.Head, 11L))
+            {
+                object temp7 = new Link(32L, cons6.Tail);
+                next0 = temp7;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons8 && Same(cons8.Head, 9L))
+            {
+                object temp9 = new Link(32L, cons8.Tail);
+                next0 = temp9;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons10 && Same(cons10.Head, 32L) && cons10.Tail is Link cons11 && Same(cons11.Head, 32L))
+            {
+                object temp12 = new Link(32L, cons11.Tail);
+                next0 = temp12;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons13 && Guard(() =>
+            {
+                return Binary("\u003C", cons13.Head, 32L);
+            }))
+            {
+                next0 = cons13.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons14 && Guard(() =>
+            {
+                return Binary("\u003E", arg1, 3L);
+            }))
+            {
+                object temp15 = cons14.Head;
+                object temp16 = Binary("-", arg1, 1L);
+
+                return TransferCons(temp15, () => Pass_merl.Step_Run_limit_2(cons14.Tail, temp16));
+            }
+            if (arg0 is Link cons17 && cons17.Tail is Link cons18 && cons18.Tail is Link cons19 && cons19.Tail is Link cons20 && Same(arg1, 3L))
+            {
+                return Text("...");
+            }
+            if (Same(arg1, 3L))
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons21 && cons21.Tail is Link cons22 && cons22.Tail is Link cons23 && Same(arg1, 2L))
+            {
+                return Text("..");
+            }
+            if (Same(arg1, 2L))
+            {
+                return arg0;
+            }
+            if (arg0 is Link cons24 && cons24.Tail is Link cons25 && Same(arg1, 1L))
+            {
+                return Text(".");
+            }
+            if (Same(arg1, 1L))
+            {
+                return arg0;
+            }
+
+            return ListOn(Empty, new object[] { });
         }
     }
 
     // merl:qquote/2
     internal static object Run_qquote_2(object arg0, object arg1)
     {
-            return Pass_merl.Run_qquote_3(1L, arg0, arg1);
+        return Pass_merl.Run_qquote_3(1L, arg0, arg1);
     }
 
     // merl:qquote/3
     internal static object Run_qquote_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_merl.Run_quote_2(arg0, arg1);
-            return Pass_merl.Run_subst_2(temp2, arg2);
+        object temp2 = Pass_merl.Run_quote_2(arg0, arg1);
+
+        return Pass_merl.Run_subst_2(temp2, arg2);
     }
 
     // merl:quote/1
     internal static object Run_quote_1(object arg0)
     {
-            return Pass_merl.Run_quote_2(1L, arg0);
+        return Pass_merl.Run_quote_2(1L, arg0);
     }
 
     // merl:quote/2
@@ -342,6 +373,7 @@ internal static partial class Pass_merl
         if (arg0 is object[] { Length: 2 } tuple2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { tuple2[0] });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple2[1] });
@@ -363,67 +395,69 @@ internal static partial class Pass_merl
     // merl:quote_1/3
     internal static object Run_quote_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Builtin("erlang", "system_info", new object[] { "version" });
-            object result3;
-            if (temp2 is Link cons4 && Same(cons4.Head, 53L) && cons4.Tail is Link cons5 && Same(cons5.Head, 46L) && cons5.Tail is Link cons6 && Same(cons6.Head, 54L))
-            {
-                result3 = arg0;
-            }
-            else if (temp2 is Link cons7 && Same(cons7.Head, 53L) && cons7.Tail is Link cons8 && Same(cons8.Head, 46L) && cons8.Tail is Link cons9 && Same(cons9.Head, 55L))
-            {
-                result3 = arg0;
-            }
-            else if (temp2 is Link cons10 && Same(cons10.Head, 53L) && cons10.Tail is Link cons11 && Same(cons11.Head, 46L) && cons11.Tail is Link cons12 && Same(cons12.Head, 56L))
-            {
-                result3 = arg0;
-            }
-            else if (Guard(() =>
-            {
-                return Binary("=:=", arg1, "undefined");
-            }))
-            {
-                result3 = arg0;
-            }
-            else
-            {
-                result3 = new object[] { arg0, arg1 };
-            }
-            object temp13 = result3;
-            _ = temp13;
-            object temp14 = Pass_merl.Run_flatten_text_1(arg2);
-            _ = temp14;
-            object temp15 = Pass_erl_scan.Run_string_2(temp14, temp13);
-            if (!(temp15 is object[] { Length: 3 } tuple16 && tuple16[0] is "ok"))
-            {
-                throw Failure("badmatch", temp15);
-            }
-            _ = temp15;
-            object temp17 = Pass_erl_comment_scan.Run_string_1(temp14);
-            object temp18 = Pass_merl.Run_parse_1_1(tuple16[1]);
-            return Pass_merl.Run_merge_comments_3(arg0, temp17, temp18);
+        object temp2 = Builtin("erlang", "system_info", new object[] { "version" });
+        object result3;
+        if (temp2 is Link cons4 && Same(cons4.Head, 53L) && cons4.Tail is Link cons5 && Same(cons5.Head, 46L) && cons5.Tail is Link cons6 && Same(cons6.Head, 54L))
+        {
+            result3 = arg0;
+        }
+        else if (temp2 is Link cons7 && Same(cons7.Head, 53L) && cons7.Tail is Link cons8 && Same(cons8.Head, 46L) && cons8.Tail is Link cons9 && Same(cons9.Head, 55L))
+        {
+            result3 = arg0;
+        }
+        else if (temp2 is Link cons10 && Same(cons10.Head, 53L) && cons10.Tail is Link cons11 && Same(cons11.Head, 46L) && cons11.Tail is Link cons12 && Same(cons12.Head, 56L))
+        {
+            result3 = arg0;
+        }
+        else if (Guard(() =>
+        {
+            return Binary("=:=", arg1, "undefined");
+        }))
+        {
+            result3 = arg0;
+        }
+        else
+        {
+            result3 = new object[] { arg0, arg1 };
+        }
+        object temp13 = result3;
+        _ = temp13;
+        object temp14 = Pass_merl.Run_flatten_text_1(arg2);
+        _ = temp14;
+        object temp15 = Pass_erl_scan.Run_string_2(temp14, temp13);
+        if (!(temp15 is object[] { Length: 3 } tuple16 && tuple16[0] is "ok"))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp17 = Pass_erl_comment_scan.Run_string_1(temp14);
+        object temp18 = Pass_merl.Run_parse_1_1(tuple16[1]);
+
+        return Pass_merl.Run_merge_comments_3(arg0, temp17, temp18);
     }
 
     // merl:parse_1/1
     internal static object Run_parse_1_1(object arg0)
     {
-            object temp2 = Pass_merl.Run_split_forms_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
-            {
-                return Pass_merl.Run_parse_forms_1(tuple4[1]);
-            }
-            if (temp2 is "error")
-            {
-                return Pass_merl.Run_parse_2_1(arg0);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_merl.Run_split_forms_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
+        {
+            return Pass_merl.Run_parse_forms_1(tuple4[1]);
+        }
+        if (temp2 is "error")
+        {
+            return Pass_merl.Run_parse_2_1(arg0);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // merl:split_forms/1
     internal static object Run_split_forms_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_merl.Run_split_forms_3(arg0, temp2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_merl.Run_split_forms_3(arg0, temp2, temp3);
     }
 
     // merl:split_forms/3
@@ -434,40 +468,42 @@ internal static partial class Pass_merl
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "dot")
-        {
-            object temp4 = new Link(cons2.Head, Empty);
-            object temp5 = Builtin("lists", "reverse", new object[] { arg2, temp4 });
-            object temp6 = new Link(temp5, arg1);
-            object temp7 = ListOn(Empty, new object[] {  });
-            next0 = cons2.Tail;
-            next1 = temp6;
-            next2 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8)
-        {
-            object temp9 = new Link(cons8.Head, arg2);
-            next0 = cons8.Tail;
-            next1 = arg1;
-            next2 = temp9;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
-        {
-            object temp10 = Builtin("lists", "reverse", new object[] { arg1 });
-            return new object[] { "ok", temp10 };
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return "error";
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is Link cons11)
-        {
-            object temp12 = new Link(cons11.Head, Empty);
-            return Pass_merl.Run_fail_2(Text("incomplete form after ~p"), temp12);
-        }
-        throw NoClause("merl", "split_forms", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "dot")
+            {
+                object temp4 = new Link(cons2.Head, Empty);
+                object temp5 = Builtin("lists", "reverse", new object[] { arg2, temp4 });
+                object temp6 = new Link(temp5, arg1);
+                object temp7 = ListOn(Empty, new object[] { });
+                next0 = cons2.Tail;
+                next1 = temp6;
+                next2 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons8)
+            {
+                object temp9 = new Link(cons8.Head, arg2);
+                next0 = cons8.Tail;
+                next1 = arg1;
+                next2 = temp9;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
+            {
+                object temp10 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { "ok", temp10 };
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return "error";
+            }
+            if (ReferenceEquals(arg0, Empty) && arg2 is Link cons11)
+            {
+                object temp12 = new Link(cons11.Head, Empty);
+
+                return Pass_merl.Run_fail_2(Text("incomplete form after ~p"), temp12);
+            }
+            throw NoClause("merl", "split_forms", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -485,6 +521,7 @@ internal static partial class Pass_merl
             if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "ok")
             {
                 object temp6 = tuple5[1];
+
                 return TransferCons(temp6, () => Pass_merl.Step_Run_parse_forms_1(cons2.Tail));
             }
             if (temp3 is object[] { Length: 2 } tuple7 && tuple7[0] is "error")
@@ -495,7 +532,7 @@ internal static partial class Pass_merl
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("merl", "parse_forms", new object[] { arg0 });
     }
@@ -503,92 +540,96 @@ internal static partial class Pass_merl
     // merl:parse_2/1
     internal static object Run_parse_2_1(object arg0)
     {
-            object temp2 = Pass_merl.Run_a0_0();
-            _ = temp2;
-            object temp3 = new object[] { "dot", temp2 };
-            object temp4 = new Link(temp3, Empty);
-            object temp5 = Binary("\u002B\u002B", arg0, temp4);
-            object temp6 = Pass_erl_parse.Run_parse_exprs_1(temp5);
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
-            {
-                return tuple8[1];
-            }
-            if (temp6 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
-            {
-                object temp10 = new object[] { "end", temp2 };
-                object temp11 = new object[] { "dot", temp2 };
-                object temp12 = ListOn(Empty, new object[] { temp10, temp11 });
-                object temp13 = Binary("\u002B\u002B", arg0, temp12);
-                object temp14 = new Link(tuple9[1], Empty);
-                return Pass_merl.Run_parse_3_2(temp13, temp14);
-            }
-            throw Failure("case_clause", temp6);
+        object temp2 = Pass_merl.Run_a0_0();
+        _ = temp2;
+        object temp3 = new object[] { "dot", temp2 };
+        object temp4 = new Link(temp3, Empty);
+        object temp5 = Binary("\u002B\u002B", arg0, temp4);
+        object temp6 = Pass_erl_parse.Run_parse_exprs_1(temp5);
+        if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
+        {
+            return tuple8[1];
+        }
+        if (temp6 is object[] { Length: 2 } tuple9 && tuple9[0] is "error")
+        {
+            object temp10 = new object[] { "end", temp2 };
+            object temp11 = new object[] { "dot", temp2 };
+            object temp12 = ListOn(Empty, new object[] { temp10, temp11 });
+            object temp13 = Binary("\u002B\u002B", arg0, temp12);
+            object temp14 = new Link(tuple9[1], Empty);
+
+            return Pass_merl.Run_parse_3_2(temp13, temp14);
+        }
+        throw Failure("case_clause", temp6);
     }
 
     // merl:parse_3/2
     internal static object Run_parse_3_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_a0_0();
-            _ = temp2;
-            object temp3 = new object[] { "try", temp2 };
-            object temp4 = new object[] { "atom", temp2, "true" };
-            object temp5 = new object[] { "catch", temp2 };
-            object temp6 = ListOn(arg0, new object[] { temp3, temp4, temp5 });
-            object temp7 = Pass_erl_parse.Run_parse_exprs_1(temp6);
-            if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "ok" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 6 } tuple11 && tuple11[0] is "try" && ReferenceEquals(cons10.Tail, Empty))
-            {
-                return Pass_erl_syntax.Run_try_expr_handlers_1(cons10.Head);
-            }
-            if (temp7 is object[] { Length: 2 } tuple12 && tuple12[0] is "error")
-            {
-                object temp13 = new Link(tuple12[1], arg1);
-                return Pass_merl.Run_parse_4_2(arg0, temp13);
-            }
-            throw Failure("case_clause", temp7);
+        object temp2 = Pass_merl.Run_a0_0();
+        _ = temp2;
+        object temp3 = new object[] { "try", temp2 };
+        object temp4 = new object[] { "atom", temp2, "true" };
+        object temp5 = new object[] { "catch", temp2 };
+        object temp6 = ListOn(arg0, new object[] { temp3, temp4, temp5 });
+        object temp7 = Pass_erl_parse.Run_parse_exprs_1(temp6);
+        if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "ok" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 6 } tuple11 && tuple11[0] is "try" && ReferenceEquals(cons10.Tail, Empty))
+        {
+            return Pass_erl_syntax.Run_try_expr_handlers_1(cons10.Head);
+        }
+        if (temp7 is object[] { Length: 2 } tuple12 && tuple12[0] is "error")
+        {
+            object temp13 = new Link(tuple12[1], arg1);
+
+            return Pass_merl.Run_parse_4_2(arg0, temp13);
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // merl:parse_4/2
     internal static object Run_parse_4_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_a0_0();
-            _ = temp2;
-            object temp3 = new object[] { "fun", temp2 };
-            object temp4 = new Link(temp3, arg0);
-            object temp5 = Pass_erl_parse.Run_parse_exprs_1(temp4);
-            if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok" && tuple7[1] is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "fun" && tuple9[2] is object[] { Length: 2 } tuple10 && tuple10[0] is "clauses" && ReferenceEquals(cons8.Tail, Empty))
-            {
-                return tuple10[1];
-            }
-            if (temp5 is object[] { Length: 2 } tuple11 && tuple11[0] is "error")
-            {
-                object temp12 = new Link(tuple11[1], arg1);
-                return Pass_merl.Run_parse_5_2(arg0, temp12);
-            }
-            throw Failure("case_clause", temp5);
+        object temp2 = Pass_merl.Run_a0_0();
+        _ = temp2;
+        object temp3 = new object[] { "fun", temp2 };
+        object temp4 = new Link(temp3, arg0);
+        object temp5 = Pass_erl_parse.Run_parse_exprs_1(temp4);
+        if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok" && tuple7[1] is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "fun" && tuple9[2] is object[] { Length: 2 } tuple10 && tuple10[0] is "clauses" && ReferenceEquals(cons8.Tail, Empty))
+        {
+            return tuple10[1];
+        }
+        if (temp5 is object[] { Length: 2 } tuple11 && tuple11[0] is "error")
+        {
+            object temp12 = new Link(tuple11[1], arg1);
+
+            return Pass_merl.Run_parse_5_2(arg0, temp12);
+        }
+        throw Failure("case_clause", temp5);
     }
 
     // merl:parse_5/2
     internal static object Run_parse_5_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_a0_0();
-            _ = temp2;
-            object temp3 = new object[] { "case", temp2 };
-            object temp4 = new object[] { "atom", temp2, "true" };
-            object temp5 = new object[] { "of", temp2 };
-            object temp6 = ListOn(arg0, new object[] { temp3, temp4, temp5 });
-            object temp7 = Pass_erl_parse.Run_parse_exprs_1(temp6);
-            if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "ok" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "case" && ReferenceEquals(cons10.Tail, Empty))
-            {
-                return tuple11[3];
-            }
-            if (temp7 is object[] { Length: 2 } tuple12 && tuple12[0] is "error")
-            {
-                object temp13 = new Link(tuple12[1], arg1);
-                object temp14 = Builtin("lists", "sort", new object[] { temp13 });
-                object temp15 = Builtin("lists", "last", new object[] { temp14 });
-                return Pass_merl.Run_parse_error_1(temp15);
-            }
-            throw Failure("case_clause", temp7);
+        object temp2 = Pass_merl.Run_a0_0();
+        _ = temp2;
+        object temp3 = new object[] { "case", temp2 };
+        object temp4 = new object[] { "atom", temp2, "true" };
+        object temp5 = new object[] { "of", temp2 };
+        object temp6 = ListOn(arg0, new object[] { temp3, temp4, temp5 });
+        object temp7 = Pass_erl_parse.Run_parse_exprs_1(temp6);
+        if (temp7 is object[] { Length: 2 } tuple9 && tuple9[0] is "ok" && tuple9[1] is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "case" && ReferenceEquals(cons10.Tail, Empty))
+        {
+            return tuple11[3];
+        }
+        if (temp7 is object[] { Length: 2 } tuple12 && tuple12[0] is "error")
+        {
+            object temp13 = new Link(tuple12[1], arg1);
+            object temp14 = Builtin("lists", "sort", new object[] { temp13 });
+            object temp15 = Builtin("lists", "last", new object[] { temp14 });
+
+            return Pass_merl.Run_parse_error_1(temp15);
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // merl:parse_error/1
@@ -597,6 +638,7 @@ internal static partial class Pass_merl
         if (arg0 is object[] { Length: 3 } tuple2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_atom", new object[] { tuple2[1] });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple2[0] });
@@ -606,6 +648,7 @@ internal static partial class Pass_merl
             object temp4 = new Link(tuple2[2], Empty);
             object temp5 = Builtin("erlang", "apply", new object[] { tuple2[1], "format_error", temp4 });
             object temp6 = ListOn(Empty, new object[] { tuple2[0], temp5 });
+
             return Pass_merl.Run_fail_2(Text("~w: ~ts"), temp6);
         }
         if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is object[] { Length: 2 } tuple8 && Guard(() =>
@@ -615,6 +658,7 @@ internal static partial class Pass_merl
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple8[0] });
             }) : "false");
+
             return (Truth(temp10) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple8[1] });
@@ -624,6 +668,7 @@ internal static partial class Pass_merl
             object temp11 = new Link(tuple7[2], Empty);
             object temp12 = Builtin("erlang", "apply", new object[] { tuple7[1], "format_error", temp11 });
             object temp13 = ListOn(Empty, new object[] { tuple8[0], tuple8[1], temp12 });
+
             return Pass_merl.Run_fail_2(Text("~w:~w: ~ts"), temp13);
         }
         if (arg0 is object[] { Length: 3 } tuple14 && Guard(() =>
@@ -633,10 +678,12 @@ internal static partial class Pass_merl
         {
             object temp15 = new Link(tuple14[2], Empty);
             object temp16 = Builtin("erlang", "apply", new object[] { tuple14[1], "format_error", temp15 });
+
             return Pass_merl.Run_fail_1(temp16);
         }
-            object temp17 = new Link(arg0, Empty);
-            return Pass_merl.Run_fail_2(Text("unknown parse error: ~tp"), temp17);
+        object temp17 = new Link(arg0, Empty);
+
+        return Pass_merl.Run_fail_2(Text("unknown parse error: ~tp"), temp17);
     }
 
     // merl:template/1
@@ -653,9 +700,11 @@ internal static partial class Pass_merl
             {
                 items2.Add(Pass_merl.Run_template_0_1(item4));
             }
+
             return From(items2);
         }
-            return Pass_merl.Run_template_0_1(arg0);
+
+        return Pass_merl.Run_template_0_1(arg0);
     }
 
     // merl:template_0/1
@@ -673,92 +722,104 @@ internal static partial class Pass_merl
         {
             return arg0;
         }
-            object temp5 = Pass_merl.Run_template_1_1(arg0);
-            if (temp5 is "false")
-            {
-                return arg0;
-            }
-            if (temp5 is object[] { Length: 1 } tuple7 && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { tuple7[0] });
-            }))
-            {
-                object temp8 = Builtin("erlang", "tl", new object[] { tuple7[0] });
-                object temp9 = new Link(temp8, Empty);
-                return Pass_merl.Run_fail_2(Text("bad metavariable: \u0027~s\u0027"), temp9);
-            }
-                return temp5;
+        object temp5 = Pass_merl.Run_template_1_1(arg0);
+        if (temp5 is "false")
+        {
+            return arg0;
+        }
+        if (temp5 is object[] { Length: 1 } tuple7 && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple7[0] });
+        }))
+        {
+            object temp8 = Builtin("erlang", "tl", new object[] { tuple7[0] });
+            object temp9 = new Link(temp8, Empty);
+
+            return Pass_merl.Run_fail_2(Text("bad metavariable: \u0027~s\u0027"), temp9);
+        }
+
+        return temp5;
     }
 
     // merl:template_1/1
     internal static object Run_template_1_1(object arg0)
     {
-            object temp2 = Pass_merl.Run_subtrees_1(arg0);
-            if (ReferenceEquals(temp2, Empty))
+        object temp2 = Pass_merl.Run_subtrees_1(arg0);
+        if (ReferenceEquals(temp2, Empty))
+        {
+            object temp4 = Pass_merl.Run_metavar_1(arg0);
+            if (temp4 is object[] { Length: 1 } tuple6 && tuple6[0] is Link cons7 && Same(cons7.Head, 118L) && cons7.Tail is Link cons8 && Same(cons8.Head, 95L) && Guard(() =>
             {
-                object temp4 = Pass_merl.Run_metavar_1(arg0);
-                if (temp4 is object[] { Length: 1 } tuple6 && tuple6[0] is Link cons7 && Same(cons7.Head, 118L) && cons7.Tail is Link cons8 && Same(cons8.Head, 95L) && Guard(() =>
-                {
-                    object temp9 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons8.Tail, temp9);
-                }))
-                {
-                    return temp4;
-                }
-                if (temp4 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
-                {
-                    object temp13 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons12.Tail, temp13);
-                }))
-                {
-                    return temp4;
-                }
-                if (temp4 is object[] { Length: 1 } tuple14 && tuple14[0] is Link cons15 && Same(cons15.Head, 118L) && cons15.Tail is Link cons16 && Same(cons16.Head, 64L) && Guard(() =>
-                {
-                    object temp17 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons16.Tail, temp17);
-                }))
-                {
-                    object temp18 = Builtin("erlang", "list_to_atom", new object[] { cons16.Tail });
-                    return new object[] { "*", temp18 };
-                }
-                if (temp4 is object[] { Length: 1 } tuple19 && tuple19[0] is Link cons20 && Same(cons20.Head, 110L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L) && Guard(() =>
-                {
-                    object temp22 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons21.Tail, temp22);
-                }))
-                {
-                    object temp23 = Builtin("erlang", "list_to_integer", new object[] { cons21.Tail });
-                    return new object[] { "*", temp23 };
-                }
-                if (temp4 is object[] { Length: 1 } tuple24 && tuple24[0] is Link cons25 && Same(cons25.Head, 118L))
-                {
-                    object temp26 = Builtin("erlang", "list_to_atom", new object[] { cons25.Tail });
-                    return new object[] { temp26 };
-                }
-                if (temp4 is object[] { Length: 1 } tuple27 && tuple27[0] is Link cons28 && Same(cons28.Head, 110L))
-                {
-                    object temp29 = Builtin("erlang", "list_to_integer", new object[] { cons28.Tail });
-                    return new object[] { temp29 };
-                }
-                if (temp4 is "false")
-                {
-                    return "false";
-                }
-                throw Failure("case_clause", temp4);
+                object temp9 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons8.Tail, temp9);
+            }))
+            {
+                return temp4;
             }
-                object temp30 = ListOn(Empty, new object[] {  });
-                object temp31 = Pass_merl.Run_template_2_3(temp2, temp30, "false");
-                if (Guard(() =>
-                {
-                    return Builtin("erlang", "is_list", new object[] { temp31 });
-                }))
-                {
-                    object temp33 = Pass_merl.Run_type_1(arg0);
-                    object temp34 = Pass_erl_syntax.Run_get_attrs_1(arg0);
-                    return new object[] { "template", temp33, temp34, temp31 };
-                }
-                    return temp31;
+            if (temp4 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
+            {
+                object temp13 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons12.Tail, temp13);
+            }))
+            {
+                return temp4;
+            }
+            if (temp4 is object[] { Length: 1 } tuple14 && tuple14[0] is Link cons15 && Same(cons15.Head, 118L) && cons15.Tail is Link cons16 && Same(cons16.Head, 64L) && Guard(() =>
+            {
+                object temp17 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons16.Tail, temp17);
+            }))
+            {
+                object temp18 = Builtin("erlang", "list_to_atom", new object[] { cons16.Tail });
+
+                return new object[] { "*", temp18 };
+            }
+            if (temp4 is object[] { Length: 1 } tuple19 && tuple19[0] is Link cons20 && Same(cons20.Head, 110L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L) && Guard(() =>
+            {
+                object temp22 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons21.Tail, temp22);
+            }))
+            {
+                object temp23 = Builtin("erlang", "list_to_integer", new object[] { cons21.Tail });
+
+                return new object[] { "*", temp23 };
+            }
+            if (temp4 is object[] { Length: 1 } tuple24 && tuple24[0] is Link cons25 && Same(cons25.Head, 118L))
+            {
+                object temp26 = Builtin("erlang", "list_to_atom", new object[] { cons25.Tail });
+
+                return new object[] { temp26 };
+            }
+            if (temp4 is object[] { Length: 1 } tuple27 && tuple27[0] is Link cons28 && Same(cons28.Head, 110L))
+            {
+                object temp29 = Builtin("erlang", "list_to_integer", new object[] { cons28.Tail });
+
+                return new object[] { temp29 };
+            }
+            if (temp4 is "false")
+            {
+                return "false";
+            }
+            throw Failure("case_clause", temp4);
+        }
+        object temp30 = ListOn(Empty, new object[] { });
+        object temp31 = Pass_merl.Run_template_2_3(temp2, temp30, "false");
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { temp31 });
+        }))
+        {
+            object temp33 = Pass_merl.Run_type_1(arg0);
+            object temp34 = Pass_erl_syntax.Run_get_attrs_1(arg0);
+
+            return new object[] { "template", temp33, temp34, temp31 };
+        }
+
+        return temp31;
     }
 
     // merl:template_2/3
@@ -769,83 +830,91 @@ internal static partial class Pass_merl
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_merl.Run_template_3_3(cons2.Head, temp3, "false");
-            if (temp4 is object[] { Length: 1 } tuple6 && tuple6[0] is Link cons7 && Same(cons7.Head, 118L) && cons7.Tail is Link cons8 && Same(cons8.Head, 95L) && Guard(() =>
+            if (arg0 is Link cons2)
             {
-                object temp9 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons8.Tail, temp9);
-            }))
-            {
-                return temp4;
-            }
-            if (temp4 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
-            {
-                object temp13 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons12.Tail, temp13);
-            }))
-            {
-                return temp4;
-            }
-            if (temp4 is object[] { Length: 1 } tuple14 && tuple14[0] is Link cons15 && Same(cons15.Head, 118L) && cons15.Tail is Link cons16 && Same(cons16.Head, 64L) && Guard(() =>
-            {
-                object temp17 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons16.Tail, temp17);
-            }))
-            {
-                object temp18 = Builtin("erlang", "list_to_atom", new object[] { cons16.Tail });
-                return new object[] { "*", temp18 };
-            }
-            if (temp4 is object[] { Length: 1 } tuple19 && tuple19[0] is Link cons20 && Same(cons20.Head, 110L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L) && Guard(() =>
-            {
-                object temp22 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons21.Tail, temp22);
-            }))
-            {
-                object temp23 = Builtin("erlang", "list_to_integer", new object[] { cons21.Tail });
-                return new object[] { "*", temp23 };
-            }
-            if (temp4 is object[] { Length: 1 } tuple24 && tuple24[0] is Link cons25 && Same(cons25.Head, 118L) && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { cons25.Tail });
-            }))
-            {
-                object temp26 = Builtin("erlang", "list_to_atom", new object[] { cons25.Tail });
-                return new object[] { temp26 };
-            }
-            if (temp4 is object[] { Length: 1 } tuple27 && tuple27[0] is Link cons28 && Same(cons28.Head, 110L) && Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { cons28.Tail });
-            }))
-            {
-                object temp29 = Builtin("erlang", "list_to_integer", new object[] { cons28.Tail });
-                return new object[] { temp29 };
-            }
-            if (temp4 is "false")
-            {
-                object temp30 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp30;
-                next2 = arg2;
-                continue;
-            }
+                object temp3 = ListOn(Empty, new object[] { });
+                object temp4 = Pass_merl.Run_template_3_3(cons2.Head, temp3, "false");
+                if (temp4 is object[] { Length: 1 } tuple6 && tuple6[0] is Link cons7 && Same(cons7.Head, 118L) && cons7.Tail is Link cons8 && Same(cons8.Head, 95L) && Guard(() =>
+                {
+                    object temp9 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons8.Tail, temp9);
+                }))
+                {
+                    return temp4;
+                }
+                if (temp4 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
+                {
+                    object temp13 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons12.Tail, temp13);
+                }))
+                {
+                    return temp4;
+                }
+                if (temp4 is object[] { Length: 1 } tuple14 && tuple14[0] is Link cons15 && Same(cons15.Head, 118L) && cons15.Tail is Link cons16 && Same(cons16.Head, 64L) && Guard(() =>
+                {
+                    object temp17 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons16.Tail, temp17);
+                }))
+                {
+                    object temp18 = Builtin("erlang", "list_to_atom", new object[] { cons16.Tail });
+
+                    return new object[] { "*", temp18 };
+                }
+                if (temp4 is object[] { Length: 1 } tuple19 && tuple19[0] is Link cons20 && Same(cons20.Head, 110L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L) && Guard(() =>
+                {
+                    object temp22 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons21.Tail, temp22);
+                }))
+                {
+                    object temp23 = Builtin("erlang", "list_to_integer", new object[] { cons21.Tail });
+
+                    return new object[] { "*", temp23 };
+                }
+                if (temp4 is object[] { Length: 1 } tuple24 && tuple24[0] is Link cons25 && Same(cons25.Head, 118L) && Guard(() =>
+                {
+                    return Builtin("erlang", "is_list", new object[] { cons25.Tail });
+                }))
+                {
+                    object temp26 = Builtin("erlang", "list_to_atom", new object[] { cons25.Tail });
+
+                    return new object[] { temp26 };
+                }
+                if (temp4 is object[] { Length: 1 } tuple27 && tuple27[0] is Link cons28 && Same(cons28.Head, 110L) && Guard(() =>
+                {
+                    return Builtin("erlang", "is_list", new object[] { cons28.Tail });
+                }))
+                {
+                    object temp29 = Builtin("erlang", "list_to_integer", new object[] { cons28.Tail });
+
+                    return new object[] { temp29 };
+                }
+                if (temp4 is "false")
+                {
+                    object temp30 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp30;
+                    next2 = arg2;
+                    continue;
+                }
                 object temp31 = new Link(temp4, arg1);
                 next0 = cons2.Tail;
                 next1 = temp31;
                 next2 = "true";
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is "false")
-        {
-            return "false";
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is "true")
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("merl", "template_2", new object[] { arg0, arg1, arg2 });
+            }
+            if (ReferenceEquals(arg0, Empty) && arg2 is "false")
+            {
+                return "false";
+            }
+            if (ReferenceEquals(arg0, Empty) && arg2 is "true")
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("merl", "template_2", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -857,50 +926,54 @@ internal static partial class Pass_merl
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_merl.Run_template_1_1(cons2.Head);
-            if (temp3 is object[] { Length: 1 } tuple5 && tuple5[0] is Link cons6 && Same(cons6.Head, 118L) && cons6.Tail is Link cons7 && Same(cons7.Head, 95L) && Guard(() =>
+            if (arg0 is Link cons2)
             {
-                object temp8 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons7.Tail, temp8);
-            }))
-            {
-                object temp9 = Binary("\u002B\u002B", Text("v"), cons7.Tail);
-                return new object[] { temp9 };
-            }
-            if (temp3 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
-            {
-                object temp13 = ListOn(Empty, new object[] {  });
-                return Binary("=/=", cons12.Tail, temp13);
-            }))
-            {
-                object temp14 = Binary("\u002B\u002B", Text("n"), cons12.Tail);
-                return new object[] { temp14 };
-            }
-            if (temp3 is "false")
-            {
-                object temp15 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp15;
-                next2 = arg2;
-                continue;
-            }
+                object temp3 = Pass_merl.Run_template_1_1(cons2.Head);
+                if (temp3 is object[] { Length: 1 } tuple5 && tuple5[0] is Link cons6 && Same(cons6.Head, 118L) && cons6.Tail is Link cons7 && Same(cons7.Head, 95L) && Guard(() =>
+                {
+                    object temp8 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons7.Tail, temp8);
+                }))
+                {
+                    object temp9 = Binary("\u002B\u002B", Text("v"), cons7.Tail);
+
+                    return new object[] { temp9 };
+                }
+                if (temp3 is object[] { Length: 1 } tuple10 && tuple10[0] is Link cons11 && Same(cons11.Head, 110L) && cons11.Tail is Link cons12 && Same(cons12.Head, 48L) && Guard(() =>
+                {
+                    object temp13 = ListOn(Empty, new object[] { });
+
+                    return Binary("=/=", cons12.Tail, temp13);
+                }))
+                {
+                    object temp14 = Binary("\u002B\u002B", Text("n"), cons12.Tail);
+
+                    return new object[] { temp14 };
+                }
+                if (temp3 is "false")
+                {
+                    object temp15 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp15;
+                    next2 = arg2;
+                    continue;
+                }
                 object temp16 = new Link(temp3, arg1);
                 next0 = cons2.Tail;
                 next1 = temp16;
                 next2 = "true";
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is "false")
-        {
-            return "false";
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is "true")
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("merl", "template_3", new object[] { arg0, arg1, arg2 });
+            }
+            if (ReferenceEquals(arg0, Empty) && arg2 is "false")
+            {
+                return "false";
+            }
+            if (ReferenceEquals(arg0, Empty) && arg2 is "true")
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("merl", "template_3", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -918,9 +991,11 @@ internal static partial class Pass_merl
             {
                 items2.Add(Pass_merl.Run_meta_template_1_1(item4));
             }
+
             return From(items2);
         }
-            return Pass_merl.Run_meta_template_1_1(arg0);
+
+        return Pass_merl.Run_meta_template_1_1(arg0);
     }
 
     // merl:meta_template_1/1
@@ -947,6 +1022,7 @@ internal static partial class Pass_merl
             object temp13 = From(items6);
             object temp14 = Pass_erl_syntax.Run_list_1(temp13);
             object temp15 = ListOn(Empty, new object[] { temp3, temp4, temp5, temp14 });
+
             return Pass_erl_syntax.Run_tuple_1(temp15);
         }
         if (arg0 is object[] { Length: 1 } tuple16)
@@ -957,7 +1033,8 @@ internal static partial class Pass_merl
         {
             return Pass_merl.Run_meta_template_2_2(tuple17[1], arg0);
         }
-            return Pass_erl_syntax.Run_abstract_1(arg0);
+
+        return Pass_erl_syntax.Run_abstract_1(arg0);
     }
 
     // merl:meta_template_2/2
@@ -972,6 +1049,7 @@ internal static partial class Pass_merl
             if (temp2 is Link cons4 && (Guard(() =>
             {
                 object temp5 = Binary("\u003E=", cons4.Head, 65L);
+
                 return (Truth(temp5) ? Evaluate(() =>
                 {
                     return Binary("=\u003C", cons4.Head, 90L);
@@ -983,6 +1061,7 @@ internal static partial class Pass_merl
                 {
                     return Binary("=\u003C", cons4.Head, 222L);
                 }) : "false");
+
                 return (Truth(temp7) ? Evaluate(() =>
                 {
                     return Binary("/=", cons4.Head, 215L);
@@ -998,11 +1077,14 @@ internal static partial class Pass_merl
                     object temp14 = Pass_erl_syntax.Run_atom_1("term");
                     object temp15 = Pass_erl_syntax.Run_variable_1(temp12);
                     object temp16 = new Link(temp15, Empty);
+
                     return Pass_erl_syntax.Run_application_3(temp13, temp14, temp16);
                 }
-                    return Pass_erl_syntax.Run_variable_1(temp2);
+
+                return Pass_erl_syntax.Run_variable_1(temp2);
             }
-                return Pass_erl_syntax.Run_abstract_1(arg1);
+
+            return Pass_erl_syntax.Run_abstract_1(arg1);
         }
         if (Guard(() =>
         {
@@ -1012,9 +1094,11 @@ internal static partial class Pass_merl
             if (Guard(() =>
             {
                 object temp18 = Binary("\u003E", arg0, 9L);
+
                 return (Truth(temp18) ? Evaluate(() =>
                 {
                     object temp19 = Binary("rem", arg0, 10L);
+
                     return Binary("=:=", temp19, 9L);
                 }) : "false");
             }))
@@ -1022,9 +1106,11 @@ internal static partial class Pass_merl
                 if (Guard(() =>
                 {
                     object temp21 = Binary("\u003E", arg0, 99L);
+
                     return (Truth(temp21) ? Evaluate(() =>
                     {
                         object temp22 = Binary("rem", arg0, 100L);
+
                         return Binary("=:=", temp22, 99L);
                     }) : "false");
                 }))
@@ -1037,6 +1123,7 @@ internal static partial class Pass_merl
                     object temp27 = Pass_erl_syntax.Run_atom_1("term");
                     object temp28 = Pass_erl_syntax.Run_variable_1(temp25);
                     object temp29 = new Link(temp28, Empty);
+
                     return Pass_erl_syntax.Run_application_3(temp26, temp27, temp29);
                 }
                 if (Guard(() =>
@@ -1048,6 +1135,7 @@ internal static partial class Pass_merl
                     object temp31 = Builtin("erlang", "integer_to_list", new object[] { temp30 });
                     _ = temp31;
                     object temp32 = Binary("\u002B\u002B", Text("Q"), temp31);
+
                     return Pass_erl_syntax.Run_variable_1(temp32);
                 }
                 throw Failure("if_clause");
@@ -1067,8 +1155,9 @@ internal static partial class Pass_merl
     // merl:template_vars/1
     internal static object Run_template_vars_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_merl.Run_template_vars_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_merl.Run_template_vars_2(arg0, temp2);
     }
 
     // merl:template_vars/2
@@ -1079,10 +1168,17 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(2, args2 => Pass_merl.Run_template_vars_1_2(args2[0], args2[1]), "merl", "template_vars_1");
+            object temp3 = new Closure(
+                2,
+                args2 => Pass_merl.Run_template_vars_1_2(args2[0], args2[1]),
+                "merl",
+                "template_vars_1"
+            );
+
             return Builtin("lists", "foldl", new object[] { temp3, arg1, arg0 });
         }
-            return Pass_merl.Run_template_vars_1_2(arg0, arg1);
+
+        return Pass_merl.Run_template_vars_1_2(arg0, arg1);
     }
 
     // merl:template_vars_1/2
@@ -1090,17 +1186,27 @@ internal static partial class Pass_merl
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "template")
         {
-            object temp10 = new Closure(2, args3 =>
+            object temp10 = new Closure(
+                2,
+                args3 =>
             {
                 object result5;
                 object merged_G_8;
                 object merged_V_9;
-                    object temp7 = new Closure(2, args6 => Pass_merl.Run_template_vars_1_2(args6[0], args6[1]), "merl", "template_vars_1");
-                    result5 = Builtin("lists", "foldl", new object[] { temp7, args3[1], args3[0] });
+                object temp7 = new Closure(
+                    2,
+                    args6 => Pass_merl.Run_template_vars_1_2(args6[0], args6[1]),
+                    "merl",
+                    "template_vars_1"
+                );
+                result5 = Builtin("lists", "foldl", new object[] { temp7, args3[1], args3[0] });
                 merged_G_8 = args3[0];
                 merged_V_9 = args3[1];
+
                 return result5;
-            });
+            }
+            );
+
             return Builtin("lists", "foldl", new object[] { temp10, arg1, tuple2[3] });
         }
         if (arg0 is object[] { Length: 1 } tuple11)
@@ -1111,7 +1217,8 @@ internal static partial class Pass_merl
         {
             return Pass_ordsets.Run_add_element_2(tuple12[1], arg1);
         }
-            return arg1;
+
+        return arg1;
     }
 
     // merl:tree/1
@@ -1128,9 +1235,11 @@ internal static partial class Pass_merl
             {
                 items2.Add(Pass_merl.Run_tree_1_1(item4));
             }
+
             return From(items2);
         }
-            return Pass_merl.Run_tree_1_1(arg0);
+
+        return Pass_merl.Run_tree_1_1(arg0);
     }
 
     // merl:tree_1/1
@@ -1154,6 +1263,7 @@ internal static partial class Pass_merl
             object temp10 = From(items3);
             _ = temp10;
             object temp11 = Pass_merl.Run_make_tree_2(tuple2[1], temp10);
+
             return Pass_erl_syntax.Run_set_attrs_2(temp11, tuple2[2]);
         }
         if (arg0 is object[] { Length: 1 } tuple12 && Guard(() =>
@@ -1164,6 +1274,7 @@ internal static partial class Pass_merl
             object temp13 = Builtin("erlang", "atom_to_list", new object[] { tuple12[0] });
             object temp14 = Binary("\u002B\u002B", Text("@"), temp13);
             object temp15 = Builtin("erlang", "list_to_atom", new object[] { temp14 });
+
             return Pass_erl_syntax.Run_atom_1(temp15);
         }
         if (arg0 is object[] { Length: 1 } tuple16 && Guard(() =>
@@ -1174,6 +1285,7 @@ internal static partial class Pass_merl
             object temp17 = Builtin("erlang", "integer_to_list", new object[] { tuple16[0] });
             object temp18 = Binary("\u002B\u002B", Text("909"), temp17);
             object temp19 = Builtin("erlang", "list_to_integer", new object[] { temp18 });
+
             return Pass_erl_syntax.Run_integer_1(temp19);
         }
         if (arg0 is object[] { Length: 2 } tuple20 && tuple20[0] is "*" && Guard(() =>
@@ -1184,6 +1296,7 @@ internal static partial class Pass_merl
             object temp21 = Builtin("erlang", "atom_to_list", new object[] { tuple20[1] });
             object temp22 = Binary("\u002B\u002B", Text("@@"), temp21);
             object temp23 = Builtin("erlang", "list_to_atom", new object[] { temp22 });
+
             return Pass_erl_syntax.Run_atom_1(temp23);
         }
         if (arg0 is object[] { Length: 2 } tuple24 && tuple24[0] is "*" && Guard(() =>
@@ -1194,9 +1307,11 @@ internal static partial class Pass_merl
             object temp25 = Builtin("erlang", "integer_to_list", new object[] { tuple24[1] });
             object temp26 = Binary("\u002B\u002B", Text("9099"), temp25);
             object temp27 = Builtin("erlang", "list_to_integer", new object[] { temp26 });
+
             return Pass_erl_syntax.Run_integer_1(temp27);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // merl:subst/2
@@ -1213,17 +1328,20 @@ internal static partial class Pass_merl
             {
                 items2.Add(Pass_merl.Run_subst_0_2(item4, arg1));
             }
+
             return From(items2);
         }
-            return Pass_merl.Run_subst_0_2(arg0, arg1);
+
+        return Pass_merl.Run_subst_0_2(arg0, arg1);
     }
 
     // merl:subst_0/2
     internal static object Run_subst_0_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_template_1(arg0);
-            object temp3 = Pass_merl.Run_subst_1_2(temp2, arg1);
-            return Pass_merl.Run_tree_1_1(temp3);
+        object temp2 = Pass_merl.Run_template_1(arg0);
+        object temp3 = Pass_merl.Run_subst_1_2(temp2, arg1);
+
+        return Pass_merl.Run_tree_1_1(temp3);
     }
 
     // merl:tsubst/2
@@ -1241,10 +1359,12 @@ internal static partial class Pass_merl
                 object temp5 = Pass_merl.Run_template_1(item4);
                 items2.Add(Pass_merl.Run_subst_1_2(temp5, arg1));
             }
+
             return From(items2);
         }
-            object temp6 = Pass_merl.Run_template_1(arg0);
-            return Pass_merl.Run_subst_1_2(temp6, arg1);
+        object temp6 = Pass_merl.Run_template_1(arg0);
+
+        return Pass_merl.Run_subst_1_2(temp6, arg1);
     }
 
     // merl:subst_1/2
@@ -1267,6 +1387,7 @@ internal static partial class Pass_merl
             }
             object temp10 = From(items3);
             _ = temp10;
+
             return new object[] { "template", tuple2[1], tuple2[2], temp10 };
         }
         if (arg0 is object[] { Length: 1 } tuple11)
@@ -1295,7 +1416,8 @@ internal static partial class Pass_merl
             }
             throw Failure("case_clause", temp16);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // merl:alpha/2
@@ -1313,10 +1435,12 @@ internal static partial class Pass_merl
                 object temp5 = Pass_merl.Run_template_1(item4);
                 items2.Add(Pass_merl.Run_alpha_1_2(temp5, arg1));
             }
+
             return From(items2);
         }
-            object temp6 = Pass_merl.Run_template_1(arg0);
-            return Pass_merl.Run_alpha_1_2(temp6, arg1);
+        object temp6 = Pass_merl.Run_template_1(arg0);
+
+        return Pass_merl.Run_alpha_1_2(temp6, arg1);
     }
 
     // merl:alpha_1/2
@@ -1339,6 +1463,7 @@ internal static partial class Pass_merl
             }
             object temp10 = From(items3);
             _ = temp10;
+
             return new object[] { "template", tuple2[1], tuple2[2], temp10 };
         }
         if (arg0 is object[] { Length: 1 } tuple11)
@@ -1367,7 +1492,8 @@ internal static partial class Pass_merl
             }
             throw Failure("case_clause", temp16);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // merl:match/2
@@ -1377,58 +1503,60 @@ internal static partial class Pass_merl
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Guard(() =>
-        {
-            object temp2 = Builtin("erlang", "is_list", new object[] { arg0 });
-            return (Truth(temp2) ? Evaluate(() =>
+            if (Guard(() =>
+            {
+                object temp2 = Builtin("erlang", "is_list", new object[] { arg0 });
+
+                return (Truth(temp2) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_list", new object[] { arg1 });
+                }) : "false");
+            }))
+            {
+                object tried3;
+                try
+                {
+                    object temp4 = ListOn(Empty, new object[] { });
+                    object temp5 = Pass_merl.Run_match_1_3(arg0, arg1, temp4);
+                    tried3 = new object[] { "ok", temp5 };
+                }
+                catch (Fault exc6)
+                {
+                    object temp7 = exc6.Triple;
+                    if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "error")
+                    {
+                        return "error";
+                    }
+                    throw;
+                }
+
+                return tried3;
+            }
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { arg0 });
+            }))
+            {
+                object temp10 = new Link(arg1, Empty);
+                next0 = arg0;
+                next1 = temp10;
+                continue;
+            }
+            if (Guard(() =>
             {
                 return Builtin("erlang", "is_list", new object[] { arg1 });
-            }) : "false");
-        }))
-        {
-            object tried3;
-            try
+            }))
             {
-                object temp4 = ListOn(Empty, new object[] {  });
-                object temp5 = Pass_merl.Run_match_1_3(arg0, arg1, temp4);
-                tried3 = new object[] { "ok", temp5 };
+                object temp11 = new Link(arg0, Empty);
+                next0 = temp11;
+                next1 = arg1;
+                continue;
             }
-            catch (Fault exc6)
-            {
-                object temp7 = exc6.Triple;
-                if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "error")
-                {
-                    return "error";
-                }
-                throw;
-            }
-            return tried3;
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg0 });
-        }))
-        {
-            object temp10 = new Link(arg1, Empty);
-            next0 = arg0;
-            next1 = temp10;
-            continue;
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg1 });
-        }))
-        {
-            object temp11 = new Link(arg0, Empty);
-            next0 = temp11;
-            next1 = arg1;
-            continue;
-        }
             object tried12;
             try
             {
                 object temp13 = Pass_merl.Run_template_1(arg0);
-                object temp14 = ListOn(Empty, new object[] {  });
+                object temp14 = ListOn(Empty, new object[] { });
                 object temp15 = Pass_merl.Run_match_template_3(temp13, arg1, temp14);
                 tried12 = new object[] { "ok", temp15 };
             }
@@ -1441,6 +1569,7 @@ internal static partial class Pass_merl
                 }
                 throw;
             }
+
             return tried12;
         }
     }
@@ -1453,19 +1582,20 @@ internal static partial class Pass_merl
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_merl.Run_template_1(cons2.Head);
-            object temp5 = Pass_merl.Run_match_template_3(temp4, cons3.Head, arg2);
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            next2 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return arg2;
-        }
+            if (arg0 is Link cons2 && arg1 is Link cons3)
+            {
+                object temp4 = Pass_merl.Run_template_1(cons2.Head);
+                object temp5 = Pass_merl.Run_match_template_3(temp4, cons3.Head, arg2);
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                next2 = temp5;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return arg2;
+            }
+
             return Builtin("erlang", "error", new object[] { "merl_match_arity" });
         }
     }
@@ -1479,9 +1609,11 @@ internal static partial class Pass_merl
             if (Same(temp3, tuple2[1]))
             {
                 object temp5 = Pass_merl.Run_subtrees_1(arg1);
+
                 return Pass_merl.Run_match_template_1_3(tuple2[3], temp5, arg2);
             }
-                return Builtin("erlang", "throw", new object[] { "error" });
+
+            return Builtin("erlang", "throw", new object[] { "error" });
         }
         if (arg0 is object[] { Length: 1 } tuple6 && (Guard(() =>
         {
@@ -1497,16 +1629,16 @@ internal static partial class Pass_merl
         {
             return Pass_orddict.Run_store_3(tuple7[0], arg1, arg2);
         }
-            object temp8 = Pass_merl.Run_compare_trees_2(arg0, arg1);
-            if (temp8 is "true")
-            {
-                return arg2;
-            }
-            if (temp8 is "false")
-            {
-                return Builtin("erlang", "throw", new object[] { "error" });
-            }
-            throw Failure("case_clause", temp8);
+        object temp8 = Pass_merl.Run_compare_trees_2(arg0, arg1);
+        if (temp8 is "true")
+        {
+            return arg2;
+        }
+        if (temp8 is "false")
+        {
+            return Builtin("erlang", "throw", new object[] { "error" });
+        }
+        throw Failure("case_clause", temp8);
     }
 
     // merl:match_template_1/3
@@ -1515,13 +1647,15 @@ internal static partial class Pass_merl
         if (arg0 is Link cons2 && arg1 is Link cons3)
         {
             object temp4 = Pass_merl.Run_match_template_1_3(cons2.Tail, cons3.Tail, arg2);
+
             return Pass_merl.Run_match_template_2_3(cons2.Head, cons3.Head, temp4);
         }
         if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
         {
             return arg2;
         }
-            return Builtin("erlang", "throw", new object[] { "error" });
+
+        return Builtin("erlang", "throw", new object[] { "error" });
     }
 
     // merl:match_template_2/3
@@ -1532,51 +1666,63 @@ internal static partial class Pass_merl
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 1 } tuple3 && arg1 is Link cons4 && (Guard(() =>
-        {
-            return Binary("=:=", tuple3[0], "_");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple3[0], 0L);
-        })))
-        {
-            next0 = cons2.Tail;
-            next1 = cons4.Tail;
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 1 } tuple6 && arg1 is Link cons7)
-        {
-            object temp8 = Pass_orddict.Run_store_3(tuple6[0], cons7.Head, arg2);
-            next0 = cons5.Tail;
-            next1 = cons7.Tail;
-            next2 = temp8;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "*")
-        {
-            object temp11 = Builtin("lists", "reverse", new object[] { cons9.Tail });
-            object temp12 = Builtin("lists", "reverse", new object[] { arg1 });
-            return Pass_merl.Run_match_glob_4(temp11, temp12, tuple10[1], arg2);
-        }
-        if (arg0 is Link cons13 && arg1 is Link cons14)
-        {
-            object temp15 = Pass_merl.Run_match_template_3(cons13.Head, cons14.Head, arg2);
-            next0 = cons13.Tail;
-            next1 = cons14.Tail;
-            next2 = temp15;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return arg2;
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 1 } tuple3 && arg1 is Link cons4 && (Guard(() =>
+            {
+                return Binary("=:=", tuple3[0], "_");
+            }) || Guard(() =>
+            {
+                return Binary("=:=", tuple3[0], 0L);
+            })))
+            {
+                next0 = cons2.Tail;
+                next1 = cons4.Tail;
+                next2 = arg2;
+                continue;
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 1 } tuple6 && arg1 is Link cons7)
+            {
+                object temp8 = Pass_orddict.Run_store_3(tuple6[0], cons7.Head, arg2);
+                next0 = cons5.Tail;
+                next1 = cons7.Tail;
+                next2 = temp8;
+                continue;
+            }
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "*")
+            {
+                object temp11 = Builtin("lists", "reverse", new object[] { cons9.Tail });
+                object temp12 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return Pass_merl.Run_match_glob_4(
+                    temp11,
+                    temp12,
+                    tuple10[1],
+                    arg2
+                );
+            }
+            if (arg0 is Link cons13 && arg1 is Link cons14)
+            {
+                object temp15 = Pass_merl.Run_match_template_3(cons13.Head, cons14.Head, arg2);
+                next0 = cons13.Tail;
+                next1 = cons14.Tail;
+                next2 = temp15;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return arg2;
+            }
+
             return Builtin("erlang", "throw", new object[] { "error" });
         }
     }
 
     // merl:match_glob/4
-    internal static object Run_match_glob_4(object next0, object next1, object next2, object next3)
+    internal static object Run_match_glob_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1584,35 +1730,38 @@ internal static partial class Pass_merl
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "*")
-        {
-            object temp4 = new Link(tuple3[1], Empty);
-            return Pass_merl.Run_fail_2(Text("multiple glob variables in same match group: ~w"), temp4);
-        }
-        if (arg0 is Link cons5 && arg1 is Link cons6)
-        {
-            object temp7 = Pass_merl.Run_match_template_3(cons5.Head, cons6.Head, arg3);
-            next0 = cons5.Tail;
-            next1 = cons6.Tail;
-            next2 = arg2;
-            next3 = temp7;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && (Guard(() =>
-        {
-            return Binary("=:=", arg2, "_");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", arg2, 0L);
-        })))
-        {
-            return arg3;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp8 = Builtin("lists", "reverse", new object[] { arg1 });
-            return Pass_orddict.Run_store_3(arg2, temp8, arg3);
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "*")
+            {
+                object temp4 = new Link(tuple3[1], Empty);
+
+                return Pass_merl.Run_fail_2(Text("multiple glob variables in same match group: ~w"), temp4);
+            }
+            if (arg0 is Link cons5 && arg1 is Link cons6)
+            {
+                object temp7 = Pass_merl.Run_match_template_3(cons5.Head, cons6.Head, arg3);
+                next0 = cons5.Tail;
+                next1 = cons6.Tail;
+                next2 = arg2;
+                next3 = temp7;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && (Guard(() =>
+            {
+                return Binary("=:=", arg2, "_");
+            }) || Guard(() =>
+            {
+                return Binary("=:=", arg2, 0L);
+            })))
+            {
+                return arg3;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp8 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return Pass_orddict.Run_store_3(arg2, temp8, arg3);
+            }
+
             return Builtin("erlang", "throw", new object[] { "error" });
         }
     }
@@ -1620,29 +1769,32 @@ internal static partial class Pass_merl
     // merl:compare_trees/2
     internal static object Run_compare_trees_2(object arg0, object arg1)
     {
-            object temp2 = Pass_merl.Run_type_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_merl.Run_type_1(arg1);
-            if (Same(temp3, temp2))
+        object temp2 = Pass_merl.Run_type_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_merl.Run_type_1(arg1);
+        if (Same(temp3, temp2))
+        {
+            object temp5 = Pass_merl.Run_subtrees_1(arg0);
+            if (ReferenceEquals(temp5, Empty))
             {
-                object temp5 = Pass_merl.Run_subtrees_1(arg0);
-                if (ReferenceEquals(temp5, Empty))
+                object temp7 = Pass_merl.Run_subtrees_1(arg1);
+                if (ReferenceEquals(temp7, Empty))
                 {
-                    object temp7 = Pass_merl.Run_subtrees_1(arg1);
-                    if (ReferenceEquals(temp7, Empty))
-                    {
-                        return Pass_merl.Run_compare_leaves_3(temp2, arg0, arg1);
-                    }
-                        return "false";
+                    return Pass_merl.Run_compare_leaves_3(temp2, arg0, arg1);
                 }
-                    object temp9 = Pass_merl.Run_subtrees_1(arg1);
-                    if (ReferenceEquals(temp9, Empty))
-                    {
-                        return "false";
-                    }
-                        return Pass_merl.Run_compare_trees_1_2(temp5, temp9);
-            }
+
                 return "false";
+            }
+            object temp9 = Pass_merl.Run_subtrees_1(arg1);
+            if (ReferenceEquals(temp9, Empty))
+            {
+                return "false";
+            }
+
+            return Pass_merl.Run_compare_trees_1_2(temp5, temp9);
+        }
+
+        return "false";
     }
 
     // merl:compare_trees_1/2
@@ -1652,21 +1804,22 @@ internal static partial class Pass_merl
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_merl.Run_compare_trees_2_2(cons2.Head, cons3.Head);
-            if (!Truth(temp4))
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                return temp4;
+                object temp4 = Pass_merl.Run_compare_trees_2_2(cons2.Head, cons3.Head);
+                if (!Truth(temp4))
+                {
+                    return temp4;
+                }
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                continue;
             }
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return "true";
-        }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
@@ -1678,21 +1831,22 @@ internal static partial class Pass_merl
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_merl.Run_compare_trees_2(cons2.Head, cons3.Head);
-            if (!Truth(temp4))
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                return temp4;
+                object temp4 = Pass_merl.Run_compare_trees_2(cons2.Head, cons3.Head);
+                if (!Truth(temp4))
+                {
+                    return temp4;
+                }
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                continue;
             }
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            return "true";
-        }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
@@ -1700,56 +1854,65 @@ internal static partial class Pass_merl
     // merl:compare_leaves/3
     internal static object Run_compare_leaves_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg0;
-            if (temp2 is "atom")
-            {
-                object temp4 = Pass_erl_syntax.Run_atom_value_1(arg1);
-                object temp5 = Pass_erl_syntax.Run_atom_value_1(arg2);
-                return Binary("=:=", temp4, temp5);
-            }
-            if (temp2 is "char")
-            {
-                object temp6 = Pass_erl_syntax.Run_char_value_1(arg1);
-                object temp7 = Pass_erl_syntax.Run_char_value_1(arg2);
-                return Binary("=:=", temp6, temp7);
-            }
-            if (temp2 is "float")
-            {
-                object temp8 = Pass_erl_syntax.Run_float_value_1(arg1);
-                object temp9 = Pass_erl_syntax.Run_float_value_1(arg2);
-                return Binary("=:=", temp8, temp9);
-            }
-            if (temp2 is "integer")
-            {
-                object temp10 = Pass_erl_syntax.Run_integer_value_1(arg1);
-                object temp11 = Pass_erl_syntax.Run_integer_value_1(arg2);
-                return Binary("=:=", temp10, temp11);
-            }
-            if (temp2 is "string")
-            {
-                object temp12 = Pass_erl_syntax.Run_string_value_1(arg1);
-                object temp13 = Pass_erl_syntax.Run_string_value_1(arg2);
-                return Binary("=:=", temp12, temp13);
-            }
-            if (temp2 is "operator")
-            {
-                object temp14 = Pass_erl_syntax.Run_operator_name_1(arg1);
-                object temp15 = Pass_erl_syntax.Run_operator_name_1(arg2);
-                return Binary("=:=", temp14, temp15);
-            }
-            if (temp2 is "text")
-            {
-                object temp16 = Pass_erl_syntax.Run_text_string_1(arg1);
-                object temp17 = Pass_erl_syntax.Run_text_string_1(arg2);
-                return Binary("=:=", temp16, temp17);
-            }
-            if (temp2 is "variable")
-            {
-                object temp18 = Pass_erl_syntax.Run_variable_name_1(arg1);
-                object temp19 = Pass_erl_syntax.Run_variable_name_1(arg2);
-                return Binary("=:=", temp18, temp19);
-            }
-                return "true";
+        object temp2 = arg0;
+        if (temp2 is "atom")
+        {
+            object temp4 = Pass_erl_syntax.Run_atom_value_1(arg1);
+            object temp5 = Pass_erl_syntax.Run_atom_value_1(arg2);
+
+            return Binary("=:=", temp4, temp5);
+        }
+        if (temp2 is "char")
+        {
+            object temp6 = Pass_erl_syntax.Run_char_value_1(arg1);
+            object temp7 = Pass_erl_syntax.Run_char_value_1(arg2);
+
+            return Binary("=:=", temp6, temp7);
+        }
+        if (temp2 is "float")
+        {
+            object temp8 = Pass_erl_syntax.Run_float_value_1(arg1);
+            object temp9 = Pass_erl_syntax.Run_float_value_1(arg2);
+
+            return Binary("=:=", temp8, temp9);
+        }
+        if (temp2 is "integer")
+        {
+            object temp10 = Pass_erl_syntax.Run_integer_value_1(arg1);
+            object temp11 = Pass_erl_syntax.Run_integer_value_1(arg2);
+
+            return Binary("=:=", temp10, temp11);
+        }
+        if (temp2 is "string")
+        {
+            object temp12 = Pass_erl_syntax.Run_string_value_1(arg1);
+            object temp13 = Pass_erl_syntax.Run_string_value_1(arg2);
+
+            return Binary("=:=", temp12, temp13);
+        }
+        if (temp2 is "operator")
+        {
+            object temp14 = Pass_erl_syntax.Run_operator_name_1(arg1);
+            object temp15 = Pass_erl_syntax.Run_operator_name_1(arg2);
+
+            return Binary("=:=", temp14, temp15);
+        }
+        if (temp2 is "text")
+        {
+            object temp16 = Pass_erl_syntax.Run_text_string_1(arg1);
+            object temp17 = Pass_erl_syntax.Run_text_string_1(arg2);
+
+            return Binary("=:=", temp16, temp17);
+        }
+        if (temp2 is "variable")
+        {
+            object temp18 = Pass_erl_syntax.Run_variable_name_1(arg1);
+            object temp19 = Pass_erl_syntax.Run_variable_name_1(arg2);
+
+            return Binary("=:=", temp18, temp19);
+        }
+
+        return "true";
     }
 
     // merl:switch/2
@@ -1765,18 +1928,35 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_list", new object[] { tuple3[1] });
         }))
         {
-            return Transfer(() => Pass_merl.Step_Run_switch_1_4(arg0, tuple3[0], tuple3[1], cons2.Tail));
+            return Transfer(() => Pass_merl.Step_Run_switch_1_4(
+                arg0,
+                tuple3[0],
+                tuple3[1],
+                cons2.Tail
+            ));
         }
         if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5)
         {
             object temp6 = new Link(tuple5[1], Empty);
-            return Transfer(() => Pass_merl.Step_Run_switch_1_4(arg0, tuple5[0], temp6, cons4.Tail));
+
+            return Transfer(() => Pass_merl.Step_Run_switch_1_4(
+                arg0,
+                tuple5[0],
+                temp6,
+                cons4.Tail
+            ));
         }
         if (arg1 is Link cons7 && cons7.Head is object[] { Length: 3 } tuple8)
         {
             object temp9 = new object[] { tuple8[1], tuple8[2] };
             object temp10 = new Link(temp9, Empty);
-            return Transfer(() => Pass_merl.Step_Run_switch_1_4(arg0, tuple8[0], temp10, cons7.Tail));
+
+            return Transfer(() => Pass_merl.Step_Run_switch_1_4(
+                arg0,
+                tuple8[0],
+                temp10,
+                cons7.Tail
+            ));
         }
         if (arg1 is Link cons11 && Guard(() =>
         {
@@ -1784,42 +1964,79 @@ internal static partial class Pass_merl
         }))
         {
             object temp12 = cons11.Head;
-            return Apply(temp12, new object[] {  });
+
+            return Apply(temp12, new object[] { });
         }
         if (ReferenceEquals(arg1, Empty))
         {
             return Builtin("erlang", "error", new object[] { "merl_switch_clause" });
         }
-            return Builtin("erlang", "error", new object[] { "merl_switch_badarg" });
+
+        return Builtin("erlang", "error", new object[] { "merl_switch_badarg" });
     }
 
     // merl:switch_1/4
-    internal static object Run_switch_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_switch_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_switch_1_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_switch_1_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_switch_1_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_switch_1_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_merl.Run_match_2(arg1, arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
-            {
-                return Transfer(() => Pass_merl.Step_Run_switch_2_4(tuple4[1], arg2, arg0, arg3));
-            }
-            if (temp2 is "error")
-            {
-                return Transfer(() => Pass_merl.Step_Run_switch_2(arg0, arg3));
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_merl.Run_match_2(arg1, arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
+        {
+            return Transfer(() => Pass_merl.Step_Run_switch_2_4(
+                tuple4[1],
+                arg2,
+                arg0,
+                arg3
+            ));
+        }
+        if (temp2 is "error")
+        {
+            return Transfer(() => Pass_merl.Step_Run_switch_2(arg0, arg3));
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // merl:switch_2/4
-    internal static object Run_switch_2_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_switch_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_switch_2_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_switch_2_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_switch_2_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_switch_2_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1827,44 +2044,48 @@ internal static partial class Pass_merl
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "is_function", new object[] { tuple3[0], 1L });
-            return (Truth(temp4) ? Evaluate(() =>
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
             {
-                return Builtin("erlang", "is_function", new object[] { tuple3[1], 1L });
-            }) : "false");
-        }))
-        {
-            object temp5 = tuple3[0];
-            object temp6 = Apply(temp5, new object[] { arg0 });
-            if (temp6 is "true")
+                object temp4 = Builtin("erlang", "is_function", new object[] { tuple3[0], 1L });
+
+                return (Truth(temp4) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_function", new object[] { tuple3[1], 1L });
+                }) : "false");
+            }))
             {
-                object temp8 = tuple3[1];
-                return Apply(temp8, new object[] { arg0 });
+                object temp5 = tuple3[0];
+                object temp6 = Apply(temp5, new object[] { arg0 });
+                if (temp6 is "true")
+                {
+                    object temp8 = tuple3[1];
+
+                    return Apply(temp8, new object[] { arg0 });
+                }
+                if (temp6 is "false")
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
+                }
+                throw Failure("case_clause", temp6);
             }
-            if (temp6 is "false")
+            if (arg1 is Link cons9 && Guard(() =>
             {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = arg2;
-                next3 = arg3;
-                continue;
+                return Builtin("erlang", "is_function", new object[] { cons9.Head, 1L });
+            }))
+            {
+                object temp10 = cons9.Head;
+
+                return Apply(temp10, new object[] { arg0 });
             }
-            throw Failure("case_clause", temp6);
-        }
-        if (arg1 is Link cons9 && Guard(() =>
-        {
-            return Builtin("erlang", "is_function", new object[] { cons9.Head, 1L });
-        }))
-        {
-            object temp10 = cons9.Head;
-            return Apply(temp10, new object[] { arg0 });
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return Transfer(() => Pass_merl.Step_Run_switch_2(arg2, arg3));
-        }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return Transfer(() => Pass_merl.Step_Run_switch_2(arg2, arg3));
+            }
+
             return Builtin("erlang", "error", new object[] { "merl_switch_badarg" });
         }
     }
@@ -1872,17 +2093,19 @@ internal static partial class Pass_merl
     // merl:fail/1
     internal static object Run_fail_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_merl.Run_fail_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_merl.Run_fail_2(arg0, temp2);
     }
 
     // merl:fail/2
     internal static object Run_fail_2(object arg0, object arg1)
     {
-            object temp2 = Pass_io_lib.Run_format_2(arg0, arg1);
-            object temp3 = Builtin("lists", "flatten", new object[] { temp2 });
-            object temp4 = new object[] { "error", temp3 };
-            return Builtin("erlang", "throw", new object[] { temp4 });
+        object temp2 = Pass_io_lib.Run_format_2(arg0, arg1);
+        object temp3 = Builtin("lists", "flatten", new object[] { temp2 });
+        object temp4 = new object[] { "error", temp3 };
+
+        return Builtin("erlang", "throw", new object[] { temp4 });
     }
 
     // merl:flatten_text/1
@@ -1893,17 +2116,22 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_list", new object[] { cons2.Head });
         }))
         {
-            object temp9 = new Closure(2, args3 =>
+            object temp9 = new Closure(
+                2,
+                args3 =>
             {
                 object result5;
                 object merged_S_7;
                 object merged_T_8;
-                    object temp6 = new Link(10L, args3[1]);
-                    result5 = Binary("\u002B\u002B", args3[0], temp6);
+                object temp6 = new Link(10L, args3[1]);
+                result5 = Binary("\u002B\u002B", args3[0], temp6);
                 merged_S_7 = args3[0];
                 merged_T_8 = args3[1];
+
                 return result5;
-            });
+            }
+            );
+
             return Builtin("lists", "foldr", new object[] { temp9, Empty, arg0 });
         }
         if (arg0 is Link cons10 && Guard(() =>
@@ -1911,18 +2139,23 @@ internal static partial class Pass_merl
             return Builtin("erlang", "is_binary", new object[] { cons10.Head });
         }))
         {
-            object temp18 = new Closure(2, args11 =>
+            object temp18 = new Closure(
+                2,
+                args11 =>
             {
                 object result13;
                 object merged_S_16;
                 object merged_T_17;
-                    object temp14 = Builtin("erlang", "binary_to_list", new object[] { args11[0] });
-                    object temp15 = new Link(10L, args11[1]);
-                    result13 = Binary("\u002B\u002B", temp14, temp15);
+                object temp14 = Builtin("erlang", "binary_to_list", new object[] { args11[0] });
+                object temp15 = new Link(10L, args11[1]);
+                result13 = Binary("\u002B\u002B", temp14, temp15);
                 merged_S_16 = args11[0];
                 merged_T_17 = args11[1];
+
                 return result13;
-            });
+            }
+            );
+
             return Builtin("lists", "foldr", new object[] { temp18, Empty, arg0 });
         }
         if (Guard(() =>
@@ -1932,181 +2165,209 @@ internal static partial class Pass_merl
         {
             return Builtin("erlang", "binary_to_list", new object[] { arg0 });
         }
-            return arg0;
+
+        return arg0;
     }
 
     // merl:metavar/1
     internal static object Run_metavar_1(object arg0)
     {
-            object temp2 = Pass_merl.Run_type_1(arg0);
-            if (temp2 is "atom")
+        object temp2 = Pass_merl.Run_type_1(arg0);
+        if (temp2 is "atom")
+        {
+            object temp4 = Pass_erl_syntax.Run_atom_name_1(arg0);
+            if (temp4 is Link cons6 && Same(cons6.Head, 64L) && Guard(() =>
             {
-                object temp4 = Pass_erl_syntax.Run_atom_name_1(arg0);
-                if (temp4 is Link cons6 && Same(cons6.Head, 64L) && Guard(() =>
-                {
-                    object temp7 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons6.Tail, temp7);
-                }))
-                {
-                    object temp8 = Binary("\u002B\u002B", Text("v"), cons6.Tail);
-                    return new object[] { temp8 };
-                }
-                    return "false";
-            }
-            if (temp2 is "variable")
+                object temp7 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons6.Tail, temp7);
+            }))
             {
-                object temp9 = Pass_erl_syntax.Run_variable_literal_1(arg0);
-                if (temp9 is Link cons11 && Same(cons11.Head, 95L) && cons11.Tail is Link cons12 && Same(cons12.Head, 64L) && Guard(() =>
-                {
-                    object temp13 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", cons12.Tail, temp13);
-                }))
-                {
-                    object temp14 = Binary("\u002B\u002B", Text("v"), cons12.Tail);
-                    return new object[] { temp14 };
-                }
-                    return "false";
+                object temp8 = Binary("\u002B\u002B", Text("v"), cons6.Tail);
+
+                return new object[] { temp8 };
             }
-            if (temp2 is "integer")
+
+            return "false";
+        }
+        if (temp2 is "variable")
+        {
+            object temp9 = Pass_erl_syntax.Run_variable_literal_1(arg0);
+            if (temp9 is Link cons11 && Same(cons11.Head, 95L) && cons11.Tail is Link cons12 && Same(cons12.Head, 64L) && Guard(() =>
             {
-                object temp15 = Pass_erl_syntax.Run_integer_value_1(arg0);
-                if (Guard(() =>
-                {
-                    return Binary("\u003E=", temp15, 9090L);
-                }))
-                {
-                    object temp17 = Builtin("erlang", "integer_to_list", new object[] { temp15 });
-                    if (temp17 is Link cons19 && Same(cons19.Head, 57L) && cons19.Tail is Link cons20 && Same(cons20.Head, 48L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L))
-                    {
-                        object temp22 = Binary("\u002B\u002B", Text("n"), cons21.Tail);
-                        return new object[] { temp22 };
-                    }
-                        return "false";
-                }
-                    return "false";
-            }
-            if (temp2 is "string")
+                object temp13 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", cons12.Tail, temp13);
+            }))
             {
-                object temp23 = Pass_erl_syntax.Run_string_value_1(arg0);
-                if (temp23 is Link cons25 && Same(cons25.Head, 39L) && cons25.Tail is Link cons26 && Same(cons26.Head, 64L))
-                {
-                    object temp27 = Binary("\u002B\u002B", Text("v"), cons26.Tail);
-                    return new object[] { temp27 };
-                }
-                    return "false";
+                object temp14 = Binary("\u002B\u002B", Text("v"), cons12.Tail);
+
+                return new object[] { temp14 };
             }
+
+            return "false";
+        }
+        if (temp2 is "integer")
+        {
+            object temp15 = Pass_erl_syntax.Run_integer_value_1(arg0);
+            if (Guard(() =>
+            {
+                return Binary("\u003E=", temp15, 9090L);
+            }))
+            {
+                object temp17 = Builtin("erlang", "integer_to_list", new object[] { temp15 });
+                if (temp17 is Link cons19 && Same(cons19.Head, 57L) && cons19.Tail is Link cons20 && Same(cons20.Head, 48L) && cons20.Tail is Link cons21 && Same(cons21.Head, 57L))
+                {
+                    object temp22 = Binary("\u002B\u002B", Text("n"), cons21.Tail);
+
+                    return new object[] { temp22 };
+                }
+
                 return "false";
+            }
+
+            return "false";
+        }
+        if (temp2 is "string")
+        {
+            object temp23 = Pass_erl_syntax.Run_string_value_1(arg0);
+            if (temp23 is Link cons25 && Same(cons25.Head, 39L) && cons25.Tail is Link cons26 && Same(cons26.Head, 64L))
+            {
+                object temp27 = Binary("\u002B\u002B", Text("v"), cons26.Tail);
+
+                return new object[] { temp27 };
+            }
+
+            return "false";
+        }
+
+        return "false";
     }
 
     // merl:type/1
     internal static object Run_type_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg0);
-            if (temp2 is "nil")
-            {
-                return "list";
-            }
-                return temp2;
+        object temp2 = Pass_erl_syntax.Run_type_1(arg0);
+        if (temp2 is "nil")
+        {
+            return "list";
+        }
+
+        return temp2;
     }
 
     // merl:subtrees/1
     internal static object Run_subtrees_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_type_1(arg0);
-            if (temp2 is "tuple")
+        object temp2 = Pass_erl_syntax.Run_type_1(arg0);
+        if (temp2 is "tuple")
+        {
+            object temp4 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
+
+            return new Link(temp4, Empty);
+        }
+        if (temp2 is "nil")
+        {
+            object temp5 = ListOn(Empty, new object[] { });
+            object temp6 = ListOn(Empty, new object[] { });
+
+            return ListOn(Empty, new object[] { temp5, temp6 });
+        }
+        if (temp2 is "list")
+        {
+            object temp7 = Pass_erl_syntax.Run_list_suffix_1(arg0);
+            if (temp7 is "none")
             {
-                object temp4 = Pass_erl_syntax.Run_tuple_elements_1(arg0);
-                return new Link(temp4, Empty);
+                object temp9 = Pass_erl_syntax.Run_list_prefix_1(arg0);
+                object temp10 = ListOn(Empty, new object[] { });
+
+                return ListOn(Empty, new object[] { temp9, temp10 });
             }
-            if (temp2 is "nil")
+            object temp11 = Pass_erl_syntax.Run_list_prefix_1(arg0);
+            object temp12 = new Link(temp7, Empty);
+
+            return ListOn(Empty, new object[] { temp11, temp12 });
+        }
+        if (temp2 is "binary_field")
+        {
+            object temp13 = Pass_erl_syntax.Run_binary_field_body_1(arg0);
+            object temp14 = new Link(temp13, Empty);
+            object temp15 = Pass_erl_syntax.Run_binary_field_types_1(arg0);
+
+            return ListOn(Empty, new object[] { temp14, temp15 });
+        }
+        if (temp2 is "clause")
+        {
+            object temp16 = Pass_erl_syntax.Run_clause_guard_1(arg0);
+            if (temp16 is "none")
             {
-                object temp5 = ListOn(Empty, new object[] {  });
-                object temp6 = ListOn(Empty, new object[] {  });
-                return ListOn(Empty, new object[] { temp5, temp6 });
+                object temp18 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
+                object temp19 = ListOn(Empty, new object[] { });
+                object temp20 = Pass_erl_syntax.Run_clause_body_1(arg0);
+
+                return ListOn(Empty, new object[] { temp18, temp19, temp20 });
             }
-            if (temp2 is "list")
+            object temp21 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
+            object temp22 = new Link(temp16, Empty);
+            object temp23 = Pass_erl_syntax.Run_clause_body_1(arg0);
+
+            return ListOn(Empty, new object[] { temp21, temp22, temp23 });
+        }
+        if (temp2 is "receive_expr")
+        {
+            object temp24 = Pass_erl_syntax.Run_receive_expr_timeout_1(arg0);
+            if (temp24 is "none")
             {
-                object temp7 = Pass_erl_syntax.Run_list_suffix_1(arg0);
-                if (temp7 is "none")
-                {
-                    object temp9 = Pass_erl_syntax.Run_list_prefix_1(arg0);
-                    object temp10 = ListOn(Empty, new object[] {  });
-                    return ListOn(Empty, new object[] { temp9, temp10 });
-                }
-                    object temp11 = Pass_erl_syntax.Run_list_prefix_1(arg0);
-                    object temp12 = new Link(temp7, Empty);
-                    return ListOn(Empty, new object[] { temp11, temp12 });
+                object temp26 = Pass_erl_syntax.Run_receive_expr_clauses_1(arg0);
+                object temp27 = ListOn(Empty, new object[] { });
+                object temp28 = ListOn(Empty, new object[] { });
+
+                return ListOn(Empty, new object[] { temp26, temp27, temp28 });
             }
-            if (temp2 is "binary_field")
+            object temp29 = Pass_erl_syntax.Run_receive_expr_clauses_1(arg0);
+            object temp30 = new Link(temp24, Empty);
+            object temp31 = Pass_erl_syntax.Run_receive_expr_action_1(arg0);
+
+            return ListOn(Empty, new object[] { temp29, temp30, temp31 });
+        }
+        if (temp2 is "record_expr")
+        {
+            object temp32 = Pass_erl_syntax.Run_record_expr_argument_1(arg0);
+            if (temp32 is "none")
             {
-                object temp13 = Pass_erl_syntax.Run_binary_field_body_1(arg0);
-                object temp14 = new Link(temp13, Empty);
-                object temp15 = Pass_erl_syntax.Run_binary_field_types_1(arg0);
-                return ListOn(Empty, new object[] { temp14, temp15 });
+                object temp34 = ListOn(Empty, new object[] { });
+                object temp35 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
+                object temp36 = new Link(temp35, Empty);
+                object temp37 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
+
+                return ListOn(Empty, new object[] { temp34, temp36, temp37 });
             }
-            if (temp2 is "clause")
+            object temp38 = new Link(temp32, Empty);
+            object temp39 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
+            object temp40 = new Link(temp39, Empty);
+            object temp41 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
+
+            return ListOn(Empty, new object[] { temp38, temp40, temp41 });
+        }
+        if (temp2 is "record_field")
+        {
+            object temp42 = Pass_erl_syntax.Run_record_field_value_1(arg0);
+            if (temp42 is "none")
             {
-                object temp16 = Pass_erl_syntax.Run_clause_guard_1(arg0);
-                if (temp16 is "none")
-                {
-                    object temp18 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
-                    object temp19 = ListOn(Empty, new object[] {  });
-                    object temp20 = Pass_erl_syntax.Run_clause_body_1(arg0);
-                    return ListOn(Empty, new object[] { temp18, temp19, temp20 });
-                }
-                    object temp21 = Pass_erl_syntax.Run_clause_patterns_1(arg0);
-                    object temp22 = new Link(temp16, Empty);
-                    object temp23 = Pass_erl_syntax.Run_clause_body_1(arg0);
-                    return ListOn(Empty, new object[] { temp21, temp22, temp23 });
+                object temp44 = Pass_erl_syntax.Run_record_field_name_1(arg0);
+                object temp45 = new Link(temp44, Empty);
+                object temp46 = ListOn(Empty, new object[] { });
+
+                return ListOn(Empty, new object[] { temp45, temp46 });
             }
-            if (temp2 is "receive_expr")
-            {
-                object temp24 = Pass_erl_syntax.Run_receive_expr_timeout_1(arg0);
-                if (temp24 is "none")
-                {
-                    object temp26 = Pass_erl_syntax.Run_receive_expr_clauses_1(arg0);
-                    object temp27 = ListOn(Empty, new object[] {  });
-                    object temp28 = ListOn(Empty, new object[] {  });
-                    return ListOn(Empty, new object[] { temp26, temp27, temp28 });
-                }
-                    object temp29 = Pass_erl_syntax.Run_receive_expr_clauses_1(arg0);
-                    object temp30 = new Link(temp24, Empty);
-                    object temp31 = Pass_erl_syntax.Run_receive_expr_action_1(arg0);
-                    return ListOn(Empty, new object[] { temp29, temp30, temp31 });
-            }
-            if (temp2 is "record_expr")
-            {
-                object temp32 = Pass_erl_syntax.Run_record_expr_argument_1(arg0);
-                if (temp32 is "none")
-                {
-                    object temp34 = ListOn(Empty, new object[] {  });
-                    object temp35 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
-                    object temp36 = new Link(temp35, Empty);
-                    object temp37 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
-                    return ListOn(Empty, new object[] { temp34, temp36, temp37 });
-                }
-                    object temp38 = new Link(temp32, Empty);
-                    object temp39 = Pass_erl_syntax.Run_record_expr_type_1(arg0);
-                    object temp40 = new Link(temp39, Empty);
-                    object temp41 = Pass_erl_syntax.Run_record_expr_fields_1(arg0);
-                    return ListOn(Empty, new object[] { temp38, temp40, temp41 });
-            }
-            if (temp2 is "record_field")
-            {
-                object temp42 = Pass_erl_syntax.Run_record_field_value_1(arg0);
-                if (temp42 is "none")
-                {
-                    object temp44 = Pass_erl_syntax.Run_record_field_name_1(arg0);
-                    object temp45 = new Link(temp44, Empty);
-                    object temp46 = ListOn(Empty, new object[] {  });
-                    return ListOn(Empty, new object[] { temp45, temp46 });
-                }
-                    object temp47 = Pass_erl_syntax.Run_record_field_name_1(arg0);
-                    object temp48 = new Link(temp47, Empty);
-                    object temp49 = new Link(temp42, Empty);
-                    return ListOn(Empty, new object[] { temp48, temp49 });
-            }
-                return Pass_erl_syntax.Run_subtrees_1(arg0);
+            object temp47 = Pass_erl_syntax.Run_record_field_name_1(arg0);
+            object temp48 = new Link(temp47, Empty);
+            object temp49 = new Link(temp42, Empty);
+
+            return ListOn(Empty, new object[] { temp48, temp49 });
+        }
+
+        return Pass_erl_syntax.Run_subtrees_1(arg0);
     }
 
     // merl:make_tree/2
@@ -2160,7 +2421,8 @@ internal static partial class Pass_merl
         {
             return Pass_erl_syntax.Run_record_field_2(cons38.Head, cons40.Head);
         }
-            return Pass_erl_syntax.Run_make_tree_2(arg0, arg1);
+
+        return Pass_erl_syntax.Run_make_tree_2(arg0, arg1);
     }
 
     // merl:merge_comments/3
@@ -2174,12 +2436,23 @@ internal static partial class Pass_merl
         {
             return arg2;
         }
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_merl.Run_merge_comments_4(arg0, arg1, arg2, temp3);
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_merl.Run_merge_comments_4(
+            arg0,
+            arg1,
+            arg2,
+            temp3
+        );
     }
 
     // merl:merge_comments/4
-    internal static object Run_merge_comments_4(object next0, object next1, object next2, object next3)
+    internal static object Run_merge_comments_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2187,82 +2460,82 @@ internal static partial class Pass_merl
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (ReferenceEquals(arg1, Empty) && ReferenceEquals(arg2, Empty) && arg3 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
-        {
-            return cons2.Head;
-        }
-        if (ReferenceEquals(arg1, Empty) && arg2 is Link cons3 && ReferenceEquals(cons3.Tail, Empty) && ReferenceEquals(arg3, Empty))
-        {
-            return cons3.Head;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg3, arg2 });
-        }
-        if (ReferenceEquals(arg2, Empty))
-        {
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = ListOn(Empty, new object[] {  });
-            var items6 = new List<object>();
-            object temp7 = arg1;
-            foreach (object item8 in Each(temp7))
+            if (ReferenceEquals(arg1, Empty) && ReferenceEquals(arg2, Empty) && arg3 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
             {
-                if (!(item8 is object[] { Length: 4 } tuple9))
+                return cons2.Head;
+            }
+            if (ReferenceEquals(arg1, Empty) && arg2 is Link cons3 && ReferenceEquals(cons3.Tail, Empty) && ReferenceEquals(arg3, Empty))
+            {
+                return cons3.Head;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg3, arg2 });
+            }
+            if (ReferenceEquals(arg2, Empty))
+            {
+                object temp4 = ListOn(Empty, new object[] { });
+                object temp5 = ListOn(Empty, new object[] { });
+                var items6 = new List<object>();
+                object temp7 = arg1;
+                foreach (object item8 in Each(temp7))
                 {
+                    if (!(item8 is object[] { Length: 4 } tuple9))
+                    {
+                        continue;
+                    }
+                    object temp10 = Pass_erl_syntax.Run_comment_2(tuple9[2], tuple9[3]);
+                    object temp11 = Binary("\u002B", arg0, tuple9[0]);
+                    object temp12 = Binary("-", temp11, 1L);
+                    object temp13 = Pass_merl.Run_anno_1(temp12);
+                    items6.Add(Pass_erl_syntax.Run_set_pos_2(temp10, temp13));
+                }
+                object temp14 = From(items6);
+                object temp15 = Binary("\u002B\u002B", temp14, arg3);
+                next0 = arg0;
+                next1 = temp4;
+                next2 = temp5;
+                next3 = temp15;
+                continue;
+            }
+            if (arg1 is Link cons16 && arg2 is Link cons17)
+            {
+                object temp18 = cons16.Head;
+                if (!(temp18 is object[] { Length: 4 } tuple19))
+                {
+                    throw Failure("badmatch", temp18);
+                }
+                _ = temp18;
+                object temp20 = Binary("\u002B", arg0, tuple19[0]);
+                object temp21 = Binary("-", temp20, 1L);
+                _ = temp21;
+                object temp22 = Pass_merl.Run_get_line_1(cons17.Head);
+                if (Guard(() =>
+                {
+                    return Binary("\u003C", temp22, temp21);
+                }))
+                {
+                    object temp24 = new Link(cons16.Head, cons16.Tail);
+                    object temp25 = new Link(cons17.Head, arg3);
+                    next0 = arg0;
+                    next1 = temp24;
+                    next2 = cons17.Tail;
+                    next3 = temp25;
                     continue;
                 }
-                object temp10 = Pass_erl_syntax.Run_comment_2(tuple9[2], tuple9[3]);
-                object temp11 = Binary("\u002B", arg0, tuple9[0]);
-                object temp12 = Binary("-", temp11, 1L);
-                object temp13 = Pass_merl.Run_anno_1(temp12);
-                items6.Add(Pass_erl_syntax.Run_set_pos_2(temp10, temp13));
-            }
-            object temp14 = From(items6);
-            object temp15 = Binary("\u002B\u002B", temp14, arg3);
-            next0 = arg0;
-            next1 = temp4;
-            next2 = temp5;
-            next3 = temp15;
-            continue;
-        }
-        if (arg1 is Link cons16 && arg2 is Link cons17)
-        {
-            object temp18 = cons16.Head;
-            if (!(temp18 is object[] { Length: 4 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = Binary("\u002B", arg0, tuple19[0]);
-            object temp21 = Binary("-", temp20, 1L);
-            _ = temp21;
-            object temp22 = Pass_merl.Run_get_line_1(cons17.Head);
-            if (Guard(() =>
-            {
-                return Binary("\u003C", temp22, temp21);
-            }))
-            {
-                object temp24 = new Link(cons16.Head, cons16.Tail);
-                object temp25 = new Link(cons17.Head, arg3);
-                next0 = arg0;
-                next1 = temp24;
-                next2 = cons17.Tail;
-                next3 = temp25;
-                continue;
-            }
-            if (Same(temp22, temp21))
-            {
-                object temp26 = Pass_erl_syntax.Run_comment_2(tuple19[2], tuple19[3]);
-                object temp27 = new Link(temp26, Empty);
-                object temp28 = Pass_erl_syntax.Run_add_postcomments_2(temp27, cons17.Head);
-                _ = temp28;
-                object temp29 = new Link(temp28, cons17.Tail);
-                next0 = arg0;
-                next1 = cons16.Tail;
-                next2 = temp29;
-                next3 = arg3;
-                continue;
-            }
+                if (Same(temp22, temp21))
+                {
+                    object temp26 = Pass_erl_syntax.Run_comment_2(tuple19[2], tuple19[3]);
+                    object temp27 = new Link(temp26, Empty);
+                    object temp28 = Pass_erl_syntax.Run_add_postcomments_2(temp27, cons17.Head);
+                    _ = temp28;
+                    object temp29 = new Link(temp28, cons17.Tail);
+                    next0 = arg0;
+                    next1 = cons16.Tail;
+                    next2 = temp29;
+                    next3 = arg3;
+                    continue;
+                }
                 object temp30 = Pass_erl_syntax.Run_comment_2(tuple19[2], tuple19[3]);
                 object temp31 = new Link(temp30, Empty);
                 object temp32 = Pass_erl_syntax.Run_add_precomments_2(temp31, cons17.Head);
@@ -2273,29 +2546,30 @@ internal static partial class Pass_merl
                 next2 = temp33;
                 next3 = arg3;
                 continue;
-        }
-        throw NoClause("merl", "merge_comments", new object[] { arg0, arg1, arg2, arg3 });
+            }
+            throw NoClause("merl", "merge_comments", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // merl:a0/0
     internal static object Run_a0_0()
     {
-            return Pass_merl.Run_anno_1(0L);
+        return Pass_merl.Run_anno_1(0L);
     }
 
     // merl:anno/1
     internal static object Run_anno_1(object arg0)
     {
-            return Pass_erl_anno.Run_new_1(arg0);
+        return Pass_erl_anno.Run_new_1(arg0);
     }
 
     // merl:get_line/1
     internal static object Run_get_line_1(object arg0)
     {
-            object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
-            _ = temp2;
-            return Pass_erl_anno.Run_line_1(temp2);
+        object temp2 = Pass_erl_syntax.Run_get_pos_1(arg0);
+        _ = temp2;
+
+        return Pass_erl_anno.Run_line_1(temp2);
     }
 
 }

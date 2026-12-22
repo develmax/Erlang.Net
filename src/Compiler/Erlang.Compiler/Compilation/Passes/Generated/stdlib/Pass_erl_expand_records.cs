@@ -25,70 +25,74 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_expand_records
 {
     // erl_expand_records:module/2
     internal static object Run_module_2(object arg0, object arg1)
     {
-            _ = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "false" });
-            object temp2 = Pass_erl_expand_records.Run_compiler_options_1(arg0);
-            object temp3 = Binary("\u002B\u002B", arg1, temp2);
-            _ = temp3;
-            object temp4 = Pass_erl_expand_records.Run_init_calltype_1(arg0);
-            object temp5 = Pass_erl_expand_records.Run_init_rec_mod_1(arg0);
-            object temp6 = Table.Empty;
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = Builtin("lists", "member", new object[] { "dialyzer", temp3 });
-            object temp9 = Builtin("lists", "member", new object[] { "expand_inits", temp3 });
-            object temp10 = Pass_erl_expand_records.Run_strict_record_tests_1(temp3);
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp12 = ListOn(Empty, new object[] {  });
-            object temp13 = new object[] { "exprec", 0L, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, "" };
-            _ = temp13;
-            object temp14 = Pass_erl_expand_records.Run_forms_2(arg0, temp13);
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            _ = Builtin("erlang", "erase", new object[] { "erl_expand_records_in_guard" });
-            return tuple15[0];
+        _ = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "false" });
+        object temp2 = Pass_erl_expand_records.Run_compiler_options_1(arg0);
+        object temp3 = Binary("\u002B\u002B", arg1, temp2);
+        _ = temp3;
+        object temp4 = Pass_erl_expand_records.Run_init_calltype_1(arg0);
+        object temp5 = Pass_erl_expand_records.Run_init_rec_mod_1(arg0);
+        object temp6 = Table.Empty;
+        object temp7 = ListOn(Empty, new object[] { });
+        object temp8 = Builtin("lists", "member", new object[] { "dialyzer", temp3 });
+        object temp9 = Builtin("lists", "member", new object[] { "expand_inits", temp3 });
+        object temp10 = Pass_erl_expand_records.Run_strict_record_tests_1(temp3);
+        object temp11 = ListOn(Empty, new object[] { });
+        object temp12 = ListOn(Empty, new object[] { });
+        object temp13 = new object[] { "exprec", 0L, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, "" };
+        _ = temp13;
+        object temp14 = Pass_erl_expand_records.Run_forms_2(arg0, temp13);
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        _ = Builtin("erlang", "erase", new object[] { "erl_expand_records_in_guard" });
+
+        return tuple15[0];
     }
 
     // erl_expand_records:compiler_options/1
     internal static object Run_compiler_options_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
-                {
-                    continue;
-                }
-                items2.Add(tuple5[3]);
+                continue;
             }
-            object temp6 = From(items2);
-            return Builtin("lists", "flatten", new object[] { temp6 });
+            items2.Add(tuple5[3]);
+        }
+        object temp6 = From(items2);
+
+        return Builtin("lists", "flatten", new object[] { temp6 });
     }
 
     // erl_expand_records:init_calltype/1
     internal static object Run_init_calltype_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 5 } tuple5 && tuple5[0] is "function"))
             {
-                if (!(item4 is object[] { Length: 5 } tuple5 && tuple5[0] is "function"))
-                {
-                    continue;
-                }
-                object temp6 = new object[] { tuple5[2], tuple5[3] };
-                items2.Add(new object[] { temp6, "local" });
+                continue;
             }
-            object temp7 = MapFromPairs(items2);
-            _ = temp7;
-            return Pass_erl_expand_records.Run_init_calltype_imports_2(arg0, temp7);
+            object temp6 = new object[] { tuple5[2], tuple5[3] };
+            items2.Add(new object[] { temp6, "local" });
+        }
+        object temp7 = MapFromPairs(items2);
+        _ = temp7;
+
+        return Pass_erl_expand_records.Run_init_calltype_imports_2(arg0, temp7);
     }
 
     // erl_expand_records:init_calltype_imports/2
@@ -98,63 +102,68 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "import" && tuple3[3] is object[] { Length: 2 } tuple4)
-        {
-            object temp5 = Builtin("erlang", "is_atom", new object[] { tuple4[0] });
-            if (!(temp5 is "true"))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "import" && tuple3[3] is object[] { Length: 2 } tuple4)
             {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp13 = new Closure(2, args6 =>
-            {
-                object result8;
-                object merged_FA_11;
-                object merged_Acc_12;
+                object temp5 = Builtin("erlang", "is_atom", new object[] { tuple4[0] });
+                if (!(temp5 is "true"))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                object temp13 = new Closure(
+                    2,
+                    args6 =>
+                {
+                    object result8;
+                    object merged_FA_11;
+                    object merged_Acc_12;
                     object temp9 = args6[1];
                     object temp10 = new object[] { "imported", tuple4[0] };
                     result8 = ExpectMap(temp9).Set(args6[0], temp10, false);
-                merged_FA_11 = args6[0];
-                merged_Acc_12 = args6[1];
-                return result8;
-            });
-            object temp14 = Builtin("lists", "foldl", new object[] { temp13, arg1, tuple4[1] });
-            _ = temp14;
-            next0 = cons2.Tail;
-            next1 = temp14;
-            continue;
-        }
-        if (arg0 is Link cons15)
-        {
-            next0 = cons15.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_expand_records", "init_calltype_imports", new object[] { arg0, arg1 });
+                    merged_FA_11 = args6[0];
+                    merged_Acc_12 = args6[1];
+
+                    return result8;
+                }
+                );
+                object temp14 = Builtin("lists", "foldl", new object[] { temp13, arg1, tuple4[1] });
+                _ = temp14;
+                next0 = cons2.Tail;
+                next1 = temp14;
+                continue;
+            }
+            if (arg0 is Link cons15)
+            {
+                next0 = cons15.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_expand_records", "init_calltype_imports", new object[] { arg0, arg1 });
         }
     }
 
     // erl_expand_records:init_rec_mod/1
     internal static object Run_init_rec_mod_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "native_record" && tuple5[3] is object[] { Length: 2 } tuple6))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "native_record" && tuple5[3] is object[] { Length: 2 } tuple6))
-                {
-                    continue;
-                }
-                object temp7 = new object[] { "local", tuple6[1] };
-                items2.Add(new object[] { tuple6[0], temp7 });
+                continue;
             }
-            object temp8 = MapFromPairs(items2);
-            _ = temp8;
-            return Pass_erl_expand_records.Run_init_rec_mod_imports_2(arg0, temp8);
+            object temp7 = new object[] { "local", tuple6[1] };
+            items2.Add(new object[] { tuple6[0], temp7 });
+        }
+        object temp8 = MapFromPairs(items2);
+        _ = temp8;
+
+        return Pass_erl_expand_records.Run_init_rec_mod_imports_2(arg0, temp8);
     }
 
     // erl_expand_records:init_rec_mod_imports/2
@@ -164,43 +173,47 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "import_record" && tuple3[3] is object[] { Length: 2 } tuple4)
-        {
-            object temp5 = Builtin("erlang", "is_atom", new object[] { tuple4[0] });
-            if (!(temp5 is "true"))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "import_record" && tuple3[3] is object[] { Length: 2 } tuple4)
             {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp13 = new Closure(2, args6 =>
-            {
-                object result8;
-                object merged_S_11;
-                object merged_Acc_12;
+                object temp5 = Builtin("erlang", "is_atom", new object[] { tuple4[0] });
+                if (!(temp5 is "true"))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                object temp13 = new Closure(
+                    2,
+                    args6 =>
+                {
+                    object result8;
+                    object merged_S_11;
+                    object merged_Acc_12;
                     object temp9 = args6[1];
                     object temp10 = new object[] { "imported", tuple4[0] };
                     result8 = ExpectMap(temp9).Set(args6[0], temp10, false);
-                merged_S_11 = args6[0];
-                merged_Acc_12 = args6[1];
-                return result8;
-            });
-            object temp14 = Builtin("lists", "foldl", new object[] { temp13, arg1, tuple4[1] });
-            _ = temp14;
-            next0 = cons2.Tail;
-            next1 = temp14;
-            continue;
-        }
-        if (arg0 is Link cons15)
-        {
-            next0 = cons15.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_expand_records", "init_rec_mod_imports", new object[] { arg0, arg1 });
+                    merged_S_11 = args6[0];
+                    merged_Acc_12 = args6[1];
+
+                    return result8;
+                }
+                );
+                object temp14 = Builtin("lists", "foldl", new object[] { temp13, arg1, tuple4[1] });
+                _ = temp14;
+                next0 = cons2.Tail;
+                next1 = temp14;
+                continue;
+            }
+            if (arg0 is Link cons15)
+            {
+                next0 = cons15.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_expand_records", "init_rec_mod_imports", new object[] { arg0, arg1 });
         }
     }
 
@@ -228,6 +241,7 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp13;
             object temp15 = new Link(cons2.Head, tuple14[0]);
+
             return new object[] { temp15, tuple14[1] };
         }
         if (arg0 is Link cons16 && cons16.Head is object[] { Length: 5 } tuple17 && tuple17[0] is "function")
@@ -246,6 +260,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp20;
             object temp22 = new object[] { "function", tuple17[1], tuple17[2], tuple17[3], tuple19[0] };
             object temp23 = new Link(temp22, tuple21[0]);
+
             return new object[] { temp23, tuple21[1] };
         }
         if (arg0 is Link cons24 && cons24.Head is object[] { Length: 4 } tuple25 && tuple25[0] is "attribute" && tuple25[2] is "module")
@@ -262,6 +277,7 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp29;
             object temp31 = new Link(cons24.Head, tuple30[0]);
+
             return new object[] { temp31, tuple30[1] };
         }
         if (arg0 is Link cons32)
@@ -273,11 +289,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp33;
             object temp35 = new Link(cons32.Head, tuple34[0]);
+
             return new object[] { temp35, tuple34[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp36 = ListOn(Empty, new object[] {  });
+            object temp36 = ListOn(Empty, new object[] { });
+
             return new object[] { temp36, arg1 };
         }
         throw NoClause("erl_expand_records", "forms", new object[] { arg0, arg1 });
@@ -320,11 +338,13 @@ internal static partial class Pass_erl_expand_records
             _ = temp12;
             object temp14 = new object[] { "clause", tuple3[1], tuple9[0], tuple9[1], tuple11[0] };
             object temp15 = new Link(temp14, tuple13[0]);
+
             return new object[] { temp15, tuple13[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp16 = ListOn(Empty, new object[] {  });
+            object temp16 = ListOn(Empty, new object[] { });
+
             return new object[] { temp16, arg1 };
         }
         throw NoClause("erl_expand_records", "clauses", new object[] { arg0, arg1 });
@@ -333,7 +353,7 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:head/2
     internal static object Run_head_2(object arg0, object arg1)
     {
-            return Pass_erl_expand_records.Run_pattern_list_2(arg0, arg1);
+        return Pass_erl_expand_records.Run_pattern_list_2(arg0, arg1);
     }
 
     // erl_expand_records:pattern/2
@@ -343,236 +363,255 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var" && tuple2[2] is "_")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple3 && tuple3[0] is "var")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple4 && tuple4[0] is "char")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "integer")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple6 && tuple6[0] is "float")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "string")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple9 && tuple9[0] is "nil")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple10 && tuple10[0] is "cons")
-        {
-            object temp11 = Pass_erl_expand_records.Run_pattern_2(tuple10[2], arg1);
-            if (!(temp11 is object[] { Length: 2 } tuple12))
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var" && tuple2[2] is "_")
             {
-                throw Failure("badmatch", temp11);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp11;
-            object temp13 = Pass_erl_expand_records.Run_pattern_2(tuple10[3], tuple12[1]);
-            if (!(temp13 is object[] { Length: 2 } tuple14))
+            if (arg0 is object[] { Length: 3 } tuple3 && tuple3[0] is "var")
             {
-                throw Failure("badmatch", temp13);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp13;
-            object temp15 = new object[] { "cons", tuple10[1], tuple12[0], tuple14[0] };
-            return new object[] { temp15, tuple14[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "tuple")
-        {
-            object temp17 = Pass_erl_expand_records.Run_pattern_list_2(tuple16[2], arg1);
-            if (!(temp17 is object[] { Length: 2 } tuple18))
+            if (arg0 is object[] { Length: 3 } tuple4 && tuple4[0] is "char")
             {
-                throw Failure("badmatch", temp17);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp17;
-            object temp19 = new object[] { "tuple", tuple16[1], tuple18[0] };
-            return new object[] { temp19, tuple18[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "map")
-        {
-            object temp21 = Pass_erl_expand_records.Run_pattern_list_2(tuple20[2], arg1);
-            if (!(temp21 is object[] { Length: 2 } tuple22))
+            if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "integer")
             {
-                throw Failure("badmatch", temp21);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp21;
-            object temp23 = new object[] { "map", tuple20[1], tuple22[0] };
-            return new object[] { temp23, tuple22[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple24 && tuple24[0] is "map_field_exact")
-        {
-            object temp25 = Pass_erl_expand_records.Run_expr_2(tuple24[2], arg1);
-            if (!(temp25 is object[] { Length: 2 } tuple26))
+            if (arg0 is object[] { Length: 3 } tuple6 && tuple6[0] is "float")
             {
-                throw Failure("badmatch", temp25);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp25;
-            object temp27 = Pass_erl_expand_records.Run_pattern_2(tuple24[3], tuple26[1]);
-            if (!(temp27 is object[] { Length: 2 } tuple28))
+            if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
             {
-                throw Failure("badmatch", temp27);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp27;
-            object temp29 = new object[] { "map_field_exact", tuple24[1], tuple26[0], tuple28[0] };
-            return new object[] { temp29, tuple28[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple30 && tuple30[0] is "record_field")
-        {
-            object temp31 = Pass_erl_expand_records.Run_pattern_2(tuple30[3], arg1);
-            if (!(temp31 is object[] { Length: 2 } tuple32))
+            if (arg0 is object[] { Length: 3 } tuple8 && tuple8[0] is "string")
             {
-                throw Failure("badmatch", temp31);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp31;
-            object temp33 = new object[] { "record_field", tuple30[1], tuple30[2], tuple32[0] };
-            return new object[] { temp33, tuple32[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple34 && tuple34[0] is "record_index")
-        {
-            object temp35 = Pass_erl_expand_records.Run_record_fields_3(tuple34[2], tuple34[1], arg1);
-            object temp36 = Pass_erl_expand_records.Run_index_expr_4(tuple34[1], tuple34[3], tuple34[2], temp35);
-            return new object[] { temp36, arg1 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple37 && tuple37[0] is "record" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple37[2] });
-        }))
-        {
-            object temp38 = Record(arg1, "exprec", 12)[3];
-            if (temp38 is Table map40 && map40.Find(tuple37[2], out var entry41) && entry41 is object[] { Length: 2 } tuple42 && tuple42[0] is "local")
+            if (arg0 is object[] { Length: 2 } tuple9 && tuple9[0] is "nil")
             {
-                object temp43 = Pass_erl_expand_records.Run_pattern_list_2(tuple37[3], arg1);
-                if (!(temp43 is object[] { Length: 2 } tuple44))
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple10 && tuple10[0] is "cons")
+            {
+                object temp11 = Pass_erl_expand_records.Run_pattern_2(tuple10[2], arg1);
+                if (!(temp11 is object[] { Length: 2 } tuple12))
                 {
-                    throw Failure("badmatch", temp43);
+                    throw Failure("badmatch", temp11);
                 }
-                _ = temp43;
-                object temp45 = new object[] { "record", tuple37[1], tuple37[2], tuple44[0] };
-                return new object[] { temp45, tuple44[1] };
-            }
-            if (temp38 is Table map46 && map46.Find(tuple37[2], out var entry47) && entry47 is object[] { Length: 2 } tuple48 && tuple48[0] is "imported")
-            {
-                object temp49 = new object[] { tuple48[1], tuple37[2] };
-                object temp50 = new object[] { "record", tuple37[1], temp49, tuple37[3] };
-                next0 = temp50;
-                next1 = arg1;
-                continue;
-            }
-            if (temp38 is Table map51)
-            {
-                object temp52 = Pass_erl_expand_records.Run_record_fields_3(tuple37[2], tuple37[1], arg1);
-                _ = temp52;
-                object temp53 = Pass_erl_expand_records.Run_pattern_fields_2(temp52, tuple37[3]);
-                object temp54 = Pass_erl_expand_records.Run_pattern_list_2(temp53, arg1);
-                if (!(temp54 is object[] { Length: 2 } tuple55))
+                _ = temp11;
+                object temp13 = Pass_erl_expand_records.Run_pattern_2(tuple10[3], tuple12[1]);
+                if (!(temp13 is object[] { Length: 2 } tuple14))
                 {
-                    throw Failure("badmatch", temp54);
+                    throw Failure("badmatch", temp13);
                 }
-                _ = temp54;
-                object temp56 = Pass_erl_expand_records.Run_mark_record_2(tuple37[1], tuple55[1]);
-                _ = temp56;
-                object temp57 = new object[] { "atom", tuple37[1], tuple37[2] };
-                object temp58 = new Link(temp57, tuple55[0]);
-                object temp59 = new object[] { "tuple", temp56, temp58 };
-                return new object[] { temp59, tuple55[1] };
+                _ = temp13;
+                object temp15 = new object[] { "cons", tuple10[1], tuple12[0], tuple14[0] };
+
+                return new object[] { temp15, tuple14[1] };
             }
-            throw Failure("case_clause", temp38);
-        }
-        if (arg0 is object[] { Length: 4 } tuple60 && tuple60[0] is "record" && ReferenceEquals(tuple60[2], Empty))
-        {
-            object temp61 = Pass_erl_expand_records.Run_pattern_list_2(tuple60[3], arg1);
-            if (!(temp61 is object[] { Length: 2 } tuple62))
+            if (arg0 is object[] { Length: 3 } tuple16 && tuple16[0] is "tuple")
             {
-                throw Failure("badmatch", temp61);
+                object temp17 = Pass_erl_expand_records.Run_pattern_list_2(tuple16[2], arg1);
+                if (!(temp17 is object[] { Length: 2 } tuple18))
+                {
+                    throw Failure("badmatch", temp17);
+                }
+                _ = temp17;
+                object temp19 = new object[] { "tuple", tuple16[1], tuple18[0] };
+
+                return new object[] { temp19, tuple18[1] };
             }
-            _ = temp61;
-            object temp63 = ListOn(Empty, new object[] {  });
-            object temp64 = new object[] { "record", tuple60[1], temp63, tuple62[0] };
-            return new object[] { temp64, tuple62[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple65 && tuple65[0] is "record" && tuple65[2] is object[] { Length: 2 } tuple66)
-        {
-            object temp67 = Pass_erl_expand_records.Run_pattern_list_2(tuple65[3], arg1);
-            if (!(temp67 is object[] { Length: 2 } tuple68))
+            if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "map")
             {
-                throw Failure("badmatch", temp67);
+                object temp21 = Pass_erl_expand_records.Run_pattern_list_2(tuple20[2], arg1);
+                if (!(temp21 is object[] { Length: 2 } tuple22))
+                {
+                    throw Failure("badmatch", temp21);
+                }
+                _ = temp21;
+                object temp23 = new object[] { "map", tuple20[1], tuple22[0] };
+
+                return new object[] { temp23, tuple22[1] };
             }
-            _ = temp67;
-            object temp69 = new object[] { "record", tuple65[1], tuple65[2], tuple68[0] };
-            return new object[] { temp69, tuple68[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple70 && tuple70[0] is "bin")
-        {
-            object temp71 = Pass_erl_expand_records.Run_pattern_bin_2(tuple70[2], arg1);
-            if (!(temp71 is object[] { Length: 2 } tuple72))
+            if (arg0 is object[] { Length: 4 } tuple24 && tuple24[0] is "map_field_exact")
             {
-                throw Failure("badmatch", temp71);
+                object temp25 = Pass_erl_expand_records.Run_expr_2(tuple24[2], arg1);
+                if (!(temp25 is object[] { Length: 2 } tuple26))
+                {
+                    throw Failure("badmatch", temp25);
+                }
+                _ = temp25;
+                object temp27 = Pass_erl_expand_records.Run_pattern_2(tuple24[3], tuple26[1]);
+                if (!(temp27 is object[] { Length: 2 } tuple28))
+                {
+                    throw Failure("badmatch", temp27);
+                }
+                _ = temp27;
+                object temp29 = new object[] { "map_field_exact", tuple24[1], tuple26[0], tuple28[0] };
+
+                return new object[] { temp29, tuple28[1] };
             }
-            _ = temp71;
-            object temp73 = new object[] { "bin", tuple70[1], tuple72[0] };
-            return new object[] { temp73, tuple72[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple74 && tuple74[0] is "match")
-        {
-            object temp75 = Pass_erl_expand_records.Run_pattern_2(tuple74[3], arg1);
-            if (!(temp75 is object[] { Length: 2 } tuple76))
+            if (arg0 is object[] { Length: 4 } tuple30 && tuple30[0] is "record_field")
             {
-                throw Failure("badmatch", temp75);
+                object temp31 = Pass_erl_expand_records.Run_pattern_2(tuple30[3], arg1);
+                if (!(temp31 is object[] { Length: 2 } tuple32))
+                {
+                    throw Failure("badmatch", temp31);
+                }
+                _ = temp31;
+                object temp33 = new object[] { "record_field", tuple30[1], tuple30[2], tuple32[0] };
+
+                return new object[] { temp33, tuple32[1] };
             }
-            _ = temp75;
-            object temp77 = Pass_erl_expand_records.Run_pattern_2(tuple74[2], tuple76[1]);
-            if (!(temp77 is object[] { Length: 2 } tuple78))
+            if (arg0 is object[] { Length: 4 } tuple34 && tuple34[0] is "record_index")
             {
-                throw Failure("badmatch", temp77);
+                object temp35 = Pass_erl_expand_records.Run_record_fields_3(tuple34[2], tuple34[1], arg1);
+                object temp36 = Pass_erl_expand_records.Run_index_expr_4(
+                    tuple34[1],
+                    tuple34[3],
+                    tuple34[2],
+                    temp35
+                );
+
+                return new object[] { temp36, arg1 };
             }
-            _ = temp77;
-            object temp79 = new object[] { "match", tuple74[1], tuple78[0], tuple76[0] };
-            return new object[] { temp79, tuple78[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple80 && tuple80[0] is "op")
-        {
-            object temp81 = Pass_erl_expand_records.Run_pattern_2(tuple80[3], arg1);
-            if (!(temp81 is object[] { Length: 2 } tuple82))
+            if (arg0 is object[] { Length: 4 } tuple37 && tuple37[0] is "record" && Guard(() =>
             {
-                throw Failure("badmatch", temp81);
-            }
-            _ = temp81;
-            object temp83 = new object[] { "op", tuple80[1], tuple80[2], tuple82[0] };
-            return new object[] { temp83, tuple82[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple84 && tuple84[0] is "op")
-        {
-            object temp85 = Pass_erl_expand_records.Run_pattern_2(tuple84[3], arg1);
-            if (!(temp85 is object[] { Length: 2 } tuple86))
+                return Builtin("erlang", "is_atom", new object[] { tuple37[2] });
+            }))
             {
-                throw Failure("badmatch", temp85);
+                object temp38 = Record(arg1, "exprec", 12)[3];
+                if (temp38 is Table map40 && map40.Find(tuple37[2], out var entry41) && entry41 is object[] { Length: 2 } tuple42 && tuple42[0] is "local")
+                {
+                    object temp43 = Pass_erl_expand_records.Run_pattern_list_2(tuple37[3], arg1);
+                    if (!(temp43 is object[] { Length: 2 } tuple44))
+                    {
+                        throw Failure("badmatch", temp43);
+                    }
+                    _ = temp43;
+                    object temp45 = new object[] { "record", tuple37[1], tuple37[2], tuple44[0] };
+
+                    return new object[] { temp45, tuple44[1] };
+                }
+                if (temp38 is Table map46 && map46.Find(tuple37[2], out var entry47) && entry47 is object[] { Length: 2 } tuple48 && tuple48[0] is "imported")
+                {
+                    object temp49 = new object[] { tuple48[1], tuple37[2] };
+                    object temp50 = new object[] { "record", tuple37[1], temp49, tuple37[3] };
+                    next0 = temp50;
+                    next1 = arg1;
+                    continue;
+                }
+                if (temp38 is Table map51)
+                {
+                    object temp52 = Pass_erl_expand_records.Run_record_fields_3(tuple37[2], tuple37[1], arg1);
+                    _ = temp52;
+                    object temp53 = Pass_erl_expand_records.Run_pattern_fields_2(temp52, tuple37[3]);
+                    object temp54 = Pass_erl_expand_records.Run_pattern_list_2(temp53, arg1);
+                    if (!(temp54 is object[] { Length: 2 } tuple55))
+                    {
+                        throw Failure("badmatch", temp54);
+                    }
+                    _ = temp54;
+                    object temp56 = Pass_erl_expand_records.Run_mark_record_2(tuple37[1], tuple55[1]);
+                    _ = temp56;
+                    object temp57 = new object[] { "atom", tuple37[1], tuple37[2] };
+                    object temp58 = new Link(temp57, tuple55[0]);
+                    object temp59 = new object[] { "tuple", temp56, temp58 };
+
+                    return new object[] { temp59, tuple55[1] };
+                }
+                throw Failure("case_clause", temp38);
             }
-            _ = temp85;
-            object temp87 = Pass_erl_expand_records.Run_pattern_2(tuple84[4], tuple86[1]);
-            if (!(temp87 is object[] { Length: 2 } tuple88))
+            if (arg0 is object[] { Length: 4 } tuple60 && tuple60[0] is "record" && ReferenceEquals(tuple60[2], Empty))
             {
-                throw Failure("badmatch", temp87);
+                object temp61 = Pass_erl_expand_records.Run_pattern_list_2(tuple60[3], arg1);
+                if (!(temp61 is object[] { Length: 2 } tuple62))
+                {
+                    throw Failure("badmatch", temp61);
+                }
+                _ = temp61;
+                object temp63 = ListOn(Empty, new object[] { });
+                object temp64 = new object[] { "record", tuple60[1], temp63, tuple62[0] };
+
+                return new object[] { temp64, tuple62[1] };
             }
-            _ = temp87;
-            object temp89 = new object[] { "op", tuple84[1], tuple84[2], tuple86[0], tuple88[0] };
-            return new object[] { temp89, tuple88[1] };
-        }
-        throw NoClause("erl_expand_records", "pattern", new object[] { arg0, arg1 });
+            if (arg0 is object[] { Length: 4 } tuple65 && tuple65[0] is "record" && tuple65[2] is object[] { Length: 2 } tuple66)
+            {
+                object temp67 = Pass_erl_expand_records.Run_pattern_list_2(tuple65[3], arg1);
+                if (!(temp67 is object[] { Length: 2 } tuple68))
+                {
+                    throw Failure("badmatch", temp67);
+                }
+                _ = temp67;
+                object temp69 = new object[] { "record", tuple65[1], tuple65[2], tuple68[0] };
+
+                return new object[] { temp69, tuple68[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple70 && tuple70[0] is "bin")
+            {
+                object temp71 = Pass_erl_expand_records.Run_pattern_bin_2(tuple70[2], arg1);
+                if (!(temp71 is object[] { Length: 2 } tuple72))
+                {
+                    throw Failure("badmatch", temp71);
+                }
+                _ = temp71;
+                object temp73 = new object[] { "bin", tuple70[1], tuple72[0] };
+
+                return new object[] { temp73, tuple72[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple74 && tuple74[0] is "match")
+            {
+                object temp75 = Pass_erl_expand_records.Run_pattern_2(tuple74[3], arg1);
+                if (!(temp75 is object[] { Length: 2 } tuple76))
+                {
+                    throw Failure("badmatch", temp75);
+                }
+                _ = temp75;
+                object temp77 = Pass_erl_expand_records.Run_pattern_2(tuple74[2], tuple76[1]);
+                if (!(temp77 is object[] { Length: 2 } tuple78))
+                {
+                    throw Failure("badmatch", temp77);
+                }
+                _ = temp77;
+                object temp79 = new object[] { "match", tuple74[1], tuple78[0], tuple76[0] };
+
+                return new object[] { temp79, tuple78[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple80 && tuple80[0] is "op")
+            {
+                object temp81 = Pass_erl_expand_records.Run_pattern_2(tuple80[3], arg1);
+                if (!(temp81 is object[] { Length: 2 } tuple82))
+                {
+                    throw Failure("badmatch", temp81);
+                }
+                _ = temp81;
+                object temp83 = new object[] { "op", tuple80[1], tuple80[2], tuple82[0] };
+
+                return new object[] { temp83, tuple82[1] };
+            }
+            if (arg0 is object[] { Length: 5 } tuple84 && tuple84[0] is "op")
+            {
+                object temp85 = Pass_erl_expand_records.Run_pattern_2(tuple84[3], arg1);
+                if (!(temp85 is object[] { Length: 2 } tuple86))
+                {
+                    throw Failure("badmatch", temp85);
+                }
+                _ = temp85;
+                object temp87 = Pass_erl_expand_records.Run_pattern_2(tuple84[4], tuple86[1]);
+                if (!(temp87 is object[] { Length: 2 } tuple88))
+                {
+                    throw Failure("badmatch", temp87);
+                }
+                _ = temp87;
+                object temp89 = new object[] { "op", tuple84[1], tuple84[2], tuple86[0], tuple88[0] };
+
+                return new object[] { temp89, tuple88[1] };
+            }
+            throw NoClause("erl_expand_records", "pattern", new object[] { arg0, arg1 });
         }
     }
 
@@ -594,11 +633,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "pattern_list", new object[] { arg0, arg1 });
@@ -622,11 +663,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "guard", new object[] { arg0, arg1 });
@@ -635,18 +678,19 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:guard_tests/2
     internal static object Run_guard_tests_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_expand_records.Run_guard_tests1_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            object temp5 = ListOn(Empty, new object[] {  });
-            var record6 = (object[])Record(temp4, "exprec", 12).Clone();
-            record6[10] = temp5;
-            object temp7 = record6;
-            return new object[] { tuple3[0], temp7 };
+        object temp2 = Pass_erl_expand_records.Run_guard_tests1_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        object temp5 = ListOn(Empty, new object[] { });
+        var record6 = (object[])Record(temp4, "exprec", 12).Clone();
+        record6[10] = temp5;
+        object temp7 = record6;
+
+        return new object[] { tuple3[0], temp7 };
     }
 
     // erl_expand_records:guard_tests1/2
@@ -667,11 +711,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "guard_tests1", new object[] { arg0, arg1 });
@@ -680,23 +726,28 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:guard_test/2
     internal static object Run_guard_test_2(object arg0, object arg1)
     {
-            object temp9 = new Closure(0, args2 =>
+        object temp9 = new Closure(
+            0,
+            args2 =>
+        {
+            object result4;
+            object merged_G1_7;
+            object merged_St1_8;
+            object temp5 = Pass_erl_expand_records.Run_guard_test1_2(arg0, arg1);
+            if (!(temp5 is object[] { Length: 2 } tuple6))
             {
-                object result4;
-                object merged_G1_7;
-                object merged_St1_8;
-                    object temp5 = Pass_erl_expand_records.Run_guard_test1_2(arg0, arg1);
-                    if (!(temp5 is object[] { Length: 2 } tuple6))
-                    {
-                        throw Failure("badmatch", temp5);
-                    }
-                    _ = temp5;
-                    result4 = Pass_erl_expand_records.Run_strict_record_access_2(tuple6[0], tuple6[1]);
-                merged_G1_7 = tuple6[0];
-                merged_St1_8 = tuple6[1];
-                return result4;
-            });
-            return Pass_erl_expand_records.Run_in_guard_1(temp9);
+                throw Failure("badmatch", temp5);
+            }
+            _ = temp5;
+            result4 = Pass_erl_expand_records.Run_strict_record_access_2(tuple6[0], tuple6[1]);
+            merged_G1_7 = tuple6[0];
+            merged_St1_8 = tuple6[1];
+
+            return result4;
+        }
+        );
+
+        return Pass_erl_expand_records.Run_in_guard_1(temp9);
     }
 
     // erl_expand_records:guard_test1/2
@@ -709,9 +760,11 @@ internal static partial class Pass_erl_expand_records
             object temp6 = new object[] { "atom", tuple3[1], temp5 };
             _ = temp6;
             object temp7 = new object[] { "call", tuple2[1], temp6, tuple2[3] };
+
             return Pass_erl_expand_records.Run_expr_2(temp7, arg1);
         }
-            return Pass_erl_expand_records.Run_expr_2(arg0, arg1);
+
+        return Pass_erl_expand_records.Run_expr_2(arg0, arg1);
     }
 
     // erl_expand_records:normalise_test/2
@@ -765,133 +818,184 @@ internal static partial class Pass_erl_expand_records
         {
             return "is_tuple";
         }
-            return arg0;
+
+        return arg0;
     }
 
     // erl_expand_records:is_in_guard/0
     internal static object Run_is_in_guard_0()
     {
-            return Builtin("erlang", "get", new object[] { "erl_expand_records_in_guard" });
+        return Builtin("erlang", "get", new object[] { "erl_expand_records_in_guard" });
     }
 
     // erl_expand_records:in_guard/1
     internal static object Run_in_guard_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "true" });
-            _ = temp2;
-            object temp3 = arg0;
-            object temp4 = Apply(temp3, new object[] {  });
-            _ = temp4;
-            object temp5 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", temp2 });
-            if (!(temp5 is "true"))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            return temp4;
+        object temp2 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "true" });
+        _ = temp2;
+        object temp3 = arg0;
+        object temp4 = Apply(temp3, new object[] { });
+        _ = temp4;
+        object temp5 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", temp2 });
+        if (!(temp5 is "true"))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+
+        return temp4;
     }
 
     // erl_expand_records:not_in_guard/1
     internal static object Run_not_in_guard_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "false" });
-            _ = temp2;
-            object temp3 = arg0;
-            object temp4 = Apply(temp3, new object[] {  });
-            _ = temp4;
-            object temp5 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", temp2 });
-            if (!(temp5 is "false"))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            return temp4;
+        object temp2 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", "false" });
+        _ = temp2;
+        object temp3 = arg0;
+        object temp4 = Apply(temp3, new object[] { });
+        _ = temp4;
+        object temp5 = Builtin("erlang", "put", new object[] { "erl_expand_records_in_guard", temp2 });
+        if (!(temp5 is "false"))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+
+        return temp4;
     }
 
     // erl_expand_records:record_test/4
-    internal static object Run_record_test_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_record_test_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_record_test_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_record_test_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_record_test_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_record_test_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
-            _ = temp2;
-            object temp3 = new object[] { "atom", temp2, "erlang" };
-            object temp4 = new object[] { "atom", temp2, "is_record" };
-            object temp5 = new object[] { "remote", temp2, temp3, temp4 };
-            _ = temp5;
-            object temp6 = Record(arg3, "exprec", 12)[3];
-            if (temp6 is Table map8 && map8.Find(arg2, out var entry9))
+        object temp2 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
+        _ = temp2;
+        object temp3 = new object[] { "atom", temp2, "erlang" };
+        object temp4 = new object[] { "atom", temp2, "is_record" };
+        object temp5 = new object[] { "remote", temp2, temp3, temp4 };
+        _ = temp5;
+        object temp6 = Record(arg3, "exprec", 12)[3];
+        if (temp6 is Table map8 && map8.Find(arg2, out var entry9))
+        {
+            object temp10 = entry9;
+            object result11;
+            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "local")
             {
-                object temp10 = entry9;
-                object result11;
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "local")
-                {
-                    result11 = Record(arg3, "exprec", 12)[11];
-                }
-                else if (temp10 is object[] { Length: 2 } tuple13 && tuple13[0] is "imported")
-                {
-                    result11 = tuple13[1];
-                }
-                else
-                {
-                    throw Failure("case_clause", temp10);
-                }
-                object temp14 = result11;
-                _ = temp14;
-                object temp15 = new object[] { "atom", arg0, temp14 };
-                object temp16 = new object[] { "atom", arg0, arg2 };
-                object temp17 = ListOn(Empty, new object[] { arg1, temp15, temp16 });
-                object temp18 = new object[] { "call", temp2, temp5, temp17 };
-                return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp18, arg3));
+                result11 = Record(arg3, "exprec", 12)[11];
             }
-            if (temp6 is Table map19)
+            else if (temp10 is object[] { Length: 2 } tuple13 && tuple13[0] is "imported")
             {
-                object temp20 = Pass_erl_expand_records.Run_is_in_guard_0();
-                if (temp20 is "false")
-                {
-                    return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_in_body_5(arg0, temp5, arg1, arg2, arg3));
-                }
-                if (temp20 is "true")
-                {
-                    return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_in_guard_5(arg0, temp5, arg1, arg2, arg3));
-                }
-                throw Failure("case_clause", temp20);
+                result11 = tuple13[1];
             }
-            throw Failure("case_clause", temp6);
+            else
+            {
+                throw Failure("case_clause", temp10);
+            }
+            object temp14 = result11;
+            _ = temp14;
+            object temp15 = new object[] { "atom", arg0, temp14 };
+            object temp16 = new object[] { "atom", arg0, arg2 };
+            object temp17 = ListOn(Empty, new object[] { arg1, temp15, temp16 });
+            object temp18 = new object[] { "call", temp2, temp5, temp17 };
+
+            return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp18, arg3));
+        }
+        if (temp6 is Table map19)
+        {
+            object temp20 = Pass_erl_expand_records.Run_is_in_guard_0();
+            if (temp20 is "false")
+            {
+                return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_in_body_5(
+                    arg0,
+                    temp5,
+                    arg1,
+                    arg2,
+                    arg3
+                ));
+            }
+            if (temp20 is "true")
+            {
+                return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_in_guard_5(
+                    arg0,
+                    temp5,
+                    arg1,
+                    arg2,
+                    arg3
+                ));
+            }
+            throw Failure("case_clause", temp20);
+        }
+        throw Failure("case_clause", temp6);
     }
 
     // erl_expand_records:record_test_in_guard/5
-    internal static object Run_record_test_in_guard_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_record_test_in_guard_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_record_test_in_guard_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_record_test_in_guard_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_record_test_in_guard_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_record_test_in_guard_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_erl_expand_records.Run_not_a_tuple_1(arg2);
-            if (temp2 is "true")
-            {
-                object temp4 = new object[] { "atom", arg0, "false" };
-                return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp4, arg4));
-            }
-            if (temp2 is "false")
-            {
-                object temp5 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
-                _ = temp5;
-                object temp6 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
-                _ = temp6;
-                object temp7 = new object[] { "atom", arg0, arg3 };
-                object temp8 = Builtin("erlang", "length", new object[] { temp5 });
-                object temp9 = Binary("\u002B", temp8, 1L);
-                object temp10 = new object[] { "integer", arg0, temp9 };
-                object temp11 = ListOn(Empty, new object[] { arg2, temp7, temp10 });
-                object temp12 = new object[] { "call", temp6, arg1, temp11 };
-                return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp12, arg4));
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_erl_expand_records.Run_not_a_tuple_1(arg2);
+        if (temp2 is "true")
+        {
+            object temp4 = new object[] { "atom", arg0, "false" };
+
+            return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp4, arg4));
+        }
+        if (temp2 is "false")
+        {
+            object temp5 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
+            _ = temp5;
+            object temp6 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
+            _ = temp6;
+            object temp7 = new object[] { "atom", arg0, arg3 };
+            object temp8 = Builtin("erlang", "length", new object[] { temp5 });
+            object temp9 = Binary("\u002B", temp8, 1L);
+            object temp10 = new object[] { "integer", arg0, temp9 };
+            object temp11 = ListOn(Empty, new object[] { arg2, temp7, temp10 });
+            object temp12 = new object[] { "call", temp6, arg1, temp11 };
+
+            return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp12, arg4));
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_expand_records:not_a_tuple/1
@@ -941,37 +1045,57 @@ internal static partial class Pass_erl_expand_records
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_expand_records:record_test_in_body/5
-    internal static object Run_record_test_in_body_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_record_test_in_body_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_record_test_in_body_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_record_test_in_body_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_record_test_in_body_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_record_test_in_body_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
-            _ = temp2;
-            object temp3 = Pass_erl_expand_records.Run_new_var_2(arg0, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
-            _ = temp5;
-            object temp6 = new object[] { "match", arg0, tuple4[0], arg2 };
-            object temp7 = new object[] { "atom", arg0, arg3 };
-            object temp8 = Builtin("erlang", "length", new object[] { temp2 });
-            object temp9 = Binary("\u002B", temp8, 1L);
-            object temp10 = new object[] { "integer", arg0, temp9 };
-            object temp11 = ListOn(Empty, new object[] { tuple4[0], temp7, temp10 });
-            object temp12 = new object[] { "call", temp5, arg1, temp11 };
-            object temp13 = ListOn(Empty, new object[] { temp6, temp12 });
-            object temp14 = new object[] { "block", arg0, temp13 };
-            return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp14, tuple4[1]));
+        object temp2 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
+        _ = temp2;
+        object temp3 = Pass_erl_expand_records.Run_new_var_2(arg0, arg4);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
+        _ = temp5;
+        object temp6 = new object[] { "match", arg0, tuple4[0], arg2 };
+        object temp7 = new object[] { "atom", arg0, arg3 };
+        object temp8 = Builtin("erlang", "length", new object[] { temp2 });
+        object temp9 = Binary("\u002B", temp8, 1L);
+        object temp10 = new object[] { "integer", arg0, temp9 };
+        object temp11 = ListOn(Empty, new object[] { tuple4[0], temp7, temp10 });
+        object temp12 = new object[] { "call", temp5, arg1, temp11 };
+        object temp13 = ListOn(Empty, new object[] { temp6, temp12 });
+        object temp14 = new object[] { "block", arg0, temp13 };
+
+        return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp14, tuple4[1]));
     }
 
     // erl_expand_records:expr_or_exprs/2
@@ -984,7 +1108,8 @@ internal static partial class Pass_erl_expand_records
         {
             return Pass_erl_expand_records.Run_exprs_2(arg0, arg1);
         }
-            return Pass_erl_expand_records.Run_expr_2(arg0, arg1);
+
+        return Pass_erl_expand_records.Run_expr_2(arg0, arg1);
     }
 
     // erl_expand_records:exprs/2
@@ -1005,11 +1130,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "exprs", new object[] { arg0, arg1 });
@@ -1027,521 +1154,576 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple3 && tuple3[0] is "char")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple4 && tuple4[0] is "integer")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "float")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple6 && tuple6[0] is "atom")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is "string")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 2 } tuple8 && tuple8[0] is "nil")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple9 && tuple9[0] is "cons")
-        {
-            object temp10 = Pass_erl_expand_records.Run_expr_2(tuple9[2], arg1);
-            if (!(temp10 is object[] { Length: 2 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            object temp12 = Pass_erl_expand_records.Run_expr_2(tuple9[3], tuple11[1]);
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = new object[] { "cons", tuple9[1], tuple11[0], tuple13[0] };
-            return new object[] { temp14, tuple13[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple15 && tuple15[0] is "lc")
-        {
-            object temp16 = Pass_erl_expand_records.Run_lc_tq_3(tuple15[1], tuple15[3], arg1);
-            if (!(temp16 is object[] { Length: 2 } tuple17))
-            {
-                throw Failure("badmatch", temp16);
-            }
-            _ = temp16;
-            object temp18 = Pass_erl_expand_records.Run_expr_or_exprs_2(tuple15[2], tuple17[1]);
-            if (!(temp18 is object[] { Length: 2 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = new object[] { "lc", tuple15[1], tuple19[0], tuple17[0] };
-            return new object[] { temp20, tuple19[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple21 && tuple21[0] is "bc")
-        {
-            object temp22 = Pass_erl_expand_records.Run_lc_tq_3(tuple21[1], tuple21[3], arg1);
-            if (!(temp22 is object[] { Length: 2 } tuple23))
-            {
-                throw Failure("badmatch", temp22);
-            }
-            _ = temp22;
-            object temp24 = Pass_erl_expand_records.Run_expr_2(tuple21[2], tuple23[1]);
-            if (!(temp24 is object[] { Length: 2 } tuple25))
-            {
-                throw Failure("badmatch", temp24);
-            }
-            _ = temp24;
-            object temp26 = new object[] { "bc", tuple21[1], tuple25[0], tuple23[0] };
-            return new object[] { temp26, tuple25[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple27 && tuple27[0] is "mc")
-        {
-            object temp28 = Pass_erl_expand_records.Run_lc_tq_3(tuple27[1], tuple27[3], arg1);
-            if (!(temp28 is object[] { Length: 2 } tuple29))
-            {
-                throw Failure("badmatch", temp28);
-            }
-            _ = temp28;
-            object temp30 = Pass_erl_expand_records.Run_expr_or_exprs_2(tuple27[2], tuple29[1]);
-            if (!(temp30 is object[] { Length: 2 } tuple31))
-            {
-                throw Failure("badmatch", temp30);
-            }
-            _ = temp30;
-            object temp32 = new object[] { "mc", tuple27[1], tuple31[0], tuple29[0] };
-            return new object[] { temp32, tuple31[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple33 && tuple33[0] is "tuple")
-        {
-            object temp34 = Pass_erl_expand_records.Run_expr_list_2(tuple33[2], arg1);
-            if (!(temp34 is object[] { Length: 2 } tuple35))
-            {
-                throw Failure("badmatch", temp34);
-            }
-            _ = temp34;
-            object temp36 = new object[] { "tuple", tuple33[1], tuple35[0] };
-            return new object[] { temp36, tuple35[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple37 && tuple37[0] is "map")
-        {
-            object temp38 = Pass_erl_expand_records.Run_expr_list_2(tuple37[2], arg1);
-            if (!(temp38 is object[] { Length: 2 } tuple39))
-            {
-                throw Failure("badmatch", temp38);
-            }
-            _ = temp38;
-            object temp40 = new object[] { "map", tuple37[1], tuple39[0] };
-            return new object[] { temp40, tuple39[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple41 && tuple41[0] is "map")
-        {
-            object temp42 = Pass_erl_expand_records.Run_expr_2(tuple41[2], arg1);
-            if (!(temp42 is object[] { Length: 2 } tuple43))
-            {
-                throw Failure("badmatch", temp42);
-            }
-            _ = temp42;
-            object temp44 = Pass_erl_expand_records.Run_expr_list_2(tuple41[3], tuple43[1]);
-            if (!(temp44 is object[] { Length: 2 } tuple45))
-            {
-                throw Failure("badmatch", temp44);
-            }
-            _ = temp44;
-            object temp46 = new object[] { "map", tuple41[1], tuple43[0], tuple45[0] };
-            return new object[] { temp46, tuple45[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple47 && tuple47[0] is "map_field_assoc")
-        {
-            object temp48 = Pass_erl_expand_records.Run_expr_2(tuple47[2], arg1);
-            if (!(temp48 is object[] { Length: 2 } tuple49))
-            {
-                throw Failure("badmatch", temp48);
-            }
-            _ = temp48;
-            object temp50 = Pass_erl_expand_records.Run_expr_2(tuple47[3], tuple49[1]);
-            if (!(temp50 is object[] { Length: 2 } tuple51))
-            {
-                throw Failure("badmatch", temp50);
-            }
-            _ = temp50;
-            object temp52 = new object[] { "map_field_assoc", tuple47[1], tuple49[0], tuple51[0] };
-            return new object[] { temp52, tuple51[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple53 && tuple53[0] is "map_field_exact")
-        {
-            object temp54 = Pass_erl_expand_records.Run_expr_2(tuple53[2], arg1);
-            if (!(temp54 is object[] { Length: 2 } tuple55))
-            {
-                throw Failure("badmatch", temp54);
-            }
-            _ = temp54;
-            object temp56 = Pass_erl_expand_records.Run_expr_2(tuple53[3], tuple55[1]);
-            if (!(temp56 is object[] { Length: 2 } tuple57))
-            {
-                throw Failure("badmatch", temp56);
-            }
-            _ = temp56;
-            object temp58 = new object[] { "map_field_exact", tuple53[1], tuple55[0], tuple57[0] };
-            return new object[] { temp58, tuple57[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple59 && tuple59[0] is "record_index")
-        {
-            object temp60 = Pass_erl_expand_records.Run_record_fields_3(tuple59[2], tuple59[1], arg1);
-            object temp61 = Pass_erl_expand_records.Run_index_expr_4(tuple59[1], tuple59[3], tuple59[2], temp60);
-            _ = temp61;
-            next0 = temp61;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple62 && tuple62[0] is "record" && tuple62[2] is object[] { Length: 2 } tuple63 && tuple63[0] is "shell_default")
-        {
-            object temp64 = Record(arg1, "exprec", 12)[3];
-            if (!(temp64 is Table map65 && map65.Find(tuple63[1], out var entry66) && entry66 is object[] { Length: 2 } tuple67 && tuple67[0] is "local"))
-            {
-                throw Failure("badmatch", temp64);
-            }
-            _ = temp64;
-            object temp68 = Pass_erl_expand_records.Run_maybe_expand_inits_5(tuple62[1], tuple63[1], tuple67[1], tuple62[3], arg1);
-            if (!(temp68 is object[] { Length: 2 } tuple69 && tuple69[0] is "yes" && tuple69[1] is object[] { Length: 4 } tuple70 && tuple70[0] is "record" && tuple70[2] is object[] { Length: 2 } tuple71 && Same(tuple71[1], tuple63[1])))
-            {
-                throw Failure("badmatch", temp68);
-            }
-            _ = temp68;
-            object temp72 = Pass_erl_expand_records.Run_expr_list_2(tuple70[3], arg1);
-            if (!(temp72 is object[] { Length: 2 } tuple73))
-            {
-                throw Failure("badmatch", temp72);
-            }
-            _ = temp72;
-            object temp74 = new object[] { tuple71[0], tuple63[1] };
-            object temp75 = new object[] { "record", tuple70[1], temp74, tuple73[0] };
-            return new object[] { temp75, tuple73[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple76 && tuple76[0] is "record" && tuple76[2] is object[] { Length: 2 } tuple77)
-        {
-            object temp78 = Pass_erl_expand_records.Run_expr_list_2(tuple76[3], arg1);
-            if (!(temp78 is object[] { Length: 2 } tuple79))
-            {
-                throw Failure("badmatch", temp78);
-            }
-            _ = temp78;
-            object temp80 = new object[] { tuple77[0], tuple77[1] };
-            object temp81 = new object[] { "record", tuple76[1], temp80, tuple79[0] };
-            return new object[] { temp81, tuple79[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple82 && tuple82[0] is "record" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple82[2] });
-        }))
-        {
-            object temp83 = Record(arg1, "exprec", 12)[3];
-            if (temp83 is Table map85 && map85.Find(tuple82[2], out var entry86) && entry86 is object[] { Length: 2 } tuple87 && tuple87[0] is "local")
-            {
-                object temp88 = Pass_erl_expand_records.Run_maybe_expand_inits_5(tuple82[1], tuple82[2], tuple87[1], tuple82[3], arg1);
-                if (temp88 is "no")
-                {
-                    object temp90 = Pass_erl_expand_records.Run_expr_list_2(tuple82[3], arg1);
-                    if (!(temp90 is object[] { Length: 2 } tuple91))
-                    {
-                        throw Failure("badmatch", temp90);
-                    }
-                    _ = temp90;
-                    object temp92 = new object[] { "record", tuple82[1], tuple82[2], tuple91[0] };
-                    return new object[] { temp92, tuple91[1] };
-                }
-                if (temp88 is object[] { Length: 2 } tuple93 && tuple93[0] is "yes")
-                {
-                    next0 = tuple93[1];
-                    next1 = arg1;
-                    continue;
-                }
-                throw Failure("case_clause", temp88);
-            }
-            if (temp83 is Table map94 && map94.Find(tuple82[2], out var entry95) && entry95 is object[] { Length: 2 } tuple96 && tuple96[0] is "imported")
-            {
-                object temp97 = new object[] { tuple96[1], tuple82[2] };
-                object temp98 = new object[] { "record", tuple82[1], temp97, tuple82[3] };
-                next0 = temp98;
-                next1 = arg1;
-                continue;
-            }
-            if (temp83 is Table map99)
-            {
-                object temp100 = Pass_erl_expand_records.Run_mark_record_2(tuple82[1], arg1);
-                _ = temp100;
-                object temp101 = new object[] { "atom", tuple82[1], tuple82[2] };
-                object temp102 = Pass_erl_expand_records.Run_record_fields_3(tuple82[2], tuple82[1], arg1);
-                object temp103 = Pass_erl_expand_records.Run_record_inits_2(temp102, tuple82[3]);
-                object temp104 = new Link(temp101, temp103);
-                object temp105 = new object[] { "tuple", temp100, temp104 };
-                next0 = temp105;
-                next1 = arg1;
-                continue;
-            }
-            throw Failure("case_clause", temp83);
-        }
-        if (arg0 is object[] { Length: 5 } tuple106 && tuple106[0] is "record" && tuple106[3] is object[] { Length: 2 } tuple107)
-        {
-            object temp108 = Pass_erl_parse.Run_first_anno_1(tuple106[2]);
-            _ = temp108;
-            object temp109 = Pass_erl_expand_records.Run_expr_2(tuple106[2], arg1);
-            if (!(temp109 is object[] { Length: 2 } tuple110))
-            {
-                throw Failure("badmatch", temp109);
-            }
-            _ = temp109;
-            object temp111 = Pass_erl_expand_records.Run_expr_list_2(tuple106[4], tuple110[1]);
-            if (!(temp111 is object[] { Length: 2 } tuple112))
-            {
-                throw Failure("badmatch", temp111);
-            }
-            _ = temp111;
-            object temp113 = new object[] { "record", temp108, tuple110[0], tuple106[3], tuple112[0] };
-            return new object[] { temp113, tuple112[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple114 && tuple114[0] is "record" && ReferenceEquals(tuple114[3], Empty))
-        {
-            object temp115 = Pass_erl_parse.Run_first_anno_1(tuple114[2]);
-            _ = temp115;
-            object temp116 = Pass_erl_expand_records.Run_expr_2(tuple114[2], arg1);
-            if (!(temp116 is object[] { Length: 2 } tuple117))
-            {
-                throw Failure("badmatch", temp116);
-            }
-            _ = temp116;
-            object temp118 = Pass_erl_expand_records.Run_expr_list_2(tuple114[4], tuple117[1]);
-            if (!(temp118 is object[] { Length: 2 } tuple119))
-            {
-                throw Failure("badmatch", temp118);
-            }
-            _ = temp118;
-            object temp120 = new object[] { "record", temp115, tuple117[0], tuple114[3], tuple119[0] };
-            return new object[] { temp120, tuple119[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple121 && tuple121[0] is "record" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple121[3] });
-        }))
-        {
-            object temp122 = Record(arg1, "exprec", 12)[3];
-            if (temp122 is Table map124 && map124.Find(tuple121[3], out var entry125) && entry125 is object[] { Length: 2 } tuple126 && tuple126[0] is "local")
-            {
-                object temp127 = Pass_erl_parse.Run_first_anno_1(tuple121[2]);
-                _ = temp127;
-                object temp128 = Pass_erl_expand_records.Run_expr_2(tuple121[2], arg1);
-                if (!(temp128 is object[] { Length: 2 } tuple129))
-                {
-                    throw Failure("badmatch", temp128);
-                }
-                _ = temp128;
-                object temp130 = Pass_erl_expand_records.Run_expr_list_2(tuple121[4], tuple129[1]);
-                if (!(temp130 is object[] { Length: 2 } tuple131))
-                {
-                    throw Failure("badmatch", temp130);
-                }
-                _ = temp130;
-                object temp132 = new object[] { "record", temp127, tuple129[0], tuple121[3], tuple131[0] };
-                return new object[] { temp132, tuple131[1] };
-            }
-            if (temp122 is Table map133 && map133.Find(tuple121[3], out var entry134) && entry134 is object[] { Length: 2 } tuple135 && tuple135[0] is "imported")
-            {
-                object temp136 = new object[] { tuple135[1], tuple121[3] };
-                object temp137 = new object[] { "record", tuple121[1], tuple121[2], temp136, tuple121[4] };
-                next0 = temp137;
-                next1 = arg1;
-                continue;
-            }
-            if (temp122 is Table map138)
-            {
-                object temp139 = Pass_erl_expand_records.Run_record_fields_3(tuple121[3], tuple121[1], arg1);
-                object temp140 = Pass_erl_expand_records.Run_record_update_5(tuple121[2], tuple121[3], temp139, tuple121[4], arg1);
-                if (!(temp140 is object[] { Length: 2 } tuple141))
-                {
-                    throw Failure("badmatch", temp140);
-                }
-                _ = temp140;
-                next0 = tuple141[0];
-                next1 = tuple141[1];
-                continue;
-            }
-            throw Failure("case_clause", temp122);
-        }
-        if (arg0 is object[] { Length: 5 } tuple142 && tuple142[0] is "record_field" && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { tuple142[3] });
-        }))
-        {
-            object temp143 = Record(arg1, "exprec", 12)[3];
-            if (temp143 is Table map145 && map145.Find(tuple142[3], out var entry146) && entry146 is object[] { Length: 2 } tuple147 && tuple147[0] is "local")
-            {
-                object temp148 = Pass_erl_expand_records.Run_expr_2(tuple142[2], arg1);
-                if (!(temp148 is object[] { Length: 2 } tuple149))
-                {
-                    throw Failure("badmatch", temp148);
-                }
-                _ = temp148;
-                object temp150 = Pass_erl_parse.Run_first_anno_1(tuple149[0]);
-                _ = temp150;
-                object temp151 = new object[] { "record_field", temp150, tuple149[0], tuple142[3], tuple142[4] };
-                return new object[] { temp151, tuple149[1] };
-            }
-            if (temp143 is Table map152 && map152.Find(tuple142[3], out var entry153) && entry153 is object[] { Length: 2 } tuple154 && tuple154[0] is "imported")
-            {
-                object temp155 = new object[] { tuple154[1], tuple142[3] };
-                object temp156 = new object[] { "record_field", tuple142[1], tuple142[2], temp155, tuple142[4] };
-                next0 = temp156;
-                next1 = arg1;
-                continue;
-            }
-            if (temp143 is Table map157)
-            {
-                object temp158 = Pass_erl_parse.Run_first_anno_1(tuple142[2]);
-                _ = temp158;
-                return Transfer(() => Pass_erl_expand_records.Step_Run_get_record_field_5(temp158, tuple142[2], tuple142[4], tuple142[3], arg1));
-            }
-            throw Failure("case_clause", temp143);
-        }
-        if (arg0 is object[] { Length: 5 } tuple159 && tuple159[0] is "record_field")
-        {
-            object temp160 = Pass_erl_expand_records.Run_expr_2(tuple159[2], arg1);
-            if (!(temp160 is object[] { Length: 2 } tuple161))
-            {
-                throw Failure("badmatch", temp160);
-            }
-            _ = temp160;
-            object temp162 = Pass_erl_parse.Run_first_anno_1(tuple161[0]);
-            _ = temp162;
-            object temp163 = new object[] { "record_field", temp162, tuple161[0], tuple159[3], tuple159[4] };
-            return new object[] { temp163, tuple161[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple164 && tuple164[0] is "record_field")
-        {
-            object temp165 = Pass_erl_expand_records.Run_expr_2(tuple164[3], arg1);
-            if (!(temp165 is object[] { Length: 2 } tuple166))
-            {
-                throw Failure("badmatch", temp165);
-            }
-            _ = temp165;
-            object temp167 = new object[] { "record_field", tuple164[1], tuple164[2], tuple166[0] };
-            return new object[] { temp167, tuple166[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple168 && tuple168[0] is "bin")
-        {
-            object temp169 = Pass_erl_expand_records.Run_expr_bin_2(tuple168[2], arg1);
-            if (!(temp169 is object[] { Length: 2 } tuple170))
-            {
-                throw Failure("badmatch", temp169);
-            }
-            _ = temp169;
-            object temp171 = new object[] { "bin", tuple168[1], tuple170[0] };
-            return new object[] { temp171, tuple170[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple172 && tuple172[0] is "block")
-        {
-            object temp173 = Pass_erl_expand_records.Run_exprs_2(tuple172[2], arg1);
-            if (!(temp173 is object[] { Length: 2 } tuple174))
-            {
-                throw Failure("badmatch", temp173);
-            }
-            _ = temp173;
-            object temp175 = new object[] { "block", tuple172[1], tuple174[0] };
-            return new object[] { temp175, tuple174[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple176 && tuple176[0] is "if")
-        {
-            object temp177 = Pass_erl_expand_records.Run_clauses_2(tuple176[2], arg1);
-            if (!(temp177 is object[] { Length: 2 } tuple178))
-            {
-                throw Failure("badmatch", temp177);
-            }
-            _ = temp177;
-            object temp179 = new object[] { "if", tuple176[1], tuple178[0] };
-            return new object[] { temp179, tuple178[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple180 && tuple180[0] is "case")
-        {
-            object temp181 = Pass_erl_expand_records.Run_expr_2(tuple180[2], arg1);
-            if (!(temp181 is object[] { Length: 2 } tuple182))
-            {
-                throw Failure("badmatch", temp181);
-            }
-            _ = temp181;
-            object temp183 = Pass_erl_expand_records.Run_clauses_2(tuple180[3], tuple182[1]);
-            if (!(temp183 is object[] { Length: 2 } tuple184))
-            {
-                throw Failure("badmatch", temp183);
-            }
-            _ = temp183;
-            object temp185 = new object[] { "case", tuple180[1], tuple182[0], tuple184[0] };
-            return new object[] { temp185, tuple184[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple186 && tuple186[0] is "receive")
-        {
-            object temp187 = Pass_erl_expand_records.Run_clauses_2(tuple186[2], arg1);
-            if (!(temp187 is object[] { Length: 2 } tuple188))
-            {
-                throw Failure("badmatch", temp187);
-            }
-            _ = temp187;
-            object temp189 = new object[] { "receive", tuple186[1], tuple188[0] };
-            return new object[] { temp189, tuple188[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple190 && tuple190[0] is "receive")
-        {
-            object temp191 = Pass_erl_expand_records.Run_expr_2(tuple190[3], arg1);
-            if (!(temp191 is object[] { Length: 2 } tuple192))
-            {
-                throw Failure("badmatch", temp191);
-            }
-            _ = temp191;
-            object temp193 = Pass_erl_expand_records.Run_exprs_2(tuple190[4], tuple192[1]);
-            if (!(temp193 is object[] { Length: 2 } tuple194))
-            {
-                throw Failure("badmatch", temp193);
-            }
-            _ = temp193;
-            object temp195 = Pass_erl_expand_records.Run_clauses_2(tuple190[2], tuple194[1]);
-            if (!(temp195 is object[] { Length: 2 } tuple196))
-            {
-                throw Failure("badmatch", temp195);
-            }
-            _ = temp195;
-            object temp197 = new object[] { "receive", tuple190[1], tuple196[0], tuple192[0], tuple194[0] };
-            return new object[] { temp197, tuple196[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple198 && tuple198[0] is "fun" && tuple198[2] is object[] { Length: 3 } tuple199 && tuple199[0] is "function")
-        {
-            object temp200 = new object[] { tuple199[1], tuple199[2] };
-            _ = temp200;
-            object temp201 = Record(arg1, "exprec", 12)[2];
-            if (temp201 is Table map203 && map203.Find(temp200, out var entry204) && entry204 is "local")
+            if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "var")
             {
                 return new object[] { arg0, arg1 };
             }
-            if (temp201 is Table map205 && map205.Find(temp200, out var entry206) && entry206 is object[] { Length: 2 } tuple207 && tuple207[0] is "imported")
+            if (arg0 is object[] { Length: 3 } tuple3 && tuple3[0] is "char")
             {
-                object temp208 = new object[] { "atom", tuple198[1], tuple207[1] };
-                _ = temp208;
-                object temp209 = new object[] { "atom", tuple198[1], tuple199[1] };
-                _ = temp209;
-                object temp210 = new object[] { "integer", tuple198[1], tuple199[2] };
-                _ = temp210;
-                object temp211 = new object[] { "function", temp208, temp209, temp210 };
-                object temp212 = new object[] { "fun", tuple198[1], temp211 };
-                return new object[] { temp212, arg1 };
+                return new object[] { arg0, arg1 };
             }
+            if (arg0 is object[] { Length: 3 } tuple4 && tuple4[0] is "integer")
+            {
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "float")
+            {
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple6 && tuple6[0] is "atom")
+            {
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is "string")
+            {
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 2 } tuple8 && tuple8[0] is "nil")
+            {
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple9 && tuple9[0] is "cons")
+            {
+                object temp10 = Pass_erl_expand_records.Run_expr_2(tuple9[2], arg1);
+                if (!(temp10 is object[] { Length: 2 } tuple11))
+                {
+                    throw Failure("badmatch", temp10);
+                }
+                _ = temp10;
+                object temp12 = Pass_erl_expand_records.Run_expr_2(tuple9[3], tuple11[1]);
+                if (!(temp12 is object[] { Length: 2 } tuple13))
+                {
+                    throw Failure("badmatch", temp12);
+                }
+                _ = temp12;
+                object temp14 = new object[] { "cons", tuple9[1], tuple11[0], tuple13[0] };
+
+                return new object[] { temp14, tuple13[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple15 && tuple15[0] is "lc")
+            {
+                object temp16 = Pass_erl_expand_records.Run_lc_tq_3(tuple15[1], tuple15[3], arg1);
+                if (!(temp16 is object[] { Length: 2 } tuple17))
+                {
+                    throw Failure("badmatch", temp16);
+                }
+                _ = temp16;
+                object temp18 = Pass_erl_expand_records.Run_expr_or_exprs_2(tuple15[2], tuple17[1]);
+                if (!(temp18 is object[] { Length: 2 } tuple19))
+                {
+                    throw Failure("badmatch", temp18);
+                }
+                _ = temp18;
+                object temp20 = new object[] { "lc", tuple15[1], tuple19[0], tuple17[0] };
+
+                return new object[] { temp20, tuple19[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple21 && tuple21[0] is "bc")
+            {
+                object temp22 = Pass_erl_expand_records.Run_lc_tq_3(tuple21[1], tuple21[3], arg1);
+                if (!(temp22 is object[] { Length: 2 } tuple23))
+                {
+                    throw Failure("badmatch", temp22);
+                }
+                _ = temp22;
+                object temp24 = Pass_erl_expand_records.Run_expr_2(tuple21[2], tuple23[1]);
+                if (!(temp24 is object[] { Length: 2 } tuple25))
+                {
+                    throw Failure("badmatch", temp24);
+                }
+                _ = temp24;
+                object temp26 = new object[] { "bc", tuple21[1], tuple25[0], tuple23[0] };
+
+                return new object[] { temp26, tuple25[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple27 && tuple27[0] is "mc")
+            {
+                object temp28 = Pass_erl_expand_records.Run_lc_tq_3(tuple27[1], tuple27[3], arg1);
+                if (!(temp28 is object[] { Length: 2 } tuple29))
+                {
+                    throw Failure("badmatch", temp28);
+                }
+                _ = temp28;
+                object temp30 = Pass_erl_expand_records.Run_expr_or_exprs_2(tuple27[2], tuple29[1]);
+                if (!(temp30 is object[] { Length: 2 } tuple31))
+                {
+                    throw Failure("badmatch", temp30);
+                }
+                _ = temp30;
+                object temp32 = new object[] { "mc", tuple27[1], tuple31[0], tuple29[0] };
+
+                return new object[] { temp32, tuple31[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple33 && tuple33[0] is "tuple")
+            {
+                object temp34 = Pass_erl_expand_records.Run_expr_list_2(tuple33[2], arg1);
+                if (!(temp34 is object[] { Length: 2 } tuple35))
+                {
+                    throw Failure("badmatch", temp34);
+                }
+                _ = temp34;
+                object temp36 = new object[] { "tuple", tuple33[1], tuple35[0] };
+
+                return new object[] { temp36, tuple35[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple37 && tuple37[0] is "map")
+            {
+                object temp38 = Pass_erl_expand_records.Run_expr_list_2(tuple37[2], arg1);
+                if (!(temp38 is object[] { Length: 2 } tuple39))
+                {
+                    throw Failure("badmatch", temp38);
+                }
+                _ = temp38;
+                object temp40 = new object[] { "map", tuple37[1], tuple39[0] };
+
+                return new object[] { temp40, tuple39[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple41 && tuple41[0] is "map")
+            {
+                object temp42 = Pass_erl_expand_records.Run_expr_2(tuple41[2], arg1);
+                if (!(temp42 is object[] { Length: 2 } tuple43))
+                {
+                    throw Failure("badmatch", temp42);
+                }
+                _ = temp42;
+                object temp44 = Pass_erl_expand_records.Run_expr_list_2(tuple41[3], tuple43[1]);
+                if (!(temp44 is object[] { Length: 2 } tuple45))
+                {
+                    throw Failure("badmatch", temp44);
+                }
+                _ = temp44;
+                object temp46 = new object[] { "map", tuple41[1], tuple43[0], tuple45[0] };
+
+                return new object[] { temp46, tuple45[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple47 && tuple47[0] is "map_field_assoc")
+            {
+                object temp48 = Pass_erl_expand_records.Run_expr_2(tuple47[2], arg1);
+                if (!(temp48 is object[] { Length: 2 } tuple49))
+                {
+                    throw Failure("badmatch", temp48);
+                }
+                _ = temp48;
+                object temp50 = Pass_erl_expand_records.Run_expr_2(tuple47[3], tuple49[1]);
+                if (!(temp50 is object[] { Length: 2 } tuple51))
+                {
+                    throw Failure("badmatch", temp50);
+                }
+                _ = temp50;
+                object temp52 = new object[] { "map_field_assoc", tuple47[1], tuple49[0], tuple51[0] };
+
+                return new object[] { temp52, tuple51[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple53 && tuple53[0] is "map_field_exact")
+            {
+                object temp54 = Pass_erl_expand_records.Run_expr_2(tuple53[2], arg1);
+                if (!(temp54 is object[] { Length: 2 } tuple55))
+                {
+                    throw Failure("badmatch", temp54);
+                }
+                _ = temp54;
+                object temp56 = Pass_erl_expand_records.Run_expr_2(tuple53[3], tuple55[1]);
+                if (!(temp56 is object[] { Length: 2 } tuple57))
+                {
+                    throw Failure("badmatch", temp56);
+                }
+                _ = temp56;
+                object temp58 = new object[] { "map_field_exact", tuple53[1], tuple55[0], tuple57[0] };
+
+                return new object[] { temp58, tuple57[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple59 && tuple59[0] is "record_index")
+            {
+                object temp60 = Pass_erl_expand_records.Run_record_fields_3(tuple59[2], tuple59[1], arg1);
+                object temp61 = Pass_erl_expand_records.Run_index_expr_4(
+                    tuple59[1],
+                    tuple59[3],
+                    tuple59[2],
+                    temp60
+                );
+                _ = temp61;
+                next0 = temp61;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple62 && tuple62[0] is "record" && tuple62[2] is object[] { Length: 2 } tuple63 && tuple63[0] is "shell_default")
+            {
+                object temp64 = Record(arg1, "exprec", 12)[3];
+                if (!(temp64 is Table map65 && map65.Find(tuple63[1], out var entry66) && entry66 is object[] { Length: 2 } tuple67 && tuple67[0] is "local"))
+                {
+                    throw Failure("badmatch", temp64);
+                }
+                _ = temp64;
+                object temp68 = Pass_erl_expand_records.Run_maybe_expand_inits_5(
+                    tuple62[1],
+                    tuple63[1],
+                    tuple67[1],
+                    tuple62[3],
+                    arg1
+                );
+                if (!(temp68 is object[] { Length: 2 } tuple69 && tuple69[0] is "yes" && tuple69[1] is object[] { Length: 4 } tuple70 && tuple70[0] is "record" && tuple70[2] is object[] { Length: 2 } tuple71 && Same(tuple71[1], tuple63[1])))
+                {
+                    throw Failure("badmatch", temp68);
+                }
+                _ = temp68;
+                object temp72 = Pass_erl_expand_records.Run_expr_list_2(tuple70[3], arg1);
+                if (!(temp72 is object[] { Length: 2 } tuple73))
+                {
+                    throw Failure("badmatch", temp72);
+                }
+                _ = temp72;
+                object temp74 = new object[] { tuple71[0], tuple63[1] };
+                object temp75 = new object[] { "record", tuple70[1], temp74, tuple73[0] };
+
+                return new object[] { temp75, tuple73[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple76 && tuple76[0] is "record" && tuple76[2] is object[] { Length: 2 } tuple77)
+            {
+                object temp78 = Pass_erl_expand_records.Run_expr_list_2(tuple76[3], arg1);
+                if (!(temp78 is object[] { Length: 2 } tuple79))
+                {
+                    throw Failure("badmatch", temp78);
+                }
+                _ = temp78;
+                object temp80 = new object[] { tuple77[0], tuple77[1] };
+                object temp81 = new object[] { "record", tuple76[1], temp80, tuple79[0] };
+
+                return new object[] { temp81, tuple79[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple82 && tuple82[0] is "record" && Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { tuple82[2] });
+            }))
+            {
+                object temp83 = Record(arg1, "exprec", 12)[3];
+                if (temp83 is Table map85 && map85.Find(tuple82[2], out var entry86) && entry86 is object[] { Length: 2 } tuple87 && tuple87[0] is "local")
+                {
+                    object temp88 = Pass_erl_expand_records.Run_maybe_expand_inits_5(
+                        tuple82[1],
+                        tuple82[2],
+                        tuple87[1],
+                        tuple82[3],
+                        arg1
+                    );
+                    if (temp88 is "no")
+                    {
+                        object temp90 = Pass_erl_expand_records.Run_expr_list_2(tuple82[3], arg1);
+                        if (!(temp90 is object[] { Length: 2 } tuple91))
+                        {
+                            throw Failure("badmatch", temp90);
+                        }
+                        _ = temp90;
+                        object temp92 = new object[] { "record", tuple82[1], tuple82[2], tuple91[0] };
+
+                        return new object[] { temp92, tuple91[1] };
+                    }
+                    if (temp88 is object[] { Length: 2 } tuple93 && tuple93[0] is "yes")
+                    {
+                        next0 = tuple93[1];
+                        next1 = arg1;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp88);
+                }
+                if (temp83 is Table map94 && map94.Find(tuple82[2], out var entry95) && entry95 is object[] { Length: 2 } tuple96 && tuple96[0] is "imported")
+                {
+                    object temp97 = new object[] { tuple96[1], tuple82[2] };
+                    object temp98 = new object[] { "record", tuple82[1], temp97, tuple82[3] };
+                    next0 = temp98;
+                    next1 = arg1;
+                    continue;
+                }
+                if (temp83 is Table map99)
+                {
+                    object temp100 = Pass_erl_expand_records.Run_mark_record_2(tuple82[1], arg1);
+                    _ = temp100;
+                    object temp101 = new object[] { "atom", tuple82[1], tuple82[2] };
+                    object temp102 = Pass_erl_expand_records.Run_record_fields_3(tuple82[2], tuple82[1], arg1);
+                    object temp103 = Pass_erl_expand_records.Run_record_inits_2(temp102, tuple82[3]);
+                    object temp104 = new Link(temp101, temp103);
+                    object temp105 = new object[] { "tuple", temp100, temp104 };
+                    next0 = temp105;
+                    next1 = arg1;
+                    continue;
+                }
+                throw Failure("case_clause", temp83);
+            }
+            if (arg0 is object[] { Length: 5 } tuple106 && tuple106[0] is "record" && tuple106[3] is object[] { Length: 2 } tuple107)
+            {
+                object temp108 = Pass_erl_parse.Run_first_anno_1(tuple106[2]);
+                _ = temp108;
+                object temp109 = Pass_erl_expand_records.Run_expr_2(tuple106[2], arg1);
+                if (!(temp109 is object[] { Length: 2 } tuple110))
+                {
+                    throw Failure("badmatch", temp109);
+                }
+                _ = temp109;
+                object temp111 = Pass_erl_expand_records.Run_expr_list_2(tuple106[4], tuple110[1]);
+                if (!(temp111 is object[] { Length: 2 } tuple112))
+                {
+                    throw Failure("badmatch", temp111);
+                }
+                _ = temp111;
+                object temp113 = new object[] { "record", temp108, tuple110[0], tuple106[3], tuple112[0] };
+
+                return new object[] { temp113, tuple112[1] };
+            }
+            if (arg0 is object[] { Length: 5 } tuple114 && tuple114[0] is "record" && ReferenceEquals(tuple114[3], Empty))
+            {
+                object temp115 = Pass_erl_parse.Run_first_anno_1(tuple114[2]);
+                _ = temp115;
+                object temp116 = Pass_erl_expand_records.Run_expr_2(tuple114[2], arg1);
+                if (!(temp116 is object[] { Length: 2 } tuple117))
+                {
+                    throw Failure("badmatch", temp116);
+                }
+                _ = temp116;
+                object temp118 = Pass_erl_expand_records.Run_expr_list_2(tuple114[4], tuple117[1]);
+                if (!(temp118 is object[] { Length: 2 } tuple119))
+                {
+                    throw Failure("badmatch", temp118);
+                }
+                _ = temp118;
+                object temp120 = new object[] { "record", temp115, tuple117[0], tuple114[3], tuple119[0] };
+
+                return new object[] { temp120, tuple119[1] };
+            }
+            if (arg0 is object[] { Length: 5 } tuple121 && tuple121[0] is "record" && Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { tuple121[3] });
+            }))
+            {
+                object temp122 = Record(arg1, "exprec", 12)[3];
+                if (temp122 is Table map124 && map124.Find(tuple121[3], out var entry125) && entry125 is object[] { Length: 2 } tuple126 && tuple126[0] is "local")
+                {
+                    object temp127 = Pass_erl_parse.Run_first_anno_1(tuple121[2]);
+                    _ = temp127;
+                    object temp128 = Pass_erl_expand_records.Run_expr_2(tuple121[2], arg1);
+                    if (!(temp128 is object[] { Length: 2 } tuple129))
+                    {
+                        throw Failure("badmatch", temp128);
+                    }
+                    _ = temp128;
+                    object temp130 = Pass_erl_expand_records.Run_expr_list_2(tuple121[4], tuple129[1]);
+                    if (!(temp130 is object[] { Length: 2 } tuple131))
+                    {
+                        throw Failure("badmatch", temp130);
+                    }
+                    _ = temp130;
+                    object temp132 = new object[] { "record", temp127, tuple129[0], tuple121[3], tuple131[0] };
+
+                    return new object[] { temp132, tuple131[1] };
+                }
+                if (temp122 is Table map133 && map133.Find(tuple121[3], out var entry134) && entry134 is object[] { Length: 2 } tuple135 && tuple135[0] is "imported")
+                {
+                    object temp136 = new object[] { tuple135[1], tuple121[3] };
+                    object temp137 = new object[] { "record", tuple121[1], tuple121[2], temp136, tuple121[4] };
+                    next0 = temp137;
+                    next1 = arg1;
+                    continue;
+                }
+                if (temp122 is Table map138)
+                {
+                    object temp139 = Pass_erl_expand_records.Run_record_fields_3(tuple121[3], tuple121[1], arg1);
+                    object temp140 = Pass_erl_expand_records.Run_record_update_5(
+                        tuple121[2],
+                        tuple121[3],
+                        temp139,
+                        tuple121[4],
+                        arg1
+                    );
+                    if (!(temp140 is object[] { Length: 2 } tuple141))
+                    {
+                        throw Failure("badmatch", temp140);
+                    }
+                    _ = temp140;
+                    next0 = tuple141[0];
+                    next1 = tuple141[1];
+                    continue;
+                }
+                throw Failure("case_clause", temp122);
+            }
+            if (arg0 is object[] { Length: 5 } tuple142 && tuple142[0] is "record_field" && Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { tuple142[3] });
+            }))
+            {
+                object temp143 = Record(arg1, "exprec", 12)[3];
+                if (temp143 is Table map145 && map145.Find(tuple142[3], out var entry146) && entry146 is object[] { Length: 2 } tuple147 && tuple147[0] is "local")
+                {
+                    object temp148 = Pass_erl_expand_records.Run_expr_2(tuple142[2], arg1);
+                    if (!(temp148 is object[] { Length: 2 } tuple149))
+                    {
+                        throw Failure("badmatch", temp148);
+                    }
+                    _ = temp148;
+                    object temp150 = Pass_erl_parse.Run_first_anno_1(tuple149[0]);
+                    _ = temp150;
+                    object temp151 = new object[] { "record_field", temp150, tuple149[0], tuple142[3], tuple142[4] };
+
+                    return new object[] { temp151, tuple149[1] };
+                }
+                if (temp143 is Table map152 && map152.Find(tuple142[3], out var entry153) && entry153 is object[] { Length: 2 } tuple154 && tuple154[0] is "imported")
+                {
+                    object temp155 = new object[] { tuple154[1], tuple142[3] };
+                    object temp156 = new object[] { "record_field", tuple142[1], tuple142[2], temp155, tuple142[4] };
+                    next0 = temp156;
+                    next1 = arg1;
+                    continue;
+                }
+                if (temp143 is Table map157)
+                {
+                    object temp158 = Pass_erl_parse.Run_first_anno_1(tuple142[2]);
+                    _ = temp158;
+
+                    return Transfer(() => Pass_erl_expand_records.Step_Run_get_record_field_5(
+                        temp158,
+                        tuple142[2],
+                        tuple142[4],
+                        tuple142[3],
+                        arg1
+                    ));
+                }
+                throw Failure("case_clause", temp143);
+            }
+            if (arg0 is object[] { Length: 5 } tuple159 && tuple159[0] is "record_field")
+            {
+                object temp160 = Pass_erl_expand_records.Run_expr_2(tuple159[2], arg1);
+                if (!(temp160 is object[] { Length: 2 } tuple161))
+                {
+                    throw Failure("badmatch", temp160);
+                }
+                _ = temp160;
+                object temp162 = Pass_erl_parse.Run_first_anno_1(tuple161[0]);
+                _ = temp162;
+                object temp163 = new object[] { "record_field", temp162, tuple161[0], tuple159[3], tuple159[4] };
+
+                return new object[] { temp163, tuple161[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple164 && tuple164[0] is "record_field")
+            {
+                object temp165 = Pass_erl_expand_records.Run_expr_2(tuple164[3], arg1);
+                if (!(temp165 is object[] { Length: 2 } tuple166))
+                {
+                    throw Failure("badmatch", temp165);
+                }
+                _ = temp165;
+                object temp167 = new object[] { "record_field", tuple164[1], tuple164[2], tuple166[0] };
+
+                return new object[] { temp167, tuple166[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple168 && tuple168[0] is "bin")
+            {
+                object temp169 = Pass_erl_expand_records.Run_expr_bin_2(tuple168[2], arg1);
+                if (!(temp169 is object[] { Length: 2 } tuple170))
+                {
+                    throw Failure("badmatch", temp169);
+                }
+                _ = temp169;
+                object temp171 = new object[] { "bin", tuple168[1], tuple170[0] };
+
+                return new object[] { temp171, tuple170[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple172 && tuple172[0] is "block")
+            {
+                object temp173 = Pass_erl_expand_records.Run_exprs_2(tuple172[2], arg1);
+                if (!(temp173 is object[] { Length: 2 } tuple174))
+                {
+                    throw Failure("badmatch", temp173);
+                }
+                _ = temp173;
+                object temp175 = new object[] { "block", tuple172[1], tuple174[0] };
+
+                return new object[] { temp175, tuple174[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple176 && tuple176[0] is "if")
+            {
+                object temp177 = Pass_erl_expand_records.Run_clauses_2(tuple176[2], arg1);
+                if (!(temp177 is object[] { Length: 2 } tuple178))
+                {
+                    throw Failure("badmatch", temp177);
+                }
+                _ = temp177;
+                object temp179 = new object[] { "if", tuple176[1], tuple178[0] };
+
+                return new object[] { temp179, tuple178[1] };
+            }
+            if (arg0 is object[] { Length: 4 } tuple180 && tuple180[0] is "case")
+            {
+                object temp181 = Pass_erl_expand_records.Run_expr_2(tuple180[2], arg1);
+                if (!(temp181 is object[] { Length: 2 } tuple182))
+                {
+                    throw Failure("badmatch", temp181);
+                }
+                _ = temp181;
+                object temp183 = Pass_erl_expand_records.Run_clauses_2(tuple180[3], tuple182[1]);
+                if (!(temp183 is object[] { Length: 2 } tuple184))
+                {
+                    throw Failure("badmatch", temp183);
+                }
+                _ = temp183;
+                object temp185 = new object[] { "case", tuple180[1], tuple182[0], tuple184[0] };
+
+                return new object[] { temp185, tuple184[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple186 && tuple186[0] is "receive")
+            {
+                object temp187 = Pass_erl_expand_records.Run_clauses_2(tuple186[2], arg1);
+                if (!(temp187 is object[] { Length: 2 } tuple188))
+                {
+                    throw Failure("badmatch", temp187);
+                }
+                _ = temp187;
+                object temp189 = new object[] { "receive", tuple186[1], tuple188[0] };
+
+                return new object[] { temp189, tuple188[1] };
+            }
+            if (arg0 is object[] { Length: 5 } tuple190 && tuple190[0] is "receive")
+            {
+                object temp191 = Pass_erl_expand_records.Run_expr_2(tuple190[3], arg1);
+                if (!(temp191 is object[] { Length: 2 } tuple192))
+                {
+                    throw Failure("badmatch", temp191);
+                }
+                _ = temp191;
+                object temp193 = Pass_erl_expand_records.Run_exprs_2(tuple190[4], tuple192[1]);
+                if (!(temp193 is object[] { Length: 2 } tuple194))
+                {
+                    throw Failure("badmatch", temp193);
+                }
+                _ = temp193;
+                object temp195 = Pass_erl_expand_records.Run_clauses_2(tuple190[2], tuple194[1]);
+                if (!(temp195 is object[] { Length: 2 } tuple196))
+                {
+                    throw Failure("badmatch", temp195);
+                }
+                _ = temp195;
+                object temp197 = new object[] { "receive", tuple190[1], tuple196[0], tuple192[0], tuple194[0] };
+
+                return new object[] { temp197, tuple196[1] };
+            }
+            if (arg0 is object[] { Length: 3 } tuple198 && tuple198[0] is "fun" && tuple198[2] is object[] { Length: 3 } tuple199 && tuple199[0] is "function")
+            {
+                object temp200 = new object[] { tuple199[1], tuple199[2] };
+                _ = temp200;
+                object temp201 = Record(arg1, "exprec", 12)[2];
+                if (temp201 is Table map203 && map203.Find(temp200, out var entry204) && entry204 is "local")
+                {
+                    return new object[] { arg0, arg1 };
+                }
+                if (temp201 is Table map205 && map205.Find(temp200, out var entry206) && entry206 is object[] { Length: 2 } tuple207 && tuple207[0] is "imported")
+                {
+                    object temp208 = new object[] { "atom", tuple198[1], tuple207[1] };
+                    _ = temp208;
+                    object temp209 = new object[] { "atom", tuple198[1], tuple199[1] };
+                    _ = temp209;
+                    object temp210 = new object[] { "integer", tuple198[1], tuple199[2] };
+                    _ = temp210;
+                    object temp211 = new object[] { "function", temp208, temp209, temp210 };
+                    object temp212 = new object[] { "fun", tuple198[1], temp211 };
+
+                    return new object[] { temp212, arg1 };
+                }
                 object temp213 = Pass_erl_internal.Run_bif_2(tuple199[1], tuple199[2]);
                 if (temp213 is "true")
                 {
@@ -1553,6 +1735,7 @@ internal static partial class Pass_erl_expand_records
                     _ = temp217;
                     object temp218 = new object[] { "function", temp215, temp216, temp217 };
                     object temp219 = new object[] { "fun", tuple198[1], temp218 };
+
                     return new object[] { temp219, arg1 };
                 }
                 if (temp213 is "false")
@@ -1563,7 +1746,7 @@ internal static partial class Pass_erl_expand_records
                         throw Failure("badmatch", temp220);
                     }
                     _ = temp220;
-                    object temp222 = ListOn(Empty, new object[] {  });
+                    object temp222 = ListOn(Empty, new object[] { });
                     object temp223 = new object[] { "atom", tuple198[1], tuple199[1] };
                     object temp224 = new object[] { "call", tuple198[1], temp223, tuple221[0] };
                     object temp225 = new Link(temp224, Empty);
@@ -1578,18 +1761,20 @@ internal static partial class Pass_erl_expand_records
                     continue;
                 }
                 throw Failure("case_clause", temp213);
-        }
-        if (arg0 is object[] { Length: 3 } tuple230 && tuple230[0] is "fun" && tuple230[2] is object[] { Length: 4 } tuple231 && tuple231[0] is "function")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple232 && tuple232[0] is "fun" && tuple232[2] is object[] { Length: 2 } tuple233 && tuple233[0] is "clauses")
-        {
-            object temp243 = new Closure(0, args234 =>
+            }
+            if (arg0 is object[] { Length: 3 } tuple230 && tuple230[0] is "fun" && tuple230[2] is object[] { Length: 4 } tuple231 && tuple231[0] is "function")
             {
-                object result236;
-                object merged_Cs_241;
-                object merged_St1_242;
+                return new object[] { arg0, arg1 };
+            }
+            if (arg0 is object[] { Length: 3 } tuple232 && tuple232[0] is "fun" && tuple232[2] is object[] { Length: 2 } tuple233 && tuple233[0] is "clauses")
+            {
+                object temp243 = new Closure(
+                    0,
+                    args234 =>
+                {
+                    object result236;
+                    object merged_Cs_241;
+                    object merged_St1_242;
                     object temp237 = Pass_erl_expand_records.Run_clauses_2(tuple233[1], arg1);
                     if (!(temp237 is object[] { Length: 2 } tuple238))
                     {
@@ -1599,19 +1784,24 @@ internal static partial class Pass_erl_expand_records
                     object temp239 = new object[] { "clauses", tuple238[0] };
                     object temp240 = new object[] { "fun", tuple232[1], temp239 };
                     result236 = new object[] { temp240, tuple238[1] };
-                merged_Cs_241 = tuple238[0];
-                merged_St1_242 = tuple238[1];
-                return result236;
-            });
-            return Pass_erl_expand_records.Run_not_in_guard_1(temp243);
-        }
-        if (arg0 is object[] { Length: 4 } tuple244 && tuple244[0] is "named_fun")
-        {
-            object temp253 = new Closure(0, args245 =>
+                    merged_Cs_241 = tuple238[0];
+                    merged_St1_242 = tuple238[1];
+
+                    return result236;
+                }
+                );
+
+                return Pass_erl_expand_records.Run_not_in_guard_1(temp243);
+            }
+            if (arg0 is object[] { Length: 4 } tuple244 && tuple244[0] is "named_fun")
             {
-                object result247;
-                object merged_Cs_251;
-                object merged_St1_252;
+                object temp253 = new Closure(
+                    0,
+                    args245 =>
+                {
+                    object result247;
+                    object merged_Cs_251;
+                    object merged_St1_252;
                     object temp248 = Pass_erl_expand_records.Run_clauses_2(tuple244[3], arg1);
                     if (!(temp248 is object[] { Length: 2 } tuple249))
                     {
@@ -1620,84 +1810,109 @@ internal static partial class Pass_erl_expand_records
                     _ = temp248;
                     object temp250 = new object[] { "named_fun", tuple244[1], tuple244[2], tuple249[0] };
                     result247 = new object[] { temp250, tuple249[1] };
-                merged_Cs_251 = tuple249[0];
-                merged_St1_252 = tuple249[1];
-                return result247;
-            });
-            return Pass_erl_expand_records.Run_not_in_guard_1(temp253);
-        }
-        if (arg0 is object[] { Length: 4 } tuple254 && tuple254[0] is "call" && tuple254[2] is object[] { Length: 3 } tuple255 && tuple255[0] is "atom" && tuple255[2] is "is_record" && tuple254[3] is Link cons256 && cons256.Tail is Link cons257 && cons257.Head is object[] { Length: 3 } tuple258 && tuple258[0] is "atom" && ReferenceEquals(cons257.Tail, Empty))
-        {
-            return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(tuple254[1], cons256.Head, tuple258[2], arg1));
-        }
-        if (arg0 is object[] { Length: 4 } tuple259 && tuple259[0] is "call" && tuple259[2] is object[] { Length: 4 } tuple260 && tuple260[0] is "remote" && tuple260[2] is object[] { Length: 3 } tuple261 && tuple261[0] is "atom" && tuple261[2] is "erlang" && tuple260[3] is object[] { Length: 3 } tuple262 && tuple262[0] is "atom" && tuple262[2] is "is_record" && tuple259[3] is Link cons263 && cons263.Tail is Link cons264 && cons264.Head is object[] { Length: 3 } tuple265 && tuple265[0] is "atom" && ReferenceEquals(cons264.Tail, Empty))
-        {
-            return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(tuple259[1], cons263.Head, tuple265[2], arg1));
-        }
-        if (arg0 is object[] { Length: 4 } tuple266 && tuple266[0] is "call" && tuple266[2] is object[] { Length: 3 } tuple267 && tuple267[0] is "tuple" && tuple267[2] is Link cons268 && cons268.Head is object[] { Length: 3 } tuple269 && tuple269[0] is "atom" && tuple269[2] is "erlang" && cons268.Tail is Link cons270 && cons270.Head is object[] { Length: 3 } tuple271 && tuple271[0] is "atom" && tuple271[2] is "is_record" && ReferenceEquals(cons270.Tail, Empty) && tuple266[3] is Link cons272 && cons272.Tail is Link cons273 && cons273.Head is object[] { Length: 3 } tuple274 && tuple274[0] is "atom" && ReferenceEquals(cons273.Tail, Empty))
-        {
-            return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(tuple266[1], cons272.Head, tuple274[2], arg1));
-        }
-        if (arg0 is object[] { Length: 4 } tuple275 && tuple275[0] is "call" && tuple275[2] is object[] { Length: 3 } tuple276 && tuple276[0] is "atom" && tuple276[2] is "is_record" && tuple275[3] is Link cons277 && cons277.Tail is Link cons278 && cons278.Tail is Link cons279 && cons279.Head is object[] { Length: 3 } tuple280 && tuple280[0] is "integer" && ReferenceEquals(cons279.Tail, Empty) && Guard(() =>
-        {
-            object temp281 = Builtin("erlang", "is_integer", new object[] { tuple280[2] });
-            return (Truth(temp281) ? Evaluate(() =>
-            {
-                return Binary("=\u003C", tuple280[2], 0L);
-            }) : "false");
-        }))
-        {
-            object temp282 = new object[] { "atom", tuple275[1], "false" };
-            return new object[] { temp282, arg1 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple283 && tuple283[0] is "call" && tuple283[2] is object[] { Length: 4 } tuple284 && tuple284[0] is "remote" && tuple284[2] is object[] { Length: 3 } tuple285 && tuple285[0] is "atom" && tuple285[2] is "erlang" && tuple284[3] is object[] { Length: 3 } tuple286 && tuple286[0] is "atom" && tuple286[2] is "is_record" && tuple283[3] is Link cons287 && cons287.Tail is Link cons288 && cons288.Tail is Link cons289 && cons289.Head is object[] { Length: 3 } tuple290 && tuple290[0] is "integer" && ReferenceEquals(cons289.Tail, Empty) && Guard(() =>
-        {
-            object temp291 = Builtin("erlang", "is_integer", new object[] { tuple290[2] });
-            return (Truth(temp291) ? Evaluate(() =>
-            {
-                return Binary("=\u003C", tuple290[2], 0L);
-            }) : "false");
-        }))
-        {
-            object temp292 = new object[] { "atom", tuple283[1], "false" };
-            return new object[] { temp292, arg1 };
-        }
-        if (arg0 is object[] { Length: 4 } tuple293 && tuple293[0] is "call" && tuple293[2] is object[] { Length: 3 } tuple294 && tuple294[0] is "atom" && tuple294[2] is "record_info" && tuple293[3] is Link cons295 && cons295.Tail is Link cons296 && ReferenceEquals(cons296.Tail, Empty))
-        {
-            object temp297 = Pass_erl_expand_records.Run_expr_list_2(tuple293[3], arg1);
-            if (!(temp297 is object[] { Length: 2 } tuple298))
-            {
-                throw Failure("badmatch", temp297);
+                    merged_Cs_251 = tuple249[0];
+                    merged_St1_252 = tuple249[1];
+
+                    return result247;
+                }
+                );
+
+                return Pass_erl_expand_records.Run_not_in_guard_1(temp253);
             }
-            _ = temp297;
-            return Pass_erl_expand_records.Run_record_info_call_3(tuple293[1], tuple298[0], tuple298[1]);
-        }
-        if (arg0 is object[] { Length: 4 } tuple299 && tuple299[0] is "call" && tuple299[2] is object[] { Length: 3 } tuple300 && tuple300[0] is "atom")
-        {
-            object temp301 = Pass_erl_expand_records.Run_expr_list_2(tuple299[3], arg1);
-            if (!(temp301 is object[] { Length: 2 } tuple302))
+            if (arg0 is object[] { Length: 4 } tuple254 && tuple254[0] is "call" && tuple254[2] is object[] { Length: 3 } tuple255 && tuple255[0] is "atom" && tuple255[2] is "is_record" && tuple254[3] is Link cons256 && cons256.Tail is Link cons257 && cons257.Head is object[] { Length: 3 } tuple258 && tuple258[0] is "atom" && ReferenceEquals(cons257.Tail, Empty))
             {
-                throw Failure("badmatch", temp301);
+                return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(
+                    tuple254[1],
+                    cons256.Head,
+                    tuple258[2],
+                    arg1
+                ));
             }
-            _ = temp301;
-            object temp303 = Builtin("erlang", "length", new object[] { tuple302[0] });
-            _ = temp303;
-            object temp304 = new object[] { tuple300[2], temp303 };
-            _ = temp304;
-            object temp305 = Record(arg1, "exprec", 12)[2];
-            if (temp305 is Table map307 && map307.Find(temp304, out var entry308) && entry308 is "local")
+            if (arg0 is object[] { Length: 4 } tuple259 && tuple259[0] is "call" && tuple259[2] is object[] { Length: 4 } tuple260 && tuple260[0] is "remote" && tuple260[2] is object[] { Length: 3 } tuple261 && tuple261[0] is "atom" && tuple261[2] is "erlang" && tuple260[3] is object[] { Length: 3 } tuple262 && tuple262[0] is "atom" && tuple262[2] is "is_record" && tuple259[3] is Link cons263 && cons263.Tail is Link cons264 && cons264.Head is object[] { Length: 3 } tuple265 && tuple265[0] is "atom" && ReferenceEquals(cons264.Tail, Empty))
             {
-                object temp309 = new object[] { "call", tuple299[1], tuple299[2], tuple302[0] };
-                return new object[] { temp309, tuple302[1] };
+                return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(
+                    tuple259[1],
+                    cons263.Head,
+                    tuple265[2],
+                    arg1
+                ));
             }
-            if (temp305 is Table map310 && map310.Find(temp304, out var entry311) && entry311 is object[] { Length: 2 } tuple312 && tuple312[0] is "imported")
+            if (arg0 is object[] { Length: 4 } tuple266 && tuple266[0] is "call" && tuple266[2] is object[] { Length: 3 } tuple267 && tuple267[0] is "tuple" && tuple267[2] is Link cons268 && cons268.Head is object[] { Length: 3 } tuple269 && tuple269[0] is "atom" && tuple269[2] is "erlang" && cons268.Tail is Link cons270 && cons270.Head is object[] { Length: 3 } tuple271 && tuple271[0] is "atom" && tuple271[2] is "is_record" && ReferenceEquals(cons270.Tail, Empty) && tuple266[3] is Link cons272 && cons272.Tail is Link cons273 && cons273.Head is object[] { Length: 3 } tuple274 && tuple274[0] is "atom" && ReferenceEquals(cons273.Tail, Empty))
             {
-                object temp313 = new object[] { "atom", tuple299[1], tuple312[1] };
-                _ = temp313;
-                object temp314 = new object[] { "remote", tuple299[1], temp313, tuple299[2] };
-                object temp315 = new object[] { "call", tuple299[1], temp314, tuple302[0] };
-                return new object[] { temp315, tuple302[1] };
+                return Transfer(() => Pass_erl_expand_records.Step_Run_record_test_4(
+                    tuple266[1],
+                    cons272.Head,
+                    tuple274[2],
+                    arg1
+                ));
             }
+            if (arg0 is object[] { Length: 4 } tuple275 && tuple275[0] is "call" && tuple275[2] is object[] { Length: 3 } tuple276 && tuple276[0] is "atom" && tuple276[2] is "is_record" && tuple275[3] is Link cons277 && cons277.Tail is Link cons278 && cons278.Tail is Link cons279 && cons279.Head is object[] { Length: 3 } tuple280 && tuple280[0] is "integer" && ReferenceEquals(cons279.Tail, Empty) && Guard(() =>
+            {
+                object temp281 = Builtin("erlang", "is_integer", new object[] { tuple280[2] });
+
+                return (Truth(temp281) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", tuple280[2], 0L);
+                }) : "false");
+            }))
+            {
+                object temp282 = new object[] { "atom", tuple275[1], "false" };
+
+                return new object[] { temp282, arg1 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple283 && tuple283[0] is "call" && tuple283[2] is object[] { Length: 4 } tuple284 && tuple284[0] is "remote" && tuple284[2] is object[] { Length: 3 } tuple285 && tuple285[0] is "atom" && tuple285[2] is "erlang" && tuple284[3] is object[] { Length: 3 } tuple286 && tuple286[0] is "atom" && tuple286[2] is "is_record" && tuple283[3] is Link cons287 && cons287.Tail is Link cons288 && cons288.Tail is Link cons289 && cons289.Head is object[] { Length: 3 } tuple290 && tuple290[0] is "integer" && ReferenceEquals(cons289.Tail, Empty) && Guard(() =>
+            {
+                object temp291 = Builtin("erlang", "is_integer", new object[] { tuple290[2] });
+
+                return (Truth(temp291) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", tuple290[2], 0L);
+                }) : "false");
+            }))
+            {
+                object temp292 = new object[] { "atom", tuple283[1], "false" };
+
+                return new object[] { temp292, arg1 };
+            }
+            if (arg0 is object[] { Length: 4 } tuple293 && tuple293[0] is "call" && tuple293[2] is object[] { Length: 3 } tuple294 && tuple294[0] is "atom" && tuple294[2] is "record_info" && tuple293[3] is Link cons295 && cons295.Tail is Link cons296 && ReferenceEquals(cons296.Tail, Empty))
+            {
+                object temp297 = Pass_erl_expand_records.Run_expr_list_2(tuple293[3], arg1);
+                if (!(temp297 is object[] { Length: 2 } tuple298))
+                {
+                    throw Failure("badmatch", temp297);
+                }
+                _ = temp297;
+
+                return Pass_erl_expand_records.Run_record_info_call_3(tuple293[1], tuple298[0], tuple298[1]);
+            }
+            if (arg0 is object[] { Length: 4 } tuple299 && tuple299[0] is "call" && tuple299[2] is object[] { Length: 3 } tuple300 && tuple300[0] is "atom")
+            {
+                object temp301 = Pass_erl_expand_records.Run_expr_list_2(tuple299[3], arg1);
+                if (!(temp301 is object[] { Length: 2 } tuple302))
+                {
+                    throw Failure("badmatch", temp301);
+                }
+                _ = temp301;
+                object temp303 = Builtin("erlang", "length", new object[] { tuple302[0] });
+                _ = temp303;
+                object temp304 = new object[] { tuple300[2], temp303 };
+                _ = temp304;
+                object temp305 = Record(arg1, "exprec", 12)[2];
+                if (temp305 is Table map307 && map307.Find(temp304, out var entry308) && entry308 is "local")
+                {
+                    object temp309 = new object[] { "call", tuple299[1], tuple299[2], tuple302[0] };
+
+                    return new object[] { temp309, tuple302[1] };
+                }
+                if (temp305 is Table map310 && map310.Find(temp304, out var entry311) && entry311 is object[] { Length: 2 } tuple312 && tuple312[0] is "imported")
+                {
+                    object temp313 = new object[] { "atom", tuple299[1], tuple312[1] };
+                    _ = temp313;
+                    object temp314 = new object[] { "remote", tuple299[1], temp313, tuple299[2] };
+                    object temp315 = new object[] { "call", tuple299[1], temp314, tuple302[0] };
+
+                    return new object[] { temp315, tuple302[1] };
+                }
                 object temp316 = Pass_erl_internal.Run_bif_2(tuple300[2], temp303);
                 if (temp316 is "true")
                 {
@@ -1705,246 +1920,261 @@ internal static partial class Pass_erl_expand_records
                     _ = temp318;
                     object temp319 = new object[] { "remote", tuple299[1], temp318, tuple299[2] };
                     object temp320 = new object[] { "call", tuple299[1], temp319, tuple302[0] };
+
                     return new object[] { temp320, tuple302[1] };
                 }
                 if (temp316 is "false")
                 {
                     object temp321 = new object[] { "call", tuple299[1], tuple299[2], tuple302[0] };
+
                     return new object[] { temp321, tuple302[1] };
                 }
                 throw Failure("case_clause", temp316);
-        }
-        if (arg0 is object[] { Length: 4 } tuple322 && tuple322[0] is "call" && tuple322[2] is object[] { Length: 4 } tuple323 && tuple323[0] is "remote")
-        {
-            object temp324 = ListOn(tuple322[3], new object[] { tuple323[2], tuple323[3] });
-            object temp325 = Pass_erl_expand_records.Run_expr_list_2(temp324, arg1);
-            if (!(temp325 is object[] { Length: 2 } tuple326 && tuple326[0] is Link cons327 && cons327.Tail is Link cons328))
-            {
-                throw Failure("badmatch", temp325);
             }
-            _ = temp325;
-            object temp329 = new object[] { "remote", tuple323[1], cons327.Head, cons328.Head };
-            object temp330 = new object[] { "call", tuple322[1], temp329, cons328.Tail };
-            return new object[] { temp330, tuple326[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple331 && tuple331[0] is "call")
-        {
-            object temp332 = new Link(tuple331[2], tuple331[3]);
-            object temp333 = Pass_erl_expand_records.Run_expr_list_2(temp332, arg1);
-            if (!(temp333 is object[] { Length: 2 } tuple334 && tuple334[0] is Link cons335))
+            if (arg0 is object[] { Length: 4 } tuple322 && tuple322[0] is "call" && tuple322[2] is object[] { Length: 4 } tuple323 && tuple323[0] is "remote")
             {
-                throw Failure("badmatch", temp333);
+                object temp324 = ListOn(tuple322[3], new object[] { tuple323[2], tuple323[3] });
+                object temp325 = Pass_erl_expand_records.Run_expr_list_2(temp324, arg1);
+                if (!(temp325 is object[] { Length: 2 } tuple326 && tuple326[0] is Link cons327 && cons327.Tail is Link cons328))
+                {
+                    throw Failure("badmatch", temp325);
+                }
+                _ = temp325;
+                object temp329 = new object[] { "remote", tuple323[1], cons327.Head, cons328.Head };
+                object temp330 = new object[] { "call", tuple322[1], temp329, cons328.Tail };
+
+                return new object[] { temp330, tuple326[1] };
             }
-            _ = temp333;
-            object temp336 = new object[] { "call", tuple331[1], cons335.Head, cons335.Tail };
-            return new object[] { temp336, tuple334[1] };
-        }
-        if (arg0 is object[] { Length: 6 } tuple337 && tuple337[0] is "try")
-        {
-            object temp338 = Pass_erl_expand_records.Run_exprs_2(tuple337[2], arg1);
-            if (!(temp338 is object[] { Length: 2 } tuple339))
+            if (arg0 is object[] { Length: 4 } tuple331 && tuple331[0] is "call")
             {
-                throw Failure("badmatch", temp338);
+                object temp332 = new Link(tuple331[2], tuple331[3]);
+                object temp333 = Pass_erl_expand_records.Run_expr_list_2(temp332, arg1);
+                if (!(temp333 is object[] { Length: 2 } tuple334 && tuple334[0] is Link cons335))
+                {
+                    throw Failure("badmatch", temp333);
+                }
+                _ = temp333;
+                object temp336 = new object[] { "call", tuple331[1], cons335.Head, cons335.Tail };
+
+                return new object[] { temp336, tuple334[1] };
             }
-            _ = temp338;
-            object temp340 = Pass_erl_expand_records.Run_clauses_2(tuple337[3], tuple339[1]);
-            if (!(temp340 is object[] { Length: 2 } tuple341))
+            if (arg0 is object[] { Length: 6 } tuple337 && tuple337[0] is "try")
             {
-                throw Failure("badmatch", temp340);
+                object temp338 = Pass_erl_expand_records.Run_exprs_2(tuple337[2], arg1);
+                if (!(temp338 is object[] { Length: 2 } tuple339))
+                {
+                    throw Failure("badmatch", temp338);
+                }
+                _ = temp338;
+                object temp340 = Pass_erl_expand_records.Run_clauses_2(tuple337[3], tuple339[1]);
+                if (!(temp340 is object[] { Length: 2 } tuple341))
+                {
+                    throw Failure("badmatch", temp340);
+                }
+                _ = temp340;
+                object temp342 = Pass_erl_expand_records.Run_clauses_2(tuple337[4], tuple341[1]);
+                if (!(temp342 is object[] { Length: 2 } tuple343))
+                {
+                    throw Failure("badmatch", temp342);
+                }
+                _ = temp342;
+                object temp344 = Pass_erl_expand_records.Run_exprs_2(tuple337[5], tuple343[1]);
+                if (!(temp344 is object[] { Length: 2 } tuple345))
+                {
+                    throw Failure("badmatch", temp344);
+                }
+                _ = temp344;
+                object temp346 = new object[] { "try", tuple337[1], tuple339[0], tuple341[0], tuple343[0], tuple345[0] };
+
+                return new object[] { temp346, tuple345[1] };
             }
-            _ = temp340;
-            object temp342 = Pass_erl_expand_records.Run_clauses_2(tuple337[4], tuple341[1]);
-            if (!(temp342 is object[] { Length: 2 } tuple343))
+            if (arg0 is object[] { Length: 3 } tuple347 && tuple347[0] is "catch")
             {
-                throw Failure("badmatch", temp342);
+                object temp348 = Pass_erl_expand_records.Run_expr_2(tuple347[2], arg1);
+                if (!(temp348 is object[] { Length: 2 } tuple349))
+                {
+                    throw Failure("badmatch", temp348);
+                }
+                _ = temp348;
+                object temp350 = new object[] { "catch", tuple347[1], tuple349[0] };
+
+                return new object[] { temp350, tuple349[1] };
             }
-            _ = temp342;
-            object temp344 = Pass_erl_expand_records.Run_exprs_2(tuple337[5], tuple343[1]);
-            if (!(temp344 is object[] { Length: 2 } tuple345))
+            if (arg0 is object[] { Length: 3 } tuple351 && tuple351[0] is "maybe")
             {
-                throw Failure("badmatch", temp344);
+                object temp352 = Pass_erl_expand_records.Run_exprs_2(tuple351[2], arg1);
+                if (!(temp352 is object[] { Length: 2 } tuple353))
+                {
+                    throw Failure("badmatch", temp352);
+                }
+                _ = temp352;
+                object temp354 = new object[] { "maybe", tuple351[1], tuple353[0] };
+
+                return new object[] { temp354, tuple353[1] };
             }
-            _ = temp344;
-            object temp346 = new object[] { "try", tuple337[1], tuple339[0], tuple341[0], tuple343[0], tuple345[0] };
-            return new object[] { temp346, tuple345[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple347 && tuple347[0] is "catch")
-        {
-            object temp348 = Pass_erl_expand_records.Run_expr_2(tuple347[2], arg1);
-            if (!(temp348 is object[] { Length: 2 } tuple349))
+            if (arg0 is object[] { Length: 4 } tuple355 && tuple355[0] is "maybe" && tuple355[3] is object[] { Length: 3 } tuple356 && tuple356[0] is "else")
             {
-                throw Failure("badmatch", temp348);
+                object temp357 = Pass_erl_expand_records.Run_exprs_2(tuple355[2], arg1);
+                if (!(temp357 is object[] { Length: 2 } tuple358))
+                {
+                    throw Failure("badmatch", temp357);
+                }
+                _ = temp357;
+                object temp359 = Pass_erl_expand_records.Run_clauses_2(tuple356[2], tuple358[1]);
+                if (!(temp359 is object[] { Length: 2 } tuple360))
+                {
+                    throw Failure("badmatch", temp359);
+                }
+                _ = temp359;
+                object temp361 = new object[] { "else", tuple356[1], tuple360[0] };
+                object temp362 = new object[] { "maybe", tuple355[1], tuple358[0], temp361 };
+
+                return new object[] { temp362, tuple360[1] };
             }
-            _ = temp348;
-            object temp350 = new object[] { "catch", tuple347[1], tuple349[0] };
-            return new object[] { temp350, tuple349[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple351 && tuple351[0] is "maybe")
-        {
-            object temp352 = Pass_erl_expand_records.Run_exprs_2(tuple351[2], arg1);
-            if (!(temp352 is object[] { Length: 2 } tuple353))
+            if (arg0 is object[] { Length: 4 } tuple363 && tuple363[0] is "maybe_match")
             {
-                throw Failure("badmatch", temp352);
+                object temp364 = Pass_erl_expand_records.Run_expr_2(tuple363[3], arg1);
+                if (!(temp364 is object[] { Length: 2 } tuple365))
+                {
+                    throw Failure("badmatch", temp364);
+                }
+                _ = temp364;
+                object temp366 = Pass_erl_expand_records.Run_pattern_2(tuple363[2], tuple365[1]);
+                if (!(temp366 is object[] { Length: 2 } tuple367))
+                {
+                    throw Failure("badmatch", temp366);
+                }
+                _ = temp366;
+                object temp368 = new object[] { "maybe_match", tuple363[1], tuple367[0], tuple365[0] };
+
+                return new object[] { temp368, tuple367[1] };
             }
-            _ = temp352;
-            object temp354 = new object[] { "maybe", tuple351[1], tuple353[0] };
-            return new object[] { temp354, tuple353[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple355 && tuple355[0] is "maybe" && tuple355[3] is object[] { Length: 3 } tuple356 && tuple356[0] is "else")
-        {
-            object temp357 = Pass_erl_expand_records.Run_exprs_2(tuple355[2], arg1);
-            if (!(temp357 is object[] { Length: 2 } tuple358))
+            if (arg0 is object[] { Length: 4 } tuple369 && tuple369[0] is "match")
             {
-                throw Failure("badmatch", temp357);
+                object temp370 = Pass_erl_expand_records.Run_expr_2(tuple369[3], arg1);
+                if (!(temp370 is object[] { Length: 2 } tuple371))
+                {
+                    throw Failure("badmatch", temp370);
+                }
+                _ = temp370;
+                object temp372 = Pass_erl_expand_records.Run_pattern_2(tuple369[2], tuple371[1]);
+                if (!(temp372 is object[] { Length: 2 } tuple373))
+                {
+                    throw Failure("badmatch", temp372);
+                }
+                _ = temp372;
+                object temp374 = new object[] { "match", tuple369[1], tuple373[0], tuple371[0] };
+
+                return new object[] { temp374, tuple373[1] };
             }
-            _ = temp357;
-            object temp359 = Pass_erl_expand_records.Run_clauses_2(tuple356[2], tuple358[1]);
-            if (!(temp359 is object[] { Length: 2 } tuple360))
+            if (arg0 is object[] { Length: 4 } tuple375 && tuple375[0] is "op" && tuple375[2] is "not")
             {
-                throw Failure("badmatch", temp359);
+                object temp376 = Pass_erl_expand_records.Run_bool_operand_2(tuple375[3], arg1);
+                if (!(temp376 is object[] { Length: 2 } tuple377))
+                {
+                    throw Failure("badmatch", temp376);
+                }
+                _ = temp376;
+                object temp378 = new object[] { "op", tuple375[1], "not", tuple377[0] };
+
+                return new object[] { temp378, tuple377[1] };
             }
-            _ = temp359;
-            object temp361 = new object[] { "else", tuple356[1], tuple360[0] };
-            object temp362 = new object[] { "maybe", tuple355[1], tuple358[0], temp361 };
-            return new object[] { temp362, tuple360[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple363 && tuple363[0] is "maybe_match")
-        {
-            object temp364 = Pass_erl_expand_records.Run_expr_2(tuple363[3], arg1);
-            if (!(temp364 is object[] { Length: 2 } tuple365))
+            if (arg0 is object[] { Length: 4 } tuple379 && tuple379[0] is "op")
             {
-                throw Failure("badmatch", temp364);
+                object temp380 = Pass_erl_expand_records.Run_expr_2(tuple379[3], arg1);
+                if (!(temp380 is object[] { Length: 2 } tuple381))
+                {
+                    throw Failure("badmatch", temp380);
+                }
+                _ = temp380;
+                object temp382 = new object[] { "op", tuple379[1], tuple379[2], tuple381[0] };
+
+                return new object[] { temp382, tuple381[1] };
             }
-            _ = temp364;
-            object temp366 = Pass_erl_expand_records.Run_pattern_2(tuple363[2], tuple365[1]);
-            if (!(temp366 is object[] { Length: 2 } tuple367))
+            if (arg0 is object[] { Length: 5 } tuple383 && tuple383[0] is "op" && (Guard(() =>
             {
-                throw Failure("badmatch", temp366);
-            }
-            _ = temp366;
-            object temp368 = new object[] { "maybe_match", tuple363[1], tuple367[0], tuple365[0] };
-            return new object[] { temp368, tuple367[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple369 && tuple369[0] is "match")
-        {
-            object temp370 = Pass_erl_expand_records.Run_expr_2(tuple369[3], arg1);
-            if (!(temp370 is object[] { Length: 2 } tuple371))
+                return Binary("=:=", tuple383[2], "and");
+            }) || Guard(() =>
             {
-                throw Failure("badmatch", temp370);
-            }
-            _ = temp370;
-            object temp372 = Pass_erl_expand_records.Run_pattern_2(tuple369[2], tuple371[1]);
-            if (!(temp372 is object[] { Length: 2 } tuple373))
+                return Binary("=:=", tuple383[2], "or");
+            })))
             {
-                throw Failure("badmatch", temp372);
+                object temp384 = Pass_erl_expand_records.Run_bool_operand_2(tuple383[3], arg1);
+                if (!(temp384 is object[] { Length: 2 } tuple385))
+                {
+                    throw Failure("badmatch", temp384);
+                }
+                _ = temp384;
+                object temp386 = Pass_erl_expand_records.Run_bool_operand_2(tuple383[4], tuple385[1]);
+                if (!(temp386 is object[] { Length: 2 } tuple387))
+                {
+                    throw Failure("badmatch", temp386);
+                }
+                _ = temp386;
+                object temp388 = new object[] { "op", tuple383[1], tuple383[2], tuple385[0], tuple387[0] };
+
+                return new object[] { temp388, tuple387[1] };
             }
-            _ = temp372;
-            object temp374 = new object[] { "match", tuple369[1], tuple373[0], tuple371[0] };
-            return new object[] { temp374, tuple373[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple375 && tuple375[0] is "op" && tuple375[2] is "not")
-        {
-            object temp376 = Pass_erl_expand_records.Run_bool_operand_2(tuple375[3], arg1);
-            if (!(temp376 is object[] { Length: 2 } tuple377))
+            if (arg0 is object[] { Length: 5 } tuple389 && tuple389[0] is "op" && (Guard(() =>
             {
-                throw Failure("badmatch", temp376);
-            }
-            _ = temp376;
-            object temp378 = new object[] { "op", tuple375[1], "not", tuple377[0] };
-            return new object[] { temp378, tuple377[1] };
-        }
-        if (arg0 is object[] { Length: 4 } tuple379 && tuple379[0] is "op")
-        {
-            object temp380 = Pass_erl_expand_records.Run_expr_2(tuple379[3], arg1);
-            if (!(temp380 is object[] { Length: 2 } tuple381))
+                return Binary("=:=", tuple389[2], "andalso");
+            }) || Guard(() =>
             {
-                throw Failure("badmatch", temp380);
-            }
-            _ = temp380;
-            object temp382 = new object[] { "op", tuple379[1], tuple379[2], tuple381[0] };
-            return new object[] { temp382, tuple381[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple383 && tuple383[0] is "op" && (Guard(() =>
-        {
-            return Binary("=:=", tuple383[2], "and");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple383[2], "or");
-        })))
-        {
-            object temp384 = Pass_erl_expand_records.Run_bool_operand_2(tuple383[3], arg1);
-            if (!(temp384 is object[] { Length: 2 } tuple385))
+                return Binary("=:=", tuple389[2], "orelse");
+            })))
             {
-                throw Failure("badmatch", temp384);
+                object temp390 = Pass_erl_expand_records.Run_bool_operand_2(tuple389[3], arg1);
+                if (!(temp390 is object[] { Length: 2 } tuple391))
+                {
+                    throw Failure("badmatch", temp390);
+                }
+                _ = temp390;
+                object temp392 = Pass_erl_expand_records.Run_bool_operand_2(tuple389[4], tuple391[1]);
+                if (!(temp392 is object[] { Length: 2 } tuple393))
+                {
+                    throw Failure("badmatch", temp392);
+                }
+                _ = temp392;
+                object temp394 = new object[] { "op", tuple389[1], tuple389[2], tuple391[0], tuple393[0] };
+                object temp395 = tuple393[1];
+                object temp396 = Record(tuple391[1], "exprec", 12)[10];
+                var record397 = (object[])Record(temp395, "exprec", 12).Clone();
+                record397[10] = temp396;
+                object temp398 = record397;
+
+                return new object[] { temp394, temp398 };
             }
-            _ = temp384;
-            object temp386 = Pass_erl_expand_records.Run_bool_operand_2(tuple383[4], tuple385[1]);
-            if (!(temp386 is object[] { Length: 2 } tuple387))
+            if (arg0 is object[] { Length: 5 } tuple399 && tuple399[0] is "op")
             {
-                throw Failure("badmatch", temp386);
+                object temp400 = Pass_erl_expand_records.Run_expr_2(tuple399[3], arg1);
+                if (!(temp400 is object[] { Length: 2 } tuple401))
+                {
+                    throw Failure("badmatch", temp400);
+                }
+                _ = temp400;
+                object temp402 = Pass_erl_expand_records.Run_expr_2(tuple399[4], tuple401[1]);
+                if (!(temp402 is object[] { Length: 2 } tuple403))
+                {
+                    throw Failure("badmatch", temp402);
+                }
+                _ = temp402;
+                object temp404 = new object[] { "op", tuple399[1], tuple399[2], tuple401[0], tuple403[0] };
+
+                return new object[] { temp404, tuple403[1] };
             }
-            _ = temp386;
-            object temp388 = new object[] { "op", tuple383[1], tuple383[2], tuple385[0], tuple387[0] };
-            return new object[] { temp388, tuple387[1] };
-        }
-        if (arg0 is object[] { Length: 5 } tuple389 && tuple389[0] is "op" && (Guard(() =>
-        {
-            return Binary("=:=", tuple389[2], "andalso");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple389[2], "orelse");
-        })))
-        {
-            object temp390 = Pass_erl_expand_records.Run_bool_operand_2(tuple389[3], arg1);
-            if (!(temp390 is object[] { Length: 2 } tuple391))
+            if (arg0 is object[] { Length: 3 } tuple405 && tuple405[0] is "executable_line")
             {
-                throw Failure("badmatch", temp390);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp390;
-            object temp392 = Pass_erl_expand_records.Run_bool_operand_2(tuple389[4], tuple391[1]);
-            if (!(temp392 is object[] { Length: 2 } tuple393))
+            if (arg0 is object[] { Length: 3 } tuple406 && tuple406[0] is "debug_line")
             {
-                throw Failure("badmatch", temp392);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp392;
-            object temp394 = new object[] { "op", tuple389[1], tuple389[2], tuple391[0], tuple393[0] };
-            object temp395 = tuple393[1];
-            object temp396 = Record(tuple391[1], "exprec", 12)[10];
-            var record397 = (object[])Record(temp395, "exprec", 12).Clone();
-            record397[10] = temp396;
-            object temp398 = record397;
-            return new object[] { temp394, temp398 };
-        }
-        if (arg0 is object[] { Length: 5 } tuple399 && tuple399[0] is "op")
-        {
-            object temp400 = Pass_erl_expand_records.Run_expr_2(tuple399[3], arg1);
-            if (!(temp400 is object[] { Length: 2 } tuple401))
+            if (arg0 is object[] { Length: 7 } tuple407 && tuple407[0] is "ssa_check_when")
             {
-                throw Failure("badmatch", temp400);
+                return new object[] { arg0, arg1 };
             }
-            _ = temp400;
-            object temp402 = Pass_erl_expand_records.Run_expr_2(tuple399[4], tuple401[1]);
-            if (!(temp402 is object[] { Length: 2 } tuple403))
-            {
-                throw Failure("badmatch", temp402);
-            }
-            _ = temp402;
-            object temp404 = new object[] { "op", tuple399[1], tuple399[2], tuple401[0], tuple403[0] };
-            return new object[] { temp404, tuple403[1] };
-        }
-        if (arg0 is object[] { Length: 3 } tuple405 && tuple405[0] is "executable_line")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 3 } tuple406 && tuple406[0] is "debug_line")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        if (arg0 is object[] { Length: 7 } tuple407 && tuple407[0] is "ssa_check_when")
-        {
-            return new object[] { arg0, arg1 };
-        }
-        throw NoClause("erl_expand_records", "expr", new object[] { arg0, arg1 });
+            throw NoClause("erl_expand_records", "expr", new object[] { arg0, arg1 });
         }
     }
 
@@ -1966,11 +2196,13 @@ internal static partial class Pass_erl_expand_records
             }
             _ = temp5;
             object temp7 = new Link(tuple4[0], tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp8 = ListOn(Empty, new object[] { });
+
             return new object[] { temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "expr_list", new object[] { arg0, arg1 });
@@ -1979,13 +2211,14 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:bool_operand/2
     internal static object Run_bool_operand_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_expand_records.Run_expr_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            return Pass_erl_expand_records.Run_strict_record_access_2(tuple3[0], tuple3[1]);
+        object temp2 = Pass_erl_expand_records.Run_expr_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+
+        return Pass_erl_expand_records.Run_strict_record_access_2(tuple3[0], tuple3[1]);
     }
 
     // erl_expand_records:strict_record_access/2
@@ -1995,138 +2228,152 @@ internal static partial class Pass_erl_expand_records
         {
             return new object[] { arg0, arg1 };
         }
-            object temp3 = arg1;
-            if (!(temp3 is object[] { Length: 12 } tuple4 && tuple4[0] is "exprec"))
+        object temp3 = arg1;
+        if (!(temp3 is object[] { Length: 12 } tuple4 && tuple4[0] is "exprec"))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp20 = new Closure(
+            2,
+            args5 =>
+        {
+            object result7;
+            object merged_Key_14;
+            object merged__Anno_15;
+            object merged__Check_16;
+            object merged_A_17;
+            object merged_L_18;
+            object merged_C_19;
+            if (args5[0] is object[] { Length: 3 } tuple8 && args5[1] is object[] { Length: 2 } tuple9)
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp20 = new Closure(2, args5 =>
-            {
-                object result7;
-                object merged_Key_14;
-                object merged__Anno_15;
-                object merged__Check_16;
-                object merged_A_17;
-                object merged_L_18;
-                object merged_C_19;
-                if (args5[0] is object[] { Length: 3 } tuple8 && args5[1] is object[] { Length: 2 } tuple9)
+                object temp10 = Builtin("lists", "keymember", new object[] { tuple8[0], 1L, tuple9[1] });
+                object result11;
+                if (temp10 is "true")
                 {
-                    object temp10 = Builtin("lists", "keymember", new object[] { tuple8[0], 1L, tuple9[1] });
-                    object result11;
-                    if (temp10 is "true")
-                    {
-                        result11 = new object[] { tuple9[0], tuple9[1] };
-                    }
-                    else if (temp10 is "false")
-                    {
-                        object temp12 = new Link(args5[0], tuple9[0]);
-                        object temp13 = new Link(args5[0], tuple9[1]);
-                        result11 = new object[] { temp12, temp13 };
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp10);
-                    }
-                    result7 = result11;
-                    merged_Key_14 = tuple8[0];
-                    merged__Anno_15 = tuple8[1];
-                    merged__Check_16 = tuple8[2];
-                    merged_A_17 = args5[0];
-                    merged_L_18 = tuple9[0];
-                    merged_C_19 = tuple9[1];
+                    result11 = new object[] { tuple9[0], tuple9[1] };
+                }
+                else if (temp10 is "false")
+                {
+                    object temp12 = new Link(args5[0], tuple9[0]);
+                    object temp13 = new Link(args5[0], tuple9[1]);
+                    result11 = new object[] { temp12, temp13 };
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    throw Failure("case_clause", temp10);
                 }
-                return result7;
-            });
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = new object[] { temp21, tuple4[10] };
-            object temp23 = Builtin("lists", "foldl", new object[] { temp20, temp22, tuple4[9] });
-            if (!(temp23 is object[] { Length: 2 } tuple24))
-            {
-                throw Failure("badmatch", temp23);
-            }
-            _ = temp23;
-            object temp25 = tuple24[0];
-            object result26;
-            if (ReferenceEquals(temp25, Empty))
-            {
-                result26 = arg0;
-            }
-            else if (temp25 is Link cons27)
-            {
-                result26 = Pass_erl_expand_records.Run_conj_2(tuple24[0], arg0);
+                result7 = result11;
+                merged_Key_14 = tuple8[0];
+                merged__Anno_15 = tuple8[1];
+                merged__Check_16 = tuple8[2];
+                merged_A_17 = args5[0];
+                merged_L_18 = tuple9[0];
+                merged_C_19 = tuple9[1];
             }
             else
             {
-                throw Failure("case_clause", temp25);
+                throw Failure("function_clause");
             }
-            object temp28 = result26;
-            _ = temp28;
-            object temp29 = arg1;
-            object temp30 = ListOn(Empty, new object[] {  });
-            var record31 = (object[])Record(temp29, "exprec", 12).Clone();
-            record31[9] = temp30;
-            record31[10] = tuple24[1];
-            object temp32 = record31;
-            _ = temp32;
-            return Pass_erl_expand_records.Run_expr_2(temp28, temp32);
+
+            return result7;
+        }
+        );
+        object temp21 = ListOn(Empty, new object[] { });
+        object temp22 = new object[] { temp21, tuple4[10] };
+        object temp23 = Builtin("lists", "foldl", new object[] { temp20, temp22, tuple4[9] });
+        if (!(temp23 is object[] { Length: 2 } tuple24))
+        {
+            throw Failure("badmatch", temp23);
+        }
+        _ = temp23;
+        object temp25 = tuple24[0];
+        object result26;
+        if (ReferenceEquals(temp25, Empty))
+        {
+            result26 = arg0;
+        }
+        else if (temp25 is Link cons27)
+        {
+            result26 = Pass_erl_expand_records.Run_conj_2(tuple24[0], arg0);
+        }
+        else
+        {
+            throw Failure("case_clause", temp25);
+        }
+        object temp28 = result26;
+        _ = temp28;
+        object temp29 = arg1;
+        object temp30 = ListOn(Empty, new object[] { });
+        var record31 = (object[])Record(temp29, "exprec", 12).Clone();
+        record31[9] = temp30;
+        record31[10] = tuple24[1];
+        object temp32 = record31;
+        _ = temp32;
+
+        return Pass_erl_expand_records.Run_expr_2(temp28, temp32);
     }
 
     // erl_expand_records:maybe_expand_inits/5
-    internal static object Run_maybe_expand_inits_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_maybe_expand_inits_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Record(arg4, "exprec", 12)[11];
-            _ = temp2;
-            object temp3 = arg4;
-            if (temp3 is object[] { Length: 12 } tuple5 && tuple5[0] is "exprec" && tuple5[6] is "true" && Guard(() =>
+        object temp2 = Record(arg4, "exprec", 12)[11];
+        _ = temp2;
+        object temp3 = arg4;
+        if (temp3 is object[] { Length: 12 } tuple5 && tuple5[0] is "exprec" && tuple5[6] is "true" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { arg2 });
+        }))
+        {
+            object temp6 = Pass_erl_expand_records.Run_native_record_inits_3(arg0, arg2, arg3);
+            _ = temp6;
+            var items7 = new List<object>();
+            object temp8 = temp6;
+            foreach (object item9 in Each(temp8))
             {
-                return Builtin("erlang", "is_list", new object[] { arg2 });
-            }))
-            {
-                object temp6 = Pass_erl_expand_records.Run_native_record_inits_3(arg0, arg2, arg3);
-                _ = temp6;
-                var items7 = new List<object>();
-                object temp8 = temp6;
-                foreach (object item9 in Each(temp8))
+                if (!(item9 is object[] { Length: 4 } tuple10 && tuple10[0] is "record_field"))
                 {
-                    if (!(item9 is object[] { Length: 4 } tuple10 && tuple10[0] is "record_field"))
-                    {
-                        continue;
-                    }
-                    object temp11 = new object[] { "nil", "novalue" };
-                    object temp12 = Binary("=/=", tuple10[3], temp11);
-                    if (Truth((Truth(temp12) ? Evaluate(() =>
-                    {
-                        object temp13 = new object[] { "nil", "badfield" };
-                        return Binary("=/=", tuple10[3], temp13);
-                    }) : "false")))
-                    {
-                        items7.Add(item9);
-                    }
+                    continue;
                 }
-                object temp14 = From(items7);
-                _ = temp14;
-                object temp15 = new object[] { temp2, arg1 };
-                object temp16 = new object[] { "record", arg0, temp15, temp14 };
-                return new object[] { "yes", temp16 };
+                object temp11 = new object[] { "nil", "novalue" };
+                object temp12 = Binary("=/=", tuple10[3], temp11);
+                if (Truth((Truth(temp12) ? Evaluate(() =>
+                {
+                    object temp13 = new object[] { "nil", "badfield" };
+
+                    return Binary("=/=", tuple10[3], temp13);
+                }) : "false")))
+                {
+                    items7.Add(item9);
+                }
             }
-            if (temp3 is object[] { Length: 12 } tuple17 && tuple17[0] is "exprec" && tuple17[7] is "true")
-            {
-                object temp18 = Pass_erl_expand_records.Run_native_record_inits_3(arg0, arg2, arg3);
-                _ = temp18;
-                object temp19 = new object[] { temp2, arg1 };
-                object temp20 = new object[] { "record", arg0, temp19, temp18 };
-                return new object[] { "yes", temp20 };
-            }
-            if (temp3 is object[] { Length: 12 } tuple21 && tuple21[0] is "exprec")
-            {
-                return "no";
-            }
-            throw Failure("case_clause", temp3);
+            object temp14 = From(items7);
+            _ = temp14;
+            object temp15 = new object[] { temp2, arg1 };
+            object temp16 = new object[] { "record", arg0, temp15, temp14 };
+
+            return new object[] { "yes", temp16 };
+        }
+        if (temp3 is object[] { Length: 12 } tuple17 && tuple17[0] is "exprec" && tuple17[7] is "true")
+        {
+            object temp18 = Pass_erl_expand_records.Run_native_record_inits_3(arg0, arg2, arg3);
+            _ = temp18;
+            object temp19 = new object[] { temp2, arg1 };
+            object temp20 = new object[] { "record", arg0, temp19, temp18 };
+
+            return new object[] { "yes", temp20 };
+        }
+        if (temp3 is object[] { Length: 12 } tuple21 && tuple21[0] is "exprec")
+        {
+            return "no";
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // erl_expand_records:conj/2
@@ -2161,10 +2408,12 @@ internal static partial class Pass_erl_expand_records
                 {
                     return temp8;
                 }
-                    object temp14 = new object[] { "atom", tuple3[1], "true" };
-                    return new object[] { "op", tuple3[1], "and", temp8, temp14 };
+                object temp14 = new object[] { "atom", tuple3[1], "true" };
+
+                return new object[] { "op", tuple3[1], "and", temp8, temp14 };
             }
-                return new object[] { "op", tuple3[1], "and", temp8, arg1 };
+
+            return new object[] { "op", tuple3[1], "and", temp8, arg1 };
         }
         throw NoClause("erl_expand_records", "conj", new object[] { arg0, arg1 });
     }
@@ -2194,6 +2443,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp8;
             object temp10 = new object[] { "generate", tuple3[1], tuple7[0], tuple5[0] };
             object temp11 = new Link(temp10, tuple9[0]);
+
             return new object[] { temp11, tuple9[1] };
         }
         if (arg1 is Link cons12 && cons12.Head is object[] { Length: 4 } tuple13 && tuple13[0] is "generate_strict")
@@ -2218,6 +2468,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp18;
             object temp20 = new object[] { "generate_strict", tuple13[1], tuple17[0], tuple15[0] };
             object temp21 = new Link(temp20, tuple19[0]);
+
             return new object[] { temp21, tuple19[1] };
         }
         if (arg1 is Link cons22 && cons22.Head is object[] { Length: 4 } tuple23 && tuple23[0] is "b_generate")
@@ -2242,6 +2493,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp28;
             object temp30 = new object[] { "b_generate", tuple23[1], tuple27[0], tuple25[0] };
             object temp31 = new Link(temp30, tuple29[0]);
+
             return new object[] { temp31, tuple29[1] };
         }
         if (arg1 is Link cons32 && cons32.Head is object[] { Length: 4 } tuple33 && tuple33[0] is "b_generate_strict")
@@ -2266,6 +2518,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp38;
             object temp40 = new object[] { "b_generate_strict", tuple33[1], tuple37[0], tuple35[0] };
             object temp41 = new Link(temp40, tuple39[0]);
+
             return new object[] { temp41, tuple39[1] };
         }
         if (arg1 is Link cons42 && cons42.Head is object[] { Length: 4 } tuple43 && tuple43[0] is "m_generate")
@@ -2304,6 +2557,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp54;
             object temp55 = new object[] { "m_generate", tuple43[1], temp54, tuple45[0] };
             object temp56 = new Link(temp55, tuple53[0]);
+
             return new object[] { temp56, tuple53[1] };
         }
         if (arg1 is Link cons57 && cons57.Head is object[] { Length: 4 } tuple58 && tuple58[0] is "m_generate_strict")
@@ -2342,6 +2596,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp69;
             object temp70 = new object[] { "m_generate_strict", tuple58[1], temp69, tuple60[0] };
             object temp71 = new Link(temp70, tuple68[0]);
+
             return new object[] { temp71, tuple68[1] };
         }
         if (arg1 is Link cons72 && cons72.Head is object[] { Length: 3 } tuple73 && tuple73[0] is "zip")
@@ -2360,32 +2615,37 @@ internal static partial class Pass_erl_expand_records
             _ = temp76;
             object temp78 = new object[] { "zip", tuple73[1], tuple75[0] };
             object temp79 = new Link(temp78, tuple77[0]);
+
             return new object[] { temp79, tuple77[1] };
         }
         if (arg1 is Link cons80 && arg2 is object[] { Length: 12 } tuple81 && tuple81[0] is "exprec")
         {
-            object temp93 = new Closure(1, args82 =>
+            object temp93 = new Closure(
+                1,
+                args82 =>
             {
                 object result84;
                 object merged_FA_92;
-                    object temp85 = tuple81[2];
-                    object result86;
-                    if (temp85 is Table map87 && map87.Find(args82[0], out var entry88) && entry88 is "local")
-                    {
-                        result86 = "true";
-                    }
-                    else if (temp85 is Table map89 && map89.Find(args82[0], out var entry90) && entry90 is object[] { Length: 2 } tuple91 && tuple91[0] is "imported")
-                    {
-                        result86 = "true";
-                    }
-                    else
-                    {
-                        result86 = "false";
-                    }
-                    result84 = result86;
+                object temp85 = tuple81[2];
+                object result86;
+                if (temp85 is Table map87 && map87.Find(args82[0], out var entry88) && entry88 is "local")
+                {
+                    result86 = "true";
+                }
+                else if (temp85 is Table map89 && map89.Find(args82[0], out var entry90) && entry90 is object[] { Length: 2 } tuple91 && tuple91[0] is "imported")
+                {
+                    result86 = "true";
+                }
+                else
+                {
+                    result86 = "false";
+                }
+                result84 = result86;
                 merged_FA_92 = args82[0];
+
                 return result84;
-            });
+            }
+            );
             _ = temp93;
             object temp94 = Pass_erl_lint.Run_is_guard_test_3(cons80.Head, tuple81[5], temp93);
             if (temp94 is "true")
@@ -2403,6 +2663,7 @@ internal static partial class Pass_erl_expand_records
                 }
                 _ = temp98;
                 object temp100 = new Link(tuple97[0], tuple99[0]);
+
                 return new object[] { temp100, tuple99[1] };
             }
             if (temp94 is "false")
@@ -2420,18 +2681,20 @@ internal static partial class Pass_erl_expand_records
                 }
                 _ = temp103;
                 object temp105 = new Link(tuple102[0], tuple104[0]);
+
                 return new object[] { temp105, tuple104[1] };
             }
             throw Failure("case_clause", temp94);
         }
         if (ReferenceEquals(arg1, Empty))
         {
-            object temp106 = ListOn(Empty, new object[] {  });
+            object temp106 = ListOn(Empty, new object[] { });
             object temp107 = arg2;
-            object temp108 = ListOn(Empty, new object[] {  });
+            object temp108 = ListOn(Empty, new object[] { });
             var record109 = (object[])Record(temp107, "exprec", 12).Clone();
             record109[10] = temp108;
             object temp110 = record109;
+
             return new object[] { temp106, temp110 };
         }
         throw NoClause("erl_expand_records", "lc_tq", new object[] { arg0, arg1, arg2 });
@@ -2440,51 +2703,57 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:normalise_fields/1
     internal static object Run_normalise_fields_1(object arg0)
     {
-            object temp11 = new Closure(1, args2 =>
+        object temp11 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 3 } tuple5 && tuple5[0] is "record_field")
             {
-                object result4;
-                if (args2[0] is object[] { Length: 3 } tuple5 && tuple5[0] is "record_field")
-                {
-                    object temp6 = new object[] { "atom", tuple5[1], "undefined" };
-                    result4 = new object[] { "record_field", tuple5[1], tuple5[2], temp6 };
-                }
-                else if (args2[0] is object[] { Length: 3 } tuple7 && tuple7[0] is "typed_record_field" && tuple7[1] is object[] { Length: 3 } tuple8 && tuple8[0] is "record_field")
-                {
-                    object temp9 = new object[] { "atom", tuple8[1], "undefined" };
-                    result4 = new object[] { "record_field", tuple8[1], tuple8[2], temp9 };
-                }
-                else if (args2[0] is object[] { Length: 3 } tuple10 && tuple10[0] is "typed_record_field")
-                {
-                    result4 = tuple10[1];
-                }
-                else
-                {
-                    result4 = args2[0];
-                }
-                return result4;
-            });
-            return Builtin("lists", "map", new object[] { temp11, arg0 });
+                object temp6 = new object[] { "atom", tuple5[1], "undefined" };
+                result4 = new object[] { "record_field", tuple5[1], tuple5[2], temp6 };
+            }
+            else if (args2[0] is object[] { Length: 3 } tuple7 && tuple7[0] is "typed_record_field" && tuple7[1] is object[] { Length: 3 } tuple8 && tuple8[0] is "record_field")
+            {
+                object temp9 = new object[] { "atom", tuple8[1], "undefined" };
+                result4 = new object[] { "record_field", tuple8[1], tuple8[2], temp9 };
+            }
+            else if (args2[0] is object[] { Length: 3 } tuple10 && tuple10[0] is "typed_record_field")
+            {
+                result4 = tuple10[1];
+            }
+            else
+            {
+                result4 = args2[0];
+            }
+
+            return result4;
+        }
+        );
+
+        return Builtin("lists", "map", new object[] { temp11, arg0 });
     }
 
     // erl_expand_records:record_fields/3
     internal static object Run_record_fields_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Record(arg2, "exprec", 12)[4];
-            object temp3 = Builtin("maps", "get", new object[] { arg0, temp2 });
-            _ = temp3;
-            var items4 = new List<object>();
-            object temp5 = temp3;
-            foreach (object item6 in Each(temp5))
+        object temp2 = Record(arg2, "exprec", 12)[4];
+        object temp3 = Builtin("maps", "get", new object[] { arg0, temp2 });
+        _ = temp3;
+        var items4 = new List<object>();
+        object temp5 = temp3;
+        foreach (object item6 in Each(temp5))
+        {
+            if (!(item6 is object[] { Length: 4 } tuple7 && tuple7[0] is "record_field" && tuple7[2] is object[] { Length: 3 } tuple8 && tuple8[0] is "atom"))
             {
-                if (!(item6 is object[] { Length: 4 } tuple7 && tuple7[0] is "record_field" && tuple7[2] is object[] { Length: 3 } tuple8 && tuple8[0] is "atom"))
-                {
-                    continue;
-                }
-                object temp9 = new object[] { "atom", arg1, tuple8[2] };
-                object temp10 = Pass_erl_expand_records.Run_copy_expr_2(tuple7[3], arg1);
-                items4.Add(new object[] { "record_field", arg1, temp9, temp10 });
+                continue;
             }
-            return From(items4);
+            object temp9 = new object[] { "atom", arg1, tuple8[2] };
+            object temp10 = Pass_erl_expand_records.Run_copy_expr_2(tuple7[3], arg1);
+            items4.Add(new object[] { "record_field", arg1, temp9, temp10 });
+        }
+
+        return From(items4);
     }
 
     // erl_expand_records:find_field/2
@@ -2494,67 +2763,80 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom" && Same(tuple4[2], arg0))
-        {
-            return new object[] { "ok", tuple3[3] };
-        }
-        if (arg1 is Link cons5)
-        {
-            next0 = arg0;
-            next1 = cons5.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "error";
-        }
-        throw NoClause("erl_expand_records", "find_field", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom" && Same(tuple4[2], arg0))
+            {
+                return new object[] { "ok", tuple3[3] };
+            }
+            if (arg1 is Link cons5)
+            {
+                next0 = arg0;
+                next1 = cons5.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "error";
+            }
+            throw NoClause("erl_expand_records", "find_field", new object[] { arg0, arg1 });
         }
     }
 
     // erl_expand_records:copy_expr/2
     internal static object Run_copy_expr_2(object arg0, object arg1)
     {
-            object temp6 = new Closure(1, args2 =>
-            {
-                object result4;
-                object merged__A_5;
-                    result4 = arg1;
-                merged__A_5 = args2[0];
-                return result4;
-            });
-            return Pass_erl_parse.Run_map_anno_2(temp6, arg0);
+        object temp6 = new Closure(1, args2 =>
+        {
+            object result4;
+            object merged__A_5;
+            result4 = arg1;
+            merged__A_5 = args2[0];
+
+            return result4;
+        });
+
+        return Pass_erl_parse.Run_map_anno_2(temp6, arg0);
     }
 
     // erl_expand_records:field_names/1
     internal static object Run_field_names_1(object arg0)
     {
-            object temp8 = new Closure(1, args2 =>
+        object temp8 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_Field_6;
+            object merged__Val_7;
+            if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "record_field")
             {
-                object result4;
-                object merged_Field_6;
-                object merged__Val_7;
-                if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "record_field")
-                {
-                    result4 = tuple5[2];
-                    merged_Field_6 = tuple5[2];
-                    merged__Val_7 = tuple5[3];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            return Builtin("lists", "map", new object[] { temp8, arg0 });
+                result4 = tuple5[2];
+                merged_Field_6 = tuple5[2];
+                merged__Val_7 = tuple5[3];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+
+        return Builtin("lists", "map", new object[] { temp8, arg0 });
     }
 
     // erl_expand_records:index_expr/4
-    internal static object Run_index_expr_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_index_expr_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is object[] { Length: 3 } tuple2 && tuple2[0] is "atom")
         {
             object temp3 = Pass_erl_expand_records.Run_index_expr_3(tuple2[2], arg3, 2L);
+
             return new object[] { "integer", arg0, temp3 };
         }
         throw NoClause("erl_expand_records", "index_expr", new object[] { arg0, arg1, arg2, arg3 });
@@ -2568,49 +2850,97 @@ internal static partial class Pass_erl_expand_records
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom" && Same(tuple4[2], arg0))
-        {
-            return arg2;
-        }
-        if (arg1 is Link cons5)
-        {
-            object temp6 = Binary("\u002B", arg2, 1L);
-            next0 = arg0;
-            next1 = cons5.Tail;
-            next2 = temp6;
-            continue;
-        }
-        throw NoClause("erl_expand_records", "index_expr", new object[] { arg0, arg1, arg2 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom" && Same(tuple4[2], arg0))
+            {
+                return arg2;
+            }
+            if (arg1 is Link cons5)
+            {
+                object temp6 = Binary("\u002B", arg2, 1L);
+                next0 = arg0;
+                next1 = cons5.Tail;
+                next2 = temp6;
+                continue;
+            }
+            throw NoClause("erl_expand_records", "index_expr", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // erl_expand_records:get_record_field/5
-    internal static object Run_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_get_record_field_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_get_record_field_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Record(arg4, "exprec", 12)[8];
-            if (temp2 is "false")
-            {
-                return Transfer(() => Pass_erl_expand_records.Step_Run_sloppy_get_record_field_5(arg0, arg1, arg2, arg3, arg4));
-            }
-            if (temp2 is "true")
-            {
-                return Transfer(() => Pass_erl_expand_records.Step_Run_strict_get_record_field_5(arg0, arg1, arg2, arg3, arg4));
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Record(arg4, "exprec", 12)[8];
+        if (temp2 is "false")
+        {
+            return Transfer(() => Pass_erl_expand_records.Step_Run_sloppy_get_record_field_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
+        }
+        if (temp2 is "true")
+        {
+            return Transfer(() => Pass_erl_expand_records.Step_Run_strict_get_record_field_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_expand_records:strict_get_record_field/5
-    internal static object Run_strict_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_strict_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_strict_get_record_field_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_strict_get_record_field_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_strict_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_strict_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg2 is object[] { Length: 3 } tuple2 && tuple2[0] is "atom")
         {
@@ -2631,7 +2961,14 @@ internal static partial class Pass_erl_expand_records
                 object temp10 = Binary("\u002B", temp9, 1L);
                 object temp11 = new object[] { "atom", arg0, arg3 };
                 object temp12 = new Link(temp11, Empty);
-                object temp13 = Pass_erl_expand_records.Run_record_pattern_6(2L, temp8, tuple6[0], temp10, arg0, temp12);
+                object temp13 = Pass_erl_expand_records.Run_record_pattern_6(
+                    2L,
+                    temp8,
+                    tuple6[0],
+                    temp10,
+                    arg0,
+                    temp12
+                );
                 _ = temp13;
                 object temp14 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg0);
                 _ = temp14;
@@ -2639,11 +2976,11 @@ internal static partial class Pass_erl_expand_records
                 _ = temp15;
                 object temp16 = new object[] { "tuple", temp15, temp13 };
                 object temp17 = new Link(temp16, Empty);
-                object temp18 = ListOn(Empty, new object[] {  });
+                object temp18 = ListOn(Empty, new object[] { });
                 object temp19 = new Link(tuple6[0], Empty);
                 object temp20 = new object[] { "clause", temp14, temp17, temp18, temp19 };
                 object temp21 = new Link(tuple6[0], Empty);
-                object temp22 = ListOn(Empty, new object[] {  });
+                object temp22 = ListOn(Empty, new object[] { });
                 object temp23 = new object[] { "atom", temp14, "erlang" };
                 object temp24 = new object[] { "atom", temp14, "error" };
                 object temp25 = new object[] { "remote", temp14, temp23, temp24 };
@@ -2657,13 +2994,19 @@ internal static partial class Pass_erl_expand_records
                 object temp33 = ListOn(Empty, new object[] { temp20, temp32 });
                 object temp34 = new object[] { "case", arg0, arg1, temp33 };
                 _ = temp34;
+
                 return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp34, tuple6[1]));
             }
             if (temp3 is "true")
             {
                 object temp35 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
                 _ = temp35;
-                object temp36 = Pass_erl_expand_records.Run_index_expr_4(arg0, arg2, arg3, temp35);
+                object temp36 = Pass_erl_expand_records.Run_index_expr_4(
+                    arg0,
+                    arg2,
+                    arg3,
+                    temp35
+                );
                 _ = temp36;
                 object temp37 = Pass_erl_expand_records.Run_expr_2(arg1, arg4);
                 if (!(temp37 is object[] { Length: 2 } tuple38))
@@ -2677,8 +3020,9 @@ internal static partial class Pass_erl_expand_records
                 {
                     object result42;
                     object merged__A_43;
-                        result42 = temp39;
+                    result42 = temp39;
                     merged__A_43 = args40[0];
+
                     return result42;
                 });
                 object temp45 = Pass_erl_parse.Run_map_anno_2(temp44, tuple38[0]);
@@ -2710,6 +3054,7 @@ internal static partial class Pass_erl_expand_records
                 object temp65 = new object[] { "remote", arg0, temp63, temp64 };
                 object temp66 = ListOn(Empty, new object[] { temp36, tuple38[0] });
                 object temp67 = new object[] { "call", arg0, temp65, temp66 };
+
                 return new object[] { temp67, temp62 };
             }
             throw Failure("case_clause", temp3);
@@ -2718,7 +3063,14 @@ internal static partial class Pass_erl_expand_records
     }
 
     // erl_expand_records:record_pattern/6
-    internal static object Run_record_pattern_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Run_record_pattern_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -2728,62 +3080,87 @@ internal static partial class Pass_erl_expand_records
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (Same(arg1, arg0))
-        {
-            object temp2 = Binary("\u002B", arg0, 1L);
-            object temp3 = new Link(arg2, arg5);
-            next0 = temp2;
-            next1 = arg0;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp3;
-            continue;
-        }
-        if (Guard(() =>
-        {
-            return Binary("=\u003C", arg0, arg3);
-        }))
-        {
-            object temp4 = Binary("\u002B", arg0, 1L);
-            object temp5 = new object[] { "var", arg4, "_" };
-            object temp6 = new Link(temp5, arg5);
-            next0 = temp4;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp6;
-            continue;
-        }
+            if (Same(arg1, arg0))
+            {
+                object temp2 = Binary("\u002B", arg0, 1L);
+                object temp3 = new Link(arg2, arg5);
+                next0 = temp2;
+                next1 = arg0;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp3;
+                continue;
+            }
+            if (Guard(() =>
+            {
+                return Binary("=\u003C", arg0, arg3);
+            }))
+            {
+                object temp4 = Binary("\u002B", arg0, 1L);
+                object temp5 = new object[] { "var", arg4, "_" };
+                object temp6 = new Link(temp5, arg5);
+                next0 = temp4;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp6;
+                continue;
+            }
+
             return Builtin("lists", "reverse", new object[] { arg5 });
         }
     }
 
     // erl_expand_records:sloppy_get_record_field/5
-    internal static object Run_sloppy_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_sloppy_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_sloppy_get_record_field_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_sloppy_get_record_field_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_sloppy_get_record_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_sloppy_get_record_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
-            _ = temp2;
-            object temp3 = Pass_erl_expand_records.Run_index_expr_4(arg0, arg2, arg3, temp2);
-            _ = temp3;
-            object temp4 = new object[] { "atom", arg0, "erlang" };
-            object temp5 = new object[] { "atom", arg0, "element" };
-            object temp6 = new object[] { "remote", arg0, temp4, temp5 };
-            object temp7 = ListOn(Empty, new object[] { temp3, arg1 });
-            object temp8 = new object[] { "call", arg0, temp6, temp7 };
-            return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp8, arg4));
+        object temp2 = Pass_erl_expand_records.Run_record_fields_3(arg3, arg0, arg4);
+        _ = temp2;
+        object temp3 = Pass_erl_expand_records.Run_index_expr_4(
+            arg0,
+            arg2,
+            arg3,
+            temp2
+        );
+        _ = temp3;
+        object temp4 = new object[] { "atom", arg0, "erlang" };
+        object temp5 = new object[] { "atom", arg0, "element" };
+        object temp6 = new object[] { "remote", arg0, temp4, temp5 };
+        object temp7 = ListOn(Empty, new object[] { temp3, arg1 });
+        object temp8 = new object[] { "call", arg0, temp6, temp7 };
+
+        return Transfer(() => Pass_erl_expand_records.Step_Run_expr_2(temp8, arg4));
     }
 
     // erl_expand_records:strict_record_tests/1
     internal static object Run_strict_record_tests_1(object arg0)
     {
-            return Pass_erl_expand_records.Run_strict_record_tests_2(arg0, "true");
+        return Pass_erl_expand_records.Run_strict_record_tests_2(arg0, "true");
     }
 
     // erl_expand_records:strict_record_tests/2
@@ -2793,243 +3170,258 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is "strict_record_tests")
-        {
-            next0 = cons2.Tail;
-            next1 = "true";
-            continue;
-        }
-        if (arg0 is Link cons3 && cons3.Head is "no_strict_record_tests")
-        {
-            next0 = cons3.Tail;
-            next1 = "false";
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            next0 = cons4.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("erl_expand_records", "strict_record_tests", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is "strict_record_tests")
+            {
+                next0 = cons2.Tail;
+                next1 = "true";
+                continue;
+            }
+            if (arg0 is Link cons3 && cons3.Head is "no_strict_record_tests")
+            {
+                next0 = cons3.Tail;
+                next1 = "false";
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                next0 = cons4.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("erl_expand_records", "strict_record_tests", new object[] { arg0, arg1 });
         }
     }
 
     // erl_expand_records:pattern_fields/2
     internal static object Run_pattern_fields_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_expand_records.Run_record_wildcard_init_1(arg1);
-            _ = temp2;
-            object temp13 = new Closure(1, args3 =>
+        object temp2 = Pass_erl_expand_records.Run_record_wildcard_init_1(arg1);
+        _ = temp2;
+        object temp13 = new Closure(
+            1,
+            args3 =>
+        {
+            object result5;
+            object merged_Anno_11;
+            object merged_F_12;
+            if (args3[0] is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
             {
-                object result5;
-                object merged_Anno_11;
-                object merged_F_12;
-                if (args3[0] is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
+                object temp8 = Pass_erl_expand_records.Run_find_field_2(tuple7[2], arg1);
+                object result9;
+                if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok")
                 {
-                    object temp8 = Pass_erl_expand_records.Run_find_field_2(tuple7[2], arg1);
-                    object result9;
-                    if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok")
-                    {
-                        result9 = tuple10[1];
-                    }
-                    else if (temp8 is "error" && Guard(() =>
-                    {
-                        return Binary("=:=", temp2, "none");
-                    }))
-                    {
-                        result9 = new object[] { "var", tuple6[1], "_" };
-                    }
-                    else if (temp8 is "error")
-                    {
-                        result9 = temp2;
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp8);
-                    }
-                    result5 = result9;
-                    merged_Anno_11 = tuple6[1];
-                    merged_F_12 = tuple7[2];
+                    result9 = tuple10[1];
+                }
+                else if (temp8 is "error" && Guard(() =>
+                {
+                    return Binary("=:=", temp2, "none");
+                }))
+                {
+                    result9 = new object[] { "var", tuple6[1], "_" };
+                }
+                else if (temp8 is "error")
+                {
+                    result9 = temp2;
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    throw Failure("case_clause", temp8);
                 }
-                return result5;
-            });
-            return Builtin("lists", "map", new object[] { temp13, arg0 });
+                result5 = result9;
+                merged_Anno_11 = tuple6[1];
+                merged_F_12 = tuple7[2];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result5;
+        }
+        );
+
+        return Builtin("lists", "map", new object[] { temp13, arg0 });
     }
 
     // erl_expand_records:record_inits/2
     internal static object Run_record_inits_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_expand_records.Run_record_wildcard_init_1(arg1);
-            _ = temp2;
-            object temp13 = new Closure(1, args3 =>
+        object temp2 = Pass_erl_expand_records.Run_record_wildcard_init_1(arg1);
+        _ = temp2;
+        object temp13 = new Closure(
+            1,
+            args3 =>
+        {
+            object result5;
+            object merged_F_11;
+            object merged_D_12;
+            if (args3[0] is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
             {
-                object result5;
-                object merged_F_11;
-                object merged_D_12;
-                if (args3[0] is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "atom")
+                object temp8 = Pass_erl_expand_records.Run_find_field_2(tuple7[2], arg1);
+                object result9;
+                if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok")
                 {
-                    object temp8 = Pass_erl_expand_records.Run_find_field_2(tuple7[2], arg1);
-                    object result9;
-                    if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "ok")
-                    {
-                        result9 = tuple10[1];
-                    }
-                    else if (temp8 is "error" && Guard(() =>
-                    {
-                        return Binary("=:=", temp2, "none");
-                    }))
-                    {
-                        result9 = tuple6[3];
-                    }
-                    else if (temp8 is "error")
-                    {
-                        result9 = temp2;
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp8);
-                    }
-                    result5 = result9;
-                    merged_F_11 = tuple7[2];
-                    merged_D_12 = tuple6[3];
+                    result9 = tuple10[1];
+                }
+                else if (temp8 is "error" && Guard(() =>
+                {
+                    return Binary("=:=", temp2, "none");
+                }))
+                {
+                    result9 = tuple6[3];
+                }
+                else if (temp8 is "error")
+                {
+                    result9 = temp2;
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    throw Failure("case_clause", temp8);
                 }
-                return result5;
-            });
-            return Builtin("lists", "map", new object[] { temp13, arg0 });
+                result5 = result9;
+                merged_F_11 = tuple7[2];
+                merged_D_12 = tuple6[3];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result5;
+        }
+        );
+
+        return Builtin("lists", "map", new object[] { temp13, arg0 });
     }
 
     // erl_expand_records:native_record_inits/3
     internal static object Run_native_record_inits_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_erl_expand_records.Run_native_record_no_type_2(arg1, temp2);
-            _ = temp3;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_erl_expand_records.Run_native_record_inits_1_3(arg0, temp3, temp4);
-            _ = temp5;
-            var items6 = new List<object>();
-            object temp7 = arg2;
-            foreach (object item8 in Each(temp7))
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_erl_expand_records.Run_native_record_no_type_2(arg1, temp2);
+        _ = temp3;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Pass_erl_expand_records.Run_native_record_inits_1_3(arg0, temp3, temp4);
+        _ = temp5;
+        var items6 = new List<object>();
+        object temp7 = arg2;
+        foreach (object item8 in Each(temp7))
+        {
+            if (!(item8 is object[] { Length: 4 } tuple9 && tuple9[0] is "record_field" && tuple9[2] is object[] { Length: 3 } tuple10 && tuple10[0] is "atom"))
             {
-                if (!(item8 is object[] { Length: 4 } tuple9 && tuple9[0] is "record_field" && tuple9[2] is object[] { Length: 3 } tuple10 && tuple10[0] is "atom"))
-                {
-                    continue;
-                }
-                items6.Add(tuple10[2]);
+                continue;
             }
-            object temp11 = From(items6);
-            _ = temp11;
-            var items12 = new List<object>();
-            object temp13 = temp3;
-            foreach (object item14 in Each(temp13))
+            items6.Add(tuple10[2]);
+        }
+        object temp11 = From(items6);
+        _ = temp11;
+        var items12 = new List<object>();
+        object temp13 = temp3;
+        foreach (object item14 in Each(temp13))
+        {
+            if (!(item14 is object[] { Length: 4 } tuple15 && tuple15[0] is "record_field" && tuple15[2] is object[] { Length: 3 } tuple16 && tuple16[0] is "atom"))
             {
-                if (!(item14 is object[] { Length: 4 } tuple15 && tuple15[0] is "record_field" && tuple15[2] is object[] { Length: 3 } tuple16 && tuple16[0] is "atom"))
-                {
-                    continue;
-                }
-                items12.Add(tuple16[2]);
+                continue;
             }
-            object temp17 = From(items12);
-            var items18 = new List<object>();
-            object temp19 = temp3;
-            foreach (object item20 in Each(temp19))
+            items12.Add(tuple16[2]);
+        }
+        object temp17 = From(items12);
+        var items18 = new List<object>();
+        object temp19 = temp3;
+        foreach (object item20 in Each(temp19))
+        {
+            if (!(item20 is object[] { Length: 3 } tuple21 && tuple21[0] is "record_field" && tuple21[2] is object[] { Length: 3 } tuple22 && tuple22[0] is "atom"))
             {
-                if (!(item20 is object[] { Length: 3 } tuple21 && tuple21[0] is "record_field" && tuple21[2] is object[] { Length: 3 } tuple22 && tuple22[0] is "atom"))
-                {
-                    continue;
-                }
-                items18.Add(tuple22[2]);
+                continue;
             }
-            object temp23 = From(items18);
-            object temp24 = Binary("\u002B\u002B", temp17, temp23);
-            _ = temp24;
-            object temp25 = Pass_ordsets.Run_from_list_1(temp11);
-            object temp26 = Pass_ordsets.Run_from_list_1(temp24);
-            object temp27 = Pass_ordsets.Run_subtract_2(temp25, temp26);
-            _ = temp27;
-            var items28 = new List<object>();
-            object temp29 = temp27;
-            foreach (object item30 in Each(temp29))
+            items18.Add(tuple22[2]);
+        }
+        object temp23 = From(items18);
+        object temp24 = Binary("\u002B\u002B", temp17, temp23);
+        _ = temp24;
+        object temp25 = Pass_ordsets.Run_from_list_1(temp11);
+        object temp26 = Pass_ordsets.Run_from_list_1(temp24);
+        object temp27 = Pass_ordsets.Run_subtract_2(temp25, temp26);
+        _ = temp27;
+        var items28 = new List<object>();
+        object temp29 = temp27;
+        foreach (object item30 in Each(temp29))
+        {
+            object temp31 = new object[] { "atom", arg0, item30 };
+            object temp32 = new object[] { "nil", "badfield" };
+            items28.Add(new object[] { "record_field", arg0, temp31, temp32 });
+        }
+        object temp33 = From(items28);
+        object temp55 = new Closure(
+            1,
+            args34 =>
+        {
+            object result36;
+            object merged_A1_52;
+            object merged_A2_53;
+            object merged_F_54;
+            if (args34[0] is object[] { Length: 4 } tuple37 && tuple37[0] is "record_field" && tuple37[2] is object[] { Length: 3 } tuple38 && tuple38[0] is "atom")
             {
-                object temp31 = new object[] { "atom", arg0, item30 };
-                object temp32 = new object[] { "nil", "badfield" };
-                items28.Add(new object[] { "record_field", arg0, temp31, temp32 });
-            }
-            object temp33 = From(items28);
-            object temp55 = new Closure(1, args34 =>
-            {
-                object result36;
-                object merged_A1_52;
-                object merged_A2_53;
-                object merged_F_54;
-                if (args34[0] is object[] { Length: 4 } tuple37 && tuple37[0] is "record_field" && tuple37[2] is object[] { Length: 3 } tuple38 && tuple38[0] is "atom")
+                object temp39 = Pass_erl_expand_records.Run_find_field_2(tuple38[2], arg2);
+                object result40;
+                if (temp39 is object[] { Length: 2 } tuple41 && tuple41[0] is "ok")
                 {
-                    object temp39 = Pass_erl_expand_records.Run_find_field_2(tuple38[2], arg2);
-                    object result40;
-                    if (temp39 is object[] { Length: 2 } tuple41 && tuple41[0] is "ok")
-                    {
-                        object temp42 = new object[] { "atom", tuple38[1], tuple38[2] };
-                        result40 = new object[] { "record_field", tuple37[1], temp42, tuple41[1] };
-                    }
-                    else if (temp39 is "error")
-                    {
-                        object temp43 = new object[] { "atom", tuple38[1], tuple38[2] };
-                        result40 = new object[] { "record_field", tuple37[1], temp43, tuple37[3] };
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp39);
-                    }
-                    result36 = result40;
-                    merged_A1_52 = tuple37[1];
-                    merged_A2_53 = tuple38[1];
-                    merged_F_54 = tuple38[2];
+                    object temp42 = new object[] { "atom", tuple38[1], tuple38[2] };
+                    result40 = new object[] { "record_field", tuple37[1], temp42, tuple41[1] };
                 }
-                else if (args34[0] is object[] { Length: 3 } tuple44 && tuple44[0] is "record_field" && tuple44[2] is object[] { Length: 3 } tuple45 && tuple45[0] is "atom")
+                else if (temp39 is "error")
                 {
-                    object temp46 = Pass_erl_expand_records.Run_find_field_2(tuple45[2], arg2);
-                    object result47;
-                    if (temp46 is object[] { Length: 2 } tuple48 && tuple48[0] is "ok")
-                    {
-                        object temp49 = new object[] { "atom", tuple45[1], tuple45[2] };
-                        result47 = new object[] { "record_field", tuple44[1], temp49, tuple48[1] };
-                    }
-                    else if (temp46 is "error")
-                    {
-                        object temp50 = new object[] { "atom", tuple45[1], tuple45[2] };
-                        object temp51 = new object[] { "nil", "novalue" };
-                        result47 = new object[] { "record_field", tuple44[1], temp50, temp51 };
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp46);
-                    }
-                    result36 = result47;
-                    merged_A1_52 = tuple44[1];
-                    merged_A2_53 = tuple45[1];
-                    merged_F_54 = tuple45[2];
+                    object temp43 = new object[] { "atom", tuple38[1], tuple38[2] };
+                    result40 = new object[] { "record_field", tuple37[1], temp43, tuple37[3] };
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    throw Failure("case_clause", temp39);
                 }
-                return result36;
-            });
-            object temp56 = Builtin("lists", "map", new object[] { temp55, temp5 });
-            return Binary("\u002B\u002B", temp33, temp56);
+                result36 = result40;
+                merged_A1_52 = tuple37[1];
+                merged_A2_53 = tuple38[1];
+                merged_F_54 = tuple38[2];
+            }
+            else if (args34[0] is object[] { Length: 3 } tuple44 && tuple44[0] is "record_field" && tuple44[2] is object[] { Length: 3 } tuple45 && tuple45[0] is "atom")
+            {
+                object temp46 = Pass_erl_expand_records.Run_find_field_2(tuple45[2], arg2);
+                object result47;
+                if (temp46 is object[] { Length: 2 } tuple48 && tuple48[0] is "ok")
+                {
+                    object temp49 = new object[] { "atom", tuple45[1], tuple45[2] };
+                    result47 = new object[] { "record_field", tuple44[1], temp49, tuple48[1] };
+                }
+                else if (temp46 is "error")
+                {
+                    object temp50 = new object[] { "atom", tuple45[1], tuple45[2] };
+                    object temp51 = new object[] { "nil", "novalue" };
+                    result47 = new object[] { "record_field", tuple44[1], temp50, temp51 };
+                }
+                else
+                {
+                    throw Failure("case_clause", temp46);
+                }
+                result36 = result47;
+                merged_A1_52 = tuple44[1];
+                merged_A2_53 = tuple45[1];
+                merged_F_54 = tuple45[2];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result36;
+        }
+        );
+        object temp56 = Builtin("lists", "map", new object[] { temp55, temp5 });
+
+        return Binary("\u002B\u002B", temp33, temp56);
     }
 
     // erl_expand_records:native_record_no_type/2
@@ -3039,32 +3431,32 @@ internal static partial class Pass_erl_expand_records
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typed_record_field")
-        {
-            object temp4 = new Link(tuple3[1], cons2.Tail);
-            next0 = temp4;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field")
-        {
-            object temp7 = new Link(cons5.Head, arg1);
-            next0 = cons5.Tail;
-            next1 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "record_field")
-        {
-            object temp10 = new Link(cons8.Head, arg1);
-            next0 = cons8.Tail;
-            next1 = temp10;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("erl_expand_records", "native_record_no_type", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typed_record_field")
+            {
+                object temp4 = new Link(tuple3[1], cons2.Tail);
+                next0 = temp4;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "record_field")
+            {
+                object temp7 = new Link(cons5.Head, arg1);
+                next0 = cons5.Tail;
+                next1 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "record_field")
+            {
+                object temp10 = new Link(cons8.Head, arg1);
+                next0 = cons8.Tail;
+                next1 = temp10;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("erl_expand_records", "native_record_no_type", new object[] { arg0, arg1 });
         }
     }
 
@@ -3076,30 +3468,30 @@ internal static partial class Pass_erl_expand_records
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
-        {
-            object temp5 = new object[] { "atom", arg0, tuple4[2] };
-            object temp6 = Pass_erl_expand_records.Run_copy_expr_2(tuple3[3], arg0);
-            object temp7 = new object[] { "record_field", arg0, temp5, temp6 };
-            object temp8 = new Link(temp7, arg2);
-            next0 = arg0;
-            next1 = cons2.Tail;
-            next2 = temp8;
-            continue;
-        }
-        if (arg1 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "record_field" && tuple10[2] is object[] { Length: 3 } tuple11 && tuple11[0] is "atom")
-        {
-            object temp12 = new Link(cons9.Head, arg2);
-            next0 = arg0;
-            next1 = cons9.Tail;
-            next2 = temp12;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg2 });
-        }
-        throw NoClause("erl_expand_records", "native_record_inits_1", new object[] { arg0, arg1, arg2 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
+            {
+                object temp5 = new object[] { "atom", arg0, tuple4[2] };
+                object temp6 = Pass_erl_expand_records.Run_copy_expr_2(tuple3[3], arg0);
+                object temp7 = new object[] { "record_field", arg0, temp5, temp6 };
+                object temp8 = new Link(temp7, arg2);
+                next0 = arg0;
+                next1 = cons2.Tail;
+                next2 = temp8;
+                continue;
+            }
+            if (arg1 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "record_field" && tuple10[2] is object[] { Length: 3 } tuple11 && tuple11[0] is "atom")
+            {
+                object temp12 = new Link(cons9.Head, arg2);
+                next0 = arg0;
+                next1 = cons9.Tail;
+                next2 = temp12;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg2 });
+            }
+            throw NoClause("erl_expand_records", "native_record_inits_1", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -3109,115 +3501,144 @@ internal static partial class Pass_erl_expand_records
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "var" && tuple4[2] is "_")
-        {
-            return tuple3[3];
-        }
-        if (arg0 is Link cons5)
-        {
-            next0 = cons5.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "none";
-        }
-        throw NoClause("erl_expand_records", "record_wildcard_init", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "var" && tuple4[2] is "_")
+            {
+                return tuple3[3];
+            }
+            if (arg0 is Link cons5)
+            {
+                next0 = cons5.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "none";
+            }
+            throw NoClause("erl_expand_records", "record_wildcard_init", new object[] { arg0 });
         }
     }
 
     // erl_expand_records:record_update/5
-    internal static object Run_record_update_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_record_update_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
-            _ = temp2;
-            object temp3 = Pass_erl_expand_records.Run_record_exprs_2(arg3, arg4);
-            if (!(temp3 is object[] { Length: 3 } tuple4))
+        object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
+        _ = temp2;
+        object temp3 = Pass_erl_expand_records.Run_record_exprs_2(arg3, arg4);
+        if (!(temp3 is object[] { Length: 3 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_erl_expand_records.Run_new_var_2(temp2, tuple4[2]);
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Record(tuple6[1], "exprec", 12)[6];
+        _ = temp7;
+        object result8;
+        if (Guard(() =>
+        {
+            object temp9 = Unary("not", temp7);
+
+            return (Truth(temp9) ? Evaluate(() =>
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_erl_expand_records.Run_new_var_2(temp2, tuple4[2]);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = Record(tuple6[1], "exprec", 12)[6];
-            _ = temp7;
-            object result8;
-            if (Guard(() =>
-            {
-                object temp9 = Unary("not", temp7);
-                return (Truth(temp9) ? Evaluate(() =>
-                {
-                    object temp10 = ListOn(Empty, new object[] {  });
-                    return Binary("=/=", tuple4[1], temp10);
-                }) : "false");
-            }))
-            {
-                object temp11 = Pass_erl_expand_records.Run_record_setel_4(tuple6[0], arg1, arg2, tuple4[1]);
-                result8 = new object[] { temp11, tuple6[1] };
-            }
-            else if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                result8 = Pass_erl_expand_records.Run_record_match_6(tuple6[0], arg1, temp2, arg2, tuple4[1], tuple6[1]);
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp12 = result8;
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = new object[] { "match", temp2, tuple6[0], arg0 };
-            object temp15 = ListOn(Empty, new object[] { temp14, tuple13[0] });
-            object temp16 = Binary("\u002B\u002B", tuple4[0], temp15);
-            object temp17 = new object[] { "block", temp2, temp16 };
-            return new object[] { temp17, tuple13[1] };
+                object temp10 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", tuple4[1], temp10);
+            }) : "false");
+        }))
+        {
+            object temp11 = Pass_erl_expand_records.Run_record_setel_4(
+                tuple6[0],
+                arg1,
+                arg2,
+                tuple4[1]
+            );
+            result8 = new object[] { temp11, tuple6[1] };
+        }
+        else if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            result8 = Pass_erl_expand_records.Run_record_match_6(
+                tuple6[0],
+                arg1,
+                temp2,
+                arg2,
+                tuple4[1],
+                tuple6[1]
+            );
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp12 = result8;
+        if (!(temp12 is object[] { Length: 2 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = new object[] { "match", temp2, tuple6[0], arg0 };
+        object temp15 = ListOn(Empty, new object[] { temp14, tuple13[0] });
+        object temp16 = Binary("\u002B\u002B", tuple4[0], temp15);
+        object temp17 = new object[] { "block", temp2, temp16 };
+
+        return new object[] { temp17, tuple13[1] };
     }
 
     // erl_expand_records:record_match/6
-    internal static object Run_record_match_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_record_match_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_erl_expand_records.Run_record_upd_fs_3(arg3, arg4, arg5);
-            if (!(temp2 is object[] { Length: 3 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg2);
-            _ = temp4;
-            object temp5 = Pass_erl_expand_records.Run_mark_record_2(arg2, tuple3[2]);
-            _ = temp5;
-            object temp6 = new object[] { "atom", arg2, arg1 };
-            object temp7 = new Link(temp6, tuple3[0]);
-            object temp8 = new object[] { "tuple", temp5, temp7 };
-            object temp9 = new Link(temp8, Empty);
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = new object[] { "atom", arg2, arg1 };
-            object temp12 = new Link(temp11, tuple3[1]);
-            object temp13 = new object[] { "tuple", temp5, temp12 };
-            object temp14 = new Link(temp13, Empty);
-            object temp15 = new object[] { "clause", arg2, temp9, temp10, temp14 };
-            object temp16 = new object[] { "var", temp4, "_" };
-            object temp17 = new Link(temp16, Empty);
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = new object[] { "atom", temp4, "badrecord" };
-            object temp20 = ListOn(Empty, new object[] { temp19, arg0 });
-            object temp21 = new object[] { "tuple", temp4, temp20 };
-            object temp22 = Pass_erl_expand_records.Run_call_error_2(temp4, temp21);
-            object temp23 = new Link(temp22, Empty);
-            object temp24 = new object[] { "clause", temp4, temp17, temp18, temp23 };
-            object temp25 = ListOn(Empty, new object[] { temp15, temp24 });
-            object temp26 = new object[] { "case", arg2, arg0, temp25 };
-            return new object[] { temp26, tuple3[2] };
+        object temp2 = Pass_erl_expand_records.Run_record_upd_fs_3(arg3, arg4, arg5);
+        if (!(temp2 is object[] { Length: 3 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_expand_records.Run_no_compiler_warning_1(arg2);
+        _ = temp4;
+        object temp5 = Pass_erl_expand_records.Run_mark_record_2(arg2, tuple3[2]);
+        _ = temp5;
+        object temp6 = new object[] { "atom", arg2, arg1 };
+        object temp7 = new Link(temp6, tuple3[0]);
+        object temp8 = new object[] { "tuple", temp5, temp7 };
+        object temp9 = new Link(temp8, Empty);
+        object temp10 = ListOn(Empty, new object[] { });
+        object temp11 = new object[] { "atom", arg2, arg1 };
+        object temp12 = new Link(temp11, tuple3[1]);
+        object temp13 = new object[] { "tuple", temp5, temp12 };
+        object temp14 = new Link(temp13, Empty);
+        object temp15 = new object[] { "clause", arg2, temp9, temp10, temp14 };
+        object temp16 = new object[] { "var", temp4, "_" };
+        object temp17 = new Link(temp16, Empty);
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = new object[] { "atom", temp4, "badrecord" };
+        object temp20 = ListOn(Empty, new object[] { temp19, arg0 });
+        object temp21 = new object[] { "tuple", temp4, temp20 };
+        object temp22 = Pass_erl_expand_records.Run_call_error_2(temp4, temp21);
+        object temp23 = new Link(temp22, Empty);
+        object temp24 = new object[] { "clause", temp4, temp17, temp18, temp23 };
+        object temp25 = ListOn(Empty, new object[] { temp15, temp24 });
+        object temp26 = new object[] { "case", arg2, arg0, temp25 };
+
+        return new object[] { temp26, tuple3[2] };
     }
 
     // erl_expand_records:record_upd_fs/3
@@ -3242,132 +3663,154 @@ internal static partial class Pass_erl_expand_records
             {
                 object temp12 = new Link(tuple6[0], tuple8[0]);
                 object temp13 = new Link(tuple11[1], tuple8[1]);
+
                 return new object[] { temp12, temp13, tuple8[2] };
             }
             if (temp9 is "error")
             {
                 object temp14 = new Link(tuple6[0], tuple8[0]);
                 object temp15 = new Link(tuple6[0], tuple8[1]);
+
                 return new object[] { temp14, temp15, tuple8[2] };
             }
             throw Failure("case_clause", temp9);
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp16 = ListOn(Empty, new object[] {  });
-            object temp17 = ListOn(Empty, new object[] {  });
+            object temp16 = ListOn(Empty, new object[] { });
+            object temp17 = ListOn(Empty, new object[] { });
+
             return new object[] { temp16, temp17, arg2 };
         }
         throw NoClause("erl_expand_records", "record_upd_fs", new object[] { arg0, arg1, arg2 });
     }
 
     // erl_expand_records:record_setel/4
-    internal static object Run_record_setel_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_record_setel_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp17 = new Closure(2, args2 =>
+        object temp17 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_Anno_11;
+            object merged_Field_12;
+            object merged_Val_13;
+            object merged_Acc_14;
+            object merged_I_15;
+            object merged_FieldIndex_16;
+            if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "record_field")
             {
-                object result4;
-                object merged_Anno_11;
-                object merged_Field_12;
-                object merged_Val_13;
-                object merged_Acc_14;
-                object merged_I_15;
-                object merged_FieldIndex_16;
-                if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "record_field")
+                object temp6 = Pass_erl_expand_records.Run_index_expr_4(
+                    tuple5[1],
+                    tuple5[2],
+                    arg1,
+                    arg2
+                );
+                object temp7 = temp6;
+                if (!(temp7 is object[] { Length: 3 } tuple8 && tuple8[0] is "integer"))
                 {
-                    object temp6 = Pass_erl_expand_records.Run_index_expr_4(tuple5[1], tuple5[2], arg1, arg2);
-                    object temp7 = temp6;
-                    if (!(temp7 is object[] { Length: 3 } tuple8 && tuple8[0] is "integer"))
-                    {
-                        throw Failure("badmatch", temp7);
-                    }
-                    _ = temp7;
-                    object temp9 = new object[] { temp6, tuple5[1], tuple5[3] };
-                    object temp10 = new object[] { tuple8[2], temp9 };
-                    result4 = new Link(temp10, args2[1]);
-                    merged_Anno_11 = tuple5[1];
-                    merged_Field_12 = tuple5[2];
-                    merged_Val_13 = tuple5[3];
-                    merged_Acc_14 = args2[1];
-                    merged_I_15 = temp6;
-                    merged_FieldIndex_16 = tuple8[2];
+                    throw Failure("badmatch", temp7);
                 }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = Builtin("lists", "foldl", new object[] { temp17, temp18, arg3 });
-            _ = temp19;
-            object temp20 = Builtin("lists", "sort", new object[] { temp19 });
-            _ = temp20;
-            var items21 = new List<object>();
-            object temp22 = temp20;
-            foreach (object item23 in Each(temp22))
-            {
-                if (!(item23 is object[] { Length: 2 } tuple24))
-                {
-                    continue;
-                }
-                items21.Add(tuple24[1]);
+                _ = temp7;
+                object temp9 = new object[] { temp6, tuple5[1], tuple5[3] };
+                object temp10 = new object[] { tuple8[2], temp9 };
+                result4 = new Link(temp10, args2[1]);
+                merged_Anno_11 = tuple5[1];
+                merged_Field_12 = tuple5[2];
+                merged_Val_13 = tuple5[3];
+                merged_Acc_14 = args2[1];
+                merged_I_15 = temp6;
+                merged_FieldIndex_16 = tuple8[2];
             }
-            object temp25 = From(items21);
-            _ = temp25;
-            object temp26 = Builtin("erlang", "hd", new object[] { temp25 });
-            object temp27 = Builtin("erlang", "element", new object[] { 2L, temp26 });
-            _ = temp27;
-            object temp28 = Builtin("erlang", "length", new object[] { arg2 });
-            object temp29 = new object[] { "var", temp27, "_" };
-            object temp30 = Builtin("lists", "duplicate", new object[] { temp28, temp29 });
-            _ = temp30;
-            object temp31 = Pass_erl_expand_records.Run_no_compiler_warning_1(temp27);
-            _ = temp31;
-            object temp32 = new object[] { "atom", temp27, arg1 };
-            object temp33 = new Link(temp32, temp30);
-            object temp34 = new object[] { "tuple", temp27, temp33 };
-            object temp35 = new Link(temp34, Empty);
-            object temp36 = ListOn(Empty, new object[] {  });
-            object temp49 = new Closure(2, args37 =>
+            else
             {
-                object result39;
-                object merged_I_45;
-                object merged_Anno_46;
-                object merged_Val_47;
-                object merged_Acc_48;
-                if (args37[0] is object[] { Length: 3 } tuple40)
-                {
-                    object temp41 = new object[] { "atom", tuple40[1], "erlang" };
-                    object temp42 = new object[] { "atom", tuple40[1], "setelement" };
-                    object temp43 = new object[] { "remote", tuple40[1], temp41, temp42 };
-                    object temp44 = ListOn(Empty, new object[] { tuple40[0], args37[1], tuple40[2] });
-                    result39 = new object[] { "call", tuple40[1], temp43, temp44 };
-                    merged_I_45 = tuple40[0];
-                    merged_Anno_46 = tuple40[1];
-                    merged_Val_47 = tuple40[2];
-                    merged_Acc_48 = args37[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result39;
-            });
-            object temp50 = Builtin("lists", "foldr", new object[] { temp49, arg0, temp25 });
-            object temp51 = new Link(temp50, Empty);
-            object temp52 = new object[] { "clause", temp27, temp35, temp36, temp51 };
-            object temp53 = new object[] { "var", temp31, "_" };
-            object temp54 = new Link(temp53, Empty);
-            object temp55 = ListOn(Empty, new object[] {  });
-            object temp56 = new object[] { "atom", temp31, "badrecord" };
-            object temp57 = ListOn(Empty, new object[] { temp56, arg0 });
-            object temp58 = new object[] { "tuple", temp31, temp57 };
-            object temp59 = Pass_erl_expand_records.Run_call_error_2(temp31, temp58);
-            object temp60 = new Link(temp59, Empty);
-            object temp61 = new object[] { "clause", temp31, temp54, temp55, temp60 };
-            object temp62 = ListOn(Empty, new object[] { temp52, temp61 });
-            return new object[] { "case", temp27, arg0, temp62 };
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = Builtin("lists", "foldl", new object[] { temp17, temp18, arg3 });
+        _ = temp19;
+        object temp20 = Builtin("lists", "sort", new object[] { temp19 });
+        _ = temp20;
+        var items21 = new List<object>();
+        object temp22 = temp20;
+        foreach (object item23 in Each(temp22))
+        {
+            if (!(item23 is object[] { Length: 2 } tuple24))
+            {
+                continue;
+            }
+            items21.Add(tuple24[1]);
+        }
+        object temp25 = From(items21);
+        _ = temp25;
+        object temp26 = Builtin("erlang", "hd", new object[] { temp25 });
+        object temp27 = Builtin("erlang", "element", new object[] { 2L, temp26 });
+        _ = temp27;
+        object temp28 = Builtin("erlang", "length", new object[] { arg2 });
+        object temp29 = new object[] { "var", temp27, "_" };
+        object temp30 = Builtin("lists", "duplicate", new object[] { temp28, temp29 });
+        _ = temp30;
+        object temp31 = Pass_erl_expand_records.Run_no_compiler_warning_1(temp27);
+        _ = temp31;
+        object temp32 = new object[] { "atom", temp27, arg1 };
+        object temp33 = new Link(temp32, temp30);
+        object temp34 = new object[] { "tuple", temp27, temp33 };
+        object temp35 = new Link(temp34, Empty);
+        object temp36 = ListOn(Empty, new object[] { });
+        object temp49 = new Closure(
+            2,
+            args37 =>
+        {
+            object result39;
+            object merged_I_45;
+            object merged_Anno_46;
+            object merged_Val_47;
+            object merged_Acc_48;
+            if (args37[0] is object[] { Length: 3 } tuple40)
+            {
+                object temp41 = new object[] { "atom", tuple40[1], "erlang" };
+                object temp42 = new object[] { "atom", tuple40[1], "setelement" };
+                object temp43 = new object[] { "remote", tuple40[1], temp41, temp42 };
+                object temp44 = ListOn(Empty, new object[] { tuple40[0], args37[1], tuple40[2] });
+                result39 = new object[] { "call", tuple40[1], temp43, temp44 };
+                merged_I_45 = tuple40[0];
+                merged_Anno_46 = tuple40[1];
+                merged_Val_47 = tuple40[2];
+                merged_Acc_48 = args37[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result39;
+        }
+        );
+        object temp50 = Builtin("lists", "foldr", new object[] { temp49, arg0, temp25 });
+        object temp51 = new Link(temp50, Empty);
+        object temp52 = new object[] { "clause", temp27, temp35, temp36, temp51 };
+        object temp53 = new object[] { "var", temp31, "_" };
+        object temp54 = new Link(temp53, Empty);
+        object temp55 = ListOn(Empty, new object[] { });
+        object temp56 = new object[] { "atom", temp31, "badrecord" };
+        object temp57 = ListOn(Empty, new object[] { temp56, arg0 });
+        object temp58 = new object[] { "tuple", temp31, temp57 };
+        object temp59 = Pass_erl_expand_records.Run_call_error_2(temp31, temp58);
+        object temp60 = new Link(temp59, Empty);
+        object temp61 = new object[] { "clause", temp31, temp54, temp55, temp60 };
+        object temp62 = ListOn(Empty, new object[] { temp52, temp61 });
+
+        return new object[] { "case", temp27, arg0, temp62 };
     }
 
     // erl_expand_records:record_info_call/3
@@ -3382,6 +3825,7 @@ internal static partial class Pass_erl_expand_records
                 object temp9 = Builtin("erlang", "length", new object[] { temp8 });
                 object temp10 = Binary("\u002B", 1L, temp9);
                 object temp11 = new object[] { "integer", arg0, temp10 };
+
                 return new object[] { temp11, arg2 };
             }
             if (temp6 is "fields")
@@ -3389,6 +3833,7 @@ internal static partial class Pass_erl_expand_records
                 object temp12 = Pass_erl_expand_records.Run_record_fields_3(tuple5[2], arg0, arg2);
                 object temp13 = Pass_erl_expand_records.Run_field_names_1(temp12);
                 object temp14 = Pass_erl_expand_records.Run_make_list_2(temp13, arg0);
+
                 return new object[] { temp14, arg2 };
             }
             throw Failure("case_clause", temp6);
@@ -3399,13 +3844,24 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:record_exprs/2
     internal static object Run_record_exprs_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_erl_expand_records.Run_record_exprs_4(arg0, arg1, temp2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_expand_records.Run_record_exprs_4(
+            arg0,
+            arg1,
+            temp2,
+            temp3
+        );
     }
 
     // erl_expand_records:record_exprs/4
-    internal static object Run_record_exprs_4(object next0, object next1, object next2, object next3)
+    internal static object Run_record_exprs_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -3413,46 +3869,47 @@ internal static partial class Pass_erl_expand_records
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
-        {
-            object temp5 = Pass_erl_expand_records.Run_is_simple_val_1(tuple3[3]);
-            if (temp5 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "record_field" && tuple3[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "atom")
             {
-                object temp7 = new Link(cons2.Head, arg3);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = temp7;
-                continue;
-            }
-            if (temp5 is "false")
-            {
-                object temp8 = Pass_erl_expand_records.Run_new_var_2(tuple3[1], arg1);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
+                object temp5 = Pass_erl_expand_records.Run_is_simple_val_1(tuple3[3]);
+                if (temp5 is "true")
                 {
-                    throw Failure("badmatch", temp8);
+                    object temp7 = new Link(cons2.Head, arg3);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp7;
+                    continue;
                 }
-                _ = temp8;
-                object temp10 = new object[] { "match", tuple3[1], tuple9[0], tuple3[3] };
-                _ = temp10;
-                object temp11 = new object[] { "record_field", tuple3[1], tuple3[2], tuple9[0] };
-                _ = temp11;
-                object temp12 = new Link(temp10, arg2);
-                object temp13 = new Link(temp11, arg3);
-                next0 = cons2.Tail;
-                next1 = tuple9[1];
-                next2 = temp12;
-                next3 = temp13;
-                continue;
+                if (temp5 is "false")
+                {
+                    object temp8 = Pass_erl_expand_records.Run_new_var_2(tuple3[1], arg1);
+                    if (!(temp8 is object[] { Length: 2 } tuple9))
+                    {
+                        throw Failure("badmatch", temp8);
+                    }
+                    _ = temp8;
+                    object temp10 = new object[] { "match", tuple3[1], tuple9[0], tuple3[3] };
+                    _ = temp10;
+                    object temp11 = new object[] { "record_field", tuple3[1], tuple3[2], tuple9[0] };
+                    _ = temp11;
+                    object temp12 = new Link(temp10, arg2);
+                    object temp13 = new Link(temp11, arg3);
+                    next0 = cons2.Tail;
+                    next1 = tuple9[1];
+                    next2 = temp12;
+                    next3 = temp13;
+                    continue;
+                }
+                throw Failure("case_clause", temp5);
             }
-            throw Failure("case_clause", temp5);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp14 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { temp14, arg3, arg1 };
-        }
-        throw NoClause("erl_expand_records", "record_exprs", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp14 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { temp14, arg3, arg1 };
+            }
+            throw NoClause("erl_expand_records", "record_exprs", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -3463,40 +3920,46 @@ internal static partial class Pass_erl_expand_records
         {
             return "true";
         }
-            object tried3;
-            try
+        object tried3;
+        try
+        {
+            _ = Pass_erl_parse.Run_normalise_1(arg0);
+            tried3 = "true";
+        }
+        catch (Fault exc4)
+        {
+            object temp5 = exc4.Triple;
+            if (temp5 is object[] { Length: 3 } tuple7 && tuple7[0] is "error")
             {
-                _ = Pass_erl_parse.Run_normalise_1(arg0);
-                tried3 = "true";
+                return "false";
             }
-            catch (Fault exc4)
-            {
-                object temp5 = exc4.Triple;
-                if (temp5 is object[] { Length: 3 } tuple7 && tuple7[0] is "error")
-                {
-                    return "false";
-                }
-                throw;
-            }
-            return tried3;
+            throw;
+        }
+
+        return tried3;
     }
 
     // erl_expand_records:pattern_bin/2
     internal static object Run_pattern_bin_2(object arg0, object arg1)
     {
-            object temp7 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_5;
-                object merged_Acc_6;
-                    result4 = Pass_erl_expand_records.Run_pattern_element_2(args2[0], args2[1]);
-                merged_E_5 = args2[0];
-                merged_Acc_6 = args2[1];
-                return result4;
-            });
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = new object[] { temp8, arg1 };
-            return Builtin("lists", "foldr", new object[] { temp7, temp9, arg0 });
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_5;
+            object merged_Acc_6;
+            result4 = Pass_erl_expand_records.Run_pattern_element_2(args2[0], args2[1]);
+            merged_E_5 = args2[0];
+            merged_Acc_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = new object[] { temp8, arg1 };
+
+        return Builtin("lists", "foldr", new object[] { temp7, temp9, arg0 });
     }
 
     // erl_expand_records:pattern_element/2
@@ -3528,6 +3991,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp8;
             object temp10 = new object[] { "bin_element", tuple2[1], tuple5[0], tuple9[0], tuple2[4] };
             object temp11 = new Link(temp10, tuple3[0]);
+
             return new object[] { temp11, tuple9[1] };
         }
         throw NoClause("erl_expand_records", "pattern_element", new object[] { arg0, arg1 });
@@ -3536,19 +4000,24 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:expr_bin/2
     internal static object Run_expr_bin_2(object arg0, object arg1)
     {
-            object temp7 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_5;
-                object merged_Acc_6;
-                    result4 = Pass_erl_expand_records.Run_bin_element_2(args2[0], args2[1]);
-                merged_E_5 = args2[0];
-                merged_Acc_6 = args2[1];
-                return result4;
-            });
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = new object[] { temp8, arg1 };
-            return Builtin("lists", "foldr", new object[] { temp7, temp9, arg0 });
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_5;
+            object merged_Acc_6;
+            result4 = Pass_erl_expand_records.Run_bin_element_2(args2[0], args2[1]);
+            merged_E_5 = args2[0];
+            merged_Acc_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = new object[] { temp8, arg1 };
+
+        return Builtin("lists", "foldr", new object[] { temp7, temp9, arg0 });
     }
 
     // erl_expand_records:bin_element/2
@@ -3589,6 +4058,7 @@ internal static partial class Pass_erl_expand_records
             _ = temp7;
             object temp9 = new object[] { "bin_element", tuple2[1], tuple5[0], tuple8[0], tuple2[4] };
             object temp10 = new Link(temp9, tuple3[0]);
+
             return new object[] { temp10, tuple8[1] };
         }
         throw NoClause("erl_expand_records", "bin_element", new object[] { arg0, arg1 });
@@ -3597,8 +4067,14 @@ internal static partial class Pass_erl_expand_records
     // erl_expand_records:new_vars/3
     internal static object Run_new_vars_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_erl_expand_records.Run_new_vars_4(arg0, arg1, arg2, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_expand_records.Run_new_vars_4(
+            arg0,
+            arg1,
+            arg2,
+            temp2
+        );
     }
 
 }

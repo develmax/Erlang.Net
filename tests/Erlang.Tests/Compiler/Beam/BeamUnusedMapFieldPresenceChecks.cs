@@ -27,7 +27,7 @@ internal static class BeamUnusedMapFieldPresenceChecks
         await BeamPassProbe.Verify(
             "beam_unused_map_field_presence",
             source,
-            "0666b82f9ba0ea9b8689c96b69cac3f8fc0c6fdacfd88b1ccb457756b5b83d84"
+            "2227fccf9ed3bca43569221c0bb14f1f4bcb34727d45a8daeda64c8e46148ba1"
         );
     }
 }

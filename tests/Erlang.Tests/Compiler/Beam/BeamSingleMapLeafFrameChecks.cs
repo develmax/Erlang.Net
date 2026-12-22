@@ -59,7 +59,7 @@ internal static class BeamSingleMapLeafFrameChecks
         await BeamPassProbe.Verify(
             "beam_single_map_leaf_frame",
             source,
-            "3abf52d67d64b1c306597bb154288931b5f39f73843fdf6856869ca9f83623e2"
+            "e3a0dc8af539bf1965053782d0c0057c0271cf2b8e711cb4d91a3bb1d79c048c"
         );
     }
 

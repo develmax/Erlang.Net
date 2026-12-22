@@ -180,6 +180,7 @@ internal static class UnicodeUtilGraphemes
                 if (next is TupleTerm error)
                 {
                     if (state is State.Indic or State.Pictograph or State.PictographZwj) return Pack(cluster, error.Items[1]);
+
                     return cluster.Count - prepends.Count == 1 ? Pack(cluster, error.Items[1]) : Pack(cluster, Term.List(error.Items[1]));
                 }
                 var cell = (Cons)next;

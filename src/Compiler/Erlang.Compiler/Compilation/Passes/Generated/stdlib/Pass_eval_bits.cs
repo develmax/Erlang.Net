@@ -26,39 +26,85 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_eval_bits
 {
     // eval_bits:expr_grp/4
-    internal static object Run_expr_grp_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_expr_grp_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = new BitString(Convert.FromBase64String(""), 0);
-            return Pass_eval_bits.Run_expr_grp_5(arg0, arg1, arg2, arg3, temp2);
+        object temp2 = new BitString(Convert.FromBase64String(""), 0);
+
+        return Pass_eval_bits.Run_expr_grp_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp2
+        );
     }
 
     // eval_bits:expr_grp/3
     internal static object Run_expr_grp_3(object arg0, object arg1, object arg2)
     {
-            object temp3 = new Closure(3, args2 => Pass_eval_bits.Run_default_error_3(args2[0], args2[1], args2[2]), "eval_bits", "default_error");
-            object temp4 = new BitString(Convert.FromBase64String(""), 0);
-            return Pass_eval_bits.Run_expr_grp_5(arg0, arg1, arg2, temp3, temp4);
+        object temp3 = new Closure(
+            3,
+            args2 => Pass_eval_bits.Run_default_error_3(args2[0], args2[1], args2[2]),
+            "eval_bits",
+            "default_error"
+        );
+        object temp4 = new BitString(Convert.FromBase64String(""), 0);
+
+        return Pass_eval_bits.Run_expr_grp_5(
+            arg0,
+            arg1,
+            arg2,
+            temp3,
+            temp4
+        );
     }
 
     // eval_bits:expr_grp/5
-    internal static object Run_expr_grp_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_expr_grp_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_eval_bits.Run_expr_grp1_6(arg0, arg1, arg2, arg3, temp2, 1L);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_eval_bits.Run_create_binary_2(tuple4[0], arg4);
-            return new object[] { "value", temp5, tuple4[1] };
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_eval_bits.Run_expr_grp1_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp2,
+            1L
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_eval_bits.Run_create_binary_2(tuple4[0], arg4);
+
+        return new object[] { "value", temp5, tuple4[1] };
     }
 
     // eval_bits:expr_grp1/6
-    internal static object Run_expr_grp1_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Run_expr_grp1_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -68,30 +114,37 @@ internal static partial class Pass_eval_bits
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_eval_bits.Run_eval_field_5(cons2.Head, arg1, arg2, arg3, arg5);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_eval_bits.Run_eval_field_5(
+                    cons2.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg5
+                );
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[0], arg4);
+                object temp6 = Binary("\u002B", arg5, 1L);
+                next0 = cons2.Tail;
+                next1 = tuple4[1];
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp5;
+                next5 = temp6;
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[0], arg4);
-            object temp6 = Binary("\u002B", arg5, 1L);
-            next0 = cons2.Tail;
-            next1 = tuple4[1];
-            next2 = arg2;
-            next3 = arg3;
-            next4 = temp5;
-            next5 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp7 = Builtin("lists", "reverse", new object[] { arg4 });
-            return new object[] { temp7, arg1 };
-        }
-        throw NoClause("eval_bits", "expr_grp1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp7 = Builtin("lists", "reverse", new object[] { arg4 });
+
+                return new object[] { temp7, arg1 };
+            }
+            throw NoClause("eval_bits", "expr_grp1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
@@ -102,28 +155,50 @@ internal static partial class Pass_eval_bits
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = cons2.Head;
-            object temp4 = Apply(temp3, new object[] {  });
-            _ = temp4;
-            object temp5 = arg1;
-            object temp6 = temp4;
-            object temp7 = BuildBits(new BitString[] { Segment(temp5, "binary", null, 1, "big", false, false), Segment(temp6, "binary", null, 1, "big", false, false) });
-            next0 = cons2.Tail;
-            next1 = temp7;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("eval_bits", "create_binary", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = cons2.Head;
+                object temp4 = Apply(temp3, new object[] { });
+                _ = temp4;
+                object temp5 = arg1;
+                object temp6 = temp4;
+                object temp7 = BuildBits(new BitString[] { Segment(
+                    temp5,
+                    "binary",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    false
+                ), Segment(
+                    temp6,
+                    "binary",
+                    null,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
+                next0 = cons2.Tail;
+                next1 = temp7;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("eval_bits", "create_binary", new object[] { arg0, arg1 });
         }
     }
 
     // eval_bits:eval_field/5
-    internal static object Run_eval_field_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_eval_field_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "bin_element" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "string" && tuple2[3] is object[] { Length: 3 } tuple4 && tuple4[0] is "integer" && Same(tuple4[2], 8L) && tuple2[4] is Link cons5 && cons5.Head is "integer" && cons5.Tail is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "unit" && Same(tuple7[1], 1L) && cons6.Tail is Link cons8 && cons8.Head is "unsigned" && cons8.Tail is Link cons9 && cons9.Head is "big" && ReferenceEquals(cons9.Tail, Empty))
         {
@@ -138,9 +213,11 @@ internal static partial class Pass_eval_bits
             object temp17 = new Closure(0, args14 =>
             {
                 object result16;
-                    result16 = Builtin("erlang", "list_to_binary", new object[] { temp13 });
+                result16 = Builtin("erlang", "list_to_binary", new object[] { temp13 });
+
                 return result16;
             });
+
             return new object[] { temp17, arg1 };
         }
         if (arg0 is object[] { Length: 5 } tuple18 && tuple18[0] is "bin_element" && tuple18[2] is object[] { Length: 3 } tuple19 && tuple19[0] is "string" && tuple18[3] is "default" && tuple18[4] is "default")
@@ -156,14 +233,21 @@ internal static partial class Pass_eval_bits
             object temp27 = new Closure(0, args24 =>
             {
                 object result26;
-                    result26 = Builtin("erlang", "list_to_binary", new object[] { temp23 });
+                result26 = Builtin("erlang", "list_to_binary", new object[] { temp23 });
+
                 return result26;
             });
+
             return new object[] { temp27, arg1 };
         }
         if (arg0 is object[] { Length: 5 } tuple28 && tuple28[0] is "bin_element" && tuple28[2] is object[] { Length: 3 } tuple29 && tuple29[0] is "string")
         {
-            object temp30 = Pass_eval_bits.Run_make_bit_type_4(tuple28[1], tuple28[3], tuple28[4], arg3);
+            object temp30 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple28[1],
+                tuple28[3],
+                tuple28[4],
+                arg3
+            );
             if (!(temp30 is object[] { Length: 2 } tuple31 && tuple31[1] is Link cons32 && cons32.Tail is Link cons33 && cons33.Head is object[] { Length: 2 } tuple34 && tuple34[0] is "unit" && cons33.Tail is Link cons35 && cons35.Tail is Link cons36 && ReferenceEquals(cons36.Tail, Empty)))
             {
                 throw Failure("badmatch", temp30);
@@ -176,36 +260,69 @@ internal static partial class Pass_eval_bits
                 throw Failure("badmatch", temp38);
             }
             _ = temp38;
-            object temp52 = new Closure(0, args40 =>
+            object temp52 = new Closure(
+                0,
+                args40 =>
             {
                 object result42;
                 object merged_Res_51;
-                    var items43 = new List<object>();
-                    object temp44 = tuple29[2];
-                    foreach (object item45 in Each(temp44))
-                    {
-                        object temp46 = Pass_eval_bits.Run_eval_exp_field1_9(tuple28[1], item45, tuple39[1], tuple34[1], cons32.Head, cons36.Head, cons35.Head, arg3, arg4);
-                        items43.Add(BuildBits(new BitString[] { Segment(temp46, "binary", null, 1, "big", false, false) }));
-                    }
-                    object temp47 = BuildBits(items43.Cast<BitString>().ToArray());
-                    _ = temp47;
-                    object temp48 = tuple29[2];
-                    object result49;
-                    if (Same(temp48, Empty))
-                    {
-                        object temp50 = Pass_eval_bits.Run_eval_exp_field1_9(tuple28[1], 0L, tuple39[1], tuple34[1], cons32.Head, cons36.Head, cons35.Head, arg3, arg4);
-                        _ = temp50;
-                        result49 = "ok";
-                    }
-                    else
-                    {
-                        result49 = "ok";
-                    }
-                    _ = result49;
-                    result42 = temp47;
+                var items43 = new List<object>();
+                object temp44 = tuple29[2];
+                foreach (object item45 in Each(temp44))
+                {
+                    object temp46 = Pass_eval_bits.Run_eval_exp_field1_9(
+                        tuple28[1],
+                        item45,
+                        tuple39[1],
+                        tuple34[1],
+                        cons32.Head,
+                        cons36.Head,
+                        cons35.Head,
+                        arg3,
+                        arg4
+                    );
+                    items43.Add(BuildBits(new BitString[] { Segment(
+                        temp46,
+                        "binary",
+                        null,
+                        1,
+                        "big",
+                        false,
+                        false
+                    ) }));
+                }
+                object temp47 = BuildBits(items43.Cast<BitString>().ToArray());
+                _ = temp47;
+                object temp48 = tuple29[2];
+                object result49;
+                if (Same(temp48, Empty))
+                {
+                    object temp50 = Pass_eval_bits.Run_eval_exp_field1_9(
+                        tuple28[1],
+                        0L,
+                        tuple39[1],
+                        tuple34[1],
+                        cons32.Head,
+                        cons36.Head,
+                        cons35.Head,
+                        arg3,
+                        arg4
+                    );
+                    _ = temp50;
+                    result49 = "ok";
+                }
+                else
+                {
+                    result49 = "ok";
+                }
+                _ = result49;
+                result42 = temp47;
                 merged_Res_51 = temp47;
+
                 return result42;
-            });
+            }
+            );
+
             return new object[] { temp52, tuple39[2] };
         }
         if (arg0 is object[] { Length: 5 } tuple53 && tuple53[0] is "bin_element")
@@ -217,7 +334,12 @@ internal static partial class Pass_eval_bits
                 throw Failure("badmatch", temp55);
             }
             _ = temp55;
-            object temp57 = Pass_eval_bits.Run_make_bit_type_4(tuple53[1], tuple53[3], tuple53[4], arg3);
+            object temp57 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple53[1],
+                tuple53[3],
+                tuple53[4],
+                arg3
+            );
             if (!(temp57 is object[] { Length: 2 } tuple58 && tuple58[1] is Link cons59 && cons59.Tail is Link cons60 && cons60.Head is object[] { Length: 2 } tuple61 && tuple61[0] is "unit" && cons60.Tail is Link cons62 && cons62.Tail is Link cons63 && ReferenceEquals(cons63.Tail, Empty)))
             {
                 throw Failure("badmatch", temp57);
@@ -230,43 +352,78 @@ internal static partial class Pass_eval_bits
                 throw Failure("badmatch", temp65);
             }
             _ = temp65;
-            object temp70 = new Closure(0, args67 =>
+            object temp70 = new Closure(
+                0,
+                args67 =>
             {
                 object result69;
-                    result69 = Pass_eval_bits.Run_eval_exp_field1_9(tuple53[1], tuple56[1], tuple66[1], tuple61[1], cons59.Head, cons63.Head, cons62.Head, arg3, arg4);
+                result69 = Pass_eval_bits.Run_eval_exp_field1_9(
+                    tuple53[1],
+                    tuple56[1],
+                    tuple66[1],
+                    tuple61[1],
+                    cons59.Head,
+                    cons63.Head,
+                    cons62.Head,
+                    arg3,
+                    arg4
+                );
+
                 return result69;
-            });
+            }
+            );
+
             return new object[] { temp70, tuple66[2] };
         }
         throw NoClause("eval_bits", "eval_field", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // eval_bits:eval_exp_field1/9
-    internal static object Run_eval_exp_field1_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Run_eval_exp_field1_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_eval_bits.Run_eval_exp_field_6(
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "error" && tuple6[1] is "system_limit")
             {
-                tried2 = Pass_eval_bits.Run_eval_exp_field_6(arg1, arg2, arg3, arg4, arg5, arg6);
+                object temp7 = arg7;
+                object temp8 = Pass_eval_bits.Run_add_eval_pos_to_error_info_2(tuple6[2], arg8);
+
+                return Apply(temp7, new object[] { arg0, "system_limit", temp8 });
             }
-            catch (Fault exc3)
+            if (temp4 is object[] { Length: 3 } tuple9 && tuple9[0] is "error")
             {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "error" && tuple6[1] is "system_limit")
-                {
-                    object temp7 = arg7;
-                    object temp8 = Pass_eval_bits.Run_add_eval_pos_to_error_info_2(tuple6[2], arg8);
-                    return Apply(temp7, new object[] { arg0, "system_limit", temp8 });
-                }
-                if (temp4 is object[] { Length: 3 } tuple9 && tuple9[0] is "error")
-                {
-                    object temp10 = arg7;
-                    object temp11 = Pass_eval_bits.Run_add_eval_pos_to_error_info_2(tuple9[2], arg8);
-                    return Apply(temp10, new object[] { arg0, "badarg", temp11 });
-                }
-                throw;
+                object temp10 = arg7;
+                object temp11 = Pass_eval_bits.Run_add_eval_pos_to_error_info_2(tuple9[2], arg8);
+
+                return Apply(temp10, new object[] { arg0, "badarg", temp11 });
             }
-            return tried2;
+            throw;
+        }
+
+        return tried2;
     }
 
     // eval_bits:add_eval_pos_to_error_info/2
@@ -284,122 +441,275 @@ internal static partial class Pass_eval_bits
                 object temp14 = Binary("\u002B\u002B", tuple7[2], temp13);
                 _ = temp14;
                 object temp15 = new object[] { tuple3[0], tuple3[1], tuple3[2], temp14 };
+
                 return new Link(temp15, cons4.Tail);
             }
-                return new Link(cons2.Head, cons4.Tail);
+
+            return new Link(cons2.Head, cons4.Tail);
         }
         throw NoClause("eval_bits", "add_eval_pos_to_error_info", new object[] { arg0, arg1 });
     }
 
     // eval_bits:eval_exp_field/6
-    internal static object Run_eval_exp_field_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_eval_exp_field_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg3 is "integer" && arg4 is "little" && arg5 is "signed")
         {
             object temp2 = arg0;
-            return BuildBits(new BitString[] { Segment(temp2, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp2,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "little", true, false) });
+            }),
+                1,
+                "little",
+                true,
+                false
+            ) });
         }
         if (arg3 is "integer" && arg4 is "little" && arg5 is "unsigned")
         {
             object temp3 = arg0;
-            return BuildBits(new BitString[] { Segment(temp3, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp3,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "little", false, false) });
+            }),
+                1,
+                "little",
+                false,
+                false
+            ) });
         }
         if (arg3 is "integer" && arg4 is "native" && arg5 is "signed")
         {
             object temp4 = arg0;
-            return BuildBits(new BitString[] { Segment(temp4, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp4,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "native", true, false) });
+            }),
+                1,
+                "native",
+                true,
+                false
+            ) });
         }
         if (arg3 is "integer" && arg4 is "native" && arg5 is "unsigned")
         {
             object temp5 = arg0;
-            return BuildBits(new BitString[] { Segment(temp5, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp5,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "native", false, false) });
+            }),
+                1,
+                "native",
+                false,
+                false
+            ) });
         }
         if (arg3 is "integer" && arg4 is "big" && arg5 is "signed")
         {
             object temp6 = arg0;
-            return BuildBits(new BitString[] { Segment(temp6, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp6,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "big", true, false) });
+            }),
+                1,
+                "big",
+                true,
+                false
+            ) });
         }
         if (arg3 is "integer" && arg4 is "big" && arg5 is "unsigned")
         {
             object temp7 = arg0;
-            return BuildBits(new BitString[] { Segment(temp7, "integer", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp7,
+                "integer",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "big", false, false) });
+            }),
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf8")
         {
             object temp8 = arg0;
-            return BuildBits(new BitString[] { Segment(temp8, "utf8", null, 1, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp8,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf16" && arg4 is "big")
         {
             object temp9 = arg0;
-            return BuildBits(new BitString[] { Segment(temp9, "utf16", null, 1, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp9,
+                "utf16",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf16" && arg4 is "little")
         {
             object temp10 = arg0;
-            return BuildBits(new BitString[] { Segment(temp10, "utf16", null, 1, "little", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp10,
+                "utf16",
+                null,
+                1,
+                "little",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf16" && arg4 is "native")
         {
             object temp11 = arg0;
-            return BuildBits(new BitString[] { Segment(temp11, "utf16", null, 1, "native", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp11,
+                "utf16",
+                null,
+                1,
+                "native",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf32" && arg4 is "big")
         {
             object temp12 = arg0;
-            return BuildBits(new BitString[] { Segment(temp12, "utf32", null, 1, "big", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp12,
+                "utf32",
+                null,
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf32" && arg4 is "little")
         {
             object temp13 = arg0;
-            return BuildBits(new BitString[] { Segment(temp13, "utf32", null, 1, "little", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp13,
+                "utf32",
+                null,
+                1,
+                "little",
+                false,
+                false
+            ) });
         }
         if (arg3 is "utf32" && arg4 is "native")
         {
             object temp14 = arg0;
-            return BuildBits(new BitString[] { Segment(temp14, "utf32", null, 1, "native", false, false) });
+
+            return BuildBits(new BitString[] { Segment(
+                temp14,
+                "utf32",
+                null,
+                1,
+                "native",
+                false,
+                false
+            ) });
         }
         if (arg3 is "float" && arg4 is "little")
         {
             object temp15 = arg0;
-            return BuildBits(new BitString[] { Segment(temp15, "float", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp15,
+                "float",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "little", false, false) });
+            }),
+                1,
+                "little",
+                false,
+                false
+            ) });
         }
         if (arg3 is "float" && arg4 is "native")
         {
             object temp16 = arg0;
-            return BuildBits(new BitString[] { Segment(temp16, "float", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp16,
+                "float",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "native", false, false) });
+            }),
+                1,
+                "native",
+                false,
+                false
+            ) });
         }
         if (arg3 is "float" && arg4 is "big")
         {
             object temp17 = arg0;
-            return BuildBits(new BitString[] { Segment(temp17, "float", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp17,
+                "float",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "big", false, false) });
+            }),
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         if (arg1 is "all" && arg3 is "binary")
         {
@@ -407,40 +717,86 @@ internal static partial class Pass_eval_bits
             if (Guard(() =>
             {
                 object temp20 = Binary("rem", temp18, arg2);
+
                 return Binary("=:=", temp20, 0L);
             }))
             {
                 object temp21 = arg0;
-                return BuildBits(new BitString[] { Segment(temp21, "binary", temp18, 1, "big", false, false) });
+
+                return BuildBits(new BitString[] { Segment(
+                    temp21,
+                    "binary",
+                    temp18,
+                    1,
+                    "big",
+                    false,
+                    false
+                ) });
             }
-                object temp22 = Builtin("erlang", "self", new object[] {  });
-                object temp23 = Builtin("erlang", "process_info", new object[] { temp22, "current_stacktrace" });
-                object temp24 = Builtin("erlang", "element", new object[] { 2L, temp23 });
-                return Builtin("erlang", "raise", new object[] { "error", "badarg", temp24 });
+            object temp22 = Builtin("erlang", "self", new object[] { });
+            object temp23 = Builtin("erlang", "process_info", new object[] { temp22, "current_stacktrace" });
+            object temp24 = Builtin("erlang", "element", new object[] { 2L, temp23 });
+
+            return Builtin("erlang", "raise", new object[] { "error", "badarg", temp24 });
         }
         if (arg3 is "binary")
         {
             object temp25 = arg0;
-            return BuildBits(new BitString[] { Segment(temp25, "binary", Evaluate(() =>
+
+            return BuildBits(new BitString[] { Segment(
+                temp25,
+                "binary",
+                Evaluate(() =>
             {
                 return Binary("*", arg1, arg2);
-            }), 1, "big", false, false) });
+            }),
+                1,
+                "big",
+                false,
+                false
+            ) });
         }
         throw NoClause("eval_bits", "eval_exp_field", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // eval_bits:bin_gen/7
-    internal static object Run_bin_gen_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_bin_gen_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "bin")
         {
-            return Pass_eval_bits.Run_bin_gen_8(tuple2[2], arg1, arg2, arg3, arg4, arg5, arg6, "true");
+            return Pass_eval_bits.Run_bin_gen_8(
+                tuple2[2],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6,
+                "true"
+            );
         }
         throw NoClause("eval_bits", "bin_gen", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // eval_bits:bin_gen/8
-    internal static object Run_bin_gen_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_bin_gen_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -452,60 +808,77 @@ internal static partial class Pass_eval_bits
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            object temp3 = Builtin("erlang", "is_function", new object[] { arg4, 2L });
-            return (Truth(temp3) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                return Builtin("erlang", "is_function", new object[] { arg5, 2L });
-            }) : "false");
-        }))
-        {
-            object temp4 = Pass_eval_bits.Run_bin_gen_field_7(cons2.Head, arg1, arg2, arg3, arg4, arg5, arg6);
-            if (temp4 is object[] { Length: 4 } tuple6 && tuple6[0] is "match")
+                object temp3 = Builtin("erlang", "is_function", new object[] { arg4, 2L });
+
+                return (Truth(temp3) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_function", new object[] { arg5, 2L });
+                }) : "false");
+            }))
             {
-                next0 = cons2.Tail;
-                next1 = tuple6[3];
-                next2 = tuple6[1];
-                next3 = tuple6[2];
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = arg7;
-                continue;
+                object temp4 = Pass_eval_bits.Run_bin_gen_field_7(
+                    cons2.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
+                if (temp4 is object[] { Length: 4 } tuple6 && tuple6[0] is "match")
+                {
+                    next0 = cons2.Tail;
+                    next1 = tuple6[3];
+                    next2 = tuple6[1];
+                    next3 = tuple6[2];
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = arg7;
+                    continue;
+                }
+                if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "nomatch")
+                {
+                    next0 = cons2.Tail;
+                    next1 = tuple7[1];
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = "false";
+                    continue;
+                }
+                if (temp4 is "done")
+                {
+                    return "done";
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "nomatch")
+            if (ReferenceEquals(arg0, Empty) && arg7 is "true")
             {
-                next0 = cons2.Tail;
-                next1 = tuple7[1];
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = "false";
-                continue;
+                return new object[] { "match", arg1, arg2 };
             }
-            if (temp4 is "done")
+            if (ReferenceEquals(arg0, Empty) && arg7 is "false")
             {
-                return "done";
+                return new object[] { "nomatch", arg1 };
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty) && arg7 is "true")
-        {
-            return new object[] { "match", arg1, arg2 };
-        }
-        if (ReferenceEquals(arg0, Empty) && arg7 is "false")
-        {
-            return new object[] { "nomatch", arg1 };
-        }
-        throw NoClause("eval_bits", "bin_gen", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
+            throw NoClause("eval_bits", "bin_gen", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
         }
     }
 
     // eval_bits:bin_gen_field/7
-    internal static object Run_bin_gen_field_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_bin_gen_field_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "bin_element" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "string" && tuple2[3] is "default" && tuple2[4] is "default")
         {
@@ -530,25 +903,68 @@ internal static partial class Pass_eval_bits
                     }
                     tried4 = result8;
                 }
+
                 return tried4;
             });
             _ = temp10;
             object temp11 = Builtin("erlang", "length", new object[] { tuple3[2] });
             _ = temp11;
             object temp12 = arg1;
-            if (temp12 is BitString bits14 && StartBits(out var offset15) && ReadBits(bits14, ref offset15, "binary", temp11, 8, "big", false, out var field16) && Same(field16, temp10) && ReadBits(bits14, ref offset15, "binary", null, 1, "big", false, out var field17) && offset15 == bits14.BitLength)
+            if (temp12 is BitString bits14 && StartBits(out var offset15) && ReadBits(
+                bits14,
+                ref offset15,
+                "binary",
+                temp11,
+                8,
+                "big",
+                false,
+                out var field16
+            ) && Same(field16, temp10) && ReadBits(
+                bits14,
+                ref offset15,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field17
+            ) && offset15 == bits14.BitLength)
             {
                 return new object[] { "match", arg2, arg3, field17 };
             }
-            if (temp12 is BitString bits18 && StartBits(out var offset19) && ReadBits(bits18, ref offset19, "binary", temp11, 8, "big", false, out var field20) && ReadBits(bits18, ref offset19, "binary", null, 1, "big", false, out var field21) && offset19 == bits18.BitLength)
+            if (temp12 is BitString bits18 && StartBits(out var offset19) && ReadBits(
+                bits18,
+                ref offset19,
+                "binary",
+                temp11,
+                8,
+                "big",
+                false,
+                out var field20
+            ) && ReadBits(
+                bits18,
+                ref offset19,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field21
+            ) && offset19 == bits18.BitLength)
             {
                 return new object[] { "nomatch", field21 };
             }
-                return "done";
+
+            return "done";
         }
         if (arg0 is object[] { Length: 5 } tuple22 && tuple22[0] is "bin_element" && tuple22[2] is object[] { Length: 3 } tuple23 && tuple23[0] is "string")
         {
-            object temp24 = Pass_eval_bits.Run_make_bit_type_4(tuple22[1], tuple22[3], tuple22[4], arg6);
+            object temp24 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple22[1],
+                tuple22[3],
+                tuple22[4],
+                arg6
+            );
             if (!(temp24 is object[] { Length: 2 } tuple25 && tuple25[1] is Link cons26 && cons26.Tail is Link cons27 && cons27.Head is object[] { Length: 2 } tuple28 && tuple28[0] is "unit" && cons27.Tail is Link cons29 && cons29.Tail is Link cons30 && ReferenceEquals(cons30.Tail, Empty)))
             {
                 throw Failure("badmatch", temp24);
@@ -557,33 +973,61 @@ internal static partial class Pass_eval_bits
             object temp32 = CatchValue(() =>
             {
                 object temp31 = arg5;
+
                 return Apply(temp31, new object[] { tuple25[0], arg3 });
             });
             if (temp32 is object[] { Length: 3 } tuple34 && tuple34[0] is "value")
             {
-                object temp43 = new Closure(4, args35 =>
+                object temp43 = new Closure(
+                    4,
+                    args35 =>
                 {
                     object result37;
                     object merged_C_39;
                     object merged_Bin_40;
                     object merged_Bs_41;
                     object merged_BBs_42;
-                        object temp38 = new object[] { "integer", tuple23[1], args35[0] };
-                        result37 = Pass_eval_bits.Run_bin_gen_field1_10(args35[1], cons26.Head, tuple34[1], tuple28[1], cons29.Head, cons30.Head, temp38, args35[2], args35[3], arg4);
+                    object temp38 = new object[] { "integer", tuple23[1], args35[0] };
+                    result37 = Pass_eval_bits.Run_bin_gen_field1_10(
+                        args35[1],
+                        cons26.Head,
+                        tuple34[1],
+                        tuple28[1],
+                        cons29.Head,
+                        cons30.Head,
+                        temp38,
+                        args35[2],
+                        args35[3],
+                        arg4
+                    );
                     merged_C_39 = args35[0];
                     merged_Bin_40 = args35[1];
                     merged_Bs_41 = args35[2];
                     merged_BBs_42 = args35[3];
+
                     return result37;
-                });
+                }
+                );
                 _ = temp43;
-                return Pass_eval_bits.Run_bin_gen_field_string_5(tuple23[2], arg1, arg2, arg3, temp43);
+
+                return Pass_eval_bits.Run_bin_gen_field_string_5(
+                    tuple23[2],
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp43
+                );
             }
             throw Failure("case_clause", temp32);
         }
         if (arg0 is object[] { Length: 5 } tuple44 && tuple44[0] is "bin_element")
         {
-            object temp45 = Pass_eval_bits.Run_make_bit_type_4(tuple44[1], tuple44[3], tuple44[4], arg6);
+            object temp45 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple44[1],
+                tuple44[3],
+                tuple44[4],
+                arg6
+            );
             if (!(temp45 is object[] { Length: 2 } tuple46 && tuple46[1] is Link cons47 && cons47.Tail is Link cons48 && cons48.Head is object[] { Length: 2 } tuple49 && tuple49[0] is "unit" && cons48.Tail is Link cons50 && cons50.Tail is Link cons51 && ReferenceEquals(cons51.Tail, Empty)))
             {
                 throw Failure("badmatch", temp45);
@@ -596,19 +1040,38 @@ internal static partial class Pass_eval_bits
             object temp55 = CatchValue(() =>
             {
                 object temp54 = arg5;
+
                 return Apply(temp54, new object[] { tuple46[0], arg3 });
             });
             if (temp55 is object[] { Length: 3 } tuple57 && tuple57[0] is "value")
             {
-                return Pass_eval_bits.Run_bin_gen_field1_10(arg1, cons47.Head, tuple57[1], tuple49[1], cons50.Head, cons51.Head, temp53, arg2, arg3, arg4);
+                return Pass_eval_bits.Run_bin_gen_field1_10(
+                    arg1,
+                    cons47.Head,
+                    tuple57[1],
+                    tuple49[1],
+                    cons50.Head,
+                    cons51.Head,
+                    temp53,
+                    arg2,
+                    arg3,
+                    arg4
+                );
             }
-                return "done";
+
+            return "done";
         }
         throw NoClause("eval_bits", "bin_gen_field", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // eval_bits:bin_gen_field_string/5
-    internal static object Run_bin_gen_field_string_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_bin_gen_field_string_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -617,104 +1080,210 @@ internal static partial class Pass_eval_bits
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { "match", arg2, arg3, arg1 };
-        }
-        if (arg0 is Link cons2)
-        {
-            object temp3 = arg4;
-            object temp4 = Apply(temp3, new object[] { cons2.Head, arg1, arg2, arg3 });
-            if (temp4 is object[] { Length: 4 } tuple6 && tuple6[0] is "match")
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                next1 = tuple6[3];
-                next2 = tuple6[1];
-                next3 = tuple6[2];
-                next4 = arg4;
-                continue;
+                return new object[] { "match", arg2, arg3, arg1 };
             }
-            if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "nomatch")
+            if (arg0 is Link cons2)
             {
-                return new object[] { "nomatch", tuple7[1] };
+                object temp3 = arg4;
+                object temp4 = Apply(temp3, new object[] { cons2.Head, arg1, arg2, arg3 });
+                if (temp4 is object[] { Length: 4 } tuple6 && tuple6[0] is "match")
+                {
+                    next0 = cons2.Tail;
+                    next1 = tuple6[3];
+                    next2 = tuple6[1];
+                    next3 = tuple6[2];
+                    next4 = arg4;
+                    continue;
+                }
+                if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "nomatch")
+                {
+                    return new object[] { "nomatch", tuple7[1] };
+                }
+                if (temp4 is "done")
+                {
+                    return "done";
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is "done")
-            {
-                return "done";
-            }
-            throw Failure("case_clause", temp4);
-        }
-        throw NoClause("eval_bits", "bin_gen_field_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("eval_bits", "bin_gen_field_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // eval_bits:bin_gen_field1/10
-    internal static object Run_bin_gen_field1_10(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9)
+    internal static object Run_bin_gen_field1_10(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8,
+        object arg9
+    )
     {
         if (arg1 is "float")
         {
             object temp2 = CatchValue(() =>
             {
-                return Pass_eval_bits.Run_get_value_6(arg0, "float", arg2, arg3, arg4, arg5);
+                return Pass_eval_bits.Run_get_value_6(
+                    arg0,
+                    "float",
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
             });
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "binary", null, 1, "big", false, out var field7) && offset6 == bits5.BitLength)
+            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is BitString bits5 && StartBits(out var offset6) && ReadBits(
+                bits5,
+                ref offset6,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field7
+            ) && offset6 == bits5.BitLength)
             {
                 object temp10 = CatchValue(() =>
                 {
                     object temp8 = arg9;
                     object temp9 = new object[] { arg6, tuple4[0], arg7 };
+
                     return Apply(temp8, new object[] { "match", temp9 });
                 });
                 if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "match")
                 {
-                    object temp13 = Pass_eval_bits.Run_add_bin_binding_4(arg9, arg6, tuple12[1], arg8);
+                    object temp13 = Pass_eval_bits.Run_add_bin_binding_4(
+                        arg9,
+                        arg6,
+                        tuple12[1],
+                        arg8
+                    );
                     _ = temp13;
+
                     return new object[] { "match", tuple12[1], temp13, tuple4[1] };
                 }
-                    return new object[] { "nomatch", tuple4[1] };
+
+                return new object[] { "nomatch", tuple4[1] };
             }
-                object temp14 = CatchValue(() =>
-                {
-                    return Pass_eval_bits.Run_get_value_6(arg0, "integer", arg2, arg3, arg4, arg5);
-                });
-                if (temp14 is object[] { Length: 2 } tuple16 && tuple16[1] is BitString bits17 && StartBits(out var offset18) && ReadBits(bits17, ref offset18, "binary", null, 1, "big", false, out var field19) && offset18 == bits17.BitLength)
-                {
-                    return new object[] { "nomatch", tuple16[1] };
-                }
-                    return "done";
-        }
-            object temp20 = CatchValue(() =>
+            object temp14 = CatchValue(() =>
             {
-                return Pass_eval_bits.Run_get_value_6(arg0, arg1, arg2, arg3, arg4, arg5);
+                return Pass_eval_bits.Run_get_value_6(
+                    arg0,
+                    "integer",
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
             });
-            if (temp20 is object[] { Length: 2 } tuple22 && tuple22[1] is BitString bits23 && StartBits(out var offset24) && ReadBits(bits23, ref offset24, "binary", null, 1, "big", false, out var field25) && offset24 == bits23.BitLength)
+            if (temp14 is object[] { Length: 2 } tuple16 && tuple16[1] is BitString bits17 && StartBits(out var offset18) && ReadBits(
+                bits17,
+                ref offset18,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field19
+            ) && offset18 == bits17.BitLength)
             {
-                object temp28 = CatchValue(() =>
-                {
-                    object temp26 = arg9;
-                    object temp27 = new object[] { arg6, tuple22[0], arg7 };
-                    return Apply(temp26, new object[] { "match", temp27 });
-                });
-                if (temp28 is object[] { Length: 2 } tuple30 && tuple30[0] is "match")
-                {
-                    object temp31 = Pass_eval_bits.Run_add_bin_binding_4(arg9, arg6, tuple30[1], arg8);
-                    _ = temp31;
-                    return new object[] { "match", tuple30[1], temp31, tuple22[1] };
-                }
-                    return new object[] { "nomatch", tuple22[1] };
+                return new object[] { "nomatch", tuple16[1] };
             }
-                return "done";
+
+            return "done";
+        }
+        object temp20 = CatchValue(() =>
+        {
+            return Pass_eval_bits.Run_get_value_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
+        });
+        if (temp20 is object[] { Length: 2 } tuple22 && tuple22[1] is BitString bits23 && StartBits(out var offset24) && ReadBits(
+            bits23,
+            ref offset24,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field25
+        ) && offset24 == bits23.BitLength)
+        {
+            object temp28 = CatchValue(() =>
+            {
+                object temp26 = arg9;
+                object temp27 = new object[] { arg6, tuple22[0], arg7 };
+
+                return Apply(temp26, new object[] { "match", temp27 });
+            });
+            if (temp28 is object[] { Length: 2 } tuple30 && tuple30[0] is "match")
+            {
+                object temp31 = Pass_eval_bits.Run_add_bin_binding_4(
+                    arg9,
+                    arg6,
+                    tuple30[1],
+                    arg8
+                );
+                _ = temp31;
+
+                return new object[] { "match", tuple30[1], temp31, tuple22[1] };
+            }
+
+            return new object[] { "nomatch", tuple22[1] };
+        }
+
+        return "done";
     }
 
     // eval_bits:match_bits/6
-    internal static object Run_match_bits_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_match_bits_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp3 = new Closure(3, args2 => Pass_eval_bits.Run_default_error_3(args2[0], args2[1], args2[2]), "eval_bits", "default_error");
-            return Pass_eval_bits.Run_match_bits_7(arg0, arg1, arg2, arg3, arg4, arg5, temp3);
+        object temp3 = new Closure(
+            3,
+            args2 => Pass_eval_bits.Run_default_error_3(args2[0], args2[1], args2[2]),
+            "eval_bits",
+            "default_error"
+        );
+
+        return Pass_eval_bits.Run_match_bits_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            temp3
+        );
     }
 
     // eval_bits:match_bits/7
-    internal static object Run_match_bits_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_match_bits_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Guard(() =>
         {
@@ -723,6 +1292,7 @@ internal static partial class Pass_eval_bits
             {
                 return Builtin("erlang", "is_function", new object[] { arg5, 2L });
             }) : "false");
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_function", new object[] { arg6, 3L });
@@ -731,7 +1301,15 @@ internal static partial class Pass_eval_bits
         {
             object temp4 = CatchValue(() =>
             {
-                return Pass_eval_bits.Run_match_bits_1_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+                return Pass_eval_bits.Run_match_bits_1_7(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
             });
             if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "match")
             {
@@ -741,13 +1319,22 @@ internal static partial class Pass_eval_bits
             {
                 return Builtin("erlang", "throw", new object[] { "invalid" });
             }
-                return Builtin("erlang", "throw", new object[] { "nomatch" });
+
+            return Builtin("erlang", "throw", new object[] { "nomatch" });
         }
         throw NoClause("eval_bits", "match_bits", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // eval_bits:match_bits_1/7
-    internal static object Run_match_bits_1_7(object next0, object next1, object next2, object next3, object next4, object next5, object next6)
+    internal static object Run_match_bits_1_7(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6
+    )
     {
         while (true)
         {
@@ -758,33 +1345,49 @@ internal static partial class Pass_eval_bits
             object arg4 = next4;
             object arg5 = next5;
             object arg6 = next6;
-        if (ReferenceEquals(arg0, Empty) && arg1 is BitString bits2 && StartBits(out var offset3) && offset3 == bits2.BitLength)
-        {
-            return new object[] { "match", arg2 };
-        }
-        if (arg0 is Link cons4)
-        {
-            object temp5 = Pass_eval_bits.Run_match_field_1_7(cons4.Head, arg1, arg2, arg3, arg4, arg5, arg6);
-            if (!(temp5 is object[] { Length: 3 } tuple6))
+            if (ReferenceEquals(arg0, Empty) && arg1 is BitString bits2 && StartBits(out var offset3) && offset3 == bits2.BitLength)
             {
-                throw Failure("badmatch", temp5);
+                return new object[] { "match", arg2 };
             }
-            _ = temp5;
-            next0 = cons4.Tail;
-            next1 = tuple6[2];
-            next2 = tuple6[0];
-            next3 = tuple6[1];
-            next4 = arg4;
-            next5 = arg5;
-            next6 = arg6;
-            continue;
-        }
-        throw NoClause("eval_bits", "match_bits_1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
+            if (arg0 is Link cons4)
+            {
+                object temp5 = Pass_eval_bits.Run_match_field_1_7(
+                    cons4.Head,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
+                if (!(temp5 is object[] { Length: 3 } tuple6))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                next0 = cons4.Tail;
+                next1 = tuple6[2];
+                next2 = tuple6[0];
+                next3 = tuple6[1];
+                next4 = arg4;
+                next5 = arg5;
+                next6 = arg6;
+                continue;
+            }
+            throw NoClause("eval_bits", "match_bits_1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
         }
     }
 
     // eval_bits:match_field_1/7
-    internal static object Run_match_field_1_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_match_field_1_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "bin_element" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "string" && tuple2[3] is "default" && tuple2[4] is "default")
         {
@@ -793,16 +1396,40 @@ internal static partial class Pass_eval_bits
             object temp5 = Builtin("erlang", "byte_size", new object[] { temp4 });
             _ = temp5;
             object temp6 = arg1;
-            if (!(temp6 is BitString bits7 && StartBits(out var offset8) && ReadBits(bits7, ref offset8, "binary", temp5, 8, "big", false, out var field9) && Same(field9, temp4) && ReadBits(bits7, ref offset8, "binary", null, 1, "big", false, out var field10) && offset8 == bits7.BitLength))
+            if (!(temp6 is BitString bits7 && StartBits(out var offset8) && ReadBits(
+                bits7,
+                ref offset8,
+                "binary",
+                temp5,
+                8,
+                "big",
+                false,
+                out var field9
+            ) && Same(field9, temp4) && ReadBits(
+                bits7,
+                ref offset8,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field10
+            ) && offset8 == bits7.BitLength))
             {
                 throw Failure("badmatch", temp6);
             }
             _ = temp6;
+
             return new object[] { arg2, arg3, field10 };
         }
         if (arg0 is object[] { Length: 5 } tuple11 && tuple11[0] is "bin_element" && tuple11[2] is object[] { Length: 3 } tuple12 && tuple12[0] is "string")
         {
-            object temp13 = Pass_eval_bits.Run_make_bit_type_4(tuple11[1], tuple11[3], tuple11[4], arg6);
+            object temp13 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple11[1],
+                tuple11[3],
+                tuple11[4],
+                arg6
+            );
             if (!(temp13 is object[] { Length: 2 } tuple14 && tuple14[1] is Link cons15 && cons15.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "unit" && cons16.Tail is Link cons18 && cons18.Tail is Link cons19 && ReferenceEquals(cons19.Tail, Empty)))
             {
                 throw Failure("badmatch", temp13);
@@ -817,27 +1444,54 @@ internal static partial class Pass_eval_bits
                 throw Failure("badmatch", temp22);
             }
             _ = temp22;
-            object temp32 = new Closure(4, args24 =>
+            object temp32 = new Closure(
+                4,
+                args24 =>
             {
                 object result26;
                 object merged_C_28;
                 object merged_Bin_29;
                 object merged_Bs_30;
                 object merged_BBs_31;
-                    object temp27 = new object[] { "integer", tuple12[1], args24[0] };
-                    result26 = Pass_eval_bits.Run_match_field_10(args24[1], cons15.Head, tuple23[1], tuple17[1], cons18.Head, cons19.Head, temp27, args24[2], args24[3], arg4);
+                object temp27 = new object[] { "integer", tuple12[1], args24[0] };
+                result26 = Pass_eval_bits.Run_match_field_10(
+                    args24[1],
+                    cons15.Head,
+                    tuple23[1],
+                    tuple17[1],
+                    cons18.Head,
+                    cons19.Head,
+                    temp27,
+                    args24[2],
+                    args24[3],
+                    arg4
+                );
                 merged_C_28 = args24[0];
                 merged_Bin_29 = args24[1];
                 merged_Bs_30 = args24[2];
                 merged_BBs_31 = args24[3];
+
                 return result26;
-            });
+            }
+            );
             _ = temp32;
-            return Pass_eval_bits.Run_match_field_string_5(tuple12[2], arg1, arg2, arg3, temp32);
+
+            return Pass_eval_bits.Run_match_field_string_5(
+                tuple12[2],
+                arg1,
+                arg2,
+                arg3,
+                temp32
+            );
         }
         if (arg0 is object[] { Length: 5 } tuple33 && tuple33[0] is "bin_element")
         {
-            object temp34 = Pass_eval_bits.Run_make_bit_type_4(tuple33[1], tuple33[3], tuple33[4], arg6);
+            object temp34 = Pass_eval_bits.Run_make_bit_type_4(
+                tuple33[1],
+                tuple33[3],
+                tuple33[4],
+                arg6
+            );
             if (!(temp34 is object[] { Length: 2 } tuple35 && tuple35[1] is Link cons36 && cons36.Tail is Link cons37 && cons37.Head is object[] { Length: 2 } tuple38 && tuple38[0] is "unit" && cons37.Tail is Link cons39 && cons39.Tail is Link cons40 && ReferenceEquals(cons40.Tail, Empty)))
             {
                 throw Failure("badmatch", temp34);
@@ -856,13 +1510,31 @@ internal static partial class Pass_eval_bits
                 throw Failure("badmatch", temp45);
             }
             _ = temp45;
-            return Pass_eval_bits.Run_match_field_10(arg1, cons36.Head, tuple46[1], tuple38[1], cons39.Head, cons40.Head, temp42, arg2, arg3, arg4);
+
+            return Pass_eval_bits.Run_match_field_10(
+                arg1,
+                cons36.Head,
+                tuple46[1],
+                tuple38[1],
+                cons39.Head,
+                cons40.Head,
+                temp42,
+                arg2,
+                arg3,
+                arg4
+            );
         }
         throw NoClause("eval_bits", "match_field_1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // eval_bits:match_field_string/5
-    internal static object Run_match_field_string_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_match_field_string_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -871,50 +1543,74 @@ internal static partial class Pass_eval_bits
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg2, arg3, arg1 };
-        }
-        if (arg0 is Link cons2)
-        {
-            object temp3 = arg4;
-            object temp4 = Apply(temp3, new object[] { cons2.Head, arg1, arg2, arg3 });
-            if (!(temp4 is object[] { Length: 3 } tuple5))
+            if (ReferenceEquals(arg0, Empty))
             {
-                throw Failure("badmatch", temp4);
+                return new object[] { arg2, arg3, arg1 };
             }
-            _ = temp4;
-            next0 = cons2.Tail;
-            next1 = tuple5[2];
-            next2 = tuple5[0];
-            next3 = tuple5[1];
-            next4 = arg4;
-            continue;
-        }
-        throw NoClause("eval_bits", "match_field_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = arg4;
+                object temp4 = Apply(temp3, new object[] { cons2.Head, arg1, arg2, arg3 });
+                if (!(temp4 is object[] { Length: 3 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                next0 = cons2.Tail;
+                next1 = tuple5[2];
+                next2 = tuple5[0];
+                next3 = tuple5[1];
+                next4 = arg4;
+                continue;
+            }
+            throw NoClause("eval_bits", "match_field_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // eval_bits:match_field/10
-    internal static object Run_match_field_10(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9)
+    internal static object Run_match_field_10(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8,
+        object arg9
+    )
     {
-            object temp2 = Pass_eval_bits.Run_get_value_6(arg0, arg1, arg2, arg3, arg4, arg5);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = arg9;
-            object temp5 = new object[] { arg6, tuple3[0], arg7 };
-            object temp6 = Apply(temp4, new object[] { "match", temp5 });
-            if (!(temp6 is object[] { Length: 2 } tuple7 && tuple7[0] is "match"))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_eval_bits.Run_add_bin_binding_4(arg9, arg6, tuple7[1], arg8);
-            _ = temp8;
-            return new object[] { tuple7[1], temp8, tuple3[1] };
+        object temp2 = Pass_eval_bits.Run_get_value_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        );
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = arg9;
+        object temp5 = new object[] { arg6, tuple3[0], arg7 };
+        object temp6 = Apply(temp4, new object[] { "match", temp5 });
+        if (!(temp6 is object[] { Length: 2 } tuple7 && tuple7[0] is "match"))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_eval_bits.Run_add_bin_binding_4(
+            arg9,
+            arg6,
+            tuple7[1],
+            arg8
+        );
+        _ = temp8;
+
+        return new object[] { tuple7[1], temp8, tuple3[1] };
     }
 
     // eval_bits:coerce_to_float/2
@@ -941,13 +1637,20 @@ internal static partial class Pass_eval_bits
                 }
                 throw;
             }
+
             return tried3;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // eval_bits:add_bin_binding/4
-    internal static object Run_add_bin_binding_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_add_bin_binding_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is object[] { Length: 3 } tuple2 && tuple2[0] is "var" && tuple2[2] is "_")
         {
@@ -965,92 +1668,241 @@ internal static partial class Pass_eval_bits
             _ = temp6;
             object temp8 = arg0;
             object temp9 = new object[] { tuple3[2], tuple7[1], arg3 };
+
             return Apply(temp8, new object[] { "add_binding", temp9 });
         }
-            return arg3;
+
+        return arg3;
     }
 
     // eval_bits:get_value/6
-    internal static object Run_get_value_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_get_value_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is "integer")
         {
             object temp2 = Binary("*", arg2, arg3);
-            return Pass_eval_bits.Run_get_integer_4(arg0, temp2, arg4, arg5);
+
+            return Pass_eval_bits.Run_get_integer_4(
+                arg0,
+                temp2,
+                arg4,
+                arg5
+            );
         }
         if (arg1 is "float")
         {
             object temp3 = Binary("*", arg2, arg3);
+
             return Pass_eval_bits.Run_get_float_3(arg0, temp3, arg5);
         }
         if (arg1 is "utf8" && arg2 is "undefined")
         {
             object temp4 = arg0;
-            if (!(temp4 is BitString bits5 && StartBits(out var offset6) && ReadBits(bits5, ref offset6, "utf8", null, 1, "big", false, out var field7) && ReadBits(bits5, ref offset6, "binary", null, 1, "big", false, out var field8) && offset6 == bits5.BitLength))
+            if (!(temp4 is BitString bits5 && StartBits(out var offset6) && ReadBits(
+                bits5,
+                ref offset6,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field7
+            ) && ReadBits(
+                bits5,
+                ref offset6,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field8
+            ) && offset6 == bits5.BitLength))
             {
                 throw Failure("badmatch", temp4);
             }
             _ = temp4;
+
             return new object[] { field7, field8 };
         }
         if (arg1 is "utf16" && arg2 is "undefined" && arg5 is "big")
         {
             object temp9 = arg0;
-            if (!(temp9 is BitString bits10 && StartBits(out var offset11) && ReadBits(bits10, ref offset11, "utf16", null, 1, "big", false, out var field12) && ReadBits(bits10, ref offset11, "binary", null, 1, "big", false, out var field13) && offset11 == bits10.BitLength))
+            if (!(temp9 is BitString bits10 && StartBits(out var offset11) && ReadBits(
+                bits10,
+                ref offset11,
+                "utf16",
+                null,
+                1,
+                "big",
+                false,
+                out var field12
+            ) && ReadBits(
+                bits10,
+                ref offset11,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field13
+            ) && offset11 == bits10.BitLength))
             {
                 throw Failure("badmatch", temp9);
             }
             _ = temp9;
+
             return new object[] { field12, field13 };
         }
         if (arg1 is "utf16" && arg2 is "undefined" && arg5 is "little")
         {
             object temp14 = arg0;
-            if (!(temp14 is BitString bits15 && StartBits(out var offset16) && ReadBits(bits15, ref offset16, "utf16", null, 1, "little", false, out var field17) && ReadBits(bits15, ref offset16, "binary", null, 1, "big", false, out var field18) && offset16 == bits15.BitLength))
+            if (!(temp14 is BitString bits15 && StartBits(out var offset16) && ReadBits(
+                bits15,
+                ref offset16,
+                "utf16",
+                null,
+                1,
+                "little",
+                false,
+                out var field17
+            ) && ReadBits(
+                bits15,
+                ref offset16,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field18
+            ) && offset16 == bits15.BitLength))
             {
                 throw Failure("badmatch", temp14);
             }
             _ = temp14;
+
             return new object[] { field17, field18 };
         }
         if (arg1 is "utf16" && arg2 is "undefined" && arg5 is "native")
         {
             object temp19 = arg0;
-            if (!(temp19 is BitString bits20 && StartBits(out var offset21) && ReadBits(bits20, ref offset21, "utf16", null, 1, "native", false, out var field22) && ReadBits(bits20, ref offset21, "binary", null, 1, "big", false, out var field23) && offset21 == bits20.BitLength))
+            if (!(temp19 is BitString bits20 && StartBits(out var offset21) && ReadBits(
+                bits20,
+                ref offset21,
+                "utf16",
+                null,
+                1,
+                "native",
+                false,
+                out var field22
+            ) && ReadBits(
+                bits20,
+                ref offset21,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field23
+            ) && offset21 == bits20.BitLength))
             {
                 throw Failure("badmatch", temp19);
             }
             _ = temp19;
+
             return new object[] { field22, field23 };
         }
         if (arg1 is "utf32" && arg2 is "undefined" && arg5 is "big")
         {
             object temp24 = arg0;
-            if (!(temp24 is BitString bits25 && StartBits(out var offset26) && ReadBits(bits25, ref offset26, "utf32", null, 1, "big", false, out var field27) && ReadBits(bits25, ref offset26, "binary", null, 1, "big", false, out var field28) && offset26 == bits25.BitLength))
+            if (!(temp24 is BitString bits25 && StartBits(out var offset26) && ReadBits(
+                bits25,
+                ref offset26,
+                "utf32",
+                null,
+                1,
+                "big",
+                false,
+                out var field27
+            ) && ReadBits(
+                bits25,
+                ref offset26,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field28
+            ) && offset26 == bits25.BitLength))
             {
                 throw Failure("badmatch", temp24);
             }
             _ = temp24;
+
             return new object[] { field27, field28 };
         }
         if (arg1 is "utf32" && arg2 is "undefined" && arg5 is "little")
         {
             object temp29 = arg0;
-            if (!(temp29 is BitString bits30 && StartBits(out var offset31) && ReadBits(bits30, ref offset31, "utf32", null, 1, "little", false, out var field32) && ReadBits(bits30, ref offset31, "binary", null, 1, "big", false, out var field33) && offset31 == bits30.BitLength))
+            if (!(temp29 is BitString bits30 && StartBits(out var offset31) && ReadBits(
+                bits30,
+                ref offset31,
+                "utf32",
+                null,
+                1,
+                "little",
+                false,
+                out var field32
+            ) && ReadBits(
+                bits30,
+                ref offset31,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field33
+            ) && offset31 == bits30.BitLength))
             {
                 throw Failure("badmatch", temp29);
             }
             _ = temp29;
+
             return new object[] { field32, field33 };
         }
         if (arg1 is "utf32" && arg2 is "undefined" && arg5 is "native")
         {
             object temp34 = arg0;
-            if (!(temp34 is BitString bits35 && StartBits(out var offset36) && ReadBits(bits35, ref offset36, "utf32", null, 1, "native", false, out var field37) && ReadBits(bits35, ref offset36, "binary", null, 1, "big", false, out var field38) && offset36 == bits35.BitLength))
+            if (!(temp34 is BitString bits35 && StartBits(out var offset36) && ReadBits(
+                bits35,
+                ref offset36,
+                "utf32",
+                null,
+                1,
+                "native",
+                false,
+                out var field37
+            ) && ReadBits(
+                bits35,
+                ref offset36,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field38
+            ) && offset36 == bits35.BitLength))
             {
                 throw Failure("badmatch", temp34);
             }
             _ = temp34;
+
             return new object[] { field37, field38 };
         }
         if (arg1 is "binary" && arg2 is "all")
@@ -1063,6 +1915,7 @@ internal static partial class Pass_eval_bits
             }
             _ = temp40;
             object temp41 = new BitString(Convert.FromBase64String(""), 0);
+
             return new object[] { arg0, temp41 };
         }
         if (arg1 is "binary")
@@ -1070,77 +1923,215 @@ internal static partial class Pass_eval_bits
             object temp42 = Binary("*", arg2, arg3);
             _ = temp42;
             object temp43 = arg0;
-            if (!(temp43 is BitString bits44 && StartBits(out var offset45) && ReadBits(bits44, ref offset45, "binary", temp42, 1, "big", false, out var field46) && ReadBits(bits44, ref offset45, "binary", null, 1, "big", false, out var field47) && offset45 == bits44.BitLength))
+            if (!(temp43 is BitString bits44 && StartBits(out var offset45) && ReadBits(
+                bits44,
+                ref offset45,
+                "binary",
+                temp42,
+                1,
+                "big",
+                false,
+                out var field46
+            ) && ReadBits(
+                bits44,
+                ref offset45,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field47
+            ) && offset45 == bits44.BitLength))
             {
                 throw Failure("badmatch", temp43);
             }
             _ = temp43;
+
             return new object[] { field46, field47 };
         }
         throw NoClause("eval_bits", "get_value", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // eval_bits:get_integer/4
-    internal static object Run_get_integer_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_get_integer_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg2 is "signed" && arg3 is "little")
         {
             object temp2 = arg0;
-            if (!(temp2 is BitString bits3 && StartBits(out var offset4) && ReadBits(bits3, ref offset4, "integer", arg1, 1, "little", true, out var field5) && ReadBits(bits3, ref offset4, "binary", null, 1, "big", false, out var field6) && offset4 == bits3.BitLength))
+            if (!(temp2 is BitString bits3 && StartBits(out var offset4) && ReadBits(
+                bits3,
+                ref offset4,
+                "integer",
+                arg1,
+                1,
+                "little",
+                true,
+                out var field5
+            ) && ReadBits(
+                bits3,
+                ref offset4,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field6
+            ) && offset4 == bits3.BitLength))
             {
                 throw Failure("badmatch", temp2);
             }
             _ = temp2;
+
             return new object[] { field5, field6 };
         }
         if (arg2 is "unsigned" && arg3 is "little")
         {
             object temp7 = arg0;
-            if (!(temp7 is BitString bits8 && StartBits(out var offset9) && ReadBits(bits8, ref offset9, "integer", arg1, 1, "little", false, out var field10) && ReadBits(bits8, ref offset9, "binary", null, 1, "big", false, out var field11) && offset9 == bits8.BitLength))
+            if (!(temp7 is BitString bits8 && StartBits(out var offset9) && ReadBits(
+                bits8,
+                ref offset9,
+                "integer",
+                arg1,
+                1,
+                "little",
+                false,
+                out var field10
+            ) && ReadBits(
+                bits8,
+                ref offset9,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field11
+            ) && offset9 == bits8.BitLength))
             {
                 throw Failure("badmatch", temp7);
             }
             _ = temp7;
+
             return new object[] { field10, field11 };
         }
         if (arg2 is "signed" && arg3 is "native")
         {
             object temp12 = arg0;
-            if (!(temp12 is BitString bits13 && StartBits(out var offset14) && ReadBits(bits13, ref offset14, "integer", arg1, 1, "native", true, out var field15) && ReadBits(bits13, ref offset14, "binary", null, 1, "big", false, out var field16) && offset14 == bits13.BitLength))
+            if (!(temp12 is BitString bits13 && StartBits(out var offset14) && ReadBits(
+                bits13,
+                ref offset14,
+                "integer",
+                arg1,
+                1,
+                "native",
+                true,
+                out var field15
+            ) && ReadBits(
+                bits13,
+                ref offset14,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field16
+            ) && offset14 == bits13.BitLength))
             {
                 throw Failure("badmatch", temp12);
             }
             _ = temp12;
+
             return new object[] { field15, field16 };
         }
         if (arg2 is "unsigned" && arg3 is "native")
         {
             object temp17 = arg0;
-            if (!(temp17 is BitString bits18 && StartBits(out var offset19) && ReadBits(bits18, ref offset19, "integer", arg1, 1, "native", false, out var field20) && ReadBits(bits18, ref offset19, "binary", null, 1, "big", false, out var field21) && offset19 == bits18.BitLength))
+            if (!(temp17 is BitString bits18 && StartBits(out var offset19) && ReadBits(
+                bits18,
+                ref offset19,
+                "integer",
+                arg1,
+                1,
+                "native",
+                false,
+                out var field20
+            ) && ReadBits(
+                bits18,
+                ref offset19,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field21
+            ) && offset19 == bits18.BitLength))
             {
                 throw Failure("badmatch", temp17);
             }
             _ = temp17;
+
             return new object[] { field20, field21 };
         }
         if (arg2 is "signed" && arg3 is "big")
         {
             object temp22 = arg0;
-            if (!(temp22 is BitString bits23 && StartBits(out var offset24) && ReadBits(bits23, ref offset24, "integer", arg1, 1, "big", true, out var field25) && ReadBits(bits23, ref offset24, "binary", null, 1, "big", false, out var field26) && offset24 == bits23.BitLength))
+            if (!(temp22 is BitString bits23 && StartBits(out var offset24) && ReadBits(
+                bits23,
+                ref offset24,
+                "integer",
+                arg1,
+                1,
+                "big",
+                true,
+                out var field25
+            ) && ReadBits(
+                bits23,
+                ref offset24,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field26
+            ) && offset24 == bits23.BitLength))
             {
                 throw Failure("badmatch", temp22);
             }
             _ = temp22;
+
             return new object[] { field25, field26 };
         }
         if (arg2 is "unsigned" && arg3 is "big")
         {
             object temp27 = arg0;
-            if (!(temp27 is BitString bits28 && StartBits(out var offset29) && ReadBits(bits28, ref offset29, "integer", arg1, 1, "big", false, out var field30) && ReadBits(bits28, ref offset29, "binary", null, 1, "big", false, out var field31) && offset29 == bits28.BitLength))
+            if (!(temp27 is BitString bits28 && StartBits(out var offset29) && ReadBits(
+                bits28,
+                ref offset29,
+                "integer",
+                arg1,
+                1,
+                "big",
+                false,
+                out var field30
+            ) && ReadBits(
+                bits28,
+                ref offset29,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field31
+            ) && offset29 == bits28.BitLength))
             {
                 throw Failure("badmatch", temp27);
             }
             _ = temp27;
+
             return new object[] { field30, field31 };
         }
         throw NoClause("eval_bits", "get_integer", new object[] { arg0, arg1, arg2, arg3 });
@@ -1152,38 +2143,100 @@ internal static partial class Pass_eval_bits
         if (arg2 is "little")
         {
             object temp2 = arg0;
-            if (!(temp2 is BitString bits3 && StartBits(out var offset4) && ReadBits(bits3, ref offset4, "float", arg1, 1, "little", false, out var field5) && ReadBits(bits3, ref offset4, "binary", null, 1, "big", false, out var field6) && offset4 == bits3.BitLength))
+            if (!(temp2 is BitString bits3 && StartBits(out var offset4) && ReadBits(
+                bits3,
+                ref offset4,
+                "float",
+                arg1,
+                1,
+                "little",
+                false,
+                out var field5
+            ) && ReadBits(
+                bits3,
+                ref offset4,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field6
+            ) && offset4 == bits3.BitLength))
             {
                 throw Failure("badmatch", temp2);
             }
             _ = temp2;
+
             return new object[] { field5, field6 };
         }
         if (arg2 is "native")
         {
             object temp7 = arg0;
-            if (!(temp7 is BitString bits8 && StartBits(out var offset9) && ReadBits(bits8, ref offset9, "float", arg1, 1, "native", false, out var field10) && ReadBits(bits8, ref offset9, "binary", null, 1, "big", false, out var field11) && offset9 == bits8.BitLength))
+            if (!(temp7 is BitString bits8 && StartBits(out var offset9) && ReadBits(
+                bits8,
+                ref offset9,
+                "float",
+                arg1,
+                1,
+                "native",
+                false,
+                out var field10
+            ) && ReadBits(
+                bits8,
+                ref offset9,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field11
+            ) && offset9 == bits8.BitLength))
             {
                 throw Failure("badmatch", temp7);
             }
             _ = temp7;
+
             return new object[] { field10, field11 };
         }
         if (arg2 is "big")
         {
             object temp12 = arg0;
-            if (!(temp12 is BitString bits13 && StartBits(out var offset14) && ReadBits(bits13, ref offset14, "float", arg1, 1, "big", false, out var field15) && ReadBits(bits13, ref offset14, "binary", null, 1, "big", false, out var field16) && offset14 == bits13.BitLength))
+            if (!(temp12 is BitString bits13 && StartBits(out var offset14) && ReadBits(
+                bits13,
+                ref offset14,
+                "float",
+                arg1,
+                1,
+                "big",
+                false,
+                out var field15
+            ) && ReadBits(
+                bits13,
+                ref offset14,
+                "binary",
+                null,
+                1,
+                "big",
+                false,
+                out var field16
+            ) && offset14 == bits13.BitLength))
             {
                 throw Failure("badmatch", temp12);
             }
             _ = temp12;
+
             return new object[] { field15, field16 };
         }
         throw NoClause("eval_bits", "get_float", new object[] { arg0, arg1, arg2 });
     }
 
     // eval_bits:make_bit_type/4
-    internal static object Run_make_bit_type_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_make_bit_type_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is "default")
         {
@@ -1192,51 +2245,57 @@ internal static partial class Pass_eval_bits
             {
                 object temp5 = new object[] { "atom", arg0, "all" };
                 object temp6 = Pass_erl_bits.Run_as_list_1(tuple4[2]);
+
                 return new object[] { temp5, temp6 };
             }
             if (temp2 is object[] { Length: 3 } tuple7 && tuple7[0] is "ok" && tuple7[1] is "undefined")
             {
                 object temp8 = new object[] { "atom", arg0, "undefined" };
                 object temp9 = Pass_erl_bits.Run_as_list_1(tuple7[2]);
+
                 return new object[] { temp8, temp9 };
             }
             if (temp2 is object[] { Length: 3 } tuple10 && tuple10[0] is "ok")
             {
                 object temp11 = new object[] { "integer", arg0, tuple10[1] };
                 object temp12 = Pass_erl_bits.Run_as_list_1(tuple10[2]);
+
                 return new object[] { temp11, temp12 };
             }
             if (temp2 is object[] { Length: 2 } tuple13 && tuple13[0] is "error")
             {
                 object temp14 = arg3;
-                object temp15 = Builtin("erlang", "self", new object[] {  });
+                object temp15 = Builtin("erlang", "self", new object[] { });
                 object temp16 = Builtin("erlang", "process_info", new object[] { temp15, "current_stacktrace" });
                 object temp17 = Builtin("erlang", "element", new object[] { 2L, temp16 });
+
                 return Apply(temp14, new object[] { arg0, tuple13[1], temp17 });
             }
             throw Failure("case_clause", temp2);
         }
-            object temp18 = Pass_erl_bits.Run_set_bit_type_2(arg1, arg2);
-            if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "ok" && Same(tuple20[1], arg1))
-            {
-                object temp21 = Pass_erl_bits.Run_as_list_1(tuple20[2]);
-                return new object[] { arg1, temp21 };
-            }
-            if (temp18 is object[] { Length: 2 } tuple22 && tuple22[0] is "error")
-            {
-                object temp23 = arg3;
-                object temp24 = Builtin("erlang", "self", new object[] {  });
-                object temp25 = Builtin("erlang", "process_info", new object[] { temp24, "current_stacktrace" });
-                object temp26 = Builtin("erlang", "element", new object[] { 2L, temp25 });
-                return Apply(temp23, new object[] { arg0, tuple22[1], temp26 });
-            }
-            throw Failure("case_clause", temp18);
+        object temp18 = Pass_erl_bits.Run_set_bit_type_2(arg1, arg2);
+        if (temp18 is object[] { Length: 3 } tuple20 && tuple20[0] is "ok" && Same(tuple20[1], arg1))
+        {
+            object temp21 = Pass_erl_bits.Run_as_list_1(tuple20[2]);
+
+            return new object[] { arg1, temp21 };
+        }
+        if (temp18 is object[] { Length: 2 } tuple22 && tuple22[0] is "error")
+        {
+            object temp23 = arg3;
+            object temp24 = Builtin("erlang", "self", new object[] { });
+            object temp25 = Builtin("erlang", "process_info", new object[] { temp24, "current_stacktrace" });
+            object temp26 = Builtin("erlang", "element", new object[] { 2L, temp25 });
+
+            return Apply(temp23, new object[] { arg0, tuple22[1], temp26 });
+        }
+        throw Failure("case_clause", temp18);
     }
 
     // eval_bits:default_error/3
     internal static object Run_default_error_3(object arg0, object arg1, object arg2)
     {
-            return Builtin("erlang", "raise", new object[] { "error", arg1, arg2 });
+        return Builtin("erlang", "raise", new object[] { "error", arg1, arg2 });
     }
 
 }

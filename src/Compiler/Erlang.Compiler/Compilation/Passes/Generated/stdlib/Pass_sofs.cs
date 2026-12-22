@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_sofs
 {
     // sofs:from_external/2
@@ -34,14 +35,16 @@ internal static partial class Pass_sofs
         {
             return new object[] { "Set", arg0, cons2.Head };
         }
-            return new object[] { "OrdSet", arg0, arg1 };
+
+        return new object[] { "OrdSet", arg0, arg1 };
     }
 
     // sofs:empty_set/0
     internal static object Run_empty_set_0()
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return new object[] { "Set", temp2, "_" };
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return new object[] { "Set", temp2, "_" };
     }
 
     // sofs:is_type/1
@@ -55,6 +58,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("=/=", arg0, "_");
@@ -70,13 +74,16 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
             return Binary("\u003E", temp4, 0L);
         }))
         {
             object temp5 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
             return Pass_sofs.Run_is_types_2(temp5, arg0);
         }
-            return "false";
+
+        return "false";
     }
 
     // sofs:set/2
@@ -85,6 +92,7 @@ internal static partial class Pass_sofs
         if (arg1 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("=/=", cons2.Head, "_");
@@ -105,7 +113,8 @@ internal static partial class Pass_sofs
                 }
                 throw;
             }
-                return new object[] { "Set", tried4, cons2.Head };
+
+            return new object[] { "Set", tried4, cons2.Head };
         }
         if (arg1 is Link cons10 && ReferenceEquals(cons10.Tail, Empty))
         {
@@ -123,9 +132,11 @@ internal static partial class Pass_sofs
                 }
                 throw;
             }
+
             return tried11;
         }
-            return Builtin("erlang", "error", new object[] { "badarg" });
+
+        return Builtin("erlang", "error", new object[] { "badarg" });
     }
 
     // sofs:relation/1
@@ -133,8 +144,9 @@ internal static partial class Pass_sofs
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
             object temp3 = new object[] { "atom", "atom" };
+
             return new object[] { "Set", temp2, temp3 };
         }
         if (arg0 is Link cons4 && Guard(() =>
@@ -157,85 +169,90 @@ internal static partial class Pass_sofs
                 }
                 throw;
             }
+
             return tried5;
         }
-            return Builtin("erlang", "error", new object[] { "badarg" });
+
+        return Builtin("erlang", "error", new object[] { "badarg" });
     }
 
     // sofs:relation/2
     internal static object Run_relation_2(object arg0, object arg1)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sofs.Run_rel_2(arg0, arg1);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6)
             {
-                tried2 = Pass_sofs.Run_rel_2(arg0, arg1);
+                return Builtin("erlang", "error", new object[] { "badarg" });
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6)
-                {
-                    return Builtin("erlang", "error", new object[] { "badarg" });
-                }
-                throw;
-            }
-            return tried2;
+            throw;
+        }
+
+        return tried2;
     }
 
     // sofs:family/1
     internal static object Run_family_1(object arg0)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            object temp3 = new Link("atom", Empty);
+            object temp4 = new object[] { "atom", temp3 };
+            tried2 = Pass_sofs.Run_fam2_2(arg0, temp4);
+        }
+        catch (Fault exc5)
+        {
+            object temp6 = exc5.Triple;
+            if (temp6 is object[] { Length: 3 } tuple8)
             {
-                object temp3 = new Link("atom", Empty);
-                object temp4 = new object[] { "atom", temp3 };
-                tried2 = Pass_sofs.Run_fam2_2(arg0, temp4);
+                return Builtin("erlang", "error", new object[] { "badarg" });
             }
-            catch (Fault exc5)
-            {
-                object temp6 = exc5.Triple;
-                if (temp6 is object[] { Length: 3 } tuple8)
-                {
-                    return Builtin("erlang", "error", new object[] { "badarg" });
-                }
-                throw;
-            }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { tried2 });
-            }))
-            {
-                return Builtin("erlang", "error", new object[] { tried2 });
-            }
-                return tried2;
+            throw;
+        }
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { tried2 });
+        }))
+        {
+            return Builtin("erlang", "error", new object[] { tried2 });
+        }
+
+        return tried2;
     }
 
     // sofs:family/2
     internal static object Run_family_2(object arg0, object arg1)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sofs.Run_fam_2(arg0, arg1);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6)
             {
-                tried2 = Pass_sofs.Run_fam_2(arg0, arg1);
+                return Builtin("erlang", "error", new object[] { "badarg" });
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6)
-                {
-                    return Builtin("erlang", "error", new object[] { "badarg" });
-                }
-                throw;
-            }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { tried2 });
-            }))
-            {
-                return Builtin("erlang", "error", new object[] { tried2 });
-            }
-                return tried2;
+            throw;
+        }
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { tried2 });
+        }))
+        {
+            return Builtin("erlang", "error", new object[] { tried2 });
+        }
+
+        return tried2;
     }
 
     // sofs:to_external/1
@@ -267,19 +284,23 @@ internal static partial class Pass_sofs
         }))
         {
             object temp2 = Record(arg0, "Set", 3)[1];
+
             return Builtin("erlang", "length", new object[] { temp2 });
         }
         if (Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_record", new object[] { arg0, "OrdSet", 3L });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 object temp4 = Record(arg0, "OrdSet", 3)[2];
+
                 return Builtin("erlang", "is_tuple", new object[] { temp4 });
             }) : "false");
         }))
         {
             object temp5 = Record(arg0, "OrdSet", 3)[1];
+
             return Builtin("erlang", "tuple_size", new object[] { temp5 });
         }
         if (Guard(() =>
@@ -298,6 +319,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_record", new object[] { arg0, "Set", 3L });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_record", new object[] { arg1, "Set", 3L });
@@ -311,10 +333,11 @@ internal static partial class Pass_sofs
             {
                 return Builtin("erlang", "error", new object[] { "type_mismatch" });
             }
-                object temp7 = Record(arg0, "Set", 3)[1];
-                object temp8 = Record(arg1, "Set", 3)[1];
-                object temp9 = Builtin("lists", "umerge", new object[] { temp7, temp8 });
-                return new object[] { "Set", temp9, temp5 };
+            object temp7 = Record(arg0, "Set", 3)[1];
+            object temp8 = Record(arg1, "Set", 3)[1];
+            object temp9 = Builtin("lists", "umerge", new object[] { temp7, temp8 });
+
+            return new object[] { "Set", temp9, temp5 };
         }
         throw NoClause("sofs", "union", new object[] { arg0, arg1 });
     }
@@ -322,7 +345,7 @@ internal static partial class Pass_sofs
     // sofs:rel2fam/1
     internal static object Run_rel2fam_1(object arg0)
     {
-            return Pass_sofs.Run_relation_to_family_1(arg0);
+        return Pass_sofs.Run_relation_to_family_1(arg0);
     }
 
     // sofs:relation_to_family/1
@@ -340,13 +363,15 @@ internal static partial class Pass_sofs
                 object temp6 = Pass_sofs.Run_rel2family_1(temp5);
                 object temp7 = new Link(tuple4[1], Empty);
                 object temp8 = new object[] { tuple4[0], temp7 };
+
                 return new object[] { "Set", temp6, temp8 };
             }
             if (temp2 is "_")
             {
                 return arg0;
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "relation_to_family", new object[] { arg0 });
     }
@@ -357,6 +382,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_record", new object[] { arg0, "Set", 3L });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_record", new object[] { arg1, "Set", 3L });
@@ -424,6 +450,7 @@ internal static partial class Pass_sofs
                 object temp16 = Record(arg1, "Set", 3)[1];
                 object temp17 = Pass_sofs.Run_relprod_2(temp15, temp16);
                 object temp18 = new object[] { tuple7[1], tuple12[1] };
+
                 return new object[] { "Set", temp17, temp18 };
             }
             if (temp13 is "false")
@@ -447,16 +474,18 @@ internal static partial class Pass_sofs
             if (temp2 is object[] { Length: 2 } tuple4)
             {
                 object temp5 = Record(arg0, "Set", 3)[1];
-                object temp6 = ListOn(Empty, new object[] {  });
+                object temp6 = ListOn(Empty, new object[] { });
                 object temp7 = Pass_sofs.Run_converse_2(temp5, temp6);
                 object temp8 = new object[] { tuple4[1], tuple4[0] };
+
                 return new object[] { "Set", temp7, temp8 };
             }
             if (temp2 is "_")
             {
                 return arg0;
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "converse", new object[] { arg0 });
     }
@@ -467,6 +496,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_record", new object[] { arg0, "Set", 3L });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_record", new object[] { arg1, "Set", 3L });
@@ -484,6 +514,7 @@ internal static partial class Pass_sofs
                     object temp10 = Record(arg0, "Set", 3)[1];
                     object temp11 = Pass_sofs.Run_restrict_2(temp9, temp10);
                     object temp12 = Builtin("lists", "usort", new object[] { temp11 });
+
                     return new object[] { "Set", temp12, tuple5[1] };
                 }
                 if (temp7 is "false")
@@ -496,7 +527,8 @@ internal static partial class Pass_sofs
             {
                 return arg0;
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "image", new object[] { arg0, arg1 });
     }
@@ -504,7 +536,7 @@ internal static partial class Pass_sofs
     // sofs:drestriction/2
     internal static object Run_drestriction_2(object arg0, object arg1)
     {
-            return Pass_sofs.Run_drestriction_3(1L, arg0, arg1);
+        return Pass_sofs.Run_drestriction_3(1L, arg0, arg1);
     }
 
     // sofs:drestriction/3
@@ -517,6 +549,7 @@ internal static partial class Pass_sofs
             {
                 return Builtin("erlang", "is_record", new object[] { arg1, "Set", 3L });
             }) : "false");
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_record", new object[] { arg2, "Set", 3L });
@@ -536,49 +569,65 @@ internal static partial class Pass_sofs
             {
                 return Builtin("erlang", "error", new object[] { "badarg" });
             }
-                object temp8 = Record(arg1, "Set", 3)[1];
-                _ = temp8;
-                object temp9 = Builtin("erlang", "element", new object[] { arg0, temp4 });
-                object temp10 = Pass_sofs.Run_match_types_2(temp9, temp5);
-                object temp11 = Record(arg2, "Set", 3)[1];
-                object temp12 = new object[] { temp10, temp11 };
-                if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "true" && ReferenceEquals(tuple14[1], Empty))
-                {
-                    return arg1;
-                }
-                if (temp12 is object[] { Length: 2 } tuple15 && tuple15[0] is "true" && Guard(() =>
-                {
-                    object temp16 = ListOn(Empty, new object[] {  });
-                    return Binary("=:=", temp8, temp16);
-                }))
-                {
-                    return arg1;
-                }
-                if (temp12 is object[] { Length: 2 } tuple17 && tuple17[0] is "true" && tuple17[1] is Link cons18 && Guard(() =>
-                {
-                    return Binary("=:=", temp6, "false");
-                }))
-                {
-                    object temp19 = ListOn(Empty, new object[] {  });
-                    object temp20 = Pass_sofs.Run_diff_restrict_n_5(arg0, temp8, cons18.Head, cons18.Tail, temp19);
-                    return new object[] { "Set", temp20, temp4 };
-                }
-                if (temp12 is object[] { Length: 2 } tuple21 && tuple21[0] is "true" && tuple21[1] is Link cons22)
-                {
-                    object temp23 = Builtin("lists", "keysort", new object[] { arg0, temp8 });
-                    object temp24 = ListOn(Empty, new object[] {  });
-                    object temp25 = Pass_sofs.Run_diff_restrict_n_5(arg0, temp23, cons22.Head, cons22.Tail, temp24);
-                    return new object[] { "Set", temp25, temp4 };
-                }
-                if (temp12 is object[] { Length: 2 } tuple26 && tuple26[0] is "false")
-                {
-                    return Builtin("erlang", "error", new object[] { "type_mismatch" });
-                }
-                throw Failure("case_clause", temp12);
+            object temp8 = Record(arg1, "Set", 3)[1];
+            _ = temp8;
+            object temp9 = Builtin("erlang", "element", new object[] { arg0, temp4 });
+            object temp10 = Pass_sofs.Run_match_types_2(temp9, temp5);
+            object temp11 = Record(arg2, "Set", 3)[1];
+            object temp12 = new object[] { temp10, temp11 };
+            if (temp12 is object[] { Length: 2 } tuple14 && tuple14[0] is "true" && ReferenceEquals(tuple14[1], Empty))
+            {
+                return arg1;
+            }
+            if (temp12 is object[] { Length: 2 } tuple15 && tuple15[0] is "true" && Guard(() =>
+            {
+                object temp16 = ListOn(Empty, new object[] { });
+
+                return Binary("=:=", temp8, temp16);
+            }))
+            {
+                return arg1;
+            }
+            if (temp12 is object[] { Length: 2 } tuple17 && tuple17[0] is "true" && tuple17[1] is Link cons18 && Guard(() =>
+            {
+                return Binary("=:=", temp6, "false");
+            }))
+            {
+                object temp19 = ListOn(Empty, new object[] { });
+                object temp20 = Pass_sofs.Run_diff_restrict_n_5(
+                    arg0,
+                    temp8,
+                    cons18.Head,
+                    cons18.Tail,
+                    temp19
+                );
+
+                return new object[] { "Set", temp20, temp4 };
+            }
+            if (temp12 is object[] { Length: 2 } tuple21 && tuple21[0] is "true" && tuple21[1] is Link cons22)
+            {
+                object temp23 = Builtin("lists", "keysort", new object[] { arg0, temp8 });
+                object temp24 = ListOn(Empty, new object[] { });
+                object temp25 = Pass_sofs.Run_diff_restrict_n_5(
+                    arg0,
+                    temp23,
+                    cons22.Head,
+                    cons22.Tail,
+                    temp24
+                );
+
+                return new object[] { "Set", temp25, temp4 };
+            }
+            if (temp12 is object[] { Length: 2 } tuple26 && tuple26[0] is "false")
+            {
+                return Builtin("erlang", "error", new object[] { "type_mismatch" });
+            }
+            throw Failure("case_clause", temp12);
         }
         if (Guard(() =>
         {
             object temp27 = Builtin("erlang", "is_record", new object[] { arg1, "Set", 3L });
+
             return (Truth(temp27) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_record", new object[] { arg2, "Set", 3L });
@@ -610,11 +659,12 @@ internal static partial class Pass_sofs
                     {
                         object temp39 = Record(arg2, "Set", 3)[1];
                         _ = temp39;
-                        object temp40 = ListOn(Empty, new object[] {  });
+                        object temp40 = ListOn(Empty, new object[] { });
                         object temp41 = Pass_sofs.Run_converse_2(tuple36[0], temp40);
                         object temp42 = Pass_sofs.Run_diff_restrict_2(temp39, temp41);
                         object temp43 = Builtin("lists", "sort", new object[] { temp42 });
                         _ = temp43;
+
                         return new object[] { "Set", temp43, temp28 };
                     }
                     if (temp37 is "false")
@@ -623,7 +673,8 @@ internal static partial class Pass_sofs
                     }
                     throw Failure("case_clause", temp37);
                 }
-                    return Builtin("erlang", "error", new object[] { temp34 });
+
+                return Builtin("erlang", "error", new object[] { temp34 });
             }
             if (Guard(() =>
             {
@@ -639,39 +690,40 @@ internal static partial class Pass_sofs
             {
                 return Builtin("erlang", "error", new object[] { "badarg" });
             }
-                object temp44 = temp31;
-                object temp45 = Apply(temp44, new object[] { temp28 });
-                _ = temp45;
-                object tried46;
-                try
+            object temp44 = temp31;
+            object temp45 = Apply(temp44, new object[] { temp28 });
+            _ = temp45;
+            object tried46;
+            try
+            {
+                tried46 = Pass_sofs.Run_check_fun_3(temp28, temp31, temp45);
+            }
+            catch (Fault exc47)
+            {
+                object temp48 = exc47.Triple;
+                if (temp48 is object[] { Length: 3 } tuple50)
                 {
-                    tried46 = Pass_sofs.Run_check_fun_3(temp28, temp31, temp45);
+                    return Builtin("erlang", "error", new object[] { "badarg" });
                 }
-                catch (Fault exc47)
-                {
-                    object temp48 = exc47.Triple;
-                    if (temp48 is object[] { Length: 3 } tuple50)
-                    {
-                        return Builtin("erlang", "error", new object[] { "badarg" });
-                    }
-                    throw;
-                }
-                    object temp52 = Pass_sofs.Run_match_types_2(temp45, temp29);
-                    if (temp52 is "true")
-                    {
-                        object temp54 = Pass_sofs.Run_inverse_substitution_3(temp30, temp31, tried46);
-                        _ = temp54;
-                        object temp55 = Record(arg2, "Set", 3)[1];
-                        _ = temp55;
-                        object temp56 = Pass_sofs.Run_diff_restrict_2(temp55, temp54);
-                        object temp57 = Pass_sofs.Run_sort_2(tried46, temp56);
-                        return new object[] { "Set", temp57, temp28 };
-                    }
-                    if (temp52 is "false")
-                    {
-                        return Builtin("erlang", "error", new object[] { "type_mismatch" });
-                    }
-                    throw Failure("case_clause", temp52);
+                throw;
+            }
+            object temp52 = Pass_sofs.Run_match_types_2(temp45, temp29);
+            if (temp52 is "true")
+            {
+                object temp54 = Pass_sofs.Run_inverse_substitution_3(temp30, temp31, tried46);
+                _ = temp54;
+                object temp55 = Record(arg2, "Set", 3)[1];
+                _ = temp55;
+                object temp56 = Pass_sofs.Run_diff_restrict_2(temp55, temp54);
+                object temp57 = Pass_sofs.Run_sort_2(tried46, temp56);
+
+                return new object[] { "Set", temp57, temp28 };
+            }
+            if (temp52 is "false")
+            {
+                return Builtin("erlang", "error", new object[] { "type_mismatch" });
+            }
+            throw Failure("case_clause", temp52);
         }
         throw NoClause("sofs", "drestriction", new object[] { arg0, arg1, arg2 });
     }
@@ -688,16 +740,18 @@ internal static partial class Pass_sofs
             if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
             {
                 object temp6 = Record(arg0, "Set", 3)[1];
-                object temp7 = ListOn(Empty, new object[] {  });
+                object temp7 = ListOn(Empty, new object[] { });
                 object temp8 = Pass_sofs.Run_family2rel_2(temp6, temp7);
                 object temp9 = new object[] { tuple4[0], cons5.Head };
+
                 return new object[] { "Set", temp8, temp9 };
             }
             if (temp2 is "_")
             {
                 return arg0;
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "family_to_relation", new object[] { arg0 });
     }
@@ -718,13 +772,18 @@ internal static partial class Pass_sofs
                 if (temp6 is "false")
                 {
                     object temp8 = Record(arg1, "Set", 3)[1];
-                    object temp9 = ListOn(Empty, new object[] {  });
-                    result7 = Pass_sofs.Run_fam_spec_4(temp8, arg0, cons5.Head, temp9);
+                    object temp9 = ListOn(Empty, new object[] { });
+                    result7 = Pass_sofs.Run_fam_spec_4(
+                        temp8,
+                        arg0,
+                        cons5.Head,
+                        temp9
+                    );
                 }
                 else
                 {
                     object temp10 = Record(arg1, "Set", 3)[1];
-                    object temp11 = ListOn(Empty, new object[] {  });
+                    object temp11 = ListOn(Empty, new object[] { });
                     result7 = Pass_sofs.Run_fam_specification_3(temp10, temp6, temp11);
                 }
                 object temp12 = result7;
@@ -737,13 +796,15 @@ internal static partial class Pass_sofs
                 {
                     return new object[] { "Set", temp13, temp2 };
                 }
-                    return Builtin("erlang", "error", new object[] { temp13 });
+
+                return Builtin("erlang", "error", new object[] { temp13 });
             }
             if (temp2 is "_")
             {
                 return arg1;
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "family_specification", new object[] { arg0, arg1 });
     }
@@ -760,13 +821,15 @@ internal static partial class Pass_sofs
             if (temp2 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
             {
                 object temp6 = Pass_digraph.Run_new_0();
+
                 return Pass_sofs.Run_fam2digraph_2(arg0, temp6);
             }
             if (temp2 is "_")
             {
                 return Pass_digraph.Run_new_0();
             }
-                return Builtin("erlang", "error", new object[] { "badarg" });
+
+            return Builtin("erlang", "error", new object[] { "badarg" });
         }
         throw NoClause("sofs", "family_to_digraph", new object[] { arg0 });
     }
@@ -778,10 +841,10 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg0, 0L))
-        {
-            return "true";
-        }
+            if (Same(arg0, 0L))
+            {
+                return "true";
+            }
             object temp2 = Builtin("erlang", "element", new object[] { arg0, arg1 });
             object temp3 = Pass_sofs.Run_is_type_1(temp2);
             if (temp3 is "true")
@@ -811,7 +874,8 @@ internal static partial class Pass_sofs
         {
             return "true";
         }
-            return Transfer(() => Pass_sofs.Step_Run_is_type_1(arg0));
+
+        return Transfer(() => Pass_sofs.Step_Run_is_type_1(arg0));
     }
 
     // sofs:rel/2
@@ -827,17 +891,20 @@ internal static partial class Pass_sofs
             if (temp4 is "true")
             {
                 object temp6 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+
                 return Pass_sofs.Run_rel_3(arg0, temp6, cons2.Head);
             }
             if (temp4 is "false")
             {
-                object temp7 = ListOn(Empty, new object[] {  });
+                object temp7 = ListOn(Empty, new object[] { });
+
                 return Pass_sofs.Run_rel_type_3(arg0, temp7, cons2.Head);
             }
             throw Failure("case_clause", temp4);
         }
-            object temp8 = Builtin("erlang", "make_tuple", new object[] { arg1, "atom" });
-            return Pass_sofs.Run_rel_3(arg0, arg1, temp8);
+        object temp8 = Builtin("erlang", "make_tuple", new object[] { arg1, "atom" });
+
+        return Pass_sofs.Run_rel_3(arg0, arg1, temp8);
     }
 
     // sofs:atoms_only/2
@@ -847,29 +914,32 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Guard(() =>
-        {
-            object temp2 = Builtin("erlang", "element", new object[] { arg1, arg0 });
-            return Builtin("erlang", "is_atom", new object[] { temp2 });
-        }))
-        {
-            object temp3 = Binary("\u002B", arg1, 1L);
-            next0 = arg0;
-            next1 = temp3;
-            continue;
-        }
-        if (Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            object temp5 = Binary("\u003E", arg1, temp4);
-            return (Truth(temp5) ? Evaluate(() =>
+            if (Guard(() =>
             {
-                return Builtin("erlang", "is_tuple", new object[] { arg0 });
-            }) : "false");
-        }))
-        {
-            return "true";
-        }
+                object temp2 = Builtin("erlang", "element", new object[] { arg1, arg0 });
+
+                return Builtin("erlang", "is_atom", new object[] { temp2 });
+            }))
+            {
+                object temp3 = Binary("\u002B", arg1, 1L);
+                next0 = arg0;
+                next1 = temp3;
+                continue;
+            }
+            if (Guard(() =>
+            {
+                object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+                object temp5 = Binary("\u003E", arg1, temp4);
+
+                return (Truth(temp5) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_tuple", new object[] { arg0 });
+                }) : "false");
+            }))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
@@ -884,13 +954,24 @@ internal static partial class Pass_sofs
         {
             object temp2 = Builtin("lists", "usort", new object[] { arg0 });
             _ = temp2;
-            return Pass_sofs.Run_rel_4(temp2, temp2, arg1, arg2);
+
+            return Pass_sofs.Run_rel_4(
+                temp2,
+                temp2,
+                arg1,
+                arg2
+            );
         }
         throw NoClause("sofs", "rel", new object[] { arg0, arg1, arg2 });
     }
 
     // sofs:rel/4
-    internal static object Run_rel_4(object next0, object next1, object next2, object next3)
+    internal static object Run_rel_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -898,23 +979,24 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            object temp3 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
-            return Binary("=:=", temp3, arg2);
-        }))
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { "Set", arg1, arg3 };
-        }
-        throw NoClause("sofs", "rel", new object[] { arg0, arg1, arg2, arg3 });
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                object temp3 = Builtin("erlang", "tuple_size", new object[] { cons2.Head });
+
+                return Binary("=:=", temp3, arg2);
+            }))
+            {
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { "Set", arg1, arg3 };
+            }
+            throw NoClause("sofs", "rel", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -926,71 +1008,83 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg2, arg2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg2, arg2);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                next2 = tuple4[0];
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            next2 = tuple4[0];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && arg2 is "_")
-        {
-            return Pass_sofs.Run_empty_set_0();
-        }
-        if (ReferenceEquals(arg0, Empty) && Guard(() =>
-        {
-            return Builtin("erlang", "is_tuple", new object[] { arg2 });
-        }))
-        {
-            object temp6 = Builtin("lists", "usort", new object[] { arg1 });
-            return new object[] { "Set", temp6, arg2 };
-        }
-        throw NoClause("sofs", "rel_type", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && arg2 is "_")
+            {
+                return Pass_sofs.Run_empty_set_0();
+            }
+            if (ReferenceEquals(arg0, Empty) && Guard(() =>
+            {
+                return Builtin("erlang", "is_tuple", new object[] { arg2 });
+            }))
+            {
+                object temp6 = Builtin("lists", "usort", new object[] { arg1 });
+
+                return new object[] { "Set", temp6, arg2 };
+            }
+            throw NoClause("sofs", "rel_type", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // sofs:fam/2
     internal static object Run_fam_2(object arg0, object arg1)
     {
-            object temp2 = Pass_sofs.Run_is_type_1(arg1);
-            object temp3 = new object[] { arg1, temp2 };
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[1] is Link cons8 && ReferenceEquals(cons8.Tail, Empty) && ReferenceEquals(cons6.Tail, Empty) && tuple5[1] is "true" && Guard(() =>
+        object temp2 = Pass_sofs.Run_is_type_1(arg1);
+        object temp3 = new object[] { arg1, temp2 };
+        if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[1] is Link cons8 && ReferenceEquals(cons8.Tail, Empty) && ReferenceEquals(cons6.Tail, Empty) && tuple5[1] is "true" && Guard(() =>
+        {
+            object temp9 = Builtin("erlang", "is_atom", new object[] { tuple7[0] });
+
+            return (Truth(temp9) ? Evaluate(() =>
             {
-                object temp9 = Builtin("erlang", "is_atom", new object[] { tuple7[0] });
-                return (Truth(temp9) ? Evaluate(() =>
+                return Builtin("erlang", "is_atom", new object[] { cons8.Head });
+            }) : "false");
+        }))
+        {
+            return Pass_sofs.Run_fam2_2(arg0, cons6.Head);
+        }
+        if (temp3 is object[] { Length: 2 } tuple10 && tuple10[0] is Link cons11 && ReferenceEquals(cons11.Tail, Empty) && tuple10[1] is "true")
+        {
+            object temp12 = ListOn(Empty, new object[] { });
+            object temp18 = new Closure(
+                1,
+                args13 =>
+            {
+                object result15;
+                if (args13[0] is object[] { Length: 2 } tuple16 && tuple16[1] is Link cons17 && ReferenceEquals(cons17.Tail, Empty))
                 {
-                    return Builtin("erlang", "is_atom", new object[] { cons8.Head });
-                }) : "false");
-            }))
-            {
-                return Pass_sofs.Run_fam2_2(arg0, cons6.Head);
-            }
-            if (temp3 is object[] { Length: 2 } tuple10 && tuple10[0] is Link cons11 && ReferenceEquals(cons11.Tail, Empty) && tuple10[1] is "true")
-            {
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp18 = new Closure(1, args13 =>
+                    result15 = "true";
+                }
+                else
                 {
-                    object result15;
-                    if (args13[0] is object[] { Length: 2 } tuple16 && tuple16[1] is Link cons17 && ReferenceEquals(cons17.Tail, Empty))
-                    {
-                        result15 = "true";
-                    }
-                    else
-                    {
-                        throw Failure("function_clause");
-                    }
-                    return result15;
-                });
-                return Pass_sofs.Run_func_type_4(arg0, temp12, cons11.Head, temp18);
+                    throw Failure("function_clause");
+                }
+
+                return result15;
             }
-            throw Failure("case_clause", temp3);
+            );
+
+            return Pass_sofs.Run_func_type_4(
+                arg0,
+                temp12,
+                cons11.Head,
+                temp18
+            );
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // sofs:fam2/2
@@ -998,16 +1092,28 @@ internal static partial class Pass_sofs
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp2 = ListOn(Empty, new object[] {  });
+            object temp2 = ListOn(Empty, new object[] { });
+
             return new object[] { "Set", temp2, arg1 };
         }
-            object temp3 = Builtin("lists", "sort", new object[] { arg0 });
-            object temp4 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_fam2_4(temp3, arg0, temp4, arg1);
+        object temp3 = Builtin("lists", "sort", new object[] { arg0 });
+        object temp4 = ListOn(Empty, new object[] { });
+
+        return Pass_sofs.Run_fam2_4(
+            temp3,
+            arg0,
+            temp4,
+            arg1
+        );
     }
 
     // sofs:fam2/4
-    internal static object Run_fam2_4(object next0, object next1, object next2, object next3)
+    internal static object Run_fam2_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1015,51 +1121,58 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("/=", tuple3[0], arg1);
-        }))
-        {
-            object temp4 = Builtin("lists", "usort", new object[] { tuple3[1] });
-            object temp5 = new object[] { tuple3[0], temp4 };
-            object temp6 = new Link(temp5, arg2);
-            next0 = cons2.Tail;
-            next1 = tuple3[0];
-            next2 = temp6;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && Guard(() =>
-        {
-            return Binary("==", tuple8[0], arg1);
-        }))
-        {
-            object temp9 = Builtin("lists", "usort", new object[] { tuple8[1] });
-            object temp10 = new object[] { temp9, arg2 };
-            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[1] is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
             {
-                return Binary("==", tuple12[0], tuple14[1]);
+                return Binary("/=", tuple3[0], arg1);
             }))
             {
-                next0 = cons7.Tail;
-                next1 = arg1;
-                next2 = arg2;
+                object temp4 = Builtin("lists", "usort", new object[] { tuple3[1] });
+                object temp5 = new object[] { tuple3[0], temp4 };
+                object temp6 = new Link(temp5, arg2);
+                next0 = cons2.Tail;
+                next1 = tuple3[0];
+                next2 = temp6;
                 next3 = arg3;
                 continue;
             }
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && Guard(() =>
+            {
+                return Binary("==", tuple8[0], arg1);
+            }))
+            {
+                object temp9 = Builtin("lists", "usort", new object[] { tuple8[1] });
+                object temp10 = new object[] { temp9, arg2 };
+                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[1] is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && Guard(() =>
+                {
+                    return Binary("==", tuple12[0], tuple14[1]);
+                }))
+                {
+                    next0 = cons7.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
+                }
+
                 return "bad_function";
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp15 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { "Set", temp15, arg3 };
-        }
-        throw NoClause("sofs", "fam2", new object[] { arg0, arg1, arg2, arg3 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp15 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { "Set", temp15, arg3 };
+            }
+            throw NoClause("sofs", "fam2", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // sofs:func_type/4
-    internal static object Run_func_type_4(object next0, object next1, object next2, object next3)
+    internal static object Run_func_type_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1067,40 +1180,41 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg2, arg2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg2, arg2);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                next2 = tuple4[0];
+                next3 = arg3;
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            next2 = tuple4[0];
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && arg2 is "_")
-        {
-            return Pass_sofs.Run_empty_set_0();
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp6 = arg3;
-            object temp7 = Apply(temp6, new object[] { arg2 });
-            if (!(temp7 is "true"))
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && arg2 is "_")
             {
-                throw Failure("badmatch", temp7);
+                return Pass_sofs.Run_empty_set_0();
             }
-            _ = temp7;
-            object temp8 = Builtin("lists", "usort", new object[] { arg1 });
-            _ = temp8;
-            object temp9 = new object[] { "Set", temp8, arg2 };
-            return Pass_sofs.Run_check_function_2(temp8, temp9);
-        }
-        throw NoClause("sofs", "func_type", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp6 = arg3;
+                object temp7 = Apply(temp6, new object[] { arg2 });
+                if (!(temp7 is "true"))
+                {
+                    throw Failure("badmatch", temp7);
+                }
+                _ = temp7;
+                object temp8 = Builtin("lists", "usort", new object[] { arg1 });
+                _ = temp8;
+                object temp9 = new object[] { "Set", temp8, arg2 };
+
+                return Pass_sofs.Run_check_function_2(temp8, temp9);
+            }
+            throw NoClause("sofs", "func_type", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -1110,6 +1224,7 @@ internal static partial class Pass_sofs
         if (arg1 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_atom", new object[] { cons2.Head });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("=/=", cons2.Head, "_");
@@ -1117,6 +1232,7 @@ internal static partial class Pass_sofs
         }))
         {
             object temp4 = Builtin("lists", "usort", new object[] { arg0 });
+
             return new object[] { "Set", temp4, cons2.Head };
         }
         if (arg1 is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
@@ -1131,13 +1247,19 @@ internal static partial class Pass_sofs
                 object temp8 = exc7.Triple;
                 if (temp8 is object[] { Length: 3 } tuple10)
                 {
-                    object temp11 = ListOn(Empty, new object[] {  });
-                    object temp12 = Pass_sofs.Run_create_4(arg0, cons5.Head, cons5.Head, temp11);
+                    object temp11 = ListOn(Empty, new object[] { });
+                    object temp12 = Pass_sofs.Run_create_4(
+                        arg0,
+                        cons5.Head,
+                        cons5.Head,
+                        temp11
+                    );
                     if (!(temp12 is object[] { Length: 2 } tuple13 && tuple13[0] is Link cons14 && ReferenceEquals(cons14.Tail, Empty)))
                     {
                         throw Failure("badmatch", temp12);
                     }
                     _ = temp12;
+
                     return new object[] { "Set", tuple13[1], cons14.Head };
                 }
                 throw;
@@ -1149,15 +1271,22 @@ internal static partial class Pass_sofs
             {
                 return Pass_sofs.Run_rel_3(arg0, tried6, cons5.Head);
             }
-                return Pass_sofs.Run_make_oset_4(arg0, tried6, arg0, cons5.Head);
+
+            return Pass_sofs.Run_make_oset_4(
+                arg0,
+                tried6,
+                arg0,
+                cons5.Head
+            );
         }
-            object temp16 = Pass_sofs.Run_make_element_3(arg0, arg1, arg1);
-            if (!(temp16 is object[] { Length: 2 } tuple17))
-            {
-                throw Failure("badmatch", temp16);
-            }
-            _ = temp16;
-            return new object[] { "OrdSet", tuple17[1], tuple17[0] };
+        object temp16 = Pass_sofs.Run_make_element_3(arg0, arg1, arg1);
+        if (!(temp16 is object[] { Length: 2 } tuple17))
+        {
+            throw Failure("badmatch", temp16);
+        }
+        _ = temp16;
+
+        return new object[] { "OrdSet", tuple17[1], tuple17[0] };
     }
 
     // sofs:is_no_lists/1
@@ -1170,14 +1299,25 @@ internal static partial class Pass_sofs
         {
             object temp2 = Builtin("erlang", "tuple_size", new object[] { arg0 });
             _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_is_no_lists_4(arg0, temp2, temp2, temp3);
+            object temp3 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_is_no_lists_4(
+                arg0,
+                temp2,
+                temp2,
+                temp3
+            );
         }
         throw NoClause("sofs", "is_no_lists", new object[] { arg0 });
     }
 
     // sofs:is_no_lists/4
-    internal static object Run_is_no_lists_4(object next0, object next1, object next2, object next3)
+    internal static object Run_is_no_lists_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1185,27 +1325,28 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (Same(arg1, 0L) && ReferenceEquals(arg3, Empty))
-        {
-            return arg2;
-        }
-        if (Same(arg1, 0L))
-        {
-            return new object[] { arg2, arg3 };
-        }
-        if (Guard(() =>
-        {
-            object temp2 = Builtin("erlang", "element", new object[] { arg1, arg0 });
-            return Builtin("erlang", "is_atom", new object[] { temp2 });
-        }))
-        {
-            object temp3 = Binary("-", arg1, 1L);
-            next0 = arg0;
-            next1 = temp3;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
+            if (Same(arg1, 0L) && ReferenceEquals(arg3, Empty))
+            {
+                return arg2;
+            }
+            if (Same(arg1, 0L))
+            {
+                return new object[] { arg2, arg3 };
+            }
+            if (Guard(() =>
+            {
+                object temp2 = Builtin("erlang", "element", new object[] { arg1, arg0 });
+
+                return Builtin("erlang", "is_atom", new object[] { temp2 });
+            }))
+            {
+                object temp3 = Binary("-", arg1, 1L);
+                next0 = arg0;
+                next1 = temp3;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
             object temp4 = Binary("-", arg1, 1L);
             object temp5 = Builtin("erlang", "element", new object[] { arg1, arg0 });
             object temp6 = Pass_sofs.Run_is_no_lists_1(temp5);
@@ -1220,7 +1361,12 @@ internal static partial class Pass_sofs
     }
 
     // sofs:create/4
-    internal static object Run_create_4(object next0, object next1, object next2, object next3)
+    internal static object Run_create_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1228,28 +1374,29 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg1, arg2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_sofs.Run_make_element_3(cons2.Head, arg1, arg2);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[1], arg3);
+                next0 = cons2.Tail;
+                next1 = tuple4[0];
+                next2 = arg2;
+                next3 = temp5;
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[1], arg3);
-            next0 = cons2.Tail;
-            next1 = tuple4[0];
-            next2 = arg2;
-            next3 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp6 = new Link(arg1, Empty);
-            object temp7 = Builtin("lists", "usort", new object[] { arg3 });
-            return new object[] { temp6, temp7 };
-        }
-        throw NoClause("sofs", "create", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp6 = new Link(arg1, Empty);
+                object temp7 = Builtin("lists", "usort", new object[] { arg3 });
+
+                return new object[] { temp6, temp7 };
+            }
+            throw NoClause("sofs", "create", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -1267,6 +1414,7 @@ internal static partial class Pass_sofs
             {
                 return Unary("not", Builtin("erlang", "is_list", new object[] { arg0 }));
             }) : "false");
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Unary("not", Builtin("erlang", "is_tuple", new object[] { arg0 }));
@@ -1286,50 +1434,84 @@ internal static partial class Pass_sofs
         {
             object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
             object temp5 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
             return Binary("=:=", temp4, temp5);
         }))
         {
             object temp6 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
             object temp7 = Builtin("erlang", "tuple_to_list", new object[] { arg1 });
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_make_tuple_5(temp6, temp7, temp8, temp9, "_");
+            object temp8 = ListOn(Empty, new object[] { });
+            object temp9 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_make_tuple_5(
+                temp6,
+                temp7,
+                temp8,
+                temp9,
+                "_"
+            );
         }
         if (Guard(() =>
         {
             object temp10 = Builtin("erlang", "tuple_size", new object[] { arg0 });
             object temp11 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
             return Binary("=:=", temp10, temp11);
         }))
         {
             object temp12 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
             object temp13 = Builtin("erlang", "tuple_to_list", new object[] { arg1 });
-            object temp14 = ListOn(Empty, new object[] {  });
-            object temp15 = ListOn(Empty, new object[] {  });
+            object temp14 = ListOn(Empty, new object[] { });
+            object temp15 = ListOn(Empty, new object[] { });
             object temp16 = Builtin("erlang", "tuple_to_list", new object[] { arg2 });
-            return Pass_sofs.Run_make_tuple_5(temp12, temp13, temp14, temp15, temp16);
+
+            return Pass_sofs.Run_make_tuple_5(
+                temp12,
+                temp13,
+                temp14,
+                temp15,
+                temp16
+            );
         }
         if (arg1 is Link cons17 && ReferenceEquals(cons17.Tail, Empty) && arg2 is "_" && Guard(() =>
         {
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp18 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_create_4(arg0, cons17.Head, "_", temp18);
+            object temp18 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_create_4(
+                arg0,
+                cons17.Head,
+                "_",
+                temp18
+            );
         }
         if (arg1 is Link cons19 && ReferenceEquals(cons19.Tail, Empty) && arg2 is Link cons20 && ReferenceEquals(cons20.Tail, Empty) && Guard(() =>
         {
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp21 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_create_4(arg0, cons19.Head, cons20.Head, temp21);
+            object temp21 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_create_4(
+                arg0,
+                cons19.Head,
+                cons20.Head,
+                temp21
+            );
         }
         throw NoClause("sofs", "make_element", new object[] { arg0, arg1, arg2 });
     }
 
     // sofs:make_tuple/5
-    internal static object Run_make_tuple_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_make_tuple_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1338,56 +1520,58 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
-        {
-            return Binary("=:=", arg4, "_");
-        }))
-        {
-            object temp4 = Pass_sofs.Run_make_element_3(cons2.Head, cons3.Head, arg4);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Guard(() =>
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = new Link(tuple5[0], arg2);
-            object temp7 = new Link(tuple5[1], arg3);
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            next2 = temp6;
-            next3 = temp7;
-            next4 = arg4;
-            continue;
-        }
-        if (arg0 is Link cons8 && arg1 is Link cons9 && arg4 is Link cons10)
-        {
-            object temp11 = Pass_sofs.Run_make_element_3(cons8.Head, cons9.Head, cons10.Head);
-            if (!(temp11 is object[] { Length: 2 } tuple12))
+                return Binary("=:=", arg4, "_");
+            }))
             {
-                throw Failure("badmatch", temp11);
+                object temp4 = Pass_sofs.Run_make_element_3(cons2.Head, cons3.Head, arg4);
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = new Link(tuple5[0], arg2);
+                object temp7 = new Link(tuple5[1], arg3);
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                next2 = temp6;
+                next3 = temp7;
+                next4 = arg4;
+                continue;
             }
-            _ = temp11;
-            object temp13 = new Link(tuple12[0], arg2);
-            object temp14 = new Link(tuple12[1], arg3);
-            next0 = cons8.Tail;
-            next1 = cons9.Tail;
-            next2 = temp13;
-            next3 = temp14;
-            next4 = cons10.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && Guard(() =>
-        {
-            object temp15 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg2, temp15);
-        }))
-        {
-            object temp16 = Builtin("lists", "reverse", new object[] { arg2 });
-            object temp17 = Builtin("erlang", "list_to_tuple", new object[] { temp16 });
-            object temp18 = Builtin("lists", "reverse", new object[] { arg3 });
-            object temp19 = Builtin("erlang", "list_to_tuple", new object[] { temp18 });
-            return new object[] { temp17, temp19 };
-        }
-        throw NoClause("sofs", "make_tuple", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            if (arg0 is Link cons8 && arg1 is Link cons9 && arg4 is Link cons10)
+            {
+                object temp11 = Pass_sofs.Run_make_element_3(cons8.Head, cons9.Head, cons10.Head);
+                if (!(temp11 is object[] { Length: 2 } tuple12))
+                {
+                    throw Failure("badmatch", temp11);
+                }
+                _ = temp11;
+                object temp13 = new Link(tuple12[0], arg2);
+                object temp14 = new Link(tuple12[1], arg3);
+                next0 = cons8.Tail;
+                next1 = cons9.Tail;
+                next2 = temp13;
+                next3 = temp14;
+                next4 = cons10.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty) && Guard(() =>
+            {
+                object temp15 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg2, temp15);
+            }))
+            {
+                object temp16 = Builtin("lists", "reverse", new object[] { arg2 });
+                object temp17 = Builtin("erlang", "list_to_tuple", new object[] { temp16 });
+                object temp18 = Builtin("lists", "reverse", new object[] { arg3 });
+                object temp19 = Builtin("erlang", "list_to_tuple", new object[] { temp18 });
+
+                return new object[] { temp17, temp19 };
+            }
+            throw NoClause("sofs", "make_tuple", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
@@ -1397,6 +1581,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp2 = Unary("not", Builtin("erlang", "is_list", new object[] { arg0 }));
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Unary("not", Builtin("erlang", "is_tuple", new object[] { arg0 }));
@@ -1411,8 +1596,9 @@ internal static partial class Pass_sofs
         }))
         {
             object temp3 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+            object temp5 = ListOn(Empty, new object[] { });
+
             return Pass_sofs.Run_make_tuple_3(temp3, temp4, temp5);
         }
         if (Guard(() =>
@@ -1420,8 +1606,14 @@ internal static partial class Pass_sofs
             return Builtin("erlang", "is_list", new object[] { arg0 });
         }))
         {
-            object temp6 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_create_4(arg0, "_", "_", temp6);
+            object temp6 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_create_4(
+                arg0,
+                "_",
+                "_",
+                temp6
+            );
         }
         throw NoClause("sofs", "make_element", new object[] { arg0 });
     }
@@ -1434,39 +1626,46 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_make_element_1(cons2.Head);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_sofs.Run_make_element_1(cons2.Head);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                object temp5 = new Link(tuple4[0], arg1);
+                object temp6 = new Link(tuple4[1], arg2);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                next2 = temp6;
+                continue;
             }
-            _ = temp3;
-            object temp5 = new Link(tuple4[0], arg1);
-            object temp6 = new Link(tuple4[1], arg2);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            next2 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && Guard(() =>
-        {
-            object temp7 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg1, temp7);
-        }))
-        {
-            object temp8 = Builtin("lists", "reverse", new object[] { arg1 });
-            object temp9 = Builtin("erlang", "list_to_tuple", new object[] { temp8 });
-            object temp10 = Builtin("lists", "reverse", new object[] { arg2 });
-            object temp11 = Builtin("erlang", "list_to_tuple", new object[] { temp10 });
-            return new object[] { temp9, temp11 };
-        }
-        throw NoClause("sofs", "make_tuple", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty) && Guard(() =>
+            {
+                object temp7 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg1, temp7);
+            }))
+            {
+                object temp8 = Builtin("lists", "reverse", new object[] { arg1 });
+                object temp9 = Builtin("erlang", "list_to_tuple", new object[] { temp8 });
+                object temp10 = Builtin("lists", "reverse", new object[] { arg2 });
+                object temp11 = Builtin("erlang", "list_to_tuple", new object[] { temp10 });
+
+                return new object[] { temp9, temp11 };
+            }
+            throw NoClause("sofs", "make_tuple", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // sofs:make_oset/4
-    internal static object Run_make_oset_4(object next0, object next1, object next2, object next3)
+    internal static object Run_make_oset_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1474,26 +1673,27 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_test_oset_3(arg1, cons2.Head, cons2.Head);
-            if (!(temp3 is "true"))
+            if (arg0 is Link cons2)
             {
-                throw Failure("badmatch", temp3);
+                object temp3 = Pass_sofs.Run_test_oset_3(arg1, cons2.Head, cons2.Head);
+                if (!(temp3 is "true"))
+                {
+                    throw Failure("badmatch", temp3);
+                }
+                _ = temp3;
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
             }
-            _ = temp3;
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp4 = Builtin("lists", "usort", new object[] { arg2 });
-            return new object[] { "Set", temp4, arg3 };
-        }
-        throw NoClause("sofs", "make_oset", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp4 = Builtin("lists", "usort", new object[] { arg2 });
+
+                return new object[] { "Set", temp4, arg3 };
+            }
+            throw NoClause("sofs", "make_oset", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -1503,6 +1703,7 @@ internal static partial class Pass_sofs
         if (arg0 is object[] { Length: 2 } tuple2 && Guard(() =>
         {
             object temp3 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
             return Binary("=:=", temp3, tuple2[0]);
         }))
         {
@@ -1511,6 +1712,7 @@ internal static partial class Pass_sofs
         if (Guard(() =>
         {
             object temp4 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
             return Binary("=:=", temp4, arg0);
         }))
         {
@@ -1527,25 +1729,25 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Builtin("erlang", "element", new object[] { tuple3[0], arg1 });
-            object temp5 = Pass_sofs.Run_test_oset_3(tuple3[1], temp4, arg2);
-            if (!(temp5 is "true"))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                throw Failure("badmatch", temp5);
+                object temp4 = Builtin("erlang", "element", new object[] { tuple3[0], arg1 });
+                object temp5 = Pass_sofs.Run_test_oset_3(tuple3[1], temp4, arg2);
+                if (!(temp5 is "true"))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                continue;
             }
-            _ = temp5;
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("sofs", "test_oset_args", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+            throw NoClause("sofs", "test_oset_args", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -1555,18 +1757,29 @@ internal static partial class Pass_sofs
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
             object temp4 = new Link(tuple3[1], Empty);
-            object temp5 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_rel2fam_4(cons2.Tail, tuple3[0], temp4, temp5);
+            object temp5 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_rel2fam_4(
+                cons2.Tail,
+                tuple3[0],
+                temp4,
+                temp5
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("sofs", "rel2family", new object[] { arg0 });
     }
 
     // sofs:rel2fam/4
-    internal static object Run_rel2fam_4(object next0, object next1, object next2, object next3)
+    internal static object Run_rel2fam_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1574,58 +1787,60 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("==", arg1, tuple3[0]);
-        }))
-        {
-            object temp4 = new Link(tuple3[1], arg2);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp4;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && arg2 is Link cons7 && cons7.Tail is Link cons8)
-        {
-            object temp9 = new Link(tuple6[1], Empty);
-            object temp10 = ListOn(Empty, new object[] { cons8.Head, cons7.Head });
-            object temp11 = Builtin("lists", "reverse", new object[] { cons8.Tail, temp10 });
-            object temp12 = new object[] { arg1, temp11 };
-            object temp13 = new Link(temp12, arg3);
-            next0 = cons5.Tail;
-            next1 = tuple6[0];
-            next2 = temp9;
-            next3 = temp13;
-            continue;
-        }
-        if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15)
-        {
-            object temp16 = new Link(tuple15[1], Empty);
-            object temp17 = new object[] { arg1, arg2 };
-            object temp18 = new Link(temp17, arg3);
-            next0 = cons14.Tail;
-            next1 = tuple15[0];
-            next2 = temp16;
-            next3 = temp18;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp19 = Builtin("lists", "reverse", new object[] { arg2 });
-            object temp20 = new object[] { arg1, temp19 };
-            object temp21 = new Link(temp20, arg3);
-            return Builtin("lists", "reverse", new object[] { temp21 });
-        }
-        throw NoClause("sofs", "rel2fam", new object[] { arg0, arg1, arg2, arg3 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("==", arg1, tuple3[0]);
+            }))
+            {
+                object temp4 = new Link(tuple3[1], arg2);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp4;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && arg2 is Link cons7 && cons7.Tail is Link cons8)
+            {
+                object temp9 = new Link(tuple6[1], Empty);
+                object temp10 = ListOn(Empty, new object[] { cons8.Head, cons7.Head });
+                object temp11 = Builtin("lists", "reverse", new object[] { cons8.Tail, temp10 });
+                object temp12 = new object[] { arg1, temp11 };
+                object temp13 = new Link(temp12, arg3);
+                next0 = cons5.Tail;
+                next1 = tuple6[0];
+                next2 = temp9;
+                next3 = temp13;
+                continue;
+            }
+            if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15)
+            {
+                object temp16 = new Link(tuple15[1], Empty);
+                object temp17 = new object[] { arg1, arg2 };
+                object temp18 = new Link(temp17, arg3);
+                next0 = cons14.Tail;
+                next1 = tuple15[0];
+                next2 = temp16;
+                next3 = temp18;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp19 = Builtin("lists", "reverse", new object[] { arg2 });
+                object temp20 = new object[] { arg1, temp19 };
+                object temp21 = new Link(temp20, arg3);
+
+                return Builtin("lists", "reverse", new object[] { temp21 });
+            }
+            throw NoClause("sofs", "rel2fam", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // sofs:relprod/2
     internal static object Run_relprod_2(object arg0, object arg1)
     {
-            object temp2 = Pass_sofs.Run_relprod1_2(arg0, arg1);
-            return Builtin("lists", "usort", new object[] { temp2 });
+        object temp2 = Pass_sofs.Run_relprod1_2(arg0, arg1);
+
+        return Builtin("lists", "usort", new object[] { temp2 });
     }
 
     // sofs:relprod1/2
@@ -1633,19 +1848,45 @@ internal static partial class Pass_sofs
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
-            object temp4 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_relprod1_5(arg1, tuple3[0], tuple3[1], cons2.Tail, temp4);
+            object temp4 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_relprod1_5(
+                arg1,
+                tuple3[0],
+                tuple3[1],
+                cons2.Tail,
+                temp4
+            );
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // sofs:relprod1/5
-    internal static object Run_relprod1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_relprod1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_relprod1_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_relprod1_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_relprod1_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_relprod1_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1654,42 +1895,77 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003E", arg1, tuple3[0]);
-        }))
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            continue;
-        }
-        if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("==", arg1, tuple5[0]);
-        }))
-        {
-            object temp6 = new object[] { arg2, tuple5[1] };
-            object temp7 = new Link(temp6, arg4);
-            return Transfer(() => Pass_sofs.Step_Run_relprod_8(cons4.Tail, tuple5[0], tuple5[1], arg3, temp7, arg2, cons4.Tail, arg1));
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
-        {
-            return Transfer(() => Pass_sofs.Step_Run_relprod2_5(cons8.Tail, tuple9[0], tuple9[1], arg3, arg4));
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003E", arg1, tuple3[0]);
+            }))
+            {
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                continue;
+            }
+            if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("==", arg1, tuple5[0]);
+            }))
+            {
+                object temp6 = new object[] { arg2, tuple5[1] };
+                object temp7 = new Link(temp6, arg4);
+
+                return Transfer(() => Pass_sofs.Step_Run_relprod_8(
+                    cons4.Tail,
+                    tuple5[0],
+                    tuple5[1],
+                    arg3,
+                    temp7,
+                    arg2,
+                    cons4.Tail,
+                    arg1
+                ));
+            }
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
+            {
+                return Transfer(() => Pass_sofs.Step_Run_relprod2_5(
+                    cons8.Tail,
+                    tuple9[0],
+                    tuple9[1],
+                    arg3,
+                    arg4
+                ));
+            }
+
             return arg4;
         }
     }
 
     // sofs:relprod2/5
-    internal static object Run_relprod2_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_relprod2_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_relprod2_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_relprod2_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_relprod2_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_relprod2_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1698,42 +1974,86 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg3 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003C", tuple3[0], arg1);
-        }))
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = cons2.Tail;
-            next4 = arg4;
-            continue;
-        }
-        if (arg3 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("==", tuple5[0], arg1);
-        }))
-        {
-            object temp6 = new object[] { tuple5[1], arg2 };
-            object temp7 = new Link(temp6, arg4);
-            return Transfer(() => Pass_sofs.Step_Run_relprod_8(arg0, arg1, arg2, cons4.Tail, temp7, tuple5[1], arg0, tuple5[0]));
-        }
-        if (arg3 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
-        {
-            return Transfer(() => Pass_sofs.Step_Run_relprod1_5(arg0, tuple9[0], tuple9[1], cons8.Tail, arg4));
-        }
+            if (arg3 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003C", tuple3[0], arg1);
+            }))
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = cons2.Tail;
+                next4 = arg4;
+                continue;
+            }
+            if (arg3 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("==", tuple5[0], arg1);
+            }))
+            {
+                object temp6 = new object[] { tuple5[1], arg2 };
+                object temp7 = new Link(temp6, arg4);
+
+                return Transfer(() => Pass_sofs.Step_Run_relprod_8(
+                    arg0,
+                    arg1,
+                    arg2,
+                    cons4.Tail,
+                    temp7,
+                    tuple5[1],
+                    arg0,
+                    tuple5[0]
+                ));
+            }
+            if (arg3 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9)
+            {
+                return Transfer(() => Pass_sofs.Step_Run_relprod1_5(
+                    arg0,
+                    tuple9[0],
+                    tuple9[1],
+                    cons8.Tail,
+                    arg4
+                ));
+            }
+
             return arg4;
         }
     }
 
     // sofs:relprod/8
-    internal static object Run_relprod_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_relprod_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_relprod_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_relprod_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_relprod_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Step_Run_relprod_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -1745,24 +2065,31 @@ internal static partial class Pass_sofs
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg6 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("==", arg7, tuple3[0]);
-        }))
-        {
-            object temp4 = new object[] { arg5, tuple3[1] };
-            object temp5 = new Link(temp4, arg4);
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = temp5;
-            next5 = arg5;
-            next6 = cons2.Tail;
-            next7 = arg7;
-            continue;
-        }
-            return Transfer(() => Pass_sofs.Step_Run_relprod2_5(arg0, arg1, arg2, arg3, arg4));
+            if (arg6 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("==", arg7, tuple3[0]);
+            }))
+            {
+                object temp4 = new object[] { arg5, tuple3[1] };
+                object temp5 = new Link(temp4, arg4);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp5;
+                next5 = arg5;
+                next6 = cons2.Tail;
+                next7 = arg7;
+                continue;
+            }
+
+            return Transfer(() => Pass_sofs.Step_Run_relprod2_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
     }
 
@@ -1773,19 +2100,19 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = new object[] { tuple3[1], tuple3[0] };
-            object temp5 = new Link(temp4, arg1);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "sort", new object[] { arg1 });
-        }
-        throw NoClause("sofs", "converse", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = new object[] { tuple3[1], tuple3[0] };
+                object temp5 = new Link(temp4, arg1);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "sort", new object[] { arg1 });
+            }
+            throw NoClause("sofs", "converse", new object[] { arg0, arg1 });
         }
     }
 
@@ -1794,19 +2121,41 @@ internal static partial class Pass_sofs
     {
         if (arg0 is Link cons2)
         {
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_restrict_4(arg1, cons2.Head, cons2.Tail, temp3);
+            object temp3 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_restrict_4(
+                arg1,
+                cons2.Head,
+                cons2.Tail,
+                temp3
+            );
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // sofs:restrict/4
-    internal static object Run_restrict_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_restrict_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_restrict_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_restrict_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_restrict_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_restrict_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1814,44 +2163,69 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003C", tuple3[0], arg1);
-        }))
-        {
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("==", tuple5[0], arg1);
-        }))
-        {
-            object temp6 = new Link(tuple5[1], arg3);
-            next0 = cons4.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = temp6;
-            continue;
-        }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8)
-        {
-            return Transfer(() => Pass_sofs.Step_Run_restrict_5(cons7.Tail, tuple8[0], arg2, arg3, tuple8[1]));
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003C", tuple3[0], arg1);
+            }))
+            {
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("==", tuple5[0], arg1);
+            }))
+            {
+                object temp6 = new Link(tuple5[1], arg3);
+                next0 = cons4.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = temp6;
+                continue;
+            }
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8)
+            {
+                return Transfer(() => Pass_sofs.Step_Run_restrict_5(
+                    cons7.Tail,
+                    tuple8[0],
+                    arg2,
+                    arg3,
+                    tuple8[1]
+                ));
+            }
+
             return arg3;
         }
     }
 
     // sofs:restrict/5
-    internal static object Run_restrict_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_restrict_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_restrict_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_restrict_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_restrict_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_restrict_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1860,41 +2234,71 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg2 is Link cons2 && Guard(() =>
-        {
-            return Binary("\u003E", arg1, cons2.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = cons2.Tail;
-            next3 = arg3;
-            next4 = arg4;
-            continue;
-        }
-        if (arg2 is Link cons3 && Guard(() =>
-        {
-            return Binary("==", arg1, cons3.Head);
-        }))
-        {
-            object temp4 = new Link(arg4, arg3);
-            return Transfer(() => Pass_sofs.Step_Run_restrict_4(arg0, cons3.Head, cons3.Tail, temp4));
-        }
-        if (arg2 is Link cons5)
-        {
-            return Transfer(() => Pass_sofs.Step_Run_restrict_4(arg0, cons5.Head, cons5.Tail, arg3));
-        }
+            if (arg2 is Link cons2 && Guard(() =>
+            {
+                return Binary("\u003E", arg1, cons2.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = cons2.Tail;
+                next3 = arg3;
+                next4 = arg4;
+                continue;
+            }
+            if (arg2 is Link cons3 && Guard(() =>
+            {
+                return Binary("==", arg1, cons3.Head);
+            }))
+            {
+                object temp4 = new Link(arg4, arg3);
+
+                return Transfer(() => Pass_sofs.Step_Run_restrict_4(
+                    arg0,
+                    cons3.Head,
+                    cons3.Tail,
+                    temp4
+                ));
+            }
+            if (arg2 is Link cons5)
+            {
+                return Transfer(() => Pass_sofs.Step_Run_restrict_4(
+                    arg0,
+                    cons5.Head,
+                    cons5.Tail,
+                    arg3
+                ));
+            }
+
             return arg3;
         }
     }
 
     // sofs:diff_restrict_n/5
-    internal static object Run_diff_restrict_n_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_diff_restrict_n_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_diff_restrict_n_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_diff_restrict_n_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_diff_restrict_n_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_diff_restrict_n_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1903,54 +2307,84 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg1 is Link cons2)
-        {
-            object temp3 = Builtin("erlang", "element", new object[] { arg0, cons2.Head });
-            if (Guard(() =>
+            if (arg1 is Link cons2)
             {
-                return Binary("\u003C", temp3, arg2);
-            }))
-            {
-                object temp5 = new Link(cons2.Head, arg4);
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = temp5;
-                continue;
+                object temp3 = Builtin("erlang", "element", new object[] { arg0, cons2.Head });
+                if (Guard(() =>
+                {
+                    return Binary("\u003C", temp3, arg2);
+                }))
+                {
+                    object temp5 = new Link(cons2.Head, arg4);
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = temp5;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return Binary("==", temp3, arg2);
+                }))
+                {
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    continue;
+                }
+
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_6(
+                    arg0,
+                    temp3,
+                    cons2.Tail,
+                    arg3,
+                    arg4,
+                    cons2.Head
+                ));
             }
             if (Guard(() =>
             {
-                return Binary("==", temp3, arg2);
+                return Binary("=:=", arg0, 1L);
             }))
             {
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                continue;
+                return Builtin("lists", "reverse", new object[] { arg4 });
             }
-                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_6(arg0, temp3, cons2.Tail, arg3, arg4, cons2.Head));
-        }
-        if (Guard(() =>
-        {
-            return Binary("=:=", arg0, 1L);
-        }))
-        {
-            return Builtin("lists", "reverse", new object[] { arg4 });
-        }
+
             return Builtin("lists", "sort", new object[] { arg4 });
         }
     }
 
     // sofs:diff_restrict_n/6
-    internal static object Run_diff_restrict_n_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_diff_restrict_n_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_diff_restrict_n_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_diff_restrict_n_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_diff_restrict_n_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_diff_restrict_n_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1960,41 +2394,56 @@ internal static partial class Pass_sofs
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg3 is Link cons2 && Guard(() =>
-        {
-            return Binary("\u003E", arg1, cons2.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = cons2.Tail;
-            next4 = arg4;
-            next5 = arg5;
-            continue;
-        }
-        if (arg3 is Link cons3 && Guard(() =>
-        {
-            return Binary("==", arg1, cons3.Head);
-        }))
-        {
-            return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_5(arg0, arg2, cons3.Head, cons3.Tail, arg4));
-        }
-        if (arg3 is Link cons4)
-        {
-            object temp5 = new Link(arg5, arg4);
-            return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_5(arg0, arg2, cons4.Head, cons4.Tail, temp5));
-        }
-        if (Guard(() =>
-        {
-            return Binary("=:=", arg0, 1L);
-        }))
-        {
-            object temp6 = new Link(arg5, arg2);
-            return Builtin("lists", "reverse", new object[] { arg4, temp6 });
-        }
+            if (arg3 is Link cons2 && Guard(() =>
+            {
+                return Binary("\u003E", arg1, cons2.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = cons2.Tail;
+                next4 = arg4;
+                next5 = arg5;
+                continue;
+            }
+            if (arg3 is Link cons3 && Guard(() =>
+            {
+                return Binary("==", arg1, cons3.Head);
+            }))
+            {
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_5(
+                    arg0,
+                    arg2,
+                    cons3.Head,
+                    cons3.Tail,
+                    arg4
+                ));
+            }
+            if (arg3 is Link cons4)
+            {
+                object temp5 = new Link(arg5, arg4);
+
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_n_5(
+                    arg0,
+                    arg2,
+                    cons4.Head,
+                    cons4.Tail,
+                    temp5
+                ));
+            }
+            if (Guard(() =>
+            {
+                return Binary("=:=", arg0, 1L);
+            }))
+            {
+                object temp6 = new Link(arg5, arg2);
+
+                return Builtin("lists", "reverse", new object[] { arg4, temp6 });
+            }
             object temp7 = Binary("\u002B\u002B", arg2, arg4);
             object temp8 = new Link(arg5, temp7);
+
             return Builtin("lists", "sort", new object[] { temp8 });
         }
     }
@@ -2004,20 +2453,42 @@ internal static partial class Pass_sofs
     {
         if (arg0 is Link cons2)
         {
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_diff_restrict_4(arg1, cons2.Head, cons2.Tail, temp3);
+            object temp3 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_diff_restrict_4(
+                arg1,
+                cons2.Head,
+                cons2.Tail,
+                temp3
+            );
         }
-            object temp4 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_diff_restrict_tail_2(arg1, temp4);
+        object temp4 = ListOn(Empty, new object[] { });
+
+        return Pass_sofs.Run_diff_restrict_tail_2(arg1, temp4);
     }
 
     // sofs:diff_restrict/4
-    internal static object Run_diff_restrict_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_diff_restrict_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_diff_restrict_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_diff_restrict_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_diff_restrict_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_diff_restrict_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2025,44 +2496,69 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("\u003C", tuple3[0], arg1);
-        }))
-        {
-            object temp4 = new Link(tuple3[1], arg3);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = temp4;
-            continue;
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && Guard(() =>
-        {
-            return Binary("==", tuple6[0], arg1);
-        }))
-        {
-            next0 = cons5.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8)
-        {
-            return Transfer(() => Pass_sofs.Step_Run_diff_restrict_5(cons7.Tail, tuple8[0], arg2, arg3, tuple8[1]));
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("\u003C", tuple3[0], arg1);
+            }))
+            {
+                object temp4 = new Link(tuple3[1], arg3);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = temp4;
+                continue;
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && Guard(() =>
+            {
+                return Binary("==", tuple6[0], arg1);
+            }))
+            {
+                next0 = cons5.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8)
+            {
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_5(
+                    cons7.Tail,
+                    tuple8[0],
+                    arg2,
+                    arg3,
+                    tuple8[1]
+                ));
+            }
+
             return arg3;
         }
     }
 
     // sofs:diff_restrict/5
-    internal static object Run_diff_restrict_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_diff_restrict_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_diff_restrict_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_diff_restrict_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_diff_restrict_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_diff_restrict_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -2071,31 +2567,43 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg2 is Link cons2 && Guard(() =>
-        {
-            return Binary("\u003E", arg1, cons2.Head);
-        }))
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = cons2.Tail;
-            next3 = arg3;
-            next4 = arg4;
-            continue;
-        }
-        if (arg2 is Link cons3 && Guard(() =>
-        {
-            return Binary("==", arg1, cons3.Head);
-        }))
-        {
-            return Transfer(() => Pass_sofs.Step_Run_diff_restrict_4(arg0, cons3.Head, cons3.Tail, arg3));
-        }
-        if (arg2 is Link cons4)
-        {
-            object temp5 = new Link(arg4, arg3);
-            return Transfer(() => Pass_sofs.Step_Run_diff_restrict_4(arg0, cons4.Head, cons4.Tail, temp5));
-        }
+            if (arg2 is Link cons2 && Guard(() =>
+            {
+                return Binary("\u003E", arg1, cons2.Head);
+            }))
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = cons2.Tail;
+                next3 = arg3;
+                next4 = arg4;
+                continue;
+            }
+            if (arg2 is Link cons3 && Guard(() =>
+            {
+                return Binary("==", arg1, cons3.Head);
+            }))
+            {
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_4(
+                    arg0,
+                    cons3.Head,
+                    cons3.Tail,
+                    arg3
+                ));
+            }
+            if (arg2 is Link cons4)
+            {
+                object temp5 = new Link(arg4, arg3);
+
+                return Transfer(() => Pass_sofs.Step_Run_diff_restrict_4(
+                    arg0,
+                    cons4.Head,
+                    cons4.Tail,
+                    temp5
+                ));
+            }
             object temp6 = new Link(arg4, arg3);
+
             return Pass_sofs.Run_diff_restrict_tail_2(arg0, temp6);
         }
     }
@@ -2107,13 +2615,14 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = new Link(tuple3[1], arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
+            {
+                object temp4 = new Link(tuple3[1], arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+
             return arg1;
         }
     }
@@ -2132,7 +2641,8 @@ internal static partial class Pass_sofs
         {
             return tuple3[1];
         }
-            return "false";
+
+        return "false";
     }
 
     // sofs:element_type/1
@@ -2142,18 +2652,32 @@ internal static partial class Pass_sofs
         {
             return cons2.Head;
         }
-            return arg0;
+
+        return arg0;
     }
 
     // sofs:subst/3
     internal static object Run_subst_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_subst_5(arg0, arg1, arg2, "_", temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_sofs.Run_subst_5(
+            arg0,
+            arg1,
+            arg2,
+            "_",
+            temp2
+        );
     }
 
     // sofs:subst/5
-    internal static object Run_subst_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_subst_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -2162,27 +2686,33 @@ internal static partial class Pass_sofs
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sofs.Run_setfun_4(cons2.Head, arg1, arg2, arg3);
-            if (temp3 is object[] { Length: 2 } tuple5)
+            if (arg0 is Link cons2)
             {
-                object temp6 = new object[] { cons2.Head, tuple5[0] };
-                object temp7 = new Link(temp6, arg4);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = tuple5[1];
-                next4 = temp7;
-                continue;
-            }
+                object temp3 = Pass_sofs.Run_setfun_4(
+                    cons2.Head,
+                    arg1,
+                    arg2,
+                    arg3
+                );
+                if (temp3 is object[] { Length: 2 } tuple5)
+                {
+                    object temp6 = new object[] { cons2.Head, tuple5[0] };
+                    object temp7 = new Link(temp6, arg4);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = tuple5[1];
+                    next4 = temp7;
+                    continue;
+                }
+
                 return temp3;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg4, arg3 };
-        }
-        throw NoClause("sofs", "subst", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg4, arg3 };
+            }
+            throw NoClause("sofs", "subst", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
@@ -2196,7 +2726,12 @@ internal static partial class Pass_sofs
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
         {
-            return Transfer(() => Pass_sofs.Step_Run_fam2rel_4(cons2.Tail, arg1, tuple3[0], tuple3[1]));
+            return Transfer(() => Pass_sofs.Step_Run_fam2rel_4(
+                cons2.Tail,
+                arg1,
+                tuple3[0],
+                tuple3[1]
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -2206,12 +2741,27 @@ internal static partial class Pass_sofs
     }
 
     // sofs:fam2rel/4
-    internal static object Run_fam2rel_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_fam2rel_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_fam2rel_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_fam2rel_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_fam2rel_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_fam2rel_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2219,22 +2769,28 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg3 is Link cons2)
-        {
-            object temp3 = new object[] { arg2, cons2.Head };
-            object temp4 = new Link(temp3, arg1);
-            next0 = arg0;
-            next1 = temp4;
-            next2 = arg2;
-            next3 = cons2.Tail;
-            continue;
-        }
+            if (arg3 is Link cons2)
+            {
+                object temp3 = new object[] { arg2, cons2.Head };
+                object temp4 = new Link(temp3, arg1);
+                next0 = arg0;
+                next1 = temp4;
+                next2 = arg2;
+                next3 = cons2.Tail;
+                continue;
+            }
+
             return Transfer(() => Pass_sofs.Step_Run_family2rel_2(arg0, arg1));
         }
     }
 
     // sofs:fam_spec/4
-    internal static object Run_fam_spec_4(object next0, object next1, object next2, object next3)
+    internal static object Run_fam_spec_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2242,35 +2798,36 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = arg1;
-            object temp5 = new object[] { "Set", tuple3[1], arg2 };
-            object temp6 = Apply(temp4, new object[] { temp5 });
-            if (temp6 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp8 = new Link(cons2.Head, arg3);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = temp8;
-                continue;
-            }
-            if (temp6 is "false")
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                continue;
-            }
+                object temp4 = arg1;
+                object temp5 = new object[] { "Set", tuple3[1], arg2 };
+                object temp6 = Apply(temp4, new object[] { temp5 });
+                if (temp6 is "true")
+                {
+                    object temp8 = new Link(cons2.Head, arg3);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp8;
+                    continue;
+                }
+                if (temp6 is "false")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
+                }
+
                 return "badarg";
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg3 });
-        }
-        throw NoClause("sofs", "fam_spec", new object[] { arg0, arg1, arg2, arg3 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg3 });
+            }
+            throw NoClause("sofs", "fam_spec", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -2282,32 +2839,33 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = arg1;
-            object temp5 = Apply(temp4, new object[] { tuple3[1] });
-            if (temp5 is "true")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                object temp7 = new Link(cons2.Head, arg2);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp7;
-                continue;
-            }
-            if (temp5 is "false")
-            {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                continue;
-            }
+                object temp4 = arg1;
+                object temp5 = Apply(temp4, new object[] { tuple3[1] });
+                if (temp5 is "true")
+                {
+                    object temp7 = new Link(cons2.Head, arg2);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp7;
+                    continue;
+                }
+                if (temp5 is "false")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    continue;
+                }
+
                 return "badarg";
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg2 });
-        }
-        throw NoClause("sofs", "fam_specification", new object[] { arg0, arg1, arg2 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg2 });
+            }
+            throw NoClause("sofs", "fam_specification", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2333,72 +2891,80 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            return Binary("/=", arg0, tuple3[0]);
-        }))
-        {
-            next0 = tuple3[0];
-            next1 = cons2.Tail;
-            next2 = arg2;
-            continue;
-        }
-        if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
-        {
-            return Binary("==", arg0, tuple5[0]);
-        }))
-        {
-            return "bad_function";
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("sofs", "check_function", new object[] { arg0, arg1, arg2 });
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
+            {
+                return Binary("/=", arg0, tuple3[0]);
+            }))
+            {
+                next0 = tuple3[0];
+                next1 = cons2.Tail;
+                next2 = arg2;
+                continue;
+            }
+            if (arg1 is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && Guard(() =>
+            {
+                return Binary("==", arg0, tuple5[0]);
+            }))
+            {
+                return "bad_function";
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("sofs", "check_function", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // sofs:setfun/4
-    internal static object Run_setfun_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_setfun_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = arg1;
-            object temp3 = Pass_sofs.Run_term2set_2(arg0, arg2);
-            object temp4 = Apply(temp2, new object[] { temp3 });
-            if (Guard(() =>
+        object temp2 = arg1;
+        object temp3 = Pass_sofs.Run_term2set_2(arg0, arg2);
+        object temp4 = Apply(temp2, new object[] { temp3 });
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_record", new object[] { temp4, "Set", 3L });
+        }))
+        {
+            object temp6 = Record(temp4, "Set", 3)[2];
+            object temp7 = new Link(temp6, Empty);
+            object temp8 = Pass_sofs.Run_unify_types_2(arg3, temp7);
+            if (ReferenceEquals(temp8, Empty))
             {
-                return Builtin("erlang", "is_record", new object[] { temp4, "Set", 3L });
-            }))
-            {
-                object temp6 = Record(temp4, "Set", 3)[2];
-                object temp7 = new Link(temp6, Empty);
-                object temp8 = Pass_sofs.Run_unify_types_2(arg3, temp7);
-                if (ReferenceEquals(temp8, Empty))
-                {
-                    return "type_mismatch";
-                }
-                    object temp10 = Record(temp4, "Set", 3)[1];
-                    return new object[] { temp10, temp8 };
+                return "type_mismatch";
             }
-            if (Guard(() =>
+            object temp10 = Record(temp4, "Set", 3)[1];
+
+            return new object[] { temp10, temp8 };
+        }
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_record", new object[] { temp4, "OrdSet", 3L });
+        }))
+        {
+            object temp11 = Record(temp4, "OrdSet", 3)[2];
+            _ = temp11;
+            object temp12 = Pass_sofs.Run_unify_types_2(arg3, temp11);
+            if (ReferenceEquals(temp12, Empty))
             {
-                return Builtin("erlang", "is_record", new object[] { temp4, "OrdSet", 3L });
-            }))
-            {
-                object temp11 = Record(temp4, "OrdSet", 3)[2];
-                _ = temp11;
-                object temp12 = Pass_sofs.Run_unify_types_2(arg3, temp11);
-                if (ReferenceEquals(temp12, Empty))
-                {
-                    return "type_mismatch";
-                }
-                if (Same(temp12, temp11))
-                {
-                    object temp14 = Record(temp4, "OrdSet", 3)[1];
-                    return new object[] { temp14, temp11 };
-                }
-                throw Failure("case_clause", temp12);
+                return "type_mismatch";
             }
-                return "badarg";
+            if (Same(temp12, temp11))
+            {
+                object temp14 = Record(temp4, "OrdSet", 3)[1];
+
+                return new object[] { temp14, temp11 };
+            }
+            throw Failure("case_clause", temp12);
+        }
+
+        return "badarg";
     }
 
     // sofs:term2set/2
@@ -2411,80 +2977,91 @@ internal static partial class Pass_sofs
         {
             return new object[] { "Set", arg0, arg1 };
         }
-            return new object[] { "OrdSet", arg0, arg1 };
+
+        return new object[] { "OrdSet", arg0, arg1 };
     }
 
     // sofs:fam2digraph/2
     internal static object Run_fam2digraph_2(object arg0, object arg1)
     {
-            object temp19 = new Closure(1, args2 =>
+        object temp19 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_From_16;
+            object merged_ToL_17;
+            object merged_Fun2_18;
+            if (args2[0] is object[] { Length: 2 } tuple5)
             {
-                object result4;
-                object merged_From_16;
-                object merged_ToL_17;
-                object merged_Fun2_18;
-                if (args2[0] is object[] { Length: 2 } tuple5)
+                _ = Pass_digraph.Run_add_vertex_2(arg1, tuple5[0]);
+                object temp15 = new Closure(
+                    1,
+                    args6 =>
                 {
-                    _ = Pass_digraph.Run_add_vertex_2(arg1, tuple5[0]);
-                    object temp15 = new Closure(1, args6 =>
+                    object result8;
+                    object merged_To_14;
+                    _ = Pass_digraph.Run_add_vertex_2(arg1, args6[0]);
+                    object temp9 = Pass_digraph.Run_add_edge_3(arg1, tuple5[0], args6[0]);
+                    object result10;
+                    if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "error" && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is "bad_edge")
                     {
-                        object result8;
-                        object merged_To_14;
-                            _ = Pass_digraph.Run_add_vertex_2(arg1, args6[0]);
-                            object temp9 = Pass_digraph.Run_add_edge_3(arg1, tuple5[0], args6[0]);
-                            object result10;
-                            if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "error" && tuple11[1] is object[] { Length: 2 } tuple12 && tuple12[0] is "bad_edge")
-                            {
-                                object temp13 = new object[] { "error", "cyclic" };
-                                result10 = Builtin("erlang", "throw", new object[] { temp13 });
-                            }
-                            else
-                            {
-                                result10 = "true";
-                            }
-                            result8 = result10;
-                        merged_To_14 = args6[0];
-                        return result8;
-                    });
-                    _ = temp15;
-                    result4 = Builtin("lists", "foreach", new object[] { temp15, tuple5[1] });
-                    merged_From_16 = tuple5[0];
-                    merged_ToL_17 = tuple5[1];
-                    merged_Fun2_18 = temp15;
+                        object temp13 = new object[] { "error", "cyclic" };
+                        result10 = Builtin("erlang", "throw", new object[] { temp13 });
+                    }
+                    else
+                    {
+                        result10 = "true";
+                    }
+                    result8 = result10;
+                    merged_To_14 = args6[0];
+
+                    return result8;
                 }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            _ = temp19;
-            object temp20 = Pass_sofs.Run_to_external_1(arg0);
-            _ = Builtin("lists", "foreach", new object[] { temp19, temp20 });
-            return arg1;
+                );
+                _ = temp15;
+                result4 = Builtin("lists", "foreach", new object[] { temp15, tuple5[1] });
+                merged_From_16 = tuple5[0];
+                merged_ToL_17 = tuple5[1];
+                merged_Fun2_18 = temp15;
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        _ = temp19;
+        object temp20 = Pass_sofs.Run_to_external_1(arg0);
+        _ = Builtin("lists", "foreach", new object[] { temp19, temp20 });
+
+        return arg1;
     }
 
     // sofs:check_fun/3
     internal static object Run_check_fun_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_sofs.Run_is_type_1(arg2);
-            if (!(temp2 is "true"))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp3 = Pass_sofs.Run_number_tuples_2(arg0, 1L);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = arg1;
-            object temp6 = Apply(temp5, new object[] { tuple4[0] });
-            object temp7 = Pass_sofs.Run_tuple2list_1(temp6);
-            object temp8 = Builtin("lists", "flatten", new object[] { temp7 });
-            _ = temp8;
-            return Pass_sofs.Run_has_hole_2(temp8, 1L);
+        object temp2 = Pass_sofs.Run_is_type_1(arg2);
+        if (!(temp2 is "true"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp3 = Pass_sofs.Run_number_tuples_2(arg0, 1L);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = arg1;
+        object temp6 = Apply(temp5, new object[] { tuple4[0] });
+        object temp7 = Pass_sofs.Run_tuple2list_1(temp6);
+        object temp8 = Builtin("lists", "flatten", new object[] { temp7 });
+        _ = temp8;
+
+        return Pass_sofs.Run_has_hole_2(temp8, 1L);
     }
 
     // sofs:number_tuples/2
@@ -2495,7 +3072,12 @@ internal static partial class Pass_sofs
             return Builtin("erlang", "is_tuple", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(2, args2 => Pass_sofs.Run_number_tuples_2(args2[0], args2[1]), "sofs", "number_tuples");
+            object temp3 = new Closure(
+                2,
+                args2 => Pass_sofs.Run_number_tuples_2(args2[0], args2[1]),
+                "sofs",
+                "number_tuples"
+            );
             object temp4 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
             object temp5 = Builtin("lists", "mapfoldl", new object[] { temp3, arg1, temp4 });
             if (!(temp5 is object[] { Length: 2 } tuple6))
@@ -2504,10 +3086,12 @@ internal static partial class Pass_sofs
             }
             _ = temp5;
             object temp7 = Builtin("erlang", "list_to_tuple", new object[] { tuple6[0] });
+
             return new object[] { temp7, tuple6[1] };
         }
-            object temp8 = Binary("\u002B", arg1, 1L);
-            return new object[] { arg1, temp8 };
+        object temp8 = Binary("\u002B", arg1, 1L);
+
+        return new object[] { arg1, temp8 };
     }
 
     // sofs:tuple2list/1
@@ -2518,11 +3102,18 @@ internal static partial class Pass_sofs
             return Builtin("erlang", "is_tuple", new object[] { arg0 });
         }))
         {
-            object temp3 = new Closure(1, args2 => Pass_sofs.Run_tuple2list_1(args2[0]), "sofs", "tuple2list");
+            object temp3 = new Closure(
+                1,
+                args2 => Pass_sofs.Run_tuple2list_1(args2[0]),
+                "sofs",
+                "tuple2list"
+            );
             object temp4 = Builtin("erlang", "tuple_to_list", new object[] { arg0 });
+
             return Builtin("lists", "map", new object[] { temp3, temp4 });
         }
-            return new Link(arg0, Empty);
+
+        return new Link(arg0, Empty);
     }
 
     // sofs:has_hole/2
@@ -2532,18 +3123,19 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Binary("=\u003C", cons2.Head, arg1);
-        }))
-        {
-            object temp3 = Binary("\u002B", cons2.Head, 1L);
-            object temp4 = Builtin("erlang", "max", new object[] { temp3, arg1 });
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-            object temp5 = ListOn(Empty, new object[] {  });
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Binary("=\u003C", cons2.Head, arg1);
+            }))
+            {
+                object temp3 = Binary("\u002B", cons2.Head, 1L);
+                object temp4 = Builtin("erlang", "max", new object[] { temp3, arg1 });
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            object temp5 = ListOn(Empty, new object[] { });
+
             return Binary("=/=", arg0, temp5);
         }
     }
@@ -2564,8 +3156,10 @@ internal static partial class Pass_sofs
             object temp4 = (Truth(temp2) ? Evaluate(() =>
             {
                 object temp3 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
                 return Binary("=\u003C", arg1, temp3);
             }) : "false");
+
             return (Truth(temp4) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg1, 1L);
@@ -2574,15 +3168,17 @@ internal static partial class Pass_sofs
         {
             return Binary("\u003E", arg1, 1L);
         }
-            return "error";
+
+        return "error";
     }
 
     // sofs:inverse_substitution/3
     internal static object Run_inverse_substitution_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_sofs.Run_fun_rearr_3(arg0, arg1, temp2);
-            return Pass_sofs.Run_sort_2(arg2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_sofs.Run_fun_rearr_3(arg0, arg1, temp2);
+
+        return Pass_sofs.Run_sort_2(arg2, temp3);
     }
 
     // sofs:fun_rearr/3
@@ -2593,22 +3189,22 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = arg1;
-            object temp4 = Apply(temp3, new object[] { cons2.Head });
-            object temp5 = new object[] { temp4, cons2.Head };
-            object temp6 = new Link(temp5, arg2);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        throw NoClause("sofs", "fun_rearr", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons2)
+            {
+                object temp3 = arg1;
+                object temp4 = Apply(temp3, new object[] { cons2.Head });
+                object temp5 = new object[] { temp4, cons2.Head };
+                object temp6 = new Link(temp5, arg2);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp6;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg2;
+            }
+            throw NoClause("sofs", "fun_rearr", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2619,21 +3215,22 @@ internal static partial class Pass_sofs
         {
             return arg0;
         }
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_sofs.Run_unify_types1_2(arg0, arg1);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw")
             {
-                tried2 = Pass_sofs.Run_unify_types1_2(arg0, arg1);
+                return tuple6[1];
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw")
-                {
-                    return tuple6[1];
-                }
-                throw;
-            }
-            return tried2;
+            throw;
+        }
+
+        return tried2;
     }
 
     // sofs:unify_types1/2
@@ -2657,25 +3254,39 @@ internal static partial class Pass_sofs
         if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && arg1 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
         {
             object temp4 = Pass_sofs.Run_unify_types1_2(cons2.Head, cons3.Head);
+
             return new Link(temp4, Empty);
         }
         if (Guard(() =>
         {
             object temp5 = Builtin("erlang", "tuple_size", new object[] { arg0 });
             object temp6 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
             return Binary("=:=", temp5, temp6);
         }))
         {
             object temp7 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            object temp8 = ListOn(Empty, new object[] {  });
-            return Pass_sofs.Run_unify_typesl_4(temp7, arg0, arg1, temp8);
+            object temp8 = ListOn(Empty, new object[] { });
+
+            return Pass_sofs.Run_unify_typesl_4(
+                temp7,
+                arg0,
+                arg1,
+                temp8
+            );
         }
-            object temp9 = ListOn(Empty, new object[] {  });
-            return Builtin("erlang", "throw", new object[] { temp9 });
+        object temp9 = ListOn(Empty, new object[] { });
+
+        return Builtin("erlang", "throw", new object[] { temp9 });
     }
 
     // sofs:unify_typesl/4
-    internal static object Run_unify_typesl_4(object next0, object next1, object next2, object next3)
+    internal static object Run_unify_typesl_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2683,10 +3294,10 @@ internal static partial class Pass_sofs
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (Same(arg0, 0L))
-        {
-            return Builtin("erlang", "list_to_tuple", new object[] { arg3 });
-        }
+            if (Same(arg0, 0L))
+            {
+                return Builtin("erlang", "list_to_tuple", new object[] { arg3 });
+            }
             object temp2 = Builtin("erlang", "element", new object[] { arg0, arg1 });
             object temp3 = Builtin("erlang", "element", new object[] { arg0, arg2 });
             object temp4 = Pass_sofs.Run_unify_types1_2(temp2, temp3);
@@ -2708,7 +3319,8 @@ internal static partial class Pass_sofs
         {
             return "true";
         }
-            return Pass_sofs.Run_match_types1_2(arg0, arg1);
+
+        return Pass_sofs.Run_match_types1_2(arg0, arg1);
     }
 
     // sofs:match_types1/2
@@ -2718,37 +3330,40 @@ internal static partial class Pass_sofs
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg1, arg0) && Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { arg0 });
-        }))
-        {
-            return "true";
-        }
-        if (arg0 is "_")
-        {
-            return "true";
-        }
-        if (arg1 is "_")
-        {
-            return "true";
-        }
-        if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && arg1 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
-        {
-            next0 = cons2.Head;
-            next1 = cons3.Head;
-            continue;
-        }
-        if (Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            object temp5 = Builtin("erlang", "tuple_size", new object[] { arg1 });
-            return Binary("=:=", temp4, temp5);
-        }))
-        {
-            object temp6 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            return Pass_sofs.Run_match_typesl_3(temp6, arg0, arg1);
-        }
+            if (Same(arg1, arg0) && Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { arg0 });
+            }))
+            {
+                return "true";
+            }
+            if (arg0 is "_")
+            {
+                return "true";
+            }
+            if (arg1 is "_")
+            {
+                return "true";
+            }
+            if (arg0 is Link cons2 && ReferenceEquals(cons2.Tail, Empty) && arg1 is Link cons3 && ReferenceEquals(cons3.Tail, Empty))
+            {
+                next0 = cons2.Head;
+                next1 = cons3.Head;
+                continue;
+            }
+            if (Guard(() =>
+            {
+                object temp4 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+                object temp5 = Builtin("erlang", "tuple_size", new object[] { arg1 });
+
+                return Binary("=:=", temp4, temp5);
+            }))
+            {
+                object temp6 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
+                return Pass_sofs.Run_match_typesl_3(temp6, arg0, arg1);
+            }
+
             return "false";
         }
     }
@@ -2761,10 +3376,10 @@ internal static partial class Pass_sofs
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Same(arg0, 0L))
-        {
-            return "true";
-        }
+            if (Same(arg0, 0L))
+            {
+                return "true";
+            }
             object temp2 = Builtin("erlang", "element", new object[] { arg0, arg1 });
             object temp3 = Builtin("erlang", "element", new object[] { arg0, arg2 });
             object temp4 = Pass_sofs.Run_match_types1_2(temp2, temp3);

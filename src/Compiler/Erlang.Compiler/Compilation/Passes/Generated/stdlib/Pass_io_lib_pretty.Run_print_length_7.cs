@@ -25,10 +25,19 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_io_lib_pretty
 {
     // io_lib_pretty:print_length/7
-    internal static object Run_print_length_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (ReferenceEquals(arg0, Empty))
         {
@@ -41,6 +50,7 @@ internal static partial class Pass_io_lib_pretty
         if (arg0 is Table map3 && Guard(() =>
         {
             object temp4 = Builtin("erlang", "map_size", new object[] { arg0 });
+
             return Binary("=:=", temp4, 0L);
         }))
         {
@@ -54,6 +64,7 @@ internal static partial class Pass_io_lib_pretty
             object temp5 = Pass_io_lib_pretty.Run_write_atom_2(arg0, arg4);
             _ = temp5;
             object temp6 = Pass_io_lib.Run_chars_length_1(temp5);
+
             return new object[] { temp5, temp6, 0L, "no_more" };
         }
         if (Guard(() =>
@@ -64,7 +75,12 @@ internal static partial class Pass_io_lib_pretty
             object temp7 = arg5;
             object temp8 = (Truth(temp7) ? Evaluate(() =>
             {
-                return Pass_io_lib_pretty.Run_printable_list_4(arg0, arg1, arg2, arg4);
+                return Pass_io_lib_pretty.Run_printable_list_4(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg4
+                );
             }) : "false");
             if (temp8 is "true")
             {
@@ -74,6 +90,7 @@ internal static partial class Pass_io_lib_pretty
                     throw Failure("badmatch", temp10);
                 }
                 _ = temp10;
+
                 return new object[] { tuple11[0], tuple11[1], 0L, "no_more" };
             }
             if (temp8 is object[] { Length: 2 } tuple12 && tuple12[0] is "true")
@@ -86,31 +103,54 @@ internal static partial class Pass_io_lib_pretty
                 _ = temp13;
                 object temp15 = new Link(tuple14[0], Text("..."));
                 object temp16 = Binary("\u002B", 3L, tuple14[1]);
+
                 return new object[] { temp15, temp16, 0L, "no_more" };
             }
             if (temp8 is "false")
             {
-                object temp17 = Pass_io_lib_pretty.Run_print_length_list_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+                object temp17 = Pass_io_lib_pretty.Run_print_length_list_7(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 if (temp17 is object[] { Length: 4 } tuple19 && Guard(() =>
                 {
                     return Binary("\u003E", tuple19[2], 0L);
                 }))
                 {
-                    object temp26 = new Closure(2, args20 =>
+                    object temp26 = new Closure(
+                        2,
+                        args20 =>
                     {
                         object result22;
                         object merged_T1_24;
                         object merged_Dd_25;
-                            object temp23 = Binary("\u002B", arg1, args20[1]);
-                            result22 = Pass_io_lib_pretty.Run_print_length_7(arg0, temp23, args20[0], arg3, arg4, arg5, arg6);
+                        object temp23 = Binary("\u002B", arg1, args20[1]);
+                        result22 = Pass_io_lib_pretty.Run_print_length_7(
+                            arg0,
+                            temp23,
+                            args20[0],
+                            arg3,
+                            arg4,
+                            arg5,
+                            arg6
+                        );
                         merged_T1_24 = args20[0];
                         merged_Dd_25 = args20[1];
+
                         return result22;
-                    });
+                    }
+                    );
                     _ = temp26;
+
                     return new object[] { tuple19[0], tuple19[1], tuple19[2], temp26 };
                 }
-                    return temp17;
+
+                return temp17;
             }
             throw Failure("case_clause", temp8);
         }
@@ -122,12 +162,14 @@ internal static partial class Pass_io_lib_pretty
             object temp27 = Pass_io_lib.Run_write_1(arg0);
             _ = temp27;
             object temp28 = Builtin("erlang", "iolist_size", new object[] { temp27 });
+
             return new object[] { temp27, temp28, 0L, "no_more" };
         }
         if (Guard(() =>
         {
             object temp29 = Builtin("erlang", "element", new object[] { 1L, arg0 });
             object temp30 = Builtin("erlang", "is_atom", new object[] { temp29 });
+
             return (Truth(temp30) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_function", new object[] { arg3 });
@@ -141,78 +183,181 @@ internal static partial class Pass_io_lib_pretty
             object temp35 = Apply(temp31, new object[] { temp32, temp34 });
             if (temp35 is "no")
             {
-                return Pass_io_lib_pretty.Run_print_length_tuple_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+                return Pass_io_lib_pretty.Run_print_length_tuple_7(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
             }
-                return Pass_io_lib_pretty.Run_print_length_record_8(arg0, arg1, arg2, arg3, temp35, arg4, arg5, arg6);
+
+            return Pass_io_lib_pretty.Run_print_length_record_8(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp35,
+                arg4,
+                arg5,
+                arg6
+            );
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_tuple", new object[] { arg0 });
         }))
         {
-            return Pass_io_lib_pretty.Run_print_length_tuple_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+            return Pass_io_lib_pretty.Run_print_length_tuple_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_map", new object[] { arg0 });
         }))
         {
-            return Pass_io_lib_pretty.Run_print_length_map_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+            return Pass_io_lib_pretty.Run_print_length_map_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
         }
         if (arg0 is BitString bits37 && StartBits(out var offset38) && offset38 == bits37.BitLength)
         {
             return new object[] { Text("\u003C\u003C\u003E\u003E"), 4L, 0L, "no_more" };
         }
-        if (arg0 is BitString bits39 && StartBits(out var offset40) && ReadBits(bits39, ref offset40, "binary", null, 1, "big", false, out var field41) && offset40 == bits39.BitLength && Same(arg1, 1L))
+        if (arg0 is BitString bits39 && StartBits(out var offset40) && ReadBits(
+            bits39,
+            ref offset40,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field41
+        ) && offset40 == bits39.BitLength && Same(arg1, 1L))
         {
-            object temp48 = new Closure(2, args42 =>
+            object temp48 = new Closure(
+                2,
+                args42 =>
             {
                 object result44;
                 object merged_T1_46;
                 object merged_Dd_47;
-                    object temp45 = Binary("\u002B", 1L, args42[1]);
-                    result44 = Pass_io_lib_pretty.Run_print_length_7(arg0, temp45, args42[0], arg3, arg4, arg5, arg6);
+                object temp45 = Binary("\u002B", 1L, args42[1]);
+                result44 = Pass_io_lib_pretty.Run_print_length_7(
+                    arg0,
+                    temp45,
+                    args42[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 merged_T1_46 = args42[0];
                 merged_Dd_47 = args42[1];
+
                 return result44;
-            });
+            }
+            );
             _ = temp48;
+
             return new object[] { Text("\u003C\u003C...\u003E\u003E"), 7L, 3L, temp48 };
         }
-        if (arg0 is BitString bits49 && StartBits(out var offset50) && ReadBits(bits49, ref offset50, "binary", null, 1, "big", false, out var field51) && offset50 == bits49.BitLength)
+        if (arg0 is BitString bits49 && StartBits(out var offset50) && ReadBits(
+            bits49,
+            ref offset50,
+            "binary",
+            null,
+            1,
+            "big",
+            false,
+            out var field51
+        ) && offset50 == bits49.BitLength)
         {
-            return Pass_io_lib_pretty.Run_print_length_binary_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+            return Pass_io_lib_pretty.Run_print_length_binary_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_record", new object[] { arg0 });
         }))
         {
-            return Pass_io_lib_pretty.Run_print_length_native_record_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+            return Pass_io_lib_pretty.Run_print_length_native_record_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
         }
-            object temp52 = Pass_io_lib.Run_write_1(arg0);
-            _ = temp52;
-            object temp53 = Pass_io_lib.Run_chars_length_1(temp52);
-            return new object[] { temp52, temp53, 0L, "no_more" };
+        object temp52 = Pass_io_lib.Run_write_1(arg0);
+        _ = temp52;
+        object temp53 = Pass_io_lib.Run_chars_length_1(temp52);
+
+        return new object[] { temp52, temp53, 0L, "no_more" };
     }
 
     // io_lib_pretty:print_length_map/7
-    internal static object Run_print_length_map_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_map_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg1, 1L))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", 1L, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_map_7(arg0, temp5, args2[0], arg3, arg4, arg5, arg6);
+                object temp5 = Binary("\u002B", 1L, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_map_7(
+                    arg0,
+                    temp5,
+                    args2[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { Text("#{...}"), 6L, 3L, temp8 };
         }
         if (Guard(() =>
@@ -225,7 +370,16 @@ internal static partial class Pass_io_lib_pretty
             _ = temp10;
             object temp11 = Binary("-", arg1, 1L);
             object temp12 = Pass_io_lib_pretty.Run_tsub_2(arg2, 3L);
-            object temp13 = Pass_io_lib_pretty.Run_print_length_map_pairs_8(temp10, arg1, temp11, temp12, arg3, arg4, arg5, arg6);
+            object temp13 = Pass_io_lib_pretty.Run_print_length_map_pairs_8(
+                temp10,
+                arg1,
+                temp11,
+                temp12,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
             _ = temp13;
             object temp14 = Pass_io_lib_pretty.Run_list_length_3(temp13, 3L, 0L);
             if (!(temp14 is object[] { Length: 2 } tuple15))
@@ -234,22 +388,50 @@ internal static partial class Pass_io_lib_pretty
             }
             _ = temp14;
             object temp16 = new object[] { "map", temp13 };
+
             return new object[] { temp16, tuple15[0], tuple15[1], "no_more" };
         }
         throw NoClause("io_lib_pretty", "print_length_map", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // io_lib_pretty:print_length_map_pairs/8
-    internal static object Run_print_length_map_pairs_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_map_pairs_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_print_length_map_pairs_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_print_length_map_pairs_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_print_length_map_pairs_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_print_length_map_pairs_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (arg0 is "none")
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if ((Guard(() =>
         {
@@ -259,18 +441,32 @@ internal static partial class Pass_io_lib_pretty
             return Binary("=:=", arg3, 0L);
         })))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", arg1, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_map_pairs_8(arg0, temp5, arg2, args2[0], arg4, arg5, arg6, arg7);
+                object temp5 = Binary("\u002B", arg1, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_map_pairs_8(
+                    arg0,
+                    temp5,
+                    arg2,
+                    args2[0],
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { "dots", 3L, 3L, temp8 };
         }
         if (arg0 is object[] { Length: 3 } tuple9)
@@ -293,7 +489,16 @@ internal static partial class Pass_io_lib_pretty
             }
             object temp13 = result12;
             _ = temp13;
-            object temp14 = Pass_io_lib_pretty.Run_print_length_map_pair_8(tuple9[0], tuple9[1], arg2, temp13, arg4, arg5, arg6, arg7);
+            object temp14 = Pass_io_lib_pretty.Run_print_length_map_pair_8(
+                tuple9[0],
+                tuple9[1],
+                arg2,
+                temp13,
+                arg4,
+                arg5,
+                arg6,
+                arg7
+            );
             _ = temp14;
             object temp15 = temp14;
             if (!(temp15 is object[] { Length: 4 } tuple16))
@@ -304,100 +509,200 @@ internal static partial class Pass_io_lib_pretty
             object temp17 = temp14;
             object temp18 = Binary("-", arg1, 1L);
             object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple16[1]);
-            return TransferCons(temp17, () => Pass_io_lib_pretty.Step_Run_print_length_map_pairs_8(temp10, temp18, arg2, temp19, arg4, arg5, arg6, arg7));
+
+            return TransferCons(temp17, () => Pass_io_lib_pretty.Step_Run_print_length_map_pairs_8(
+                temp10,
+                temp18,
+                arg2,
+                temp19,
+                arg4,
+                arg5,
+                arg6,
+                arg7
+            ));
         }
         throw NoClause("io_lib_pretty", "print_length_map_pairs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }
 
     // io_lib_pretty:print_length_map_pair/8
-    internal static object Run_print_length_map_pair_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_map_pair_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-            object temp2 = Pass_io_lib_pretty.Run_print_length_7(arg0, arg2, arg3, arg4, arg5, arg6, arg7);
-            object temp3 = temp2;
-            if (!(temp3 is object[] { Length: 4 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Binary("\u002B", tuple4[1], 4L);
-            _ = temp5;
-            object temp6 = Pass_io_lib_pretty.Run_tsub_2(arg3, temp5);
-            object temp7 = Pass_io_lib_pretty.Run_print_length_7(arg1, arg2, temp6, arg4, arg5, arg6, arg7);
-            object temp8 = temp7;
-            if (!(temp8 is object[] { Length: 4 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = new object[] { "map_pair", temp2, temp7 };
-            object temp11 = Binary("\u002B", temp5, tuple9[1]);
-            object temp12 = Binary("\u002B", tuple4[2], tuple9[2]);
-            return new object[] { temp10, temp11, temp12, "no_more" };
+        object temp2 = Pass_io_lib_pretty.Run_print_length_7(
+            arg0,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        );
+        object temp3 = temp2;
+        if (!(temp3 is object[] { Length: 4 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Binary("\u002B", tuple4[1], 4L);
+        _ = temp5;
+        object temp6 = Pass_io_lib_pretty.Run_tsub_2(arg3, temp5);
+        object temp7 = Pass_io_lib_pretty.Run_print_length_7(
+            arg1,
+            arg2,
+            temp6,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        );
+        object temp8 = temp7;
+        if (!(temp8 is object[] { Length: 4 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = new object[] { "map_pair", temp2, temp7 };
+        object temp11 = Binary("\u002B", temp5, tuple9[1]);
+        object temp12 = Binary("\u002B", tuple4[2], tuple9[2]);
+
+        return new object[] { temp10, temp11, temp12, "no_more" };
     }
 
     // io_lib_pretty:print_length_native_record/7
-    internal static object Run_print_length_native_record_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_native_record_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg1, 1L))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", 1L, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_native_record_7(arg0, temp5, args2[0], arg3, arg4, arg5, arg6);
+                object temp5 = Binary("\u002B", 1L, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_native_record_7(
+                    arg0,
+                    temp5,
+                    args2[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
             object temp9 = Unary("-", 1L);
-            object temp10 = Pass_io_lib.Run_write_5(arg0, 1L, arg4, arg6, temp9);
+            object temp10 = Pass_io_lib.Run_write_5(
+                arg0,
+                1L,
+                arg4,
+                arg6,
+                temp9
+            );
             _ = temp10;
             object temp11 = Pass_io_lib.Run_chars_length_1(temp10);
+
             return new object[] { temp10, temp11, 3L, temp8 };
         }
-            object temp12 = Pass_records.Run_get_module_1(arg0);
-            object temp13 = Pass_io_lib_pretty.Run_write_atom_2(temp12, arg4);
-            object temp14 = Pass_records.Run_get_name_1(arg0);
-            object temp15 = Pass_io_lib_pretty.Run_write_atom_2(temp14, arg4);
-            object temp16 = ListOn(Empty, new object[] { 35L, temp13, 58L, temp15 });
-            _ = temp16;
-            object temp17 = Pass_io_lib.Run_chars_length_1(temp16);
-            _ = temp17;
-            object temp18 = Binary("\u002B", temp17, 2L);
-            object temp19 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp18);
-            _ = temp19;
-            object temp20 = Pass_records.Run_get_field_names_1(arg0);
-            _ = temp20;
-            object temp21 = Binary("-", arg1, 1L);
-            object temp22 = Pass_io_lib_pretty.Run_print_length_native_record_fields_8(temp20, arg0, temp21, temp19, arg3, arg4, arg5, arg6);
-            _ = temp22;
-            object temp23 = Binary("\u002B", temp17, 2L);
-            object temp24 = Pass_io_lib_pretty.Run_list_length_3(temp22, temp23, 0L);
-            if (!(temp24 is object[] { Length: 2 } tuple25))
-            {
-                throw Failure("badmatch", temp24);
-            }
-            _ = temp24;
-            object temp26 = new object[] { temp16, temp17 };
-            object temp27 = new Link(temp26, temp22);
-            object temp28 = new object[] { "record", temp27 };
-            return new object[] { temp28, tuple25[0], tuple25[1], "no_more" };
+        object temp12 = Pass_records.Run_get_module_1(arg0);
+        object temp13 = Pass_io_lib_pretty.Run_write_atom_2(temp12, arg4);
+        object temp14 = Pass_records.Run_get_name_1(arg0);
+        object temp15 = Pass_io_lib_pretty.Run_write_atom_2(temp14, arg4);
+        object temp16 = ListOn(Empty, new object[] { 35L, temp13, 58L, temp15 });
+        _ = temp16;
+        object temp17 = Pass_io_lib.Run_chars_length_1(temp16);
+        _ = temp17;
+        object temp18 = Binary("\u002B", temp17, 2L);
+        object temp19 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp18);
+        _ = temp19;
+        object temp20 = Pass_records.Run_get_field_names_1(arg0);
+        _ = temp20;
+        object temp21 = Binary("-", arg1, 1L);
+        object temp22 = Pass_io_lib_pretty.Run_print_length_native_record_fields_8(
+            temp20,
+            arg0,
+            temp21,
+            temp19,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        );
+        _ = temp22;
+        object temp23 = Binary("\u002B", temp17, 2L);
+        object temp24 = Pass_io_lib_pretty.Run_list_length_3(temp22, temp23, 0L);
+        if (!(temp24 is object[] { Length: 2 } tuple25))
+        {
+            throw Failure("badmatch", temp24);
+        }
+        _ = temp24;
+        object temp26 = new object[] { temp16, temp17 };
+        object temp27 = new Link(temp26, temp22);
+        object temp28 = new object[] { "record", temp27 };
+
+        return new object[] { temp28, tuple25[0], tuple25[1], "no_more" };
     }
 
     // io_lib_pretty:print_length_native_record_fields/8
-    internal static object Run_print_length_native_record_fields_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_native_record_fields_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_print_length_native_record_fields_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_print_length_native_record_fields_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_print_length_native_record_fields_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_print_length_native_record_fields_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if ((Guard(() =>
         {
@@ -407,23 +712,37 @@ internal static partial class Pass_io_lib_pretty
             return Binary("=:=", arg3, 0L);
         })))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", arg2, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_native_record_fields_8(arg0, arg1, temp5, args2[0], arg4, arg5, arg6, arg7);
+                object temp5 = Binary("\u002B", arg2, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_native_record_fields_8(
+                    arg0,
+                    arg1,
+                    temp5,
+                    args2[0],
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { "dots", 3L, 3L, temp8 };
         }
         if (arg0 is Link cons9)
         {
-            object temp10 = ListOn(Empty, new object[] {  });
+            object temp10 = ListOn(Empty, new object[] { });
             object temp11 = Binary("==", cons9.Tail, temp10);
             object result12;
             if (temp11 is "true")
@@ -448,7 +767,15 @@ internal static partial class Pass_io_lib_pretty
             object temp17 = Pass_records.Run_get_2(cons9.Head, arg1);
             object temp18 = Binary("-", arg2, 1L);
             object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp13, temp16);
-            object temp20 = Pass_io_lib_pretty.Run_print_length_7(temp17, temp18, temp19, arg4, arg5, arg6, arg7);
+            object temp20 = Pass_io_lib_pretty.Run_print_length_7(
+                temp17,
+                temp18,
+                temp19,
+                arg4,
+                arg5,
+                arg6,
+                arg7
+            );
             object temp21 = temp20;
             if (!(temp21 is object[] { Length: 4 } tuple22))
             {
@@ -461,66 +788,139 @@ internal static partial class Pass_io_lib_pretty
             object temp26 = Binary("-", arg2, 1L);
             object temp27 = Binary("\u002B", temp16, tuple22[1]);
             object temp28 = Pass_io_lib_pretty.Run_tsub_2(temp13, temp27);
-            return TransferCons(temp25, () => Pass_io_lib_pretty.Step_Run_print_length_native_record_fields_8(cons9.Tail, arg1, temp26, temp28, arg4, arg5, arg6, arg7));
+
+            return TransferCons(
+                temp25,
+                () => Pass_io_lib_pretty.Step_Run_print_length_native_record_fields_8(
+                    cons9.Tail,
+                    arg1,
+                    temp26,
+                    temp28,
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                )
+            );
         }
         throw NoClause("io_lib_pretty", "print_length_native_record_fields", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }
 
     // io_lib_pretty:print_length_tuple/7
-    internal static object Run_print_length_tuple_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_tuple_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (Same(arg1, 1L))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", 1L, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_tuple_7(arg0, temp5, args2[0], arg3, arg4, arg5, arg6);
+                object temp5 = Binary("\u002B", 1L, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_tuple_7(
+                    arg0,
+                    temp5,
+                    args2[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { Text("{...}"), 5L, 3L, temp8 };
         }
-            object temp9 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
-            object temp10 = Pass_io_lib_pretty.Run_print_length_tuple1_8(arg0, 1L, arg1, temp9, arg3, arg4, arg5, arg6);
-            _ = temp10;
-            object temp11 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-            object temp12 = Builtin("erlang", "is_atom", new object[] { temp11 });
-            object temp14 = (Truth(temp12) ? Evaluate(() =>
-            {
-                object temp13 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-                return Binary("\u003E", temp13, 1L);
-            }) : "false");
-            _ = temp14;
-            object temp15 = Pass_io_lib_pretty.Run_list_length_3(temp10, 2L, 0L);
-            if (!(temp15 is object[] { Length: 2 } tuple16))
-            {
-                throw Failure("badmatch", temp15);
-            }
-            _ = temp15;
-            object temp17 = new object[] { "tuple", temp14, temp10 };
-            return new object[] { temp17, tuple16[0], tuple16[1], "no_more" };
+        object temp9 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
+        object temp10 = Pass_io_lib_pretty.Run_print_length_tuple1_8(
+            arg0,
+            1L,
+            arg1,
+            temp9,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        );
+        _ = temp10;
+        object temp11 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+        object temp12 = Builtin("erlang", "is_atom", new object[] { temp11 });
+        object temp14 = (Truth(temp12) ? Evaluate(() =>
+        {
+            object temp13 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
+            return Binary("\u003E", temp13, 1L);
+        }) : "false");
+        _ = temp14;
+        object temp15 = Pass_io_lib_pretty.Run_list_length_3(temp10, 2L, 0L);
+        if (!(temp15 is object[] { Length: 2 } tuple16))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp17 = new object[] { "tuple", temp14, temp10 };
+
+        return new object[] { temp17, tuple16[0], tuple16[1], "no_more" };
     }
 
     // io_lib_pretty:print_length_tuple1/8
-    internal static object Run_print_length_tuple1_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_tuple1_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_print_length_tuple1_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_print_length_tuple1_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_print_length_tuple1_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_print_length_tuple1_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+
             return Binary("\u003E", arg1, temp2);
         }))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if ((Guard(() =>
         {
@@ -530,114 +930,211 @@ internal static partial class Pass_io_lib_pretty
             return Binary("=:=", arg3, 0L);
         })))
         {
-            object temp9 = new Closure(2, args3 =>
+            object temp9 = new Closure(
+                2,
+                args3 =>
             {
                 object result5;
                 object merged_T1_7;
                 object merged_Dd_8;
-                    object temp6 = Binary("\u002B", arg2, args3[1]);
-                    result5 = Pass_io_lib_pretty.Run_print_length_tuple1_8(arg0, arg1, temp6, args3[0], arg4, arg5, arg6, arg7);
+                object temp6 = Binary("\u002B", arg2, args3[1]);
+                result5 = Pass_io_lib_pretty.Run_print_length_tuple1_8(
+                    arg0,
+                    arg1,
+                    temp6,
+                    args3[0],
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                );
                 merged_T1_7 = args3[0];
                 merged_Dd_8 = args3[1];
+
                 return result5;
-            });
+            }
+            );
             _ = temp9;
+
             return new object[] { "dots", 3L, 3L, temp9 };
         }
-            object temp10 = Builtin("erlang", "element", new object[] { arg1, arg0 });
-            _ = temp10;
-            object temp11 = Builtin("erlang", "tuple_size", new object[] { arg0 });
-            object temp12 = Binary("=:=", arg1, temp11);
-            object result13;
-            if (temp12 is "false")
-            {
-                result13 = Pass_io_lib_pretty.Run_tsub_2(arg3, 1L);
-            }
-            else if (temp12 is "true")
-            {
-                result13 = arg3;
-            }
-            else
-            {
-                throw Failure("case_clause", temp12);
-            }
-            object temp14 = result13;
-            _ = temp14;
-            object temp15 = Binary("-", arg2, 1L);
-            object temp16 = Pass_io_lib_pretty.Run_print_length_7(temp10, temp15, temp14, arg4, arg5, arg6, arg7);
-            object temp17 = temp16;
-            if (!(temp17 is object[] { Length: 4 } tuple18))
-            {
-                throw Failure("badmatch", temp17);
-            }
-            _ = temp17;
-            object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp14, tuple18[1]);
-            _ = temp19;
-            object temp20 = temp16;
-            object temp21 = Binary("\u002B", arg1, 1L);
-            object temp22 = Binary("-", arg2, 1L);
-            return TransferCons(temp20, () => Pass_io_lib_pretty.Step_Run_print_length_tuple1_8(arg0, temp21, temp22, temp19, arg4, arg5, arg6, arg7));
+        object temp10 = Builtin("erlang", "element", new object[] { arg1, arg0 });
+        _ = temp10;
+        object temp11 = Builtin("erlang", "tuple_size", new object[] { arg0 });
+        object temp12 = Binary("=:=", arg1, temp11);
+        object result13;
+        if (temp12 is "false")
+        {
+            result13 = Pass_io_lib_pretty.Run_tsub_2(arg3, 1L);
+        }
+        else if (temp12 is "true")
+        {
+            result13 = arg3;
+        }
+        else
+        {
+            throw Failure("case_clause", temp12);
+        }
+        object temp14 = result13;
+        _ = temp14;
+        object temp15 = Binary("-", arg2, 1L);
+        object temp16 = Pass_io_lib_pretty.Run_print_length_7(
+            temp10,
+            temp15,
+            temp14,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        );
+        object temp17 = temp16;
+        if (!(temp17 is object[] { Length: 4 } tuple18))
+        {
+            throw Failure("badmatch", temp17);
+        }
+        _ = temp17;
+        object temp19 = Pass_io_lib_pretty.Run_tsub_2(temp14, tuple18[1]);
+        _ = temp19;
+        object temp20 = temp16;
+        object temp21 = Binary("\u002B", arg1, 1L);
+        object temp22 = Binary("-", arg2, 1L);
+
+        return TransferCons(temp20, () => Pass_io_lib_pretty.Step_Run_print_length_tuple1_8(
+            arg0,
+            temp21,
+            temp22,
+            temp19,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
     // io_lib_pretty:print_length_record/8
-    internal static object Run_print_length_record_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_record_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (Same(arg1, 1L))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", 1L, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_record_8(arg0, temp5, args2[0], arg3, arg4, arg5, arg6, arg7);
+                object temp5 = Binary("\u002B", 1L, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_record_8(
+                    arg0,
+                    temp5,
+                    args2[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { Text("{...}"), 5L, 3L, temp8 };
         }
-            object temp9 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-            object temp10 = Pass_io_lib_pretty.Run_write_atom_2(temp9, arg5);
-            object temp11 = new Link(35L, temp10);
-            _ = temp11;
-            object temp12 = Pass_io_lib.Run_chars_length_1(temp11);
-            _ = temp12;
-            object temp13 = Binary("\u002B", temp12, 2L);
-            object temp14 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp13);
-            _ = temp14;
-            object temp15 = Binary("-", arg1, 1L);
-            object temp16 = Pass_io_lib_pretty.Run_print_length_fields_9(arg4, temp15, temp14, arg0, 2L, arg3, arg5, arg6, arg7);
-            _ = temp16;
-            object temp17 = Binary("\u002B", temp12, 2L);
-            object temp18 = Pass_io_lib_pretty.Run_list_length_3(temp16, temp17, 0L);
-            if (!(temp18 is object[] { Length: 2 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = new object[] { temp11, temp12 };
-            object temp21 = new Link(temp20, temp16);
-            object temp22 = new object[] { "record", temp21 };
-            return new object[] { temp22, tuple19[0], tuple19[1], "no_more" };
+        object temp9 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+        object temp10 = Pass_io_lib_pretty.Run_write_atom_2(temp9, arg5);
+        object temp11 = new Link(35L, temp10);
+        _ = temp11;
+        object temp12 = Pass_io_lib.Run_chars_length_1(temp11);
+        _ = temp12;
+        object temp13 = Binary("\u002B", temp12, 2L);
+        object temp14 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp13);
+        _ = temp14;
+        object temp15 = Binary("-", arg1, 1L);
+        object temp16 = Pass_io_lib_pretty.Run_print_length_fields_9(
+            arg4,
+            temp15,
+            temp14,
+            arg0,
+            2L,
+            arg3,
+            arg5,
+            arg6,
+            arg7
+        );
+        _ = temp16;
+        object temp17 = Binary("\u002B", temp12, 2L);
+        object temp18 = Pass_io_lib_pretty.Run_list_length_3(temp16, temp17, 0L);
+        if (!(temp18 is object[] { Length: 2 } tuple19))
+        {
+            throw Failure("badmatch", temp18);
+        }
+        _ = temp18;
+        object temp20 = new object[] { temp11, temp12 };
+        object temp21 = new Link(temp20, temp16);
+        object temp22 = new object[] { "record", temp21 };
+
+        return new object[] { temp22, tuple19[0], tuple19[1], "no_more" };
     }
 
     // io_lib_pretty:print_length_fields/9
-    internal static object Run_print_length_fields_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Run_print_length_fields_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
-        return CompleteTransfers(Step_Run_print_length_fields_9(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8));
+        return CompleteTransfers(Step_Run_print_length_fields_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8
+        ));
     }
 
-    internal static object Step_Run_print_length_fields_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Step_Run_print_length_fields_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
         if (ReferenceEquals(arg0, Empty) && Guard(() =>
         {
             object temp2 = Builtin("erlang", "tuple_size", new object[] { arg3 });
+
             return Binary("\u003E", arg4, temp2);
         }))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if ((Guard(() =>
         {
@@ -647,18 +1144,33 @@ internal static partial class Pass_io_lib_pretty
             return Binary("=:=", arg2, 0L);
         })))
         {
-            object temp9 = new Closure(2, args3 =>
+            object temp9 = new Closure(
+                2,
+                args3 =>
             {
                 object result5;
                 object merged_T1_7;
                 object merged_Dd_8;
-                    object temp6 = Binary("\u002B", arg1, args3[1]);
-                    result5 = Pass_io_lib_pretty.Run_print_length_fields_9(arg0, temp6, args3[0], arg3, arg4, arg5, arg6, arg7, arg8);
+                object temp6 = Binary("\u002B", arg1, args3[1]);
+                result5 = Pass_io_lib_pretty.Run_print_length_fields_9(
+                    arg0,
+                    temp6,
+                    args3[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6,
+                    arg7,
+                    arg8
+                );
                 merged_T1_7 = args3[0];
                 merged_Dd_8 = args3[1];
+
                 return result5;
-            });
+            }
+            );
             _ = temp9;
+
             return new object[] { "dots", 3L, 3L, temp9 };
         }
         if (arg0 is Link cons10)
@@ -683,7 +1195,16 @@ internal static partial class Pass_io_lib_pretty
             object temp15 = result14;
             _ = temp15;
             object temp16 = Binary("-", arg1, 1L);
-            object temp17 = Pass_io_lib_pretty.Run_print_length_field_8(cons10.Head, temp16, temp15, temp11, arg5, arg6, arg7, arg8);
+            object temp17 = Pass_io_lib_pretty.Run_print_length_field_8(
+                cons10.Head,
+                temp16,
+                temp15,
+                temp11,
+                arg5,
+                arg6,
+                arg7,
+                arg8
+            );
             _ = temp17;
             object temp18 = temp17;
             if (!(temp18 is object[] { Length: 4 } tuple19))
@@ -696,59 +1217,132 @@ internal static partial class Pass_io_lib_pretty
             object temp21 = temp17;
             object temp22 = Binary("-", arg1, 1L);
             object temp23 = Binary("\u002B", arg4, 1L);
-            return TransferCons(temp21, () => Pass_io_lib_pretty.Step_Run_print_length_fields_9(cons10.Tail, temp22, temp20, arg3, temp23, arg5, arg6, arg7, arg8));
+
+            return TransferCons(
+                temp21,
+                () => Pass_io_lib_pretty.Step_Run_print_length_fields_9(
+                    cons10.Tail,
+                    temp22,
+                    temp20,
+                    arg3,
+                    temp23,
+                    arg5,
+                    arg6,
+                    arg7,
+                    arg8
+                )
+            );
         }
         throw NoClause("io_lib_pretty", "print_length_fields", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8 });
     }
 
     // io_lib_pretty:print_length_field/8
-    internal static object Run_print_length_field_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_print_length_field_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-            object temp2 = Pass_io_lib_pretty.Run_write_atom_2(arg0, arg5);
-            _ = temp2;
-            object temp3 = Pass_io_lib.Run_chars_length_1(temp2);
-            object temp4 = Binary("\u002B", temp3, 3L);
-            _ = temp4;
-            object temp5 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp4);
-            object temp6 = Pass_io_lib_pretty.Run_print_length_7(arg3, arg1, temp5, arg4, arg5, arg6, arg7);
-            object temp7 = temp6;
-            if (!(temp7 is object[] { Length: 4 } tuple8))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = new object[] { "field", temp2, temp4, temp6 };
-            object temp10 = Binary("\u002B", temp4, tuple8[1]);
-            return new object[] { temp9, temp10, tuple8[2], "no_more" };
+        object temp2 = Pass_io_lib_pretty.Run_write_atom_2(arg0, arg5);
+        _ = temp2;
+        object temp3 = Pass_io_lib.Run_chars_length_1(temp2);
+        object temp4 = Binary("\u002B", temp3, 3L);
+        _ = temp4;
+        object temp5 = Pass_io_lib_pretty.Run_tsub_2(arg2, temp4);
+        object temp6 = Pass_io_lib_pretty.Run_print_length_7(
+            arg3,
+            arg1,
+            temp5,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        );
+        object temp7 = temp6;
+        if (!(temp7 is object[] { Length: 4 } tuple8))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp9 = new object[] { "field", temp2, temp4, temp6 };
+        object temp10 = Binary("\u002B", temp4, tuple8[1]);
+
+        return new object[] { temp9, temp10, tuple8[2], "no_more" };
     }
 
     // io_lib_pretty:print_length_list/7
-    internal static object Run_print_length_list_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_list_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
-            object temp3 = Pass_io_lib_pretty.Run_print_length_list1_7(arg0, arg1, temp2, arg3, arg4, arg5, arg6);
-            _ = temp3;
-            object temp4 = Pass_io_lib_pretty.Run_list_length_3(temp3, 2L, 0L);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = new object[] { "list", temp3 };
-            return new object[] { temp6, tuple5[0], tuple5[1], "no_more" };
+        object temp2 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
+        object temp3 = Pass_io_lib_pretty.Run_print_length_list1_7(
+            arg0,
+            arg1,
+            temp2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        );
+        _ = temp3;
+        object temp4 = Pass_io_lib_pretty.Run_list_length_3(temp3, 2L, 0L);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = new object[] { "list", temp3 };
+
+        return new object[] { temp6, tuple5[0], tuple5[1], "no_more" };
     }
 
     // io_lib_pretty:print_length_list1/7
-    internal static object Run_print_length_list1_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_list1_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_print_length_list1_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_print_length_list1_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_print_length_list1_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_print_length_list1_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if ((Guard(() =>
         {
@@ -758,23 +1352,36 @@ internal static partial class Pass_io_lib_pretty
             return Binary("=:=", arg2, 0L);
         })))
         {
-            object temp8 = new Closure(2, args2 =>
+            object temp8 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_T1_6;
                 object merged_Dd_7;
-                    object temp5 = Binary("\u002B", arg1, args2[1]);
-                    result4 = Pass_io_lib_pretty.Run_print_length_list1_7(arg0, temp5, args2[0], arg3, arg4, arg5, arg6);
+                object temp5 = Binary("\u002B", arg1, args2[1]);
+                result4 = Pass_io_lib_pretty.Run_print_length_list1_7(
+                    arg0,
+                    temp5,
+                    args2[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
                 merged_T1_6 = args2[0];
                 merged_Dd_7 = args2[1];
+
                 return result4;
-            });
+            }
+            );
             _ = temp8;
+
             return new object[] { "dots", 3L, 3L, temp8 };
         }
         if (arg0 is Link cons9)
         {
-            object temp10 = ListOn(Empty, new object[] {  });
+            object temp10 = ListOn(Empty, new object[] { });
             object temp11 = Binary("=:=", cons9.Tail, temp10);
             object result12;
             if (temp11 is "false")
@@ -792,7 +1399,15 @@ internal static partial class Pass_io_lib_pretty
             object temp13 = result12;
             _ = temp13;
             object temp14 = Binary("-", arg1, 1L);
-            object temp15 = Pass_io_lib_pretty.Run_print_length_7(cons9.Head, temp14, temp13, arg3, arg4, arg5, arg6);
+            object temp15 = Pass_io_lib_pretty.Run_print_length_7(
+                cons9.Head,
+                temp14,
+                temp13,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
             object temp16 = temp15;
             if (!(temp16 is object[] { Length: 4 } tuple17))
             {
@@ -802,10 +1417,28 @@ internal static partial class Pass_io_lib_pretty
             object temp18 = temp15;
             object temp19 = Binary("-", arg1, 1L);
             object temp20 = Pass_io_lib_pretty.Run_tsub_2(temp13, tuple17[1]);
-            return TransferCons(temp18, () => Pass_io_lib_pretty.Step_Run_print_length_list1_7(cons9.Tail, temp19, temp20, arg3, arg4, arg5, arg6));
+
+            return TransferCons(temp18, () => Pass_io_lib_pretty.Step_Run_print_length_list1_7(
+                cons9.Tail,
+                temp19,
+                temp20,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp21 = Binary("-", arg1, 1L);
-            return Pass_io_lib_pretty.Run_print_length_7(arg0, temp21, arg2, arg3, arg4, arg5, arg6);
+        object temp21 = Binary("-", arg1, 1L);
+
+        return Pass_io_lib_pretty.Run_print_length_7(
+            arg0,
+            temp21,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        );
     }
 
     // io_lib_pretty:list_length/3
@@ -819,12 +1452,14 @@ internal static partial class Pass_io_lib_pretty
         {
             object temp4 = Binary("\u002B", arg1, tuple3[1]);
             object temp5 = Binary("\u002B", arg2, tuple3[2]);
+
             return Pass_io_lib_pretty.Run_list_length_tail_3(cons2.Tail, temp4, temp5);
         }
         if (arg0 is object[] { Length: 4 } tuple6)
         {
             object temp7 = Binary("\u002B", arg1, tuple6[1]);
             object temp8 = Binary("\u002B", arg2, tuple6[2]);
+
             return new object[] { temp7, temp8 };
         }
         throw NoClause("io_lib_pretty", "list_length", new object[] { arg0, arg1, arg2 });
@@ -838,33 +1473,42 @@ internal static partial class Pass_io_lib_pretty
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg1, arg2 };
-        }
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
-        {
-            object temp4 = Binary("\u002B", arg1, 1L);
-            object temp5 = Binary("\u002B", temp4, tuple3[1]);
-            object temp6 = Binary("\u002B", arg2, tuple3[2]);
-            next0 = cons2.Tail;
-            next1 = temp5;
-            next2 = temp6;
-            continue;
-        }
-        if (arg0 is object[] { Length: 4 } tuple7)
-        {
-            object temp8 = Binary("\u002B", arg1, 1L);
-            object temp9 = Binary("\u002B", temp8, tuple7[1]);
-            object temp10 = Binary("\u002B", arg2, tuple7[2]);
-            return new object[] { temp9, temp10 };
-        }
-        throw NoClause("io_lib_pretty", "list_length_tail", new object[] { arg0, arg1, arg2 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg1, arg2 };
+            }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
+            {
+                object temp4 = Binary("\u002B", arg1, 1L);
+                object temp5 = Binary("\u002B", temp4, tuple3[1]);
+                object temp6 = Binary("\u002B", arg2, tuple3[2]);
+                next0 = cons2.Tail;
+                next1 = temp5;
+                next2 = temp6;
+                continue;
+            }
+            if (arg0 is object[] { Length: 4 } tuple7)
+            {
+                object temp8 = Binary("\u002B", arg1, 1L);
+                object temp9 = Binary("\u002B", temp8, tuple7[1]);
+                object temp10 = Binary("\u002B", arg2, tuple7[2]);
+
+                return new object[] { temp9, temp10 };
+            }
+            throw NoClause("io_lib_pretty", "list_length_tail", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // io_lib_pretty:print_length_binary/7
-    internal static object Run_print_length_binary_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_print_length_binary_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg4 is object[] { Length: 2 } tuple2 && tuple2[1] is "utf8")
         {
@@ -876,10 +1520,18 @@ internal static partial class Pass_io_lib_pretty
                 object temp5 = Builtin("erlang", "bit_size", new object[] { arg0 });
                 object temp6 = Binary("rem", temp5, 8L);
                 object temp7 = Binary("=:=", temp6, 0L);
+
                 return (Truth(temp7) ? Evaluate(() =>
                 {
                     object temp8 = Pass_io_lib_pretty.Run_tsub_2(arg2, 6L);
-                    return Pass_io_lib_pretty.Run_printable_bin0_5(arg0, temp3, temp8, tuple2[0], "binary");
+
+                    return Pass_io_lib_pretty.Run_printable_bin0_5(
+                        arg0,
+                        temp3,
+                        temp8,
+                        tuple2[0],
+                        "binary"
+                    );
                 }) : "false");
             }) : "false");
             if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "true")
@@ -892,6 +1544,7 @@ internal static partial class Pass_io_lib_pretty
                 _ = temp12;
                 object temp14 = ListOn(Empty, new object[] { 60L, 60L, tuple13[0], 62L, 62L });
                 object temp15 = Binary("\u002B", 4L, tuple13[1]);
+
                 return new object[] { temp14, temp15, 0L, "no_more" };
             }
             if (temp9 is object[] { Length: 2 } tuple16 && tuple16[0] is "false")
@@ -904,6 +1557,7 @@ internal static partial class Pass_io_lib_pretty
                 _ = temp17;
                 object temp19 = ListOn(Empty, new object[] { 60L, 60L, tuple18[0], Text("/utf8\u003E\u003E") });
                 object temp20 = Binary("\u002B", 9L, tuple18[1]);
+
                 return new object[] { temp19, temp20, 0L, "no_more" };
             }
             if (temp9 is object[] { Length: 3 } tuple21 && tuple21[0] is "true" && tuple21[1] is "true")
@@ -914,20 +1568,33 @@ internal static partial class Pass_io_lib_pretty
                     throw Failure("badmatch", temp22);
                 }
                 _ = temp22;
-                object temp30 = new Closure(2, args24 =>
+                object temp30 = new Closure(
+                    2,
+                    args24 =>
                 {
                     object result26;
                     object merged_T1_28;
                     object merged_Dd_29;
-                        object temp27 = Binary("\u002B", arg1, args24[1]);
-                        result26 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp27, args24[0], arg3, arg4, arg5, arg6);
+                    object temp27 = Binary("\u002B", arg1, args24[1]);
+                    result26 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                        arg0,
+                        temp27,
+                        args24[0],
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6
+                    );
                     merged_T1_28 = args24[0];
                     merged_Dd_29 = args24[1];
+
                     return result26;
-                });
+                }
+                );
                 _ = temp30;
                 object temp31 = ListOn(Text("...\u003E\u003E"), new object[] { 60L, 60L, tuple23[0] });
                 object temp32 = Binary("\u002B", 7L, tuple23[1]);
+
                 return new object[] { temp31, temp32, 3L, temp30 };
             }
             if (temp9 is object[] { Length: 3 } tuple33 && tuple33[0] is "false" && tuple33[1] is "true")
@@ -938,168 +1605,255 @@ internal static partial class Pass_io_lib_pretty
                     throw Failure("badmatch", temp34);
                 }
                 _ = temp34;
-                object temp42 = new Closure(2, args36 =>
+                object temp42 = new Closure(
+                    2,
+                    args36 =>
                 {
                     object result38;
                     object merged_T1_40;
                     object merged_Dd_41;
-                        object temp39 = Binary("\u002B", arg1, args36[1]);
-                        result38 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp39, args36[0], arg3, arg4, arg5, arg6);
+                    object temp39 = Binary("\u002B", arg1, args36[1]);
+                    result38 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                        arg0,
+                        temp39,
+                        args36[0],
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6
+                    );
                     merged_T1_40 = args36[0];
                     merged_Dd_41 = args36[1];
+
                     return result38;
-                });
+                }
+                );
                 _ = temp42;
                 object temp43 = ListOn(Text("/utf8...\u003E\u003E"), new object[] { 60L, 60L, tuple35[0] });
                 object temp44 = Binary("\u002B", 12L, tuple35[1]);
+
                 return new object[] { temp43, temp44, 3L, temp42 };
             }
             if (temp9 is "false")
             {
                 object temp45 = new BitString(Convert.FromBase64String(""), 0);
-                object temp46 = Pass_io_lib.Run_write_binary_bin_4(arg0, arg1, arg2, temp45);
+                object temp46 = Pass_io_lib.Run_write_binary_bin_4(
+                    arg0,
+                    arg1,
+                    arg2,
+                    temp45
+                );
                 if (temp46 is object[] { Length: 2 } tuple48 && tuple48[1] is BitString bits49 && StartBits(out var offset50) && offset50 == bits49.BitLength)
                 {
                     object temp51 = new object[] { "bin", tuple48[0] };
                     object temp52 = Builtin("erlang", "iolist_size", new object[] { tuple48[0] });
+
                     return new object[] { temp51, temp52, 0L, "no_more" };
                 }
                 if (temp46 is object[] { Length: 2 } tuple53)
                 {
-                    object temp60 = new Closure(2, args54 =>
+                    object temp60 = new Closure(
+                        2,
+                        args54 =>
                     {
                         object result56;
                         object merged_T1_58;
                         object merged_Dd_59;
-                            object temp57 = Binary("\u002B", arg1, args54[1]);
-                            result56 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp57, args54[0], arg3, arg4, arg5, arg6);
+                        object temp57 = Binary("\u002B", arg1, args54[1]);
+                        result56 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                            arg0,
+                            temp57,
+                            args54[0],
+                            arg3,
+                            arg4,
+                            arg5,
+                            arg6
+                        );
                         merged_T1_58 = args54[0];
                         merged_Dd_59 = args54[1];
+
                         return result56;
-                    });
+                    }
+                    );
                     _ = temp60;
                     object temp61 = new object[] { "bin", tuple53[0] };
                     object temp62 = Builtin("erlang", "iolist_size", new object[] { tuple53[0] });
+
                     return new object[] { temp61, temp62, 3L, temp60 };
                 }
                 throw Failure("case_clause", temp46);
             }
             throw Failure("case_clause", temp9);
         }
-            object temp63 = Binary("-", arg1, 1L);
-            _ = temp63;
-            object temp64 = arg5;
-            object temp69 = (Truth(temp64) ? Evaluate(() =>
+        object temp63 = Binary("-", arg1, 1L);
+        _ = temp63;
+        object temp64 = arg5;
+        object temp69 = (Truth(temp64) ? Evaluate(() =>
+        {
+            object temp65 = Builtin("erlang", "bit_size", new object[] { arg0 });
+            object temp66 = Binary("rem", temp65, 8L);
+            object temp67 = Binary("=:=", temp66, 0L);
+
+            return (Truth(temp67) ? Evaluate(() =>
             {
-                object temp65 = Builtin("erlang", "bit_size", new object[] { arg0 });
-                object temp66 = Binary("rem", temp65, 8L);
-                object temp67 = Binary("=:=", temp66, 0L);
-                return (Truth(temp67) ? Evaluate(() =>
-                {
-                    object temp68 = Pass_io_lib_pretty.Run_tsub_2(arg2, 6L);
-                    return Pass_io_lib_pretty.Run_printable_bin0_5(arg0, temp63, temp68, arg4, "list");
-                }) : "false");
+                object temp68 = Pass_io_lib_pretty.Run_tsub_2(arg2, 6L);
+
+                return Pass_io_lib_pretty.Run_printable_bin0_5(
+                    arg0,
+                    temp63,
+                    temp68,
+                    arg4,
+                    "list"
+                );
             }) : "false");
-            if (temp69 is object[] { Length: 2 } tuple71 && tuple71[0] is "true" && Guard(() =>
+        }) : "false");
+        if (temp69 is object[] { Length: 2 } tuple71 && tuple71[0] is "true" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple71[1] });
+        }))
+        {
+            object temp72 = Pass_io_lib.Run_write_string_2(tuple71[1], 34L);
+            _ = temp72;
+            object temp73 = ListOn(Empty, new object[] { 60L, 60L, temp72, 62L, 62L });
+            object temp74 = Builtin("erlang", "length", new object[] { temp72 });
+            object temp75 = Binary("\u002B", 4L, temp74);
+
+            return new object[] { temp73, temp75, 0L, "no_more" };
+        }
+        if (temp69 is object[] { Length: 2 } tuple76 && tuple76[0] is "false" && Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { tuple76[1] });
+        }))
+        {
+            object temp77 = Pass_io_lib.Run_write_string_2(tuple76[1], 34L);
+            _ = temp77;
+            object temp78 = ListOn(Empty, new object[] { 60L, 60L, temp77, Text("/utf8\u003E\u003E") });
+            object temp79 = Pass_io_lib.Run_chars_length_1(temp77);
+            object temp80 = Binary("\u002B", 9L, temp79);
+
+            return new object[] { temp78, temp80, 0L, "no_more" };
+        }
+        if (temp69 is object[] { Length: 3 } tuple81 && tuple81[0] is "true" && tuple81[1] is "true")
+        {
+            object temp82 = Pass_io_lib.Run_write_string_2(tuple81[2], 34L);
+            _ = temp82;
+            object temp89 = new Closure(
+                2,
+                args83 =>
             {
-                return Builtin("erlang", "is_list", new object[] { tuple71[1] });
-            }))
-            {
-                object temp72 = Pass_io_lib.Run_write_string_2(tuple71[1], 34L);
-                _ = temp72;
-                object temp73 = ListOn(Empty, new object[] { 60L, 60L, temp72, 62L, 62L });
-                object temp74 = Builtin("erlang", "length", new object[] { temp72 });
-                object temp75 = Binary("\u002B", 4L, temp74);
-                return new object[] { temp73, temp75, 0L, "no_more" };
+                object result85;
+                object merged_T1_87;
+                object merged_Dd_88;
+                object temp86 = Binary("\u002B", arg1, args83[1]);
+                result85 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                    arg0,
+                    temp86,
+                    args83[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
+                merged_T1_87 = args83[0];
+                merged_Dd_88 = args83[1];
+
+                return result85;
             }
-            if (temp69 is object[] { Length: 2 } tuple76 && tuple76[0] is "false" && Guard(() =>
+            );
+            _ = temp89;
+            object temp90 = ListOn(Text("...\u003E\u003E"), new object[] { 60L, 60L, temp82 });
+            object temp91 = Builtin("erlang", "length", new object[] { temp82 });
+            object temp92 = Binary("\u002B", 7L, temp91);
+
+            return new object[] { temp90, temp92, 3L, temp89 };
+        }
+        if (temp69 is object[] { Length: 3 } tuple93 && tuple93[0] is "false" && tuple93[1] is "true")
+        {
+            object temp94 = Pass_io_lib.Run_write_string_2(tuple93[2], 34L);
+            _ = temp94;
+            object temp101 = new Closure(
+                2,
+                args95 =>
             {
-                return Builtin("erlang", "is_list", new object[] { tuple76[1] });
-            }))
-            {
-                object temp77 = Pass_io_lib.Run_write_string_2(tuple76[1], 34L);
-                _ = temp77;
-                object temp78 = ListOn(Empty, new object[] { 60L, 60L, temp77, Text("/utf8\u003E\u003E") });
-                object temp79 = Pass_io_lib.Run_chars_length_1(temp77);
-                object temp80 = Binary("\u002B", 9L, temp79);
-                return new object[] { temp78, temp80, 0L, "no_more" };
+                object result97;
+                object merged_T1_99;
+                object merged_Dd_100;
+                object temp98 = Binary("\u002B", arg1, args95[1]);
+                result97 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                    arg0,
+                    temp98,
+                    args95[0],
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                );
+                merged_T1_99 = args95[0];
+                merged_Dd_100 = args95[1];
+
+                return result97;
             }
-            if (temp69 is object[] { Length: 3 } tuple81 && tuple81[0] is "true" && tuple81[1] is "true")
+            );
+            _ = temp101;
+            object temp102 = ListOn(Text("/utf8...\u003E\u003E"), new object[] { 60L, 60L, temp94 });
+            object temp103 = Pass_io_lib.Run_chars_length_1(temp94);
+            object temp104 = Binary("\u002B", 12L, temp103);
+
+            return new object[] { temp102, temp104, 3L, temp101 };
+        }
+        if (temp69 is "false")
+        {
+            object temp105 = Pass_io_lib.Run_write_binary_3(arg0, arg1, arg2);
+            if (temp105 is object[] { Length: 2 } tuple107 && tuple107[1] is BitString bits108 && StartBits(out var offset109) && offset109 == bits108.BitLength)
             {
-                object temp82 = Pass_io_lib.Run_write_string_2(tuple81[2], 34L);
-                _ = temp82;
-                object temp89 = new Closure(2, args83 =>
+                object temp110 = new object[] { "bin", tuple107[0] };
+                object temp111 = Builtin("erlang", "iolist_size", new object[] { tuple107[0] });
+
+                return new object[] { temp110, temp111, 0L, "no_more" };
+            }
+            if (temp105 is object[] { Length: 2 } tuple112)
+            {
+                object temp119 = new Closure(
+                    2,
+                    args113 =>
                 {
-                    object result85;
-                    object merged_T1_87;
-                    object merged_Dd_88;
-                        object temp86 = Binary("\u002B", arg1, args83[1]);
-                        result85 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp86, args83[0], arg3, arg4, arg5, arg6);
-                    merged_T1_87 = args83[0];
-                    merged_Dd_88 = args83[1];
-                    return result85;
-                });
-                _ = temp89;
-                object temp90 = ListOn(Text("...\u003E\u003E"), new object[] { 60L, 60L, temp82 });
-                object temp91 = Builtin("erlang", "length", new object[] { temp82 });
-                object temp92 = Binary("\u002B", 7L, temp91);
-                return new object[] { temp90, temp92, 3L, temp89 };
-            }
-            if (temp69 is object[] { Length: 3 } tuple93 && tuple93[0] is "false" && tuple93[1] is "true")
-            {
-                object temp94 = Pass_io_lib.Run_write_string_2(tuple93[2], 34L);
-                _ = temp94;
-                object temp101 = new Closure(2, args95 =>
-                {
-                    object result97;
-                    object merged_T1_99;
-                    object merged_Dd_100;
-                        object temp98 = Binary("\u002B", arg1, args95[1]);
-                        result97 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp98, args95[0], arg3, arg4, arg5, arg6);
-                    merged_T1_99 = args95[0];
-                    merged_Dd_100 = args95[1];
-                    return result97;
-                });
-                _ = temp101;
-                object temp102 = ListOn(Text("/utf8...\u003E\u003E"), new object[] { 60L, 60L, temp94 });
-                object temp103 = Pass_io_lib.Run_chars_length_1(temp94);
-                object temp104 = Binary("\u002B", 12L, temp103);
-                return new object[] { temp102, temp104, 3L, temp101 };
-            }
-            if (temp69 is "false")
-            {
-                object temp105 = Pass_io_lib.Run_write_binary_3(arg0, arg1, arg2);
-                if (temp105 is object[] { Length: 2 } tuple107 && tuple107[1] is BitString bits108 && StartBits(out var offset109) && offset109 == bits108.BitLength)
-                {
-                    object temp110 = new object[] { "bin", tuple107[0] };
-                    object temp111 = Builtin("erlang", "iolist_size", new object[] { tuple107[0] });
-                    return new object[] { temp110, temp111, 0L, "no_more" };
+                    object result115;
+                    object merged_T1_117;
+                    object merged_Dd_118;
+                    object temp116 = Binary("\u002B", arg1, args113[1]);
+                    result115 = Pass_io_lib_pretty.Run_print_length_binary_7(
+                        arg0,
+                        temp116,
+                        args113[0],
+                        arg3,
+                        arg4,
+                        arg5,
+                        arg6
+                    );
+                    merged_T1_117 = args113[0];
+                    merged_Dd_118 = args113[1];
+
+                    return result115;
                 }
-                if (temp105 is object[] { Length: 2 } tuple112)
-                {
-                    object temp119 = new Closure(2, args113 =>
-                    {
-                        object result115;
-                        object merged_T1_117;
-                        object merged_Dd_118;
-                            object temp116 = Binary("\u002B", arg1, args113[1]);
-                            result115 = Pass_io_lib_pretty.Run_print_length_binary_7(arg0, temp116, args113[0], arg3, arg4, arg5, arg6);
-                        merged_T1_117 = args113[0];
-                        merged_Dd_118 = args113[1];
-                        return result115;
-                    });
-                    _ = temp119;
-                    object temp120 = new object[] { "bin", tuple112[0] };
-                    object temp121 = Builtin("erlang", "iolist_size", new object[] { tuple112[0] });
-                    return new object[] { temp120, temp121, 3L, temp119 };
-                }
-                throw Failure("case_clause", temp105);
+                );
+                _ = temp119;
+                object temp120 = new object[] { "bin", tuple112[0] };
+                object temp121 = Builtin("erlang", "iolist_size", new object[] { tuple112[0] });
+
+                return new object[] { temp120, temp121, 3L, temp119 };
             }
-            throw Failure("case_clause", temp69);
+            throw Failure("case_clause", temp105);
+        }
+        throw Failure("case_clause", temp69);
     }
 
     // io_lib_pretty:printable_list/4
-    internal static object Run_printable_list_4(object next0, object next1, object next2, object next3)
+    internal static object Run_printable_list_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1107,74 +1861,76 @@ internal static partial class Pass_io_lib_pretty
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (Same(arg1, 1L))
-        {
-            return "false";
-        }
-        if (arg3 is object[] { Length: 2 } tuple2 && tuple2[0] is "latin1")
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = "latin1";
-            continue;
-        }
-        if (arg3 is "latin1" && Guard(() =>
-        {
-            return Binary("\u003C", arg2, 0L);
-        }))
-        {
-            return Pass_io_lib.Run_printable_latin1_list_1(arg0);
-        }
-        if (arg3 is "latin1" && Guard(() =>
-        {
-            return Binary("\u003E=", arg2, 0L);
-        }))
-        {
-            object temp3 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
-            _ = temp3;
-            object temp4 = Pass_io_lib_pretty.Run_printable_latin1_list_2(arg0, temp3);
-            if (temp4 is "all")
+            if (Same(arg1, 1L))
             {
-                return "true";
-            }
-            if (Same(temp4, 0L))
-            {
-                object temp6 = Builtin("lists", "split", new object[] { temp3, arg0 });
-                if (!(temp6 is object[] { Length: 2 } tuple7))
-                {
-                    throw Failure("badmatch", temp6);
-                }
-                _ = temp6;
-                return new object[] { "true", tuple7[0] };
-            }
                 return "false";
-        }
-        if (Guard(() =>
-        {
-            return Binary("\u003E=", arg2, 0L);
-        }))
-        {
-            object temp8 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
-            _ = temp8;
-            object tried9;
-            try
-            {
-                tried9 = Pass_string.Run_slice_3(arg0, 0L, temp8);
             }
-            catch (Fault exc10)
+            if (arg3 is object[] { Length: 2 } tuple2 && tuple2[0] is "latin1")
             {
-                object temp11 = exc10.Triple;
-                if (temp11 is object[] { Length: 3 } tuple13)
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = "latin1";
+                continue;
+            }
+            if (arg3 is "latin1" && Guard(() =>
+            {
+                return Binary("\u003C", arg2, 0L);
+            }))
+            {
+                return Pass_io_lib.Run_printable_latin1_list_1(arg0);
+            }
+            if (arg3 is "latin1" && Guard(() =>
+            {
+                return Binary("\u003E=", arg2, 0L);
+            }))
+            {
+                object temp3 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
+                _ = temp3;
+                object temp4 = Pass_io_lib_pretty.Run_printable_latin1_list_2(arg0, temp3);
+                if (temp4 is "all")
+                {
+                    return "true";
+                }
+                if (Same(temp4, 0L))
+                {
+                    object temp6 = Builtin("lists", "split", new object[] { temp3, arg0 });
+                    if (!(temp6 is object[] { Length: 2 } tuple7))
+                    {
+                        throw Failure("badmatch", temp6);
+                    }
+                    _ = temp6;
+
+                    return new object[] { "true", tuple7[0] };
+                }
+
+                return "false";
+            }
+            if (Guard(() =>
+            {
+                return Binary("\u003E=", arg2, 0L);
+            }))
+            {
+                object temp8 = Pass_io_lib_pretty.Run_tsub_2(arg2, 2L);
+                _ = temp8;
+                object tried9;
+                try
+                {
+                    tried9 = Pass_string.Run_slice_3(arg0, 0L, temp8);
+                }
+                catch (Fault exc10)
+                {
+                    object temp11 = exc10.Triple;
+                    if (temp11 is object[] { Length: 3 } tuple13)
+                    {
+                        return "false";
+                    }
+                    throw;
+                }
+                if (Same(tried9, Empty))
                 {
                     return "false";
                 }
-                throw;
-            }
-            if (Same(tried9, Empty))
-            {
-                return "false";
-            }
                 object temp15 = Builtin("lists", "flatlength", new object[] { tried9 });
                 object temp16 = Pass_io_lib_pretty.Run_is_flat_2(arg0, temp15);
                 if (temp16 is "true")
@@ -1191,6 +1947,7 @@ internal static partial class Pass_io_lib_pretty
                         {
                             return temp20;
                         }
+
                         return new object[] { "true", tried9 };
                     }
                     throw Failure("case_clause", temp18);
@@ -1200,15 +1957,15 @@ internal static partial class Pass_io_lib_pretty
                     return "false";
                 }
                 throw Failure("case_clause", temp16);
-        }
-        if (Guard(() =>
-        {
-            return Binary("\u003C", arg2, 0L);
-        }))
-        {
-            return Pass_io_lib.Run_printable_list_1(arg0);
-        }
-        throw NoClause("io_lib_pretty", "printable_list", new object[] { arg0, arg1, arg2, arg3 });
+            }
+            if (Guard(() =>
+            {
+                return Binary("\u003C", arg2, 0L);
+            }))
+            {
+                return Pass_io_lib.Run_printable_list_1(arg0);
+            }
+            throw NoClause("io_lib_pretty", "printable_list", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -1219,76 +1976,96 @@ internal static partial class Pass_io_lib_pretty
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg1, 0L))
-        {
-            return "true";
-        }
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            return Builtin("erlang", "is_integer", new object[] { cons2.Head });
-        }))
-        {
-            object temp3 = Binary("-", arg1, 1L);
-            next0 = cons2.Tail;
-            next1 = temp3;
-            continue;
-        }
+            if (Same(arg1, 0L))
+            {
+                return "true";
+            }
+            if (arg0 is Link cons2 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { cons2.Head });
+            }))
+            {
+                object temp3 = Binary("-", arg1, 1L);
+                next0 = cons2.Tail;
+                next1 = temp3;
+                continue;
+            }
+
             return "false";
         }
     }
 
     // io_lib_pretty:printable_bin0/5
-    internal static object Run_printable_bin0_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_printable_bin0_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Binary("\u003E=", arg1, 0L);
-            object result3;
-            if (temp2 is "true")
+        object temp2 = Binary("\u003E=", arg1, 0L);
+        object result3;
+        if (temp2 is "true")
+        {
+            object temp4 = Binary("*", 4L, arg1);
+            object temp5 = Builtin("erlang", "byte_size", new object[] { arg0 });
+            object temp6 = Builtin("erlang", "min", new object[] { temp4, temp5 });
+            _ = temp6;
+            object temp7 = Binary("\u003E=", arg2, 0L);
+            object result8;
+            if (temp7 is "true")
             {
-                object temp4 = Binary("*", 4L, arg1);
-                object temp5 = Builtin("erlang", "byte_size", new object[] { arg0 });
-                object temp6 = Builtin("erlang", "min", new object[] { temp4, temp5 });
-                _ = temp6;
-                object temp7 = Binary("\u003E=", arg2, 0L);
-                object result8;
-                if (temp7 is "true")
-                {
-                    result8 = Builtin("erlang", "min", new object[] { arg2, temp6 });
-                }
-                else if (temp7 is "false")
-                {
-                    result8 = temp6;
-                }
-                else
-                {
-                    throw Failure("case_clause", temp7);
-                }
-                result3 = result8;
+                result8 = Builtin("erlang", "min", new object[] { arg2, temp6 });
             }
-            else if (temp2 is "false" && Guard(() =>
+            else if (temp7 is "false")
             {
-                return Binary("\u003C", arg2, 0L);
-            }))
-            {
-                result3 = Builtin("erlang", "byte_size", new object[] { arg0 });
-            }
-            else if (temp2 is "false" && Guard(() =>
-            {
-                return Binary("\u003E=", arg2, 0L);
-            }))
-            {
-                result3 = arg2;
+                result8 = temp6;
             }
             else
             {
-                throw Failure("case_clause", temp2);
+                throw Failure("case_clause", temp7);
             }
-            object temp9 = result3;
-            _ = temp9;
-            return Pass_io_lib_pretty.Run_printable_bin_5(arg0, temp9, arg1, arg3, arg4);
+            result3 = result8;
+        }
+        else if (temp2 is "false" && Guard(() =>
+        {
+            return Binary("\u003C", arg2, 0L);
+        }))
+        {
+            result3 = Builtin("erlang", "byte_size", new object[] { arg0 });
+        }
+        else if (temp2 is "false" && Guard(() =>
+        {
+            return Binary("\u003E=", arg2, 0L);
+        }))
+        {
+            result3 = arg2;
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        object temp9 = result3;
+        _ = temp9;
+
+        return Pass_io_lib_pretty.Run_printable_bin_5(
+            arg0,
+            temp9,
+            arg1,
+            arg3,
+            arg4
+        );
     }
 
     // io_lib_pretty:printable_bin/5
-    internal static object Run_printable_bin_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_printable_bin_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1297,88 +2074,96 @@ internal static partial class Pass_io_lib_pretty
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Same(arg1, 0L))
-        {
-            return "false";
-        }
-        if (arg3 is "latin1" && Guard(() =>
-        {
-            return Builtin("erlang", "is_binary", new object[] { arg0 });
-        }))
-        {
-            object temp2 = Pass_io_lib_pretty.Run_printable_latin1_bin_2(arg0, arg1);
-            if (temp2 is "all" && Guard(() =>
-            {
-                object temp4 = Builtin("erlang", "byte_size", new object[] { arg0 });
-                return Binary("=:=", arg1, temp4);
-            }))
-            {
-                object temp5 = arg4;
-                if (temp5 is "binary")
-                {
-                    return new object[] { "true", arg0 };
-                }
-                if (temp5 is "list")
-                {
-                    object temp7 = Builtin("erlang", "binary_to_list", new object[] { arg0 });
-                    return new object[] { "true", temp7 };
-                }
-                throw Failure("case_clause", temp5);
-            }
-            if (temp2 is "all")
-            {
-                object temp8 = arg4;
-                if (temp8 is "binary")
-                {
-                    object temp10 = Builtin("binary", "part", new object[] { arg0, 0L, arg1 });
-                    return new object[] { "true", "true", temp10 };
-                }
-                if (temp8 is "list")
-                {
-                    object temp11 = Builtin("erlang", "binary_to_list", new object[] { arg0, 1L, arg1 });
-                    return new object[] { "true", "true", temp11 };
-                }
-                throw Failure("case_clause", temp8);
-            }
-            if (Guard(() =>
-            {
-                object temp12 = Builtin("erlang", "is_integer", new object[] { temp2 });
-                object temp13 = (Truth(temp12) ? Evaluate(() =>
-                {
-                    return Binary("\u003E", arg2, 0L);
-                }) : "false");
-                return (Truth(temp13) ? Evaluate(() =>
-                {
-                    object temp14 = Binary("-", arg1, temp2);
-                    return Binary("\u003E=", temp14, arg2);
-                }) : "false");
-            }))
-            {
-                object temp15 = arg4;
-                if (temp15 is "binary")
-                {
-                    object temp17 = Binary("-", arg1, temp2);
-                    object temp18 = Builtin("binary", "part", new object[] { arg0, 0L, temp17 });
-                    return new object[] { "true", "true", temp18 };
-                }
-                if (temp15 is "list")
-                {
-                    object temp19 = Binary("-", arg1, temp2);
-                    object temp20 = Builtin("erlang", "binary_to_list", new object[] { arg0, 1L, temp19 });
-                    return new object[] { "true", "true", temp20 };
-                }
-                throw Failure("case_clause", temp15);
-            }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_integer", new object[] { temp2 });
-            }))
+            if (Same(arg1, 0L))
             {
                 return "false";
             }
-            throw Failure("case_clause", temp2);
-        }
-            object temp21 = Builtin("io", "printable_range", new object[] {  });
+            if (arg3 is "latin1" && Guard(() =>
+            {
+                return Builtin("erlang", "is_binary", new object[] { arg0 });
+            }))
+            {
+                object temp2 = Pass_io_lib_pretty.Run_printable_latin1_bin_2(arg0, arg1);
+                if (temp2 is "all" && Guard(() =>
+                {
+                    object temp4 = Builtin("erlang", "byte_size", new object[] { arg0 });
+
+                    return Binary("=:=", arg1, temp4);
+                }))
+                {
+                    object temp5 = arg4;
+                    if (temp5 is "binary")
+                    {
+                        return new object[] { "true", arg0 };
+                    }
+                    if (temp5 is "list")
+                    {
+                        object temp7 = Builtin("erlang", "binary_to_list", new object[] { arg0 });
+
+                        return new object[] { "true", temp7 };
+                    }
+                    throw Failure("case_clause", temp5);
+                }
+                if (temp2 is "all")
+                {
+                    object temp8 = arg4;
+                    if (temp8 is "binary")
+                    {
+                        object temp10 = Builtin("binary", "part", new object[] { arg0, 0L, arg1 });
+
+                        return new object[] { "true", "true", temp10 };
+                    }
+                    if (temp8 is "list")
+                    {
+                        object temp11 = Builtin("erlang", "binary_to_list", new object[] { arg0, 1L, arg1 });
+
+                        return new object[] { "true", "true", temp11 };
+                    }
+                    throw Failure("case_clause", temp8);
+                }
+                if (Guard(() =>
+                {
+                    object temp12 = Builtin("erlang", "is_integer", new object[] { temp2 });
+                    object temp13 = (Truth(temp12) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E", arg2, 0L);
+                    }) : "false");
+
+                    return (Truth(temp13) ? Evaluate(() =>
+                    {
+                        object temp14 = Binary("-", arg1, temp2);
+
+                        return Binary("\u003E=", temp14, arg2);
+                    }) : "false");
+                }))
+                {
+                    object temp15 = arg4;
+                    if (temp15 is "binary")
+                    {
+                        object temp17 = Binary("-", arg1, temp2);
+                        object temp18 = Builtin("binary", "part", new object[] { arg0, 0L, temp17 });
+
+                        return new object[] { "true", "true", temp18 };
+                    }
+                    if (temp15 is "list")
+                    {
+                        object temp19 = Binary("-", arg1, temp2);
+                        object temp20 = Builtin("erlang", "binary_to_list", new object[] { arg0, 1L, temp19 });
+
+                        return new object[] { "true", "true", temp20 };
+                    }
+                    throw Failure("case_clause", temp15);
+                }
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { temp2 });
+                }))
+                {
+                    return "false";
+                }
+                throw Failure("case_clause", temp2);
+            }
+            object temp21 = Builtin("io", "printable_range", new object[] { });
             object temp22 = Pass_io_lib_pretty.Run_printable_unicode_bin_3(arg0, arg1, temp21);
             if (temp22 is "not_utf8")
             {
@@ -1393,6 +2178,7 @@ internal static partial class Pass_io_lib_pretty
             {
                 object temp27 = Binary("-", arg1, tuple24[0]);
                 object temp28 = Builtin("erlang", "byte_size", new object[] { arg0 });
+
                 return Binary("=:=", temp27, temp28);
             }))
             {
@@ -1404,6 +2190,7 @@ internal static partial class Pass_io_lib_pretty
                 if (temp29 is "list")
                 {
                     object temp31 = Builtin("erlang", "binary_to_list", new object[] { arg0 });
+
                     return new object[] { "true", temp31 };
                 }
                 throw Failure("case_clause", temp29);
@@ -1418,6 +2205,7 @@ internal static partial class Pass_io_lib_pretty
                 if (temp35 is "list")
                 {
                     object temp37 = Builtin("unicode", "characters_to_list", new object[] { arg0 });
+
                     return new object[] { "false", temp37 };
                 }
                 throw Failure("case_clause", temp35);
@@ -1425,9 +2213,11 @@ internal static partial class Pass_io_lib_pretty
             if (temp22 is object[] { Length: 2 } tuple38 && Guard(() =>
             {
                 object temp39 = Binary("\u003E", arg2, 0L);
+
                 return (Truth(temp39) ? Evaluate(() =>
                 {
                     object temp40 = Binary("-", arg1, tuple38[0]);
+
                     return Binary("\u003E=", temp40, arg2);
                 }) : "false");
             }))
@@ -1443,6 +2233,7 @@ internal static partial class Pass_io_lib_pretty
                 {
                     object temp47 = Binary("-", arg1, tuple38[0]);
                     object temp48 = Binary("=:=", temp43, temp47);
+
                     return new object[] { temp48, "true", temp44 };
                 }
                 if (temp45 is "list")
@@ -1450,11 +2241,13 @@ internal static partial class Pass_io_lib_pretty
                     object temp49 = Binary("-", arg1, tuple38[0]);
                     object temp50 = Binary("=:=", temp43, temp49);
                     object temp51 = Builtin("unicode", "characters_to_list", new object[] { temp44 });
+
                     return new object[] { temp50, "true", temp51 };
                 }
                 throw Failure("case_clause", temp45);
             }
-                return "false";
+
+            return "false";
         }
     }
 
@@ -1465,99 +2258,102 @@ internal static partial class Pass_io_lib_pretty
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Same(arg1, 0L))
-        {
-            return 0L;
-        }
-        if (arg0 is Link cons3 && Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "is_integer", new object[] { cons3.Head });
-            object temp5 = (Truth(temp4) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Same(arg1, 0L))
             {
-                return Binary("\u003E=", cons3.Head, 32L);
-            }) : "false");
-            return (Truth(temp5) ? Evaluate(() =>
+                return 0L;
+            }
+            if (arg0 is Link cons3 && Guard(() =>
             {
-                return Binary("=\u003C", cons3.Head, 126L);
-            }) : "false");
-        }))
-        {
-            object temp6 = Binary("-", arg1, 1L);
-            next0 = cons3.Tail;
-            next1 = temp6;
-            continue;
-        }
-        if (arg0 is Link cons7 && Guard(() =>
-        {
-            object temp8 = Builtin("erlang", "is_integer", new object[] { cons7.Head });
-            object temp9 = (Truth(temp8) ? Evaluate(() =>
+                object temp4 = Builtin("erlang", "is_integer", new object[] { cons3.Head });
+                object temp5 = (Truth(temp4) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", cons3.Head, 32L);
+                }) : "false");
+
+                return (Truth(temp5) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons3.Head, 126L);
+                }) : "false");
+            }))
             {
-                return Binary("\u003E=", cons7.Head, 160L);
-            }) : "false");
-            return (Truth(temp9) ? Evaluate(() =>
+                object temp6 = Binary("-", arg1, 1L);
+                next0 = cons3.Tail;
+                next1 = temp6;
+                continue;
+            }
+            if (arg0 is Link cons7 && Guard(() =>
             {
-                return Binary("=\u003C", cons7.Head, 255L);
-            }) : "false");
-        }))
-        {
-            object temp10 = Binary("-", arg1, 1L);
-            next0 = cons7.Tail;
-            next1 = temp10;
-            continue;
-        }
-        if (arg0 is Link cons11 && Same(cons11.Head, 10L))
-        {
-            object temp12 = Binary("-", arg1, 1L);
-            next0 = cons11.Tail;
-            next1 = temp12;
-            continue;
-        }
-        if (arg0 is Link cons13 && Same(cons13.Head, 13L))
-        {
-            object temp14 = Binary("-", arg1, 1L);
-            next0 = cons13.Tail;
-            next1 = temp14;
-            continue;
-        }
-        if (arg0 is Link cons15 && Same(cons15.Head, 9L))
-        {
-            object temp16 = Binary("-", arg1, 1L);
-            next0 = cons15.Tail;
-            next1 = temp16;
-            continue;
-        }
-        if (arg0 is Link cons17 && Same(cons17.Head, 11L))
-        {
-            object temp18 = Binary("-", arg1, 1L);
-            next0 = cons17.Tail;
-            next1 = temp18;
-            continue;
-        }
-        if (arg0 is Link cons19 && Same(cons19.Head, 8L))
-        {
-            object temp20 = Binary("-", arg1, 1L);
-            next0 = cons19.Tail;
-            next1 = temp20;
-            continue;
-        }
-        if (arg0 is Link cons21 && Same(cons21.Head, 12L))
-        {
-            object temp22 = Binary("-", arg1, 1L);
-            next0 = cons21.Tail;
-            next1 = temp22;
-            continue;
-        }
-        if (arg0 is Link cons23 && Same(cons23.Head, 27L))
-        {
-            object temp24 = Binary("-", arg1, 1L);
-            next0 = cons23.Tail;
-            next1 = temp24;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "all";
-        }
+                object temp8 = Builtin("erlang", "is_integer", new object[] { cons7.Head });
+                object temp9 = (Truth(temp8) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", cons7.Head, 160L);
+                }) : "false");
+
+                return (Truth(temp9) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons7.Head, 255L);
+                }) : "false");
+            }))
+            {
+                object temp10 = Binary("-", arg1, 1L);
+                next0 = cons7.Tail;
+                next1 = temp10;
+                continue;
+            }
+            if (arg0 is Link cons11 && Same(cons11.Head, 10L))
+            {
+                object temp12 = Binary("-", arg1, 1L);
+                next0 = cons11.Tail;
+                next1 = temp12;
+                continue;
+            }
+            if (arg0 is Link cons13 && Same(cons13.Head, 13L))
+            {
+                object temp14 = Binary("-", arg1, 1L);
+                next0 = cons13.Tail;
+                next1 = temp14;
+                continue;
+            }
+            if (arg0 is Link cons15 && Same(cons15.Head, 9L))
+            {
+                object temp16 = Binary("-", arg1, 1L);
+                next0 = cons15.Tail;
+                next1 = temp16;
+                continue;
+            }
+            if (arg0 is Link cons17 && Same(cons17.Head, 11L))
+            {
+                object temp18 = Binary("-", arg1, 1L);
+                next0 = cons17.Tail;
+                next1 = temp18;
+                continue;
+            }
+            if (arg0 is Link cons19 && Same(cons19.Head, 8L))
+            {
+                object temp20 = Binary("-", arg1, 1L);
+                next0 = cons19.Tail;
+                next1 = temp20;
+                continue;
+            }
+            if (arg0 is Link cons21 && Same(cons21.Head, 12L))
+            {
+                object temp22 = Binary("-", arg1, 1L);
+                next0 = cons21.Tail;
+                next1 = temp22;
+                continue;
+            }
+            if (arg0 is Link cons23 && Same(cons23.Head, 27L))
+            {
+                object temp24 = Binary("-", arg1, 1L);
+                next0 = cons23.Tail;
+                next1 = temp24;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "all";
+            }
+
             return arg1;
         }
     }
@@ -1569,31 +2365,49 @@ internal static partial class Pass_io_lib_pretty
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is BitString bits2 && StartBits(out var offset3) && offset3 == bits2.BitLength)
-        {
-            return "all";
-        }
-        if (Same(arg1, 0L))
-        {
-            return 0L;
-        }
-        if (arg0 is BitString bits4 && StartBits(out var offset5) && ReadBits(bits4, ref offset5, "integer", 8L, 1, "big", false, out var field6) && ReadBits(bits4, ref offset5, "binary", null, 8, "big", false, out var field7) && offset5 == bits4.BitLength)
-        {
-            object temp8 = Pass_io_lib_pretty.Run_printable_char_2(field6, "latin1");
-            if (temp8 is "true")
+            if (arg0 is BitString bits2 && StartBits(out var offset3) && offset3 == bits2.BitLength)
             {
-                object temp10 = Binary("-", arg1, 1L);
-                next0 = field7;
-                next1 = temp10;
-                continue;
+                return "all";
             }
-            if (temp8 is "false")
+            if (Same(arg1, 0L))
             {
-                return arg1;
+                return 0L;
             }
-            throw Failure("case_clause", temp8);
-        }
-        throw NoClause("io_lib_pretty", "printable_latin1_bin", new object[] { arg0, arg1 });
+            if (arg0 is BitString bits4 && StartBits(out var offset5) && ReadBits(
+                bits4,
+                ref offset5,
+                "integer",
+                8L,
+                1,
+                "big",
+                false,
+                out var field6
+            ) && ReadBits(
+                bits4,
+                ref offset5,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field7
+            ) && offset5 == bits4.BitLength)
+            {
+                object temp8 = Pass_io_lib_pretty.Run_printable_char_2(field6, "latin1");
+                if (temp8 is "true")
+                {
+                    object temp10 = Binary("-", arg1, 1L);
+                    next0 = field7;
+                    next1 = temp10;
+                    continue;
+                }
+                if (temp8 is "false")
+                {
+                    return arg1;
+                }
+                throw Failure("case_clause", temp8);
+            }
+            throw NoClause("io_lib_pretty", "printable_latin1_bin", new object[] { arg0, arg1 });
         }
     }
 
@@ -1605,35 +2419,73 @@ internal static partial class Pass_io_lib_pretty
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(bits2, ref offset3, "utf8", null, 1, "big", false, out var field4) && ReadBits(bits2, ref offset3, "binary", null, 8, "big", false, out var field5) && offset3 == bits2.BitLength && Guard(() =>
-        {
-            return Binary("\u003E", arg1, 0L);
-        }))
-        {
-            object temp6 = Pass_io_lib_pretty.Run_printable_char_2(field4, arg2);
-            if (temp6 is "true")
+            if (arg0 is BitString bits2 && StartBits(out var offset3) && ReadBits(
+                bits2,
+                ref offset3,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field4
+            ) && ReadBits(
+                bits2,
+                ref offset3,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field5
+            ) && offset3 == bits2.BitLength && Guard(() =>
             {
-                object temp8 = Binary("-", arg1, 1L);
-                next0 = field5;
-                next1 = temp8;
-                next2 = arg2;
-                continue;
+                return Binary("\u003E", arg1, 0L);
+            }))
+            {
+                object temp6 = Pass_io_lib_pretty.Run_printable_char_2(field4, arg2);
+                if (temp6 is "true")
+                {
+                    object temp8 = Binary("-", arg1, 1L);
+                    next0 = field5;
+                    next1 = temp8;
+                    next2 = arg2;
+                    continue;
+                }
+                if (temp6 is "false")
+                {
+                    return new object[] { arg1, arg0 };
+                }
+                throw Failure("case_clause", temp6);
             }
-            if (temp6 is "false")
+            if (arg0 is BitString bits9 && StartBits(out var offset10) && ReadBits(
+                bits9,
+                ref offset10,
+                "utf8",
+                null,
+                1,
+                "big",
+                false,
+                out var field11
+            ) && ReadBits(
+                bits9,
+                ref offset10,
+                "binary",
+                null,
+                8,
+                "big",
+                false,
+                out var field12
+            ) && offset10 == bits9.BitLength)
             {
                 return new object[] { arg1, arg0 };
             }
-            throw Failure("case_clause", temp6);
-        }
-        if (arg0 is BitString bits9 && StartBits(out var offset10) && ReadBits(bits9, ref offset10, "utf8", null, 1, "big", false, out var field11) && ReadBits(bits9, ref offset10, "binary", null, 8, "big", false, out var field12) && offset10 == bits9.BitLength)
-        {
-            return new object[] { arg1, arg0 };
-        }
-        if (arg0 is BitString bits13 && StartBits(out var offset14) && offset14 == bits13.BitLength)
-        {
-            object temp15 = new BitString(Convert.FromBase64String(""), 0);
-            return new object[] { arg1, temp15 };
-        }
+            if (arg0 is BitString bits13 && StartBits(out var offset14) && offset14 == bits13.BitLength)
+            {
+                object temp15 = new BitString(Convert.FromBase64String(""), 0);
+
+                return new object[] { arg1, temp15 };
+            }
+
             return "not_utf8";
         }
     }
@@ -1685,6 +2537,7 @@ internal static partial class Pass_io_lib_pretty
             {
                 return temp4;
             }
+
             return Binary("=\u003C", arg0, 255L);
         }
         if (arg1 is "unicode")
@@ -1721,6 +2574,7 @@ internal static partial class Pass_io_lib_pretty
             {
                 return temp11;
             }
+
             return Binary("=\u003C", arg0, 1114111L);
         }
         throw NoClause("io_lib_pretty", "printable_char", new object[] { arg0, arg1 });
@@ -1737,7 +2591,8 @@ internal static partial class Pass_io_lib_pretty
         {
             return Pass_io_lib.Run_write_atom_as_latin1_1(arg0);
         }
-            return Pass_io_lib.Run_write_atom_1(arg0);
+
+        return Pass_io_lib.Run_write_atom_1(arg0);
     }
 
     // io_lib_pretty:write_string/2
@@ -1748,16 +2603,18 @@ internal static partial class Pass_io_lib_pretty
             object temp2 = Pass_io_lib.Run_write_latin1_string_2(arg0, 34L);
             _ = temp2;
             object temp3 = Pass_io_lib.Run_chars_length_1(temp2);
+
             return new object[] { temp2, temp3 };
         }
         if (arg1 is object[] { Length: 2 } tuple4)
         {
             return Pass_io_lib.Run_write_string_bin_3(arg0, 34L, tuple4[0]);
         }
-            object temp5 = Pass_io_lib.Run_write_string_2(arg0, 34L);
-            _ = temp5;
-            object temp6 = Pass_io_lib.Run_chars_length_1(temp5);
-            return new object[] { temp5, temp6 };
+        object temp5 = Pass_io_lib.Run_write_string_2(arg0, 34L);
+        _ = temp5;
+        object temp6 = Pass_io_lib.Run_chars_length_1(temp5);
+
+        return new object[] { temp5, temp6 };
     }
 
     // io_lib_pretty:expand/3
@@ -1769,24 +2626,36 @@ internal static partial class Pass_io_lib_pretty
         }
         if (arg0 is object[] { Length: 4 } tuple3 && tuple3[0] is object[] { Length: 3 } tuple4 && tuple4[0] is "tuple" && tuple3[3] is "no_more")
         {
-            object temp5 = Pass_io_lib_pretty.Run_expand_list_4(tuple4[2], arg1, arg2, 2L);
+            object temp5 = Pass_io_lib_pretty.Run_expand_list_4(
+                tuple4[2],
+                arg1,
+                arg2,
+                2L
+            );
             if (!(temp5 is object[] { Length: 3 } tuple6))
             {
                 throw Failure("badmatch", temp5);
             }
             _ = temp5;
             object temp7 = new object[] { "tuple", tuple4[1], tuple6[0] };
+
             return new object[] { temp7, tuple6[1], tuple6[2], "no_more" };
         }
         if (arg0 is object[] { Length: 4 } tuple8 && tuple8[0] is object[] { Length: 2 } tuple9 && tuple9[0] is "map" && tuple8[3] is "no_more")
         {
-            object temp10 = Pass_io_lib_pretty.Run_expand_list_4(tuple9[1], arg1, arg2, 3L);
+            object temp10 = Pass_io_lib_pretty.Run_expand_list_4(
+                tuple9[1],
+                arg1,
+                arg2,
+                3L
+            );
             if (!(temp10 is object[] { Length: 3 } tuple11))
             {
                 throw Failure("badmatch", temp10);
             }
             _ = temp10;
             object temp12 = new object[] { "map", tuple11[0] };
+
             return new object[] { temp12, tuple11[1], tuple11[2], "no_more" };
         }
         if (arg0 is object[] { Length: 4 } tuple13 && tuple13[0] is object[] { Length: 3 } tuple14 && tuple14[0] is "map_pair" && tuple13[3] is "no_more")
@@ -1812,12 +2681,18 @@ internal static partial class Pass_io_lib_pretty
             object temp24 = new object[] { "map_pair", temp16, temp21 };
             object temp25 = Binary("\u002B", temp19, tuple23[1]);
             object temp26 = Binary("\u002B", tuple18[2], tuple23[2]);
+
             return new object[] { temp24, temp25, temp26, "no_more" };
         }
         if (arg0 is object[] { Length: 4 } tuple27 && tuple27[0] is object[] { Length: 2 } tuple28 && tuple28[0] is "record" && tuple28[1] is Link cons29 && cons29.Head is object[] { Length: 2 } tuple30 && tuple27[3] is "no_more")
         {
             object temp31 = Binary("\u002B", tuple30[1], 2L);
-            object temp32 = Pass_io_lib_pretty.Run_expand_list_4(cons29.Tail, arg1, arg2, temp31);
+            object temp32 = Pass_io_lib_pretty.Run_expand_list_4(
+                cons29.Tail,
+                arg1,
+                arg2,
+                temp31
+            );
             if (!(temp32 is object[] { Length: 3 } tuple33))
             {
                 throw Failure("badmatch", temp32);
@@ -1826,6 +2701,7 @@ internal static partial class Pass_io_lib_pretty
             object temp34 = new object[] { tuple30[0], tuple30[1] };
             object temp35 = new Link(temp34, tuple33[0]);
             object temp36 = new object[] { "record", temp35 };
+
             return new object[] { temp36, tuple33[1], tuple33[2], "no_more" };
         }
         if (arg0 is object[] { Length: 4 } tuple37 && tuple37[0] is object[] { Length: 4 } tuple38 && tuple38[0] is "field" && tuple37[3] is "no_more")
@@ -1840,29 +2716,37 @@ internal static partial class Pass_io_lib_pretty
             _ = temp42;
             object temp43 = new object[] { "field", tuple38[1], tuple38[2], temp42 };
             object temp44 = Binary("\u002B", tuple38[2], tuple41[1]);
+
             return new object[] { temp43, temp44, tuple41[2], "no_more" };
         }
         if (arg0 is object[] { Length: 4 } tuple45)
         {
             object temp46 = tuple45[3];
+
             return Apply(temp46, new object[] { arg1, arg2 });
         }
         throw NoClause("io_lib_pretty", "expand", new object[] { arg0, arg1, arg2 });
     }
 
     // io_lib_pretty:expand_list/4
-    internal static object Run_expand_list_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_expand_list_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_io_lib_pretty.Run_tsub_2(arg1, arg3);
-            object temp3 = Pass_io_lib_pretty.Run_expand_list_3(arg0, temp2, arg2);
-            _ = temp3;
-            object temp4 = Pass_io_lib_pretty.Run_list_length_3(temp3, arg3, 0L);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            return new object[] { temp3, tuple5[0], tuple5[1] };
+        object temp2 = Pass_io_lib_pretty.Run_tsub_2(arg1, arg3);
+        object temp3 = Pass_io_lib_pretty.Run_expand_list_3(arg0, temp2, arg2);
+        _ = temp3;
+        object temp4 = Pass_io_lib_pretty.Run_list_length_3(temp3, arg3, 0L);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+
+        return new object[] { temp3, tuple5[0], tuple5[1] };
     }
 
     // io_lib_pretty:expand_list/3
@@ -1875,11 +2759,11 @@ internal static partial class Pass_io_lib_pretty
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (arg0 is Link cons2)
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
             object temp4 = Binary("=:=", cons2.Tail, temp3);
             object result5;
             if (temp4 is "false")
@@ -1905,11 +2789,13 @@ internal static partial class Pass_io_lib_pretty
             _ = temp8;
             object temp10 = temp7;
             object temp11 = Pass_io_lib_pretty.Run_tsub_2(temp6, tuple9[1]);
+
             return TransferCons(temp10, () => Pass_io_lib_pretty.Step_Run_expand_list_3(cons2.Tail, temp11, arg2));
         }
         if (arg0 is object[] { Length: 4 } tuple12)
         {
             object temp13 = tuple12[3];
+
             return Apply(temp13, new object[] { arg1, arg2 });
         }
         throw NoClause("io_lib_pretty", "expand_list", new object[] { arg0, arg1, arg2 });
@@ -1932,26 +2818,53 @@ internal static partial class Pass_io_lib_pretty
         {
             return Binary("-", arg0, arg1);
         }
-            return 0L;
+
+        return 0L;
     }
 
     // io_lib_pretty:cind/7
-    internal static object Run_cind_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_cind_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_cind_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_cind_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_cind_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 4 } tuple2 && Guard(() =>
         {
             object temp3 = Binary("-", arg2, arg1);
             object temp4 = Binary("-", temp3, arg5);
             object temp5 = Binary("\u003C", tuple2[1], temp4);
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 object temp6 = Binary("\u002B", tuple2[1], arg6);
                 object temp7 = Binary("\u002B", temp6, arg5);
+
                 return Binary("=\u003C", temp7, arg3);
             }) : "false");
         }))
@@ -1962,30 +2875,76 @@ internal static partial class Pass_io_lib_pretty
         {
             object temp10 = Binary("\u002B", arg1, 1L);
             object temp11 = Binary("\u002B", arg6, 1L);
-            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(tuple9[1], temp10, arg2, arg3, arg4, arg5, temp11));
+
+            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(
+                tuple9[1],
+                temp10,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp11
+            ));
         }
         if (arg0 is object[] { Length: 4 } tuple12 && tuple12[0] is object[] { Length: 3 } tuple13 && tuple13[0] is "tuple" && tuple13[1] is "true")
         {
             object temp14 = Binary("\u002B", arg6, 1L);
-            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tag_tuple_7(tuple13[2], arg1, arg2, arg3, arg4, arg5, temp14));
+
+            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tag_tuple_7(
+                tuple13[2],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp14
+            ));
         }
         if (arg0 is object[] { Length: 4 } tuple15 && tuple15[0] is object[] { Length: 3 } tuple16 && tuple16[0] is "tuple" && tuple16[1] is "false")
         {
             object temp17 = Binary("\u002B", arg1, 1L);
             object temp18 = Binary("\u002B", arg6, 1L);
-            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(tuple16[2], temp17, arg2, arg3, arg4, arg5, temp18));
+
+            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(
+                tuple16[2],
+                temp17,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp18
+            ));
         }
         if (arg0 is object[] { Length: 4 } tuple19 && tuple19[0] is object[] { Length: 2 } tuple20 && tuple20[0] is "map")
         {
             object temp21 = Binary("\u002B", arg1, 2L);
             object temp22 = Binary("\u002B", arg6, 2L);
-            return Pass_io_lib_pretty.Run_cind_map_7(tuple20[1], temp21, arg2, arg3, arg4, arg5, temp22);
+
+            return Pass_io_lib_pretty.Run_cind_map_7(
+                tuple20[1],
+                temp21,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp22
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple23 && tuple23[0] is object[] { Length: 2 } tuple24 && tuple24[0] is "record" && tuple24[1] is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26)
         {
             object temp27 = Binary("\u002B", arg6, tuple26[1]);
             object temp28 = Binary("\u002B", temp27, 1L);
-            return Pass_io_lib_pretty.Run_cind_record_8(cons25.Tail, tuple26[1], arg1, arg2, arg3, arg4, arg5, temp28);
+
+            return Pass_io_lib_pretty.Run_cind_record_8(
+                cons25.Tail,
+                tuple26[1],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp28
+            );
         }
         if (arg0 is object[] { Length: 4 } tuple29 && tuple29[0] is object[] { Length: 2 } tuple30 && tuple30[0] is "bin")
         {
@@ -1999,12 +2958,36 @@ internal static partial class Pass_io_lib_pretty
     }
 
     // io_lib_pretty:cind_tag_tuple/7
-    internal static object Run_cind_tag_tuple_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_tag_tuple_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_cind_tag_tuple_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_cind_tag_tuple_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_cind_tag_tuple_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_cind_tag_tuple_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
         {
@@ -2015,6 +2998,7 @@ internal static partial class Pass_io_lib_pretty
             if (Guard(() =>
             {
                 object temp7 = Binary("\u003E", arg4, 0L);
+
                 return (Truth(temp7) ? Evaluate(() =>
                 {
                     return Binary("\u003E", temp4, arg4);
@@ -2026,15 +3010,27 @@ internal static partial class Pass_io_lib_pretty
                 if ((Guard(() =>
                 {
                     object temp10 = Binary("\u002B", arg3, temp8);
+
                     return Binary("=\u003C", temp10, arg2);
                 }) || Guard(() =>
                 {
                     object temp11 = Binary("div", arg2, 2L);
+
                     return Binary("=\u003C", temp8, temp11);
                 })))
                 {
                     object temp12 = Binary("\u002B", arg6, tuple3[1]);
-                    return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tail_8(cons2.Tail, temp8, temp5, arg2, arg3, arg4, arg5, temp12));
+
+                    return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tail_8(
+                        cons2.Tail,
+                        temp8,
+                        temp5,
+                        arg2,
+                        arg3,
+                        arg4,
+                        arg5,
+                        temp12
+                    ));
                 }
                 if (Guard(() =>
                 {
@@ -2048,16 +3044,27 @@ internal static partial class Pass_io_lib_pretty
             if ((Guard(() =>
             {
                 object temp13 = Binary("\u002B", arg3, temp5);
+
                 return Binary("\u003C", temp13, arg2);
             }) || Guard(() =>
             {
                 object temp14 = Binary("div", arg2, 2L);
+
                 return Binary("\u003C", temp5, temp14);
             })))
             {
                 object temp15 = Binary("\u002B", arg6, tuple3[1]);
                 object temp16 = Binary("\u002B", temp15, 1L);
-                return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(cons2.Tail, temp5, arg2, arg3, arg4, arg5, temp16));
+
+                return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_list_7(
+                    cons2.Tail,
+                    temp5,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    temp16
+                ));
             }
             if (Guard(() =>
             {
@@ -2068,26 +3075,63 @@ internal static partial class Pass_io_lib_pretty
             }
             throw Failure("if_clause");
         }
-            return arg4;
+
+        return arg4;
     }
 
     // io_lib_pretty:cind_map/7
-    internal static object Run_cind_map_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_map_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is Link cons2)
         {
             object temp3 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg5);
-            object temp4 = Pass_io_lib_pretty.Run_cind_pair_7(cons2.Head, arg1, arg2, arg3, arg4, temp3, arg6);
+            object temp4 = Pass_io_lib_pretty.Run_cind_pair_7(
+                cons2.Head,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp3,
+                arg6
+            );
             _ = temp4;
             object temp5 = Binary("\u002B", arg1, temp4);
             object temp6 = Binary("\u002B", arg6, temp4);
-            return Pass_io_lib_pretty.Run_cind_pairs_tail_8(cons2.Tail, arg1, temp5, arg2, arg3, arg4, arg5, temp6);
+
+            return Pass_io_lib_pretty.Run_cind_pairs_tail_8(
+                cons2.Tail,
+                arg1,
+                temp5,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp6
+            );
         }
-            return arg4;
+
+        return arg4;
     }
 
     // io_lib_pretty:cind_pairs_tail/8
-    internal static object Run_cind_pairs_tail_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_cind_pairs_tail_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -2099,148 +3143,181 @@ internal static partial class Pass_io_lib_pretty
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
-        {
-            object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
-            _ = temp4;
-            object temp5 = Binary("\u002B", 1L, tuple3[1]);
-            _ = temp5;
-            if ((Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
             {
-                object temp7 = Binary("=:=", temp4, 0L);
-                object temp10 = (Truth(temp7) ? Evaluate(() =>
+                object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
+                _ = temp4;
+                object temp5 = Binary("\u002B", 1L, tuple3[1]);
+                _ = temp5;
+                if ((Guard(() =>
                 {
-                    object temp8 = Binary("\u002B", temp5, 1L);
-                    object temp9 = Binary("-", arg3, arg2);
-                    return Binary("\u003C", temp8, temp9);
-                }) : "false");
-                object temp13 = (Truth(temp10) ? Evaluate(() =>
-                {
-                    object temp11 = Binary("\u002B", arg7, temp5);
-                    object temp12 = Binary("\u002B", temp11, 1L);
-                    return Binary("=\u003C", temp12, arg4);
-                }) : "false");
-                return (Truth(temp13) ? Evaluate(() =>
-                {
-                    object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp15 = Builtin("erlang", "element", new object[] { 2L, temp14 });
-                    object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
-                    object temp17 = Builtin("erlang", "is_list", new object[] { temp16 });
-                    object temp21 = (Truth(temp17) ? "true" : Evaluate(() =>
+                    object temp7 = Binary("=:=", temp4, 0L);
+                    object temp10 = (Truth(temp7) ? Evaluate(() =>
                     {
-                        object temp18 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp19 = Builtin("erlang", "element", new object[] { 2L, temp18 });
-                        object temp20 = Builtin("erlang", "element", new object[] { 1L, temp19 });
-                        return Builtin("erlang", "is_binary", new object[] { temp20 });
-                    }));
-                    return (Truth(temp21) ? Evaluate(() =>
-                    {
-                        object temp22 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp23 = Builtin("erlang", "element", new object[] { 3L, temp22 });
-                        object temp24 = Builtin("erlang", "element", new object[] { 1L, temp23 });
-                        object temp25 = Builtin("erlang", "is_list", new object[] { temp24 });
-                        return (Truth(temp25) ? "true" : Evaluate(() =>
-                        {
-                            object temp26 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                            object temp27 = Builtin("erlang", "element", new object[] { 3L, temp26 });
-                            object temp28 = Builtin("erlang", "element", new object[] { 1L, temp27 });
-                            return Builtin("erlang", "is_binary", new object[] { temp28 });
-                        }));
+                        object temp8 = Binary("\u002B", temp5, 1L);
+                        object temp9 = Binary("-", arg3, arg2);
+
+                        return Binary("\u003C", temp8, temp9);
                     }) : "false");
-                }) : "false");
-            }) || Guard(() =>
-            {
-                object temp29 = Binary("\u003E", temp4, 0L);
-                object temp32 = (Truth(temp29) ? Evaluate(() =>
-                {
-                    object temp30 = Binary("-", arg3, arg2);
-                    object temp31 = Binary("-", temp30, temp4);
-                    return Binary("\u003C", temp5, temp31);
-                }) : "false");
-                object temp35 = (Truth(temp32) ? Evaluate(() =>
-                {
-                    object temp33 = Binary("\u002B", arg7, temp5);
-                    object temp34 = Binary("\u002B", temp33, temp4);
-                    return Binary("=\u003C", temp34, arg4);
-                }) : "false");
-                return (Truth(temp35) ? Evaluate(() =>
-                {
-                    object temp36 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp37 = Builtin("erlang", "element", new object[] { 2L, temp36 });
-                    object temp38 = Builtin("erlang", "element", new object[] { 1L, temp37 });
-                    object temp39 = Builtin("erlang", "is_list", new object[] { temp38 });
-                    object temp43 = (Truth(temp39) ? "true" : Evaluate(() =>
+                    object temp13 = (Truth(temp10) ? Evaluate(() =>
                     {
-                        object temp40 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp41 = Builtin("erlang", "element", new object[] { 2L, temp40 });
-                        object temp42 = Builtin("erlang", "element", new object[] { 1L, temp41 });
-                        return Builtin("erlang", "is_binary", new object[] { temp42 });
-                    }));
-                    return (Truth(temp43) ? Evaluate(() =>
-                    {
-                        object temp44 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp45 = Builtin("erlang", "element", new object[] { 3L, temp44 });
-                        object temp46 = Builtin("erlang", "element", new object[] { 1L, temp45 });
-                        object temp47 = Builtin("erlang", "is_list", new object[] { temp46 });
-                        return (Truth(temp47) ? "true" : Evaluate(() =>
-                        {
-                            object temp48 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                            object temp49 = Builtin("erlang", "element", new object[] { 3L, temp48 });
-                            object temp50 = Builtin("erlang", "element", new object[] { 1L, temp49 });
-                            return Builtin("erlang", "is_binary", new object[] { temp50 });
-                        }));
+                        object temp11 = Binary("\u002B", arg7, temp5);
+                        object temp12 = Binary("\u002B", temp11, 1L);
+
+                        return Binary("=\u003C", temp12, arg4);
                     }) : "false");
-                }) : "false");
-            })))
-            {
-                object temp51 = Binary("\u002B", arg2, temp5);
-                object temp52 = Binary("\u002B", arg7, temp5);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp51;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp52;
-                continue;
+
+                    return (Truth(temp13) ? Evaluate(() =>
+                    {
+                        object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp15 = Builtin("erlang", "element", new object[] { 2L, temp14 });
+                        object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
+                        object temp17 = Builtin("erlang", "is_list", new object[] { temp16 });
+                        object temp21 = (Truth(temp17) ? "true" : Evaluate(() =>
+                        {
+                            object temp18 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp19 = Builtin("erlang", "element", new object[] { 2L, temp18 });
+                            object temp20 = Builtin("erlang", "element", new object[] { 1L, temp19 });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp20 });
+                        }));
+
+                        return (Truth(temp21) ? Evaluate(() =>
+                        {
+                            object temp22 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp23 = Builtin("erlang", "element", new object[] { 3L, temp22 });
+                            object temp24 = Builtin("erlang", "element", new object[] { 1L, temp23 });
+                            object temp25 = Builtin("erlang", "is_list", new object[] { temp24 });
+
+                            return (Truth(temp25) ? "true" : Evaluate(() =>
+                            {
+                                object temp26 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                                object temp27 = Builtin("erlang", "element", new object[] { 3L, temp26 });
+                                object temp28 = Builtin("erlang", "element", new object[] { 1L, temp27 });
+
+                                return Builtin("erlang", "is_binary", new object[] { temp28 });
+                            }));
+                        }) : "false");
+                    }) : "false");
+                }) || Guard(() =>
+                {
+                    object temp29 = Binary("\u003E", temp4, 0L);
+                    object temp32 = (Truth(temp29) ? Evaluate(() =>
+                    {
+                        object temp30 = Binary("-", arg3, arg2);
+                        object temp31 = Binary("-", temp30, temp4);
+
+                        return Binary("\u003C", temp5, temp31);
+                    }) : "false");
+                    object temp35 = (Truth(temp32) ? Evaluate(() =>
+                    {
+                        object temp33 = Binary("\u002B", arg7, temp5);
+                        object temp34 = Binary("\u002B", temp33, temp4);
+
+                        return Binary("=\u003C", temp34, arg4);
+                    }) : "false");
+
+                    return (Truth(temp35) ? Evaluate(() =>
+                    {
+                        object temp36 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp37 = Builtin("erlang", "element", new object[] { 2L, temp36 });
+                        object temp38 = Builtin("erlang", "element", new object[] { 1L, temp37 });
+                        object temp39 = Builtin("erlang", "is_list", new object[] { temp38 });
+                        object temp43 = (Truth(temp39) ? "true" : Evaluate(() =>
+                        {
+                            object temp40 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp41 = Builtin("erlang", "element", new object[] { 2L, temp40 });
+                            object temp42 = Builtin("erlang", "element", new object[] { 1L, temp41 });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp42 });
+                        }));
+
+                        return (Truth(temp43) ? Evaluate(() =>
+                        {
+                            object temp44 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp45 = Builtin("erlang", "element", new object[] { 3L, temp44 });
+                            object temp46 = Builtin("erlang", "element", new object[] { 1L, temp45 });
+                            object temp47 = Builtin("erlang", "is_list", new object[] { temp46 });
+
+                            return (Truth(temp47) ? "true" : Evaluate(() =>
+                            {
+                                object temp48 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                                object temp49 = Builtin("erlang", "element", new object[] { 3L, temp48 });
+                                object temp50 = Builtin("erlang", "element", new object[] { 1L, temp49 });
+
+                                return Builtin("erlang", "is_binary", new object[] { temp50 });
+                            }));
+                        }) : "false");
+                    }) : "false");
+                })))
+                {
+                    object temp51 = Binary("\u002B", arg2, temp5);
+                    object temp52 = Binary("\u002B", arg7, temp5);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp51;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp52;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp53 = Pass_io_lib_pretty.Run_cind_pair_7(
+                        cons2.Head,
+                        arg1,
+                        arg3,
+                        arg4,
+                        arg5,
+                        temp4,
+                        0L
+                    );
+                    _ = temp53;
+                    object temp54 = Binary("\u002B", arg1, temp53);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp54;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp53;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp53 = Pass_io_lib_pretty.Run_cind_pair_7(cons2.Head, arg1, arg3, arg4, arg5, temp4, 0L);
-                _ = temp53;
-                object temp54 = Binary("\u002B", arg1, temp53);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp54;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp53;
-                continue;
-            }
-            throw Failure("if_clause");
-        }
+
             return arg5;
         }
     }
 
     // io_lib_pretty:cind_pair/7
-    internal static object Run_cind_pair_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_pair_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is object[] { Length: 3 } tuple3 && tuple3[0] is "map_pair" && Guard(() =>
         {
             object temp4 = Binary("-", arg2, arg1);
             object temp5 = Binary("-", temp4, arg5);
             object temp6 = Binary("\u003C", tuple2[1], temp5);
+
             return (Truth(temp6) ? Evaluate(() =>
             {
                 object temp7 = Binary("\u002B", tuple2[1], arg6);
                 object temp8 = Binary("\u002B", temp7, arg5);
+
                 return Binary("=\u003C", temp8, arg3);
             }) : "false");
         }))
@@ -2256,19 +3333,23 @@ internal static partial class Pass_io_lib_pretty
                     object temp14 = Builtin("erlang", "element", new object[] { 1L, arg0 });
                     object temp15 = Builtin("erlang", "element", new object[] { 2L, temp14 });
                     object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
+
                     return Builtin("erlang", "is_binary", new object[] { temp16 });
                 }));
+
                 return (Truth(temp17) ? Evaluate(() =>
                 {
                     object temp18 = Builtin("erlang", "element", new object[] { 1L, arg0 });
                     object temp19 = Builtin("erlang", "element", new object[] { 3L, temp18 });
                     object temp20 = Builtin("erlang", "element", new object[] { 1L, temp19 });
                     object temp21 = Builtin("erlang", "is_list", new object[] { temp20 });
+
                     return (Truth(temp21) ? "true" : Evaluate(() =>
                     {
                         object temp22 = Builtin("erlang", "element", new object[] { 1L, arg0 });
                         object temp23 = Builtin("erlang", "element", new object[] { 3L, temp22 });
                         object temp24 = Builtin("erlang", "element", new object[] { 1L, temp23 });
+
                         return Builtin("erlang", "is_binary", new object[] { temp24 });
                     }));
                 }) : "false");
@@ -2287,11 +3368,28 @@ internal static partial class Pass_io_lib_pretty
         }
         if (arg0 is object[] { Length: 4 } tuple25 && tuple25[0] is object[] { Length: 3 } tuple26 && tuple26[0] is "map_pair")
         {
-            _ = Pass_io_lib_pretty.Run_cind_7(tuple26[1], arg1, arg2, arg3, arg4, arg5, arg6);
+            _ = Pass_io_lib_pretty.Run_cind_7(
+                tuple26[1],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            );
             object temp27 = Pass_io_lib_pretty.Run_map_value_indent_1(arg4);
             _ = temp27;
             object temp28 = Binary("\u002B", arg1, temp27);
-            _ = Pass_io_lib_pretty.Run_cind_7(tuple26[2], temp28, arg2, arg3, arg4, arg5, 0L);
+            _ = Pass_io_lib_pretty.Run_cind_7(
+                tuple26[2],
+                temp28,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                0L
+            );
+
             return arg2;
         }
         throw NoClause("io_lib_pretty", "cind_pair", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
@@ -2300,43 +3398,87 @@ internal static partial class Pass_io_lib_pretty
     // io_lib_pretty:map_value_indent/1
     internal static object Run_map_value_indent_1(object arg0)
     {
-            object temp2 = Binary("\u003E", arg0, 0L);
-            if (temp2 is "true")
-            {
-                return arg0;
-            }
-            if (temp2 is "false")
-            {
-                return 4L;
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Binary("\u003E", arg0, 0L);
+        if (temp2 is "true")
+        {
+            return arg0;
+        }
+        if (temp2 is "false")
+        {
+            return 4L;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // io_lib_pretty:cind_record/8
-    internal static object Run_cind_record_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_cind_record_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (arg0 is Link cons2)
         {
             object temp3 = Binary("\u002B", arg1, 1L);
             _ = temp3;
-            object temp4 = Pass_io_lib_pretty.Run_cind_rec_6(temp3, arg2, arg3, arg4, arg5, arg7);
+            object temp4 = Pass_io_lib_pretty.Run_cind_rec_6(
+                temp3,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg7
+            );
             if (!(temp4 is object[] { Length: 2 } tuple5))
             {
                 throw Failure("badmatch", temp4);
             }
             _ = temp4;
             object temp6 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
-            object temp7 = Pass_io_lib_pretty.Run_cind_field_7(cons2.Head, tuple5[0], arg3, arg4, arg5, temp6, tuple5[1]);
+            object temp7 = Pass_io_lib_pretty.Run_cind_field_7(
+                cons2.Head,
+                tuple5[0],
+                arg3,
+                arg4,
+                arg5,
+                temp6,
+                tuple5[1]
+            );
             _ = temp7;
             object temp8 = Binary("\u002B", tuple5[0], temp7);
             object temp9 = Binary("\u002B", tuple5[1], temp7);
-            return Pass_io_lib_pretty.Run_cind_fields_tail_8(cons2.Tail, tuple5[0], temp8, arg3, arg4, arg5, arg6, temp9);
+
+            return Pass_io_lib_pretty.Run_cind_fields_tail_8(
+                cons2.Tail,
+                tuple5[0],
+                temp8,
+                arg3,
+                arg4,
+                arg5,
+                arg6,
+                temp9
+            );
         }
-            return arg5;
+
+        return arg5;
     }
 
     // io_lib_pretty:cind_fields_tail/8
-    internal static object Run_cind_fields_tail_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_cind_fields_tail_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -2348,120 +3490,149 @@ internal static partial class Pass_io_lib_pretty
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
-        {
-            object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
-            _ = temp4;
-            object temp5 = Binary("\u002B", 1L, tuple3[1]);
-            _ = temp5;
-            if ((Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
             {
-                object temp7 = Binary("=:=", temp4, 0L);
-                object temp10 = (Truth(temp7) ? Evaluate(() =>
+                object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
+                _ = temp4;
+                object temp5 = Binary("\u002B", 1L, tuple3[1]);
+                _ = temp5;
+                if ((Guard(() =>
                 {
-                    object temp8 = Binary("\u002B", temp5, 1L);
-                    object temp9 = Binary("-", arg3, arg2);
-                    return Binary("\u003C", temp8, temp9);
-                }) : "false");
-                object temp13 = (Truth(temp10) ? Evaluate(() =>
-                {
-                    object temp11 = Binary("\u002B", arg7, temp5);
-                    object temp12 = Binary("\u002B", temp11, 1L);
-                    return Binary("=\u003C", temp12, arg4);
-                }) : "false");
-                return (Truth(temp13) ? Evaluate(() =>
-                {
-                    object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp15 = Builtin("erlang", "element", new object[] { 4L, temp14 });
-                    object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
-                    object temp17 = Builtin("erlang", "is_list", new object[] { temp16 });
-                    return (Truth(temp17) ? "true" : Evaluate(() =>
+                    object temp7 = Binary("=:=", temp4, 0L);
+                    object temp10 = (Truth(temp7) ? Evaluate(() =>
                     {
-                        object temp18 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp19 = Builtin("erlang", "element", new object[] { 4L, temp18 });
-                        object temp20 = Builtin("erlang", "element", new object[] { 1L, temp19 });
-                        return Builtin("erlang", "is_binary", new object[] { temp20 });
-                    }));
-                }) : "false");
-            }) || Guard(() =>
-            {
-                object temp21 = Binary("\u003E", temp4, 0L);
-                object temp24 = (Truth(temp21) ? Evaluate(() =>
-                {
-                    object temp22 = Binary("-", arg3, arg2);
-                    object temp23 = Binary("-", temp22, temp4);
-                    return Binary("\u003C", temp5, temp23);
-                }) : "false");
-                object temp27 = (Truth(temp24) ? Evaluate(() =>
-                {
-                    object temp25 = Binary("\u002B", arg7, temp5);
-                    object temp26 = Binary("\u002B", temp25, temp4);
-                    return Binary("=\u003C", temp26, arg4);
-                }) : "false");
-                return (Truth(temp27) ? Evaluate(() =>
-                {
-                    object temp28 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp29 = Builtin("erlang", "element", new object[] { 4L, temp28 });
-                    object temp30 = Builtin("erlang", "element", new object[] { 1L, temp29 });
-                    object temp31 = Builtin("erlang", "is_list", new object[] { temp30 });
-                    return (Truth(temp31) ? "true" : Evaluate(() =>
+                        object temp8 = Binary("\u002B", temp5, 1L);
+                        object temp9 = Binary("-", arg3, arg2);
+
+                        return Binary("\u003C", temp8, temp9);
+                    }) : "false");
+                    object temp13 = (Truth(temp10) ? Evaluate(() =>
                     {
-                        object temp32 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        object temp33 = Builtin("erlang", "element", new object[] { 4L, temp32 });
-                        object temp34 = Builtin("erlang", "element", new object[] { 1L, temp33 });
-                        return Builtin("erlang", "is_binary", new object[] { temp34 });
-                    }));
-                }) : "false");
-            })))
-            {
-                object temp35 = Binary("\u002B", arg2, temp5);
-                object temp36 = Binary("\u002B", arg7, temp5);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp35;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp36;
-                continue;
+                        object temp11 = Binary("\u002B", arg7, temp5);
+                        object temp12 = Binary("\u002B", temp11, 1L);
+
+                        return Binary("=\u003C", temp12, arg4);
+                    }) : "false");
+
+                    return (Truth(temp13) ? Evaluate(() =>
+                    {
+                        object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp15 = Builtin("erlang", "element", new object[] { 4L, temp14 });
+                        object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
+                        object temp17 = Builtin("erlang", "is_list", new object[] { temp16 });
+
+                        return (Truth(temp17) ? "true" : Evaluate(() =>
+                        {
+                            object temp18 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp19 = Builtin("erlang", "element", new object[] { 4L, temp18 });
+                            object temp20 = Builtin("erlang", "element", new object[] { 1L, temp19 });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp20 });
+                        }));
+                    }) : "false");
+                }) || Guard(() =>
+                {
+                    object temp21 = Binary("\u003E", temp4, 0L);
+                    object temp24 = (Truth(temp21) ? Evaluate(() =>
+                    {
+                        object temp22 = Binary("-", arg3, arg2);
+                        object temp23 = Binary("-", temp22, temp4);
+
+                        return Binary("\u003C", temp5, temp23);
+                    }) : "false");
+                    object temp27 = (Truth(temp24) ? Evaluate(() =>
+                    {
+                        object temp25 = Binary("\u002B", arg7, temp5);
+                        object temp26 = Binary("\u002B", temp25, temp4);
+
+                        return Binary("=\u003C", temp26, arg4);
+                    }) : "false");
+
+                    return (Truth(temp27) ? Evaluate(() =>
+                    {
+                        object temp28 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp29 = Builtin("erlang", "element", new object[] { 4L, temp28 });
+                        object temp30 = Builtin("erlang", "element", new object[] { 1L, temp29 });
+                        object temp31 = Builtin("erlang", "is_list", new object[] { temp30 });
+
+                        return (Truth(temp31) ? "true" : Evaluate(() =>
+                        {
+                            object temp32 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                            object temp33 = Builtin("erlang", "element", new object[] { 4L, temp32 });
+                            object temp34 = Builtin("erlang", "element", new object[] { 1L, temp33 });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp34 });
+                        }));
+                    }) : "false");
+                })))
+                {
+                    object temp35 = Binary("\u002B", arg2, temp5);
+                    object temp36 = Binary("\u002B", arg7, temp5);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp35;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp36;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp37 = Pass_io_lib_pretty.Run_cind_field_7(
+                        cons2.Head,
+                        arg1,
+                        arg3,
+                        arg4,
+                        arg5,
+                        temp4,
+                        0L
+                    );
+                    _ = temp37;
+                    object temp38 = Binary("\u002B", arg2, temp37);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp38;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp37;
+                    continue;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                object temp37 = Pass_io_lib_pretty.Run_cind_field_7(cons2.Head, arg1, arg3, arg4, arg5, temp4, 0L);
-                _ = temp37;
-                object temp38 = Binary("\u002B", arg2, temp37);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp38;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp37;
-                continue;
-            }
-            throw Failure("if_clause");
-        }
+
             return arg5;
         }
     }
 
     // io_lib_pretty:cind_field/7
-    internal static object Run_cind_field_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_field_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is object[] { Length: 4 } tuple3 && tuple3[0] is "field" && Guard(() =>
         {
             object temp4 = Binary("-", arg2, arg1);
             object temp5 = Binary("-", temp4, arg5);
             object temp6 = Binary("\u003C", tuple2[1], temp5);
+
             return (Truth(temp6) ? Evaluate(() =>
             {
                 object temp7 = Binary("\u002B", tuple2[1], arg6);
                 object temp8 = Binary("\u002B", temp7, arg5);
+
                 return Binary("=\u003C", temp8, arg3);
             }) : "false");
         }))
@@ -2472,11 +3643,13 @@ internal static partial class Pass_io_lib_pretty
                 object temp11 = Builtin("erlang", "element", new object[] { 4L, temp10 });
                 object temp12 = Builtin("erlang", "element", new object[] { 1L, temp11 });
                 object temp13 = Builtin("erlang", "is_list", new object[] { temp12 });
+
                 return (Truth(temp13) ? "true" : Evaluate(() =>
                 {
                     object temp14 = Builtin("erlang", "element", new object[] { 1L, arg0 });
                     object temp15 = Builtin("erlang", "element", new object[] { 4L, temp14 });
                     object temp16 = Builtin("erlang", "element", new object[] { 1L, temp15 });
+
                     return Builtin("erlang", "is_binary", new object[] { temp16 });
                 }));
             }))
@@ -2495,90 +3668,140 @@ internal static partial class Pass_io_lib_pretty
         if (arg0 is object[] { Length: 4 } tuple17 && tuple17[0] is object[] { Length: 4 } tuple18 && tuple18[0] is "field")
         {
             object temp19 = Binary("\u002B", arg6, tuple18[2]);
-            object temp20 = Pass_io_lib_pretty.Run_cind_rec_6(tuple18[2], arg1, arg2, arg3, arg4, temp19);
+            object temp20 = Pass_io_lib_pretty.Run_cind_rec_6(
+                tuple18[2],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp19
+            );
             if (!(temp20 is object[] { Length: 2 } tuple21))
             {
                 throw Failure("badmatch", temp20);
             }
             _ = temp20;
-            _ = Pass_io_lib_pretty.Run_cind_7(tuple18[3], tuple21[0], arg2, arg3, arg4, arg5, tuple21[1]);
+            _ = Pass_io_lib_pretty.Run_cind_7(
+                tuple18[3],
+                tuple21[0],
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                tuple21[1]
+            );
+
             return arg2;
         }
         throw NoClause("io_lib_pretty", "cind_field", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // io_lib_pretty:cind_rec/6
-    internal static object Run_cind_rec_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_cind_rec_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Binary("\u003E", arg4, 0L);
-            object temp3 = (Truth(temp2) ? Evaluate(() =>
+        object temp2 = Binary("\u003E", arg4, 0L);
+        object temp3 = (Truth(temp2) ? Evaluate(() =>
+        {
+            return Binary("\u003E", arg0, arg4);
+        }) : "false");
+        _ = temp3;
+        object temp4 = temp3;
+        object result5;
+        if (temp4 is "true")
+        {
+            result5 = arg4;
+        }
+        else if (temp4 is "false")
+        {
+            result5 = arg0;
+        }
+        else
+        {
+            throw Failure("case_clause", temp4);
+        }
+        object temp6 = result5;
+        _ = temp6;
+        object temp7 = Binary("\u002B", arg1, temp6);
+        _ = temp7;
+        if ((Guard(() =>
+        {
+            object temp9 = Binary("\u002B", arg3, temp7);
+
+            return Binary("=\u003C", temp9, arg2);
+        }) || Guard(() =>
+        {
+            object temp10 = Binary("div", arg2, 2L);
+
+            return Binary("=\u003C", temp7, temp10);
+        })))
+        {
+            object temp11 = temp3;
+            object result12;
+            if (temp11 is "true")
             {
-                return Binary("\u003E", arg0, arg4);
-            }) : "false");
-            _ = temp3;
-            object temp4 = temp3;
-            object result5;
-            if (temp4 is "true")
-            {
-                result5 = arg4;
+                result12 = 0L;
             }
-            else if (temp4 is "false")
+            else if (temp11 is "false")
             {
-                result5 = arg0;
+                result12 = arg5;
             }
             else
             {
-                throw Failure("case_clause", temp4);
+                throw Failure("case_clause", temp11);
             }
-            object temp6 = result5;
-            _ = temp6;
-            object temp7 = Binary("\u002B", arg1, temp6);
-            _ = temp7;
-            if ((Guard(() =>
-            {
-                object temp9 = Binary("\u002B", arg3, temp7);
-                return Binary("=\u003C", temp9, arg2);
-            }) || Guard(() =>
-            {
-                object temp10 = Binary("div", arg2, 2L);
-                return Binary("=\u003C", temp7, temp10);
-            })))
-            {
-                object temp11 = temp3;
-                object result12;
-                if (temp11 is "true")
-                {
-                    result12 = 0L;
-                }
-                else if (temp11 is "false")
-                {
-                    result12 = arg5;
-                }
-                else
-                {
-                    throw Failure("case_clause", temp11);
-                }
-                object temp13 = result12;
-                _ = temp13;
-                return new object[] { temp7, temp13 };
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return Builtin("erlang", "throw", new object[] { "no_good" });
-            }
-            throw Failure("if_clause");
+            object temp13 = result12;
+            _ = temp13;
+
+            return new object[] { temp7, temp13 };
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            return Builtin("erlang", "throw", new object[] { "no_good" });
+        }
+        throw Failure("if_clause");
     }
 
     // io_lib_pretty:cind_list/7
-    internal static object Run_cind_list_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_list_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_cind_list_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_cind_list_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_cind_list_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_cind_list_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "dots")
         {
@@ -2587,22 +3810,67 @@ internal static partial class Pass_io_lib_pretty
         if (arg0 is Link cons3)
         {
             object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons3.Tail, arg5);
-            object temp5 = Pass_io_lib_pretty.Run_cind_element_7(cons3.Head, arg1, arg2, arg3, arg4, temp4, arg6);
+            object temp5 = Pass_io_lib_pretty.Run_cind_element_7(
+                cons3.Head,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp4,
+                arg6
+            );
             _ = temp5;
             object temp6 = Binary("\u002B", arg1, temp5);
             object temp7 = Binary("\u002B", arg6, temp5);
-            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tail_8(cons3.Tail, arg1, temp6, arg2, arg3, arg4, arg5, temp7));
+
+            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_tail_8(
+                cons3.Tail,
+                arg1,
+                temp6,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp7
+            ));
         }
         throw NoClause("io_lib_pretty", "cind_list", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // io_lib_pretty:cind_tail/8
-    internal static object Run_cind_tail_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_cind_tail_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_cind_tail_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_cind_tail_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_cind_tail_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Step_Run_cind_tail_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -2614,140 +3882,179 @@ internal static partial class Pass_io_lib_pretty
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg5;
-        }
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
-        {
-            object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
-            _ = temp4;
-            object temp5 = Binary("\u002B", 1L, tuple3[1]);
-            _ = temp5;
-            if ((Guard(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp7 = Binary("=:=", temp4, 0L);
-                object temp10 = (Truth(temp7) ? Evaluate(() =>
-                {
-                    object temp8 = Binary("\u002B", temp5, 1L);
-                    object temp9 = Binary("-", arg3, arg2);
-                    return Binary("\u003C", temp8, temp9);
-                }) : "false");
-                object temp13 = (Truth(temp10) ? Evaluate(() =>
-                {
-                    object temp11 = Binary("\u002B", arg7, temp5);
-                    object temp12 = Binary("\u002B", temp11, 1L);
-                    return Binary("=\u003C", temp12, arg4);
-                }) : "false");
-                return (Truth(temp13) ? Evaluate(() =>
-                {
-                    object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp15 = Builtin("erlang", "is_list", new object[] { temp14 });
-                    return (Truth(temp15) ? "true" : Evaluate(() =>
-                    {
-                        object temp16 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        return Builtin("erlang", "is_binary", new object[] { temp16 });
-                    }));
-                }) : "false");
-            }) || Guard(() =>
-            {
-                object temp17 = Binary("\u003E", temp4, 0L);
-                object temp20 = (Truth(temp17) ? Evaluate(() =>
-                {
-                    object temp18 = Binary("-", arg3, arg2);
-                    object temp19 = Binary("-", temp18, temp4);
-                    return Binary("\u003C", temp5, temp19);
-                }) : "false");
-                object temp23 = (Truth(temp20) ? Evaluate(() =>
-                {
-                    object temp21 = Binary("\u002B", arg7, temp5);
-                    object temp22 = Binary("\u002B", temp21, temp4);
-                    return Binary("=\u003C", temp22, arg4);
-                }) : "false");
-                return (Truth(temp23) ? Evaluate(() =>
-                {
-                    object temp24 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                    object temp25 = Builtin("erlang", "is_list", new object[] { temp24 });
-                    return (Truth(temp25) ? "true" : Evaluate(() =>
-                    {
-                        object temp26 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
-                        return Builtin("erlang", "is_binary", new object[] { temp26 });
-                    }));
-                }) : "false");
-            })))
-            {
-                object temp27 = Binary("\u002B", arg2, temp5);
-                object temp28 = Binary("\u002B", arg7, temp5);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp27;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp28;
-                continue;
+                return arg5;
             }
-            if (Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3)
             {
-                return "true";
+                object temp4 = Pass_io_lib_pretty.Run_last_depth_2(cons2.Tail, arg6);
+                _ = temp4;
+                object temp5 = Binary("\u002B", 1L, tuple3[1]);
+                _ = temp5;
+                if ((Guard(() =>
+                {
+                    object temp7 = Binary("=:=", temp4, 0L);
+                    object temp10 = (Truth(temp7) ? Evaluate(() =>
+                    {
+                        object temp8 = Binary("\u002B", temp5, 1L);
+                        object temp9 = Binary("-", arg3, arg2);
+
+                        return Binary("\u003C", temp8, temp9);
+                    }) : "false");
+                    object temp13 = (Truth(temp10) ? Evaluate(() =>
+                    {
+                        object temp11 = Binary("\u002B", arg7, temp5);
+                        object temp12 = Binary("\u002B", temp11, 1L);
+
+                        return Binary("=\u003C", temp12, arg4);
+                    }) : "false");
+
+                    return (Truth(temp13) ? Evaluate(() =>
+                    {
+                        object temp14 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp15 = Builtin("erlang", "is_list", new object[] { temp14 });
+
+                        return (Truth(temp15) ? "true" : Evaluate(() =>
+                        {
+                            object temp16 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp16 });
+                        }));
+                    }) : "false");
+                }) || Guard(() =>
+                {
+                    object temp17 = Binary("\u003E", temp4, 0L);
+                    object temp20 = (Truth(temp17) ? Evaluate(() =>
+                    {
+                        object temp18 = Binary("-", arg3, arg2);
+                        object temp19 = Binary("-", temp18, temp4);
+
+                        return Binary("\u003C", temp5, temp19);
+                    }) : "false");
+                    object temp23 = (Truth(temp20) ? Evaluate(() =>
+                    {
+                        object temp21 = Binary("\u002B", arg7, temp5);
+                        object temp22 = Binary("\u002B", temp21, temp4);
+
+                        return Binary("=\u003C", temp22, arg4);
+                    }) : "false");
+
+                    return (Truth(temp23) ? Evaluate(() =>
+                    {
+                        object temp24 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+                        object temp25 = Builtin("erlang", "is_list", new object[] { temp24 });
+
+                        return (Truth(temp25) ? "true" : Evaluate(() =>
+                        {
+                            object temp26 = Builtin("erlang", "element", new object[] { 1L, cons2.Head });
+
+                            return Builtin("erlang", "is_binary", new object[] { temp26 });
+                        }));
+                    }) : "false");
+                })))
+                {
+                    object temp27 = Binary("\u002B", arg2, temp5);
+                    object temp28 = Binary("\u002B", arg7, temp5);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp27;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp28;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp29 = Pass_io_lib_pretty.Run_cind_element_7(
+                        cons2.Head,
+                        arg1,
+                        arg3,
+                        arg4,
+                        arg5,
+                        temp4,
+                        0L
+                    );
+                    _ = temp29;
+                    object temp30 = Binary("\u002B", arg1, temp29);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp30;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp29;
+                    continue;
+                }
+                throw Failure("if_clause");
+            }
+            if (arg0 is object[] { Length: 4 } tuple31 && tuple31[0] is "dots")
+            {
+                return arg5;
+            }
+            if (arg0 is object[] { Length: 4 } tuple32 && Guard(() =>
+            {
+                object temp33 = Binary("\u002B", tuple32[1], 1L);
+                object temp34 = Binary("-", arg3, arg2);
+                object temp35 = Binary("\u002B", arg6, 1L);
+                object temp36 = Binary("-", temp34, temp35);
+                object temp37 = Binary("\u003C", temp33, temp36);
+                object temp42 = (Truth(temp37) ? Evaluate(() =>
+                {
+                    object temp38 = Binary("\u002B", tuple32[1], 1L);
+                    object temp39 = Binary("\u002B", temp38, arg7);
+                    object temp40 = Binary("\u002B", arg6, 1L);
+                    object temp41 = Binary("\u002B", temp39, temp40);
+
+                    return Binary("=\u003C", temp41, arg4);
+                }) : "false");
+
+                return (Truth(temp42) ? Evaluate(() =>
+                {
+                    object temp43 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+                    object temp44 = Builtin("erlang", "is_list", new object[] { temp43 });
+
+                    return (Truth(temp44) ? "true" : Evaluate(() =>
+                    {
+                        object temp45 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+
+                        return Builtin("erlang", "is_binary", new object[] { temp45 });
+                    }));
+                }) : "false");
             }))
             {
-                object temp29 = Pass_io_lib_pretty.Run_cind_element_7(cons2.Head, arg1, arg3, arg4, arg5, temp4, 0L);
-                _ = temp29;
-                object temp30 = Binary("\u002B", arg1, temp29);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp30;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp29;
-                continue;
+                return arg5;
             }
-            throw Failure("if_clause");
-        }
-        if (arg0 is object[] { Length: 4 } tuple31 && tuple31[0] is "dots")
-        {
-            return arg5;
-        }
-        if (arg0 is object[] { Length: 4 } tuple32 && Guard(() =>
-        {
-            object temp33 = Binary("\u002B", tuple32[1], 1L);
-            object temp34 = Binary("-", arg3, arg2);
-            object temp35 = Binary("\u002B", arg6, 1L);
-            object temp36 = Binary("-", temp34, temp35);
-            object temp37 = Binary("\u003C", temp33, temp36);
-            object temp42 = (Truth(temp37) ? Evaluate(() =>
-            {
-                object temp38 = Binary("\u002B", tuple32[1], 1L);
-                object temp39 = Binary("\u002B", temp38, arg7);
-                object temp40 = Binary("\u002B", arg6, 1L);
-                object temp41 = Binary("\u002B", temp39, temp40);
-                return Binary("=\u003C", temp41, arg4);
-            }) : "false");
-            return (Truth(temp42) ? Evaluate(() =>
-            {
-                object temp43 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-                object temp44 = Builtin("erlang", "is_list", new object[] { temp43 });
-                return (Truth(temp44) ? "true" : Evaluate(() =>
-                {
-                    object temp45 = Builtin("erlang", "element", new object[] { 1L, arg0 });
-                    return Builtin("erlang", "is_binary", new object[] { temp45 });
-                }));
-            }) : "false");
-        }))
-        {
-            return arg5;
-        }
             object temp46 = Binary("\u002B", arg6, 1L);
-            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_7(arg0, arg2, arg3, arg4, arg5, temp46, 0L));
+
+            return Transfer(() => Pass_io_lib_pretty.Step_Run_cind_7(
+                arg0,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp46,
+                0L
+            ));
         }
     }
 
     // io_lib_pretty:cind_element/7
-    internal static object Run_cind_element_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_cind_element_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg0 is object[] { Length: 4 } tuple2 && Guard(() =>
         {
@@ -2758,15 +4065,19 @@ internal static partial class Pass_io_lib_pretty
             {
                 object temp6 = Binary("\u002B", tuple2[1], arg6);
                 object temp7 = Binary("\u002B", temp6, arg5);
+
                 return Binary("=\u003C", temp7, arg3);
             }) : "false");
+
             return (Truth(temp8) ? Evaluate(() =>
             {
                 object temp9 = Builtin("erlang", "element", new object[] { 1L, arg0 });
                 object temp10 = Builtin("erlang", "is_list", new object[] { temp9 });
+
                 return (Truth(temp10) ? "true" : Evaluate(() =>
                 {
                     object temp11 = Builtin("erlang", "element", new object[] { 1L, arg0 });
+
                     return Builtin("erlang", "is_binary", new object[] { temp11 });
                 }));
             }) : "false");
@@ -2774,8 +4085,17 @@ internal static partial class Pass_io_lib_pretty
         {
             return tuple2[1];
         }
-            _ = Pass_io_lib_pretty.Run_cind_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
-            return arg2;
+        _ = Pass_io_lib_pretty.Run_cind_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        );
+
+        return arg2;
     }
 
     // io_lib_pretty:last_depth/2
@@ -2785,7 +4105,8 @@ internal static partial class Pass_io_lib_pretty
         {
             return 0L;
         }
-            return Binary("\u002B", arg1, 1L);
+
+        return Binary("\u002B", arg1, 1L);
     }
 
     // io_lib_pretty:while_fail/3
@@ -2796,33 +4117,34 @@ internal static partial class Pass_io_lib_pretty
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg2;
-        }
-        if (arg0 is Link cons2)
-        {
-            object tried3;
-            try
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp4 = arg1;
-                tried3 = Apply(temp4, new object[] { cons2.Head });
+                return arg2;
             }
-            catch (Fault exc5)
+            if (arg0 is Link cons2)
             {
-                object temp6 = exc5.Triple;
-                if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw")
+                object tried3;
+                try
                 {
-                    next0 = cons2.Tail;
-                    next1 = arg1;
-                    next2 = arg2;
-                    continue;
+                    object temp4 = arg1;
+                    tried3 = Apply(temp4, new object[] { cons2.Head });
                 }
-                throw;
+                catch (Fault exc5)
+                {
+                    object temp6 = exc5.Triple;
+                    if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw")
+                    {
+                        next0 = cons2.Tail;
+                        next1 = arg1;
+                        next2 = arg2;
+                        continue;
+                    }
+                    throw;
+                }
+
+                return tried3;
             }
-            return tried3;
-        }
-        throw NoClause("io_lib_pretty", "while_fail", new object[] { arg0, arg1, arg2 });
+            throw NoClause("io_lib_pretty", "while_fail", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2832,6 +4154,7 @@ internal static partial class Pass_io_lib_pretty
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Binary("\u003E", arg0, 0L);
@@ -2839,6 +4162,7 @@ internal static partial class Pass_io_lib_pretty
         }))
         {
             object temp3 = Binary("-", arg0, 1L);
+
             return Pass_io_lib_pretty.Run_chars_2(32L, temp3);
         }
         throw NoClause("io_lib_pretty", "indent", new object[] { arg0 });
@@ -2855,11 +4179,13 @@ internal static partial class Pass_io_lib_pretty
         {
             object temp2 = ListOn(Empty, new object[] { 32L, 32L });
             _ = temp2;
+
             return ListOn(arg1, new object[] { temp2, temp2 });
         }
         if (Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { arg0 });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("\u003E", arg0, 0L);
@@ -2867,6 +4193,7 @@ internal static partial class Pass_io_lib_pretty
         }))
         {
             object temp4 = Pass_io_lib_pretty.Run_chars_2(32L, arg0);
+
             return new Link(temp4, arg1);
         }
         throw NoClause("io_lib_pretty", "indent", new object[] { arg0, arg1 });
@@ -2877,7 +4204,7 @@ internal static partial class Pass_io_lib_pretty
     {
         if (Same(arg1, 0L))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         if (Same(arg1, 2L))
         {
@@ -2890,18 +4217,21 @@ internal static partial class Pass_io_lib_pretty
         if (Guard(() =>
         {
             object temp2 = Binary("band", arg1, 1L);
+
             return Binary("=:=", temp2, 0L);
         }))
         {
             object temp3 = Binary("bsr", arg1, 1L);
             object temp4 = Pass_io_lib_pretty.Run_chars_2(arg0, temp3);
             _ = temp4;
+
             return new Link(temp4, temp4);
         }
-            object temp5 = Binary("bsr", arg1, 1L);
-            object temp6 = Pass_io_lib_pretty.Run_chars_2(arg0, temp5);
-            _ = temp6;
-            return ListOn(temp6, new object[] { arg0, temp6 });
+        object temp5 = Binary("bsr", arg1, 1L);
+        object temp6 = Pass_io_lib_pretty.Run_chars_2(arg0, temp5);
+        _ = temp6;
+
+        return ListOn(temp6, new object[] { arg0, temp6 });
     }
 
     // io_lib_pretty:get_option/3
@@ -2921,7 +4251,8 @@ internal static partial class Pass_io_lib_pretty
             {
                 return tuple4[1];
             }
-                return arg2;
+
+            return arg2;
         }
         if (Guard(() =>
         {

@@ -23,7 +23,7 @@ internal static class BeamProjectedCallArgumentCopyChecks
         await BeamPassProbe.Verify(
             "beam_projected_call_argument_copy",
             source,
-            "89ec4a726db9ca6feefb38642d60898b4268086affce87b8493c4031b96100c0"
+            "861f46d06b9378f166e54a12b578d20feaa085ece3ba5bf223dc1919741b2fe0"
         );
     }
 }

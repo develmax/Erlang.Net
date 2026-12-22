@@ -23,7 +23,7 @@ internal static class BeamTerminalConstructionTempChecks
         await BeamPassProbe.Verify(
             "beam_terminal_construction_temp",
             source,
-            "5c406734cd548de9bdbaceaed4aab20fe301c5ce36b14e6e25339d9c3bc99d87"
+            "544b9b003f841d762381b70dec254c41b72e4f24985fce558e4d3630ef8c997c"
         );
     }
 }

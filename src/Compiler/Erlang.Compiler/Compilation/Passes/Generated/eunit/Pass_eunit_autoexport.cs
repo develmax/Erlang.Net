@@ -35,37 +35,55 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_eunit_autoexport
 {
     // eunit_autoexport:parse_transform/2
     internal static object Run_parse_transform_2(object arg0, object arg1)
     {
-            object temp2 = Pass_proplists.Run_get_value_3("eunit_test_suffix", arg1, Text("_test"));
-            _ = temp2;
-            object temp3 = Pass_proplists.Run_get_value_3("eunit_generator_suffix", arg1, Text("_test_"));
-            _ = temp3;
-            object temp4 = Pass_proplists.Run_get_value_3("eunit_export_suffix", arg1, Text("_exported_"));
-            _ = temp4;
-            object temp10 = new Closure(2, args5 =>
-            {
-                object result7;
-                object merged_Form_8;
-                object merged_Set_9;
-                    result7 = Pass_eunit_autoexport.Run_form_5(args5[0], args5[1], temp2, temp3, temp4);
-                merged_Form_8 = args5[0];
-                merged_Set_9 = args5[1];
-                return result7;
-            });
-            _ = temp10;
-            object temp11 = Pass_sets.Run_new_0();
-            object temp12 = Builtin("lists", "foldl", new object[] { temp10, temp11, arg0 });
-            object temp13 = Pass_sets.Run_to_list_1(temp12);
-            _ = temp13;
-            return Pass_eunit_autoexport.Run_rewrite_2(arg0, temp13);
+        object temp2 = Pass_proplists.Run_get_value_3("eunit_test_suffix", arg1, Text("_test"));
+        _ = temp2;
+        object temp3 = Pass_proplists.Run_get_value_3("eunit_generator_suffix", arg1, Text("_test_"));
+        _ = temp3;
+        object temp4 = Pass_proplists.Run_get_value_3("eunit_export_suffix", arg1, Text("_exported_"));
+        _ = temp4;
+        object temp10 = new Closure(
+            2,
+            args5 =>
+        {
+            object result7;
+            object merged_Form_8;
+            object merged_Set_9;
+            result7 = Pass_eunit_autoexport.Run_form_5(
+                args5[0],
+                args5[1],
+                temp2,
+                temp3,
+                temp4
+            );
+            merged_Form_8 = args5[0];
+            merged_Set_9 = args5[1];
+
+            return result7;
+        }
+        );
+        _ = temp10;
+        object temp11 = Pass_sets.Run_new_0();
+        object temp12 = Builtin("lists", "foldl", new object[] { temp10, temp11, arg0 });
+        object temp13 = Pass_sets.Run_to_list_1(temp12);
+        _ = temp13;
+
+        return Pass_eunit_autoexport.Run_rewrite_2(arg0, temp13);
     }
 
     // eunit_autoexport:form/5
-    internal static object Run_form_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_form_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "function" && Same(tuple2[3], 0L))
         {
@@ -75,6 +93,7 @@ internal static partial class Pass_eunit_autoexport
             if (temp4 is "true")
             {
                 object temp6 = new object[] { tuple2[2], 0L };
+
                 return Pass_sets.Run_add_element_2(temp6, arg1);
             }
             if (temp4 is "false")
@@ -83,6 +102,7 @@ internal static partial class Pass_eunit_autoexport
                 if (temp7 is "true")
                 {
                     object temp9 = new object[] { tuple2[2], 0L };
+
                     return Pass_sets.Run_add_element_2(temp9, arg1);
                 }
                 if (temp7 is "false")
@@ -91,6 +111,7 @@ internal static partial class Pass_eunit_autoexport
                     if (temp10 is "true")
                     {
                         object temp12 = new object[] { tuple2[2], 0L };
+
                         return Pass_sets.Run_add_element_2(temp12, arg1);
                     }
                     if (temp10 is "false")
@@ -106,9 +127,11 @@ internal static partial class Pass_eunit_autoexport
         if (arg0 is object[] { Length: 5 } tuple13 && tuple13[0] is "function" && tuple13[2] is "eunit_wrapper_" && Same(tuple13[3], 1L))
         {
             object temp14 = new object[] { "eunit_wrapper_", 1L };
+
             return Pass_sets.Run_add_element_2(temp14, arg1);
         }
-            return arg1;
+
+        return arg1;
     }
 
     // eunit_autoexport:rewrite/2
@@ -121,26 +144,42 @@ internal static partial class Pass_eunit_autoexport
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "attribute" && tuple3[2] is "module" && tuple3[3] is object[] { Length: 2 } tuple4)
         {
-            return Pass_eunit_autoexport.Run_module_decl_4(tuple4[0], cons2.Head, cons2.Tail, arg1);
+            return Pass_eunit_autoexport.Run_module_decl_4(
+                tuple4[0],
+                cons2.Head,
+                cons2.Tail,
+                arg1
+            );
         }
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "attribute" && tuple6[2] is "module")
         {
-            return Pass_eunit_autoexport.Run_module_decl_4(tuple6[3], cons5.Head, cons5.Tail, arg1);
+            return Pass_eunit_autoexport.Run_module_decl_4(
+                tuple6[3],
+                cons5.Head,
+                cons5.Tail,
+                arg1
+            );
         }
         if (arg0 is Link cons7)
         {
             object temp8 = cons7.Head;
+
             return TransferCons(temp8, () => Pass_eunit_autoexport.Step_Run_rewrite_2(cons7.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("eunit_autoexport", "rewrite", new object[] { arg0, arg1 });
     }
 
     // eunit_autoexport:rewrite/4
-    internal static object Run_rewrite_4(object next0, object next1, object next2, object next3)
+    internal static object Run_rewrite_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -148,105 +187,117 @@ internal static partial class Pass_eunit_autoexport
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function" && tuple3[2] is "test" && Same(tuple3[3], 0L))
-        {
-            object temp4 = new Link(cons2.Head, arg1);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            next2 = arg2;
-            next3 = "false";
-            continue;
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = new Link(cons5.Head, arg1);
-            next0 = cons5.Tail;
-            next1 = temp6;
-            next2 = arg2;
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp7 = Pass_erl_anno.Run_new_1(0L);
-            _ = temp7;
-            object result8;
-            if (Guard(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "function" && tuple3[2] is "test" && Same(tuple3[3], 0L))
             {
-                return arg3;
-            }))
-            {
-                object temp9 = ListOn(Empty, new object[] {  });
-                object temp10 = ListOn(Empty, new object[] {  });
-                object temp11 = new object[] { "atom", temp7, "eunit" };
-                object temp12 = new object[] { "atom", temp7, "test" };
-                object temp13 = new object[] { "remote", temp7, temp11, temp12 };
-                object temp14 = new object[] { "atom", temp7, arg2 };
-                object temp15 = new Link(temp14, Empty);
-                object temp16 = new object[] { "call", temp7, temp13, temp15 };
-                object temp17 = new Link(temp16, Empty);
-                object temp18 = new object[] { "clause", temp7, temp9, temp10, temp17 };
-                object temp19 = new Link(temp18, Empty);
-                object temp20 = new object[] { "function", temp7, "test", 0L, temp19 };
-                object temp21 = new object[] { "attribute", temp7, "doc", "false" };
-                result8 = ListOn(arg1, new object[] { temp20, temp21 });
+                object temp4 = new Link(cons2.Head, arg1);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                next2 = arg2;
+                next3 = "false";
+                continue;
             }
-            else if (Guard(() =>
+            if (arg0 is Link cons5)
             {
-                return "true";
-            }))
-            {
-                result8 = arg1;
+                object temp6 = new Link(cons5.Head, arg1);
+                next0 = cons5.Tail;
+                next1 = temp6;
+                next2 = arg2;
+                next3 = arg3;
+                continue;
             }
-            else
+            if (ReferenceEquals(arg0, Empty))
             {
-                throw Failure("if_clause");
+                object temp7 = Pass_erl_anno.Run_new_1(0L);
+                _ = temp7;
+                object result8;
+                if (Guard(() =>
+                {
+                    return arg3;
+                }))
+                {
+                    object temp9 = ListOn(Empty, new object[] { });
+                    object temp10 = ListOn(Empty, new object[] { });
+                    object temp11 = new object[] { "atom", temp7, "eunit" };
+                    object temp12 = new object[] { "atom", temp7, "test" };
+                    object temp13 = new object[] { "remote", temp7, temp11, temp12 };
+                    object temp14 = new object[] { "atom", temp7, arg2 };
+                    object temp15 = new Link(temp14, Empty);
+                    object temp16 = new object[] { "call", temp7, temp13, temp15 };
+                    object temp17 = new Link(temp16, Empty);
+                    object temp18 = new object[] { "clause", temp7, temp9, temp10, temp17 };
+                    object temp19 = new Link(temp18, Empty);
+                    object temp20 = new object[] { "function", temp7, "test", 0L, temp19 };
+                    object temp21 = new object[] { "attribute", temp7, "doc", "false" };
+                    result8 = ListOn(arg1, new object[] { temp20, temp21 });
+                }
+                else if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    result8 = arg1;
+                }
+                else
+                {
+                    throw Failure("if_clause");
+                }
+                object temp22 = result8;
+
+                return new object[] { temp22, arg3 };
             }
-            object temp22 = result8;
-            return new object[] { temp22, arg3 };
-        }
-        throw NoClause("eunit_autoexport", "rewrite", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("eunit_autoexport", "rewrite", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // eunit_autoexport:module_decl/4
-    internal static object Run_module_decl_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_module_decl_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = arg0;
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_eunit_autoexport.Run_rewrite_4(arg2, temp3, temp2, "true");
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object result6;
-            if (Guard(() =>
-            {
-                return tuple5[1];
-            }))
-            {
-                object temp7 = new object[] { "test", 0L };
-                result6 = new Link(temp7, arg3);
-            }
-            else if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                result6 = arg3;
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp8 = result6;
-            _ = temp8;
-            object temp9 = Pass_erl_anno.Run_new_1(0L);
-            object temp10 = new object[] { "attribute", temp9, "export", temp8 };
-            object temp11 = Builtin("lists", "reverse", new object[] { tuple5[0] });
-            return ListOn(temp11, new object[] { arg1, temp10 });
+        object temp2 = arg0;
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = Pass_eunit_autoexport.Run_rewrite_4(
+            arg2,
+            temp3,
+            temp2,
+            "true"
+        );
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object result6;
+        if (Guard(() =>
+        {
+            return tuple5[1];
+        }))
+        {
+            object temp7 = new object[] { "test", 0L };
+            result6 = new Link(temp7, arg3);
+        }
+        else if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            result6 = arg3;
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp8 = result6;
+        _ = temp8;
+        object temp9 = Pass_erl_anno.Run_new_1(0L);
+        object temp10 = new object[] { "attribute", temp9, "export", temp8 };
+        object temp11 = Builtin("lists", "reverse", new object[] { tuple5[0] });
+
+        return ListOn(temp11, new object[] { arg1, temp10 });
     }
 
 }

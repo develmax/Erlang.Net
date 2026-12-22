@@ -25,7 +25,7 @@ internal static class BeamStackFieldBeforeListConstructionChecks
         await BeamPassProbe.Verify(
             "beam_stack_field_before_list_construction",
             source,
-            "2328621e4a314d547b2b9aba64f9f648d9e5011f90796560ba2bead0d9c9b603"
+            "e2a73cb88cf539c13e39d1133d6b80964694c5cc337b34d3feedec51734e9378"
         );
     }
 }

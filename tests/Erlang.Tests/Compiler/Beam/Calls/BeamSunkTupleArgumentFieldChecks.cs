@@ -25,7 +25,7 @@ internal static class BeamSunkTupleArgumentFieldChecks
         await BeamPassProbe.Verify(
             "beam_sunk_tuple_argument_field",
             source,
-            "3fc16ece11ae3f555a1e205d81cc6c1471fd6da04d701ce53c9efdad1d3b9bcf"
+            "0ff08cf36f1cba6dbb803c82255f232156188a7e40673ae3125149a65d494f6a"
         );
     }
 }

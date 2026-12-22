@@ -25,13 +25,15 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_pretty_format
 {
     // asn1ct_pretty_format:term/1
     internal static object Run_term_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_pretty_format.Run_term_2(arg0, 0L);
-            return Asn1Services.Call("erlang", "element", new object[] { 2L, temp2 });
+        object temp2 = Pass_asn1ct_pretty_format.Run_term_2(arg0, 0L);
+
+        return Asn1Services.Call("erlang", "element", new object[] { 2L, temp2 });
     }
 
     // asn1ct_pretty_format:term/2
@@ -40,6 +42,7 @@ internal static partial class Pass_asn1ct_pretty_format
         if (ReferenceEquals(arg0, Empty))
         {
             object temp2 = ListOn(Empty, new object[] { 91L, 93L });
+
             return new object[] { arg1, temp2 };
         }
         if (Guard(() =>
@@ -51,6 +54,7 @@ internal static partial class Pass_asn1ct_pretty_format
             if (temp3 is "true")
             {
                 object temp5 = Asn1Services.Call("io_lib", "write_string", new object[] { arg0 });
+
                 return new object[] { arg1, temp5 };
             }
             if (temp3 is "false")
@@ -84,8 +88,9 @@ internal static partial class Pass_asn1ct_pretty_format
             }
             throw Failure("case_clause", temp8);
         }
-            object temp10 = Asn1Services.Call("io_lib", "write", new object[] { arg0 });
-            return new object[] { arg1, temp10 };
+        object temp10 = Asn1Services.Call("io_lib", "write", new object[] { arg0 });
+
+        return new object[] { arg1, temp10 };
     }
 
     // asn1ct_pretty_format:write_simple_list/2
@@ -106,6 +111,7 @@ internal static partial class Pass_asn1ct_pretty_format
             }
             _ = temp5;
             object temp7 = ListOn(tuple6[1], new object[] { 91L, tuple4[1] });
+
             return new object[] { arg1, temp7 };
         }
         throw NoClause("asn1ct_pretty_format", "write_simple_list", new object[] { arg0, arg1 });
@@ -129,20 +135,22 @@ internal static partial class Pass_asn1ct_pretty_format
             }
             _ = temp5;
             object temp7 = ListOn(tuple6[1], new object[] { 44L, tuple4[1] });
+
             return new object[] { arg1, temp7 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
             return new object[] { arg1, Text("]") };
         }
-            object temp8 = Pass_asn1ct_pretty_format.Run_term_2(arg0, arg1);
-            if (!(temp8 is object[] { Length: 2 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = ListOn(Empty, new object[] { 124L, tuple9[1], 93L });
-            return new object[] { arg1, temp10 };
+        object temp8 = Pass_asn1ct_pretty_format.Run_term_2(arg0, arg1);
+        if (!(temp8 is object[] { Length: 2 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = ListOn(Empty, new object[] { 124L, tuple9[1], 93L });
+
+        return new object[] { arg1, temp10 };
     }
 
     // asn1ct_pretty_format:write_complex_list/2
@@ -164,6 +172,7 @@ internal static partial class Pass_asn1ct_pretty_format
             }
             _ = temp6;
             object temp8 = ListOn(tuple7[1], new object[] { 91L, tuple5[1] });
+
             return new object[] { arg1, temp8 };
         }
         throw NoClause("asn1ct_pretty_format", "write_complex_list", new object[] { arg0, arg1 });
@@ -188,20 +197,22 @@ internal static partial class Pass_asn1ct_pretty_format
             _ = temp5;
             object temp7 = Pass_asn1ct_pretty_format.Run_nl_indent_1(arg1);
             object temp8 = ListOn(Empty, new object[] { 44L, temp7, tuple4[1], tuple6[1] });
+
             return new object[] { arg1, temp8 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
             return new object[] { arg1, Text("]") };
         }
-            object temp9 = Pass_asn1ct_pretty_format.Run_term_2(arg0, arg1);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = ListOn(Empty, new object[] { 124L, tuple10[1], 93L });
-            return new object[] { arg1, temp11 };
+        object temp9 = Pass_asn1ct_pretty_format.Run_term_2(arg0, arg1);
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = ListOn(Empty, new object[] { 124L, tuple10[1], 93L });
+
+        return new object[] { arg1, temp11 };
     }
 
     // asn1ct_pretty_format:complex_list/1
@@ -210,38 +221,41 @@ internal static partial class Pass_asn1ct_pretty_format
         while (true)
         {
             object arg0 = next0;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "false";
-        }
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            object temp3 = Asn1Services.Call("erlang", "is_list", new object[] { cons2.Head });
-            object temp4 = Binary("=:=", temp3, "false");
-            return (Truth(temp4) ? Evaluate(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp5 = Asn1Services.Call("erlang", "is_tuple", new object[] { cons2.Head });
-                return Binary("=:=", temp5, "false");
-            }) : "false");
-        }))
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (arg0 is Link cons6)
-        {
-            object temp7 = Pass_asn1ct_pretty_format.Run_is_string_1(cons6.Head);
-            if (temp7 is "true")
+                return "false";
+            }
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                next0 = cons6.Tail;
+                object temp3 = Asn1Services.Call("erlang", "is_list", new object[] { cons2.Head });
+                object temp4 = Binary("=:=", temp3, "false");
+
+                return (Truth(temp4) ? Evaluate(() =>
+                {
+                    object temp5 = Asn1Services.Call("erlang", "is_tuple", new object[] { cons2.Head });
+
+                    return Binary("=:=", temp5, "false");
+                }) : "false");
+            }))
+            {
+                next0 = cons2.Tail;
                 continue;
             }
-            if (temp7 is "false")
+            if (arg0 is Link cons6)
             {
-                return "true";
+                object temp7 = Pass_asn1ct_pretty_format.Run_is_string_1(cons6.Head);
+                if (temp7 is "true")
+                {
+                    next0 = cons6.Tail;
+                    continue;
+                }
+                if (temp7 is "false")
+                {
+                    return "true";
+                }
+                throw Failure("case_clause", temp7);
             }
-            throw Failure("case_clause", temp7);
-        }
+
             return "true";
         }
     }
@@ -249,8 +263,9 @@ internal static partial class Pass_asn1ct_pretty_format
     // asn1ct_pretty_format:complex_tuple/1
     internal static object Run_complex_tuple_1(object arg0)
     {
-            object temp2 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
-            return Pass_asn1ct_pretty_format.Run_complex_list_1(temp2);
+        object temp2 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
+
+        return Pass_asn1ct_pretty_format.Run_complex_list_1(temp2);
     }
 
     // asn1ct_pretty_format:write_simple_tuple/2
@@ -260,15 +275,16 @@ internal static partial class Pass_asn1ct_pretty_format
         {
             return new object[] { arg1, Text("{}") };
         }
-            object temp3 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
-            object temp4 = Pass_asn1ct_pretty_format.Run_write_simple_tuple_args_2(temp3, arg1);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = ListOn(Empty, new object[] { 123L, tuple5[1], 125L });
-            return new object[] { arg1, temp6 };
+        object temp3 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
+        object temp4 = Pass_asn1ct_pretty_format.Run_write_simple_tuple_args_2(temp3, arg1);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = ListOn(Empty, new object[] { 123L, tuple5[1], 125L });
+
+        return new object[] { arg1, temp6 };
     }
 
     // asn1ct_pretty_format:write_simple_tuple_args/2
@@ -293,6 +309,7 @@ internal static partial class Pass_asn1ct_pretty_format
             }
             _ = temp6;
             object temp8 = ListOn(Empty, new object[] { tuple5[1], 44L, tuple7[1] });
+
             return new object[] { arg1, temp8 };
         }
         throw NoClause("asn1ct_pretty_format", "write_simple_tuple_args", new object[] { arg0, arg1 });
@@ -301,27 +318,28 @@ internal static partial class Pass_asn1ct_pretty_format
     // asn1ct_pretty_format:write_complex_tuple/2
     internal static object Run_write_complex_tuple_2(object arg0, object arg1)
     {
-            object temp2 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Binary("\u002B", arg1, 2L);
-            object temp5 = Pass_asn1ct_pretty_format.Run_term_2(cons3.Head, temp4);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = Pass_asn1ct_pretty_format.Run_write_complex_tuple_args_2(cons3.Tail, tuple6[0]);
-            if (!(temp7 is object[] { Length: 2 } tuple8))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = ListOn(Empty, new object[] { 123L, tuple6[1], tuple8[1], 125L });
-            return new object[] { arg1, temp9 };
+        object temp2 = Asn1Services.Call("erlang", "tuple_to_list", new object[] { arg0 });
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Binary("\u002B", arg1, 2L);
+        object temp5 = Pass_asn1ct_pretty_format.Run_term_2(cons3.Head, temp4);
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Pass_asn1ct_pretty_format.Run_write_complex_tuple_args_2(cons3.Tail, tuple6[0]);
+        if (!(temp7 is object[] { Length: 2 } tuple8))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp9 = ListOn(Empty, new object[] { 123L, tuple6[1], tuple8[1], 125L });
+
+        return new object[] { arg1, temp9 };
     }
 
     // asn1ct_pretty_format:write_complex_tuple_args/2
@@ -337,6 +355,7 @@ internal static partial class Pass_asn1ct_pretty_format
             _ = temp3;
             object temp5 = Pass_asn1ct_pretty_format.Run_nl_indent_1(arg1);
             object temp6 = ListOn(Empty, new object[] { 44L, temp5, tuple4[1] });
+
             return new object[] { arg1, temp6 };
         }
         if (arg0 is Link cons7)
@@ -355,11 +374,13 @@ internal static partial class Pass_asn1ct_pretty_format
             _ = temp10;
             object temp12 = Pass_asn1ct_pretty_format.Run_nl_indent_1(arg1);
             object temp13 = ListOn(Empty, new object[] { 44L, temp12, tuple9[1], tuple11[1] });
+
             return new object[] { arg1, temp13 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp14 = ListOn(Empty, new object[] {  });
+            object temp14 = ListOn(Empty, new object[] { });
+
             return new object[] { arg1, temp14 };
         }
         throw NoClause("asn1ct_pretty_format", "write_complex_tuple_args", new object[] { arg0, arg1 });
@@ -374,9 +395,11 @@ internal static partial class Pass_asn1ct_pretty_format
         }))
         {
             object temp2 = Pass_asn1ct_pretty_format.Run_indent_1(arg0);
+
             return new Link(Text("\n"), temp2);
         }
-            return new Link(32L, Empty);
+
+        return new Link(32L, Empty);
     }
 
     // asn1ct_pretty_format:indent/1
@@ -394,6 +417,7 @@ internal static partial class Pass_asn1ct_pretty_format
         {
             object temp2 = 9L;
             object temp3 = Binary("-", arg0, 8L);
+
             return TransferCons(temp2, () => Pass_asn1ct_pretty_format.Step_Run_indent_1(temp3));
         }
         if (Guard(() =>
@@ -403,9 +427,11 @@ internal static partial class Pass_asn1ct_pretty_format
         {
             object temp4 = 32L;
             object temp5 = Binary("-", arg0, 1L);
+
             return TransferCons(temp4, () => Pass_asn1ct_pretty_format.Step_Run_indent_1(temp5));
         }
-            return ListOn(Empty, new object[] {  });
+
+        return ListOn(Empty, new object[] { });
     }
 
     // asn1ct_pretty_format:is_string/1
@@ -414,32 +440,34 @@ internal static partial class Pass_asn1ct_pretty_format
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && Same(cons2.Head, 9L))
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (arg0 is Link cons3 && Same(cons3.Head, 10L))
-        {
-            next0 = cons3.Tail;
-            continue;
-        }
-        if (arg0 is Link cons4 && Guard(() =>
-        {
-            object temp5 = Binary("\u003E", cons4.Head, 31L);
-            return (Truth(temp5) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Same(cons2.Head, 9L))
             {
-                return Binary("\u003C", cons4.Head, 127L);
-            }) : "false");
-        }))
-        {
-            next0 = cons4.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
+                next0 = cons2.Tail;
+                continue;
+            }
+            if (arg0 is Link cons3 && Same(cons3.Head, 10L))
+            {
+                next0 = cons3.Tail;
+                continue;
+            }
+            if (arg0 is Link cons4 && Guard(() =>
+            {
+                object temp5 = Binary("\u003E", cons4.Head, 31L);
+
+                return (Truth(temp5) ? Evaluate(() =>
+                {
+                    return Binary("\u003C", cons4.Head, 127L);
+                }) : "false");
+            }))
+            {
+                next0 = cons4.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }

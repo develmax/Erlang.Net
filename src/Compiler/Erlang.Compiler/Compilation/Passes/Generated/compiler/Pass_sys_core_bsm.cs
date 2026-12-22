@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_sys_core_bsm
 {
     // sys_core_bsm:module/2
@@ -37,6 +38,7 @@ internal static partial class Pass_sys_core_bsm
             var record5 = (object[])Record(temp3, "c_module", 6).Clone();
             record5[5] = temp4;
             object temp6 = record5;
+
             return new object[] { "ok", temp6 };
         }
         throw NoClause("sys_core_bsm", "module", new object[] { arg0, arg1 });
@@ -55,7 +57,12 @@ internal static partial class Pass_sys_core_bsm
             object tried6;
             try
             {
-                object temp8 = new Closure(1, args7 => Pass_sys_core_bsm.Run_bsm_reorder_1(args7[0]), "sys_core_bsm", "bsm_reorder");
+                object temp8 = new Closure(
+                    1,
+                    args7 => Pass_sys_core_bsm.Run_bsm_reorder_1(args7[0]),
+                    "sys_core_bsm",
+                    "bsm_reorder"
+                );
                 tried6 = Pass_cerl_trees.Run_map_2(temp8, tuple3[1]);
             }
             catch (Fault exc9)
@@ -65,16 +72,18 @@ internal static partial class Pass_sys_core_bsm
                 {
                     object temp13 = ListOn(Empty, new object[] { tuple5[0], tuple5[1] });
                     _ = Builtin("io", "fwrite", new object[] { Text("Function: ~w/~w\n"), temp13 });
+
                     return Builtin("erlang", "raise", new object[] { tuple12[0], tuple12[1], tuple12[2] });
                 }
                 throw;
             }
-                object temp15 = new object[] { tuple3[0], tried6 };
-                return TransferCons(temp15, () => Pass_sys_core_bsm.Step_Run_function_1(cons2.Tail));
+            object temp15 = new object[] { tuple3[0], tried6 };
+
+            return TransferCons(temp15, () => Pass_sys_core_bsm.Step_Run_function_1(cons2.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("sys_core_bsm", "function", new object[] { arg0 });
     }
@@ -85,13 +94,15 @@ internal static partial class Pass_sys_core_bsm
         if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_case" && tuple2[2] is object[] { Length: 3 } tuple3 && tuple3[0] is "c_var")
         {
             object temp4 = new Link(tuple2[2], Empty);
+
             return Pass_sys_core_bsm.Run_bsm_reorder_1_2(temp4, arg0);
         }
         if (arg0 is object[] { Length: 4 } tuple5 && tuple5[0] is "c_case" && tuple5[2] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_values")
         {
             return Pass_sys_core_bsm.Run_bsm_reorder_1_2(tuple6[2], arg0);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // sys_core_bsm:bsm_reorder_1/2
@@ -103,6 +114,7 @@ internal static partial class Pass_sys_core_bsm
             if (Guard(() =>
             {
                 object temp5 = Binary("\u003E", temp3, 0L);
+
                 return (Truth(temp5) ? Evaluate(() =>
                 {
                     return Binary("=/=", temp3, "none");
@@ -132,9 +144,11 @@ internal static partial class Pass_sys_core_bsm
                 var record17 = (object[])Record(temp16, "c_case", 4).Clone();
                 record17[2] = temp7;
                 record17[3] = temp15;
+
                 return record17;
             }
-                return arg1;
+
+            return arg1;
         }
         throw NoClause("sys_core_bsm", "bsm_reorder_1", new object[] { arg0, arg1 });
     }
@@ -142,21 +156,22 @@ internal static partial class Pass_sys_core_bsm
     // sys_core_bsm:move_from_col/2
     internal static object Run_move_from_col_2(object arg0, object arg1)
     {
-            object temp2 = Binary("-", arg0, 1L);
-            object temp3 = Builtin("lists", "split", new object[] { temp2, arg1 });
-            if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp6 = new Link(cons5.Head, tuple4[0]);
-            return Binary("\u002B\u002B", temp6, cons5.Tail);
+        object temp2 = Binary("-", arg0, 1L);
+        object temp3 = Builtin("lists", "split", new object[] { temp2, arg1 });
+        if (!(temp3 is object[] { Length: 2 } tuple4 && tuple4[1] is Link cons5))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp6 = new Link(cons5.Head, tuple4[0]);
+
+        return Binary("\u002B\u002B", temp6, cons5.Tail);
     }
 
     // sys_core_bsm:bsm_leftmost/1
     internal static object Run_bsm_leftmost_1(object arg0)
     {
-            return Pass_sys_core_bsm.Run_bsm_leftmost_1_2(arg0, "none");
+        return Pass_sys_core_bsm.Run_bsm_leftmost_1_2(arg0, "none");
     }
 
     // sys_core_bsm:bsm_leftmost_1/2
@@ -173,7 +188,12 @@ internal static partial class Pass_sys_core_bsm
         }
         if (arg0 is Link cons3 && cons3.Head is object[] { Length: 5 } tuple4 && tuple4[0] is "c_clause")
         {
-            return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_2_4(tuple4[2], cons3.Tail, 1L, arg1));
+            return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_2_4(
+                tuple4[2],
+                cons3.Tail,
+                1L,
+                arg1
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
@@ -183,12 +203,27 @@ internal static partial class Pass_sys_core_bsm
     }
 
     // sys_core_bsm:bsm_leftmost_2/4
-    internal static object Run_bsm_leftmost_2_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_bsm_leftmost_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_bsm_leftmost_2_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_bsm_leftmost_2_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_bsm_leftmost_2_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_bsm_leftmost_2_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -196,28 +231,28 @@ internal static partial class Pass_sys_core_bsm
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (Same(arg3, arg2))
-        {
-            return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg2));
-        }
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_binary" && tuple3[2] is Link cons4)
-        {
-            return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg2));
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = Binary("\u002B", arg2, 1L);
-            next0 = cons5.Tail;
-            next1 = arg1;
-            next2 = temp6;
-            next3 = arg3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg3));
-        }
-        throw NoClause("sys_core_bsm", "bsm_leftmost_2", new object[] { arg0, arg1, arg2, arg3 });
+            if (Same(arg3, arg2))
+            {
+                return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg2));
+            }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "c_binary" && tuple3[2] is Link cons4)
+            {
+                return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg2));
+            }
+            if (arg0 is Link cons5)
+            {
+                object temp6 = Binary("\u002B", arg2, 1L);
+                next0 = cons5.Tail;
+                next1 = arg1;
+                next2 = temp6;
+                next3 = arg3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Transfer(() => Pass_sys_core_bsm.Step_Run_bsm_leftmost_1_2(arg1, arg3));
+            }
+            throw NoClause("sys_core_bsm", "bsm_leftmost_2", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 

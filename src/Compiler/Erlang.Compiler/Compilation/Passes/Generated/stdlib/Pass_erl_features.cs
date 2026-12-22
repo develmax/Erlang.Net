@@ -25,702 +25,804 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_features
 {
     // erl_features:feature_specs/0
     internal static object Run_feature_specs_0()
     {
-            object temp2 = ListOn(Empty, new object[] { "maybe", "else" });
-            object temp3 = Table.Empty.Set("short", Text("Value based error handling (EEP49)"), false).Set("description", Text("Implementation of the maybe expression proposed in EEP49 -- Value based error handling."), false).Set("status", "approved", false).Set("experimental", 25L, false).Set("approved", 27L, false).Set("keywords", temp2, false).Set("type", "extension", false);
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Table.Empty.Set("short", Text("Assignment in comprehensions (EEP77)"), false).Set("description", Text("Implementation of \u0027=\u0027 assignments in comprehensions proposed in EEP77."), false).Set("status", "experimental", false).Set("experimental", 29L, false).Set("keywords", temp4, false).Set("type", "extension", false);
-            return Table.Empty.Set("maybe_expr", temp3, false).Set("compr_assign", temp5, false);
+        object temp2 = ListOn(Empty, new object[] { "maybe", "else" });
+        object temp3 = Table.Empty.Set("short", Text("Value based error handling (EEP49)"), false).Set("description", Text("Implementation of the maybe expression proposed in EEP49 -- Value based error handling."), false).Set("status", "approved", false).Set("experimental", 25L, false).Set("approved", 27L, false).Set("keywords", temp2, false).Set("type", "extension", false);
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Table.Empty.Set("short", Text("Assignment in comprehensions (EEP77)"), false).Set("description", Text("Implementation of \u0027=\u0027 assignments in comprehensions proposed in EEP77."), false).Set("status", "experimental", false).Set("experimental", 29L, false).Set("keywords", temp4, false).Set("type", "extension", false);
+
+        return Table.Empty.Set("maybe_expr", temp3, false).Set("compr_assign", temp5, false);
     }
 
     // erl_features:all/0
     internal static object Run_all_0()
     {
-            object temp2 = new object[] { "erl_features", "feature_specs" };
-            object temp3 = Builtin("persistent_term", "get", new object[] { temp2, "none" });
-            object result4;
-            if (temp3 is "none")
-            {
-                result4 = Pass_erl_features.Run_init_specs_0();
-            }
-            else
-            {
-                result4 = temp3;
-            }
-            object temp5 = result4;
-            _ = temp5;
-            object temp6 = Builtin("maps", "keys", new object[] { temp5 });
-            return Builtin("lists", "sort", new object[] { temp6 });
+        object temp2 = new object[] { "erl_features", "feature_specs" };
+        object temp3 = Builtin("persistent_term", "get", new object[] { temp2, "none" });
+        object result4;
+        if (temp3 is "none")
+        {
+            result4 = Pass_erl_features.Run_init_specs_0();
+        }
+        else
+        {
+            result4 = temp3;
+        }
+        object temp5 = result4;
+        _ = temp5;
+        object temp6 = Builtin("maps", "keys", new object[] { temp5 });
+
+        return Builtin("lists", "sort", new object[] { temp6 });
     }
 
     // erl_features:approved/0
     internal static object Run_approved_0()
     {
-            var items2 = new List<object>();
-            object temp3 = Pass_erl_features.Run_all_0();
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = Pass_erl_features.Run_all_0();
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_erl_features.Run_info_1(item4);
+            object temp6 = Builtin("maps", "get", new object[] { "status", temp5 });
+            if (Truth(Binary("=:=", temp6, "approved")))
             {
-                object temp5 = Pass_erl_features.Run_info_1(item4);
-                object temp6 = Builtin("maps", "get", new object[] { "status", temp5 });
-                if (Truth(Binary("=:=", temp6, "approved")))
-                {
-                    items2.Add(item4);
-                }
+                items2.Add(item4);
             }
-            return From(items2);
+        }
+
+        return From(items2);
     }
 
     // erl_features:configurable/0
     internal static object Run_configurable_0()
     {
-            var items2 = new List<object>();
-            object temp3 = Pass_erl_features.Run_all_0();
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = Pass_erl_features.Run_all_0();
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_erl_features.Run_info_1(item4);
+            object temp6 = Builtin("maps", "get", new object[] { "status", temp5 });
+            object temp7 = ListOn(Empty, new object[] { "experimental", "approved" });
+            if (Truth(Builtin("lists", "member", new object[] { temp6, temp7 })))
             {
-                object temp5 = Pass_erl_features.Run_info_1(item4);
-                object temp6 = Builtin("maps", "get", new object[] { "status", temp5 });
-                object temp7 = ListOn(Empty, new object[] { "experimental", "approved" });
-                if (Truth(Builtin("lists", "member", new object[] { temp6, temp7 })))
-                {
-                    items2.Add(item4);
-                }
+                items2.Add(item4);
             }
-            return From(items2);
+        }
+
+        return From(items2);
     }
 
     // erl_features:is_valid/1
     internal static object Run_is_valid_1(object arg0)
     {
-            object temp2 = Pass_erl_features.Run_all_0();
-            return Builtin("lists", "member", new object[] { arg0, temp2 });
+        object temp2 = Pass_erl_features.Run_all_0();
+
+        return Builtin("lists", "member", new object[] { arg0, temp2 });
     }
 
     // erl_features:is_configurable/1
     internal static object Run_is_configurable_1(object arg0)
     {
-            object temp2 = Pass_erl_features.Run_configurable_0();
-            return Builtin("lists", "member", new object[] { arg0, temp2 });
+        object temp2 = Pass_erl_features.Run_configurable_0();
+
+        return Builtin("lists", "member", new object[] { arg0, temp2 });
     }
 
     // erl_features:info/1
     internal static object Run_info_1(object arg0)
     {
-            object temp2 = Pass_erl_features.Run_is_valid_1(arg0);
-            object result3;
-            if (temp2 is "false")
-            {
-                object temp4 = new Link(arg0, Empty);
-                object temp5 = Table.Empty.Set(1L, Text("unknown feature"), false);
-                object temp6 = Table.Empty.Set("module", "erl_features", false).Set("cause", temp5, false);
-                object temp7 = new object[] { "error_info", temp6 };
-                object temp8 = new Link(temp7, Empty);
-                result3 = Builtin("erlang", "error", new object[] { "invalid_feature", temp4, temp8 });
-            }
-            else if (temp2 is "true")
-            {
-                result3 = "ok";
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            _ = result3;
-            object temp9 = new object[] { "erl_features", "feature_specs" };
-            object temp10 = Builtin("persistent_term", "get", new object[] { temp9 });
-            _ = temp10;
-            return Builtin("maps", "get", new object[] { arg0, temp10 });
+        object temp2 = Pass_erl_features.Run_is_valid_1(arg0);
+        object result3;
+        if (temp2 is "false")
+        {
+            object temp4 = new Link(arg0, Empty);
+            object temp5 = Table.Empty.Set(1L, Text("unknown feature"), false);
+            object temp6 = Table.Empty.Set("module", "erl_features", false).Set("cause", temp5, false);
+            object temp7 = new object[] { "error_info", temp6 };
+            object temp8 = new Link(temp7, Empty);
+            result3 = Builtin("erlang", "error", new object[] { "invalid_feature", temp4, temp8 });
+        }
+        else if (temp2 is "true")
+        {
+            result3 = "ok";
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        _ = result3;
+        object temp9 = new object[] { "erl_features", "feature_specs" };
+        object temp10 = Builtin("persistent_term", "get", new object[] { temp9 });
+        _ = temp10;
+
+        return Builtin("maps", "get", new object[] { arg0, temp10 });
     }
 
     // erl_features:keywords/1
     internal static object Run_keywords_1(object arg0)
     {
-            object temp2 = Pass_erl_features.Run_is_valid_1(arg0);
-            object result3;
-            if (temp2 is "false")
-            {
-                object temp4 = new Link(arg0, Empty);
-                object temp5 = Table.Empty.Set(1L, Text("unknown feature"), false);
-                object temp6 = Table.Empty.Set("module", "erl_features", false).Set("cause", temp5, false);
-                object temp7 = new object[] { "error_info", temp6 };
-                object temp8 = new Link(temp7, Empty);
-                result3 = Builtin("erlang", "error", new object[] { "invalid_feature", temp4, temp8 });
-            }
-            else if (temp2 is "true")
-            {
-                result3 = "ok";
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            _ = result3;
-            object temp9 = Pass_erl_features.Run_info_1(arg0);
-            if (!(temp9 is Table map10 && map10.Find("keywords", out var entry11)))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            return entry11;
+        object temp2 = Pass_erl_features.Run_is_valid_1(arg0);
+        object result3;
+        if (temp2 is "false")
+        {
+            object temp4 = new Link(arg0, Empty);
+            object temp5 = Table.Empty.Set(1L, Text("unknown feature"), false);
+            object temp6 = Table.Empty.Set("module", "erl_features", false).Set("cause", temp5, false);
+            object temp7 = new object[] { "error_info", temp6 };
+            object temp8 = new Link(temp7, Empty);
+            result3 = Builtin("erlang", "error", new object[] { "invalid_feature", temp4, temp8 });
+        }
+        else if (temp2 is "true")
+        {
+            result3 = "ok";
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        _ = result3;
+        object temp9 = Pass_erl_features.Run_info_1(arg0);
+        if (!(temp9 is Table map10 && map10.Find("keywords", out var entry11)))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+
+        return entry11;
     }
 
     // erl_features:keywords/2
     internal static object Run_keywords_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("maps", "get", new object[] { arg0, arg1 });
-            return Builtin("maps", "get", new object[] { "keywords", temp2 });
+        object temp2 = Builtin("maps", "get", new object[] { arg0, arg1 });
+
+        return Builtin("maps", "get", new object[] { "keywords", temp2 });
     }
 
     // erl_features:init_parse_state/2
     internal static object Run_init_parse_state_2(object arg0, object arg1)
     {
-            object temp7 = new Closure(1, args2 =>
+        object temp7 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 3 } tuple5 && tuple5[0] is "feature" && tuple5[2] is "enable")
             {
-                object result4;
-                if (args2[0] is object[] { Length: 3 } tuple5 && tuple5[0] is "feature" && tuple5[2] is "enable")
-                {
-                    result4 = "true";
-                }
-                else if (args2[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "feature" && tuple6[2] is "disable")
-                {
-                    result4 = "true";
-                }
-                else
-                {
-                    result4 = "false";
-                }
-                return result4;
-            });
-            _ = temp7;
-            object temp8 = Builtin("lists", "filter", new object[] { temp7, arg0 });
-            _ = temp8;
-            object temp9 = Pass_erl_features.Run_enabled_0();
-            object temp10 = Pass_erl_features.Run_collect_features_2(temp8, temp9);
-            if (!(temp10 is object[] { Length: 3 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
+                result4 = "true";
             }
-            _ = temp10;
-            object temp12 = Pass_erl_features.Run_configurable_features_1(tuple11[2]);
-            if (temp12 is "ok")
+            else if (args2[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "feature" && tuple6[2] is "disable")
             {
-                object temp14 = Pass_erl_features.Run_add_features_fun_2(tuple11[0], arg1);
-                if (!(temp14 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok"))
-                {
-                    throw Failure("badmatch", temp14);
-                }
-                _ = temp14;
-                object temp16 = Pass_erl_features.Run_remove_features_fun_2(tuple11[1], tuple15[1]);
-                if (!(temp16 is object[] { Length: 2 } tuple17 && tuple17[0] is "ok"))
-                {
-                    throw Failure("badmatch", temp16);
-                }
-                _ = temp16;
-                object temp18 = Binary("--", tuple11[0], tuple11[1]);
-                object temp19 = new object[] { temp18, tuple17[1] };
-                return new object[] { "ok", temp19 };
+                result4 = "true";
             }
-            if (temp12 is object[] { Length: 2 } tuple20 && tuple20[0] is "error")
+            else
             {
-                return temp12;
+                result4 = "false";
             }
-            throw Failure("case_clause", temp12);
+
+            return result4;
+        }
+        );
+        _ = temp7;
+        object temp8 = Builtin("lists", "filter", new object[] { temp7, arg0 });
+        _ = temp8;
+        object temp9 = Pass_erl_features.Run_enabled_0();
+        object temp10 = Pass_erl_features.Run_collect_features_2(temp8, temp9);
+        if (!(temp10 is object[] { Length: 3 } tuple11))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        object temp12 = Pass_erl_features.Run_configurable_features_1(tuple11[2]);
+        if (temp12 is "ok")
+        {
+            object temp14 = Pass_erl_features.Run_add_features_fun_2(tuple11[0], arg1);
+            if (!(temp14 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok"))
+            {
+                throw Failure("badmatch", temp14);
+            }
+            _ = temp14;
+            object temp16 = Pass_erl_features.Run_remove_features_fun_2(tuple11[1], tuple15[1]);
+            if (!(temp16 is object[] { Length: 2 } tuple17 && tuple17[0] is "ok"))
+            {
+                throw Failure("badmatch", temp16);
+            }
+            _ = temp16;
+            object temp18 = Binary("--", tuple11[0], tuple11[1]);
+            object temp19 = new object[] { temp18, tuple17[1] };
+
+            return new object[] { "ok", temp19 };
+        }
+        if (temp12 is object[] { Length: 2 } tuple20 && tuple20[0] is "error")
+        {
+            return temp12;
+        }
+        throw Failure("case_clause", temp12);
     }
 
     // erl_features:update_parse_state/4
-    internal static object Run_update_parse_state_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_update_parse_state_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_erl_features.Run_is_configurable_1(arg1);
-            if (temp2 is "true")
+        object temp2 = Pass_erl_features.Run_is_configurable_1(arg1);
+        if (temp2 is "true")
+        {
+            object temp4 = arg0;
+            if (temp4 is "enable")
             {
-                object temp4 = arg0;
-                if (temp4 is "enable")
+                object temp6 = Builtin("lists", "member", new object[] { arg1, arg2 });
+                object result7;
+                if (temp6 is "true")
                 {
-                    object temp6 = Builtin("lists", "member", new object[] { arg1, arg2 });
-                    object result7;
-                    if (temp6 is "true")
-                    {
-                        result7 = arg2;
-                    }
-                    else if (temp6 is "false")
-                    {
-                        result7 = new Link(arg1, arg2);
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp6);
-                    }
-                    object temp8 = result7;
-                    _ = temp8;
-                    object temp9 = Pass_erl_features.Run_add_feature_fun_2(arg1, arg3);
-                    object temp10 = new object[] { temp8, temp9 };
-                    return new object[] { "ok", temp10 };
+                    result7 = arg2;
                 }
-                if (temp4 is "disable")
+                else if (temp6 is "false")
                 {
-                    object temp11 = new Link(arg1, Empty);
-                    object temp12 = Binary("--", arg2, temp11);
-                    object temp13 = Pass_erl_features.Run_remove_feature_fun_2(arg1, arg3);
-                    object temp14 = new object[] { temp12, temp13 };
-                    return new object[] { "ok", temp14 };
-                }
-                throw Failure("case_clause", temp4);
-            }
-            if (temp2 is "false")
-            {
-                object temp15 = Pass_erl_features.Run_is_valid_1(arg1);
-                object result16;
-                if (temp15 is "true")
-                {
-                    result16 = "not_configurable";
-                }
-                else if (temp15 is "false")
-                {
-                    result16 = "invalid_features";
+                    result7 = new Link(arg1, arg2);
                 }
                 else
                 {
-                    throw Failure("case_clause", temp15);
+                    throw Failure("case_clause", temp6);
                 }
-                object temp17 = result16;
-                _ = temp17;
-                object temp18 = new Link(arg1, Empty);
-                object temp19 = new object[] { temp17, temp18 };
-                object temp20 = new object[] { "erl_features", temp19 };
-                return new object[] { "error", temp20 };
+                object temp8 = result7;
+                _ = temp8;
+                object temp9 = Pass_erl_features.Run_add_feature_fun_2(arg1, arg3);
+                object temp10 = new object[] { temp8, temp9 };
+
+                return new object[] { "ok", temp10 };
             }
-            throw Failure("case_clause", temp2);
-    }
-
-    // erl_features:add_feature_fun/2
-    internal static object Run_add_feature_fun_2(object arg0, object arg1)
-    {
-            object temp2 = Pass_erl_features.Run_keywords_1(arg0);
-            _ = temp2;
-            return new Closure(1, args3 =>
+            if (temp4 is "disable")
             {
-                object result5;
-                object merged_Word_8;
-                    object temp6 = Builtin("lists", "member", new object[] { args3[0], temp2 });
-                    result5 = (Truth(temp6) ? "true" : Evaluate(() =>
-                    {
-                        object temp7 = arg1;
-                        return Apply(temp7, new object[] { args3[0] });
-                    }));
-                merged_Word_8 = args3[0];
-                return result5;
-            });
-    }
+                object temp11 = new Link(arg1, Empty);
+                object temp12 = Binary("--", arg2, temp11);
+                object temp13 = Pass_erl_features.Run_remove_feature_fun_2(arg1, arg3);
+                object temp14 = new object[] { temp12, temp13 };
 
-    // erl_features:remove_feature_fun/2
-    internal static object Run_remove_feature_fun_2(object arg0, object arg1)
-    {
-            object temp2 = Pass_erl_features.Run_keywords_1(arg0);
-            _ = temp2;
-            return new Closure(1, args3 =>
-            {
-                object result5;
-                object merged_Word_9;
-                    object temp6 = Builtin("lists", "member", new object[] { args3[0], temp2 });
-                    object result7;
-                    if (temp6 is "true")
-                    {
-                        result7 = "false";
-                    }
-                    else if (temp6 is "false")
-                    {
-                        object temp8 = arg1;
-                        result7 = Apply(temp8, new object[] { args3[0] });
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp6);
-                    }
-                    result5 = result7;
-                merged_Word_9 = args3[0];
-                return result5;
-            });
-    }
-
-    // erl_features:add_features_fun/2
-    internal static object Run_add_features_fun_2(object arg0, object arg1)
-    {
-            object temp3 = new Closure(2, args2 => Pass_erl_features.Run_add_feature_fun_2(args2[0], args2[1]), "erl_features", "add_feature_fun");
-            object temp4 = Builtin("lists", "foldl", new object[] { temp3, arg1, arg0 });
-            return new object[] { "ok", temp4 };
-    }
-
-    // erl_features:remove_features_fun/2
-    internal static object Run_remove_features_fun_2(object arg0, object arg1)
-    {
-            object temp3 = new Closure(2, args2 => Pass_erl_features.Run_remove_feature_fun_2(args2[0], args2[1]), "erl_features", "remove_feature_fun");
-            object temp4 = Builtin("lists", "foldl", new object[] { temp3, arg1, arg0 });
-            return new object[] { "ok", temp4 };
-    }
-
-    // erl_features:configurable_features/1
-    internal static object Run_configurable_features_1(object arg0)
-    {
-            object temp3 = new Closure(1, args2 => Pass_erl_features.Run_is_configurable_1(args2[0]), "erl_features", "is_configurable");
-            object temp4 = Builtin("lists", "all", new object[] { temp3, arg0 });
-            if (temp4 is "true")
-            {
-                return "ok";
-            }
-            if (temp4 is "false")
-            {
-                return Pass_erl_features.Run_feature_error_1(arg0);
+                return new object[] { "ok", temp14 };
             }
             throw Failure("case_clause", temp4);
-    }
-
-    // erl_features:feature_error/1
-    internal static object Run_feature_error_1(object arg0)
-    {
-            object temp6 = new Closure(1, args2 =>
-            {
-                object result4;
-                object merged_Ftr_5;
-                    result4 = Unary("not", Pass_erl_features.Run_is_valid_1(args2[0]));
-                merged_Ftr_5 = args2[0];
-                return result4;
-            });
-            _ = temp6;
-            object temp12 = new Closure(1, args7 =>
-            {
-                object result9;
-                object merged_Ftr_11;
-                    object temp10 = Pass_erl_features.Run_is_valid_1(args7[0]);
-                    result9 = (Truth(temp10) ? Evaluate(() =>
-                    {
-                        return Unary("not", Pass_erl_features.Run_is_configurable_1(args7[0]));
-                    }) : "false");
-                merged_Ftr_11 = args7[0];
-                return result9;
-            });
-            _ = temp12;
-            object temp13 = Builtin("lists", "filter", new object[] { temp6, arg0 });
-            _ = temp13;
-            object temp14 = Builtin("lists", "filter", new object[] { temp12, arg0 });
-            _ = temp14;
-            object temp15 = new object[] { temp13, temp14 };
+        }
+        if (temp2 is "false")
+        {
+            object temp15 = Pass_erl_features.Run_is_valid_1(arg1);
             object result16;
-            if (temp15 is object[] { Length: 2 } tuple17 && ReferenceEquals(tuple17[0], Empty))
+            if (temp15 is "true")
             {
-                result16 = new object[] { "not_configurable", tuple17[1] };
+                result16 = "not_configurable";
             }
-            else if (temp15 is object[] { Length: 2 } tuple18 && ReferenceEquals(tuple18[1], Empty))
+            else if (temp15 is "false")
             {
-                result16 = new object[] { "invalid_features", tuple18[0] };
-            }
-            else if (temp15 is object[] { Length: 2 } tuple19)
-            {
-                object temp20 = Binary("\u002B\u002B", tuple19[0], tuple19[1]);
-                result16 = new object[] { "incorrect_features", temp20 };
+                result16 = "invalid_features";
             }
             else
             {
                 throw Failure("case_clause", temp15);
             }
-            object temp21 = result16;
-            if (!(temp21 is object[] { Length: 2 } tuple22))
+            object temp17 = result16;
+            _ = temp17;
+            object temp18 = new Link(arg1, Empty);
+            object temp19 = new object[] { temp17, temp18 };
+            object temp20 = new object[] { "erl_features", temp19 };
+
+            return new object[] { "error", temp20 };
+        }
+        throw Failure("case_clause", temp2);
+    }
+
+    // erl_features:add_feature_fun/2
+    internal static object Run_add_feature_fun_2(object arg0, object arg1)
+    {
+        object temp2 = Pass_erl_features.Run_keywords_1(arg0);
+        _ = temp2;
+
+        return new Closure(
+            1,
+            args3 =>
+        {
+            object result5;
+            object merged_Word_8;
+            object temp6 = Builtin("lists", "member", new object[] { args3[0], temp2 });
+            result5 = (Truth(temp6) ? "true" : Evaluate(() =>
+                {
+                    object temp7 = arg1;
+
+                    return Apply(temp7, new object[] { args3[0] });
+                }));
+            merged_Word_8 = args3[0];
+
+            return result5;
+        }
+        );
+    }
+
+    // erl_features:remove_feature_fun/2
+    internal static object Run_remove_feature_fun_2(object arg0, object arg1)
+    {
+        object temp2 = Pass_erl_features.Run_keywords_1(arg0);
+        _ = temp2;
+
+        return new Closure(
+            1,
+            args3 =>
+        {
+            object result5;
+            object merged_Word_9;
+            object temp6 = Builtin("lists", "member", new object[] { args3[0], temp2 });
+            object result7;
+            if (temp6 is "true")
             {
-                throw Failure("badmatch", temp21);
+                result7 = "false";
             }
-            _ = temp21;
-            object temp23 = new object[] { tuple22[0], tuple22[1] };
-            object temp24 = new object[] { "erl_features", temp23 };
-            return new object[] { "error", temp24 };
+            else if (temp6 is "false")
+            {
+                object temp8 = arg1;
+                result7 = Apply(temp8, new object[] { args3[0] });
+            }
+            else
+            {
+                throw Failure("case_clause", temp6);
+            }
+            result5 = result7;
+            merged_Word_9 = args3[0];
+
+            return result5;
+        }
+        );
+    }
+
+    // erl_features:add_features_fun/2
+    internal static object Run_add_features_fun_2(object arg0, object arg1)
+    {
+        object temp3 = new Closure(
+            2,
+            args2 => Pass_erl_features.Run_add_feature_fun_2(args2[0], args2[1]),
+            "erl_features",
+            "add_feature_fun"
+        );
+        object temp4 = Builtin("lists", "foldl", new object[] { temp3, arg1, arg0 });
+
+        return new object[] { "ok", temp4 };
+    }
+
+    // erl_features:remove_features_fun/2
+    internal static object Run_remove_features_fun_2(object arg0, object arg1)
+    {
+        object temp3 = new Closure(
+            2,
+            args2 => Pass_erl_features.Run_remove_feature_fun_2(args2[0], args2[1]),
+            "erl_features",
+            "remove_feature_fun"
+        );
+        object temp4 = Builtin("lists", "foldl", new object[] { temp3, arg1, arg0 });
+
+        return new object[] { "ok", temp4 };
+    }
+
+    // erl_features:configurable_features/1
+    internal static object Run_configurable_features_1(object arg0)
+    {
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_erl_features.Run_is_configurable_1(args2[0]),
+            "erl_features",
+            "is_configurable"
+        );
+        object temp4 = Builtin("lists", "all", new object[] { temp3, arg0 });
+        if (temp4 is "true")
+        {
+            return "ok";
+        }
+        if (temp4 is "false")
+        {
+            return Pass_erl_features.Run_feature_error_1(arg0);
+        }
+        throw Failure("case_clause", temp4);
+    }
+
+    // erl_features:feature_error/1
+    internal static object Run_feature_error_1(object arg0)
+    {
+        object temp6 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_Ftr_5;
+            result4 = Unary("not", Pass_erl_features.Run_is_valid_1(args2[0]));
+            merged_Ftr_5 = args2[0];
+
+            return result4;
+        }
+        );
+        _ = temp6;
+        object temp12 = new Closure(
+            1,
+            args7 =>
+        {
+            object result9;
+            object merged_Ftr_11;
+            object temp10 = Pass_erl_features.Run_is_valid_1(args7[0]);
+            result9 = (Truth(temp10) ? Evaluate(() =>
+                {
+                    return Unary("not", Pass_erl_features.Run_is_configurable_1(args7[0]));
+                }) : "false");
+            merged_Ftr_11 = args7[0];
+
+            return result9;
+        }
+        );
+        _ = temp12;
+        object temp13 = Builtin("lists", "filter", new object[] { temp6, arg0 });
+        _ = temp13;
+        object temp14 = Builtin("lists", "filter", new object[] { temp12, arg0 });
+        _ = temp14;
+        object temp15 = new object[] { temp13, temp14 };
+        object result16;
+        if (temp15 is object[] { Length: 2 } tuple17 && ReferenceEquals(tuple17[0], Empty))
+        {
+            result16 = new object[] { "not_configurable", tuple17[1] };
+        }
+        else if (temp15 is object[] { Length: 2 } tuple18 && ReferenceEquals(tuple18[1], Empty))
+        {
+            result16 = new object[] { "invalid_features", tuple18[0] };
+        }
+        else if (temp15 is object[] { Length: 2 } tuple19)
+        {
+            object temp20 = Binary("\u002B\u002B", tuple19[0], tuple19[1]);
+            result16 = new object[] { "incorrect_features", temp20 };
+        }
+        else
+        {
+            throw Failure("case_clause", temp15);
+        }
+        object temp21 = result16;
+        if (!(temp21 is object[] { Length: 2 } tuple22))
+        {
+            throw Failure("badmatch", temp21);
+        }
+        _ = temp21;
+        object temp23 = new object[] { tuple22[0], tuple22[1] };
+        object temp24 = new object[] { "erl_features", temp23 };
+
+        return new object[] { "error", temp24 };
     }
 
     // erl_features:init_features/0
     internal static object Run_init_features_0()
     {
-            object temp2 = Pass_erl_features.Run_init_specs_0();
-            _ = temp2;
-            object temp3 = new object[] { "erl_features", "enabled_features" };
-            object temp4 = ListOn(Empty, new object[] {  });
-            _ = Builtin("persistent_term", "put", new object[] { temp3, temp4 });
-            object temp5 = new object[] { "erl_features", "keywords" };
-            object temp6 = ListOn(Empty, new object[] {  });
-            _ = Builtin("persistent_term", "put", new object[] { temp5, temp6 });
-            object temp12 = new Closure(1, args7 =>
+        object temp2 = Pass_erl_features.Run_init_specs_0();
+        _ = temp2;
+        object temp3 = new object[] { "erl_features", "enabled_features" };
+        object temp4 = ListOn(Empty, new object[] { });
+        _ = Builtin("persistent_term", "put", new object[] { temp3, temp4 });
+        object temp5 = new object[] { "erl_features", "keywords" };
+        object temp6 = ListOn(Empty, new object[] { });
+        _ = Builtin("persistent_term", "put", new object[] { temp5, temp6 });
+        object temp12 = new Closure(
+            1,
+            args7 =>
+        {
+            object result9;
+            if (args7[0] is object[] { Length: 2 } tuple10)
             {
-                object result9;
-                if (args7[0] is object[] { Length: 2 } tuple10)
+                object temp11 = Binary("==", tuple10[0], "enable-feature");
+                result9 = (Truth(temp11) ? "true" : Evaluate(() =>
                 {
-                    object temp11 = Binary("==", tuple10[0], "enable-feature");
-                    result9 = (Truth(temp11) ? "true" : Evaluate(() =>
-                    {
-                        return Binary("==", tuple10[0], "disable-feature");
-                    }));
-                }
-                else
-                {
-                    result9 = "false";
-                }
-                return result9;
-            });
-            object temp13 = Builtin("init", "get_arguments", new object[] {  });
-            object temp14 = Builtin("lists", "filter", new object[] { temp12, temp13 });
-            _ = temp14;
-            object temp18 = new Closure(1, args15 =>
-            {
-                object result17;
-                if (args15[0] is "enable-feature")
-                {
-                    result17 = "enable";
-                }
-                else if (args15[0] is "disable-feature")
-                {
-                    result17 = "disable";
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result17;
-            });
-            _ = temp18;
-            object temp30 = new Closure(1, args19 =>
-            {
-                object result21;
-                object merged_Tag_28;
-                object merged_Strings_29;
-                if (args19[0] is object[] { Length: 2 } tuple22)
-                {
-                    object temp27 = new Closure(1, args23 =>
-                    {
-                        object result25;
-                        object merged_S_26;
-                            result25 = new object[] { tuple22[0], args23[0] };
-                        merged_S_26 = args23[0];
-                        return result25;
-                    });
-                    result21 = Builtin("lists", "map", new object[] { temp27, tuple22[1] });
-                    merged_Tag_28 = tuple22[0];
-                    merged_Strings_29 = tuple22[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result21;
-            });
-            object temp31 = Builtin("lists", "map", new object[] { temp30, temp14 });
-            object temp32 = Builtin("lists", "append", new object[] { temp31 });
-            _ = temp32;
-            object temp54 = new Closure(1, args33 =>
-            {
-                object result35;
-                object merged_Tag_52;
-                object merged_String_53;
-                if (args33[0] is object[] { Length: 2 } tuple36)
-                {
-                    result35 = Evaluate(() =>
-                    {
-                        object tried37;
-                        try
-                        {
-                            object temp39 = Builtin("erlang", "list_to_atom", new object[] { tuple36[1] });
-                            _ = temp39;
-                            object temp40 = Pass_erl_features.Run_is_configurable_1(temp39);
-                            object result41;
-                            if (temp40 is "true")
-                            {
-                                object temp42 = temp18;
-                                object temp43 = Apply(temp42, new object[] { tuple36[0] });
-                                object temp44 = new object[] { "feature", temp39, temp43 };
-                                result41 = new object[] { "true", temp44 };
-                            }
-                            else if (temp40 is "false" && Guard(() =>
-                            {
-                                return Binary("==", temp39, "all");
-                            }))
-                            {
-                                object temp45 = temp18;
-                                object temp46 = Apply(temp45, new object[] { tuple36[0] });
-                                object temp47 = new object[] { "feature", temp39, temp46 };
-                                result41 = new object[] { "true", temp47 };
-                            }
-                            else if (temp40 is "false")
-                            {
-                                result41 = "false";
-                            }
-                            else
-                            {
-                                throw Failure("case_clause", temp40);
-                            }
-                            tried37 = result41;
-                        }
-                        catch (Fault exc48)
-                        {
-                            object temp49 = exc48.Triple;
-                            object result50;
-                            if (temp49 is object[] { Length: 3 } tuple51 && tuple51[0] is "throw")
-                            {
-                                result50 = "false";
-                            }
-                            else
-                            {
-                                throw;
-                            }
-                            tried37 = result50;
-                        }
-                        return tried37;
-                    });
-                    merged_Tag_52 = tuple36[0];
-                    merged_String_53 = tuple36[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result35;
-            });
-            _ = temp54;
-            object temp55 = Builtin("lists", "filtermap", new object[] { temp54, temp32 });
-            _ = temp55;
-            object temp56 = Pass_erl_features.Run_approved_0();
-            object temp57 = Pass_erl_features.Run_collect_features_2(temp55, temp56);
-            if (!(temp57 is object[] { Length: 3 } tuple58))
-            {
-                throw Failure("badmatch", temp57);
+                    return Binary("==", tuple10[0], "disable-feature");
+                }));
             }
-            _ = temp57;
-            object temp71 = new Closure(2, args59 =>
+            else
             {
-                object result61;
-                object merged_Ftr_68;
-                object merged_Ftrs_69;
-                object merged_Keys_70;
-                if (args59[1] is object[] { Length: 2 } tuple62)
+                result9 = "false";
+            }
+
+            return result9;
+        }
+        );
+        object temp13 = Builtin("init", "get_arguments", new object[] { });
+        object temp14 = Builtin("lists", "filter", new object[] { temp12, temp13 });
+        _ = temp14;
+        object temp18 = new Closure(
+            1,
+            args15 =>
+        {
+            object result17;
+            if (args15[0] is "enable-feature")
+            {
+                result17 = "enable";
+            }
+            else if (args15[0] is "disable-feature")
+            {
+                result17 = "disable";
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result17;
+        }
+        );
+        _ = temp18;
+        object temp30 = new Closure(
+            1,
+            args19 =>
+        {
+            object result21;
+            object merged_Tag_28;
+            object merged_Strings_29;
+            if (args19[0] is object[] { Length: 2 } tuple22)
+            {
+                object temp27 = new Closure(
+                    1,
+                    args23 =>
                 {
-                    object temp63 = Builtin("lists", "member", new object[] { args59[0], tuple62[0] });
-                    object result64;
-                    if (temp63 is "true")
+                    object result25;
+                    object merged_S_26;
+                    result25 = new object[] { tuple22[0], args23[0] };
+                    merged_S_26 = args23[0];
+
+                    return result25;
+                }
+                );
+                result21 = Builtin("lists", "map", new object[] { temp27, tuple22[1] });
+                merged_Tag_28 = tuple22[0];
+                merged_Strings_29 = tuple22[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result21;
+        }
+        );
+        object temp31 = Builtin("lists", "map", new object[] { temp30, temp14 });
+        object temp32 = Builtin("lists", "append", new object[] { temp31 });
+        _ = temp32;
+        object temp54 = new Closure(
+            1,
+            args33 =>
+        {
+            object result35;
+            object merged_Tag_52;
+            object merged_String_53;
+            if (args33[0] is object[] { Length: 2 } tuple36)
+            {
+                result35 = Evaluate(() =>
+                {
+                    object tried37;
+                    try
                     {
-                        result64 = new object[] { tuple62[0], tuple62[1] };
+                        object temp39 = Builtin("erlang", "list_to_atom", new object[] { tuple36[1] });
+                        _ = temp39;
+                        object temp40 = Pass_erl_features.Run_is_configurable_1(temp39);
+                        object result41;
+                        if (temp40 is "true")
+                        {
+                            object temp42 = temp18;
+                            object temp43 = Apply(temp42, new object[] { tuple36[0] });
+                            object temp44 = new object[] { "feature", temp39, temp43 };
+                            result41 = new object[] { "true", temp44 };
+                        }
+                        else if (temp40 is "false" && Guard(() =>
+                        {
+                            return Binary("==", temp39, "all");
+                        }))
+                        {
+                            object temp45 = temp18;
+                            object temp46 = Apply(temp45, new object[] { tuple36[0] });
+                            object temp47 = new object[] { "feature", temp39, temp46 };
+                            result41 = new object[] { "true", temp47 };
+                        }
+                        else if (temp40 is "false")
+                        {
+                            result41 = "false";
+                        }
+                        else
+                        {
+                            throw Failure("case_clause", temp40);
+                        }
+                        tried37 = result41;
                     }
-                    else if (temp63 is "false")
+                    catch (Fault exc48)
                     {
-                        object temp65 = new Link(args59[0], tuple62[0]);
-                        object temp66 = Pass_erl_features.Run_keywords_2(args59[0], temp2);
-                        object temp67 = Binary("\u002B\u002B", temp66, tuple62[1]);
-                        result64 = new object[] { temp65, temp67 };
+                        object temp49 = exc48.Triple;
+                        object result50;
+                        if (temp49 is object[] { Length: 3 } tuple51 && tuple51[0] is "throw")
+                        {
+                            result50 = "false";
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                        tried37 = result50;
                     }
-                    else
-                    {
-                        throw Failure("case_clause", temp63);
-                    }
-                    result61 = result64;
-                    merged_Ftr_68 = args59[0];
-                    merged_Ftrs_69 = tuple62[0];
-                    merged_Keys_70 = tuple62[1];
+
+                    return tried37;
+                });
+                merged_Tag_52 = tuple36[0];
+                merged_String_53 = tuple36[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result35;
+        }
+        );
+        _ = temp54;
+        object temp55 = Builtin("lists", "filtermap", new object[] { temp54, temp32 });
+        _ = temp55;
+        object temp56 = Pass_erl_features.Run_approved_0();
+        object temp57 = Pass_erl_features.Run_collect_features_2(temp55, temp56);
+        if (!(temp57 is object[] { Length: 3 } tuple58))
+        {
+            throw Failure("badmatch", temp57);
+        }
+        _ = temp57;
+        object temp71 = new Closure(
+            2,
+            args59 =>
+        {
+            object result61;
+            object merged_Ftr_68;
+            object merged_Ftrs_69;
+            object merged_Keys_70;
+            if (args59[1] is object[] { Length: 2 } tuple62)
+            {
+                object temp63 = Builtin("lists", "member", new object[] { args59[0], tuple62[0] });
+                object result64;
+                if (temp63 is "true")
+                {
+                    result64 = new object[] { tuple62[0], tuple62[1] };
+                }
+                else if (temp63 is "false")
+                {
+                    object temp65 = new Link(args59[0], tuple62[0]);
+                    object temp66 = Pass_erl_features.Run_keywords_2(args59[0], temp2);
+                    object temp67 = Binary("\u002B\u002B", temp66, tuple62[1]);
+                    result64 = new object[] { temp65, temp67 };
                 }
                 else
                 {
-                    throw Failure("function_clause");
+                    throw Failure("case_clause", temp63);
                 }
-                return result61;
-            });
-            object temp72 = ListOn(Empty, new object[] {  });
-            object temp73 = ListOn(Empty, new object[] {  });
-            object temp74 = new object[] { temp72, temp73 };
-            object temp75 = Builtin("lists", "foldl", new object[] { temp71, temp74, tuple58[0] });
-            if (!(temp75 is object[] { Length: 2 } tuple76))
-            {
-                throw Failure("badmatch", temp75);
+                result61 = result64;
+                merged_Ftr_68 = args59[0];
+                merged_Ftrs_69 = tuple62[0];
+                merged_Keys_70 = tuple62[1];
             }
-            _ = temp75;
-            object temp77 = Builtin("lists", "uniq", new object[] { tuple76[0] });
-            _ = temp77;
-            _ = Pass_erl_features.Run_enabled_features_1(temp77);
-            _ = Pass_erl_features.Run_set_keywords_1(tuple76[1]);
-            object temp78 = new object[] { "erl_features", "init_done" };
-            _ = Builtin("persistent_term", "put", new object[] { temp78, "true" });
-            return "ok";
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result61;
+        }
+        );
+        object temp72 = ListOn(Empty, new object[] { });
+        object temp73 = ListOn(Empty, new object[] { });
+        object temp74 = new object[] { temp72, temp73 };
+        object temp75 = Builtin("lists", "foldl", new object[] { temp71, temp74, tuple58[0] });
+        if (!(temp75 is object[] { Length: 2 } tuple76))
+        {
+            throw Failure("badmatch", temp75);
+        }
+        _ = temp75;
+        object temp77 = Builtin("lists", "uniq", new object[] { tuple76[0] });
+        _ = temp77;
+        _ = Pass_erl_features.Run_enabled_features_1(temp77);
+        _ = Pass_erl_features.Run_set_keywords_1(tuple76[1]);
+        object temp78 = new object[] { "erl_features", "init_done" };
+        _ = Builtin("persistent_term", "put", new object[] { temp78, "true" });
+
+        return "ok";
     }
 
     // erl_features:init_specs/0
     internal static object Run_init_specs_0()
     {
-            object temp2 = Builtin("os", "getenv", new object[] { Text("OTP_TEST_FEATURES") });
-            object result3;
-            if (Same(temp2, Text("true")))
-            {
-                result3 = Pass_erl_features.Run_test_features_0();
-            }
-            else
-            {
-                result3 = Pass_erl_features.Run_feature_specs_0();
-            }
-            object temp4 = result3;
-            _ = temp4;
-            object temp5 = new object[] { "erl_features", "feature_specs" };
-            _ = Builtin("persistent_term", "put", new object[] { temp5, temp4 });
-            return temp4;
+        object temp2 = Builtin("os", "getenv", new object[] { Text("OTP_TEST_FEATURES") });
+        object result3;
+        if (Same(temp2, Text("true")))
+        {
+            result3 = Pass_erl_features.Run_test_features_0();
+        }
+        else
+        {
+            result3 = Pass_erl_features.Run_feature_specs_0();
+        }
+        object temp4 = result3;
+        _ = temp4;
+        object temp5 = new object[] { "erl_features", "feature_specs" };
+        _ = Builtin("persistent_term", "put", new object[] { temp5, temp4 });
+
+        return temp4;
     }
 
     // erl_features:ensure_init/0
     internal static object Run_ensure_init_0()
     {
-            object temp2 = new object[] { "erl_features", "init_done" };
-            object temp3 = Builtin("persistent_term", "get", new object[] { temp2, "false" });
-            if (temp3 is "true")
-            {
-                return "ok";
-            }
-            if (temp3 is "false")
-            {
-                return Pass_erl_features.Run_init_features_0();
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = new object[] { "erl_features", "init_done" };
+        object temp3 = Builtin("persistent_term", "get", new object[] { temp2, "false" });
+        if (temp3 is "true")
+        {
+            return "ok";
+        }
+        if (temp3 is "false")
+        {
+            return Pass_erl_features.Run_init_features_0();
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // erl_features:enabled/0
     internal static object Run_enabled_0()
     {
-            _ = Pass_erl_features.Run_ensure_init_0();
-            object temp2 = new object[] { "erl_features", "enabled_features" };
-            return Builtin("persistent_term", "get", new object[] { temp2 });
+        _ = Pass_erl_features.Run_ensure_init_0();
+        object temp2 = new object[] { "erl_features", "enabled_features" };
+
+        return Builtin("persistent_term", "get", new object[] { temp2 });
     }
 
     // erl_features:enabled_features/1
     internal static object Run_enabled_features_1(object arg0)
     {
-            object temp2 = new object[] { "erl_features", "enabled_features" };
-            return Builtin("persistent_term", "put", new object[] { temp2, arg0 });
+        object temp2 = new object[] { "erl_features", "enabled_features" };
+
+        return Builtin("persistent_term", "put", new object[] { temp2, arg0 });
     }
 
     // erl_features:keywords/0
     internal static object Run_keywords_0()
     {
-            _ = Pass_erl_features.Run_ensure_init_0();
-            object temp2 = new object[] { "erl_features", "keywords" };
-            return Builtin("persistent_term", "get", new object[] { temp2 });
+        _ = Pass_erl_features.Run_ensure_init_0();
+        object temp2 = new object[] { "erl_features", "keywords" };
+
+        return Builtin("persistent_term", "get", new object[] { temp2 });
     }
 
     // erl_features:set_keywords/1
     internal static object Run_set_keywords_1(object arg0)
     {
-            object temp2 = new object[] { "erl_features", "keywords" };
-            return Builtin("persistent_term", "put", new object[] { temp2, arg0 });
+        object temp2 = new object[] { "erl_features", "keywords" };
+
+        return Builtin("persistent_term", "put", new object[] { temp2, arg0 });
     }
 
     // erl_features:collect_features/2
     internal static object Run_collect_features_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_erl_features.Run_collect_features_4(arg0, arg1, temp2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_features.Run_collect_features_4(
+            arg0,
+            arg1,
+            temp2,
+            temp3
+        );
     }
 
     // erl_features:collect_features/4
-    internal static object Run_collect_features_4(object next0, object next1, object next2, object next3)
+    internal static object Run_collect_features_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -728,63 +830,68 @@ internal static partial class Pass_erl_features
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg1, arg2, arg3 };
-        }
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "feature" && tuple3[1] is "all" && tuple3[2] is "enable")
-        {
-            object temp4 = Pass_erl_features.Run_configurable_0();
-            _ = temp4;
-            object temp6 = new Closure(2, args5 => Pass_erl_features.Run_add_ftr_2(args5[0], args5[1]), "erl_features", "add_ftr");
-            object temp7 = Builtin("lists", "foldl", new object[] { temp6, arg1, temp4 });
-            _ = temp7;
-            object temp8 = ListOn(Empty, new object[] {  });
-            next0 = cons2.Tail;
-            next1 = temp7;
-            next2 = temp8;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "feature" && tuple10[2] is "enable")
-        {
-            object temp11 = Pass_erl_features.Run_add_ftr_2(tuple10[1], arg1);
-            object temp12 = new Link(tuple10[1], Empty);
-            object temp13 = Binary("--", arg2, temp12);
-            object temp14 = new Link(tuple10[1], Empty);
-            object temp15 = Binary("\u002B\u002B", arg3, temp14);
-            next0 = cons9.Tail;
-            next1 = temp11;
-            next2 = temp13;
-            next3 = temp15;
-            continue;
-        }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 3 } tuple17 && tuple17[0] is "feature" && tuple17[1] is "all" && tuple17[2] is "disable")
-        {
-            object temp18 = Pass_erl_features.Run_configurable_0();
-            _ = temp18;
-            object temp19 = ListOn(Empty, new object[] {  });
-            object temp20 = Binary("--", arg2, temp18);
-            next0 = cons16.Tail;
-            next1 = temp19;
-            next2 = temp20;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons21 && cons21.Head is object[] { Length: 3 } tuple22 && tuple22[0] is "feature" && tuple22[2] is "disable")
-        {
-            object temp23 = new Link(tuple22[1], Empty);
-            object temp24 = Binary("--", arg1, temp23);
-            object temp25 = Pass_erl_features.Run_add_ftr_2(tuple22[1], arg2);
-            object temp26 = new Link(tuple22[1], Empty);
-            object temp27 = Binary("\u002B\u002B", arg3, temp26);
-            next0 = cons21.Tail;
-            next1 = temp24;
-            next2 = temp25;
-            next3 = temp27;
-            continue;
-        }
-        throw NoClause("erl_features", "collect_features", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg1, arg2, arg3 };
+            }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "feature" && tuple3[1] is "all" && tuple3[2] is "enable")
+            {
+                object temp4 = Pass_erl_features.Run_configurable_0();
+                _ = temp4;
+                object temp6 = new Closure(
+                    2,
+                    args5 => Pass_erl_features.Run_add_ftr_2(args5[0], args5[1]),
+                    "erl_features",
+                    "add_ftr"
+                );
+                object temp7 = Builtin("lists", "foldl", new object[] { temp6, arg1, temp4 });
+                _ = temp7;
+                object temp8 = ListOn(Empty, new object[] { });
+                next0 = cons2.Tail;
+                next1 = temp7;
+                next2 = temp8;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "feature" && tuple10[2] is "enable")
+            {
+                object temp11 = Pass_erl_features.Run_add_ftr_2(tuple10[1], arg1);
+                object temp12 = new Link(tuple10[1], Empty);
+                object temp13 = Binary("--", arg2, temp12);
+                object temp14 = new Link(tuple10[1], Empty);
+                object temp15 = Binary("\u002B\u002B", arg3, temp14);
+                next0 = cons9.Tail;
+                next1 = temp11;
+                next2 = temp13;
+                next3 = temp15;
+                continue;
+            }
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 3 } tuple17 && tuple17[0] is "feature" && tuple17[1] is "all" && tuple17[2] is "disable")
+            {
+                object temp18 = Pass_erl_features.Run_configurable_0();
+                _ = temp18;
+                object temp19 = ListOn(Empty, new object[] { });
+                object temp20 = Binary("--", arg2, temp18);
+                next0 = cons16.Tail;
+                next1 = temp19;
+                next2 = temp20;
+                next3 = arg3;
+                continue;
+            }
+            if (arg0 is Link cons21 && cons21.Head is object[] { Length: 3 } tuple22 && tuple22[0] is "feature" && tuple22[2] is "disable")
+            {
+                object temp23 = new Link(tuple22[1], Empty);
+                object temp24 = Binary("--", arg1, temp23);
+                object temp25 = Pass_erl_features.Run_add_ftr_2(tuple22[1], arg2);
+                object temp26 = new Link(tuple22[1], Empty);
+                object temp27 = Binary("\u002B\u002B", arg3, temp26);
+                next0 = cons21.Tail;
+                next1 = temp24;
+                next2 = temp25;
+                next3 = temp27;
+                continue;
+            }
+            throw NoClause("erl_features", "collect_features", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -807,6 +914,7 @@ internal static partial class Pass_erl_features
         if (arg1 is Link cons3)
         {
             object temp4 = cons3.Head;
+
             return TransferCons(temp4, () => Pass_erl_features.Step_Run_add_ftr_2(arg0, cons3.Tail));
         }
         throw NoClause("erl_features", "add_ftr", new object[] { arg0, arg1 });
@@ -815,19 +923,28 @@ internal static partial class Pass_erl_features
     // erl_features:test_features/0
     internal static object Run_test_features_0()
     {
-            object temp2 = new Link("ifn", Empty);
-            object temp3 = Table.Empty.Set("short", Text("Experimental test feature #1"), false).Set("description", Text("Test feature in the experimental state. It is disabled by default, but can be enabled."), false).Set("status", "experimental", false).Set("experimental", 24L, false).Set("keywords", temp2, false).Set("type", "extension", false);
-            object temp4 = ListOn(Empty, new object[] { "while", "until" });
-            object temp5 = Table.Empty.Set("short", Text("Experimental test features #2"), false).Set("description", Text("Test feature in experimental state. It is disabled by default, but can be enabled."), false).Set("status", "experimental", false).Set("experimental", 25L, false).Set("keywords", temp4, false).Set("type", "extension", false);
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = Table.Empty.Set("short", Text("Approved test feature #1"), false).Set("description", Text("Test feature in the approved state.  It is on by default and can be disabled."), false).Set("status", "approved", false).Set("experimental", 24L, false).Set("approved", 25L, false).Set("keywords", temp6, false).Set("type", "extension", false);
-            object temp8 = new Link("unless", Empty);
-            object temp9 = Table.Empty.Set("short", Text("Approved test feature #2"), false).Set("description", Text("Test feature in the approved state. It is enabled by default, but can still be disabled."), false).Set("status", "approved", false).Set("experimental", 24L, false).Set("approved", 25L, false).Set("keywords", temp8, false).Set("type", "extension", false);
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = Table.Empty.Set("short", Text("Permanent test feature"), false).Set("description", Text("Test feature in the permanent state.  This means it is on by default and cannot be disabled.  It is now a permanent part of Erlang/OTP."), false).Set("status", "permanent", false).Set("experimental", 17L, false).Set("approved", 18L, false).Set("permanent", 19L, false).Set("keywords", temp10, false).Set("type", "extension", false);
-            object temp12 = ListOn(Empty, new object[] { "inline", "return", "set" });
-            object temp13 = Table.Empty.Set("short", Text("Rejected test feature."), false).Set("description", Text("Test feature existing only to end up as rejected. It is not available and cannot be enabled. This should be the only trace of it"), false).Set("status", "rejected", false).Set("experimental", 24L, false).Set("rejected", 25L, false).Set("keywords", temp12, false).Set("type", "extension", false);
-            return Table.Empty.Set("experimental_ftr_1", temp3, false).Set("experimental_ftr_2", temp5, false).Set("approved_ftr_1", temp7, false).Set("approved_ftr_2", temp9, false).Set("permanent_ftr", temp11, false).Set("rejected_ftr", temp13, false);
+        object temp2 = new Link("ifn", Empty);
+        object temp3 = Table.Empty.Set("short", Text("Experimental test feature #1"), false).Set("description", Text("Test feature in the experimental state. It is disabled by default, but can be enabled."), false).Set("status", "experimental", false).Set("experimental", 24L, false).Set("keywords", temp2, false).Set("type", "extension", false);
+        object temp4 = ListOn(Empty, new object[] { "while", "until" });
+        object temp5 = Table.Empty.Set("short", Text("Experimental test features #2"), false).Set("description", Text("Test feature in experimental state. It is disabled by default, but can be enabled."), false).Set("status", "experimental", false).Set("experimental", 25L, false).Set("keywords", temp4, false).Set("type", "extension", false);
+        object temp6 = ListOn(Empty, new object[] { });
+        object temp7 = Table.Empty.Set("short", Text("Approved test feature #1"), false).Set("description", Text("Test feature in the approved state.  It is on by default and can be disabled."), false).Set("status", "approved", false).Set("experimental", 24L, false).Set("approved", 25L, false).Set("keywords", temp6, false).Set("type", "extension", false);
+        object temp8 = new Link("unless", Empty);
+        object temp9 = Table.Empty.Set("short", Text("Approved test feature #2"), false).Set("description", Text("Test feature in the approved state. It is enabled by default, but can still be disabled."), false).Set("status", "approved", false).Set("experimental", 24L, false).Set("approved", 25L, false).Set("keywords", temp8, false).Set("type", "extension", false);
+        object temp10 = ListOn(Empty, new object[] { });
+        object temp11 = Table.Empty.Set("short", Text("Permanent test feature"), false).Set(
+            "description",
+            Text("Test feature in the permanent state.  This means it is on by default and cannot be disabled.  It is now a permanent part of Erlang/OTP."),
+            false
+        ).Set("status", "permanent", false).Set("experimental", 17L, false).Set("approved", 18L, false).Set("permanent", 19L, false).Set("keywords", temp10, false).Set("type", "extension", false);
+        object temp12 = ListOn(Empty, new object[] { "inline", "return", "set" });
+        object temp13 = Table.Empty.Set("short", Text("Rejected test feature."), false).Set(
+            "description",
+            Text("Test feature existing only to end up as rejected. It is not available and cannot be enabled. This should be the only trace of it"),
+            false
+        ).Set("status", "rejected", false).Set("experimental", 24L, false).Set("rejected", 25L, false).Set("keywords", temp12, false).Set("type", "extension", false);
+
+        return Table.Empty.Set("experimental_ftr_1", temp3, false).Set("experimental_ftr_2", temp5, false).Set("approved_ftr_1", temp7, false).Set("approved_ftr_2", temp9, false).Set("permanent_ftr", temp11, false).Set("rejected_ftr", temp13, false);
     }
 
 }

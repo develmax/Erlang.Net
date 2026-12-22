@@ -28,7 +28,7 @@ internal static class BeamTerminalProjectionCarrierChecks
         await BeamPassProbe.Verify(
             "beam_terminal_projection_carrier",
             source,
-            "e79bc593c2a71b735a4f7a1a17289aaad9a6412d17fecca8b53a78c0a7cc21ef"
+            "e575972eb3328feebc0a5e4f19f6fe435223b44a63e349b79107b536fd0a2593"
         );
     }
 }

@@ -22,7 +22,7 @@ internal static class BeamProjectedLeafComparisonChecks
         await BeamPassProbe.Verify(
             "beam_projected_leaf_comparison",
             source,
-            "a9678ac5808fb78f39fd3430376f85397534592b6d49303d13d60b09ca368cb2"
+            "05ce6d3ad52d5a2e424a1023cb56e5ffd5a626ad7fdf363b7638a94197cecd08"
         );
     }
 }

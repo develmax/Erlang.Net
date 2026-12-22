@@ -29,7 +29,7 @@ internal static class BeamAliasedTupleGuardElementChecks
         await BeamPassProbe.Verify(
             "beam_aliased_tuple_guard_element",
             source,
-            "16bda58297fbccdb26400ac1a4a44a36d98d69295a3a0274e6b6375ec9683984"
+            "37963a42f83c06bb3258bab2b401da3ed85145f1fefe5bbbae001cd888483c7f"
         );
     }
 }

@@ -25,13 +25,15 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_graph
 {
     // graph:new/0
     internal static object Run_new_0()
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_graph.Run_new_1(temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_graph.Run_new_1(temp2);
     }
 
     // graph:new/1
@@ -46,6 +48,7 @@ internal static partial class Pass_graph
             object temp3 = Table.Empty;
             object temp4 = Table.Empty;
             object temp5 = new object[] { "graph", temp2, temp3, temp4, "true", 0L };
+
             return Pass_graph.Run_new_1_2(arg0, temp5);
         }
         throw NoClause("graph", "new", new object[] { arg0 });
@@ -58,30 +61,31 @@ internal static partial class Pass_graph
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is "cyclic")
-        {
-            object temp3 = arg1;
-            var record4 = (object[])Record(temp3, "graph", 6).Clone();
-            record4[4] = "true";
-            object temp5 = record4;
-            next0 = cons2.Tail;
-            next1 = temp5;
-            continue;
-        }
-        if (arg0 is Link cons6 && cons6.Head is "acyclic")
-        {
-            object temp7 = arg1;
-            var record8 = (object[])Record(temp7, "graph", 6).Clone();
-            record8[4] = "false";
-            object temp9 = record8;
-            next0 = cons6.Tail;
-            next1 = temp9;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
+            if (arg0 is Link cons2 && cons2.Head is "cyclic")
+            {
+                object temp3 = arg1;
+                var record4 = (object[])Record(temp3, "graph", 6).Clone();
+                record4[4] = "true";
+                object temp5 = record4;
+                next0 = cons2.Tail;
+                next1 = temp5;
+                continue;
+            }
+            if (arg0 is Link cons6 && cons6.Head is "acyclic")
+            {
+                object temp7 = arg1;
+                var record8 = (object[])Record(temp7, "graph", 6).Clone();
+                record8[4] = "false";
+                object temp9 = record8;
+                next0 = cons6.Tail;
+                next1 = temp9;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+
             return Builtin("erlang", "error", new object[] { "badarg" });
         }
     }
@@ -89,95 +93,106 @@ internal static partial class Pass_graph
     // graph:add_vertex/2
     internal static object Run_add_vertex_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_graph.Run_add_vertex_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_graph.Run_add_vertex_3(arg0, arg1, temp2);
     }
 
     // graph:add_vertex/3
     internal static object Run_add_vertex_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg0;
-            if (!(temp2 is object[] { Length: 6 } tuple3 && tuple3[0] is "graph"))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            object temp5 = ExpectMap(temp4).Set(arg1, arg2, false);
-            _ = temp5;
-            object temp6 = arg0;
-            var record7 = (object[])Record(temp6, "graph", 6).Clone();
-            record7[1] = temp5;
-            return record7;
+        object temp2 = arg0;
+        if (!(temp2 is object[] { Length: 6 } tuple3 && tuple3[0] is "graph"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        object temp5 = ExpectMap(temp4).Set(arg1, arg2, false);
+        _ = temp5;
+        object temp6 = arg0;
+        var record7 = (object[])Record(temp6, "graph", 6).Clone();
+        record7[1] = temp5;
+
+        return record7;
     }
 
     // graph:del_vertex/2
     internal static object Run_del_vertex_2(object arg0, object arg1)
     {
-            object temp2 = arg0;
-            if (!(temp2 is object[] { Length: 6 } tuple3 && tuple3[0] is "graph"))
+        object temp2 = arg0;
+        if (!(temp2 is object[] { Length: 6 } tuple3 && tuple3[0] is "graph"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Builtin("maps", "get", new object[] { arg1, tuple3[2], temp4 });
+        _ = temp5;
+        object temp13 = new Closure(
+            2,
+            args6 =>
+        {
+            object result8;
+            object merged_From_10;
+            object merged_E_11;
+            object merged_A_12;
+            if (args6[0] is object[] { Length: 3 } tuple9)
             {
-                throw Failure("badmatch", temp2);
+                result8 = Pass_graph.Run_edge_map_del_3(tuple9[0], args6[0], args6[1]);
+                merged_From_10 = tuple9[0];
+                merged_E_11 = args6[0];
+                merged_A_12 = args6[1];
             }
-            _ = temp2;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Builtin("maps", "get", new object[] { arg1, tuple3[2], temp4 });
-            _ = temp5;
-            object temp13 = new Closure(2, args6 =>
+            else
             {
-                object result8;
-                object merged_From_10;
-                object merged_E_11;
-                object merged_A_12;
-                if (args6[0] is object[] { Length: 3 } tuple9)
-                {
-                    result8 = Pass_graph.Run_edge_map_del_3(tuple9[0], args6[0], args6[1]);
-                    merged_From_10 = tuple9[0];
-                    merged_E_11 = args6[0];
-                    merged_A_12 = args6[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result8;
-            });
-            object temp14 = Builtin("maps", "remove", new object[] { arg1, tuple3[3] });
-            object temp15 = Builtin("lists", "foldl", new object[] { temp13, temp14, temp5 });
-            _ = temp15;
-            object temp16 = ListOn(Empty, new object[] {  });
-            object temp17 = Builtin("maps", "get", new object[] { arg1, tuple3[3], temp16 });
-            _ = temp17;
-            object temp25 = new Closure(2, args18 =>
+                throw Failure("function_clause");
+            }
+
+            return result8;
+        }
+        );
+        object temp14 = Builtin("maps", "remove", new object[] { arg1, tuple3[3] });
+        object temp15 = Builtin("lists", "foldl", new object[] { temp13, temp14, temp5 });
+        _ = temp15;
+        object temp16 = ListOn(Empty, new object[] { });
+        object temp17 = Builtin("maps", "get", new object[] { arg1, tuple3[3], temp16 });
+        _ = temp17;
+        object temp25 = new Closure(
+            2,
+            args18 =>
+        {
+            object result20;
+            object merged_To_22;
+            object merged_E_23;
+            object merged_A_24;
+            if (args18[0] is object[] { Length: 3 } tuple21)
             {
-                object result20;
-                object merged_To_22;
-                object merged_E_23;
-                object merged_A_24;
-                if (args18[0] is object[] { Length: 3 } tuple21)
-                {
-                    result20 = Pass_graph.Run_edge_map_del_3(tuple21[1], args18[0], args18[1]);
-                    merged_To_22 = tuple21[1];
-                    merged_E_23 = args18[0];
-                    merged_A_24 = args18[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result20;
-            });
-            object temp26 = Builtin("maps", "remove", new object[] { arg1, tuple3[2] });
-            object temp27 = Builtin("lists", "foldl", new object[] { temp25, temp26, temp17 });
-            _ = temp27;
-            object temp28 = Builtin("maps", "remove", new object[] { arg1, tuple3[1] });
-            _ = temp28;
-            object temp29 = arg0;
-            var record30 = (object[])Record(temp29, "graph", 6).Clone();
-            record30[1] = temp28;
-            record30[2] = temp27;
-            record30[3] = temp15;
-            return record30;
+                result20 = Pass_graph.Run_edge_map_del_3(tuple21[1], args18[0], args18[1]);
+                merged_To_22 = tuple21[1];
+                merged_E_23 = args18[0];
+                merged_A_24 = args18[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result20;
+        }
+        );
+        object temp26 = Builtin("maps", "remove", new object[] { arg1, tuple3[2] });
+        object temp27 = Builtin("lists", "foldl", new object[] { temp25, temp26, temp17 });
+        _ = temp27;
+        object temp28 = Builtin("maps", "remove", new object[] { arg1, tuple3[1] });
+        _ = temp28;
+        object temp29 = arg0;
+        var record30 = (object[])Record(temp29, "graph", 6).Clone();
+        record30[1] = temp28;
+        record30[2] = temp27;
+        record30[3] = temp15;
+
+        return record30;
     }
 
     // graph:vertex/2
@@ -235,8 +250,9 @@ internal static partial class Pass_graph
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
             object temp4 = Builtin("maps", "get", new object[] { arg1, tuple2[2], temp3 });
+
             return Builtin("erlang", "length", new object[] { temp4 });
         }
         throw NoClause("graph", "in_degree", new object[] { arg0, arg1 });
@@ -248,7 +264,7 @@ internal static partial class Pass_graph
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
             var items3 = new List<object>();
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = Builtin("maps", "get", new object[] { arg1, tuple2[2], temp4 });
             foreach (object item6 in Each(temp5))
             {
@@ -258,6 +274,7 @@ internal static partial class Pass_graph
                 }
                 items3.Add(tuple7[0]);
             }
+
             return From(items3);
         }
         throw NoClause("graph", "in_neighbours", new object[] { arg0, arg1 });
@@ -268,7 +285,8 @@ internal static partial class Pass_graph
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
+
             return Builtin("maps", "get", new object[] { arg1, tuple2[2], temp3 });
         }
         throw NoClause("graph", "in_edges", new object[] { arg0, arg1 });
@@ -279,8 +297,9 @@ internal static partial class Pass_graph
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
             object temp4 = Builtin("maps", "get", new object[] { arg1, tuple2[3], temp3 });
+
             return Builtin("erlang", "length", new object[] { temp4 });
         }
         throw NoClause("graph", "out_degree", new object[] { arg0, arg1 });
@@ -292,7 +311,7 @@ internal static partial class Pass_graph
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
             var items3 = new List<object>();
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = Builtin("maps", "get", new object[] { arg1, tuple2[3], temp4 });
             foreach (object item6 in Each(temp5))
             {
@@ -302,6 +321,7 @@ internal static partial class Pass_graph
                 }
                 items3.Add(tuple7[1]);
             }
+
             return From(items3);
         }
         throw NoClause("graph", "out_neighbours", new object[] { arg0, arg1 });
@@ -312,28 +332,49 @@ internal static partial class Pass_graph
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
+
             return Builtin("maps", "get", new object[] { arg1, tuple2[3], temp3 });
         }
         throw NoClause("graph", "out_edges", new object[] { arg0, arg1 });
     }
 
     // graph:add_edge/4
-    internal static object Run_add_edge_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_add_edge_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph" && tuple2[4] is "true")
         {
-            return Pass_graph.Run_do_add_edge_4(arg0, arg1, arg2, arg3);
+            return Pass_graph.Run_do_add_edge_4(
+                arg0,
+                arg1,
+                arg2,
+                arg3
+            );
         }
         if (arg0 is object[] { Length: 6 } tuple3 && tuple3[0] is "graph" && tuple3[4] is "false")
         {
-            return Pass_graph.Run_acyclic_add_edge_4(arg0, arg1, arg2, arg3);
+            return Pass_graph.Run_acyclic_add_edge_4(
+                arg0,
+                arg1,
+                arg2,
+                arg3
+            );
         }
         throw NoClause("graph", "add_edge", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // graph:do_add_edge/4
-    internal static object Run_do_add_edge_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_do_add_edge_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "graph")
         {
@@ -341,12 +382,14 @@ internal static partial class Pass_graph
             _ = (Truth(temp3) ? "true" : Evaluate(() =>
             {
                 object temp4 = new object[] { "bad_vertex", arg1 };
+
                 return Builtin("erlang", "error", new object[] { temp4 });
             }));
             object temp5 = Builtin("maps", "is_key", new object[] { arg2, tuple2[1] });
             _ = (Truth(temp5) ? "true" : Evaluate(() =>
             {
                 object temp6 = new object[] { "bad_vertex", arg2 };
+
                 return Builtin("erlang", "error", new object[] { temp6 });
             }));
             object temp7 = arg0;
@@ -365,6 +408,7 @@ internal static partial class Pass_graph
             var record13 = (object[])Record(temp12, "graph", 6).Clone();
             record13[2] = temp10;
             record13[3] = temp11;
+
             return record13;
         }
         throw NoClause("graph", "do_add_edge", new object[] { arg0, arg1, arg2, arg3 });
@@ -373,17 +417,23 @@ internal static partial class Pass_graph
     // graph:edge_map_add/3
     internal static object Run_edge_map_add_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Builtin("maps", "get", new object[] { arg0, arg2, temp2 });
-            _ = temp3;
-            object temp4 = Pass_ordsets.Run_add_element_2(arg1, temp3);
-            _ = temp4;
-            object temp5 = arg2;
-            return ExpectMap(temp5).Set(arg0, temp4, false);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Builtin("maps", "get", new object[] { arg0, arg2, temp2 });
+        _ = temp3;
+        object temp4 = Pass_ordsets.Run_add_element_2(arg1, temp3);
+        _ = temp4;
+        object temp5 = arg2;
+
+        return ExpectMap(temp5).Set(arg0, temp4, false);
     }
 
     // graph:acyclic_add_edge/4
-    internal static object Run_acyclic_add_edge_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_acyclic_add_edge_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (Guard(() =>
         {
@@ -392,28 +442,36 @@ internal static partial class Pass_graph
         {
             object temp2 = new object[] { arg1, arg2 };
             object temp3 = new object[] { "bad_edge", temp2 };
+
             return Builtin("erlang", "error", new object[] { temp3 });
         }
-            object temp4 = Pass_graph.Run_get_path_3(arg0, arg2, arg1);
-            if (temp4 is "false")
+        object temp4 = Pass_graph.Run_get_path_3(arg0, arg2, arg1);
+        if (temp4 is "false")
+        {
+            object temp6 = Pass_graph.Run_has_path_3(arg0, arg2, arg1);
+            if (!(temp6 is "false"))
             {
-                object temp6 = Pass_graph.Run_has_path_3(arg0, arg2, arg1);
-                if (!(temp6 is "false"))
-                {
-                    throw Failure("badmatch", temp6);
-                }
-                _ = temp6;
-                return Pass_graph.Run_do_add_edge_4(arg0, arg1, arg2, arg3);
+                throw Failure("badmatch", temp6);
             }
-                object temp7 = Pass_graph.Run_has_path_3(arg0, arg2, arg1);
-                if (!(temp7 is "true"))
-                {
-                    throw Failure("badmatch", temp7);
-                }
-                _ = temp7;
-                object temp8 = new object[] { arg1, arg2 };
-                object temp9 = new object[] { "bad_edge", temp8 };
-                return Builtin("erlang", "error", new object[] { temp9 });
+            _ = temp6;
+
+            return Pass_graph.Run_do_add_edge_4(
+                arg0,
+                arg1,
+                arg2,
+                arg3
+            );
+        }
+        object temp7 = Pass_graph.Run_has_path_3(arg0, arg2, arg1);
+        if (!(temp7 is "true"))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp8 = new object[] { arg1, arg2 };
+        object temp9 = new object[] { "bad_edge", temp8 };
+
+        return Builtin("erlang", "error", new object[] { temp9 });
     }
 
     // graph:del_edge/2
@@ -435,6 +493,7 @@ internal static partial class Pass_graph
             var record8 = (object[])Record(temp7, "graph", 6).Clone();
             record8[2] = temp5;
             record8[3] = temp6;
+
             return record8;
         }
         throw NoClause("graph", "del_edge", new object[] { arg0, arg1 });
@@ -443,20 +502,21 @@ internal static partial class Pass_graph
     // graph:edge_map_del/3
     internal static object Run_edge_map_del_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Builtin("maps", "find", new object[] { arg0, arg2 });
-            if (temp2 is "error")
-            {
-                return arg2;
-            }
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
-            {
-                object temp5 = new Link(arg1, Empty);
-                object temp6 = Binary("--", tuple4[1], temp5);
-                _ = temp6;
-                object temp7 = arg2;
-                return ExpectMap(temp7).Set(arg0, temp6, true);
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Builtin("maps", "find", new object[] { arg0, arg2 });
+        if (temp2 is "error")
+        {
+            return arg2;
+        }
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
+        {
+            object temp5 = new Link(arg1, Empty);
+            object temp6 = Binary("--", tuple4[1], temp5);
+            _ = temp6;
+            object temp7 = arg2;
+
+            return ExpectMap(temp7).Set(arg0, temp6, true);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // graph:del_edges/2
@@ -467,16 +527,21 @@ internal static partial class Pass_graph
             return Builtin("erlang", "is_list", new object[] { arg1 });
         }))
         {
-            object temp7 = new Closure(2, args2 =>
+            object temp7 = new Closure(
+                2,
+                args2 =>
             {
                 object result4;
                 object merged_E_5;
                 object merged_A_6;
-                    result4 = Pass_graph.Run_del_edge_2(args2[1], args2[0]);
+                result4 = Pass_graph.Run_del_edge_2(args2[1], args2[0]);
                 merged_E_5 = args2[0];
                 merged_A_6 = args2[1];
+
                 return result4;
-            });
+            }
+            );
+
             return Builtin("lists", "foldl", new object[] { temp7, arg0, arg1 });
         }
         throw NoClause("graph", "del_edges", new object[] { arg0, arg1 });
@@ -505,30 +570,41 @@ internal static partial class Pass_graph
     // graph:has_path/3
     internal static object Run_has_path_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_sets.Run_new_0();
-            _ = temp2;
-            object tried3;
-            try
+        object temp2 = Pass_sets.Run_new_0();
+        _ = temp2;
+        object tried3;
+        try
+        {
+            object temp4 = new Link(arg1, Empty);
+            object temp5 = Pass_graph.Run_has_path_1_4(
+                temp4,
+                arg2,
+                arg0,
+                temp2
+            );
+            _ = temp5;
+            tried3 = "false";
+        }
+        catch (Fault exc6)
+        {
+            object temp7 = exc6.Triple;
+            if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "true")
             {
-                object temp4 = new Link(arg1, Empty);
-                object temp5 = Pass_graph.Run_has_path_1_4(temp4, arg2, arg0, temp2);
-                _ = temp5;
-                tried3 = "false";
+                return "true";
             }
-            catch (Fault exc6)
-            {
-                object temp7 = exc6.Triple;
-                if (temp7 is object[] { Length: 3 } tuple9 && tuple9[0] is "throw" && tuple9[1] is "true")
-                {
-                    return "true";
-                }
-                throw;
-            }
-            return tried3;
+            throw;
+        }
+
+        return tried3;
     }
 
     // graph:has_path_1/4
-    internal static object Run_has_path_1_4(object next0, object next1, object next2, object next3)
+    internal static object Run_has_path_1_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -536,57 +612,81 @@ internal static partial class Pass_graph
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && Same(arg1, cons2.Head))
-        {
-            return Builtin("erlang", "throw", new object[] { "true" });
-        }
-        if (arg0 is Link cons3)
-        {
-            object temp4 = Pass_sets.Run_is_element_2(cons3.Head, arg3);
-            if (temp4 is "true")
+            if (arg0 is Link cons2 && Same(arg1, cons2.Head))
             {
-                next0 = cons3.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                continue;
+                return Builtin("erlang", "throw", new object[] { "true" });
             }
-            if (temp4 is "false")
+            if (arg0 is Link cons3)
             {
-                object temp6 = Pass_sets.Run_add_element_2(cons3.Head, arg3);
-                _ = temp6;
-                object temp7 = Pass_graph.Run_out_neighbours_2(arg2, cons3.Head);
-                _ = temp7;
-                object temp8 = Pass_graph.Run_has_path_1_4(temp7, arg1, arg2, temp6);
-                _ = temp8;
-                next0 = cons3.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = temp8;
-                continue;
+                object temp4 = Pass_sets.Run_is_element_2(cons3.Head, arg3);
+                if (temp4 is "true")
+                {
+                    next0 = cons3.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
+                }
+                if (temp4 is "false")
+                {
+                    object temp6 = Pass_sets.Run_add_element_2(cons3.Head, arg3);
+                    _ = temp6;
+                    object temp7 = Pass_graph.Run_out_neighbours_2(arg2, cons3.Head);
+                    _ = temp7;
+                    object temp8 = Pass_graph.Run_has_path_1_4(
+                        temp7,
+                        arg1,
+                        arg2,
+                        temp6
+                    );
+                    _ = temp8;
+                    next0 = cons3.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp8;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg3;
-        }
-        throw NoClause("graph", "has_path_1", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg3;
+            }
+            throw NoClause("graph", "has_path_1", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // graph:get_path/3
     internal static object Run_get_path_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_graph.Run_out_neighbours_2(arg0, arg1);
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = new Link(arg1, Empty);
-            object temp5 = new Link(arg1, Empty);
-            return Pass_graph.Run_one_path_8(temp2, arg2, temp3, temp4, temp5, 1L, arg0, 1L);
+        object temp2 = Pass_graph.Run_out_neighbours_2(arg0, arg1);
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = new Link(arg1, Empty);
+        object temp5 = new Link(arg1, Empty);
+
+        return Pass_graph.Run_one_path_8(
+            temp2,
+            arg2,
+            temp3,
+            temp4,
+            temp5,
+            1L,
+            arg0,
+            1L
+        );
     }
 
     // graph:one_path/8
-    internal static object Run_one_path_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_one_path_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -598,106 +698,118 @@ internal static partial class Pass_graph
             object arg5 = next5;
             object arg6 = next6;
             object arg7 = next7;
-        if (arg0 is Link cons2 && Same(arg1, cons2.Head))
-        {
-            if (Guard(() =>
+            if (arg0 is Link cons2 && Same(arg1, cons2.Head))
             {
-                return Binary("\u003C", arg7, arg5);
-            }))
-            {
-                next0 = cons2.Tail;
-                next1 = cons2.Head;
-                next2 = arg2;
-                next3 = arg3;
-                next4 = arg4;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = arg7;
-                continue;
+                if (Guard(() =>
+                {
+                    return Binary("\u003C", arg7, arg5);
+                }))
+                {
+                    next0 = cons2.Tail;
+                    next1 = cons2.Head;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = arg7;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    object temp4 = new Link(cons2.Head, arg4);
+
+                    return Builtin("lists", "reverse", new object[] { temp4 });
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
+            if (arg0 is Link cons5)
             {
-                return "true";
-            }))
-            {
-                object temp4 = new Link(cons2.Head, arg4);
-                return Builtin("lists", "reverse", new object[] { temp4 });
+                object temp6 = Builtin("lists", "member", new object[] { cons5.Head, arg3 });
+                if (temp6 is "true")
+                {
+                    next0 = cons5.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = arg4;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = arg7;
+                    continue;
+                }
+                if (temp6 is "false")
+                {
+                    object temp8 = Pass_graph.Run_out_neighbours_2(arg6, cons5.Head);
+                    object temp9 = new object[] { cons5.Tail, arg4 };
+                    object temp10 = new Link(temp9, arg2);
+                    object temp11 = new Link(cons5.Head, arg3);
+                    object temp12 = new Link(cons5.Head, arg4);
+                    object temp13 = Binary("\u002B", arg7, 1L);
+                    next0 = temp8;
+                    next1 = arg1;
+                    next2 = temp10;
+                    next3 = temp11;
+                    next4 = temp12;
+                    next5 = arg5;
+                    next6 = arg6;
+                    next7 = temp13;
+                    continue;
+                }
+                throw Failure("case_clause", temp6);
             }
-            throw Failure("if_clause");
-        }
-        if (arg0 is Link cons5)
-        {
-            object temp6 = Builtin("lists", "member", new object[] { cons5.Head, arg3 });
-            if (temp6 is "true")
+            if (ReferenceEquals(arg0, Empty) && arg2 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15)
             {
-                next0 = cons5.Tail;
+                object temp16 = Binary("-", arg7, 1L);
+                next0 = tuple15[0];
                 next1 = arg1;
-                next2 = arg2;
+                next2 = cons14.Tail;
                 next3 = arg3;
-                next4 = arg4;
+                next4 = tuple15[1];
                 next5 = arg5;
                 next6 = arg6;
-                next7 = arg7;
+                next7 = temp16;
                 continue;
             }
-            if (temp6 is "false")
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
             {
-                object temp8 = Pass_graph.Run_out_neighbours_2(arg6, cons5.Head);
-                object temp9 = new object[] { cons5.Tail, arg4 };
-                object temp10 = new Link(temp9, arg2);
-                object temp11 = new Link(cons5.Head, arg3);
-                object temp12 = new Link(cons5.Head, arg4);
-                object temp13 = Binary("\u002B", arg7, 1L);
-                next0 = temp8;
-                next1 = arg1;
-                next2 = temp10;
-                next3 = temp11;
-                next4 = temp12;
-                next5 = arg5;
-                next6 = arg6;
-                next7 = temp13;
-                continue;
+                return "false";
             }
-            throw Failure("case_clause", temp6);
-        }
-        if (ReferenceEquals(arg0, Empty) && arg2 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15)
-        {
-            object temp16 = Binary("-", arg7, 1L);
-            next0 = tuple15[0];
-            next1 = arg1;
-            next2 = cons14.Tail;
-            next3 = arg3;
-            next4 = tuple15[1];
-            next5 = arg5;
-            next6 = arg6;
-            next7 = temp16;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("graph", "one_path", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
+            throw NoClause("graph", "one_path", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
         }
     }
 
     // graph:reverse_postorder/2
     internal static object Run_reverse_postorder_2(object arg0, object arg1)
     {
-            object temp2 = Pass_sets.Run_new_0();
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = Pass_graph.Run_posttraverse_4(arg1, arg0, temp2, temp3);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            return tuple5[0];
+        object temp2 = Pass_sets.Run_new_0();
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = Pass_graph.Run_posttraverse_4(
+            arg1,
+            arg0,
+            temp2,
+            temp3
+        );
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+
+        return tuple5[0];
     }
 
     // graph:posttraverse/4
-    internal static object Run_posttraverse_4(object next0, object next1, object next2, object next3)
+    internal static object Run_posttraverse_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -705,51 +817,57 @@ internal static partial class Pass_graph
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_sets.Run_is_element_2(cons2.Head, arg2);
-            if (temp3 is "false")
+            if (arg0 is Link cons2)
             {
-                object temp5 = Pass_sets.Run_add_element_2(cons2.Head, arg2);
-                _ = temp5;
-                object temp6 = ListOn(Empty, new object[] {  });
-                object temp7 = Pass_graph.Run_out_3(arg1, cons2.Head, temp6);
-                object temp8 = Pass_graph.Run_posttraverse_4(temp7, arg1, temp5, arg3);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
+                object temp3 = Pass_sets.Run_is_element_2(cons2.Head, arg2);
+                if (temp3 is "false")
                 {
-                    throw Failure("badmatch", temp8);
+                    object temp5 = Pass_sets.Run_add_element_2(cons2.Head, arg2);
+                    _ = temp5;
+                    object temp6 = ListOn(Empty, new object[] { });
+                    object temp7 = Pass_graph.Run_out_3(arg1, cons2.Head, temp6);
+                    object temp8 = Pass_graph.Run_posttraverse_4(
+                        temp7,
+                        arg1,
+                        temp5,
+                        arg3
+                    );
+                    if (!(temp8 is object[] { Length: 2 } tuple9))
+                    {
+                        throw Failure("badmatch", temp8);
+                    }
+                    _ = temp8;
+                    object temp10 = new Link(cons2.Head, tuple9[0]);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = tuple9[1];
+                    next3 = temp10;
+                    continue;
                 }
-                _ = temp8;
-                object temp10 = new Link(cons2.Head, tuple9[0]);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = tuple9[1];
-                next3 = temp10;
-                continue;
+                if (temp3 is "true")
+                {
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "true")
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = arg2;
-                next3 = arg3;
-                continue;
+                return new object[] { arg3, arg2 };
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg3, arg2 };
-        }
-        throw NoClause("graph", "posttraverse", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("graph", "posttraverse", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // graph:out/3
     internal static object Run_out_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_graph.Run_out_neighbours_2(arg0, arg1);
-            return Binary("\u002B\u002B", temp2, arg2);
+        object temp2 = Pass_graph.Run_out_neighbours_2(arg0, arg1);
+
+        return Binary("\u002B\u002B", temp2, arg2);
     }
 
 }

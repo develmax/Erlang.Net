@@ -95,7 +95,7 @@ internal static class BeamIntegerTailSelectorChecks
         await BeamPassProbe.Verify(
             "beam_integer_tail_selector",
             source,
-            "be3691e82e7e689c10e31a8de8b3b6efaa55a5681ed7cdc0b7e64f6e59993645"
+            "c3abca8fcb9491a2e467df0453eb6172027e9f7db13c50eaf781b38184b3e238"
         );
     }
 

@@ -24,7 +24,7 @@ internal static class BeamDuplicateTrailingSlotChecks
         await BeamPassProbe.Verify(
             "beam_duplicate_trailing_slot",
             source,
-            "207cbddd7ff04d3eb9b441cda3678065111fc2e9da6477b743eb3f4a8f98b1fe"
+            "28aa6dd95bb57cf0e10f7091b5f9bffb37c5de34c999916280a1656c04e07ddf"
         );
     }
 }

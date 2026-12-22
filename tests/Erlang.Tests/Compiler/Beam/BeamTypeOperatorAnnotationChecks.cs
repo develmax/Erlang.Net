@@ -8,7 +8,7 @@ internal static class BeamTypeOperatorAnnotationChecks
     internal const string TestName = "compiler/beam/type-operator-source-annotations";
     private const string Module = "beam_type_operator_annotation";
     private const string FileName = Module + ".erl";
-    private const string Application = "stdlib-8.1";
+    private const string Application = "stdlib-8.1.3";
 
     internal static Task Run()
     {

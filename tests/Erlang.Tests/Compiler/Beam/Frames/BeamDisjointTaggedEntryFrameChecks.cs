@@ -29,7 +29,7 @@ internal static class BeamDisjointTaggedEntryFrameChecks
         await BeamPassProbe.Verify(
             "beam_disjoint_tagged_entry_frame",
             source,
-            "9023b5a40d6cced30f6707cc3847e7e346f14796f86766e266036898db7e246f"
+            "04c9c0a56bad1c180b91db8acfcb39b33abd3361ac2602902d31e0f59a757610"
         );
     }
 }

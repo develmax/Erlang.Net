@@ -27,7 +27,7 @@ internal static class BeamTrimmedClosureCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_trimmed_closure_call_argument",
             source,
-            "c9690b62b989f2b6a0fdf24e886031adb60d2699636b2b8ba6d8d3469319bca0"
+            "38aa20e18c1502d3ae2da45bdbd8f9b75ba2e3d8ad2832b595c41ed083680ed0"
         );
     }
 }

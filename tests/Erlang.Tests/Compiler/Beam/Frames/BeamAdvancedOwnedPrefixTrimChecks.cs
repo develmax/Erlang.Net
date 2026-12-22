@@ -27,7 +27,7 @@ internal static class BeamAdvancedOwnedPrefixTrimChecks
         await BeamPassProbe.Verify(
             "beam_advanced_owned_prefix_trim",
             source,
-            "04317ad91a8b92dfd639d97df462af559432785b62b1fd045a1d5909d04833fb"
+            "cc4eca78cb9057bb0a74753b739487c59ca7ebeaf4e7e57b955b84e955a8811b"
         );
     }
 }

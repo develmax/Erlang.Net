@@ -27,7 +27,7 @@ internal static class BeamTerminalStatusCleanupChecks
         await BeamPassProbe.Verify(
             "beam_terminal_status_cleanup",
             source,
-            "3a0e052927c02b8110dc1355711afc3a041d43e7e41972045a882401544a5cac"
+            "2da888c56200c3ca6d41c2613d114ec5d0219b84ee2897a9c962417578a43ac8"
         );
     }
 }

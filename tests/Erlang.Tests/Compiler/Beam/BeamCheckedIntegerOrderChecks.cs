@@ -59,7 +59,7 @@ internal static class BeamCheckedIntegerOrderChecks
         await BeamPassProbe.Verify(
             "beam_checked_integer_order",
             source,
-            "2192a237dacc28aca25a4f53bb1b06ee5deab636e0255e77072f039300fb0afa"
+            "f4d865cef23f9769b28e9e2d53e98463e3b5e228dfa3c1370c017f76481e3fab"
         );
     }
 
@@ -91,7 +91,7 @@ internal static class BeamCheckedIntegerOrderChecks
         await BeamPassProbe.Verify(
             "beam_checked_integer_order",
             source,
-            "45d93d14445997ff728b6a2091711c3bd142c68f18f55e48a24327267884e8a3"
+            "5b57ba723aa51cbf19a3f1434b3e490d339806ac8e8f7dadb1993448a1dc8b70"
         );
     }
 

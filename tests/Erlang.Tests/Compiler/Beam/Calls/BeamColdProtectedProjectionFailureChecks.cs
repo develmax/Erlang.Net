@@ -29,7 +29,7 @@ internal static class BeamColdProtectedProjectionFailureChecks
         await BeamPassProbe.Verify(
             "beam_cold_protected_projection_failure",
             source,
-            "ebe710667d578d4c337fb3d9e764e04999cb2f6400796999cd617235363e3655"
+            "ab0a0f9c1902e5b0958f0e7130a76663e4c1773b1a988aaf5623e2580fa14ead"
         );
     }
 }

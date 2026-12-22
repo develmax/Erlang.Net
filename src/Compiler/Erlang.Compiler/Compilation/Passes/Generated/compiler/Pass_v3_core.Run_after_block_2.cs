@@ -25,56 +25,58 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_v3_core
 {
     // v3_core:after_block/2
     internal static object Run_after_block_2(object arg0, object arg1)
     {
-            object temp2 = Pass_v3_core.Run_new_vars_2(3L, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = tuple3[0];
-            if (!(temp4 is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = new object[] { "a", temp8, temp9, temp10 };
-            object temp12 = ListOn(Empty, new object[] {  });
-            object temp13 = new object[] { "c_literal", temp12, "raise" };
-            object temp14 = ListOn(Empty, new object[] { cons7.Head, cons6.Head });
-            object temp15 = new object[] { "iprimop", temp11, temp13, temp14 };
-            object temp16 = new Link(temp15, Empty);
-            object temp17 = Binary("\u002B\u002B", arg0, temp16);
-            _ = temp17;
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = ListOn(Empty, new object[] {  });
-            object temp20 = new Link("compiler_generated", Empty);
-            object temp21 = new object[] { "a", temp18, temp19, temp20 };
-            object temp22 = Pass_cerl.Run_c_tuple_1(tuple3[0]);
-            object temp23 = new Link(temp22, Empty);
-            object temp24 = ListOn(Empty, new object[] {  });
-            object temp25 = new object[] { "c_literal", temp24, "true" };
-            object temp26 = new Link(temp25, Empty);
-            object temp27 = new object[] { "iclause", temp21, temp23, temp26, temp17 };
-            _ = temp27;
-            object temp28 = ListOn(Empty, new object[] {  });
-            object temp29 = ListOn(Empty, new object[] {  });
-            object temp30 = ListOn(Empty, new object[] {  });
-            object temp31 = new object[] { "a", temp28, temp29, temp30 };
-            object temp32 = Pass_cerl.Run_c_tuple_1(tuple3[0]);
-            object temp33 = new Link(temp32, Empty);
-            object temp34 = ListOn(Empty, new object[] {  });
-            object temp35 = new object[] { "icase", temp31, temp33, temp34, temp27 };
-            object temp36 = new Link(temp35, Empty);
-            _ = temp36;
-            return new object[] { tuple3[0], temp36, tuple3[1] };
+        object temp2 = Pass_v3_core.Run_new_vars_2(3L, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[0];
+        if (!(temp4 is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && ReferenceEquals(cons7.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = ListOn(Empty, new object[] { });
+        object temp10 = ListOn(Empty, new object[] { });
+        object temp11 = new object[] { "a", temp8, temp9, temp10 };
+        object temp12 = ListOn(Empty, new object[] { });
+        object temp13 = new object[] { "c_literal", temp12, "raise" };
+        object temp14 = ListOn(Empty, new object[] { cons7.Head, cons6.Head });
+        object temp15 = new object[] { "iprimop", temp11, temp13, temp14 };
+        object temp16 = new Link(temp15, Empty);
+        object temp17 = Binary("\u002B\u002B", arg0, temp16);
+        _ = temp17;
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = ListOn(Empty, new object[] { });
+        object temp20 = new Link("compiler_generated", Empty);
+        object temp21 = new object[] { "a", temp18, temp19, temp20 };
+        object temp22 = Pass_cerl.Run_c_tuple_1(tuple3[0]);
+        object temp23 = new Link(temp22, Empty);
+        object temp24 = ListOn(Empty, new object[] { });
+        object temp25 = new object[] { "c_literal", temp24, "true" };
+        object temp26 = new Link(temp25, Empty);
+        object temp27 = new object[] { "iclause", temp21, temp23, temp26, temp17 };
+        _ = temp27;
+        object temp28 = ListOn(Empty, new object[] { });
+        object temp29 = ListOn(Empty, new object[] { });
+        object temp30 = ListOn(Empty, new object[] { });
+        object temp31 = new object[] { "a", temp28, temp29, temp30 };
+        object temp32 = Pass_cerl.Run_c_tuple_1(tuple3[0]);
+        object temp33 = new Link(temp32, Empty);
+        object temp34 = ListOn(Empty, new object[] { });
+        object temp35 = new object[] { "icase", temp31, temp33, temp34, temp27 };
+        object temp36 = new Link(temp35, Empty);
+        _ = temp36;
+
+        return new object[] { tuple3[0], temp36, tuple3[1] };
     }
 
     // v3_core:try_build_stacktrace/2
@@ -97,44 +99,46 @@ internal static partial class Pass_v3_core
             if (temp10 is object[] { Length: 3 } tuple12 && tuple12[0] is "c_var" && tuple12[2] is "_")
             {
                 object temp13 = cons2.Head;
+
                 return TransferCons(temp13, () => Pass_v3_core.Step_Run_try_build_stacktrace_2(cons2.Tail, arg1));
             }
-                object temp14 = cons5.Head;
-                object temp15 = ListOn(Empty, new object[] { cons7.Head, cons8.Head, arg1 });
-                var record16 = (object[])Record(temp14, "c_tuple", 3).Clone();
-                record16[2] = temp15;
-                object temp17 = record16;
-                object temp18 = new Link(temp17, Empty);
-                _ = temp18;
-                object temp19 = ListOn(Empty, new object[] {  });
-                object temp20 = ListOn(Empty, new object[] {  });
-                object temp21 = ListOn(Empty, new object[] {  });
-                object temp22 = new object[] { "a", temp19, temp20, temp21 };
-                object temp23 = ListOn(Empty, new object[] {  });
-                object temp24 = new object[] { "c_literal", temp23, "build_stacktrace" };
-                object temp25 = new Link(arg1, Empty);
-                object temp26 = new object[] { "iprimop", temp22, temp24, temp25 };
-                _ = temp26;
-                object temp27 = ListOn(Empty, new object[] {  });
-                object temp28 = ListOn(Empty, new object[] {  });
-                object temp29 = ListOn(Empty, new object[] {  });
-                object temp30 = new object[] { "a", temp27, temp28, temp29 };
-                object temp31 = new object[] { "iset", temp30, cons9.Head, temp26 };
-                _ = temp31;
-                object temp32 = new Link(temp31, tuple3[4]);
-                _ = temp32;
-                object temp33 = cons2.Head;
-                var record34 = (object[])Record(temp33, "iclause", 5).Clone();
-                record34[2] = temp18;
-                record34[4] = temp32;
-                object temp35 = record34;
-                _ = temp35;
-                object temp36 = temp35;
-                return TransferCons(temp36, () => Pass_v3_core.Step_Run_try_build_stacktrace_2(cons2.Tail, arg1));
+            object temp14 = cons5.Head;
+            object temp15 = ListOn(Empty, new object[] { cons7.Head, cons8.Head, arg1 });
+            var record16 = (object[])Record(temp14, "c_tuple", 3).Clone();
+            record16[2] = temp15;
+            object temp17 = record16;
+            object temp18 = new Link(temp17, Empty);
+            _ = temp18;
+            object temp19 = ListOn(Empty, new object[] { });
+            object temp20 = ListOn(Empty, new object[] { });
+            object temp21 = ListOn(Empty, new object[] { });
+            object temp22 = new object[] { "a", temp19, temp20, temp21 };
+            object temp23 = ListOn(Empty, new object[] { });
+            object temp24 = new object[] { "c_literal", temp23, "build_stacktrace" };
+            object temp25 = new Link(arg1, Empty);
+            object temp26 = new object[] { "iprimop", temp22, temp24, temp25 };
+            _ = temp26;
+            object temp27 = ListOn(Empty, new object[] { });
+            object temp28 = ListOn(Empty, new object[] { });
+            object temp29 = ListOn(Empty, new object[] { });
+            object temp30 = new object[] { "a", temp27, temp28, temp29 };
+            object temp31 = new object[] { "iset", temp30, cons9.Head, temp26 };
+            _ = temp31;
+            object temp32 = new Link(temp31, tuple3[4]);
+            _ = temp32;
+            object temp33 = cons2.Head;
+            var record34 = (object[])Record(temp33, "iclause", 5).Clone();
+            record34[2] = temp18;
+            record34[4] = temp32;
+            object temp35 = record34;
+            _ = temp35;
+            object temp36 = temp35;
+
+            return TransferCons(temp36, () => Pass_v3_core.Step_Run_try_build_stacktrace_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("v3_core", "try_build_stacktrace", new object[] { arg0, arg1 });
     }
@@ -142,8 +146,9 @@ internal static partial class Pass_v3_core
     // v3_core:is_iexprs_small/2
     internal static object Run_is_iexprs_small_2(object arg0, object arg1)
     {
-            object temp2 = Pass_v3_core.Run_is_iexprs_small_1_2(arg0, arg1);
-            return Binary("\u003C", 0L, temp2);
+        object temp2 = Pass_v3_core.Run_is_iexprs_small_1_2(arg0, arg1);
+
+        return Binary("\u003C", 0L, temp2);
     }
 
     // v3_core:is_iexprs_small_1/2
@@ -153,24 +158,24 @@ internal static partial class Pass_v3_core
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg1, 0L))
-        {
-            return 0L;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Binary("-", arg1, 1L);
-            object temp4 = Pass_v3_core.Run_is_iexprs_small_2_2(cons2.Head, temp3);
-            _ = temp4;
-            next0 = cons2.Tail;
-            next1 = temp4;
-            continue;
-        }
-        throw NoClause("v3_core", "is_iexprs_small_1", new object[] { arg0, arg1 });
+            if (Same(arg1, 0L))
+            {
+                return 0L;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            if (arg0 is Link cons2)
+            {
+                object temp3 = Binary("-", arg1, 1L);
+                object temp4 = Pass_v3_core.Run_is_iexprs_small_2_2(cons2.Head, temp3);
+                _ = temp4;
+                next0 = cons2.Tail;
+                next1 = temp4;
+                continue;
+            }
+            throw NoClause("v3_core", "is_iexprs_small_1", new object[] { arg0, arg1 });
         }
     }
 
@@ -181,56 +186,59 @@ internal static partial class Pass_v3_core
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "iclause")
-        {
-            object temp3 = Pass_v3_core.Run_is_iexprs_small_1_2(tuple2[3], arg1);
-            _ = temp3;
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple2[4], temp3);
-        }
-        if (arg0 is object[] { Length: 7 } tuple4 && tuple4[0] is "itry")
-        {
-            object temp5 = Pass_v3_core.Run_is_iexprs_small_1_2(tuple4[4], arg1);
-            _ = temp5;
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple4[6], temp5);
-        }
-        if (arg0 is object[] { Length: 6 } tuple6 && tuple6[0] is "imatch")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple6[3], arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple7 && tuple7[0] is "icase")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple7[3], arg1);
-        }
-        if (arg0 is object[] { Length: 7 } tuple8 && tuple8[0] is "ifun")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple8[4], arg1);
-        }
-        if (arg0 is object[] { Length: 3 } tuple9 && tuple9[0] is "ireceive1")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple9[2], arg1);
-        }
-        if (arg0 is object[] { Length: 5 } tuple10 && tuple10[0] is "ireceive2")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple10[2], arg1);
-        }
-        if (arg0 is object[] { Length: 3 } tuple11 && tuple11[0] is "icatch")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple11[2], arg1);
-        }
-        if (arg0 is object[] { Length: 4 } tuple12 && tuple12[0] is "iletrec")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple12[3], arg1);
-        }
-        if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "iprotect")
-        {
-            return Pass_v3_core.Run_is_iexprs_small_1_2(tuple13[2], arg1);
-        }
-        if (arg0 is object[] { Length: 4 } tuple14 && tuple14[0] is "iset")
-        {
-            next0 = tuple14[3];
-            next1 = arg1;
-            continue;
-        }
+            if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "iclause")
+            {
+                object temp3 = Pass_v3_core.Run_is_iexprs_small_1_2(tuple2[3], arg1);
+                _ = temp3;
+
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple2[4], temp3);
+            }
+            if (arg0 is object[] { Length: 7 } tuple4 && tuple4[0] is "itry")
+            {
+                object temp5 = Pass_v3_core.Run_is_iexprs_small_1_2(tuple4[4], arg1);
+                _ = temp5;
+
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple4[6], temp5);
+            }
+            if (arg0 is object[] { Length: 6 } tuple6 && tuple6[0] is "imatch")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple6[3], arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple7 && tuple7[0] is "icase")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple7[3], arg1);
+            }
+            if (arg0 is object[] { Length: 7 } tuple8 && tuple8[0] is "ifun")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple8[4], arg1);
+            }
+            if (arg0 is object[] { Length: 3 } tuple9 && tuple9[0] is "ireceive1")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple9[2], arg1);
+            }
+            if (arg0 is object[] { Length: 5 } tuple10 && tuple10[0] is "ireceive2")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple10[2], arg1);
+            }
+            if (arg0 is object[] { Length: 3 } tuple11 && tuple11[0] is "icatch")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple11[2], arg1);
+            }
+            if (arg0 is object[] { Length: 4 } tuple12 && tuple12[0] is "iletrec")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple12[3], arg1);
+            }
+            if (arg0 is object[] { Length: 3 } tuple13 && tuple13[0] is "iprotect")
+            {
+                return Pass_v3_core.Run_is_iexprs_small_1_2(tuple13[2], arg1);
+            }
+            if (arg0 is object[] { Length: 4 } tuple14 && tuple14[0] is "iset")
+            {
+                next0 = tuple14[3];
+                next1 = arg1;
+                continue;
+            }
+
             return arg1;
         }
     }
@@ -238,132 +246,141 @@ internal static partial class Pass_v3_core
     // v3_core:expr_bin/3
     internal static object Run_expr_bin_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_v3_core.Run_bin_elements_2(arg0, 1L);
-            _ = temp2;
-            object temp3 = Pass_v3_core.Run_constant_bin_1(temp2);
-            if (temp3 is "error")
+        object temp2 = Pass_v3_core.Run_bin_elements_2(arg0, 1L);
+        _ = temp2;
+        object temp3 = Pass_v3_core.Run_constant_bin_1(temp2);
+        if (temp3 is "error")
+        {
+            object temp5 = Pass_v3_core.Run_expr_bin_1_2(temp2, arg2);
+            if (temp5 is object[] { Length: 3 } tuple7 && ReferenceEquals(tuple7[0], Empty))
             {
-                object temp5 = Pass_v3_core.Run_expr_bin_1_2(temp2, arg2);
-                if (temp5 is object[] { Length: 3 } tuple7 && ReferenceEquals(tuple7[0], Empty))
-                {
-                    object temp8 = new BitString(Convert.FromBase64String(""), 0);
-                    _ = temp8;
-                    object temp9 = new object[] { "c_literal", arg1, temp8 };
-                    return new object[] { temp9, tuple7[1], tuple7[2] };
-                }
-                if (temp5 is object[] { Length: 3 } tuple10)
-                {
-                    object temp11 = ListOn(Empty, new object[] {  });
-                    object temp12 = ListOn(Empty, new object[] {  });
-                    object temp13 = new object[] { "a", temp11, temp12, arg1 };
-                    object temp14 = new object[] { "ibinary", temp13, tuple10[0] };
-                    return new object[] { temp14, tuple10[1], tuple10[2] };
-                }
-                throw Failure("case_clause", temp5);
+                object temp8 = new BitString(Convert.FromBase64String(""), 0);
+                _ = temp8;
+                object temp9 = new object[] { "c_literal", arg1, temp8 };
+
+                return new object[] { temp9, tuple7[1], tuple7[2] };
             }
-                object temp15 = new object[] { "c_literal", arg1, temp3 };
-                object temp16 = ListOn(Empty, new object[] {  });
-                return new object[] { temp15, temp16, arg2 };
+            if (temp5 is object[] { Length: 3 } tuple10)
+            {
+                object temp11 = ListOn(Empty, new object[] { });
+                object temp12 = ListOn(Empty, new object[] { });
+                object temp13 = new object[] { "a", temp11, temp12, arg1 };
+                object temp14 = new object[] { "ibinary", temp13, tuple10[0] };
+
+                return new object[] { temp14, tuple10[1], tuple10[2] };
+            }
+            throw Failure("case_clause", temp5);
+        }
+        object temp15 = new object[] { "c_literal", arg1, temp3 };
+        object temp16 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp15, temp16, arg2 };
     }
 
     // v3_core:expr_bin_1/2
     internal static object Run_expr_bin_1_2(object arg0, object arg1)
     {
-            object temp28 = new Closure(2, args2 =>
+        object temp28 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_24;
+            object merged_Ces_25;
+            object merged_Eps0_26;
+            object merged_S0_27;
+            if (args2[1] is object[] { Length: 3 } tuple5)
             {
-                object result4;
-                object merged_E_24;
-                object merged_Ces_25;
-                object merged_Eps0_26;
-                object merged_S0_27;
-                if (args2[1] is object[] { Length: 3 } tuple5)
+                result4 = Evaluate(() =>
                 {
-                    result4 = Evaluate(() =>
+                    object tried6;
+                    bool caught7 = false;
+                    try
                     {
-                        object tried6;
-                        bool caught7 = false;
-                        try
+                        tried6 = Pass_v3_core.Run_bitstr_2(args2[0], tuple5[2]);
+                    }
+                    catch (Fault exc8)
+                    {
+                        caught7 = true;
+                        object temp9 = exc8.Triple;
+                        object result10;
+                        object merged_Eps_14;
+                        object merged_S1_15;
+                        if (temp9 is object[] { Length: 3 } tuple11 && tuple11[0] is "throw" && tuple11[1] is object[] { Length: 3 } tuple12 && tuple12[0] is "bad_binary")
                         {
-                            tried6 = Pass_v3_core.Run_bitstr_2(args2[0], tuple5[2]);
-                        }
-                        catch (Fault exc8)
-                        {
-                            caught7 = true;
-                            object temp9 = exc8.Triple;
-                            object result10;
-                            object merged_Eps_14;
-                            object merged_S1_15;
-                            if (temp9 is object[] { Length: 3 } tuple11 && tuple11[0] is "throw" && tuple11[1] is object[] { Length: 3 } tuple12 && tuple12[0] is "bad_binary")
-                            {
-                                object temp13 = Binary("\u002B\u002B", tuple12[1], tuple5[1]);
-                                result10 = new object[] { "bad_binary", temp13, tuple12[2] };
-                                merged_Eps_14 = tuple12[1];
-                                merged_S1_15 = tuple12[2];
-                            }
-                            else
-                            {
-                                throw;
-                            }
-                            tried6 = result10;
-                        }
-                        if (caught7)
-                        {
-                            return tried6;
-                        }
-                        object result16;
-                        object merged_Eps_22;
-                        object merged_S1_23;
-                        if (tried6 is object[] { Length: 3 } tuple17 && Guard(() =>
-                        {
-                            return Builtin("erlang", "is_list", new object[] { tuple5[0] });
-                        }))
-                        {
-                            object temp18 = Binary("\u002B\u002B", tuple17[0], tuple5[0]);
-                            object temp19 = Binary("\u002B\u002B", tuple17[1], tuple5[1]);
-                            result16 = new object[] { temp18, temp19, tuple17[2] };
-                            merged_Eps_22 = tuple17[1];
-                            merged_S1_23 = tuple17[2];
-                        }
-                        else if (tried6 is object[] { Length: 3 } tuple20)
-                        {
-                            object temp21 = Binary("\u002B\u002B", tuple20[1], tuple5[1]);
-                            result16 = new object[] { tuple5[0], temp21, tuple20[2] };
-                            merged_Eps_22 = tuple20[1];
-                            merged_S1_23 = tuple20[2];
+                            object temp13 = Binary("\u002B\u002B", tuple12[1], tuple5[1]);
+                            result10 = new object[] { "bad_binary", temp13, tuple12[2] };
+                            merged_Eps_14 = tuple12[1];
+                            merged_S1_15 = tuple12[2];
                         }
                         else
                         {
-                            throw Failure("try_clause", tried6);
+                            throw;
                         }
-                        return result16;
-                    });
-                    merged_E_24 = args2[0];
-                    merged_Ces_25 = tuple5[0];
-                    merged_Eps0_26 = tuple5[1];
-                    merged_S0_27 = tuple5[2];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp29 = ListOn(Empty, new object[] {  });
-            object temp30 = ListOn(Empty, new object[] {  });
-            object temp31 = new object[] { temp29, temp30, arg1 };
-            object temp32 = Builtin("lists", "foldr", new object[] { temp28, temp31, arg0 });
-            _ = temp32;
-            object temp33 = temp32;
-            if (temp33 is object[] { Length: 3 } tuple35 && tuple35[0] is "bad_binary")
-            {
-                object temp36 = new object[] { "bad_binary", tuple35[1], tuple35[2] };
-                return Builtin("erlang", "throw", new object[] { temp36 });
+                        tried6 = result10;
+                    }
+                    if (caught7)
+                    {
+                        return tried6;
+                    }
+                    object result16;
+                    object merged_Eps_22;
+                    object merged_S1_23;
+                    if (tried6 is object[] { Length: 3 } tuple17 && Guard(() =>
+                    {
+                        return Builtin("erlang", "is_list", new object[] { tuple5[0] });
+                    }))
+                    {
+                        object temp18 = Binary("\u002B\u002B", tuple17[0], tuple5[0]);
+                        object temp19 = Binary("\u002B\u002B", tuple17[1], tuple5[1]);
+                        result16 = new object[] { temp18, temp19, tuple17[2] };
+                        merged_Eps_22 = tuple17[1];
+                        merged_S1_23 = tuple17[2];
+                    }
+                    else if (tried6 is object[] { Length: 3 } tuple20)
+                    {
+                        object temp21 = Binary("\u002B\u002B", tuple20[1], tuple5[1]);
+                        result16 = new object[] { tuple5[0], temp21, tuple20[2] };
+                        merged_Eps_22 = tuple20[1];
+                        merged_S1_23 = tuple20[2];
+                    }
+                    else
+                    {
+                        throw Failure("try_clause", tried6);
+                    }
+
+                    return result16;
+                });
+                merged_E_24 = args2[0];
+                merged_Ces_25 = tuple5[0];
+                merged_Eps0_26 = tuple5[1];
+                merged_S0_27 = tuple5[2];
             }
-            if (temp33 is object[] { Length: 3 } tuple37 && Same(temp33, temp32))
+            else
             {
-                return temp32;
+                throw Failure("function_clause");
             }
-            throw Failure("case_clause", temp33);
+
+            return result4;
+        }
+        );
+        object temp29 = ListOn(Empty, new object[] { });
+        object temp30 = ListOn(Empty, new object[] { });
+        object temp31 = new object[] { temp29, temp30, arg1 };
+        object temp32 = Builtin("lists", "foldr", new object[] { temp28, temp31, arg0 });
+        _ = temp32;
+        object temp33 = temp32;
+        if (temp33 is object[] { Length: 3 } tuple35 && tuple35[0] is "bad_binary")
+        {
+            object temp36 = new object[] { "bad_binary", tuple35[1], tuple35[2] };
+
+            return Builtin("erlang", "throw", new object[] { temp36 });
+        }
+        if (temp33 is object[] { Length: 3 } tuple37 && Same(temp33, temp32))
+        {
+            return temp32;
+        }
+        throw Failure("case_clause", temp33);
     }
 
     // v3_core:bitstrs/2
@@ -385,12 +402,14 @@ internal static partial class Pass_v3_core
             _ = temp5;
             object temp7 = Binary("\u002B\u002B", tuple4[0], tuple6[0]);
             object temp8 = Binary("\u002B\u002B", tuple4[1], tuple6[1]);
+
             return new object[] { temp7, temp8, tuple6[2] };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = ListOn(Empty, new object[] {  });
+            object temp9 = ListOn(Empty, new object[] { });
+            object temp10 = ListOn(Empty, new object[] { });
+
             return new object[] { temp9, temp10, arg1 };
         }
         throw NoClause("v3_core", "bitstrs", new object[] { arg0, arg1 });
@@ -402,8 +421,15 @@ internal static partial class Pass_v3_core
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "bin_element" && tuple2[1] is object[] { Length: 3 } tuple3 && tuple3[0] is "sl" && tuple2[2] is object[] { Length: 3 } tuple4 && tuple4[0] is "string" && tuple2[3] is object[] { Length: 3 } tuple5 && tuple5[0] is "integer" && Same(tuple5[2], 8L))
         {
             object temp6 = new object[] { "sl", 0L, tuple3[2] };
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = Pass_v3_core.Run_bin_expand_string_5(tuple4[2], temp6, 0L, 0L, temp7);
+            object temp7 = ListOn(Empty, new object[] { });
+            object temp8 = Pass_v3_core.Run_bin_expand_string_5(
+                tuple4[2],
+                temp6,
+                0L,
+                0L,
+                temp7
+            );
+
             return Pass_v3_core.Run_bitstrs_2(temp8, arg1);
         }
         if (arg0 is object[] { Length: 5 } tuple9 && tuple9[0] is "bin_element" && tuple9[1] is object[] { Length: 3 } tuple10 && tuple10[0] is "sl" && tuple9[2] is object[] { Length: 3 } tuple11 && tuple11[0] is "string" && ReferenceEquals(tuple11[2], Empty))
@@ -420,21 +446,24 @@ internal static partial class Pass_v3_core
             object temp19 = tuple18[3];
             if (temp19 is object[] { Length: 3 } tuple21 && tuple21[0] is "c_literal" && tuple21[2] is "undefined")
             {
-                object temp22 = ListOn(Empty, new object[] {  });
-                object temp23 = ListOn(Empty, new object[] {  });
+                object temp22 = ListOn(Empty, new object[] { });
+                object temp23 = ListOn(Empty, new object[] { });
+
                 return new object[] { temp22, temp23, tuple16[2] };
             }
             if (temp19 is object[] { Length: 3 } tuple24 && tuple24[0] is "c_literal" && Guard(() =>
             {
                 object temp25 = Builtin("erlang", "is_integer", new object[] { tuple24[2] });
+
                 return (Truth(temp25) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple24[2], 0L);
                 }) : "false");
             }))
             {
-                object temp26 = ListOn(Empty, new object[] {  });
-                object temp27 = ListOn(Empty, new object[] {  });
+                object temp26 = ListOn(Empty, new object[] { });
+                object temp27 = ListOn(Empty, new object[] { });
+
                 return new object[] { temp26, temp27, tuple16[2] };
             }
             if (temp19 is object[] { Length: 3 } tuple28 && tuple28[0] is "c_var")
@@ -473,7 +502,8 @@ internal static partial class Pass_v3_core
                 _ = temp48;
                 object temp50 = Binary("\u002B\u002B", tuple16[1], tuple49[1]);
                 _ = temp50;
-                object temp51 = ListOn(Empty, new object[] {  });
+                object temp51 = ListOn(Empty, new object[] { });
+
                 return new object[] { temp51, temp50, tuple49[2] };
             }
             throw Failure("case_clause", temp19);
@@ -502,6 +532,7 @@ internal static partial class Pass_v3_core
             }
             object temp68 = From(items61);
             _ = temp68;
+
             return new object[] { temp68, tuple59[1], tuple59[2] };
         }
         if (arg0 is object[] { Length: 5 } tuple69 && tuple69[0] is "bin_element" && tuple69[1] is object[] { Length: 3 } tuple70 && tuple70[0] is "sl" && tuple69[4] is Link cons71 && cons71.Tail is Link cons72 && cons72.Head is object[] { Length: 2 } tuple73 && tuple73[0] is "unit")
@@ -587,6 +618,7 @@ internal static partial class Pass_v3_core
             else if (temp97 is object[] { Length: 3 } tuple100 && tuple100[0] is "c_literal" && Guard(() =>
             {
                 object temp101 = Builtin("erlang", "is_integer", new object[] { tuple100[2] });
+
                 return (Truth(temp101) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple100[2], 0L);
@@ -633,14 +665,15 @@ internal static partial class Pass_v3_core
             }
             object temp108 = result106;
             _ = temp108;
-            object temp109 = ListOn(Empty, new object[] {  });
+            object temp109 = ListOn(Empty, new object[] { });
             object temp110 = new object[] { "c_literal", temp109, tuple73[1] };
-            object temp111 = ListOn(Empty, new object[] {  });
+            object temp111 = ListOn(Empty, new object[] { });
             object temp112 = new object[] { "c_literal", temp111, cons71.Head };
-            object temp113 = ListOn(Empty, new object[] {  });
+            object temp113 = ListOn(Empty, new object[] { });
             object temp114 = new object[] { "c_literal", temp113, cons72.Tail };
             object temp115 = new object[] { "c_bitstr", temp108, tuple75[0], tuple77[0], temp110, temp112, temp114 };
             object temp116 = new Link(temp115, Empty);
+
             return new object[] { temp116, temp78, tuple77[2] };
         }
         throw NoClause("v3_core", "bitstr", new object[] { arg0, arg1 });
@@ -656,7 +689,12 @@ internal static partial class Pass_v3_core
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "bin_element")
         {
-            object temp4 = Pass_v3_core.Run_make_bit_type_4(tuple3[1], tuple3[3], tuple3[4], "construction");
+            object temp4 = Pass_v3_core.Run_make_bit_type_4(
+                tuple3[1],
+                tuple3[3],
+                tuple3[4],
+                "construction"
+            );
             if (!(temp4 is object[] { Length: 2 } tuple5))
             {
                 throw Failure("badmatch", temp4);
@@ -665,17 +703,23 @@ internal static partial class Pass_v3_core
             object temp6 = new object[] { "sl", arg1, tuple3[1] };
             object temp7 = new object[] { "bin_element", temp6, tuple3[2], tuple5[0], tuple5[1] };
             object temp8 = Binary("\u002B", arg1, 1L);
+
             return TransferCons(temp7, () => Pass_v3_core.Step_Run_bin_elements_2(cons2.Tail, temp8));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("v3_core", "bin_elements", new object[] { arg0, arg1 });
     }
 
     // v3_core:make_bit_type/4
-    internal static object Run_make_bit_type_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_make_bit_type_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is "default")
         {
@@ -684,18 +728,21 @@ internal static partial class Pass_v3_core
             {
                 object temp5 = Pass_v3_core.Run_make_all_size_1(arg0);
                 object temp6 = Pass_erl_bits.Run_as_list_1(tuple4[2]);
+
                 return new object[] { temp5, temp6 };
             }
             if (temp2 is object[] { Length: 3 } tuple7 && tuple7[0] is "ok" && tuple7[1] is "undefined")
             {
                 object temp8 = new object[] { "atom", arg0, "undefined" };
                 object temp9 = Pass_erl_bits.Run_as_list_1(tuple7[2]);
+
                 return new object[] { temp8, temp9 };
             }
             if (temp2 is object[] { Length: 3 } tuple10 && tuple10[0] is "ok")
             {
                 object temp11 = new object[] { "integer", arg0, tuple10[1] };
                 object temp12 = Pass_erl_bits.Run_as_list_1(tuple10[2]);
+
                 return new object[] { temp11, temp12 };
             }
             throw Failure("case_clause", temp2);
@@ -725,123 +772,131 @@ internal static partial class Pass_v3_core
                 if (temp19 is "construction")
                 {
                     object temp21 = new object[] { "atom", tuple13[1], "bad_size" };
+
                     return new object[] { temp21, temp16 };
                 }
                 throw Failure("case_clause", temp19);
             }
             throw Failure("case_clause", temp17);
         }
-            object temp22 = Pass_erl_bits.Run_set_bit_type_2(arg1, arg2);
-            if (!(temp22 is object[] { Length: 3 } tuple23 && tuple23[0] is "ok"))
-            {
-                throw Failure("badmatch", temp22);
-            }
-            _ = temp22;
-            object temp24 = tuple23[1];
-            object result25;
-            if (temp24 is object[] { Length: 3 } tuple26 && tuple26[0] is "char")
-            {
-                result25 = new object[] { "integer", tuple26[1], tuple26[2] };
-            }
-            else
-            {
-                result25 = tuple23[1];
-            }
-            object temp27 = result25;
-            _ = temp27;
-            object temp28 = Pass_erl_bits.Run_as_list_1(tuple23[2]);
-            return new object[] { temp27, temp28 };
+        object temp22 = Pass_erl_bits.Run_set_bit_type_2(arg1, arg2);
+        if (!(temp22 is object[] { Length: 3 } tuple23 && tuple23[0] is "ok"))
+        {
+            throw Failure("badmatch", temp22);
+        }
+        _ = temp22;
+        object temp24 = tuple23[1];
+        object result25;
+        if (temp24 is object[] { Length: 3 } tuple26 && tuple26[0] is "char")
+        {
+            result25 = new object[] { "integer", tuple26[1], tuple26[2] };
+        }
+        else
+        {
+            result25 = tuple23[1];
+        }
+        object temp27 = result25;
+        _ = temp27;
+        object temp28 = Pass_erl_bits.Run_as_list_1(tuple23[2]);
+
+        return new object[] { temp27, temp28 };
     }
 
     // v3_core:make_all_size/1
     internal static object Run_make_all_size_1(object arg0)
     {
-            object temp2 = Pass_erl_anno.Run_set_generated_2("true", arg0);
-            _ = temp2;
-            return new object[] { "atom", temp2, "all" };
+        object temp2 = Pass_erl_anno.Run_set_generated_2("true", arg0);
+        _ = temp2;
+
+        return new object[] { "atom", temp2, "all" };
     }
 
     // v3_core:constant_bin/1
     internal static object Run_constant_bin_1(object arg0)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Pass_v3_core.Run_constant_bin_1_1(arg0);
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "error")
             {
-                tried2 = Pass_v3_core.Run_constant_bin_1_1(arg0);
+                return "error";
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "throw" && tuple6[1] is "error")
-                {
-                    return "error";
-                }
-                throw;
-            }
-            return tried2;
+            throw;
+        }
+
+        return tried2;
     }
 
     // v3_core:constant_bin_1/1
     internal static object Run_constant_bin_1_1(object arg0)
     {
-            _ = Pass_v3_core.Run_verify_suitable_fields_1(arg0);
-            object temp2 = Pass_erl_eval.Run_new_bindings_0();
-            _ = temp2;
-            object temp12 = new Closure(2, args3 =>
+        _ = Pass_v3_core.Run_verify_suitable_fields_1(arg0);
+        object temp2 = Pass_erl_eval.Run_new_bindings_0();
+        _ = temp2;
+        object temp12 = new Closure(
+            2,
+            args3 =>
+        {
+            object result5;
+            object merged_B_11;
+            if (args3[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "string")
             {
-                object result5;
-                object merged_B_11;
-                if (args3[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "string")
-                {
-                    result5 = new object[] { "value", tuple6[2], args3[1] };
-                    merged_B_11 = args3[1];
-                }
-                else if (args3[0] is object[] { Length: 3 } tuple7 && tuple7[0] is "integer")
-                {
-                    result5 = new object[] { "value", tuple7[2], args3[1] };
-                    merged_B_11 = args3[1];
-                }
-                else if (args3[0] is object[] { Length: 3 } tuple8 && tuple8[0] is "char")
-                {
-                    result5 = new object[] { "value", tuple8[2], args3[1] };
-                    merged_B_11 = args3[1];
-                }
-                else if (args3[0] is object[] { Length: 3 } tuple9 && tuple9[0] is "float")
-                {
-                    result5 = new object[] { "value", tuple9[2], args3[1] };
-                    merged_B_11 = args3[1];
-                }
-                else if (args3[0] is object[] { Length: 3 } tuple10 && tuple10[0] is "atom" && tuple10[2] is "undefined")
-                {
-                    result5 = new object[] { "value", "undefined", args3[1] };
-                    merged_B_11 = args3[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result5;
-            });
-            _ = temp12;
-            object tried13;
-            try
-            {
-                tried13 = Pass_eval_bits.Run_expr_grp_3(arg0, temp2, temp12);
+                result5 = new object[] { "value", tuple6[2], args3[1] };
+                merged_B_11 = args3[1];
             }
-            catch (Fault exc14)
+            else if (args3[0] is object[] { Length: 3 } tuple7 && tuple7[0] is "integer")
             {
-                object temp15 = exc14.Triple;
-                if (temp15 is object[] { Length: 3 } tuple17 && tuple17[0] is "error")
-                {
-                    return "error";
-                }
-                throw;
+                result5 = new object[] { "value", tuple7[2], args3[1] };
+                merged_B_11 = args3[1];
             }
-            if (tried13 is object[] { Length: 3 } tuple19 && tuple19[0] is "value" && Same(tuple19[2], temp2))
+            else if (args3[0] is object[] { Length: 3 } tuple8 && tuple8[0] is "char")
             {
-                return tuple19[1];
+                result5 = new object[] { "value", tuple8[2], args3[1] };
+                merged_B_11 = args3[1];
             }
-            throw Failure("try_clause", tried13);
+            else if (args3[0] is object[] { Length: 3 } tuple9 && tuple9[0] is "float")
+            {
+                result5 = new object[] { "value", tuple9[2], args3[1] };
+                merged_B_11 = args3[1];
+            }
+            else if (args3[0] is object[] { Length: 3 } tuple10 && tuple10[0] is "atom" && tuple10[2] is "undefined")
+            {
+                result5 = new object[] { "value", "undefined", args3[1] };
+                merged_B_11 = args3[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result5;
+        }
+        );
+        _ = temp12;
+        object tried13;
+        try
+        {
+            tried13 = Pass_eval_bits.Run_expr_grp_3(arg0, temp2, temp12);
+        }
+        catch (Fault exc14)
+        {
+            object temp15 = exc14.Triple;
+            if (temp15 is object[] { Length: 3 } tuple17 && tuple17[0] is "error")
+            {
+                return "error";
+            }
+            throw;
+        }
+        if (tried13 is object[] { Length: 3 } tuple19 && tuple19[0] is "value" && Same(tuple19[2], temp2))
+        {
+            return tuple19[1];
+        }
+        throw Failure("try_clause", tried13);
     }
 
     // v3_core:verify_suitable_fields/1
@@ -850,92 +905,94 @@ internal static partial class Pass_v3_core
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "bin_element")
-        {
-            object temp4 = Builtin("lists", "member", new object[] { "big", tuple3[4] });
-            object temp5 = (Truth(temp4) ? "true" : Evaluate(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "bin_element")
             {
-                return Builtin("lists", "member", new object[] { "little", tuple3[4] });
-            }));
-            object result6;
-            if (temp5 is "true")
-            {
-                result6 = "ok";
-            }
-            else if (temp5 is "false")
-            {
-                result6 = Builtin("erlang", "throw", new object[] { "error" });
-            }
-            else
-            {
-                throw Failure("case_clause", temp5);
-            }
-            _ = result6;
-            object temp7 = Builtin("lists", "keyfind", new object[] { "unit", 1L, tuple3[4] });
-            if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "unit"))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = new object[] { tuple3[3], tuple3[2] };
-            object result10;
-            if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is object[] { Length: 3 } tuple12 && tuple12[0] is "atom" && tuple12[2] is "undefined" && tuple11[1] is object[] { Length: 3 } tuple13 && tuple13[0] is "string")
-            {
-                result10 = "ok";
-            }
-            else if (temp9 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 3 } tuple15 && tuple15[0] is "atom" && tuple15[2] is "undefined" && tuple14[1] is object[] { Length: 3 } tuple16 && tuple16[0] is "char")
-            {
-                result10 = "ok";
-            }
-            else if (temp9 is object[] { Length: 2 } tuple17 && tuple17[0] is object[] { Length: 3 } tuple18 && tuple18[0] is "atom" && tuple18[2] is "undefined" && tuple17[1] is object[] { Length: 3 } tuple19 && tuple19[0] is "integer")
-            {
-                result10 = "ok";
-            }
-            else if (temp9 is object[] { Length: 2 } tuple20 && tuple20[0] is object[] { Length: 3 } tuple21 && tuple21[0] is "integer" && Guard(() =>
-            {
-                object temp22 = Binary("*", tuple21[2], tuple8[1]);
-                return Binary("=\u003C", temp22, 256L);
-            }))
-            {
-                result10 = "ok";
-            }
-            else if (temp9 is object[] { Length: 2 } tuple23 && tuple23[0] is object[] { Length: 3 } tuple24 && tuple24[0] is "integer" && tuple23[1] is object[] { Length: 3 } tuple25 && tuple25[0] is "integer")
-            {
-                object temp26 = Binary("*", tuple24[2], tuple8[1]);
-                _ = temp26;
-                object temp27 = Pass_v3_core.Run_count_bits_1(tuple25[2]);
-                object result28;
-                if (Guard(() =>
+                object temp4 = Builtin("lists", "member", new object[] { "big", tuple3[4] });
+                object temp5 = (Truth(temp4) ? "true" : Evaluate(() =>
                 {
-                    object temp29 = Binary("*", 2L, temp27);
-                    return Binary("\u003E=", temp29, temp26);
-                }))
+                    return Builtin("lists", "member", new object[] { "little", tuple3[4] });
+                }));
+                object result6;
+                if (temp5 is "true")
                 {
-                    result28 = "ok";
+                    result6 = "ok";
+                }
+                else if (temp5 is "false")
+                {
+                    result6 = Builtin("erlang", "throw", new object[] { "error" });
                 }
                 else
                 {
-                    result28 = Builtin("erlang", "throw", new object[] { "error" });
+                    throw Failure("case_clause", temp5);
                 }
-                result10 = result28;
+                _ = result6;
+                object temp7 = Builtin("lists", "keyfind", new object[] { "unit", 1L, tuple3[4] });
+                if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "unit"))
+                {
+                    throw Failure("badmatch", temp7);
+                }
+                _ = temp7;
+                object temp9 = new object[] { tuple3[3], tuple3[2] };
+                object result10;
+                if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is object[] { Length: 3 } tuple12 && tuple12[0] is "atom" && tuple12[2] is "undefined" && tuple11[1] is object[] { Length: 3 } tuple13 && tuple13[0] is "string")
+                {
+                    result10 = "ok";
+                }
+                else if (temp9 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 3 } tuple15 && tuple15[0] is "atom" && tuple15[2] is "undefined" && tuple14[1] is object[] { Length: 3 } tuple16 && tuple16[0] is "char")
+                {
+                    result10 = "ok";
+                }
+                else if (temp9 is object[] { Length: 2 } tuple17 && tuple17[0] is object[] { Length: 3 } tuple18 && tuple18[0] is "atom" && tuple18[2] is "undefined" && tuple17[1] is object[] { Length: 3 } tuple19 && tuple19[0] is "integer")
+                {
+                    result10 = "ok";
+                }
+                else if (temp9 is object[] { Length: 2 } tuple20 && tuple20[0] is object[] { Length: 3 } tuple21 && tuple21[0] is "integer" && Guard(() =>
+                {
+                    object temp22 = Binary("*", tuple21[2], tuple8[1]);
+
+                    return Binary("=\u003C", temp22, 256L);
+                }))
+                {
+                    result10 = "ok";
+                }
+                else if (temp9 is object[] { Length: 2 } tuple23 && tuple23[0] is object[] { Length: 3 } tuple24 && tuple24[0] is "integer" && tuple23[1] is object[] { Length: 3 } tuple25 && tuple25[0] is "integer")
+                {
+                    object temp26 = Binary("*", tuple24[2], tuple8[1]);
+                    _ = temp26;
+                    object temp27 = Pass_v3_core.Run_count_bits_1(tuple25[2]);
+                    object result28;
+                    if (Guard(() =>
+                    {
+                        object temp29 = Binary("*", 2L, temp27);
+
+                        return Binary("\u003E=", temp29, temp26);
+                    }))
+                    {
+                        result28 = "ok";
+                    }
+                    else
+                    {
+                        result28 = Builtin("erlang", "throw", new object[] { "error" });
+                    }
+                    result10 = result28;
+                }
+                else if (temp9 is object[] { Length: 2 } tuple30)
+                {
+                    result10 = Builtin("erlang", "throw", new object[] { "error" });
+                }
+                else
+                {
+                    throw Failure("case_clause", temp9);
+                }
+                _ = result10;
+                next0 = cons2.Tail;
+                continue;
             }
-            else if (temp9 is object[] { Length: 2 } tuple30)
+            if (ReferenceEquals(arg0, Empty))
             {
-                result10 = Builtin("erlang", "throw", new object[] { "error" });
+                return "ok";
             }
-            else
-            {
-                throw Failure("case_clause", temp9);
-            }
-            _ = result10;
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "ok";
-        }
-        throw NoClause("v3_core", "verify_suitable_fields", new object[] { arg0 });
+            throw NoClause("v3_core", "verify_suitable_fields", new object[] { arg0 });
         }
     }
 
@@ -948,6 +1005,7 @@ internal static partial class Pass_v3_core
         }))
         {
             object temp2 = Builtin("erlang", "abs", new object[] { arg0 });
+
             return Pass_v3_core.Run_count_bits_1_2(temp2, 64L);
         }
         throw NoClause("v3_core", "count_bits", new object[] { arg0 });
@@ -960,10 +1018,10 @@ internal static partial class Pass_v3_core
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (Same(arg0, 0L))
-        {
-            return arg1;
-        }
+            if (Same(arg0, 0L))
+            {
+                return arg1;
+            }
             object temp2 = Binary("bsr", arg0, 64L);
             object temp3 = Binary("\u002B", arg1, 64L);
             next0 = temp2;
@@ -973,12 +1031,30 @@ internal static partial class Pass_v3_core
     }
 
     // v3_core:bin_expand_string/5
-    internal static object Run_bin_expand_string_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_bin_expand_string_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_bin_expand_string_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_bin_expand_string_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_bin_expand_string_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Step_Run_bin_expand_string_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -987,111 +1063,126 @@ internal static partial class Pass_v3_core
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Guard(() =>
-        {
-            return Binary("\u003E=", arg3, 1024L);
-        }))
-        {
-            object temp2 = Pass_v3_core.Run_make_combined_3(arg1, arg2, arg3);
-            _ = temp2;
-            object temp3 = temp2;
-            return TransferCons(temp3, () => Pass_v3_core.Step_Run_bin_expand_string_5(arg0, arg1, 0L, 0L, arg4));
-        }
-        if (arg0 is Link cons4)
-        {
-            object temp5 = Binary("bsl", arg2, 8L);
-            object temp6 = Binary("bor", temp5, cons4.Head);
-            object temp7 = Binary("\u002B", arg3, 8L);
-            next0 = cons4.Tail;
-            next1 = arg1;
-            next2 = temp6;
-            next3 = temp7;
-            next4 = arg4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp8 = Pass_v3_core.Run_make_combined_3(arg1, arg2, arg3);
-            return new Link(temp8, arg4);
-        }
-        throw NoClause("v3_core", "bin_expand_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            if (Guard(() =>
+            {
+                return Binary("\u003E=", arg3, 1024L);
+            }))
+            {
+                object temp2 = Pass_v3_core.Run_make_combined_3(arg1, arg2, arg3);
+                _ = temp2;
+                object temp3 = temp2;
+
+                return TransferCons(temp3, () => Pass_v3_core.Step_Run_bin_expand_string_5(
+                    arg0,
+                    arg1,
+                    0L,
+                    0L,
+                    arg4
+                ));
+            }
+            if (arg0 is Link cons4)
+            {
+                object temp5 = Binary("bsl", arg2, 8L);
+                object temp6 = Binary("bor", temp5, cons4.Head);
+                object temp7 = Binary("\u002B", arg3, 8L);
+                next0 = cons4.Tail;
+                next1 = arg1;
+                next2 = temp6;
+                next3 = temp7;
+                next4 = arg4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp8 = Pass_v3_core.Run_make_combined_3(arg1, arg2, arg3);
+
+                return new Link(temp8, arg4);
+            }
+            throw NoClause("v3_core", "bin_expand_string", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // v3_core:make_combined/3
     internal static object Run_make_combined_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = arg0;
-            object result3;
-            if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "sl")
-            {
-                result3 = tuple4[2];
-            }
-            else
-            {
-                result3 = arg0;
-            }
-            object temp5 = result3;
-            _ = temp5;
-            object temp6 = new object[] { "integer", temp5, arg1 };
-            object temp7 = new object[] { "integer", temp5, arg2 };
-            object temp8 = new object[] { "unit", 1L };
-            object temp9 = ListOn(Empty, new object[] { "integer", temp8, "unsigned", "big" });
-            return new object[] { "bin_element", arg0, temp6, temp7, temp9 };
+        object temp2 = arg0;
+        object result3;
+        if (temp2 is object[] { Length: 3 } tuple4 && tuple4[0] is "sl")
+        {
+            result3 = tuple4[2];
+        }
+        else
+        {
+            result3 = arg0;
+        }
+        object temp5 = result3;
+        _ = temp5;
+        object temp6 = new object[] { "integer", temp5, arg1 };
+        object temp7 = new object[] { "integer", temp5, arg2 };
+        object temp8 = new object[] { "unit", 1L };
+        object temp9 = ListOn(Empty, new object[] { "integer", temp8, "unsigned", "big" });
+
+        return new object[] { "bin_element", arg0, temp6, temp7, temp9 };
     }
 
     // v3_core:fun_tq/4
-    internal static object Run_fun_tq_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_fun_tq_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_v3_core.Run_handle_debug_line_2(arg0, arg2);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Builtin("erlang", "hd", new object[] { tuple3[0] });
-            object temp5 = Pass_v3_core.Run_clause_arity_1(temp4);
-            _ = temp5;
-            object temp6 = Pass_v3_core.Run_clauses_2(tuple3[0], arg2);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_v3_core.Run_new_vars_2(temp5, tuple7[1]);
-            if (!(temp8 is object[] { Length: 2 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = Pass_v3_core.Run_new_vars_2(temp5, tuple9[1]);
-            if (!(temp10 is object[] { Length: 2 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            object temp12 = Pass_v3_core.Run_full_anno_2(arg1, tuple11[1]);
-            object temp13 = Binary("\u002B\u002B", tuple3[1], temp12);
-            _ = temp13;
-            object temp14 = Pass_v3_core.Run_new_fun_name_1(tuple11[1]);
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            object temp16 = Pass_v3_core.Run_function_clause_2(tuple11[0], temp13);
-            _ = temp16;
-            object temp17 = new object[] { 0L, 0L, tuple15[0] };
-            _ = temp17;
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = ListOn(Empty, new object[] {  });
-            object temp20 = new object[] { "a", temp18, temp19, temp13 };
-            object temp21 = new object[] { "id", temp17 };
-            object temp22 = new Link(temp21, Empty);
-            object temp23 = new object[] { "ifun", temp20, temp22, tuple9[0], tuple7[0], temp16, arg3 };
-            _ = temp23;
-            object temp24 = ListOn(Empty, new object[] {  });
-            return new object[] { temp23, temp24, tuple15[1] };
+        object temp2 = Pass_v3_core.Run_handle_debug_line_2(arg0, arg2);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Builtin("erlang", "hd", new object[] { tuple3[0] });
+        object temp5 = Pass_v3_core.Run_clause_arity_1(temp4);
+        _ = temp5;
+        object temp6 = Pass_v3_core.Run_clauses_2(tuple3[0], arg2);
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_v3_core.Run_new_vars_2(temp5, tuple7[1]);
+        if (!(temp8 is object[] { Length: 2 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = Pass_v3_core.Run_new_vars_2(temp5, tuple9[1]);
+        if (!(temp10 is object[] { Length: 2 } tuple11))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        object temp12 = Pass_v3_core.Run_full_anno_2(arg1, tuple11[1]);
+        object temp13 = Binary("\u002B\u002B", tuple3[1], temp12);
+        _ = temp13;
+        object temp14 = Pass_v3_core.Run_new_fun_name_1(tuple11[1]);
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        object temp16 = Pass_v3_core.Run_function_clause_2(tuple11[0], temp13);
+        _ = temp16;
+        object temp17 = new object[] { 0L, 0L, tuple15[0] };
+        _ = temp17;
+        object temp18 = ListOn(Empty, new object[] { });
+        object temp19 = ListOn(Empty, new object[] { });
+        object temp20 = new object[] { "a", temp18, temp19, temp13 };
+        object temp21 = new object[] { "id", temp17 };
+        object temp22 = new Link(temp21, Empty);
+        object temp23 = new object[] { "ifun", temp20, temp22, tuple9[0], tuple7[0], temp16, arg3 };
+        _ = temp23;
+        object temp24 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp23, temp24, tuple15[1] };
     }
 
     // v3_core:wrap_list/1
@@ -1104,24 +1195,64 @@ internal static partial class Pass_v3_core
         {
             return arg0;
         }
-            return new Link(arg0, Empty);
+
+        return new Link(arg0, Empty);
     }
 
     // v3_core:lc_tq/5
-    internal static object Run_lc_tq_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_lc_tq_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg2 is Link cons2 && cons2.Head is object[] { Length: 10 } tuple3 && tuple3[0] is "igen")
         {
-            return Pass_v3_core.Run_lc_tq1_5(arg0, arg1, arg2, arg3, arg4);
+            return Pass_v3_core.Run_lc_tq1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
         }
         if (arg2 is Link cons4 && cons4.Head is object[] { Length: 13 } tuple5 && tuple5[0] is "izip")
         {
-            return Pass_v3_core.Run_zip_tq_6(arg0, arg1, cons4.Head, arg3, arg4, cons4.Tail);
+            return Pass_v3_core.Run_zip_tq_6(
+                arg0,
+                arg1,
+                cons4.Head,
+                arg3,
+                arg4,
+                cons4.Tail
+            );
         }
         if (arg2 is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "ifilter")
         {
-            object temp9 = new Closure(5, args8 => Pass_v3_core.Run_lc_tq_5(args8[0], args8[1], args8[2], args8[3], args8[4]), "v3_core", "lc_tq");
-            return Pass_v3_core.Run_filter_tq_7(arg0, arg1, cons6.Head, arg3, arg4, cons6.Tail, temp9);
+            object temp9 = new Closure(
+                5,
+                args8 => Pass_v3_core.Run_lc_tq_5(
+                    args8[0],
+                    args8[1],
+                    args8[2],
+                    args8[3],
+                    args8[4]
+                ),
+                "v3_core",
+                "lc_tq"
+            );
+
+            return Pass_v3_core.Run_filter_tq_7(
+                arg0,
+                arg1,
+                cons6.Head,
+                arg3,
+                arg4,
+                cons6.Tail,
+                temp9
+            );
         }
         if (ReferenceEquals(arg2, Empty))
         {
@@ -1143,6 +1274,7 @@ internal static partial class Pass_v3_core
             object temp16 = Pass_v3_core.Run_ann_c_cons_all_3(temp15, tuple11[0], tuple13[0]);
             _ = temp16;
             object temp17 = Binary("\u002B\u002B", tuple11[1], tuple13[1]);
+
             return new object[] { temp16, temp17, tuple11[2], tuple13[2] };
         }
         throw NoClause("v3_core", "lc_tq", new object[] { arg0, arg1, arg2, arg3, arg4 });
@@ -1153,9 +1285,17 @@ internal static partial class Pass_v3_core
     {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "mc")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = ListOn(Empty, new object[] {  });
-            return Pass_v3_core.Run_mc_pairs_6(tuple2[1], tuple2[2], temp3, temp4, "first", arg1);
+            object temp3 = ListOn(Empty, new object[] { });
+            object temp4 = ListOn(Empty, new object[] { });
+
+            return Pass_v3_core.Run_mc_pairs_6(
+                tuple2[1],
+                tuple2[2],
+                temp3,
+                temp4,
+                "first",
+                arg1
+            );
         }
         if (arg0 is object[] { Length: 2 } tuple5 && tuple5[0] is "lc")
         {
@@ -1165,13 +1305,21 @@ internal static partial class Pass_v3_core
                 throw Failure("badmatch", temp6);
             }
             _ = temp6;
+
             return new object[] { tuple7[0], tuple7[1], "none", tuple7[2] };
         }
         throw NoClause("v3_core", "lc_tq2", new object[] { arg0, arg1 });
     }
 
     // v3_core:mc_pairs/6
-    internal static object Run_mc_pairs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Run_mc_pairs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1181,102 +1329,117 @@ internal static partial class Pass_v3_core
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "map_field_assoc")
-        {
-            object temp4 = Pass_v3_core.Run_expr_2(tuple3[3], arg5);
-            if (!(temp4 is object[] { Length: 3 } tuple5))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "map_field_assoc")
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = Pass_v3_core.Run_safe_2(tuple3[2], tuple5[2]);
-            if (!(temp6 is object[] { Length: 3 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_v3_core.Run_is_safe_1(tuple5[0]);
-            object temp13 = (Truth(temp8) ? Evaluate(() =>
-            {
-                object temp9 = ListOn(Empty, new object[] {  });
-                object temp10 = Binary("=:=", tuple5[1], temp9);
-                return (Truth(temp10) ? Evaluate(() =>
+                object temp4 = Pass_v3_core.Run_expr_2(tuple3[3], arg5);
+                if (!(temp4 is object[] { Length: 3 } tuple5))
                 {
-                    object temp11 = Unary("not", Pass_v3_core.Run_uses_bound_vars_2(tuple5[0], arg1));
-                    return (Truth(temp11) ? Evaluate(() =>
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = Pass_v3_core.Run_safe_2(tuple3[2], tuple5[2]);
+                if (!(temp6 is object[] { Length: 3 } tuple7))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+                object temp8 = Pass_v3_core.Run_is_safe_1(tuple5[0]);
+                object temp13 = (Truth(temp8) ? Evaluate(() =>
+                {
+                    object temp9 = ListOn(Empty, new object[] { });
+                    object temp10 = Binary("=:=", tuple5[1], temp9);
+
+                    return (Truth(temp10) ? Evaluate(() =>
                     {
-                        object temp12 = Binary("=:=", arg4, "first");
-                        return (Truth(temp12) ? "true" : Evaluate(() =>
+                        object temp11 = Unary("not", Pass_v3_core.Run_uses_bound_vars_2(tuple5[0], arg1));
+
+                        return (Truth(temp11) ? Evaluate(() =>
                         {
-                            return Pass_v3_core.Run_is_safe_same_2(tuple5[0], arg4);
-                        }));
+                            object temp12 = Binary("=:=", arg4, "first");
+
+                            return (Truth(temp12) ? "true" : Evaluate(() =>
+                            {
+                                return Pass_v3_core.Run_is_safe_same_2(tuple5[0], arg4);
+                            }));
+                        }) : "false");
                     }) : "false");
                 }) : "false");
-            }) : "false");
-            if (temp13 is "true")
-            {
-                object temp15 = new Link(tuple7[0], arg2);
-                object temp16 = Binary("\u002B\u002B", tuple7[1], arg3);
-                next0 = cons2.Tail;
-                next1 = arg1;
-                next2 = temp15;
-                next3 = temp16;
-                next4 = tuple5[0];
-                next5 = tuple7[2];
-                continue;
-            }
-            if (temp13 is "false")
-            {
-                object temp17 = Pass_v3_core.Run_force_safe_2(tuple5[0], tuple7[2]);
-                if (!(temp17 is object[] { Length: 3 } tuple18))
+                if (temp13 is "true")
                 {
-                    throw Failure("badmatch", temp17);
+                    object temp15 = new Link(tuple7[0], arg2);
+                    object temp16 = Binary("\u002B\u002B", tuple7[1], arg3);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = temp15;
+                    next3 = temp16;
+                    next4 = tuple5[0];
+                    next5 = tuple7[2];
+                    continue;
                 }
-                _ = temp17;
-                object temp19 = Pass_v3_core.Run_lineno_anno_2(tuple3[1], tuple18[2]);
-                _ = temp19;
-                object temp20 = ListOn(Empty, new object[] { tuple7[0], tuple18[0] });
-                object temp21 = Pass_cerl.Run_ann_c_tuple_2(temp19, temp20);
-                _ = temp21;
-                object temp22 = arg4;
-                object result23;
-                if (temp22 is "first")
+                if (temp13 is "false")
                 {
-                    result23 = new Link(temp21, Empty);
-                }
-                else
-                {
-                    var items24 = new List<object>();
-                    object temp25 = arg2;
-                    foreach (object item26 in Each(temp25))
+                    object temp17 = Pass_v3_core.Run_force_safe_2(tuple5[0], tuple7[2]);
+                    if (!(temp17 is object[] { Length: 3 } tuple18))
                     {
-                        object temp27 = ListOn(Empty, new object[] { item26, arg4 });
-                        items24.Add(Pass_cerl.Run_ann_c_tuple_2(temp19, temp27));
+                        throw Failure("badmatch", temp17);
                     }
-                    object temp28 = From(items24);
-                    result23 = new Link(temp21, temp28);
+                    _ = temp17;
+                    object temp19 = Pass_v3_core.Run_lineno_anno_2(tuple3[1], tuple18[2]);
+                    _ = temp19;
+                    object temp20 = ListOn(Empty, new object[] { tuple7[0], tuple18[0] });
+                    object temp21 = Pass_cerl.Run_ann_c_tuple_2(temp19, temp20);
+                    _ = temp21;
+                    object temp22 = arg4;
+                    object result23;
+                    if (temp22 is "first")
+                    {
+                        result23 = new Link(temp21, Empty);
+                    }
+                    else
+                    {
+                        var items24 = new List<object>();
+                        object temp25 = arg2;
+                        foreach (object item26 in Each(temp25))
+                        {
+                            object temp27 = ListOn(Empty, new object[] { item26, arg4 });
+                            items24.Add(Pass_cerl.Run_ann_c_tuple_2(temp19, temp27));
+                        }
+                        object temp28 = From(items24);
+                        result23 = new Link(temp21, temp28);
+                    }
+                    object temp29 = result23;
+                    _ = temp29;
+                    object temp30 = Binary("\u002B\u002B", tuple7[1], arg3);
+                    object temp31 = Binary("\u002B\u002B", tuple18[1], temp30);
+                    object temp32 = Binary("\u002B\u002B", tuple5[1], temp31);
+
+                    return Pass_v3_core.Run_mc_tuples_4(
+                        cons2.Tail,
+                        temp29,
+                        temp32,
+                        tuple18[2]
+                    );
                 }
-                object temp29 = result23;
-                _ = temp29;
-                object temp30 = Binary("\u002B\u002B", tuple7[1], arg3);
-                object temp31 = Binary("\u002B\u002B", tuple18[1], temp30);
-                object temp32 = Binary("\u002B\u002B", tuple5[1], temp31);
-                return Pass_v3_core.Run_mc_tuples_4(cons2.Tail, temp29, temp32, tuple18[2]);
+                throw Failure("case_clause", temp13);
             }
-            throw Failure("case_clause", temp13);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp33 = Builtin("lists", "reverse", new object[] { arg2 });
-            object temp34 = new object[] { "from_keys", arg4 };
-            return new object[] { temp33, arg3, temp34, arg5 };
-        }
-        throw NoClause("v3_core", "mc_pairs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp33 = Builtin("lists", "reverse", new object[] { arg2 });
+                object temp34 = new object[] { "from_keys", arg4 };
+
+                return new object[] { temp33, arg3, temp34, arg5 };
+            }
+            throw NoClause("v3_core", "mc_pairs", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
     // v3_core:mc_tuples/4
-    internal static object Run_mc_tuples_4(object next0, object next1, object next2, object next3)
+    internal static object Run_mc_tuples_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1284,30 +1447,31 @@ internal static partial class Pass_v3_core
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "map_field_assoc")
-        {
-            object temp4 = ListOn(Empty, new object[] { tuple3[2], tuple3[3] });
-            object temp5 = new object[] { "tuple", tuple3[1], temp4 };
-            object temp6 = Pass_v3_core.Run_safe_2(temp5, arg3);
-            if (!(temp6 is object[] { Length: 3 } tuple7))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "map_field_assoc")
             {
-                throw Failure("badmatch", temp6);
+                object temp4 = ListOn(Empty, new object[] { tuple3[2], tuple3[3] });
+                object temp5 = new object[] { "tuple", tuple3[1], temp4 };
+                object temp6 = Pass_v3_core.Run_safe_2(temp5, arg3);
+                if (!(temp6 is object[] { Length: 3 } tuple7))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+                object temp8 = new Link(tuple7[0], arg1);
+                object temp9 = Binary("\u002B\u002B", arg2, tuple7[1]);
+                next0 = cons2.Tail;
+                next1 = temp8;
+                next2 = temp9;
+                next3 = tuple7[2];
+                continue;
             }
-            _ = temp6;
-            object temp8 = new Link(tuple7[0], arg1);
-            object temp9 = Binary("\u002B\u002B", arg2, tuple7[1]);
-            next0 = cons2.Tail;
-            next1 = temp8;
-            next2 = temp9;
-            next3 = tuple7[2];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp10 = Builtin("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp10, arg2, "from_list", arg3 };
-        }
-        throw NoClause("v3_core", "mc_tuples", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp10 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp10, arg2, "from_list", arg3 };
+            }
+            throw NoClause("v3_core", "mc_tuples", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
@@ -1318,54 +1482,60 @@ internal static partial class Pass_v3_core
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_cons" && arg1 is object[] { Length: 4 } tuple3 && tuple3[0] is "c_cons")
-        {
-            object temp4 = Pass_v3_core.Run_is_safe_same_2(tuple2[2], tuple3[2]);
-            if (!Truth(temp4))
+            if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "c_cons" && arg1 is object[] { Length: 4 } tuple3 && tuple3[0] is "c_cons")
             {
-                return temp4;
-            }
-            next0 = tuple2[3];
-            next1 = tuple3[3];
-            continue;
-        }
-        if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "c_tuple" && arg1 is object[] { Length: 3 } tuple6 && tuple6[0] is "c_tuple")
-        {
-            object temp7 = Builtin("erlang", "length", new object[] { tuple5[2] });
-            object temp8 = Builtin("erlang", "length", new object[] { tuple6[2] });
-            object temp9 = Binary("=:=", temp7, temp8);
-            if (!Truth(temp9))
-            {
-                return temp9;
-            }
-            object temp16 = new Closure(1, args10 =>
-            {
-                object result12;
-                object merged_E1_14;
-                object merged_E2_15;
-                if (args10[0] is object[] { Length: 2 } tuple13)
+                object temp4 = Pass_v3_core.Run_is_safe_same_2(tuple2[2], tuple3[2]);
+                if (!Truth(temp4))
                 {
-                    result12 = Pass_v3_core.Run_is_safe_same_2(tuple13[0], tuple13[1]);
-                    merged_E1_14 = tuple13[0];
-                    merged_E2_15 = tuple13[1];
+                    return temp4;
                 }
-                else
+                next0 = tuple2[3];
+                next1 = tuple3[3];
+                continue;
+            }
+            if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "c_tuple" && arg1 is object[] { Length: 3 } tuple6 && tuple6[0] is "c_tuple")
+            {
+                object temp7 = Builtin("erlang", "length", new object[] { tuple5[2] });
+                object temp8 = Builtin("erlang", "length", new object[] { tuple6[2] });
+                object temp9 = Binary("=:=", temp7, temp8);
+                if (!Truth(temp9))
                 {
-                    throw Failure("function_clause");
+                    return temp9;
                 }
-                return result12;
-            });
-            object temp17 = Builtin("lists", "zip", new object[] { tuple5[2], tuple6[2] });
-            return Builtin("lists", "all", new object[] { temp16, temp17 });
-        }
-        if (arg0 is object[] { Length: 3 } tuple18 && tuple18[0] is "c_var" && arg1 is object[] { Length: 3 } tuple19 && tuple19[0] is "c_var")
-        {
-            return Binary("=:=", tuple18[2], tuple19[2]);
-        }
-        if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "c_literal" && arg1 is object[] { Length: 3 } tuple21 && tuple21[0] is "c_literal")
-        {
-            return Binary("=:=", tuple20[2], tuple21[2]);
-        }
+                object temp16 = new Closure(
+                    1,
+                    args10 =>
+                {
+                    object result12;
+                    object merged_E1_14;
+                    object merged_E2_15;
+                    if (args10[0] is object[] { Length: 2 } tuple13)
+                    {
+                        result12 = Pass_v3_core.Run_is_safe_same_2(tuple13[0], tuple13[1]);
+                        merged_E1_14 = tuple13[0];
+                        merged_E2_15 = tuple13[1];
+                    }
+                    else
+                    {
+                        throw Failure("function_clause");
+                    }
+
+                    return result12;
+                }
+                );
+                object temp17 = Builtin("lists", "zip", new object[] { tuple5[2], tuple6[2] });
+
+                return Builtin("lists", "all", new object[] { temp16, temp17 });
+            }
+            if (arg0 is object[] { Length: 3 } tuple18 && tuple18[0] is "c_var" && arg1 is object[] { Length: 3 } tuple19 && tuple19[0] is "c_var")
+            {
+                return Binary("=:=", tuple18[2], tuple19[2]);
+            }
+            if (arg0 is object[] { Length: 3 } tuple20 && tuple20[0] is "c_literal" && arg1 is object[] { Length: 3 } tuple21 && tuple21[0] is "c_literal")
+            {
+                return Binary("=:=", tuple20[2], tuple21[2]);
+            }
+
             return "false";
         }
     }
@@ -1376,6 +1546,7 @@ internal static partial class Pass_v3_core
         if (arg1 is Link cons2)
         {
             object temp3 = Pass_v3_core.Run_ann_c_cons_all_3(arg0, cons2.Tail, arg2);
+
             return Pass_cerl.Run_ann_c_cons_3(arg0, cons2.Head, temp3);
         }
         if (ReferenceEquals(arg1, Empty))
@@ -1386,7 +1557,13 @@ internal static partial class Pass_v3_core
     }
 
     // v3_core:lc_tq1/5
-    internal static object Run_lc_tq1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_lc_tq1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg2 is Link cons2 && cons2.Head is object[] { Length: 10 } tuple3 && tuple3[0] is "igen" && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "a" && tuple3[8] is object[] { Length: 2 } tuple5 && tuple3[9] is object[] { Length: 2 } tuple6)
         {
@@ -1414,7 +1591,7 @@ internal static partial class Pass_v3_core
             {
                 object temp16 = new object[] { "c_literal", tuple4[3], "erlang" };
                 object temp17 = new object[] { "c_literal", tuple4[3], "error" };
-                object temp18 = ListOn(Empty, new object[] {  });
+                object temp18 = ListOn(Empty, new object[] { });
                 object temp19 = new object[] { "c_literal", temp18, "badmatch" };
                 object temp20 = ListOn(Empty, new object[] { temp19, temp14 });
                 object temp21 = Pass_cerl.Run_ann_c_tuple_2(tuple4[3], temp20);
@@ -1433,33 +1610,58 @@ internal static partial class Pass_v3_core
             object temp29 = Pass_v3_core.Run_bad_generator_3(temp28, cons26.Head, tuple5[1]);
             _ = temp29;
             object temp30 = ListOn(temp9, new object[] { "nomatch_clause", "compiler_generated" });
-            object temp31 = ListOn(Empty, new object[] {  });
-            object temp32 = ListOn(Empty, new object[] {  });
+            object temp31 = ListOn(Empty, new object[] { });
+            object temp32 = ListOn(Empty, new object[] { });
             object temp33 = new Link(temp23, Empty);
-            object temp34 = Pass_v3_core.Run_make_clause_5(temp30, tuple3[4], temp31, temp32, temp33);
+            object temp34 = Pass_v3_core.Run_make_clause_5(
+                temp30,
+                tuple3[4],
+                temp31,
+                temp32,
+                temp33
+            );
             _ = temp34;
-            object temp35 = ListOn(Empty, new object[] {  });
-            object temp36 = ListOn(Empty, new object[] {  });
+            object temp35 = ListOn(Empty, new object[] { });
+            object temp36 = ListOn(Empty, new object[] { });
             object temp37 = new Link(arg3, Empty);
-            object temp38 = Pass_v3_core.Run_make_clause_5(temp9, tuple3[7], temp35, temp36, temp37);
+            object temp38 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple3[7],
+                temp35,
+                temp36,
+                temp37
+            );
             _ = temp38;
             object temp39 = Pass_v3_core.Run_add_bound_vars_2(arg1, tuple3[2]);
             _ = temp39;
-            object temp40 = Pass_v3_core.Run_lc_tq_5(arg0, temp39, cons2.Tail, temp13, tuple25[1]);
+            object temp40 = Pass_v3_core.Run_lc_tq_5(
+                arg0,
+                temp39,
+                cons2.Tail,
+                temp13,
+                tuple25[1]
+            );
             if (!(temp40 is object[] { Length: 4 } tuple41))
             {
                 throw Failure("badmatch", temp40);
             }
             _ = temp40;
-            object temp42 = ListOn(Empty, new object[] {  });
+            object temp42 = ListOn(Empty, new object[] { });
             object temp43 = new Link(tuple41[0], Empty);
             object temp44 = Binary("\u002B\u002B", tuple41[1], temp43);
-            object temp45 = Pass_v3_core.Run_make_clause_5(temp9, tuple3[2], temp42, tuple3[3], temp44);
+            object temp45 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple3[2],
+                temp42,
+                tuple3[3],
+                temp44
+            );
             _ = temp45;
             object result46;
             if (Guard(() =>
             {
-                object temp47 = ListOn(Empty, new object[] {  });
+                object temp47 = ListOn(Empty, new object[] { });
+
                 return Binary("=:=", tuple3[3], temp47);
             }))
             {
@@ -1478,10 +1680,16 @@ internal static partial class Pass_v3_core
             }))
             {
                 object temp48 = new Link("compiler_generated", temp9);
-                object temp49 = ListOn(Empty, new object[] {  });
-                object temp50 = ListOn(Empty, new object[] {  });
+                object temp49 = ListOn(Empty, new object[] { });
+                object temp50 = ListOn(Empty, new object[] { });
                 object temp51 = new Link(temp13, Empty);
-                result46 = Pass_v3_core.Run_make_clause_5(temp48, tuple3[2], temp49, temp50, temp51);
+                result46 = Pass_v3_core.Run_make_clause_5(
+                    temp48,
+                    tuple3[2],
+                    temp49,
+                    temp50,
+                    temp51
+                );
             }
             else
             {
@@ -1489,10 +1697,16 @@ internal static partial class Pass_v3_core
             }
             object temp52 = result46;
             _ = temp52;
-            object temp53 = ListOn(Empty, new object[] {  });
-            object temp54 = ListOn(Empty, new object[] {  });
+            object temp53 = ListOn(Empty, new object[] { });
+            object temp54 = ListOn(Empty, new object[] { });
             object temp55 = ListOn(Empty, new object[] { tuple6[1], temp13 });
-            object temp56 = Pass_v3_core.Run_make_clause_5(temp9, tuple6[0], temp53, temp54, temp55);
+            object temp56 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple6[0],
+                temp53,
+                temp54,
+                temp55
+            );
             _ = temp56;
             object temp57 = tuple3[7];
             object result58;
@@ -1518,7 +1732,7 @@ internal static partial class Pass_v3_core
             }
             object temp65 = From(items62);
             _ = temp65;
-            object temp66 = ListOn(Empty, new object[] {  });
+            object temp66 = ListOn(Empty, new object[] { });
             object temp67 = new Link(cons27.Head, Empty);
             object temp68 = new object[] { "ifun", tuple3[1], temp66, temp67, temp65, temp29, "unnamed" };
             _ = temp68;
@@ -1535,14 +1749,22 @@ internal static partial class Pass_v3_core
             object temp78 = new Link(temp77, Empty);
             object temp79 = Binary("\u002B\u002B", tuple5[0], temp78);
             object temp80 = new object[] { "iletrec", temp72, temp75, temp79 };
-            object temp81 = ListOn(Empty, new object[] {  });
+            object temp81 = ListOn(Empty, new object[] { });
+
             return new object[] { temp80, temp81, tuple41[2], tuple41[3] };
         }
         throw NoClause("v3_core", "lc_tq1", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // v3_core:zip_tq/6
-    internal static object Run_zip_tq_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_zip_tq_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg2 is object[] { Length: 13 } tuple2 && tuple2[0] is "izip" && tuple2[1] is object[] { Length: 4 } tuple3 && tuple3[0] is "a")
         {
@@ -1573,19 +1795,29 @@ internal static partial class Pass_v3_core
             _ = temp13;
             object temp14 = new object[] { "iapply", tuple2[1], temp13, tuple2[7] };
             _ = temp14;
-            object temp20 = new Closure(2, args15 =>
+            object temp20 = new Closure(
+                2,
+                args15 =>
             {
                 object result17;
                 object merged_Pat_18;
                 object merged_C_19;
-                    result17 = Pass_v3_core.Run_add_bound_vars_2(args15[1], args15[0]);
+                result17 = Pass_v3_core.Run_add_bound_vars_2(args15[1], args15[0]);
                 merged_Pat_18 = args15[0];
                 merged_C_19 = args15[1];
+
                 return result17;
-            });
+            }
+            );
             object temp21 = Builtin("lists", "foldl", new object[] { temp20, arg1, tuple2[2] });
             _ = temp21;
-            object temp22 = Pass_v3_core.Run_lc_tq_5(arg0, temp21, arg5, temp14, tuple11[1]);
+            object temp22 = Pass_v3_core.Run_lc_tq_5(
+                arg0,
+                temp21,
+                arg5,
+                temp14,
+                tuple11[1]
+            );
             if (!(temp22 is object[] { Length: 4 } tuple23))
             {
                 throw Failure("badmatch", temp22);
@@ -1593,7 +1825,12 @@ internal static partial class Pass_v3_core
             _ = temp22;
             object temp24 = new Link(tuple23[0], Empty);
             object temp25 = Binary("\u002B\u002B", tuple23[1], temp24);
-            object temp26 = Pass_v3_core.Run_make_clause_4(temp6, tuple2[2], tuple2[3], temp25);
+            object temp26 = Pass_v3_core.Run_make_clause_4(
+                temp6,
+                tuple2[2],
+                tuple2[3],
+                temp25
+            );
             _ = temp26;
             object temp27 = tuple2[5];
             object result28;
@@ -1604,19 +1841,34 @@ internal static partial class Pass_v3_core
             else
             {
                 object temp29 = ListOn(temp6, new object[] { "skip_clause", "compiler_generated" });
-                object temp30 = ListOn(Empty, new object[] {  });
+                object temp30 = ListOn(Empty, new object[] { });
                 object temp31 = new Link(temp14, Empty);
-                result28 = Pass_v3_core.Run_make_clause_4(temp29, tuple2[6], temp30, temp31);
+                result28 = Pass_v3_core.Run_make_clause_4(
+                    temp29,
+                    tuple2[6],
+                    temp30,
+                    temp31
+                );
             }
             object temp32 = result28;
             _ = temp32;
-            object temp33 = ListOn(Empty, new object[] {  });
+            object temp33 = ListOn(Empty, new object[] { });
             object temp34 = new Link(arg3, Empty);
-            object temp35 = Pass_v3_core.Run_make_clause_4(temp6, tuple2[8], temp33, temp34);
+            object temp35 = Pass_v3_core.Run_make_clause_4(
+                temp6,
+                tuple2[8],
+                temp33,
+                temp34
+            );
             _ = temp35;
-            object temp36 = ListOn(Empty, new object[] {  });
+            object temp36 = ListOn(Empty, new object[] { });
             object temp37 = new object[] { tuple2[7], temp6, temp36, temp14 };
-            object temp38 = Pass_v3_core.Run_make_refill_4(tuple2[11], 0L, tuple2[12], temp37);
+            object temp38 = Pass_v3_core.Run_make_refill_4(
+                tuple2[11],
+                0L,
+                tuple2[12],
+                temp37
+            );
             _ = temp38;
             object temp39 = ListOn(temp38, new object[] { temp26, temp32, temp35 });
             _ = temp39;
@@ -1632,9 +1884,14 @@ internal static partial class Pass_v3_core
             object temp43 = From(items40);
             _ = temp43;
             object temp44 = Builtin("erlang", "hd", new object[] { tuple2[10] });
-            object temp45 = Pass_v3_core.Run_bad_generators_4(tuple11[0], temp44, "lc", "bad_generators");
+            object temp45 = Pass_v3_core.Run_bad_generators_4(
+                tuple11[0],
+                temp44,
+                "lc",
+                "bad_generators"
+            );
             _ = temp45;
-            object temp46 = ListOn(Empty, new object[] {  });
+            object temp46 = ListOn(Empty, new object[] { });
             object temp47 = new object[] { "ifun", tuple2[1], temp46, tuple9[0], temp43, temp45, "unnamed" };
             _ = temp47;
             object temp48 = tuple2[1];
@@ -1650,82 +1907,101 @@ internal static partial class Pass_v3_core
             object temp57 = new Link(temp56, Empty);
             object temp58 = Binary("\u002B\u002B", temp55, temp57);
             object temp59 = new object[] { "iletrec", temp51, temp54, temp58 };
-            object temp60 = ListOn(Empty, new object[] {  });
+            object temp60 = ListOn(Empty, new object[] { });
+
             return new object[] { temp59, temp60, tuple23[2], tuple23[3] };
         }
         throw NoClause("v3_core", "zip_tq", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // v3_core:bc_tq/4
-    internal static object Run_bc_tq_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_bc_tq_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_v3_core.Run_new_var_1(arg3);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_v3_core.Run_preprocess_quals_3(arg0, arg2, tuple3[1]);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = tuple5[0];
-            object result7;
-            if (temp6 is Link cons8 && cons8.Head is object[] { Length: 10 } tuple9 && tuple9[0] is "igen" && tuple9[8] is object[] { Length: 2 } tuple10)
-            {
-                object temp11 = cons8.Head;
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp13 = new object[] { temp12, tuple10[1] };
-                var record14 = (object[])Record(temp11, "igen", 10).Clone();
-                record14[8] = temp13;
-                object temp15 = record14;
-                object temp16 = new Link(temp15, cons8.Tail);
-                result7 = new object[] { tuple10[0], temp16 };
-            }
-            else
-            {
-                object temp17 = ListOn(Empty, new object[] {  });
-                result7 = new object[] { temp17, tuple5[0] };
-            }
-            object temp18 = result7;
-            if (!(temp18 is object[] { Length: 2 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = Pass_v3_core.Run_bc_tq1_5(arg0, arg1, tuple19[1], tuple3[0], tuple5[1]);
-            if (!(temp20 is object[] { Length: 3 } tuple21))
-            {
-                throw Failure("badmatch", temp20);
-            }
-            _ = temp20;
-            object temp22 = ListOn(Empty, new object[] {  });
-            object temp23 = new object[] { "c_literal", temp22, 256L };
-            _ = temp23;
-            object temp24 = ListOn(Empty, new object[] {  });
-            object temp25 = ListOn(Empty, new object[] {  });
-            object temp26 = ListOn(Empty, new object[] {  });
-            object temp27 = new object[] { "a", temp24, temp25, temp26 };
-            object temp28 = ListOn(Empty, new object[] {  });
-            object temp29 = ListOn(Empty, new object[] {  });
-            object temp30 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple21[2]);
-            object temp31 = new object[] { "a", temp28, temp29, temp30 };
-            object temp32 = ListOn(Empty, new object[] {  });
-            object temp33 = new object[] { "c_literal", temp32, "bs_init_writable" };
-            object temp34 = new Link(temp23, Empty);
-            object temp35 = new object[] { "iprimop", temp31, temp33, temp34 };
-            object temp36 = new object[] { "iset", temp27, tuple3[0], temp35 };
-            object temp37 = new Link(temp36, Empty);
-            object temp38 = Binary("\u002B\u002B", temp37, tuple21[1]);
-            object temp39 = Binary("\u002B\u002B", tuple19[0], temp38);
-            _ = temp39;
-            return new object[] { tuple21[0], temp39, tuple21[2] };
+        object temp2 = Pass_v3_core.Run_new_var_1(arg3);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_v3_core.Run_preprocess_quals_3(arg0, arg2, tuple3[1]);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = tuple5[0];
+        object result7;
+        if (temp6 is Link cons8 && cons8.Head is object[] { Length: 10 } tuple9 && tuple9[0] is "igen" && tuple9[8] is object[] { Length: 2 } tuple10)
+        {
+            object temp11 = cons8.Head;
+            object temp12 = ListOn(Empty, new object[] { });
+            object temp13 = new object[] { temp12, tuple10[1] };
+            var record14 = (object[])Record(temp11, "igen", 10).Clone();
+            record14[8] = temp13;
+            object temp15 = record14;
+            object temp16 = new Link(temp15, cons8.Tail);
+            result7 = new object[] { tuple10[0], temp16 };
+        }
+        else
+        {
+            object temp17 = ListOn(Empty, new object[] { });
+            result7 = new object[] { temp17, tuple5[0] };
+        }
+        object temp18 = result7;
+        if (!(temp18 is object[] { Length: 2 } tuple19))
+        {
+            throw Failure("badmatch", temp18);
+        }
+        _ = temp18;
+        object temp20 = Pass_v3_core.Run_bc_tq1_5(
+            arg0,
+            arg1,
+            tuple19[1],
+            tuple3[0],
+            tuple5[1]
+        );
+        if (!(temp20 is object[] { Length: 3 } tuple21))
+        {
+            throw Failure("badmatch", temp20);
+        }
+        _ = temp20;
+        object temp22 = ListOn(Empty, new object[] { });
+        object temp23 = new object[] { "c_literal", temp22, 256L };
+        _ = temp23;
+        object temp24 = ListOn(Empty, new object[] { });
+        object temp25 = ListOn(Empty, new object[] { });
+        object temp26 = ListOn(Empty, new object[] { });
+        object temp27 = new object[] { "a", temp24, temp25, temp26 };
+        object temp28 = ListOn(Empty, new object[] { });
+        object temp29 = ListOn(Empty, new object[] { });
+        object temp30 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple21[2]);
+        object temp31 = new object[] { "a", temp28, temp29, temp30 };
+        object temp32 = ListOn(Empty, new object[] { });
+        object temp33 = new object[] { "c_literal", temp32, "bs_init_writable" };
+        object temp34 = new Link(temp23, Empty);
+        object temp35 = new object[] { "iprimop", temp31, temp33, temp34 };
+        object temp36 = new object[] { "iset", temp27, tuple3[0], temp35 };
+        object temp37 = new Link(temp36, Empty);
+        object temp38 = Binary("\u002B\u002B", temp37, tuple21[1]);
+        object temp39 = Binary("\u002B\u002B", tuple19[0], temp38);
+        _ = temp39;
+
+        return new object[] { tuple21[0], temp39, tuple21[2] };
     }
 
     // v3_core:bc_tq1/5
-    internal static object Run_bc_tq1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_bc_tq1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg2 is Link cons2 && cons2.Head is object[] { Length: 10 } tuple3 && tuple3[0] is "igen" && tuple3[1] is object[] { Length: 4 } tuple4 && tuple4[0] is "a" && tuple3[8] is object[] { Length: 2 } tuple5 && tuple3[9] is object[] { Length: 2 } tuple6)
         {
@@ -1737,8 +2013,8 @@ internal static partial class Pass_v3_core
             _ = temp7;
             object temp9 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple8[1]);
             _ = temp9;
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = ListOn(Empty, new object[] {  });
+            object temp10 = ListOn(Empty, new object[] { });
+            object temp11 = ListOn(Empty, new object[] { });
             object temp12 = new object[] { "a", temp10, temp11, temp9 };
             _ = temp12;
             object temp13 = Pass_v3_core.Run_new_vars_3(temp9, 2L, tuple8[1]);
@@ -1775,7 +2051,7 @@ internal static partial class Pass_v3_core
             {
                 object temp29 = new object[] { "c_literal", tuple4[3], "erlang" };
                 object temp30 = new object[] { "c_literal", tuple4[3], "error" };
-                object temp31 = ListOn(Empty, new object[] {  });
+                object temp31 = ListOn(Empty, new object[] { });
                 object temp32 = new object[] { "c_literal", temp31, "badmatch" };
                 object temp33 = ListOn(Empty, new object[] { temp32, temp27 });
                 object temp34 = Pass_cerl.Run_ann_c_tuple_2(tuple4[3], temp33);
@@ -1789,36 +2065,61 @@ internal static partial class Pass_v3_core
             _ = temp38;
             object temp39 = ListOn(temp9, new object[] { "compiler_generated", "nomatch_clause" });
             object temp40 = new Link(tuple22[0], Empty);
-            object temp41 = ListOn(Empty, new object[] {  });
+            object temp41 = ListOn(Empty, new object[] { });
             object temp42 = new Link(temp36, Empty);
-            object temp43 = Pass_v3_core.Run_make_clause_5(temp39, tuple3[4], temp40, temp41, temp42);
+            object temp43 = Pass_v3_core.Run_make_clause_5(
+                temp39,
+                tuple3[4],
+                temp40,
+                temp41,
+                temp42
+            );
             _ = temp43;
             object temp44 = new Link(tuple22[0], Empty);
-            object temp45 = ListOn(Empty, new object[] {  });
+            object temp45 = ListOn(Empty, new object[] { });
             object temp46 = new Link(cons16.Head, Empty);
-            object temp47 = Pass_v3_core.Run_make_clause_5(temp9, tuple3[7], temp44, temp45, temp46);
+            object temp47 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple3[7],
+                temp44,
+                temp45,
+                temp46
+            );
             _ = temp47;
-            object temp48 = Pass_v3_core.Run_bc_tq1_5(arg0, arg1, cons2.Tail, cons16.Head, tuple22[1]);
+            object temp48 = Pass_v3_core.Run_bc_tq1_5(
+                arg0,
+                arg1,
+                cons2.Tail,
+                cons16.Head,
+                tuple22[1]
+            );
             if (!(temp48 is object[] { Length: 3 } tuple49))
             {
                 throw Failure("badmatch", temp48);
             }
             _ = temp48;
-            object temp50 = ListOn(Empty, new object[] {  });
-            object temp51 = ListOn(Empty, new object[] {  });
-            object temp52 = ListOn(Empty, new object[] {  });
+            object temp50 = ListOn(Empty, new object[] { });
+            object temp51 = ListOn(Empty, new object[] { });
+            object temp52 = ListOn(Empty, new object[] { });
             object temp53 = new object[] { "a", temp50, temp51, temp52 };
             object temp54 = new object[] { "iset", temp53, cons16.Head, tuple49[0] };
             object temp55 = ListOn(Empty, new object[] { temp54, temp26 });
             object temp56 = Binary("\u002B\u002B", tuple49[1], temp55);
             _ = temp56;
             object temp57 = new Link(tuple22[0], Empty);
-            object temp58 = Pass_v3_core.Run_make_clause_5(temp9, tuple3[2], temp57, tuple3[3], temp56);
+            object temp58 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple3[2],
+                temp57,
+                tuple3[3],
+                temp56
+            );
             _ = temp58;
             object result59;
             if (Guard(() =>
             {
-                object temp60 = ListOn(Empty, new object[] {  });
+                object temp60 = ListOn(Empty, new object[] { });
+
                 return Binary("=:=", tuple3[3], temp60);
             }))
             {
@@ -1838,9 +2139,15 @@ internal static partial class Pass_v3_core
             {
                 object temp61 = new Link("compiler_generated", temp9);
                 object temp62 = new Link(tuple22[0], Empty);
-                object temp63 = ListOn(Empty, new object[] {  });
+                object temp63 = ListOn(Empty, new object[] { });
                 object temp64 = new Link(temp26, Empty);
-                result59 = Pass_v3_core.Run_make_clause_5(temp61, tuple3[2], temp62, temp63, temp64);
+                result59 = Pass_v3_core.Run_make_clause_5(
+                    temp61,
+                    tuple3[2],
+                    temp62,
+                    temp63,
+                    temp64
+                );
             }
             else
             {
@@ -1849,9 +2156,15 @@ internal static partial class Pass_v3_core
             object temp65 = result59;
             _ = temp65;
             object temp66 = new Link(cons16.Head, Empty);
-            object temp67 = ListOn(Empty, new object[] {  });
+            object temp67 = ListOn(Empty, new object[] { });
             object temp68 = ListOn(Empty, new object[] { tuple6[1], temp26 });
-            object temp69 = Pass_v3_core.Run_make_clause_5(temp9, tuple6[0], temp66, temp67, temp68);
+            object temp69 = Pass_v3_core.Run_make_clause_5(
+                temp9,
+                tuple6[0],
+                temp66,
+                temp67,
+                temp68
+            );
             _ = temp69;
             object temp70 = tuple3[7];
             object result71;
@@ -1877,7 +2190,7 @@ internal static partial class Pass_v3_core
             }
             object temp78 = From(items75);
             _ = temp78;
-            object temp79 = ListOn(Empty, new object[] {  });
+            object temp79 = ListOn(Empty, new object[] { });
             object temp80 = new object[] { "ifun", tuple3[1], temp79, tuple14[0], temp78, temp38, "unnamed" };
             _ = temp80;
             object temp81 = temp12;
@@ -1893,16 +2206,26 @@ internal static partial class Pass_v3_core
             object temp90 = new Link(temp89, Empty);
             object temp91 = Binary("\u002B\u002B", tuple5[0], temp90);
             object temp92 = new object[] { "iletrec", temp84, temp87, temp91 };
-            object temp93 = ListOn(Empty, new object[] {  });
+            object temp93 = ListOn(Empty, new object[] { });
+
             return new object[] { temp92, temp93, tuple49[2] };
         }
         if (arg2 is Link cons94 && cons94.Head is object[] { Length: 13 } tuple95 && tuple95[0] is "izip")
         {
-            return Pass_v3_core.Run_bzip_tq1_6(arg0, arg1, cons94.Head, arg3, arg4, cons94.Tail);
+            return Pass_v3_core.Run_bzip_tq1_6(
+                arg0,
+                arg1,
+                cons94.Head,
+                arg3,
+                arg4,
+                cons94.Tail
+            );
         }
         if (arg2 is Link cons96 && cons96.Head is object[] { Length: 3 } tuple97 && tuple97[0] is "ifilter")
         {
-            object temp112 = new Closure(5, args98 =>
+            object temp112 = new Closure(
+                5,
+                args98 =>
             {
                 object result100;
                 object merged_L_104;
@@ -1915,7 +2238,13 @@ internal static partial class Pass_v3_core
                 object merged_St2_111;
                 if (args98[1] is object[] { Length: 2 } tuple101 && tuple101[0] is "lc")
                 {
-                    object temp102 = Pass_v3_core.Run_bc_tq1_5(args98[0], tuple101[1], args98[2], args98[3], args98[4]);
+                    object temp102 = Pass_v3_core.Run_bc_tq1_5(
+                        args98[0],
+                        tuple101[1],
+                        args98[2],
+                        args98[3],
+                        args98[4]
+                    );
                     if (!(temp102 is object[] { Length: 3 } tuple103))
                     {
                         throw Failure("badmatch", temp102);
@@ -1935,22 +2264,40 @@ internal static partial class Pass_v3_core
                 {
                     throw Failure("function_clause");
                 }
+
                 return result100;
-            });
+            }
+            );
             _ = temp112;
             object temp113 = new object[] { "lc", arg1 };
-            object temp114 = Pass_v3_core.Run_filter_tq_7(arg0, temp113, cons96.Head, arg3, arg4, cons96.Tail, temp112);
+            object temp114 = Pass_v3_core.Run_filter_tq_7(
+                arg0,
+                temp113,
+                cons96.Head,
+                arg3,
+                arg4,
+                cons96.Tail,
+                temp112
+            );
             if (!(temp114 is object[] { Length: 4 } tuple115))
             {
                 throw Failure("badmatch", temp114);
             }
             _ = temp114;
+
             return new object[] { tuple115[0], tuple115[1], tuple115[3] };
         }
         if (arg1 is object[] { Length: 3 } tuple116 && tuple116[0] is "bin" && ReferenceEquals(arg2, Empty))
         {
-            object temp117 = ListOn(Empty, new object[] {  });
-            return Pass_v3_core.Run_bc_tq_build_5(tuple116[1], temp117, arg3, tuple116[2], arg4);
+            object temp117 = ListOn(Empty, new object[] { });
+
+            return Pass_v3_core.Run_bc_tq_build_5(
+                tuple116[1],
+                temp117,
+                arg3,
+                tuple116[2],
+                arg4
+            );
         }
         if (ReferenceEquals(arg2, Empty))
         {
@@ -1973,7 +2320,14 @@ internal static partial class Pass_v3_core
                 object temp127 = new object[] { "bin_element", arg0, temp126, temp120, temp119 };
                 object temp128 = new Link(temp127, Empty);
                 _ = temp128;
-                return Pass_v3_core.Run_bc_tq_build_5(arg0, tuple122[1], arg3, temp128, tuple122[2]);
+
+                return Pass_v3_core.Run_bc_tq_build_5(
+                    arg0,
+                    tuple122[1],
+                    arg3,
+                    temp128,
+                    tuple122[2]
+                );
             }
             if (temp123 is object[] { Length: 3 } tuple129 && tuple129[0] is "c_literal" && Guard(() =>
             {
@@ -1983,7 +2337,16 @@ internal static partial class Pass_v3_core
                 object temp130 = Builtin("erlang", "bit_size", new object[] { tuple129[2] });
                 _ = temp130;
                 object temp131 = tuple129[2];
-                if (!(temp131 is BitString bits132 && StartBits(out var offset133) && ReadBits(bits132, ref offset133, "integer", temp130, 1, "big", false, out var field134) && offset133 == bits132.BitLength))
+                if (!(temp131 is BitString bits132 && StartBits(out var offset133) && ReadBits(
+                    bits132,
+                    ref offset133,
+                    "integer",
+                    temp130,
+                    1,
+                    "big",
+                    false,
+                    out var field134
+                ) && offset133 == bits132.BitLength))
                 {
                     throw Failure("badmatch", temp131);
                 }
@@ -1997,19 +2360,39 @@ internal static partial class Pass_v3_core
                 object temp139 = new object[] { "bin_element", arg0, temp135, temp136, temp138 };
                 object temp140 = new Link(temp139, Empty);
                 _ = temp140;
-                return Pass_v3_core.Run_bc_tq_build_5(arg0, tuple122[1], arg3, temp140, tuple122[2]);
+
+                return Pass_v3_core.Run_bc_tq_build_5(
+                    arg0,
+                    tuple122[1],
+                    arg3,
+                    temp140,
+                    tuple122[2]
+                );
             }
-                object temp141 = new object[] { "atom", arg0, "bad_value" };
-                object temp142 = new object[] { "bin_element", arg0, temp141, temp120, temp119 };
-                object temp143 = new Link(temp142, Empty);
-                _ = temp143;
-                return Pass_v3_core.Run_bc_tq_build_5(arg0, tuple122[1], arg3, temp143, tuple122[2]);
+            object temp141 = new object[] { "atom", arg0, "bad_value" };
+            object temp142 = new object[] { "bin_element", arg0, temp141, temp120, temp119 };
+            object temp143 = new Link(temp142, Empty);
+            _ = temp143;
+
+            return Pass_v3_core.Run_bc_tq_build_5(
+                arg0,
+                tuple122[1],
+                arg3,
+                temp143,
+                tuple122[2]
+            );
         }
         throw NoClause("v3_core", "bc_tq1", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // v3_core:bc_tq_build/5
-    internal static object Run_bc_tq_build_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_bc_tq_build_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg2 is object[] { Length: 3 } tuple2 && tuple2[0] is "c_var")
         {
@@ -2042,13 +2425,21 @@ internal static partial class Pass_v3_core
             _ = temp18;
             object temp19 = Pass_v3_core.Run_set_anno_2(tuple11[0], temp18);
             object temp20 = Binary("\u002B\u002B", arg1, tuple11[1]);
+
             return new object[] { temp19, temp20, tuple11[2] };
         }
         throw NoClause("v3_core", "bc_tq_build", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // v3_core:bzip_tq1/6
-    internal static object Run_bzip_tq1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_bzip_tq1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg2 is object[] { Length: 13 } tuple2 && tuple2[0] is "izip" && tuple2[1] is object[] { Length: 4 } tuple3 && tuple3[0] is "a")
         {
@@ -2060,8 +2451,8 @@ internal static partial class Pass_v3_core
             _ = temp4;
             object temp6 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple5[1]);
             _ = temp6;
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = ListOn(Empty, new object[] {  });
+            object temp7 = ListOn(Empty, new object[] { });
+            object temp8 = ListOn(Empty, new object[] { });
             object temp9 = new object[] { "a", temp7, temp8, temp6 };
             _ = temp9;
             object temp10 = Builtin("erlang", "length", new object[] { tuple2[2] });
@@ -2088,15 +2479,21 @@ internal static partial class Pass_v3_core
             object temp20 = Binary("\u002B\u002B", tuple2[7], temp19);
             object temp21 = new object[] { "iapply", tuple2[1], temp17, temp20 };
             _ = temp21;
-            object temp22 = Pass_v3_core.Run_bc_tq1_5(arg0, arg1, arg5, temp18, tuple15[1]);
+            object temp22 = Pass_v3_core.Run_bc_tq1_5(
+                arg0,
+                arg1,
+                arg5,
+                temp18,
+                tuple15[1]
+            );
             if (!(temp22 is object[] { Length: 3 } tuple23))
             {
                 throw Failure("badmatch", temp22);
             }
             _ = temp22;
-            object temp24 = ListOn(Empty, new object[] {  });
-            object temp25 = ListOn(Empty, new object[] {  });
-            object temp26 = ListOn(Empty, new object[] {  });
+            object temp24 = ListOn(Empty, new object[] { });
+            object temp25 = ListOn(Empty, new object[] { });
+            object temp26 = ListOn(Empty, new object[] { });
             object temp27 = new object[] { "a", temp24, temp25, temp26 };
             object temp28 = Builtin("erlang", "hd", new object[] { tuple13[0] });
             object temp29 = new object[] { "iset", temp27, temp28, tuple23[0] };
@@ -2105,7 +2502,12 @@ internal static partial class Pass_v3_core
             _ = temp31;
             object temp32 = new Link(arg3, Empty);
             object temp33 = Binary("\u002B\u002B", tuple2[2], temp32);
-            object temp34 = Pass_v3_core.Run_make_clause_4(temp6, temp33, tuple2[3], temp31);
+            object temp34 = Pass_v3_core.Run_make_clause_4(
+                temp6,
+                temp33,
+                tuple2[3],
+                temp31
+            );
             _ = temp34;
             object temp35 = tuple2[5];
             object result36;
@@ -2118,21 +2520,36 @@ internal static partial class Pass_v3_core
                 object temp37 = ListOn(temp6, new object[] { "skip_clause", "compiler_generated" });
                 object temp38 = new Link(arg3, Empty);
                 object temp39 = Binary("\u002B\u002B", tuple2[6], temp38);
-                object temp40 = ListOn(Empty, new object[] {  });
+                object temp40 = ListOn(Empty, new object[] { });
                 object temp41 = new Link(temp21, Empty);
-                result36 = Pass_v3_core.Run_make_clause_4(temp37, temp39, temp40, temp41);
+                result36 = Pass_v3_core.Run_make_clause_4(
+                    temp37,
+                    temp39,
+                    temp40,
+                    temp41
+                );
             }
             object temp42 = result36;
             _ = temp42;
             object temp43 = new Link(arg3, Empty);
             object temp44 = Binary("\u002B\u002B", tuple2[8], temp43);
-            object temp45 = ListOn(Empty, new object[] {  });
+            object temp45 = ListOn(Empty, new object[] { });
             object temp46 = new Link(arg3, Empty);
-            object temp47 = Pass_v3_core.Run_make_clause_4(temp6, temp44, temp45, temp46);
+            object temp47 = Pass_v3_core.Run_make_clause_4(
+                temp6,
+                temp44,
+                temp45,
+                temp46
+            );
             _ = temp47;
             object temp48 = new Link(arg3, Empty);
             object temp49 = new object[] { tuple2[7], temp6, temp48, temp21 };
-            object temp50 = Pass_v3_core.Run_make_refill_4(tuple2[11], 0L, tuple2[12], temp49);
+            object temp50 = Pass_v3_core.Run_make_refill_4(
+                tuple2[11],
+                0L,
+                tuple2[12],
+                temp49
+            );
             _ = temp50;
             object temp51 = ListOn(temp50, new object[] { temp34, temp42, temp47 });
             _ = temp51;
@@ -2148,9 +2565,14 @@ internal static partial class Pass_v3_core
             object temp55 = From(items52);
             _ = temp55;
             object temp56 = Builtin("erlang", "hd", new object[] { tuple2[10] });
-            object temp57 = Pass_v3_core.Run_bad_generators_4(tuple15[0], temp56, "bc", "bad_generators");
+            object temp57 = Pass_v3_core.Run_bad_generators_4(
+                tuple15[0],
+                temp56,
+                "bc",
+                "bad_generators"
+            );
             _ = temp57;
-            object temp58 = ListOn(Empty, new object[] {  });
+            object temp58 = ListOn(Empty, new object[] { });
             object temp59 = new object[] { "ifun", tuple2[1], temp58, tuple13[0], temp55, temp57, "unnamed" };
             _ = temp59;
             object temp60 = temp9;
@@ -2168,100 +2590,130 @@ internal static partial class Pass_v3_core
             object temp71 = new Link(temp70, Empty);
             object temp72 = Binary("\u002B\u002B", temp67, temp71);
             object temp73 = new object[] { "iletrec", temp63, temp66, temp72 };
-            object temp74 = ListOn(Empty, new object[] {  });
+            object temp74 = ListOn(Empty, new object[] { });
+
             return new object[] { temp73, temp74, tuple23[2] };
         }
         throw NoClause("v3_core", "bzip_tq1", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // v3_core:mc_tq/5
-    internal static object Run_mc_tq_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_mc_tq_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            var items2 = new List<object>();
-            object temp3 = arg2;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg2;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 3 } tuple5 && tuple5[0] is "ifilter" && tuple5[2] is object[] { Length: 2 } tuple6))
             {
-                if (!(item4 is object[] { Length: 3 } tuple5 && tuple5[0] is "ifilter" && tuple5[2] is object[] { Length: 2 } tuple6))
-                {
-                    continue;
-                }
-                items2.Add(tuple6[0]);
+                continue;
             }
-            object temp7 = From(items2);
-            _ = temp7;
-            var items8 = new List<object>();
-            object temp9 = temp7;
-            foreach (object item10 in Each(temp9))
+            items2.Add(tuple6[0]);
+        }
+        object temp7 = From(items2);
+        _ = temp7;
+        var items8 = new List<object>();
+        object temp9 = temp7;
+        foreach (object item10 in Each(temp9))
+        {
+            object temp11 = item10;
+            foreach (object item12 in Each(temp11))
             {
-                object temp11 = item10;
-                foreach (object item12 in Each(temp11))
-                {
-                    items8.Add(Pass_v3_core.Run_pre_expr_vars_1(item12));
-                }
+                items8.Add(Pass_v3_core.Run_pre_expr_vars_1(item12));
             }
-            object temp13 = From(items8);
-            object temp14 = Builtin("lists", "flatten", new object[] { temp13 });
-            object temp15 = Pass_ordsets.Run_from_list_1(temp14);
-            _ = temp15;
-            object temp16 = new object[] { "mc", arg1, temp15 };
-            object temp17 = Pass_v3_core.Run_lc_tq_5(arg0, temp16, arg2, arg3, arg4);
-            if (!(temp17 is object[] { Length: 4 } tuple18))
-            {
-                throw Failure("badmatch", temp17);
-            }
-            _ = temp17;
-            object temp19 = Pass_v3_core.Run_new_var_1(tuple18[3]);
-            if (!(temp19 is object[] { Length: 2 } tuple20))
-            {
-                throw Failure("badmatch", temp19);
-            }
-            _ = temp19;
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = ListOn(Empty, new object[] {  });
-            object temp23 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple20[1]);
-            object temp24 = new object[] { "a", temp21, temp22, temp23 };
-            _ = temp24;
-            object temp25 = ListOn(Empty, new object[] {  });
-            object temp26 = ListOn(Empty, new object[] {  });
-            object temp27 = ListOn(Empty, new object[] {  });
-            object temp28 = new object[] { "a", temp25, temp26, temp27 };
-            object temp29 = new object[] { "iset", temp28, tuple20[0], tuple18[0] };
-            object temp30 = new Link(temp29, Empty);
-            object temp31 = Binary("\u002B\u002B", tuple18[1], temp30);
-            _ = temp31;
-            object temp32 = tuple18[2];
-            if (temp32 is object[] { Length: 2 } tuple34 && tuple34[0] is "from_keys")
-            {
-                object temp35 = ListOn(Empty, new object[] {  });
-                object temp36 = new object[] { "c_literal", temp35, "maps" };
-                object temp37 = ListOn(Empty, new object[] {  });
-                object temp38 = new object[] { "c_literal", temp37, "from_keys" };
-                object temp39 = ListOn(Empty, new object[] { tuple20[0], tuple34[1] });
-                object temp40 = new object[] { "icall", temp24, temp36, temp38, temp39 };
-                _ = temp40;
-                return new object[] { temp40, temp31, tuple20[1] };
-            }
-            if (temp32 is "from_list")
-            {
-                object temp41 = ListOn(Empty, new object[] {  });
-                object temp42 = new object[] { "c_literal", temp41, "maps" };
-                object temp43 = ListOn(Empty, new object[] {  });
-                object temp44 = new object[] { "c_literal", temp43, "from_list" };
-                object temp45 = new Link(tuple20[0], Empty);
-                object temp46 = new object[] { "icall", temp24, temp42, temp44, temp45 };
-                _ = temp46;
-                return new object[] { temp46, temp31, tuple20[1] };
-            }
-            throw Failure("case_clause", temp32);
+        }
+        object temp13 = From(items8);
+        object temp14 = Builtin("lists", "flatten", new object[] { temp13 });
+        object temp15 = Pass_ordsets.Run_from_list_1(temp14);
+        _ = temp15;
+        object temp16 = new object[] { "mc", arg1, temp15 };
+        object temp17 = Pass_v3_core.Run_lc_tq_5(
+            arg0,
+            temp16,
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp17 is object[] { Length: 4 } tuple18))
+        {
+            throw Failure("badmatch", temp17);
+        }
+        _ = temp17;
+        object temp19 = Pass_v3_core.Run_new_var_1(tuple18[3]);
+        if (!(temp19 is object[] { Length: 2 } tuple20))
+        {
+            throw Failure("badmatch", temp19);
+        }
+        _ = temp19;
+        object temp21 = ListOn(Empty, new object[] { });
+        object temp22 = ListOn(Empty, new object[] { });
+        object temp23 = Pass_v3_core.Run_lineno_anno_2(arg0, tuple20[1]);
+        object temp24 = new object[] { "a", temp21, temp22, temp23 };
+        _ = temp24;
+        object temp25 = ListOn(Empty, new object[] { });
+        object temp26 = ListOn(Empty, new object[] { });
+        object temp27 = ListOn(Empty, new object[] { });
+        object temp28 = new object[] { "a", temp25, temp26, temp27 };
+        object temp29 = new object[] { "iset", temp28, tuple20[0], tuple18[0] };
+        object temp30 = new Link(temp29, Empty);
+        object temp31 = Binary("\u002B\u002B", tuple18[1], temp30);
+        _ = temp31;
+        object temp32 = tuple18[2];
+        if (temp32 is object[] { Length: 2 } tuple34 && tuple34[0] is "from_keys")
+        {
+            object temp35 = ListOn(Empty, new object[] { });
+            object temp36 = new object[] { "c_literal", temp35, "maps" };
+            object temp37 = ListOn(Empty, new object[] { });
+            object temp38 = new object[] { "c_literal", temp37, "from_keys" };
+            object temp39 = ListOn(Empty, new object[] { tuple20[0], tuple34[1] });
+            object temp40 = new object[] { "icall", temp24, temp36, temp38, temp39 };
+            _ = temp40;
+
+            return new object[] { temp40, temp31, tuple20[1] };
+        }
+        if (temp32 is "from_list")
+        {
+            object temp41 = ListOn(Empty, new object[] { });
+            object temp42 = new object[] { "c_literal", temp41, "maps" };
+            object temp43 = ListOn(Empty, new object[] { });
+            object temp44 = new object[] { "c_literal", temp43, "from_list" };
+            object temp45 = new Link(tuple20[0], Empty);
+            object temp46 = new object[] { "icall", temp24, temp42, temp44, temp45 };
+            _ = temp46;
+
+            return new object[] { temp46, temp31, tuple20[1] };
+        }
+        throw Failure("case_clause", temp32);
     }
 
     // v3_core:make_refill/4
-    internal static object Run_make_refill_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_make_refill_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_make_refill_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_make_refill_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_make_refill_4(object next0, object next1, object next2, object next3)
+    internal static object Step_Run_make_refill_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -2269,87 +2721,125 @@ internal static partial class Pass_v3_core
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is "nomatch" && arg2 is Link cons3)
-        {
-            object temp4 = Binary("\u002B", arg1, 1L);
-            next0 = cons2.Tail;
-            next1 = temp4;
-            next2 = cons3.Tail;
-            next3 = arg3;
-            continue;
-        }
-        if (arg0 is Link cons5 && arg2 is Link cons6 && arg3 is object[] { Length: 4 } tuple7)
-        {
-            object temp8 = Builtin("lists", "split", new object[] { arg1, tuple7[0] });
-            if (!(temp8 is object[] { Length: 2 } tuple9 && tuple9[1] is Link cons10))
+            if (arg0 is Link cons2 && cons2.Head is "nomatch" && arg2 is Link cons3)
             {
-                throw Failure("badmatch", temp8);
+                object temp4 = Binary("\u002B", arg1, 1L);
+                next0 = cons2.Tail;
+                next1 = temp4;
+                next2 = cons3.Tail;
+                next3 = arg3;
+                continue;
             }
-            _ = temp8;
-            object temp11 = new Link(cons5.Head, cons10.Tail);
-            object temp12 = Binary("\u002B\u002B", temp11, tuple7[2]);
-            object temp13 = Binary("\u002B\u002B", tuple9[0], temp12);
-            _ = temp13;
-            object temp14 = ListOn(Empty, new object[] {  });
-            object temp15 = ListOn(Empty, new object[] { cons6.Head, tuple7[3] });
-            object temp16 = Pass_v3_core.Run_make_clause_4(tuple7[1], temp13, temp14, temp15);
-            _ = temp16;
-            object temp17 = temp16;
-            object temp18 = Binary("\u002B", arg1, 1L);
-            return TransferCons(temp17, () => Pass_v3_core.Step_Run_make_refill_4(cons5.Tail, temp18, cons6.Tail, arg3));
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("v3_core", "make_refill", new object[] { arg0, arg1, arg2, arg3 });
+            if (arg0 is Link cons5 && arg2 is Link cons6 && arg3 is object[] { Length: 4 } tuple7)
+            {
+                object temp8 = Builtin("lists", "split", new object[] { arg1, tuple7[0] });
+                if (!(temp8 is object[] { Length: 2 } tuple9 && tuple9[1] is Link cons10))
+                {
+                    throw Failure("badmatch", temp8);
+                }
+                _ = temp8;
+                object temp11 = new Link(cons5.Head, cons10.Tail);
+                object temp12 = Binary("\u002B\u002B", temp11, tuple7[2]);
+                object temp13 = Binary("\u002B\u002B", tuple9[0], temp12);
+                _ = temp13;
+                object temp14 = ListOn(Empty, new object[] { });
+                object temp15 = ListOn(Empty, new object[] { cons6.Head, tuple7[3] });
+                object temp16 = Pass_v3_core.Run_make_clause_4(
+                    tuple7[1],
+                    temp13,
+                    temp14,
+                    temp15
+                );
+                _ = temp16;
+                object temp17 = temp16;
+                object temp18 = Binary("\u002B", arg1, 1L);
+
+                return TransferCons(temp17, () => Pass_v3_core.Step_Run_make_refill_4(
+                    cons5.Tail,
+                    temp18,
+                    cons6.Tail,
+                    arg3
+                ));
+            }
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("v3_core", "make_refill", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // v3_core:make_clause/4
-    internal static object Run_make_clause_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_make_clause_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is Link cons2)
         {
-            return Pass_v3_core.Run_make_clause_5(arg0, cons2.Head, cons2.Tail, arg2, arg3);
+            return Pass_v3_core.Run_make_clause_5(
+                arg0,
+                cons2.Head,
+                cons2.Tail,
+                arg2,
+                arg3
+            );
         }
         throw NoClause("v3_core", "make_clause", new object[] { arg0, arg1, arg2, arg3 });
     }
 
     // v3_core:make_clause/5
-    internal static object Run_make_clause_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_make_clause_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg1 is "nomatch")
         {
             return "nomatch";
         }
-            object temp6 = new Closure(1, args2 =>
-            {
-                object result4;
-                object merged_X_5;
-                    result4 = Binary("=:=", args2[0], "nomatch");
-                merged_X_5 = args2[0];
-                return result4;
-            });
-            object temp7 = new Link(arg1, arg2);
-            object temp8 = Builtin("lists", "any", new object[] { temp6, temp7 });
-            if (temp8 is "true")
-            {
-                return "nomatch";
-            }
-            if (temp8 is "false")
-            {
-                object temp10 = ListOn(Empty, new object[] {  });
-                object temp11 = ListOn(Empty, new object[] {  });
-                object temp12 = new object[] { "a", temp10, temp11, arg0 };
-                object temp13 = new Link(arg1, arg2);
-                return new object[] { "iclause", temp12, temp13, arg3, arg4 };
-            }
-            throw Failure("case_clause", temp8);
+        object temp6 = new Closure(1, args2 =>
+        {
+            object result4;
+            object merged_X_5;
+            result4 = Binary("=:=", args2[0], "nomatch");
+            merged_X_5 = args2[0];
+
+            return result4;
+        });
+        object temp7 = new Link(arg1, arg2);
+        object temp8 = Builtin("lists", "any", new object[] { temp6, temp7 });
+        if (temp8 is "true")
+        {
+            return "nomatch";
+        }
+        if (temp8 is "false")
+        {
+            object temp10 = ListOn(Empty, new object[] { });
+            object temp11 = ListOn(Empty, new object[] { });
+            object temp12 = new object[] { "a", temp10, temp11, arg0 };
+            object temp13 = new Link(arg1, arg2);
+
+            return new object[] { "iclause", temp12, temp13, arg3, arg4 };
+        }
+        throw Failure("case_clause", temp8);
     }
 
     // v3_core:filter_tq/7
-    internal static object Run_filter_tq_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_filter_tq_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg2 is object[] { Length: 3 } tuple2 && tuple2[0] is "ifilter" && tuple2[1] is object[] { Length: 4 } tuple3 && tuple3[0] is "a" && tuple2[2] is object[] { Length: 2 } tuple4)
         {
@@ -2369,7 +2859,7 @@ internal static partial class Pass_v3_core
             }
             _ = temp9;
             object temp11 = new Link(tuple10[0], Empty);
-            object temp12 = ListOn(Empty, new object[] {  });
+            object temp12 = ListOn(Empty, new object[] { });
             object temp13 = new object[] { "c_literal", temp12, "bad_filter" };
             object temp14 = ListOn(Empty, new object[] { temp13, tuple10[0] });
             object temp15 = Pass_cerl.Run_c_tuple_1(temp14);
@@ -2381,10 +2871,10 @@ internal static partial class Pass_v3_core
             record19[3] = temp18;
             object temp20 = record19;
             object temp21 = new Link(tuple4[1], Empty);
-            object temp22 = ListOn(Empty, new object[] {  });
+            object temp22 = ListOn(Empty, new object[] { });
             object temp23 = new object[] { "c_literal", temp22, "true" };
             object temp24 = new Link(temp23, Empty);
-            object temp25 = ListOn(Empty, new object[] {  });
+            object temp25 = ListOn(Empty, new object[] { });
             object temp26 = new Link(tuple8[0], Empty);
             object temp27 = Binary("\u002B\u002B", tuple8[1], temp26);
             object temp28 = new object[] { "iclause", tuple2[1], temp24, temp25, temp27 };
@@ -2393,14 +2883,15 @@ internal static partial class Pass_v3_core
             var record31 = (object[])Record(temp29, "a", 4).Clone();
             record31[3] = temp30;
             object temp32 = record31;
-            object temp33 = ListOn(Empty, new object[] {  });
+            object temp33 = ListOn(Empty, new object[] { });
             object temp34 = new object[] { "c_literal", temp33, "false" };
             object temp35 = new Link(temp34, Empty);
-            object temp36 = ListOn(Empty, new object[] {  });
+            object temp36 = ListOn(Empty, new object[] { });
             object temp37 = new Link(arg3, Empty);
             object temp38 = new object[] { "iclause", temp32, temp35, temp36, temp37 };
             object temp39 = ListOn(Empty, new object[] { temp28, temp38 });
             object temp40 = new object[] { "icase", temp20, temp21, temp39, temp16 };
+
             return new object[] { temp40, tuple4[0], tuple8[2], tuple10[1] };
         }
         if (arg2 is object[] { Length: 3 } tuple41 && tuple41[0] is "ifilter" && tuple41[1] is object[] { Length: 4 } tuple42 && tuple42[0] is "a" && Guard(() =>
@@ -2420,8 +2911,8 @@ internal static partial class Pass_v3_core
             var record48 = (object[])Record(temp46, "a", 4).Clone();
             record48[3] = temp47;
             object temp49 = record48;
-            object temp50 = ListOn(Empty, new object[] {  });
-            object temp51 = ListOn(Empty, new object[] {  });
+            object temp50 = ListOn(Empty, new object[] { });
+            object temp51 = ListOn(Empty, new object[] { });
             object temp52 = new Link(tuple45[0], Empty);
             object temp53 = Binary("\u002B\u002B", tuple45[1], temp52);
             object temp54 = new object[] { "iclause", tuple41[1], temp51, tuple41[2], temp53 };
@@ -2431,12 +2922,13 @@ internal static partial class Pass_v3_core
             var record58 = (object[])Record(temp56, "a", 4).Clone();
             record58[3] = temp57;
             object temp59 = record58;
-            object temp60 = ListOn(Empty, new object[] {  });
-            object temp61 = ListOn(Empty, new object[] {  });
+            object temp60 = ListOn(Empty, new object[] { });
+            object temp61 = ListOn(Empty, new object[] { });
             object temp62 = new Link(arg3, Empty);
             object temp63 = new object[] { "iclause", temp59, temp60, temp61, temp62 };
             object temp64 = new object[] { "icase", temp49, temp50, temp55, temp63 };
-            object temp65 = ListOn(Empty, new object[] {  });
+            object temp65 = ListOn(Empty, new object[] { });
+
             return new object[] { temp64, temp65, tuple45[2], tuple45[3] };
         }
         throw NoClause("v3_core", "filter_tq", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
@@ -2445,13 +2937,26 @@ internal static partial class Pass_v3_core
     // v3_core:preprocess_quals/3
     internal static object Run_preprocess_quals_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_v3_core.Run_preprocess_quals_5(arg0, arg1, temp2, arg2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_v3_core.Run_preprocess_quals_5(
+            arg0,
+            arg1,
+            temp2,
+            arg2,
+            temp3
+        );
     }
 
     // v3_core:preprocess_quals/5
-    internal static object Run_preprocess_quals_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_preprocess_quals_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -2460,209 +2965,232 @@ internal static partial class Pass_v3_core
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "zip" && ReferenceEquals(arg2, Empty))
-        {
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = ListOn(Empty, new object[] {  });
-            object temp6 = Pass_v3_core.Run_lineno_anno_2(tuple3[1], arg3);
-            object temp7 = new object[] { "a", temp4, temp5, temp6 };
-            _ = temp7;
-            object temp8 = new object[] { arg0, arg3 };
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = Pass_v3_core.Run_get_strict_patterns_3(tuple3[2], temp8, temp9);
-            _ = temp10;
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp12 = Pass_v3_core.Run_preprocess_quals_5(arg0, tuple3[2], temp10, arg3, temp11);
-            if (!(temp12 is object[] { Length: 2 } tuple13))
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "zip" && ReferenceEquals(arg2, Empty))
             {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = tuple13[0];
-            if (!(temp14 is Link cons15 && cons15.Head is object[] { Length: 10 } tuple16 && tuple16[0] is "igen"))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            object temp17 = ListOn(Empty, new object[] {  });
-            object temp18 = ListOn(Empty, new object[] {  });
-            object temp19 = ListOn(Empty, new object[] {  });
-            object temp20 = ListOn(Empty, new object[] {  });
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = ListOn(Empty, new object[] {  });
-            object temp23 = ListOn(Empty, new object[] {  });
-            object temp24 = ListOn(Empty, new object[] {  });
-            object temp25 = ListOn(Empty, new object[] {  });
-            object temp26 = ListOn(Empty, new object[] {  });
-            object temp27 = new object[] { "izip", temp7, temp17, tuple16[3], temp18, temp19, temp20, temp21, temp22, temp23, temp24, temp25, temp26 };
-            _ = temp27;
-            object temp28 = Pass_v3_core.Run_preprocess_zip_generators_2(tuple13[0], temp27);
-            _ = temp28;
-            object temp29 = temp28;
-            var items30 = new List<object>();
-            object temp31 = Record(temp28, "izip", 13)[5];
-            object temp32 = Record(temp28, "izip", 13)[4];
-            object temp33 = Record(temp28, "izip", 13)[2];
-            foreach (object item34 in ZipAll(Each(temp31), Each(temp32), Each(temp33)))
-            {
-                if (!(item34 is object[] { Length: 3 } tuple35))
+                object temp4 = ListOn(Empty, new object[] { });
+                object temp5 = ListOn(Empty, new object[] { });
+                object temp6 = Pass_v3_core.Run_lineno_anno_2(tuple3[1], arg3);
+                object temp7 = new object[] { "a", temp4, temp5, temp6 };
+                _ = temp7;
+                object temp8 = new object[] { arg0, arg3 };
+                object temp9 = ListOn(Empty, new object[] { });
+                object temp10 = Pass_v3_core.Run_get_strict_patterns_3(tuple3[2], temp8, temp9);
+                _ = temp10;
+                object temp11 = ListOn(Empty, new object[] { });
+                object temp12 = Pass_v3_core.Run_preprocess_quals_5(
+                    arg0,
+                    tuple3[2],
+                    temp10,
+                    arg3,
+                    temp11
+                );
+                if (!(temp12 is object[] { Length: 2 } tuple13))
                 {
-                    throw Failure("badmatch", item34);
+                    throw Failure("badmatch", temp12);
                 }
-                object temp36 = tuple35[0];
-                object result37;
-                if (temp36 is "skip")
+                _ = temp12;
+                object temp14 = tuple13[0];
+                if (!(temp14 is Link cons15 && cons15.Head is object[] { Length: 10 } tuple16 && tuple16[0] is "igen"))
                 {
-                    result37 = tuple35[1];
+                    throw Failure("badmatch", temp14);
                 }
-                else
+                _ = temp14;
+                object temp17 = ListOn(Empty, new object[] { });
+                object temp18 = ListOn(Empty, new object[] { });
+                object temp19 = ListOn(Empty, new object[] { });
+                object temp20 = ListOn(Empty, new object[] { });
+                object temp21 = ListOn(Empty, new object[] { });
+                object temp22 = ListOn(Empty, new object[] { });
+                object temp23 = ListOn(Empty, new object[] { });
+                object temp24 = ListOn(Empty, new object[] { });
+                object temp25 = ListOn(Empty, new object[] { });
+                object temp26 = ListOn(Empty, new object[] { });
+                object temp27 = new object[] { "izip", temp7, temp17, tuple16[3], temp18, temp19, temp20, temp21, temp22, temp23, temp24, temp25, temp26 };
+                _ = temp27;
+                object temp28 = Pass_v3_core.Run_preprocess_zip_generators_2(tuple13[0], temp27);
+                _ = temp28;
+                object temp29 = temp28;
+                var items30 = new List<object>();
+                object temp31 = Record(temp28, "izip", 13)[5];
+                object temp32 = Record(temp28, "izip", 13)[4];
+                object temp33 = Record(temp28, "izip", 13)[2];
+                foreach (object item34 in ZipAll(Each(temp31), Each(temp32), Each(temp33)))
                 {
-                    result37 = tuple35[2];
+                    if (!(item34 is object[] { Length: 3 } tuple35))
+                    {
+                        throw Failure("badmatch", item34);
+                    }
+                    object temp36 = tuple35[0];
+                    object result37;
+                    if (temp36 is "skip")
+                    {
+                        result37 = tuple35[1];
+                    }
+                    else
+                    {
+                        result37 = tuple35[2];
+                    }
+                    items30.Add(result37);
                 }
-                items30.Add(result37);
-            }
-            object temp38 = From(items30);
-            var items39 = new List<object>();
-            object temp40 = Record(temp28, "izip", 13)[5];
-            object temp41 = Record(temp28, "izip", 13)[8];
-            foreach (object item42 in ZipAll(Each(temp40), Each(temp41)))
-            {
-                if (!(item42 is object[] { Length: 2 } tuple43))
+                object temp38 = From(items30);
+                var items39 = new List<object>();
+                object temp40 = Record(temp28, "izip", 13)[5];
+                object temp41 = Record(temp28, "izip", 13)[8];
+                foreach (object item42 in ZipAll(Each(temp40), Each(temp41)))
                 {
-                    continue;
+                    if (!(item42 is object[] { Length: 2 } tuple43))
+                    {
+                        continue;
+                    }
+                    object temp44 = new object[] { tuple43[0], tuple43[1] };
+                    object result45;
+                    if (temp44 is object[] { Length: 2 } tuple46 && tuple46[0] is "skip")
+                    {
+                        result45 = tuple43[1];
+                    }
+                    else if (temp44 is object[] { Length: 2 } tuple47 && tuple47[1] is object[] { Length: 3 } tuple48 && tuple48[0] is "ibinary")
+                    {
+                        object temp49 = tuple43[1];
+                        object temp50 = ListOn(Empty, new object[] { });
+                        var record51 = (object[])Record(temp49, "ibinary", 3).Clone();
+                        record51[2] = temp50;
+                        result45 = record51;
+                    }
+                    else if (temp44 is object[] { Length: 2 } tuple52)
+                    {
+                        result45 = tuple43[1];
+                    }
+                    else
+                    {
+                        throw Failure("case_clause", temp44);
+                    }
+                    items39.Add(result45);
                 }
-                object temp44 = new object[] { tuple43[0], tuple43[1] };
-                object result45;
-                if (temp44 is object[] { Length: 2 } tuple46 && tuple46[0] is "skip")
-                {
-                    result45 = tuple43[1];
-                }
-                else if (temp44 is object[] { Length: 2 } tuple47 && tuple47[1] is object[] { Length: 3 } tuple48 && tuple48[0] is "ibinary")
-                {
-                    object temp49 = tuple43[1];
-                    object temp50 = ListOn(Empty, new object[] {  });
-                    var record51 = (object[])Record(temp49, "ibinary", 3).Clone();
-                    record51[2] = temp50;
-                    result45 = record51;
-                }
-                else if (temp44 is object[] { Length: 2 } tuple52)
-                {
-                    result45 = tuple43[1];
-                }
-                else
-                {
-                    throw Failure("case_clause", temp44);
-                }
-                items39.Add(result45);
-            }
-            object temp53 = From(items39);
-            object temp54 = Record(temp28, "izip", 13)[5];
-            object temp55 = Pass_v3_core.Run_get_nomatch_total_1(temp54);
-            var record56 = (object[])Record(temp29, "izip", 13).Clone();
-            record56[6] = temp38;
-            record56[8] = temp53;
-            record56[5] = temp55;
-            object temp57 = record56;
-            _ = temp57;
-            object temp58 = ListOn(Empty, new object[] {  });
-            object temp59 = new Link(temp57, arg4);
-            next0 = arg0;
-            next1 = cons2.Tail;
-            next2 = temp58;
-            next3 = tuple13[1];
-            next4 = temp59;
-            continue;
-        }
-        if (arg1 is Link cons60)
-        {
-            object temp61 = Pass_v3_core.Run_is_generator_1(cons60.Head);
-            if (temp61 is "true")
-            {
-                object temp64 = new Closure(1, args63 => Pass_v3_core.Run_is_guard_test_1(args63[0]), "v3_core", "is_guard_test");
-                object temp65 = Builtin("lists", "splitwith", new object[] { temp64, cons60.Tail });
-                if (!(temp65 is object[] { Length: 2 } tuple66))
-                {
-                    throw Failure("badmatch", temp65);
-                }
-                _ = temp65;
-                object temp67 = Pass_v3_core.Run_generator_5(arg0, cons60.Head, tuple66[0], arg2, arg3);
-                if (!(temp67 is object[] { Length: 2 } tuple68))
-                {
-                    throw Failure("badmatch", temp67);
-                }
-                _ = temp67;
-                object temp69 = new Link(tuple68[0], arg4);
+                object temp53 = From(items39);
+                object temp54 = Record(temp28, "izip", 13)[5];
+                object temp55 = Pass_v3_core.Run_get_nomatch_total_1(temp54);
+                var record56 = (object[])Record(temp29, "izip", 13).Clone();
+                record56[6] = temp38;
+                record56[8] = temp53;
+                record56[5] = temp55;
+                object temp57 = record56;
+                _ = temp57;
+                object temp58 = ListOn(Empty, new object[] { });
+                object temp59 = new Link(temp57, arg4);
                 next0 = arg0;
-                next1 = tuple66[1];
-                next2 = arg2;
-                next3 = tuple68[1];
-                next4 = temp69;
+                next1 = cons2.Tail;
+                next2 = temp58;
+                next3 = tuple13[1];
+                next4 = temp59;
                 continue;
             }
-            if (temp61 is "false")
+            if (arg1 is Link cons60)
             {
-                object temp70 = ListOn(Empty, new object[] {  });
-                object temp71 = ListOn(Empty, new object[] {  });
-                object temp72 = Pass_v3_core.Run_get_qual_anno_1(cons60.Head);
-                object temp73 = Pass_v3_core.Run_lineno_anno_2(temp72, arg3);
-                object temp74 = new object[] { "a", temp70, temp71, temp73 };
-                _ = temp74;
-                object temp75 = Pass_v3_core.Run_is_guard_test_1(cons60.Head);
-                if (temp75 is "true")
+                object temp61 = Pass_v3_core.Run_is_generator_1(cons60.Head);
+                if (temp61 is "true")
                 {
-                    object temp78 = new Closure(1, args77 => Pass_v3_core.Run_is_guard_test_1(args77[0]), "v3_core", "is_guard_test");
-                    object temp79 = Builtin("lists", "splitwith", new object[] { temp78, cons60.Tail });
-                    if (!(temp79 is object[] { Length: 2 } tuple80))
+                    object temp64 = new Closure(
+                        1,
+                        args63 => Pass_v3_core.Run_is_guard_test_1(args63[0]),
+                        "v3_core",
+                        "is_guard_test"
+                    );
+                    object temp65 = Builtin("lists", "splitwith", new object[] { temp64, cons60.Tail });
+                    if (!(temp65 is object[] { Length: 2 } tuple66))
                     {
-                        throw Failure("badmatch", temp79);
+                        throw Failure("badmatch", temp65);
                     }
-                    _ = temp79;
-                    object temp81 = new Link(cons60.Head, tuple80[0]);
-                    object temp82 = Pass_v3_core.Run_lc_guard_tests_2(temp81, arg3);
-                    if (!(temp82 is object[] { Length: 2 } tuple83))
+                    _ = temp65;
+                    object temp67 = Pass_v3_core.Run_generator_5(
+                        arg0,
+                        cons60.Head,
+                        tuple66[0],
+                        arg2,
+                        arg3
+                    );
+                    if (!(temp67 is object[] { Length: 2 } tuple68))
                     {
-                        throw Failure("badmatch", temp82);
+                        throw Failure("badmatch", temp67);
                     }
-                    _ = temp82;
-                    object temp84 = new object[] { "ifilter", temp74, tuple83[0] };
-                    _ = temp84;
-                    object temp85 = new Link(temp84, arg4);
+                    _ = temp67;
+                    object temp69 = new Link(tuple68[0], arg4);
                     next0 = arg0;
-                    next1 = tuple80[1];
+                    next1 = tuple66[1];
                     next2 = arg2;
-                    next3 = tuple83[1];
-                    next4 = temp85;
+                    next3 = tuple68[1];
+                    next4 = temp69;
                     continue;
                 }
-                if (temp75 is "false")
+                if (temp61 is "false")
                 {
-                    object temp86 = Pass_v3_core.Run_novars_2(cons60.Head, arg3);
-                    if (!(temp86 is object[] { Length: 3 } tuple87))
+                    object temp70 = ListOn(Empty, new object[] { });
+                    object temp71 = ListOn(Empty, new object[] { });
+                    object temp72 = Pass_v3_core.Run_get_qual_anno_1(cons60.Head);
+                    object temp73 = Pass_v3_core.Run_lineno_anno_2(temp72, arg3);
+                    object temp74 = new object[] { "a", temp70, temp71, temp73 };
+                    _ = temp74;
+                    object temp75 = Pass_v3_core.Run_is_guard_test_1(cons60.Head);
+                    if (temp75 is "true")
                     {
-                        throw Failure("badmatch", temp86);
+                        object temp78 = new Closure(
+                            1,
+                            args77 => Pass_v3_core.Run_is_guard_test_1(args77[0]),
+                            "v3_core",
+                            "is_guard_test"
+                        );
+                        object temp79 = Builtin("lists", "splitwith", new object[] { temp78, cons60.Tail });
+                        if (!(temp79 is object[] { Length: 2 } tuple80))
+                        {
+                            throw Failure("badmatch", temp79);
+                        }
+                        _ = temp79;
+                        object temp81 = new Link(cons60.Head, tuple80[0]);
+                        object temp82 = Pass_v3_core.Run_lc_guard_tests_2(temp81, arg3);
+                        if (!(temp82 is object[] { Length: 2 } tuple83))
+                        {
+                            throw Failure("badmatch", temp82);
+                        }
+                        _ = temp82;
+                        object temp84 = new object[] { "ifilter", temp74, tuple83[0] };
+                        _ = temp84;
+                        object temp85 = new Link(temp84, arg4);
+                        next0 = arg0;
+                        next1 = tuple80[1];
+                        next2 = arg2;
+                        next3 = tuple83[1];
+                        next4 = temp85;
+                        continue;
                     }
-                    _ = temp86;
-                    object temp88 = new object[] { tuple87[1], tuple87[0] };
-                    object temp89 = new object[] { "ifilter", temp74, temp88 };
-                    _ = temp89;
-                    object temp90 = new Link(temp89, arg4);
-                    next0 = arg0;
-                    next1 = cons60.Tail;
-                    next2 = arg2;
-                    next3 = tuple87[2];
-                    next4 = temp90;
-                    continue;
+                    if (temp75 is "false")
+                    {
+                        object temp86 = Pass_v3_core.Run_novars_2(cons60.Head, arg3);
+                        if (!(temp86 is object[] { Length: 3 } tuple87))
+                        {
+                            throw Failure("badmatch", temp86);
+                        }
+                        _ = temp86;
+                        object temp88 = new object[] { tuple87[1], tuple87[0] };
+                        object temp89 = new object[] { "ifilter", temp74, temp88 };
+                        _ = temp89;
+                        object temp90 = new Link(temp89, arg4);
+                        next0 = arg0;
+                        next1 = cons60.Tail;
+                        next2 = arg2;
+                        next3 = tuple87[2];
+                        next4 = temp90;
+                        continue;
+                    }
+                    throw Failure("case_clause", temp75);
                 }
-                throw Failure("case_clause", temp75);
+                throw Failure("case_clause", temp61);
             }
-            throw Failure("case_clause", temp61);
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            object temp91 = Builtin("lists", "reverse", new object[] { arg4 });
-            return new object[] { temp91, arg3 };
-        }
-        throw NoClause("v3_core", "preprocess_quals", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            if (ReferenceEquals(arg1, Empty))
+            {
+                object temp91 = Builtin("lists", "reverse", new object[] { arg4 });
+
+                return new object[] { temp91, arg3 };
+            }
+            throw NoClause("v3_core", "preprocess_quals", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
@@ -2708,6 +3236,7 @@ internal static partial class Pass_v3_core
             record29[12] = temp24;
             record29[9] = temp26;
             record29[10] = temp28;
+
             return record29;
         }
         if (ReferenceEquals(arg0, Empty))
@@ -2720,41 +3249,46 @@ internal static partial class Pass_v3_core
     // v3_core:get_nomatch_total/1
     internal static object Run_get_nomatch_total_1(object arg0)
     {
-            object temp6 = new Closure(1, args2 =>
+        object temp6 = new Closure(1, args2 =>
+        {
+            object result4;
+            object merged_X_5;
+            result4 = Binary("=:=", args2[0], "skip");
+            merged_X_5 = args2[0];
+
+            return result4;
+        });
+        object temp7 = Builtin("lists", "all", new object[] { temp6, arg0 });
+        if (temp7 is "true")
+        {
+            return "skip";
+        }
+        if (temp7 is "false")
+        {
+            object temp13 = new Closure(
+                1,
+                args9 =>
             {
-                object result4;
-                object merged_X_5;
-                    result4 = Binary("=:=", args2[0], "skip");
-                merged_X_5 = args2[0];
-                return result4;
-            });
-            object temp7 = Builtin("lists", "all", new object[] { temp6, arg0 });
-            if (temp7 is "true")
-            {
-                return "skip";
+                object result11;
+                object merged_X_12;
+                result11 = Binary("=:=", args9[0], "skip");
+                merged_X_12 = args9[0];
+
+                return result11;
             }
-            if (temp7 is "false")
+            );
+            object temp14 = Builtin("lists", "any", new object[] { temp13, arg0 });
+            if (temp14 is "true")
             {
-                object temp13 = new Closure(1, args9 =>
-                {
-                    object result11;
-                    object merged_X_12;
-                        result11 = Binary("=:=", args9[0], "skip");
-                    merged_X_12 = args9[0];
-                    return result11;
-                });
-                object temp14 = Builtin("lists", "any", new object[] { temp13, arg0 });
-                if (temp14 is "true")
-                {
-                    return "mixed";
-                }
-                if (temp14 is "false")
-                {
-                    return "strict";
-                }
-                throw Failure("case_clause", temp14);
+                return "mixed";
             }
-            throw Failure("case_clause", temp7);
+            if (temp14 is "false")
+            {
+                return "strict";
+            }
+            throw Failure("case_clause", temp14);
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // v3_core:is_generator/1
@@ -2788,7 +3322,8 @@ internal static partial class Pass_v3_core
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // v3_core:get_strict_patterns/3
@@ -2799,72 +3334,73 @@ internal static partial class Pass_v3_core
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "generate_strict" && arg1 is object[] { Length: 2 } tuple4)
-        {
-            object temp5 = Pass_v3_core.Run_list_gen_pattern_3(tuple3[2], tuple4[0], tuple4[1]);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "generate_strict" && arg1 is object[] { Length: 2 } tuple4)
             {
-                throw Failure("badmatch", temp5);
+                object temp5 = Pass_v3_core.Run_list_gen_pattern_3(tuple3[2], tuple4[0], tuple4[1]);
+                if (!(temp5 is object[] { Length: 2 } tuple6))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                object temp7 = Pass_v3_core.Run_lit_vars_1(tuple6[0]);
+                _ = temp7;
+                object temp8 = new object[] { tuple4[0], tuple6[1] };
+                object temp9 = Binary("\u002B\u002B", temp7, arg2);
+                next0 = cons2.Tail;
+                next1 = temp8;
+                next2 = temp9;
+                continue;
             }
-            _ = temp5;
-            object temp7 = Pass_v3_core.Run_lit_vars_1(tuple6[0]);
-            _ = temp7;
-            object temp8 = new object[] { tuple4[0], tuple6[1] };
-            object temp9 = Binary("\u002B\u002B", temp7, arg2);
-            next0 = cons2.Tail;
-            next1 = temp8;
-            next2 = temp9;
-            continue;
-        }
-        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "b_generate_strict" && arg1 is object[] { Length: 2 } tuple12)
-        {
-            object temp13 = Pass_v3_core.Run_pattern_2(tuple11[2], tuple12[1]);
-            if (!(temp13 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 3 } tuple15 && tuple15[0] is "ibinary"))
+            if (arg0 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "b_generate_strict" && arg1 is object[] { Length: 2 } tuple12)
             {
-                throw Failure("badmatch", temp13);
+                object temp13 = Pass_v3_core.Run_pattern_2(tuple11[2], tuple12[1]);
+                if (!(temp13 is object[] { Length: 2 } tuple14 && tuple14[0] is object[] { Length: 3 } tuple15 && tuple15[0] is "ibinary"))
+                {
+                    throw Failure("badmatch", temp13);
+                }
+                _ = temp13;
+                object temp16 = Pass_v3_core.Run_ibitstr_vars_1(tuple15[2]);
+                _ = temp16;
+                object temp17 = new object[] { tuple12[0], tuple14[1] };
+                object temp18 = Binary("\u002B\u002B", temp16, arg2);
+                next0 = cons10.Tail;
+                next1 = temp17;
+                next2 = temp18;
+                continue;
             }
-            _ = temp13;
-            object temp16 = Pass_v3_core.Run_ibitstr_vars_1(tuple15[2]);
-            _ = temp16;
-            object temp17 = new object[] { tuple12[0], tuple14[1] };
-            object temp18 = Binary("\u002B\u002B", temp16, arg2);
-            next0 = cons10.Tail;
-            next1 = temp17;
-            next2 = temp18;
-            continue;
-        }
-        if (arg0 is Link cons19 && cons19.Head is object[] { Length: 4 } tuple20 && tuple20[0] is "m_generate_strict" && tuple20[2] is object[] { Length: 4 } tuple21 && tuple21[0] is "map_field_exact" && arg1 is object[] { Length: 2 } tuple22)
-        {
-            object temp23 = new object[] { "cons", tuple20[1], tuple21[2], tuple21[3] };
-            object temp24 = Pass_v3_core.Run_list_gen_pattern_3(temp23, tuple22[0], tuple22[1]);
-            if (!(temp24 is object[] { Length: 2 } tuple25))
+            if (arg0 is Link cons19 && cons19.Head is object[] { Length: 4 } tuple20 && tuple20[0] is "m_generate_strict" && tuple20[2] is object[] { Length: 4 } tuple21 && tuple21[0] is "map_field_exact" && arg1 is object[] { Length: 2 } tuple22)
             {
-                throw Failure("badmatch", temp24);
+                object temp23 = new object[] { "cons", tuple20[1], tuple21[2], tuple21[3] };
+                object temp24 = Pass_v3_core.Run_list_gen_pattern_3(temp23, tuple22[0], tuple22[1]);
+                if (!(temp24 is object[] { Length: 2 } tuple25))
+                {
+                    throw Failure("badmatch", temp24);
+                }
+                _ = temp24;
+                object temp26 = Pass_v3_core.Run_lit_vars_1(tuple25[0]);
+                _ = temp26;
+                object temp27 = new object[] { tuple22[0], tuple25[1] };
+                object temp28 = Binary("\u002B\u002B", temp26, arg2);
+                next0 = cons19.Tail;
+                next1 = temp27;
+                next2 = temp28;
+                continue;
             }
-            _ = temp24;
-            object temp26 = Pass_v3_core.Run_lit_vars_1(tuple25[0]);
-            _ = temp26;
-            object temp27 = new object[] { tuple22[0], tuple25[1] };
-            object temp28 = Binary("\u002B\u002B", temp26, arg2);
-            next0 = cons19.Tail;
-            next1 = temp27;
-            next2 = temp28;
-            continue;
-        }
-        if (arg0 is Link cons29 && arg1 is object[] { Length: 2 } tuple30)
-        {
-            object temp31 = new object[] { tuple30[0], tuple30[1] };
-            next0 = cons29.Tail;
-            next1 = temp31;
-            next2 = arg2;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp32 = Pass_sets.Run_from_list_1(arg2);
-            return Pass_sets.Run_to_list_1(temp32);
-        }
-        throw NoClause("v3_core", "get_strict_patterns", new object[] { arg0, arg1, arg2 });
+            if (arg0 is Link cons29 && arg1 is object[] { Length: 2 } tuple30)
+            {
+                object temp31 = new object[] { tuple30[0], tuple30[1] };
+                next0 = cons29.Tail;
+                next1 = temp31;
+                next2 = arg2;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp32 = Pass_sets.Run_from_list_1(arg2);
+
+                return Pass_sets.Run_to_list_1(temp32);
+            }
+            throw NoClause("v3_core", "get_strict_patterns", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2877,16 +3413,18 @@ internal static partial class Pass_v3_core
             _ = temp3;
             object temp4 = Pass_v3_core.Run_replace_vars_2(tuple2[2], arg1);
             _ = temp4;
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp5 = ListOn(Empty, new object[] { });
             object temp6 = new object[] { "c_cons", temp5, temp4, temp3 };
+
             return Pass_v3_core.Run_no_vars_1(temp6);
         }
         if (arg0 is object[] { Length: 3 } tuple7 && tuple7[0] is "c_tuple")
         {
             object temp8 = Pass_v3_core.Run_replace_list_vars_3("tuple", tuple7[2], arg1);
             _ = temp8;
-            object temp9 = ListOn(Empty, new object[] {  });
+            object temp9 = ListOn(Empty, new object[] { });
             object temp10 = new object[] { "c_tuple", temp9, temp8 };
+
             return Pass_v3_core.Run_no_vars_1(temp10);
         }
         if (arg0 is object[] { Length: 5 } tuple11 && tuple11[0] is "imap")
@@ -2897,6 +3435,7 @@ internal static partial class Pass_v3_core
             var record14 = (object[])Record(temp13, "imap", 5).Clone();
             record14[3] = temp12;
             object temp15 = record14;
+
             return Pass_v3_core.Run_no_vars_1(temp15);
         }
         if (arg0 is object[] { Length: 5 } tuple16 && tuple16[0] is "imappair")
@@ -2910,9 +3449,10 @@ internal static partial class Pass_v3_core
             object temp21 = Pass_v3_core.Run_no_vars_1(temp20);
             if (temp21 is object[] { Length: 3 } tuple23 && tuple23[0] is "c_var" && tuple23[2] is "_")
             {
-                return ListOn(Empty, new object[] {  });
+                return ListOn(Empty, new object[] { });
             }
-                return temp21;
+
+            return temp21;
         }
         if (arg0 is object[] { Length: 3 } tuple24 && tuple24[0] is "c_var" && tuple24[2] is "_")
         {
@@ -2930,11 +3470,13 @@ internal static partial class Pass_v3_core
                 object temp28 = arg0;
                 var record29 = (object[])Record(temp28, "c_var", 3).Clone();
                 record29[2] = "_";
+
                 return record29;
             }
             throw Failure("case_clause", temp26);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // v3_core:replace_list_vars/3
@@ -2947,12 +3489,13 @@ internal static partial class Pass_v3_core
             foreach (object item4 in Each(temp3))
             {
                 object temp5 = Pass_v3_core.Run_replace_vars_2(item4, arg2);
-                object temp6 = ListOn(Empty, new object[] {  });
+                object temp6 = ListOn(Empty, new object[] { });
                 if (Truth(Binary("=/=", temp5, temp6)))
                 {
                     items2.Add(Pass_v3_core.Run_replace_vars_2(item4, arg2));
                 }
             }
+
             return From(items2);
         }
         if (arg0 is "tuple")
@@ -2963,6 +3506,7 @@ internal static partial class Pass_v3_core
             {
                 items7.Add(Pass_v3_core.Run_replace_vars_2(item9, arg2));
             }
+
             return From(items7);
         }
         throw NoClause("v3_core", "replace_list_vars", new object[] { arg0, arg1, arg2 });
@@ -2971,37 +3515,45 @@ internal static partial class Pass_v3_core
     // v3_core:no_vars/1
     internal static object Run_no_vars_1(object arg0)
     {
-            object temp2 = Pass_v3_core.Run_lit_vars_1(arg0);
-            _ = temp2;
-            object temp7 = new Closure(1, args3 =>
-            {
-                object result5;
-                object merged_V_6;
-                    result5 = Binary("=:=", args3[0], "_");
-                merged_V_6 = args3[0];
-                return result5;
-            });
-            object temp8 = Builtin("lists", "all", new object[] { temp7, temp2 });
-            if (temp8 is "true")
-            {
-                object temp10 = ListOn(Empty, new object[] {  });
-                return new object[] { "c_var", temp10, "_" };
-            }
-            if (temp8 is "false")
-            {
-                return arg0;
-            }
-            throw Failure("case_clause", temp8);
+        object temp2 = Pass_v3_core.Run_lit_vars_1(arg0);
+        _ = temp2;
+        object temp7 = new Closure(1, args3 =>
+        {
+            object result5;
+            object merged_V_6;
+            result5 = Binary("=:=", args3[0], "_");
+            merged_V_6 = args3[0];
+
+            return result5;
+        });
+        object temp8 = Builtin("lists", "all", new object[] { temp7, temp2 });
+        if (temp8 is "true")
+        {
+            object temp10 = ListOn(Empty, new object[] { });
+
+            return new object[] { "c_var", temp10, "_" };
+        }
+        if (temp8 is "false")
+        {
+            return arg0;
+        }
+        throw Failure("case_clause", temp8);
     }
 
     // v3_core:get_qual_anno/1
     internal static object Run_get_qual_anno_1(object arg0)
     {
-            return Builtin("erlang", "element", new object[] { 2L, arg0 });
+        return Builtin("erlang", "element", new object[] { 2L, arg0 });
     }
 
     // v3_core:generator/5
-    internal static object Run_generator_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_generator_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -3010,498 +3562,504 @@ internal static partial class Pass_v3_core
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "match")
-        {
-            object temp3 = Pass_v3_core.Run_rewrite_compr_assign_2(tuple2[2], tuple2[3]);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+            if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "match")
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = new object[] { "nil", tuple2[1] };
-            object temp6 = new object[] { "cons", tuple2[1], tuple4[1], temp5 };
-            object temp7 = new object[] { "generate_strict", tuple2[1], tuple4[0], temp6 };
-            next0 = arg0;
-            next1 = temp7;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            continue;
-        }
-        if (arg1 is object[] { Length: 4 } tuple8 && (Guard(() =>
-        {
-            return Binary("=:=", tuple8[0], "generate");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple8[0], "generate_strict");
-        })))
-        {
-            object temp9 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
-            _ = temp9;
-            object temp10 = Pass_v3_core.Run_lineno_anno_2(tuple8[1], arg4);
-            _ = temp10;
-            object temp11 = Pass_v3_core.Run_list_gen_pattern_3(tuple8[2], arg0, arg4);
-            if (!(temp11 is object[] { Length: 2 } tuple12))
-            {
-                throw Failure("badmatch", temp11);
-            }
-            _ = temp11;
-            object temp13 = Pass_v3_core.Run_new_vars_2(2L, tuple12[1]);
-            if (!(temp13 is object[] { Length: 2 } tuple14 && tuple14[0] is Link cons15 && cons15.Tail is Link cons16 && ReferenceEquals(cons16.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp13);
-            }
-            _ = temp13;
-            object temp17 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple14[1]);
-            if (!(temp17 is object[] { Length: 2 } tuple18))
-            {
-                throw Failure("badmatch", temp17);
-            }
-            _ = temp17;
-            object temp19 = tuple12[0];
-            object result20;
-            if (temp19 is "nomatch")
-            {
-                result20 = "nomatch";
-            }
-            else
-            {
-                result20 = Pass_cerl.Run_ann_c_cons_3(temp9, tuple12[0], cons15.Head);
-            }
-            object temp21 = result20;
-            _ = temp21;
-            object temp22 = new object[] { arg3, temp21, tuple8[0] };
-            object result23;
-            if (temp22 is object[] { Length: 3 } tuple24 && ReferenceEquals(tuple24[0], Empty))
-            {
-                result23 = Pass_cerl.Run_ann_c_cons_3(temp9, cons16.Head, cons15.Head);
-            }
-            else if (temp22 is object[] { Length: 3 } tuple25 && tuple25[1] is "nomatch")
-            {
-                result23 = Pass_cerl.Run_ann_c_cons_3(temp9, cons16.Head, cons15.Head);
-            }
-            else if (temp22 is object[] { Length: 3 } tuple26 && tuple26[2] is "generate")
-            {
-                object temp27 = Pass_v3_core.Run_replace_vars_2(tuple12[0], arg3);
-                _ = temp27;
-                result23 = Pass_cerl.Run_ann_c_cons_3(temp9, temp27, cons15.Head);
-            }
-            else if (temp22 is object[] { Length: 3 } tuple28 && tuple28[2] is "generate_strict")
-            {
-                result23 = temp21;
-            }
-            else
-            {
-                throw Failure("case_clause", temp22);
-            }
-            object temp29 = result23;
-            _ = temp29;
-            object temp30 = tuple8[0];
-            object result31;
-            if (temp30 is "generate")
-            {
-                result31 = "skip";
-            }
-            else if (temp30 is "generate_strict")
-            {
-                result31 = cons16.Head;
-            }
-            else
-            {
-                throw Failure("case_clause", temp30);
-            }
-            object temp32 = result31;
-            _ = temp32;
-            object temp33 = Pass_v3_core.Run_safe_2(tuple8[3], tuple18[1]);
-            if (!(temp33 is object[] { Length: 3 } tuple34))
-            {
-                throw Failure("badmatch", temp33);
-            }
-            _ = temp33;
-            object temp35 = ListOn(Empty, new object[] {  });
-            object temp36 = ListOn(Empty, new object[] {  });
-            object temp37 = new object[] { "a", temp35, temp36, temp10 };
-            object temp38 = ListOn(Empty, new object[] {  });
-            object temp39 = new object[] { "c_literal", temp9, temp38 };
-            object temp40 = new object[] { tuple34[1], tuple34[0] };
-            object temp41 = new object[] { "nomatch", "ignore" };
-            object temp42 = new object[] { "igen", temp37, temp21, tuple18[0], temp29, temp32, cons15.Head, temp39, temp40, temp41 };
-            _ = temp42;
-            return new object[] { temp42, tuple34[2] };
-        }
-        if (arg1 is object[] { Length: 4 } tuple43 && (Guard(() =>
-        {
-            return Binary("=:=", tuple43[0], "b_generate");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple43[0], "b_generate_strict");
-        })))
-        {
-            object temp44 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
-            _ = temp44;
-            object temp45 = Pass_v3_core.Run_lineno_anno_2(tuple43[1], arg4);
-            _ = temp45;
-            object temp46 = ListOn(Empty, new object[] {  });
-            object temp47 = ListOn(Empty, new object[] {  });
-            object temp48 = new object[] { "a", temp46, temp47, temp45 };
-            _ = temp48;
-            object tried49;
-            try
-            {
-                tried49 = Pass_v3_core.Run_pattern_2(tuple43[2], arg4);
-            }
-            catch (Fault exc50)
-            {
-                object temp51 = exc50.Triple;
-                if (temp51 is object[] { Length: 3 } tuple53 && tuple53[0] is "throw" && tuple53[1] is "nomatch")
+                object temp3 = Pass_v3_core.Run_rewrite_compr_assign_2(tuple2[2], tuple2[3]);
+                if (!(temp3 is object[] { Length: 2 } tuple4))
                 {
-                    object temp54 = Pass_v3_core.Run_safe_2(tuple43[3], arg4);
-                    if (!(temp54 is object[] { Length: 3 } tuple55))
-                    {
-                        throw Failure("badmatch", temp54);
-                    }
-                    _ = temp54;
-                    object temp56 = ListOn(Empty, new object[] {  });
-                    object temp57 = ListOn(Empty, new object[] {  });
-                    object temp58 = new object[] { "a", temp56, temp57, temp45 };
-                    object temp59 = ListOn(Empty, new object[] {  });
-                    object temp60 = ListOn(Empty, new object[] {  });
-                    object temp61 = new object[] { "c_var", temp60, "_" };
-                    object temp62 = new object[] { tuple55[1], tuple55[0] };
-                    object temp63 = new object[] { "nomatch", "ignore" };
-                    object temp64 = new object[] { "igen", temp58, "nomatch", temp59, "nomatch", "skip", "undefined", temp61, temp62, temp63 };
-                    _ = temp64;
-                    return new object[] { temp64, tuple55[2] };
+                    throw Failure("badmatch", temp3);
                 }
-                throw;
+                _ = temp3;
+                object temp5 = new object[] { "nil", tuple2[1] };
+                object temp6 = new object[] { "cons", tuple2[1], tuple4[1], temp5 };
+                object temp7 = new object[] { "generate_strict", tuple2[1], tuple4[0], temp6 };
+                next0 = arg0;
+                next1 = temp7;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                continue;
             }
-            if (tried49 is object[] { Length: 2 } tuple66 && tuple66[0] is object[] { Length: 3 } tuple67 && tuple67[0] is "ibinary" && Guard(() =>
+            if (arg1 is object[] { Length: 4 } tuple8 && (Guard(() =>
             {
-                return Binary("=:=", tuple43[0], "b_generate");
-            }))
+                return Binary("=:=", tuple8[0], "generate");
+            }) || Guard(() =>
             {
-                object temp68 = Pass_v3_core.Run_append_tail_segment_2(tuple67[2], tuple66[1]);
-                if (!(temp68 is object[] { Length: 4 } tuple69))
+                return Binary("=:=", tuple8[0], "generate_strict");
+            })))
+            {
+                object temp9 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
+                _ = temp9;
+                object temp10 = Pass_v3_core.Run_lineno_anno_2(tuple8[1], arg4);
+                _ = temp10;
+                object temp11 = Pass_v3_core.Run_list_gen_pattern_3(tuple8[2], arg0, arg4);
+                if (!(temp11 is object[] { Length: 2 } tuple12))
                 {
-                    throw Failure("badmatch", temp68);
+                    throw Failure("badmatch", temp11);
                 }
-                _ = temp68;
-                object temp70 = tuple66[0];
-                var record71 = (object[])Record(temp70, "ibinary", 3).Clone();
-                record71[2] = tuple69[0];
-                object temp72 = record71;
-                _ = temp72;
-                object temp73 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple69[3]);
-                if (!(temp73 is object[] { Length: 2 } tuple74))
+                _ = temp11;
+                object temp13 = Pass_v3_core.Run_new_vars_2(2L, tuple12[1]);
+                if (!(temp13 is object[] { Length: 2 } tuple14 && tuple14[0] is Link cons15 && cons15.Tail is Link cons16 && ReferenceEquals(cons16.Tail, Empty)))
                 {
-                    throw Failure("badmatch", temp73);
+                    throw Failure("badmatch", temp13);
                 }
-                _ = temp73;
-                object temp75 = ListOn(Empty, new object[] {  });
-                object temp76 = Pass_v3_core.Run_skip_segments_3(tuple69[0], tuple74[1], temp75);
-                if (!(temp76 is object[] { Length: 2 } tuple77))
+                _ = temp13;
+                object temp17 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple14[1]);
+                if (!(temp17 is object[] { Length: 2 } tuple18))
                 {
-                    throw Failure("badmatch", temp76);
+                    throw Failure("badmatch", temp17);
                 }
-                _ = temp76;
-                object temp78 = tuple66[0];
-                var record79 = (object[])Record(temp78, "ibinary", 3).Clone();
-                record79[2] = tuple77[0];
-                object temp80 = record79;
-                _ = temp80;
-                object temp81 = Pass_v3_core.Run_safe_2(tuple43[3], tuple77[1]);
-                if (!(temp81 is object[] { Length: 3 } tuple82))
+                _ = temp17;
+                object temp19 = tuple12[0];
+                object result20;
+                if (temp19 is "nomatch")
                 {
-                    throw Failure("badmatch", temp81);
-                }
-                _ = temp81;
-                object temp83 = ListOn(Empty, new object[] {  });
-                object temp84 = ListOn(Empty, new object[] {  });
-                object temp85 = new object[] { "a", temp83, temp84, temp44 };
-                object temp86 = new Link(tuple69[2], Empty);
-                object temp87 = new object[] { "ibinary", temp85, temp86 };
-                object temp88 = new object[] { tuple82[1], tuple82[0] };
-                object temp89 = new object[] { "nomatch", "ignore" };
-                object temp90 = new object[] { "igen", temp48, temp72, tuple74[0], temp80, "skip", tuple69[1], temp87, temp88, temp89 };
-                _ = temp90;
-                return new object[] { temp90, tuple82[2] };
-            }
-            if (tried49 is object[] { Length: 2 } tuple91 && tuple91[0] is object[] { Length: 3 } tuple92 && tuple92[0] is "ibinary" && Guard(() =>
-            {
-                return Binary("=:=", tuple43[0], "b_generate_strict");
-            }))
-            {
-                object temp93 = Pass_v3_core.Run_append_tail_segment_2(tuple92[2], tuple91[1]);
-                if (!(temp93 is object[] { Length: 4 } tuple94))
-                {
-                    throw Failure("badmatch", temp93);
-                }
-                _ = temp93;
-                object temp95 = tuple91[0];
-                var record96 = (object[])Record(temp95, "ibinary", 3).Clone();
-                record96[2] = tuple94[0];
-                object temp97 = record96;
-                _ = temp97;
-                object temp98 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple94[3]);
-                if (!(temp98 is object[] { Length: 2 } tuple99))
-                {
-                    throw Failure("badmatch", temp98);
-                }
-                _ = temp98;
-                object temp100 = Pass_v3_core.Run_safe_2(tuple43[3], tuple99[1]);
-                if (!(temp100 is object[] { Length: 3 } tuple101))
-                {
-                    throw Failure("badmatch", temp100);
-                }
-                _ = temp100;
-                object temp102 = ListOn(Empty, new object[] {  });
-                object temp103 = ListOn(Empty, new object[] {  });
-                object temp104 = new object[] { "a", temp102, temp103, temp44 };
-                object temp105 = new Link(tuple94[2], Empty);
-                object temp106 = new object[] { "ibinary", temp104, temp105 };
-                object temp107 = ListOn(Empty, new object[] {  });
-                object temp108 = ListOn(Empty, new object[] {  });
-                object temp109 = new object[] { "a", temp107, temp108, temp44 };
-                object temp110 = ListOn(Empty, new object[] {  });
-                object temp111 = new object[] { "ibinary", temp109, temp110 };
-                object temp112 = new object[] { tuple101[1], tuple101[0] };
-                object temp113 = new object[] { "nomatch", "ignore" };
-                object temp114 = new object[] { "igen", temp48, temp97, tuple99[0], temp106, tuple94[1], tuple94[1], temp111, temp112, temp113 };
-                _ = temp114;
-                return new object[] { temp114, tuple101[2] };
-            }
-            throw Failure("try_clause", tried49);
-        }
-        if (arg1 is object[] { Length: 4 } tuple115 && tuple115[2] is object[] { Length: 4 } tuple116 && tuple116[0] is "map_field_exact" && (Guard(() =>
-        {
-            return Binary("=:=", tuple115[0], "m_generate");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", tuple115[0], "m_generate_strict");
-        })))
-        {
-            object temp117 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
-            _ = temp117;
-            object temp118 = Pass_v3_core.Run_lineno_anno_2(tuple115[1], arg4);
-            _ = temp118;
-            object temp119 = new object[] { "cons", tuple115[1], tuple116[2], tuple116[3] };
-            object temp120 = Pass_v3_core.Run_list_gen_pattern_3(temp119, arg0, arg4);
-            if (!(temp120 is object[] { Length: 2 } tuple121))
-            {
-                throw Failure("badmatch", temp120);
-            }
-            _ = temp120;
-            object temp122 = Pass_v3_core.Run_new_vars_2(5L, tuple121[1]);
-            if (!(temp122 is object[] { Length: 2 } tuple123 && tuple123[0] is Link cons124 && cons124.Tail is Link cons125 && cons125.Tail is Link cons126 && cons126.Tail is Link cons127 && cons127.Tail is Link cons128 && ReferenceEquals(cons128.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp122);
-            }
-            _ = temp122;
-            object temp129 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple123[1]);
-            if (!(temp129 is object[] { Length: 2 } tuple130))
-            {
-                throw Failure("badmatch", temp129);
-            }
-            _ = temp129;
-            object temp131 = Pass_v3_core.Run_safe_2(tuple115[3], tuple130[1]);
-            if (!(temp131 is object[] { Length: 3 } tuple132))
-            {
-                throw Failure("badmatch", temp131);
-            }
-            _ = temp131;
-            object temp133 = tuple121[0];
-            object result134;
-            if (temp133 is "nomatch")
-            {
-                result134 = "nomatch";
-            }
-            else if (temp133 is object[] { Length: 4 } tuple135 && tuple135[0] is "c_cons")
-            {
-                object temp136 = ListOn(Empty, new object[] {  });
-                object temp137 = ListOn(Empty, new object[] { tuple135[2], tuple135[3], cons126.Head });
-                result134 = new object[] { "c_tuple", temp136, temp137 };
-            }
-            else if (temp133 is object[] { Length: 3 } tuple138 && tuple138[0] is "c_literal" && tuple138[2] is Link cons139)
-            {
-                object temp140 = ListOn(Empty, new object[] {  });
-                object temp141 = ListOn(Empty, new object[] {  });
-                object temp142 = new object[] { "c_literal", temp141, cons139.Head };
-                object temp143 = ListOn(Empty, new object[] {  });
-                object temp144 = new object[] { "c_literal", temp143, cons139.Tail };
-                object temp145 = ListOn(Empty, new object[] { temp142, temp144, cons126.Head });
-                result134 = new object[] { "c_tuple", temp140, temp145 };
-            }
-            else
-            {
-                result134 = "nomatch";
-            }
-            object temp146 = result134;
-            _ = temp146;
-            object temp147 = new object[] { arg3, tuple121[0], tuple115[0] };
-            object result148;
-            if (temp147 is object[] { Length: 3 } tuple149 && ReferenceEquals(tuple149[0], Empty))
-            {
-                object temp150 = ListOn(Empty, new object[] {  });
-                object temp151 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
-                result148 = new object[] { "c_tuple", temp150, temp151 };
-            }
-            else if (temp147 is object[] { Length: 3 } tuple152 && tuple152[1] is "nomatch")
-            {
-                object temp153 = ListOn(Empty, new object[] {  });
-                object temp154 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
-                result148 = new object[] { "c_tuple", temp153, temp154 };
-            }
-            else if (temp147 is object[] { Length: 3 } tuple155 && tuple155[2] is "m_generate")
-            {
-                object temp156 = Pass_v3_core.Run_replace_vars_2(tuple121[0], arg3);
-                _ = temp156;
-                object temp157 = temp156;
-                object result158;
-                if (temp157 is object[] { Length: 3 } tuple159 && tuple159[0] is "c_var" && tuple159[2] is "_")
-                {
-                    object temp160 = ListOn(Empty, new object[] {  });
-                    object temp161 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
-                    result158 = new object[] { "c_tuple", temp160, temp161 };
+                    result20 = "nomatch";
                 }
                 else
                 {
-                    object temp162 = ListOn(Empty, new object[] {  });
-                    object temp163 = Pass_cerl.Run_cons_hd_1(temp156);
-                    object temp164 = Pass_cerl.Run_cons_tl_1(temp156);
-                    object temp165 = ListOn(Empty, new object[] { temp163, temp164, cons126.Head });
-                    result158 = new object[] { "c_tuple", temp162, temp165 };
+                    result20 = Pass_cerl.Run_ann_c_cons_3(temp9, tuple12[0], cons15.Head);
                 }
-                result148 = result158;
+                object temp21 = result20;
+                _ = temp21;
+                object temp22 = new object[] { arg3, temp21, tuple8[0] };
+                object result23;
+                if (temp22 is object[] { Length: 3 } tuple24 && ReferenceEquals(tuple24[0], Empty))
+                {
+                    result23 = Pass_cerl.Run_ann_c_cons_3(temp9, cons16.Head, cons15.Head);
+                }
+                else if (temp22 is object[] { Length: 3 } tuple25 && tuple25[1] is "nomatch")
+                {
+                    result23 = Pass_cerl.Run_ann_c_cons_3(temp9, cons16.Head, cons15.Head);
+                }
+                else if (temp22 is object[] { Length: 3 } tuple26 && tuple26[2] is "generate")
+                {
+                    object temp27 = Pass_v3_core.Run_replace_vars_2(tuple12[0], arg3);
+                    _ = temp27;
+                    result23 = Pass_cerl.Run_ann_c_cons_3(temp9, temp27, cons15.Head);
+                }
+                else if (temp22 is object[] { Length: 3 } tuple28 && tuple28[2] is "generate_strict")
+                {
+                    result23 = temp21;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp22);
+                }
+                object temp29 = result23;
+                _ = temp29;
+                object temp30 = tuple8[0];
+                object result31;
+                if (temp30 is "generate")
+                {
+                    result31 = "skip";
+                }
+                else if (temp30 is "generate_strict")
+                {
+                    result31 = cons16.Head;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp30);
+                }
+                object temp32 = result31;
+                _ = temp32;
+                object temp33 = Pass_v3_core.Run_safe_2(tuple8[3], tuple18[1]);
+                if (!(temp33 is object[] { Length: 3 } tuple34))
+                {
+                    throw Failure("badmatch", temp33);
+                }
+                _ = temp33;
+                object temp35 = ListOn(Empty, new object[] { });
+                object temp36 = ListOn(Empty, new object[] { });
+                object temp37 = new object[] { "a", temp35, temp36, temp10 };
+                object temp38 = ListOn(Empty, new object[] { });
+                object temp39 = new object[] { "c_literal", temp9, temp38 };
+                object temp40 = new object[] { tuple34[1], tuple34[0] };
+                object temp41 = new object[] { "nomatch", "ignore" };
+                object temp42 = new object[] { "igen", temp37, temp21, tuple18[0], temp29, temp32, cons15.Head, temp39, temp40, temp41 };
+                _ = temp42;
+
+                return new object[] { temp42, tuple34[2] };
             }
-            else if (temp147 is object[] { Length: 3 } tuple166 && tuple166[2] is "m_generate_strict")
+            if (arg1 is object[] { Length: 4 } tuple43 && (Guard(() =>
             {
-                result148 = temp146;
-            }
-            else
+                return Binary("=:=", tuple43[0], "b_generate");
+            }) || Guard(() =>
             {
-                throw Failure("case_clause", temp147);
-            }
-            object temp167 = result148;
-            _ = temp167;
-            object temp168 = tuple115[0];
-            object result169;
-            if (temp168 is "m_generate")
+                return Binary("=:=", tuple43[0], "b_generate_strict");
+            })))
             {
-                result169 = "skip";
+                object temp44 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
+                _ = temp44;
+                object temp45 = Pass_v3_core.Run_lineno_anno_2(tuple43[1], arg4);
+                _ = temp45;
+                object temp46 = ListOn(Empty, new object[] { });
+                object temp47 = ListOn(Empty, new object[] { });
+                object temp48 = new object[] { "a", temp46, temp47, temp45 };
+                _ = temp48;
+                object tried49;
+                try
+                {
+                    tried49 = Pass_v3_core.Run_pattern_2(tuple43[2], arg4);
+                }
+                catch (Fault exc50)
+                {
+                    object temp51 = exc50.Triple;
+                    if (temp51 is object[] { Length: 3 } tuple53 && tuple53[0] is "throw" && tuple53[1] is "nomatch")
+                    {
+                        object temp54 = Pass_v3_core.Run_safe_2(tuple43[3], arg4);
+                        if (!(temp54 is object[] { Length: 3 } tuple55))
+                        {
+                            throw Failure("badmatch", temp54);
+                        }
+                        _ = temp54;
+                        object temp56 = ListOn(Empty, new object[] { });
+                        object temp57 = ListOn(Empty, new object[] { });
+                        object temp58 = new object[] { "a", temp56, temp57, temp45 };
+                        object temp59 = ListOn(Empty, new object[] { });
+                        object temp60 = ListOn(Empty, new object[] { });
+                        object temp61 = new object[] { "c_var", temp60, "_" };
+                        object temp62 = new object[] { tuple55[1], tuple55[0] };
+                        object temp63 = new object[] { "nomatch", "ignore" };
+                        object temp64 = new object[] { "igen", temp58, "nomatch", temp59, "nomatch", "skip", "undefined", temp61, temp62, temp63 };
+                        _ = temp64;
+
+                        return new object[] { temp64, tuple55[2] };
+                    }
+                    throw;
+                }
+                if (tried49 is object[] { Length: 2 } tuple66 && tuple66[0] is object[] { Length: 3 } tuple67 && tuple67[0] is "ibinary" && Guard(() =>
+                {
+                    return Binary("=:=", tuple43[0], "b_generate");
+                }))
+                {
+                    object temp68 = Pass_v3_core.Run_append_tail_segment_2(tuple67[2], tuple66[1]);
+                    if (!(temp68 is object[] { Length: 4 } tuple69))
+                    {
+                        throw Failure("badmatch", temp68);
+                    }
+                    _ = temp68;
+                    object temp70 = tuple66[0];
+                    var record71 = (object[])Record(temp70, "ibinary", 3).Clone();
+                    record71[2] = tuple69[0];
+                    object temp72 = record71;
+                    _ = temp72;
+                    object temp73 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple69[3]);
+                    if (!(temp73 is object[] { Length: 2 } tuple74))
+                    {
+                        throw Failure("badmatch", temp73);
+                    }
+                    _ = temp73;
+                    object temp75 = ListOn(Empty, new object[] { });
+                    object temp76 = Pass_v3_core.Run_skip_segments_3(tuple69[0], tuple74[1], temp75);
+                    if (!(temp76 is object[] { Length: 2 } tuple77))
+                    {
+                        throw Failure("badmatch", temp76);
+                    }
+                    _ = temp76;
+                    object temp78 = tuple66[0];
+                    var record79 = (object[])Record(temp78, "ibinary", 3).Clone();
+                    record79[2] = tuple77[0];
+                    object temp80 = record79;
+                    _ = temp80;
+                    object temp81 = Pass_v3_core.Run_safe_2(tuple43[3], tuple77[1]);
+                    if (!(temp81 is object[] { Length: 3 } tuple82))
+                    {
+                        throw Failure("badmatch", temp81);
+                    }
+                    _ = temp81;
+                    object temp83 = ListOn(Empty, new object[] { });
+                    object temp84 = ListOn(Empty, new object[] { });
+                    object temp85 = new object[] { "a", temp83, temp84, temp44 };
+                    object temp86 = new Link(tuple69[2], Empty);
+                    object temp87 = new object[] { "ibinary", temp85, temp86 };
+                    object temp88 = new object[] { tuple82[1], tuple82[0] };
+                    object temp89 = new object[] { "nomatch", "ignore" };
+                    object temp90 = new object[] { "igen", temp48, temp72, tuple74[0], temp80, "skip", tuple69[1], temp87, temp88, temp89 };
+                    _ = temp90;
+
+                    return new object[] { temp90, tuple82[2] };
+                }
+                if (tried49 is object[] { Length: 2 } tuple91 && tuple91[0] is object[] { Length: 3 } tuple92 && tuple92[0] is "ibinary" && Guard(() =>
+                {
+                    return Binary("=:=", tuple43[0], "b_generate_strict");
+                }))
+                {
+                    object temp93 = Pass_v3_core.Run_append_tail_segment_2(tuple92[2], tuple91[1]);
+                    if (!(temp93 is object[] { Length: 4 } tuple94))
+                    {
+                        throw Failure("badmatch", temp93);
+                    }
+                    _ = temp93;
+                    object temp95 = tuple91[0];
+                    var record96 = (object[])Record(temp95, "ibinary", 3).Clone();
+                    record96[2] = tuple94[0];
+                    object temp97 = record96;
+                    _ = temp97;
+                    object temp98 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple94[3]);
+                    if (!(temp98 is object[] { Length: 2 } tuple99))
+                    {
+                        throw Failure("badmatch", temp98);
+                    }
+                    _ = temp98;
+                    object temp100 = Pass_v3_core.Run_safe_2(tuple43[3], tuple99[1]);
+                    if (!(temp100 is object[] { Length: 3 } tuple101))
+                    {
+                        throw Failure("badmatch", temp100);
+                    }
+                    _ = temp100;
+                    object temp102 = ListOn(Empty, new object[] { });
+                    object temp103 = ListOn(Empty, new object[] { });
+                    object temp104 = new object[] { "a", temp102, temp103, temp44 };
+                    object temp105 = new Link(tuple94[2], Empty);
+                    object temp106 = new object[] { "ibinary", temp104, temp105 };
+                    object temp107 = ListOn(Empty, new object[] { });
+                    object temp108 = ListOn(Empty, new object[] { });
+                    object temp109 = new object[] { "a", temp107, temp108, temp44 };
+                    object temp110 = ListOn(Empty, new object[] { });
+                    object temp111 = new object[] { "ibinary", temp109, temp110 };
+                    object temp112 = new object[] { tuple101[1], tuple101[0] };
+                    object temp113 = new object[] { "nomatch", "ignore" };
+                    object temp114 = new object[] { "igen", temp48, temp97, tuple99[0], temp106, tuple94[1], tuple94[1], temp111, temp112, temp113 };
+                    _ = temp114;
+
+                    return new object[] { temp114, tuple101[2] };
+                }
+                throw Failure("try_clause", tried49);
             }
-            else if (temp168 is "m_generate_strict")
+            if (arg1 is object[] { Length: 4 } tuple115 && tuple115[2] is object[] { Length: 4 } tuple116 && tuple116[0] is "map_field_exact" && (Guard(() =>
             {
-                object temp170 = ListOn(Empty, new object[] {  });
-                object temp171 = ListOn(Empty, new object[] { cons124.Head, cons125.Head });
-                result169 = new object[] { "c_tuple", temp170, temp171 };
-            }
-            else
+                return Binary("=:=", tuple115[0], "m_generate");
+            }) || Guard(() =>
             {
-                throw Failure("case_clause", temp168);
+                return Binary("=:=", tuple115[0], "m_generate_strict");
+            })))
+            {
+                object temp117 = Pass_v3_core.Run_lineno_anno_2(arg0, arg4);
+                _ = temp117;
+                object temp118 = Pass_v3_core.Run_lineno_anno_2(tuple115[1], arg4);
+                _ = temp118;
+                object temp119 = new object[] { "cons", tuple115[1], tuple116[2], tuple116[3] };
+                object temp120 = Pass_v3_core.Run_list_gen_pattern_3(temp119, arg0, arg4);
+                if (!(temp120 is object[] { Length: 2 } tuple121))
+                {
+                    throw Failure("badmatch", temp120);
+                }
+                _ = temp120;
+                object temp122 = Pass_v3_core.Run_new_vars_2(5L, tuple121[1]);
+                if (!(temp122 is object[] { Length: 2 } tuple123 && tuple123[0] is Link cons124 && cons124.Tail is Link cons125 && cons125.Tail is Link cons126 && cons126.Tail is Link cons127 && cons127.Tail is Link cons128 && ReferenceEquals(cons128.Tail, Empty)))
+                {
+                    throw Failure("badmatch", temp122);
+                }
+                _ = temp122;
+                object temp129 = Pass_v3_core.Run_lc_guard_tests_2(arg2, tuple123[1]);
+                if (!(temp129 is object[] { Length: 2 } tuple130))
+                {
+                    throw Failure("badmatch", temp129);
+                }
+                _ = temp129;
+                object temp131 = Pass_v3_core.Run_safe_2(tuple115[3], tuple130[1]);
+                if (!(temp131 is object[] { Length: 3 } tuple132))
+                {
+                    throw Failure("badmatch", temp131);
+                }
+                _ = temp131;
+                object temp133 = tuple121[0];
+                object result134;
+                if (temp133 is "nomatch")
+                {
+                    result134 = "nomatch";
+                }
+                else if (temp133 is object[] { Length: 4 } tuple135 && tuple135[0] is "c_cons")
+                {
+                    object temp136 = ListOn(Empty, new object[] { });
+                    object temp137 = ListOn(Empty, new object[] { tuple135[2], tuple135[3], cons126.Head });
+                    result134 = new object[] { "c_tuple", temp136, temp137 };
+                }
+                else if (temp133 is object[] { Length: 3 } tuple138 && tuple138[0] is "c_literal" && tuple138[2] is Link cons139)
+                {
+                    object temp140 = ListOn(Empty, new object[] { });
+                    object temp141 = ListOn(Empty, new object[] { });
+                    object temp142 = new object[] { "c_literal", temp141, cons139.Head };
+                    object temp143 = ListOn(Empty, new object[] { });
+                    object temp144 = new object[] { "c_literal", temp143, cons139.Tail };
+                    object temp145 = ListOn(Empty, new object[] { temp142, temp144, cons126.Head });
+                    result134 = new object[] { "c_tuple", temp140, temp145 };
+                }
+                else
+                {
+                    result134 = "nomatch";
+                }
+                object temp146 = result134;
+                _ = temp146;
+                object temp147 = new object[] { arg3, tuple121[0], tuple115[0] };
+                object result148;
+                if (temp147 is object[] { Length: 3 } tuple149 && ReferenceEquals(tuple149[0], Empty))
+                {
+                    object temp150 = ListOn(Empty, new object[] { });
+                    object temp151 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
+                    result148 = new object[] { "c_tuple", temp150, temp151 };
+                }
+                else if (temp147 is object[] { Length: 3 } tuple152 && tuple152[1] is "nomatch")
+                {
+                    object temp153 = ListOn(Empty, new object[] { });
+                    object temp154 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
+                    result148 = new object[] { "c_tuple", temp153, temp154 };
+                }
+                else if (temp147 is object[] { Length: 3 } tuple155 && tuple155[2] is "m_generate")
+                {
+                    object temp156 = Pass_v3_core.Run_replace_vars_2(tuple121[0], arg3);
+                    _ = temp156;
+                    object temp157 = temp156;
+                    object result158;
+                    if (temp157 is object[] { Length: 3 } tuple159 && tuple159[0] is "c_var" && tuple159[2] is "_")
+                    {
+                        object temp160 = ListOn(Empty, new object[] { });
+                        object temp161 = ListOn(Empty, new object[] { cons124.Head, cons125.Head, cons126.Head });
+                        result158 = new object[] { "c_tuple", temp160, temp161 };
+                    }
+                    else
+                    {
+                        object temp162 = ListOn(Empty, new object[] { });
+                        object temp163 = Pass_cerl.Run_cons_hd_1(temp156);
+                        object temp164 = Pass_cerl.Run_cons_tl_1(temp156);
+                        object temp165 = ListOn(Empty, new object[] { temp163, temp164, cons126.Head });
+                        result158 = new object[] { "c_tuple", temp162, temp165 };
+                    }
+                    result148 = result158;
+                }
+                else if (temp147 is object[] { Length: 3 } tuple166 && tuple166[2] is "m_generate_strict")
+                {
+                    result148 = temp146;
+                }
+                else
+                {
+                    throw Failure("case_clause", temp147);
+                }
+                object temp167 = result148;
+                _ = temp167;
+                object temp168 = tuple115[0];
+                object result169;
+                if (temp168 is "m_generate")
+                {
+                    result169 = "skip";
+                }
+                else if (temp168 is "m_generate_strict")
+                {
+                    object temp170 = ListOn(Empty, new object[] { });
+                    object temp171 = ListOn(Empty, new object[] { cons124.Head, cons125.Head });
+                    result169 = new object[] { "c_tuple", temp170, temp171 };
+                }
+                else
+                {
+                    throw Failure("case_clause", temp168);
+                }
+                object temp172 = result169;
+                _ = temp172;
+                object temp173 = Pass_cerl.Run_ann_c_cons_3(temp118, cons124.Head, cons125.Head);
+                object temp174 = ListOn(Empty, new object[] { });
+                object temp175 = ListOn(Empty, new object[] { });
+                object temp176 = ListOn(Empty, new object[] { });
+                object temp177 = new object[] { "a", temp174, temp175, temp176 };
+                object temp178 = ListOn(Empty, new object[] { });
+                object temp179 = ListOn(Empty, new object[] { });
+                object temp180 = new object[] { "a", temp178, temp179, temp118 };
+                object temp181 = ListOn(Empty, new object[] { });
+                object temp182 = new object[] { "c_literal", temp181, "erts_internal" };
+                object temp183 = ListOn(Empty, new object[] { });
+                object temp184 = new object[] { "c_literal", temp183, "mc_refill" };
+                object temp185 = Pass_cerl.Run_ann_c_cons_3(temp118, cons124.Head, cons125.Head);
+                object temp186 = new Link(temp185, Empty);
+                object temp187 = new object[] { "icall", temp180, temp182, temp184, temp186 };
+                object temp188 = new object[] { "iset", temp177, cons126.Head, temp187 };
+                object temp189 = new object[] { temp173, temp188 };
+                _ = temp189;
+                object temp190 = ListOn(Empty, new object[] { });
+                object temp191 = ListOn(Empty, new object[] { });
+                object temp192 = new object[] { "a", temp190, temp191, temp118 };
+                object temp193 = ListOn(Empty, new object[] { });
+                object temp194 = new object[] { "c_literal", temp193, "erts_internal" };
+                object temp195 = ListOn(Empty, new object[] { });
+                object temp196 = new object[] { "c_literal", temp195, "mc_iterator" };
+                object temp197 = new Link(tuple132[0], Empty);
+                object temp198 = new object[] { "icall", temp192, temp194, temp196, temp197 };
+                _ = temp198;
+                object temp199 = ListOn(Empty, new object[] { });
+                object temp200 = ListOn(Empty, new object[] { });
+                object temp201 = new object[] { "c_literal", temp199, temp200 };
+                object temp202 = new Link(temp201, Empty);
+                object temp203 = ListOn(Empty, new object[] { });
+                object temp204 = new object[] { "c_literal", temp118, temp203 };
+                object temp205 = Pass_v3_core.Run_bad_generator_3(temp202, tuple132[0], temp204);
+                _ = temp205;
+                object temp206 = ListOn(Empty, new object[] { });
+                object temp207 = ListOn(Empty, new object[] { });
+                object temp208 = new object[] { "a", temp206, temp207, temp118 };
+                object temp209 = new Link(cons126.Head, Empty);
+                object temp210 = ListOn(Empty, new object[] { });
+                object temp211 = new Link(cons126.Head, Empty);
+                object temp212 = new object[] { "iclause", temp208, temp209, temp210, temp211 };
+                _ = temp212;
+                object temp213 = ListOn(Empty, new object[] { });
+                object temp214 = ListOn(Empty, new object[] { });
+                object temp215 = ListOn(Empty, new object[] { });
+                object temp216 = new object[] { "a", temp213, temp214, temp215 };
+                object temp217 = ListOn(Empty, new object[] { });
+                object temp218 = ListOn(Empty, new object[] { });
+                object temp219 = ListOn(Empty, new object[] { });
+                object temp220 = new object[] { "a", temp217, temp218, temp219 };
+                object temp221 = new Link(temp198, Empty);
+                object temp222 = new Link(temp205, Empty);
+                object temp223 = new object[] { "icase", temp220, temp221, temp222, temp212 };
+                object temp224 = new object[] { "iset", temp216, cons127.Head, temp223 };
+                _ = temp224;
+                object temp225 = new Link(temp224, Empty);
+                object temp226 = Binary("\u002B\u002B", tuple132[1], temp225);
+                _ = temp226;
+                object temp227 = ListOn(Empty, new object[] { });
+                object temp228 = ListOn(Empty, new object[] { });
+                object temp229 = new object[] { "a", temp227, temp228, temp118 };
+                object temp230 = new object[] { "c_literal", temp117, "none" };
+                object temp231 = new object[] { temp226, cons127.Head };
+                object temp232 = new object[] { "igen", temp229, temp146, tuple130[0], temp167, temp172, cons126.Head, temp230, temp231, temp189 };
+                _ = temp232;
+
+                return new object[] { temp232, tuple132[2] };
             }
-            object temp172 = result169;
-            _ = temp172;
-            object temp173 = Pass_cerl.Run_ann_c_cons_3(temp118, cons124.Head, cons125.Head);
-            object temp174 = ListOn(Empty, new object[] {  });
-            object temp175 = ListOn(Empty, new object[] {  });
-            object temp176 = ListOn(Empty, new object[] {  });
-            object temp177 = new object[] { "a", temp174, temp175, temp176 };
-            object temp178 = ListOn(Empty, new object[] {  });
-            object temp179 = ListOn(Empty, new object[] {  });
-            object temp180 = new object[] { "a", temp178, temp179, temp118 };
-            object temp181 = ListOn(Empty, new object[] {  });
-            object temp182 = new object[] { "c_literal", temp181, "erts_internal" };
-            object temp183 = ListOn(Empty, new object[] {  });
-            object temp184 = new object[] { "c_literal", temp183, "mc_refill" };
-            object temp185 = Pass_cerl.Run_ann_c_cons_3(temp118, cons124.Head, cons125.Head);
-            object temp186 = new Link(temp185, Empty);
-            object temp187 = new object[] { "icall", temp180, temp182, temp184, temp186 };
-            object temp188 = new object[] { "iset", temp177, cons126.Head, temp187 };
-            object temp189 = new object[] { temp173, temp188 };
-            _ = temp189;
-            object temp190 = ListOn(Empty, new object[] {  });
-            object temp191 = ListOn(Empty, new object[] {  });
-            object temp192 = new object[] { "a", temp190, temp191, temp118 };
-            object temp193 = ListOn(Empty, new object[] {  });
-            object temp194 = new object[] { "c_literal", temp193, "erts_internal" };
-            object temp195 = ListOn(Empty, new object[] {  });
-            object temp196 = new object[] { "c_literal", temp195, "mc_iterator" };
-            object temp197 = new Link(tuple132[0], Empty);
-            object temp198 = new object[] { "icall", temp192, temp194, temp196, temp197 };
-            _ = temp198;
-            object temp199 = ListOn(Empty, new object[] {  });
-            object temp200 = ListOn(Empty, new object[] {  });
-            object temp201 = new object[] { "c_literal", temp199, temp200 };
-            object temp202 = new Link(temp201, Empty);
-            object temp203 = ListOn(Empty, new object[] {  });
-            object temp204 = new object[] { "c_literal", temp118, temp203 };
-            object temp205 = Pass_v3_core.Run_bad_generator_3(temp202, tuple132[0], temp204);
-            _ = temp205;
-            object temp206 = ListOn(Empty, new object[] {  });
-            object temp207 = ListOn(Empty, new object[] {  });
-            object temp208 = new object[] { "a", temp206, temp207, temp118 };
-            object temp209 = new Link(cons126.Head, Empty);
-            object temp210 = ListOn(Empty, new object[] {  });
-            object temp211 = new Link(cons126.Head, Empty);
-            object temp212 = new object[] { "iclause", temp208, temp209, temp210, temp211 };
-            _ = temp212;
-            object temp213 = ListOn(Empty, new object[] {  });
-            object temp214 = ListOn(Empty, new object[] {  });
-            object temp215 = ListOn(Empty, new object[] {  });
-            object temp216 = new object[] { "a", temp213, temp214, temp215 };
-            object temp217 = ListOn(Empty, new object[] {  });
-            object temp218 = ListOn(Empty, new object[] {  });
-            object temp219 = ListOn(Empty, new object[] {  });
-            object temp220 = new object[] { "a", temp217, temp218, temp219 };
-            object temp221 = new Link(temp198, Empty);
-            object temp222 = new Link(temp205, Empty);
-            object temp223 = new object[] { "icase", temp220, temp221, temp222, temp212 };
-            object temp224 = new object[] { "iset", temp216, cons127.Head, temp223 };
-            _ = temp224;
-            object temp225 = new Link(temp224, Empty);
-            object temp226 = Binary("\u002B\u002B", tuple132[1], temp225);
-            _ = temp226;
-            object temp227 = ListOn(Empty, new object[] {  });
-            object temp228 = ListOn(Empty, new object[] {  });
-            object temp229 = new object[] { "a", temp227, temp228, temp118 };
-            object temp230 = new object[] { "c_literal", temp117, "none" };
-            object temp231 = new object[] { temp226, cons127.Head };
-            object temp232 = new object[] { "igen", temp229, temp146, tuple130[0], temp167, temp172, cons126.Head, temp230, temp231, temp189 };
-            _ = temp232;
-            return new object[] { temp232, tuple132[2] };
-        }
-        throw NoClause("v3_core", "generator", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("v3_core", "generator", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // v3_core:append_tail_segment/2
     internal static object Run_append_tail_segment_2(object arg0, object arg1)
     {
-            object temp2 = Pass_v3_core.Run_new_var_1(arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = ListOn(Empty, new object[] {  });
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = new object[] { "a", temp4, temp5, temp6 };
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = new object[] { "c_literal", temp8, "all" };
-            object temp10 = new Link(temp9, Empty);
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp12 = new object[] { "c_literal", temp11, 1L };
-            object temp13 = ListOn(Empty, new object[] {  });
-            object temp14 = new object[] { "c_literal", temp13, "binary" };
-            object temp15 = ListOn(Empty, new object[] {  });
-            object temp16 = ListOn(Empty, new object[] { "unsigned", "big" });
-            object temp17 = new object[] { "c_literal", temp15, temp16 };
-            object temp18 = new object[] { "ibitstr", temp7, tuple3[0], temp10, temp12, temp14, temp17 };
-            _ = temp18;
-            object temp19 = new Link(temp18, Empty);
-            object temp20 = Binary("\u002B\u002B", arg0, temp19);
-            return new object[] { temp20, tuple3[0], temp18, tuple3[1] };
+        object temp2 = Pass_v3_core.Run_new_var_1(arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = ListOn(Empty, new object[] { });
+        object temp6 = ListOn(Empty, new object[] { });
+        object temp7 = new object[] { "a", temp4, temp5, temp6 };
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = new object[] { "c_literal", temp8, "all" };
+        object temp10 = new Link(temp9, Empty);
+        object temp11 = ListOn(Empty, new object[] { });
+        object temp12 = new object[] { "c_literal", temp11, 1L };
+        object temp13 = ListOn(Empty, new object[] { });
+        object temp14 = new object[] { "c_literal", temp13, "binary" };
+        object temp15 = ListOn(Empty, new object[] { });
+        object temp16 = ListOn(Empty, new object[] { "unsigned", "big" });
+        object temp17 = new object[] { "c_literal", temp15, temp16 };
+        object temp18 = new object[] { "ibitstr", temp7, tuple3[0], temp10, temp12, temp14, temp17 };
+        _ = temp18;
+        object temp19 = new Link(temp18, Empty);
+        object temp20 = Binary("\u002B\u002B", arg0, temp19);
+
+        return new object[] { temp20, tuple3[0], temp18, tuple3[1] };
     }
 
 }

@@ -9,7 +9,7 @@ internal static class ReSerializedLayout
     private const int VersionOffset = 4;
     private const int ConfigurationOffset = 8;
     private const uint Magic = 0x50523253;
-    private const uint Version = 10 | (47 << 16);
+    private const uint Version = 10 | (48 << 16);
     private const uint Configuration = 1 | (8 << 8) | (8 << 16);
     private const int CharacterTablesBytes = 1088;
     private const int CodeHeaderBytes = 152;

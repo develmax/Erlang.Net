@@ -29,7 +29,7 @@ internal static class BeamTerminalListMatchSlotChecks
         await BeamPassProbe.Verify(
             "beam_terminal_list_match_slot",
             source,
-            "0be7a31a0c5dd340d2c74d4fc3bf0862d80c781327ef8a5b55a9e7e73907a728"
+            "96ed491ed9ae252b2e54e5a74b7eb53cea5a5f9ac067c58795823439943a88df"
         );
     }
 }

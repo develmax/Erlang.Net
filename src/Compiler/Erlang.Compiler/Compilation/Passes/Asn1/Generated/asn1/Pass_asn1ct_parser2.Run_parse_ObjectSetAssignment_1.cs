@@ -26,6 +26,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_asn1ct_parser2
 {
     // asn1ct_parser2:parse_ObjectSetAssignment/1
@@ -50,9 +51,11 @@ internal static partial class Pass_asn1ct_parser2
                 _ = temp10;
                 object temp12 = new object[] { "ObjectSet", tuple5[0], "true", "undefined", tuple11[0] };
                 object temp13 = new object[] { "typedef", "false", tuple3[1], tuple3[2], temp12 };
+
                 return new object[] { temp13, tuple11[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ObjectSetAssignment", new object[] { arg0 });
     }
@@ -73,9 +76,11 @@ internal static partial class Pass_asn1ct_parser2
             {
                 return new object[] { tuple5[0], cons8.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ObjectSetSpec/1
@@ -90,196 +95,255 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp6;
             object temp8 = new object[] { "element_set", "empty", tuple7[0] };
+
             return new object[] { temp8, tuple7[1] };
         }
         if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "...")
         {
             object temp11 = new object[] { "element_set", "empty", "empty" };
+
             return new object[] { temp11, cons9.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_ElementSetSpecs_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_ElementSetSpecs_1(arg0);
     }
 
     // asn1ct_parser2:parse_ObjectSetElements/1
     internal static object Run_parse_ObjectSetElements_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_ObjectSetFromObjects_1(args2[0]), "asn1ct_parser2", "parse_ObjectSetFromObjects");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_ParameterizedObjectSet_1(args4[0]), "asn1ct_parser2", "parse_ParameterizedObjectSet");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_ObjectSetFromObjects_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_ObjectSetFromObjects"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_ParameterizedObjectSet_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_ParameterizedObjectSet"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_ObjectClassFieldType/1
     internal static object Run_parse_ObjectClassFieldType_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
-            {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = new object[] { "ObjectClassFieldType", tuple3[0], tuple3[0], tuple9[0], "undefined" };
-                _ = temp10;
-                object temp11 = ListOn(Empty, new object[] {  });
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp13 = ListOn(Empty, new object[] {  });
-                object temp14 = new object[] { "type", temp11, temp10, temp12, temp13, "no" };
-                return new object[] { temp14, tuple9[1] };
-            }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+            _ = temp8;
+            object temp10 = new object[] { "ObjectClassFieldType", tuple3[0], tuple3[0], tuple9[0], "undefined" };
+            _ = temp10;
+            object temp11 = ListOn(Empty, new object[] { });
+            object temp12 = ListOn(Empty, new object[] { });
+            object temp13 = ListOn(Empty, new object[] { });
+            object temp14 = new object[] { "type", temp11, temp10, temp12, temp13, "no" };
+
+            return new object[] { temp14, tuple9[1] };
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_ObjectClassFieldValue/1
     internal static object Run_parse_ObjectClassFieldValue_1(object arg0)
     {
-            return Pass_asn1ct_parser2.Run_parse_OpenTypeFieldVal_1(arg0);
+        return Pass_asn1ct_parser2.Run_parse_OpenTypeFieldVal_1(arg0);
     }
 
     // asn1ct_parser2:parse_OpenTypeFieldVal/1
     internal static object Run_parse_OpenTypeFieldVal_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_Type_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_Type_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_Value_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
-            {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_Value_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = new object[] { "opentypefieldvalue", tuple3[0], tuple9[0] };
-                return new object[] { temp10, tuple9[1] };
-            }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+            _ = temp8;
+            object temp10 = new object[] { "opentypefieldvalue", tuple3[0], tuple9[0] };
+
+            return new object[] { temp10, tuple9[1] };
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_ReferencedObjects/1
     internal static object Run_parse_ReferencedObjects_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_DefinedObject_1(args2[0]), "asn1ct_parser2", "parse_DefinedObject");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_DefinedObjectSet_1(args4[0]), "asn1ct_parser2", "parse_DefinedObjectSet");
-            object temp7 = new Closure(1, args6 => Pass_asn1ct_parser2.Run_parse_ParameterizedObjectSet_1(args6[0]), "asn1ct_parser2", "parse_ParameterizedObjectSet");
-            object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
-            _ = temp8;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_DefinedObject_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_DefinedObject"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_DefinedObjectSet_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_DefinedObjectSet"
+        );
+        object temp7 = new Closure(
+            1,
+            args6 => Pass_asn1ct_parser2.Run_parse_ParameterizedObjectSet_1(args6[0]),
+            "asn1ct_parser2",
+            "parse_ParameterizedObjectSet"
+        );
+        object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
+        _ = temp8;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
     }
 
     // asn1ct_parser2:parse_ValueFromObject/1
     internal static object Run_parse_ValueFromObject_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+            _ = temp8;
+            object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
+            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "valuefieldreference")
             {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "valuefieldreference")
-                {
-                    object temp13 = new object[] { "ValueFromObject", tuple3[0], tuple9[0] };
-                    return new object[] { temp13, tuple9[1] };
-                }
-                    return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+                object temp13 = new object[] { "ValueFromObject", tuple3[0], tuple9[0] };
+
+                return new object[] { temp13, tuple9[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_TypeFromObject/1
     internal static object Run_parse_TypeFromObject_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+            _ = temp8;
+            object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
+            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "typefieldreference")
             {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "typefieldreference")
-                {
-                    object temp13 = ListOn(Empty, new object[] {  });
-                    object temp14 = new object[] { "TypeFromObject", tuple3[0], tuple9[0] };
-                    object temp15 = ListOn(Empty, new object[] {  });
-                    object temp16 = ListOn(Empty, new object[] {  });
-                    object temp17 = new object[] { "type", temp13, temp14, temp15, temp16, "no" };
-                    return new object[] { temp17, tuple9[1] };
-                }
-                    return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+                object temp13 = ListOn(Empty, new object[] { });
+                object temp14 = new object[] { "TypeFromObject", tuple3[0], tuple9[0] };
+                object temp15 = ListOn(Empty, new object[] { });
+                object temp16 = ListOn(Empty, new object[] { });
+                object temp17 = new object[] { "type", temp13, temp14, temp15, temp16, "no" };
+
+                return new object[] { temp17, tuple9[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_ObjectSetFromObjects/1
     internal static object Run_parse_ObjectSetFromObjects_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ReferencedObjects_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ".")
+            _ = temp8;
+            object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
+            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "typefieldreference")
             {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_FieldName_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Asn1Services.Call("lists", "last", new object[] { tuple9[0] });
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "typefieldreference")
-                {
-                    object temp13 = new object[] { "ObjectSetFromObjects", tuple3[0], tuple9[0] };
-                    return new object[] { temp13, tuple9[1] };
-                }
-                    return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+                object temp13 = new object[] { "ObjectSetFromObjects", tuple3[0], tuple9[0] };
+
+                return new object[] { temp13, tuple9[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(cons6.Tail);
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_GeneralConstraint/1
     internal static object Run_parse_GeneralConstraint_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_UserDefinedConstraint_1(args2[0]), "asn1ct_parser2", "parse_UserDefinedConstraint");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_TableConstraint_1(args4[0]), "asn1ct_parser2", "parse_TableConstraint");
-            object temp7 = new Closure(1, args6 => Pass_asn1ct_parser2.Run_parse_ContentsConstraint_1(args6[0]), "asn1ct_parser2", "parse_ContentsConstraint");
-            object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
-            _ = temp8;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_UserDefinedConstraint_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_UserDefinedConstraint"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_TableConstraint_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_TableConstraint"
+        );
+        object temp7 = new Closure(
+            1,
+            args6 => Pass_asn1ct_parser2.Run_parse_ContentsConstraint_1(args6[0]),
+            "asn1ct_parser2",
+            "parse_ContentsConstraint"
+        );
+        object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
+        _ = temp8;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
     }
 
     // asn1ct_parser2:parse_UserDefinedConstraint/1
@@ -287,8 +351,9 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "CONSTRAINED" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "BY" && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "{" && cons6.Tail is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "}")
         {
-            object temp10 = ListOn(Empty, new object[] {  });
+            object temp10 = ListOn(Empty, new object[] { });
             object temp11 = new object[] { "constrained_by", temp10 };
+
             return new object[] { temp11, cons8.Tail };
         }
         if (arg0 is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "CONSTRAINED" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "BY" && cons14.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "{")
@@ -303,18 +368,22 @@ internal static partial class Pass_asn1ct_parser2
             if (temp20 is Link cons22 && cons22.Head is object[] { Length: 2 } tuple23 && tuple23[0] is "}")
             {
                 object temp24 = new object[] { "constrained_by", tuple19[0] };
+
                 return new object[] { temp24, cons22.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple19[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple19[1]);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_UserDefinedConstraintParameter/1
     internal static object Run_parse_UserDefinedConstraintParameter_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_parse_UserDefinedConstraintParameter_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_parse_UserDefinedConstraintParameter_2(arg0, temp2);
     }
 
     // asn1ct_parser2:parse_UserDefinedConstraintParameter/2
@@ -324,8 +393,18 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_GovernorAndActualParameter_1(args2[0]), "asn1ct_parser2", "parse_GovernorAndActualParameter");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_ActualParameter_1(args4[0]), "asn1ct_parser2", "parse_ActualParameter");
+            object temp3 = new Closure(
+                1,
+                args2 => Pass_asn1ct_parser2.Run_parse_GovernorAndActualParameter_1(args2[0]),
+                "asn1ct_parser2",
+                "parse_GovernorAndActualParameter"
+            );
+            object temp5 = new Closure(
+                1,
+                args4 => Pass_asn1ct_parser2.Run_parse_ActualParameter_1(args4[0]),
+                "asn1ct_parser2",
+                "parse_ActualParameter"
+            );
             object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
             _ = temp6;
             object temp7 = Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
@@ -340,6 +419,7 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp14 = new Link(tuple13[0], Empty);
                 object temp15 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp14 });
+
                 return new object[] { temp15, tuple13[1] };
             }
             throw Failure("case_clause", temp7);
@@ -349,49 +429,63 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:parse_GovernorAndActualParameter/1
     internal static object Run_parse_GovernorAndActualParameter_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_Governor_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_Governor_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_ActualParameter_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
-            {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_ActualParameter_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = new object[] { "Governor_Params", tuple3[0], tuple9[0] };
-                return new object[] { temp10, tuple9[1] };
-            }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+            _ = temp8;
+            object temp10 = new object[] { "Governor_Params", tuple3[0], tuple9[0] };
+
+            return new object[] { temp10, tuple9[1] };
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_TableConstraint/1
     internal static object Run_parse_TableConstraint_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_ComponentRelationConstraint_1(args2[0]), "asn1ct_parser2", "parse_ComponentRelationConstraint");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_SimpleTableConstraint_1(args4[0]), "asn1ct_parser2", "parse_SimpleTableConstraint");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_ComponentRelationConstraint_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_ComponentRelationConstraint"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_SimpleTableConstraint_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_SimpleTableConstraint"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_SimpleTableConstraint/1
     internal static object Run_parse_SimpleTableConstraint_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ObjectSet_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = new object[] { "simpletable", tuple3[0] };
-            object temp5 = new object[] { "element_set", temp4, "none" };
-            return new object[] { temp5, tuple3[1] };
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ObjectSet_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = new object[] { "simpletable", tuple3[0] };
+        object temp5 = new object[] { "element_set", temp4, "none" };
+
+        return new object[] { temp5, tuple3[1] };
     }
 
     // asn1ct_parser2:parse_ComponentRelationConstraint/1
@@ -408,7 +502,7 @@ internal static partial class Pass_asn1ct_parser2
             object temp6 = tuple5[1];
             if (temp6 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "}" && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "{")
             {
-                object temp12 = ListOn(Empty, new object[] {  });
+                object temp12 = ListOn(Empty, new object[] { });
                 object temp13 = Pass_asn1ct_parser2.Run_parse_AtNotationList_2(cons10.Tail, temp12);
                 if (!(temp13 is object[] { Length: 2 } tuple14))
                 {
@@ -421,13 +515,17 @@ internal static partial class Pass_asn1ct_parser2
                     object temp19 = new object[] { "componentrelation", tuple5[0], tuple14[0] };
                     object temp20 = new object[] { "element_set", temp19, "none" };
                     _ = temp20;
+
                     return new object[] { temp20, cons17.Tail };
                 }
-                    return Pass_asn1ct_parser2.Run_parse_error_1(tuple14[1]);
+
+                return Pass_asn1ct_parser2.Run_parse_error_1(tuple14[1]);
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_AtNotationList/2
@@ -451,9 +549,10 @@ internal static partial class Pass_asn1ct_parser2
                 next1 = temp8;
                 continue;
             }
-                object temp9 = new Link(tuple3[0], Empty);
-                object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp9 });
-                return new object[] { temp10, tuple3[1] };
+            object temp9 = new Link(tuple3[0], Empty);
+            object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp9 });
+
+            return new object[] { temp10, tuple3[1] };
         }
     }
 
@@ -469,6 +568,7 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp6;
             object temp8 = new object[] { "innermost", tuple7[0] };
+
             return new object[] { temp8, tuple7[1] };
         }
         if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "@")
@@ -480,16 +580,19 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp11;
             object temp13 = new object[] { "outermost", tuple12[0] };
+
             return new object[] { temp13, tuple12[1] };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ComponentIdList/1
     internal static object Run_parse_ComponentIdList_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_parse_ComponentIdList_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_parse_ComponentIdList_2(arg0, temp2);
     }
 
     // asn1ct_parser2:parse_ComponentIdList/2
@@ -499,21 +602,23 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is ".")
-        {
-            object temp6 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons2.Head);
-            object temp7 = new Link(temp6, arg1);
-            next0 = cons4.Tail;
-            next1 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "identifier")
-        {
-            object temp10 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons8.Head);
-            object temp11 = new Link(temp10, Empty);
-            object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
-            return new object[] { temp12, cons8.Tail };
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is ".")
+            {
+                object temp6 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons2.Head);
+                object temp7 = new Link(temp6, arg1);
+                next0 = cons4.Tail;
+                next1 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 3 } tuple9 && tuple9[0] is "identifier")
+            {
+                object temp10 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons8.Head);
+                object temp11 = new Link(temp10, Empty);
+                object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
+
+                return new object[] { temp12, cons8.Tail };
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -539,11 +644,13 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp12;
                 object temp14 = new object[] { "contentsconstraint", tuple5[0], tuple13[0] };
+
                 return new object[] { temp14, tuple13[1] };
             }
-                object temp15 = ListOn(Empty, new object[] {  });
-                object temp16 = new object[] { "contentsconstraint", tuple5[0], temp15 };
-                return new object[] { temp16, tuple5[1] };
+            object temp15 = ListOn(Empty, new object[] { });
+            object temp16 = new object[] { "contentsconstraint", tuple5[0], temp15 };
+
+            return new object[] { temp16, tuple5[1] };
         }
         if (arg0 is Link cons17 && cons17.Head is object[] { Length: 2 } tuple18 && tuple18[0] is "ENCODED" && cons17.Tail is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && tuple20[0] is "BY")
         {
@@ -553,35 +660,79 @@ internal static partial class Pass_asn1ct_parser2
                 throw Failure("badmatch", temp21);
             }
             _ = temp21;
-            object temp23 = ListOn(Empty, new object[] {  });
+            object temp23 = ListOn(Empty, new object[] { });
             object temp24 = new object[] { "contentsconstraint", temp23, tuple22[0] };
+
             return new object[] { temp24, tuple22[1] };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_Governor/1
     internal static object Run_parse_Governor_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_Type_1(args2[0]), "asn1ct_parser2", "parse_Type");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(args4[0]), "asn1ct_parser2", "parse_DefinedObjectClass");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_Type_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_Type"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_DefinedObjectClass"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_ActualParameter/1
     internal static object Run_parse_ActualParameter_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_Type_1(args2[0]), "asn1ct_parser2", "parse_Type");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_Value_1(args4[0]), "asn1ct_parser2", "parse_Value");
-            object temp7 = new Closure(1, args6 => Pass_asn1ct_parser2.Run_parse_ValueSet_1(args6[0]), "asn1ct_parser2", "parse_ValueSet");
-            object temp9 = new Closure(1, args8 => Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(args8[0]), "asn1ct_parser2", "parse_DefinedObjectClass");
-            object temp11 = new Closure(1, args10 => Pass_asn1ct_parser2.Run_parse_Object_1(args10[0]), "asn1ct_parser2", "parse_Object");
-            object temp13 = new Closure(1, args12 => Pass_asn1ct_parser2.Run_parse_ObjectSet_1(args12[0]), "asn1ct_parser2", "parse_ObjectSet");
-            object temp14 = ListOn(Empty, new object[] { temp3, temp5, temp7, temp9, temp11, temp13 });
-            _ = temp14;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp14);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_Type_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_Type"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_Value_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_Value"
+        );
+        object temp7 = new Closure(
+            1,
+            args6 => Pass_asn1ct_parser2.Run_parse_ValueSet_1(args6[0]),
+            "asn1ct_parser2",
+            "parse_ValueSet"
+        );
+        object temp9 = new Closure(
+            1,
+            args8 => Pass_asn1ct_parser2.Run_parse_DefinedObjectClass_1(args8[0]),
+            "asn1ct_parser2",
+            "parse_DefinedObjectClass"
+        );
+        object temp11 = new Closure(
+            1,
+            args10 => Pass_asn1ct_parser2.Run_parse_Object_1(args10[0]),
+            "asn1ct_parser2",
+            "parse_Object"
+        );
+        object temp13 = new Closure(
+            1,
+            args12 => Pass_asn1ct_parser2.Run_parse_ObjectSet_1(args12[0]),
+            "asn1ct_parser2",
+            "parse_ObjectSet"
+        );
+        object temp14 = ListOn(Empty, new object[] { temp3, temp5, temp7, temp9, temp11, temp13 });
+        _ = temp14;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp14);
     }
 
     // asn1ct_parser2:parse_ParameterizedTypeAssignment/1
@@ -605,9 +756,11 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp10;
                 object temp12 = new object[] { "ptypedef", "false", tuple3[1], tuple3[2], tuple5[0], tuple11[0] };
+
                 return new object[] { temp12, tuple11[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterizedTypeAssignment", new object[] { arg0 });
     }
@@ -639,9 +792,11 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp12;
                 object temp14 = new object[] { "pvaluedef", "false", tuple3[1], tuple3[2], tuple5[0], tuple7[0], tuple13[0] };
+
                 return new object[] { temp14, tuple13[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterizedValueAssignment", new object[] { arg0 });
     }
@@ -673,9 +828,11 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp12;
                 object temp14 = new object[] { "pvaluesetdef", "false", tuple3[1], tuple3[2], tuple5[0], tuple7[0], tuple13[0] };
+
                 return new object[] { temp14, tuple13[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterizedValueSetTypeAssignment", new object[] { arg0 });
     }
@@ -701,9 +858,11 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp10;
                 object temp12 = new object[] { "ptypedef", "false", tuple3[1], tuple3[2], tuple5[0], tuple11[0] };
+
                 return new object[] { temp12, tuple11[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterizedObjectClassAssignment", new object[] { arg0 });
     }
@@ -735,9 +894,11 @@ internal static partial class Pass_asn1ct_parser2
                 }
                 _ = temp12;
                 object temp14 = new object[] { "pobjectdef", "false", tuple3[1], tuple3[2], tuple5[0], tuple7[0], tuple13[0] };
+
                 return new object[] { temp14, tuple13[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple7[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterizedObjectAssignment", new object[] { arg0 });
     }
@@ -747,7 +908,8 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "{")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return Pass_asn1ct_parser2.Run_parse_ParameterList_2(cons2.Tail, temp4);
         }
         throw NoClause("asn1ct_parser2", "parse_ParameterList", new object[] { arg0 });
@@ -778,54 +940,80 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp11 = new Link(tuple3[0], Empty);
                 object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
+
                 return new object[] { temp12, cons9.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
         }
     }
 
     // asn1ct_parser2:parse_Parameter/1
     internal static object Run_parse_Parameter_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_ParamGovAndRef_1(args2[0]), "asn1ct_parser2", "parse_ParamGovAndRef");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_Reference_1(args4[0]), "asn1ct_parser2", "parse_Reference");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_ParamGovAndRef_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_ParamGovAndRef"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_Reference_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_Reference"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_ParamGovAndRef/1
     internal static object Run_parse_ParamGovAndRef_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ParamGovernor_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ParamGovernor_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_Reference_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ":")
-            {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_Reference_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = new object[] { tuple3[0], tuple9[0] };
-                return new object[] { temp10, tuple9[1] };
-            }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+            _ = temp8;
+            object temp10 = new object[] { tuple3[0], tuple9[0] };
+
+            return new object[] { temp10, tuple9[1] };
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
     }
 
     // asn1ct_parser2:parse_ParamGovernor/1
     internal static object Run_parse_ParamGovernor_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_Governor_1(args2[0]), "asn1ct_parser2", "parse_Governor");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_Reference_1(args4[0]), "asn1ct_parser2", "parse_Reference");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_Governor_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_Governor"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_Reference_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_Reference"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_SimpleDefinedType/1
@@ -834,14 +1022,17 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typereference" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "." && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "typereference")
         {
             object temp8 = new object[] { "Externaltypereference", tuple3[1], tuple3[2], tuple7[2] };
+
             return new object[] { temp8, cons6.Tail };
         }
         if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "typereference")
         {
             object temp11 = Pass_asn1ct_parser2.Run_tref2Exttref_1(cons9.Head);
+
             return new object[] { temp11, cons9.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_SimpleDefinedValue/1
@@ -851,76 +1042,82 @@ internal static partial class Pass_asn1ct_parser2
         {
             object temp8 = new object[] { "Externalvaluereference", tuple3[1], tuple3[2], tuple7[2] };
             object temp9 = new object[] { "simpledefinedvalue", temp8 };
+
             return new object[] { temp9, cons6.Tail };
         }
         if (arg0 is Link cons10 && cons10.Head is object[] { Length: 3 } tuple11 && tuple11[0] is "identifier")
         {
             object temp12 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons10.Head);
             object temp13 = new object[] { "simpledefinedvalue", temp12 };
+
             return new object[] { temp13, cons10.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ParameterizedType/1
     internal static object Run_parse_ParameterizedType_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_SimpleDefinedType_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = new object[] { "pt", tuple3[0], tuple5[0] };
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = new object[] { "type", temp6, temp7, temp8, temp9, "no" };
-            return new object[] { temp10, tuple5[1] };
+        object temp2 = Pass_asn1ct_parser2.Run_parse_SimpleDefinedType_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = ListOn(Empty, new object[] { });
+        object temp7 = new object[] { "pt", tuple3[0], tuple5[0] };
+        object temp8 = ListOn(Empty, new object[] { });
+        object temp9 = ListOn(Empty, new object[] { });
+        object temp10 = new object[] { "type", temp6, temp7, temp8, temp9, "no" };
+
+        return new object[] { temp10, tuple5[1] };
     }
 
     // asn1ct_parser2:parse_ParameterizedValue/1
     internal static object Run_parse_ParameterizedValue_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_SimpleDefinedValue_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = new object[] { "pv", tuple3[0], tuple5[0] };
-            return new object[] { temp6, tuple5[1] };
+        object temp2 = Pass_asn1ct_parser2.Run_parse_SimpleDefinedValue_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = new object[] { "pv", tuple3[0], tuple5[0] };
+
+        return new object[] { temp6, tuple5[1] };
     }
 
     // asn1ct_parser2:parse_ParameterizedObjectSet/1
     internal static object Run_parse_ParameterizedObjectSet_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_DefinedObjectSet_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = new object[] { "pos", tuple3[0], tuple5[0] };
-            return new object[] { temp6, tuple5[1] };
+        object temp2 = Pass_asn1ct_parser2.Run_parse_DefinedObjectSet_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_asn1ct_parser2.Run_parse_ActualParameterList_1(tuple3[1]);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = new object[] { "pos", tuple3[0], tuple5[0] };
+
+        return new object[] { temp6, tuple5[1] };
     }
 
     // asn1ct_parser2:parse_ActualParameterList/1
@@ -928,10 +1125,12 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "{")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return Pass_asn1ct_parser2.Run_parse_ActualParameterList_2(cons2.Tail, temp4);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ActualParameterList/2
@@ -959,27 +1158,29 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp11 = new Link(tuple3[0], Empty);
                 object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
+
                 return new object[] { temp12, cons9.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
         }
     }
 
     // asn1ct_parser2:is_word/1
     internal static object Run_is_word_1(object arg0)
     {
-            object temp2 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg0 });
-            _ = temp2;
-            object temp3 = Pass_asn1ct_parser2.Run_not_allowed_word_1(temp2);
-            if (temp3 is "true")
-            {
-                return "false";
-            }
-            if (temp3 is "false")
-            {
-                return Pass_asn1ct_parser2.Run_is_word_1_1(temp2);
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = Asn1Services.Call("erlang", "atom_to_list", new object[] { arg0 });
+        _ = temp2;
+        object temp3 = Pass_asn1ct_parser2.Run_not_allowed_word_1(temp2);
+        if (temp3 is "true")
+        {
+            return "false";
+        }
+        if (temp3 is "false")
+        {
+            return Pass_asn1ct_parser2.Run_is_word_1_1(temp2);
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // asn1ct_parser2:is_word_1/1
@@ -992,6 +1193,7 @@ internal static partial class Pass_asn1ct_parser2
             {
                 return temp3;
             }
+
             return Pass_asn1ct_parser2.Run_check_rest_1(cons2.Tail);
         }
         throw NoClause("asn1ct_parser2", "is_word_1", new object[] { arg0 });
@@ -1000,19 +1202,24 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:not_allowed_word/1
     internal static object Run_not_allowed_word_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] { Text("BIT"), Text("BOOLEAN"), Text("CHARACTER"), Text("CHOICE"), Text("EMBEDDED"), Text("END"), Text("ENUMERATED"), Text("EXTERNAL"), Text("FALSE"), Text("INSTANCE"), Text("INTEGER"), Text("INTERSECTION"), Text("MINUS-INFINITY"), Text("NULL"), Text("OBJECT"), Text("OCTET"), Text("PLUS-INFINITY"), Text("REAL"), Text("SEQUENCE"), Text("SET"), Text("TRUE"), Text("UNION") });
-            return Asn1Services.Call("lists", "member", new object[] { arg0, temp2 });
+        object temp2 = ListOn(
+            Empty,
+            new object[] { Text("BIT"), Text("BOOLEAN"), Text("CHARACTER"), Text("CHOICE"), Text("EMBEDDED"), Text("END"), Text("ENUMERATED"), Text("EXTERNAL"), Text("FALSE"), Text("INSTANCE"), Text("INTEGER"), Text("INTERSECTION"), Text("MINUS-INFINITY"), Text("NULL"), Text("OBJECT"), Text("OCTET"), Text("PLUS-INFINITY"), Text("REAL"), Text("SEQUENCE"), Text("SET"), Text("TRUE"), Text("UNION") }
+        );
+
+        return Asn1Services.Call("lists", "member", new object[] { arg0, temp2 });
     }
 
     // asn1ct_parser2:check_first/1
     internal static object Run_check_first_1(object arg0)
     {
-            object temp2 = Binary("=\u003C", 65L, arg0);
-            if (!Truth(temp2))
-            {
-                return temp2;
-            }
-            return Binary("=\u003C", arg0, 90L);
+        object temp2 = Binary("=\u003C", 65L, arg0);
+        if (!Truth(temp2))
+        {
+            return temp2;
+        }
+
+        return Binary("=\u003C", arg0, 90L);
     }
 
     // asn1ct_parser2:check_rest/1
@@ -1021,25 +1228,27 @@ internal static partial class Pass_asn1ct_parser2
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && (Guard(() =>
-        {
-            object temp3 = Binary("=\u003C", 65L, cons2.Head);
-            return (Truth(temp3) ? Evaluate(() =>
+            if (arg0 is Link cons2 && (Guard(() =>
             {
-                return Binary("=\u003C", cons2.Head, 90L);
-            }) : "false");
-        }) || Guard(() =>
-        {
-            return Binary("=:=", cons2.Head, 45L);
-        })))
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
+                object temp3 = Binary("=\u003C", 65L, cons2.Head);
+
+                return (Truth(temp3) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons2.Head, 90L);
+                }) : "false");
+            }) || Guard(() =>
+            {
+                return Binary("=:=", cons2.Head, 45L);
+            })))
+            {
+                next0 = cons2.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
@@ -1047,39 +1256,41 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:parse_AlternativeTypeLists/1
     internal static object Run_parse_AlternativeTypeLists_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_AlternativeTypeList_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_AlternativeTypeList_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ",")
+        {
+            object temp8 = Pass_asn1ct_parser2.Run_parse_ExtensionAndException_1(cons6.Tail);
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp8);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is ",")
+            _ = temp8;
+            object temp10 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionAlternatives_1(tuple9[1]);
+            if (!(temp10 is object[] { Length: 2 } tuple11))
             {
-                object temp8 = Pass_asn1ct_parser2.Run_parse_ExtensionAndException_1(cons6.Tail);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionAlternatives_1(tuple9[1]);
-                if (!(temp10 is object[] { Length: 2 } tuple11))
-                {
-                    throw Failure("badmatch", temp10);
-                }
-                _ = temp10;
-                object temp12 = ListOn(Empty, new object[] {  });
-                object temp13 = Pass_asn1ct_parser2.Run_parse_OptionalExtensionMarker_2(tuple11[1], temp12);
-                if (!(temp13 is object[] { Length: 2 } tuple14))
-                {
-                    throw Failure("badmatch", temp13);
-                }
-                _ = temp13;
-                object temp15 = Binary("\u002B\u002B", tuple9[0], tuple11[0]);
-                object temp16 = Binary("\u002B\u002B", tuple3[0], temp15);
-                return new object[] { temp16, tuple14[1] };
+                throw Failure("badmatch", temp10);
             }
-                return new object[] { tuple3[0], temp4 };
+            _ = temp10;
+            object temp12 = ListOn(Empty, new object[] { });
+            object temp13 = Pass_asn1ct_parser2.Run_parse_OptionalExtensionMarker_2(tuple11[1], temp12);
+            if (!(temp13 is object[] { Length: 2 } tuple14))
+            {
+                throw Failure("badmatch", temp13);
+            }
+            _ = temp13;
+            object temp15 = Binary("\u002B\u002B", tuple9[0], tuple11[0]);
+            object temp16 = Binary("\u002B\u002B", tuple3[0], temp15);
+
+            return new object[] { temp16, tuple14[1] };
+        }
+
+        return new object[] { tuple3[0], temp4 };
     }
 
     // asn1ct_parser2:parse_ExtensionAndException/1
@@ -1106,6 +1317,7 @@ internal static partial class Pass_asn1ct_parser2
                 result7 = cons2.Tail;
             }
             object temp12 = result7;
+
             return new object[] { temp5, temp12 };
         }
         throw NoClause("asn1ct_parser2", "parse_ExtensionAndException", new object[] { arg0 });
@@ -1123,9 +1335,11 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp4;
             object temp6 = new Link(tuple5[0], Empty);
+
             return Pass_asn1ct_parser2.Run_parse_AlternativeTypeList_1_2(tuple5[1], temp6);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_AlternativeTypeList_1/2
@@ -1135,20 +1349,21 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier")
-        {
-            object temp6 = Pass_asn1ct_parser2.Run_parse_NamedType_1(cons2.Tail);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier")
             {
-                throw Failure("badmatch", temp6);
+                object temp6 = Pass_asn1ct_parser2.Run_parse_NamedType_1(cons2.Tail);
+                if (!(temp6 is object[] { Length: 2 } tuple7))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+                object temp8 = new Link(tuple7[0], arg1);
+                next0 = tuple7[1];
+                next1 = temp8;
+                continue;
             }
-            _ = temp6;
-            object temp8 = new Link(tuple7[0], arg1);
-            next0 = tuple7[1];
-            next1 = temp8;
-            continue;
-        }
             object temp9 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
             return new object[] { temp9, arg0 };
         }
     }
@@ -1158,11 +1373,13 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return Pass_asn1ct_parser2.Run_parse_ExtensionAdditionAlternativesList_2(arg0, temp4);
         }
-            object temp5 = ListOn(Empty, new object[] {  });
-            return new object[] { temp5, arg0 };
+        object temp5 = ListOn(Empty, new object[] { });
+
+        return new object[] { temp5, arg0 };
     }
 
     // asn1ct_parser2:parse_ExtensionAdditionAlternativesList/2
@@ -1172,35 +1389,37 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
-        {
-            object tried4;
-            try
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
             {
-                tried4 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionAlternative_1(cons2.Tail);
-            }
-            catch (Fault exc5)
-            {
-                object temp6 = exc5.Triple;
-                if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw" && tuple8[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "asn1_error")
+                object tried4;
+                try
                 {
-                    object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-                    object temp11 = Asn1Services.Call("lists", "append", new object[] { temp10 });
-                    return new object[] { temp11, arg0 };
+                    tried4 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionAlternative_1(cons2.Tail);
                 }
-                throw;
+                catch (Fault exc5)
+                {
+                    object temp6 = exc5.Triple;
+                    if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw" && tuple8[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "asn1_error")
+                    {
+                        object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+                        object temp11 = Asn1Services.Call("lists", "append", new object[] { temp10 });
+
+                        return new object[] { temp11, arg0 };
+                    }
+                    throw;
+                }
+                if (tried4 is object[] { Length: 2 } tuple13)
+                {
+                    object temp14 = new Link(tuple13[0], arg1);
+                    next0 = tuple13[1];
+                    next1 = temp14;
+                    continue;
+                }
+                throw Failure("try_clause", tried4);
             }
-            if (tried4 is object[] { Length: 2 } tuple13)
-            {
-                object temp14 = new Link(tuple13[0], arg1);
-                next0 = tuple13[1];
-                next1 = temp14;
-                continue;
-            }
-            throw Failure("try_clause", tried4);
-        }
             object temp15 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
             object temp16 = Asn1Services.Call("lists", "append", new object[] { temp15 });
+
             return new object[] { temp16, arg0 };
         }
     }
@@ -1217,6 +1436,7 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp4;
             object temp6 = new Link(tuple5[0], Empty);
+
             return new object[] { temp6, tuple5[1] };
         }
         if (arg0 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "[" && cons7.Tail is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "[")
@@ -1244,9 +1464,11 @@ internal static partial class Pass_asn1ct_parser2
             {
                 return new object[] { tuple19[0], cons24.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple19[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple19[1]);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_NamedType/1
@@ -1261,16 +1483,19 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp4;
             object temp6 = new object[] { "ComponentType", tuple3[1], tuple3[2], tuple5[0], "mandatory", "undefined", "undefined" };
+
             return new object[] { temp6, tuple5[1] };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ComponentTypeLists/1
     internal static object Run_parse_ComponentTypeLists_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists_2(arg0, temp2);
     }
 
     // asn1ct_parser2:parse_ComponentTypeLists/2
@@ -1280,73 +1505,79 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
-        {
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp4);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
             {
-                throw Failure("badmatch", temp5);
+                object temp4 = ListOn(Empty, new object[] { });
+                object temp5 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp4);
+                if (!(temp5 is object[] { Length: 2 } tuple6))
+                {
+                    throw Failure("badmatch", temp5);
+                }
+                _ = temp5;
+                object temp7 = Binary("\u002B\u002B", arg1, tuple6[0]);
+                next0 = tuple6[1];
+                next1 = temp7;
+                continue;
             }
-            _ = temp5;
-            object temp7 = Binary("\u002B\u002B", arg1, tuple6[0]);
-            next0 = tuple6[1];
-            next1 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "COMPONENTS" && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "OF")
-        {
-            object temp12 = ListOn(Empty, new object[] {  });
-            object temp13 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp12);
-            if (!(temp13 is object[] { Length: 2 } tuple14))
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "COMPONENTS" && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "OF")
             {
-                throw Failure("badmatch", temp13);
+                object temp12 = ListOn(Empty, new object[] { });
+                object temp13 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp12);
+                if (!(temp13 is object[] { Length: 2 } tuple14))
+                {
+                    throw Failure("badmatch", temp13);
+                }
+                _ = temp13;
+                object temp15 = Binary("\u002B\u002B", arg1, tuple14[0]);
+                next0 = tuple14[1];
+                next1 = temp15;
+                continue;
             }
-            _ = temp13;
-            object temp15 = Binary("\u002B\u002B", arg1, tuple14[0]);
-            next0 = tuple14[1];
-            next1 = temp15;
-            continue;
-        }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "," && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "..." && cons18.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "!" && Guard(() =>
-        {
-            object temp22 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg1, temp22);
-        }))
-        {
-            object temp23 = Pass_asn1ct_parser2.Run_parse_ExceptionIdentification_1(cons20.Tail);
-            if (!(temp23 is object[] { Length: 2 } tuple24))
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "," && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "..." && cons18.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "!" && Guard(() =>
             {
-                throw Failure("badmatch", temp23);
+                object temp22 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg1, temp22);
+            }))
+            {
+                object temp23 = Pass_asn1ct_parser2.Run_parse_ExceptionIdentification_1(cons20.Tail);
+                if (!(temp23 is object[] { Length: 2 } tuple24))
+                {
+                    throw Failure("badmatch", temp23);
+                }
+                _ = temp23;
+                object temp25 = new object[] { "EXTENSIONMARK", tuple17[1], "undefined" };
+                object temp26 = new Link(temp25, Empty);
+                object temp27 = Binary("\u002B\u002B", arg1, temp26);
+
+                return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(tuple24[1], temp27);
             }
-            _ = temp23;
-            object temp25 = new object[] { "EXTENSIONMARK", tuple17[1], "undefined" };
-            object temp26 = new Link(temp25, Empty);
-            object temp27 = Binary("\u002B\u002B", arg1, temp26);
-            return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(tuple24[1], temp27);
-        }
-        if (arg0 is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "," && cons28.Tail is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "..." && Guard(() =>
-        {
-            object temp32 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg1, temp32);
-        }))
-        {
-            object temp33 = new object[] { "EXTENSIONMARK", tuple31[1], "undefined" };
-            object temp34 = new Link(temp33, Empty);
-            object temp35 = Binary("\u002B\u002B", arg1, temp34);
-            return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(cons30.Tail, temp35);
-        }
-        if (arg0 is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[0] is "...")
-        {
-            object temp38 = new object[] { "EXTENSIONMARK", tuple37[1], "undefined" };
-            object temp39 = new Link(temp38, Empty);
-            object temp40 = Binary("\u002B\u002B", arg1, temp39);
-            return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(cons36.Tail, temp40);
-        }
-        if (arg0 is Link cons41 && cons41.Head is object[] { Length: 2 } tuple42 && tuple42[0] is "}")
-        {
-            return new object[] { arg1, arg0 };
-        }
+            if (arg0 is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "," && cons28.Tail is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "..." && Guard(() =>
+            {
+                object temp32 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg1, temp32);
+            }))
+            {
+                object temp33 = new object[] { "EXTENSIONMARK", tuple31[1], "undefined" };
+                object temp34 = new Link(temp33, Empty);
+                object temp35 = Binary("\u002B\u002B", arg1, temp34);
+
+                return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(cons30.Tail, temp35);
+            }
+            if (arg0 is Link cons36 && cons36.Head is object[] { Length: 2 } tuple37 && tuple37[0] is "...")
+            {
+                object temp38 = new object[] { "EXTENSIONMARK", tuple37[1], "undefined" };
+                object temp39 = new Link(temp38, Empty);
+                object temp40 = Binary("\u002B\u002B", arg1, temp39);
+
+                return Pass_asn1ct_parser2.Run_parse_ComponentTypeLists2_2(cons36.Tail, temp40);
+            }
+            if (arg0 is Link cons41 && cons41.Head is object[] { Length: 2 } tuple42 && tuple42[0] is "}")
+            {
+                return new object[] { arg1, arg0 };
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -1354,33 +1585,35 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:parse_ComponentTypeLists2/2
     internal static object Run_parse_ComponentTypeLists2_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditions_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditions_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Asn1Services.Call("lists", "flatten", new object[] { tuple3[0] });
+        object temp5 = Pass_asn1ct_parser2.Run_parse_OptionalExtensionMarker_2(tuple3[1], temp4);
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = tuple6[1];
+        if (temp7 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is ",")
+        {
+            object temp11 = ListOn(Empty, new object[] { });
+            object temp12 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(cons9.Tail, temp11);
+            if (!(temp12 is object[] { Length: 2 } tuple13))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp12);
             }
-            _ = temp2;
-            object temp4 = Asn1Services.Call("lists", "flatten", new object[] { tuple3[0] });
-            object temp5 = Pass_asn1ct_parser2.Run_parse_OptionalExtensionMarker_2(tuple3[1], temp4);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = tuple6[1];
-            if (temp7 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is ",")
-            {
-                object temp11 = ListOn(Empty, new object[] {  });
-                object temp12 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(cons9.Tail, temp11);
-                if (!(temp12 is object[] { Length: 2 } tuple13))
-                {
-                    throw Failure("badmatch", temp12);
-                }
-                _ = temp12;
-                object temp14 = Binary("\u002B\u002B", tuple6[0], tuple13[0]);
-                return new object[] { temp14, tuple13[1] };
-            }
-                return new object[] { tuple6[0], tuple6[1] };
+            _ = temp12;
+            object temp14 = Binary("\u002B\u002B", tuple6[0], tuple13[0]);
+
+            return new object[] { temp14, tuple13[1] };
+        }
+
+        return new object[] { tuple6[0], tuple6[1] };
     }
 
     // asn1ct_parser2:parse_OptionalExtensionMarker/2
@@ -1391,9 +1624,11 @@ internal static partial class Pass_asn1ct_parser2
             object temp6 = new object[] { "EXTENSIONMARK", tuple5[1], "undefined" };
             object temp7 = new Link(temp6, Empty);
             object temp8 = Binary("\u002B\u002B", arg1, temp7);
+
             return new object[] { temp8, cons4.Tail };
         }
-            return new object[] { arg1, arg0 };
+
+        return new object[] { arg1, arg0 };
     }
 
     // asn1ct_parser2:parse_ComponentTypeList/2
@@ -1403,68 +1638,74 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier" && Guard(() =>
-        {
-            object temp6 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg1, temp6);
-        }))
-        {
-            object temp7 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons2.Tail);
-            if (!(temp7 is object[] { Length: 2 } tuple8))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier" && Guard(() =>
             {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = new Link(tuple8[0], arg1);
-            next0 = tuple8[1];
-            next1 = temp9;
-            continue;
-        }
-        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "," && cons10.Tail is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "COMPONENTS" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "OF" && Guard(() =>
-        {
-            object temp16 = ListOn(Empty, new object[] {  });
-            return Binary("=/=", arg1, temp16);
-        }))
-        {
-            object temp17 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons10.Tail);
-            if (!(temp17 is object[] { Length: 2 } tuple18))
+                object temp6 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg1, temp6);
+            }))
             {
-                throw Failure("badmatch", temp17);
+                object temp7 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons2.Tail);
+                if (!(temp7 is object[] { Length: 2 } tuple8))
+                {
+                    throw Failure("badmatch", temp7);
+                }
+                _ = temp7;
+                object temp9 = new Link(tuple8[0], arg1);
+                next0 = tuple8[1];
+                next1 = temp9;
+                continue;
             }
-            _ = temp17;
-            object temp19 = new Link(tuple18[0], arg1);
-            next0 = tuple18[1];
-            next1 = temp19;
-            continue;
-        }
-        if (arg0 is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "}")
-        {
-            object temp22 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp22, arg0 };
-        }
-        if (arg0 is Link cons23 && cons23.Head is object[] { Length: 2 } tuple24 && tuple24[0] is "]" && cons23.Tail is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[0] is "]")
-        {
-            object temp27 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp27, arg0 };
-        }
-        if (arg0 is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "," && cons28.Tail is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "...")
-        {
-            object temp32 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp32, arg0 };
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            object temp33 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(arg0);
-            if (!(temp33 is object[] { Length: 2 } tuple34))
+            if (arg0 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "," && cons10.Tail is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && tuple13[0] is "COMPONENTS" && cons12.Tail is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "OF" && Guard(() =>
             {
-                throw Failure("badmatch", temp33);
+                object temp16 = ListOn(Empty, new object[] { });
+
+                return Binary("=/=", arg1, temp16);
+            }))
+            {
+                object temp17 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons10.Tail);
+                if (!(temp17 is object[] { Length: 2 } tuple18))
+                {
+                    throw Failure("badmatch", temp17);
+                }
+                _ = temp17;
+                object temp19 = new Link(tuple18[0], arg1);
+                next0 = tuple18[1];
+                next1 = temp19;
+                continue;
             }
-            _ = temp33;
-            object temp35 = new Link(tuple34[0], Empty);
-            next0 = tuple34[1];
-            next1 = temp35;
-            continue;
-        }
+            if (arg0 is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "}")
+            {
+                object temp22 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp22, arg0 };
+            }
+            if (arg0 is Link cons23 && cons23.Head is object[] { Length: 2 } tuple24 && tuple24[0] is "]" && cons23.Tail is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[0] is "]")
+            {
+                object temp27 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp27, arg0 };
+            }
+            if (arg0 is Link cons28 && cons28.Head is object[] { Length: 2 } tuple29 && tuple29[0] is "," && cons28.Tail is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "...")
+            {
+                object temp32 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp32, arg0 };
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                object temp33 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(arg0);
+                if (!(temp33 is object[] { Length: 2 } tuple34))
+                {
+                    throw Failure("badmatch", temp33);
+                }
+                _ = temp33;
+                object temp35 = new Link(tuple34[0], Empty);
+                next0 = tuple34[1];
+                next1 = temp35;
+                continue;
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -1474,7 +1715,7 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
             object temp5 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionList_2(arg0, temp4);
             if (!(temp5 is object[] { Length: 2 } tuple6))
             {
@@ -1482,9 +1723,11 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp5;
             object temp7 = Binary("\u002B\u002B", arg1, tuple6[0]);
+
             return new object[] { temp7, tuple6[1] };
         }
-            return new object[] { arg1, arg0 };
+
+        return new object[] { arg1, arg0 };
     }
 
     // asn1ct_parser2:parse_ExtensionAdditionList/2
@@ -1494,55 +1737,58 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier")
-        {
-            object temp6 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons2.Tail);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "," && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "identifier")
             {
-                throw Failure("badmatch", temp6);
+                object temp6 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons2.Tail);
+                if (!(temp6 is object[] { Length: 2 } tuple7))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+                object temp8 = new Link(tuple7[0], arg1);
+                next0 = tuple7[1];
+                next1 = temp8;
+                continue;
             }
-            _ = temp6;
-            object temp8 = new Link(tuple7[0], arg1);
-            next0 = tuple7[1];
-            next1 = temp8;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "," && cons9.Tail is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "COMPONENTS" && cons11.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "OF")
-        {
-            object temp15 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons9.Tail);
-            if (!(temp15 is object[] { Length: 2 } tuple16))
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "," && cons9.Tail is Link cons11 && cons11.Head is object[] { Length: 2 } tuple12 && tuple12[0] is "COMPONENTS" && cons11.Tail is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "OF")
             {
-                throw Failure("badmatch", temp15);
+                object temp15 = Pass_asn1ct_parser2.Run_parse_ComponentType_1(cons9.Tail);
+                if (!(temp15 is object[] { Length: 2 } tuple16))
+                {
+                    throw Failure("badmatch", temp15);
+                }
+                _ = temp15;
+                object temp17 = new Link(tuple16[0], arg1);
+                next0 = tuple16[1];
+                next1 = temp17;
+                continue;
             }
-            _ = temp15;
-            object temp17 = new Link(tuple16[0], arg1);
-            next0 = tuple16[1];
-            next1 = temp17;
-            continue;
-        }
-        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "," && cons18.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "[" && cons20.Tail is Link cons22 && cons22.Head is object[] { Length: 2 } tuple23 && tuple23[0] is "[")
-        {
-            object temp24 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionGroup_1(cons22.Tail);
-            if (!(temp24 is object[] { Length: 2 } tuple25))
+            if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "," && cons18.Tail is Link cons20 && cons20.Head is object[] { Length: 2 } tuple21 && tuple21[0] is "[" && cons20.Tail is Link cons22 && cons22.Head is object[] { Length: 2 } tuple23 && tuple23[0] is "[")
             {
-                throw Failure("badmatch", temp24);
+                object temp24 = Pass_asn1ct_parser2.Run_parse_ExtensionAdditionGroup_1(cons22.Tail);
+                if (!(temp24 is object[] { Length: 2 } tuple25))
+                {
+                    throw Failure("badmatch", temp24);
+                }
+                _ = temp24;
+                object temp26 = new Link(tuple25[0], arg1);
+                next0 = tuple25[1];
+                next1 = temp26;
+                continue;
             }
-            _ = temp24;
-            object temp26 = new Link(tuple25[0], arg1);
-            next0 = tuple25[1];
-            next1 = temp26;
-            continue;
-        }
-        if (arg0 is Link cons27 && cons27.Head is object[] { Length: 2 } tuple28 && tuple28[0] is "}")
-        {
-            object temp29 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp29, arg0 };
-        }
-        if (arg0 is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "," && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is "...")
-        {
-            object temp34 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp34, arg0 };
-        }
+            if (arg0 is Link cons27 && cons27.Head is object[] { Length: 2 } tuple28 && tuple28[0] is "}")
+            {
+                object temp29 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp29, arg0 };
+            }
+            if (arg0 is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "," && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is "...")
+            {
+                object temp34 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp34, arg0 };
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -1554,29 +1800,32 @@ internal static partial class Pass_asn1ct_parser2
         {
             return Pass_asn1ct_parser2.Run_parse_ExtensionAdditionGroup2_2(cons4.Tail, tuple3[2]);
         }
-            return Pass_asn1ct_parser2.Run_parse_ExtensionAdditionGroup2_2(arg0, "undefined");
+
+        return Pass_asn1ct_parser2.Run_parse_ExtensionAdditionGroup2_2(arg0, "undefined");
     }
 
     // asn1ct_parser2:parse_ExtensionAdditionGroup2/2
     internal static object Run_parse_ExtensionAdditionGroup2_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp2);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = tuple4[1];
-            if (temp5 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "]" && cons7.Tail is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "]")
-            {
-                object temp11 = new object[] { "ExtensionAdditionGroup", arg1 };
-                object temp12 = new Link(temp11, tuple4[0]);
-                object temp13 = new Link("ExtensionAdditionGroupEnd", Empty);
-                object temp14 = Binary("\u002B\u002B", temp12, temp13);
-                return new object[] { temp14, cons9.Tail };
-            }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple4[1]);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = Pass_asn1ct_parser2.Run_parse_ComponentTypeList_2(arg0, temp2);
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = tuple4[1];
+        if (temp5 is Link cons7 && cons7.Head is object[] { Length: 2 } tuple8 && tuple8[0] is "]" && cons7.Tail is Link cons9 && cons9.Head is object[] { Length: 2 } tuple10 && tuple10[0] is "]")
+        {
+            object temp11 = new object[] { "ExtensionAdditionGroup", arg1 };
+            object temp12 = new Link(temp11, tuple4[0]);
+            object temp13 = new Link("ExtensionAdditionGroupEnd", Empty);
+            object temp14 = Binary("\u002B\u002B", temp12, temp13);
+
+            return new object[] { temp14, cons9.Tail };
+        }
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(tuple4[1]);
     }
 
     // asn1ct_parser2:parse_ComponentType/1
@@ -1591,91 +1840,100 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp6;
             object temp8 = new object[] { "COMPONENTS OF", tuple7[0] };
+
             return new object[] { temp8, tuple7[1] };
         }
-            object temp9 = Pass_asn1ct_parser2.Run_parse_NamedType_1(arg0);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
+        object temp9 = Pass_asn1ct_parser2.Run_parse_NamedType_1(arg0);
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        object temp11 = temp9;
+        _ = temp11;
+        object temp12 = tuple10[1];
+        if (temp12 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "OPTIONAL")
+        {
+            object temp16 = tuple10[0];
+            var record17 = (object[])Record(temp16, "ComponentType", 7).Clone();
+            record17[4] = "OPTIONAL";
+            object temp18 = record17;
+
+            return new object[] { temp18, cons14.Tail };
+        }
+        if (temp12 is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && tuple20[0] is "DEFAULT")
+        {
+            object temp21 = Pass_asn1ct_parser2.Run_parse_Value_1(cons19.Tail);
+            if (!(temp21 is object[] { Length: 2 } tuple22))
             {
-                throw Failure("badmatch", temp9);
+                throw Failure("badmatch", temp21);
             }
-            object temp11 = temp9;
-            _ = temp11;
-            object temp12 = tuple10[1];
-            if (temp12 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "OPTIONAL")
-            {
-                object temp16 = tuple10[0];
-                var record17 = (object[])Record(temp16, "ComponentType", 7).Clone();
-                record17[4] = "OPTIONAL";
-                object temp18 = record17;
-                return new object[] { temp18, cons14.Tail };
-            }
-            if (temp12 is Link cons19 && cons19.Head is object[] { Length: 2 } tuple20 && tuple20[0] is "DEFAULT")
-            {
-                object temp21 = Pass_asn1ct_parser2.Run_parse_Value_1(cons19.Tail);
-                if (!(temp21 is object[] { Length: 2 } tuple22))
-                {
-                    throw Failure("badmatch", temp21);
-                }
-                _ = temp21;
-                object temp23 = tuple10[0];
-                object temp24 = new object[] { "DEFAULT", tuple22[0] };
-                var record25 = (object[])Record(temp23, "ComponentType", 7).Clone();
-                record25[4] = temp24;
-                object temp26 = record25;
-                return new object[] { temp26, tuple22[1] };
-            }
-                return temp11;
+            _ = temp21;
+            object temp23 = tuple10[0];
+            object temp24 = new object[] { "DEFAULT", tuple22[0] };
+            var record25 = (object[])Record(temp23, "ComponentType", 7).Clone();
+            record25[4] = temp24;
+            object temp26 = record25;
+
+            return new object[] { temp26, tuple22[1] };
+        }
+
+        return temp11;
     }
 
     // asn1ct_parser2:parse_Enumerations/1
     internal static object Run_parse_Enumerations_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_Enumeration_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
+        object temp2 = Pass_asn1ct_parser2.Run_parse_Enumeration_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = tuple3[1];
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "," && cons6.Tail is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "..." && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is ",")
+        {
+            object temp12 = Pass_asn1ct_parser2.Run_parse_Enumeration_1(cons10.Tail);
+            if (!(temp12 is object[] { Length: 2 } tuple13))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp12);
             }
-            _ = temp2;
-            object temp4 = tuple3[1];
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "," && cons6.Tail is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "..." && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is ",")
-            {
-                object temp12 = Pass_asn1ct_parser2.Run_parse_Enumeration_1(cons10.Tail);
-                if (!(temp12 is object[] { Length: 2 } tuple13))
-                {
-                    throw Failure("badmatch", temp12);
-                }
-                _ = temp12;
-                object temp14 = new Link("EXTENSIONMARK", tuple13[0]);
-                object temp15 = Binary("\u002B\u002B", tuple3[0], temp14);
-                return new object[] { temp15, tuple13[1] };
-            }
-            if (temp4 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "," && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "...")
-            {
-                object temp20 = new Link("EXTENSIONMARK", Empty);
-                object temp21 = Binary("\u002B\u002B", tuple3[0], temp20);
-                return new object[] { temp21, cons18.Tail };
-            }
-                object temp22 = Asn1Services.Call("erlang", "get", new object[] { "extensiondefault" });
-                if (temp22 is "IMPLIED")
-                {
-                    object temp24 = new Link("EXTENSIONMARK", Empty);
-                    object temp25 = Binary("\u002B\u002B", tuple3[0], temp24);
-                    return new object[] { temp25, tuple3[1] };
-                }
-                    return new object[] { tuple3[0], tuple3[1] };
+            _ = temp12;
+            object temp14 = new Link("EXTENSIONMARK", tuple13[0]);
+            object temp15 = Binary("\u002B\u002B", tuple3[0], temp14);
+
+            return new object[] { temp15, tuple13[1] };
+        }
+        if (temp4 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "," && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "...")
+        {
+            object temp20 = new Link("EXTENSIONMARK", Empty);
+            object temp21 = Binary("\u002B\u002B", tuple3[0], temp20);
+
+            return new object[] { temp21, cons18.Tail };
+        }
+        object temp22 = Asn1Services.Call("erlang", "get", new object[] { "extensiondefault" });
+        if (temp22 is "IMPLIED")
+        {
+            object temp24 = new Link("EXTENSIONMARK", Empty);
+            object temp25 = Binary("\u002B\u002B", tuple3[0], temp24);
+
+            return new object[] { temp25, tuple3[1] };
+        }
+
+        return new object[] { tuple3[0], tuple3[1] };
     }
 
     // asn1ct_parser2:parse_Enumeration/1
     internal static object Run_parse_Enumeration_1(object arg0)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_parse_EnumerationItem_1(arg0);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = new Link(tuple3[0], Empty);
-            return Pass_asn1ct_parser2.Run_parse_Enumeration_1_2(tuple3[1], temp4);
+        object temp2 = Pass_asn1ct_parser2.Run_parse_EnumerationItem_1(arg0);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = new Link(tuple3[0], Empty);
+
+        return Pass_asn1ct_parser2.Run_parse_Enumeration_1_2(tuple3[1], temp4);
     }
 
     // asn1ct_parser2:parse_Enumeration_1/2
@@ -1685,33 +1943,35 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
-        {
-            object tried4;
-            try
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is ",")
             {
-                tried4 = Pass_asn1ct_parser2.Run_parse_EnumerationItem_1(cons2.Tail);
-            }
-            catch (Fault exc5)
-            {
-                object temp6 = exc5.Triple;
-                if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw" && tuple8[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "asn1_error")
+                object tried4;
+                try
                 {
-                    object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-                    return new object[] { temp10, arg0 };
+                    tried4 = Pass_asn1ct_parser2.Run_parse_EnumerationItem_1(cons2.Tail);
                 }
-                throw;
+                catch (Fault exc5)
+                {
+                    object temp6 = exc5.Triple;
+                    if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw" && tuple8[1] is object[] { Length: 2 } tuple9 && tuple9[0] is "asn1_error")
+                    {
+                        object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
+                        return new object[] { temp10, arg0 };
+                    }
+                    throw;
+                }
+                if (tried4 is object[] { Length: 2 } tuple12)
+                {
+                    object temp13 = new Link(tuple12[0], arg1);
+                    next0 = tuple12[1];
+                    next1 = temp13;
+                    continue;
+                }
+                throw Failure("try_clause", tried4);
             }
-            if (tried4 is object[] { Length: 2 } tuple12)
-            {
-                object temp13 = new Link(tuple12[0], arg1);
-                next0 = tuple12[1];
-                next1 = temp13;
-                continue;
-            }
-            throw Failure("try_clause", tried4);
-        }
             object temp14 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+
             return new object[] { temp14, arg0 };
         }
     }
@@ -1727,14 +1987,16 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { tuple7[2], cons6.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_NamedNumberList/1
     internal static object Run_parse_NamedNumberList_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_parse_NamedNumberList_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_parse_NamedNumberList_2(arg0, temp2);
     }
 
     // asn1ct_parser2:parse_NamedNumberList/2
@@ -1758,9 +2020,10 @@ internal static partial class Pass_asn1ct_parser2
                 next1 = temp8;
                 continue;
             }
-                object temp9 = new Link(tuple3[0], Empty);
-                object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp9 });
-                return new object[] { temp10, tuple3[1] };
+            object temp9 = new Link(tuple3[0], Empty);
+            object temp10 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp9 });
+
+            return new object[] { temp10, tuple3[1] };
         }
     }
 
@@ -1769,19 +2032,32 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "(")
         {
-            object temp7 = new Closure(1, args6 => Pass_asn1ct_parser2.Run_parse_SignedNumber_1(args6[0]), "asn1ct_parser2", "parse_SignedNumber");
-            object temp9 = new Closure(1, args8 => Pass_asn1ct_parser2.Run_parse_DefinedValue_1(args8[0]), "asn1ct_parser2", "parse_DefinedValue");
+            object temp7 = new Closure(
+                1,
+                args6 => Pass_asn1ct_parser2.Run_parse_SignedNumber_1(args6[0]),
+                "asn1ct_parser2",
+                "parse_SignedNumber"
+            );
+            object temp9 = new Closure(
+                1,
+                args8 => Pass_asn1ct_parser2.Run_parse_DefinedValue_1(args8[0]),
+                "asn1ct_parser2",
+                "parse_DefinedValue"
+            );
             object temp10 = ListOn(Empty, new object[] { temp7, temp9 });
             _ = temp10;
             object temp11 = Pass_asn1ct_parser2.Run_parse_or_2(cons4.Tail, temp10);
             if (temp11 is object[] { Length: 2 } tuple13 && tuple13[1] is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is ")")
             {
                 object temp16 = new object[] { "NamedNumber", tuple3[2], tuple13[0] };
+
                 return new object[] { temp16, cons14.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(cons4.Tail);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(cons4.Tail);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_SignedNumber/1
@@ -1791,7 +2067,8 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { tuple3[2], cons2.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_Tag/1
@@ -1825,9 +2102,11 @@ internal static partial class Pass_asn1ct_parser2
             if (temp12 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "]")
             {
                 object temp16 = new object[] { "tag", tuple5[0], tuple11[0], "undefined", 32L };
+
                 return new object[] { temp16, cons14.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple11[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple11[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_Tag", new object[] { arg0 });
     }
@@ -1847,18 +2126,35 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { "PRIVATE", cons6.Tail };
         }
-            return new object[] { "CONTEXT", arg0 };
+
+        return new object[] { "CONTEXT", arg0 };
     }
 
     // asn1ct_parser2:parse_Value/1
     internal static object Run_parse_Value_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_BuiltinValue_1(args2[0]), "asn1ct_parser2", "parse_BuiltinValue");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_ValueFromObject_1(args4[0]), "asn1ct_parser2", "parse_ValueFromObject");
-            object temp7 = new Closure(1, args6 => Pass_asn1ct_parser2.Run_parse_DefinedValue_1(args6[0]), "asn1ct_parser2", "parse_DefinedValue");
-            object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
-            _ = temp8;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_BuiltinValue_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_BuiltinValue"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_ValueFromObject_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_ValueFromObject"
+        );
+        object temp7 = new Closure(
+            1,
+            args6 => Pass_asn1ct_parser2.Run_parse_DefinedValue_1(args6[0]),
+            "asn1ct_parser2",
+            "parse_DefinedValue"
+        );
+        object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
+        _ = temp8;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp8);
     }
 
     // asn1ct_parser2:parse_BuiltinValue/1
@@ -1867,25 +2163,44 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "bstring")
         {
             object temp4 = new object[] { "bstring", tuple3[2] };
+
             return new object[] { temp4, cons2.Tail };
         }
         if (arg0 is Link cons5 && cons5.Head is object[] { Length: 3 } tuple6 && tuple6[0] is "hstring")
         {
             object temp7 = new object[] { "hstring", tuple6[2] };
+
             return new object[] { temp7, cons5.Tail };
         }
         if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "{" && cons8.Tail is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is "}")
         {
-            object temp12 = ListOn(Empty, new object[] {  });
+            object temp12 = ListOn(Empty, new object[] { });
+
             return new object[] { temp12, cons10.Tail };
         }
         if (arg0 is Link cons13 && cons13.Head is object[] { Length: 2 } tuple14 && tuple14[0] is "{")
         {
-            object temp16 = new Closure(1, args15 => Pass_asn1ct_parser2.Run_parse_SequenceOfValue_1(args15[0]), "asn1ct_parser2", "parse_SequenceOfValue");
-            object temp18 = new Closure(1, args17 => Pass_asn1ct_parser2.Run_parse_SequenceValue_1(args17[0]), "asn1ct_parser2", "parse_SequenceValue");
-            object temp20 = new Closure(1, args19 => Pass_asn1ct_parser2.Run_parse_ObjectIdentifierValue_1(args19[0]), "asn1ct_parser2", "parse_ObjectIdentifierValue");
+            object temp16 = new Closure(
+                1,
+                args15 => Pass_asn1ct_parser2.Run_parse_SequenceOfValue_1(args15[0]),
+                "asn1ct_parser2",
+                "parse_SequenceOfValue"
+            );
+            object temp18 = new Closure(
+                1,
+                args17 => Pass_asn1ct_parser2.Run_parse_SequenceValue_1(args17[0]),
+                "asn1ct_parser2",
+                "parse_SequenceValue"
+            );
+            object temp20 = new Closure(
+                1,
+                args19 => Pass_asn1ct_parser2.Run_parse_ObjectIdentifierValue_1(args19[0]),
+                "asn1ct_parser2",
+                "parse_ObjectIdentifierValue"
+            );
             object temp21 = ListOn(Empty, new object[] { temp16, temp18, temp20 });
             _ = temp21;
+
             return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp21);
         }
         if (arg0 is Link cons22 && cons22.Head is object[] { Length: 3 } tuple23 && tuple23[0] is "identifier" && cons22.Tail is Link cons24 && cons24.Head is object[] { Length: 2 } tuple25 && tuple25[0] is ":")
@@ -1898,6 +2213,7 @@ internal static partial class Pass_asn1ct_parser2
             _ = temp26;
             object temp28 = new object[] { tuple23[2], tuple27[0] };
             object temp29 = new object[] { "CHOICE", temp28 };
+
             return new object[] { temp29, tuple27[1] };
         }
         if (arg0 is Link cons30 && cons30.Head is object[] { Length: 2 } tuple31 && tuple31[0] is "NULL" && cons30.Tail is Link cons32 && cons32.Head is object[] { Length: 2 } tuple33 && tuple33[0] is ":")
@@ -1932,17 +2248,29 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { tuple47[2], cons46.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_ObjectClassFieldValue_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_ObjectClassFieldValue_1(arg0);
     }
 
     // asn1ct_parser2:parse_DefinedValue/1
     internal static object Run_parse_DefinedValue_1(object arg0)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_ParameterizedValue_1(args2[0]), "asn1ct_parser2", "parse_ParameterizedValue");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_DefinedValue2_1(args4[0]), "asn1ct_parser2", "parse_DefinedValue2");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_ParameterizedValue_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_ParameterizedValue"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_DefinedValue2_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_DefinedValue2"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+
+        return Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp6);
     }
 
     // asn1ct_parser2:parse_DefinedValue2/1
@@ -1951,14 +2279,17 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "typereference" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "." && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "identifier")
         {
             object temp8 = new object[] { "Externalvaluereference", tuple3[1], tuple3[2], tuple7[2] };
+
             return new object[] { temp8, cons6.Tail };
         }
         if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "identifier")
         {
             object temp11 = Pass_asn1ct_parser2.Run_identifier2Extvalueref_1(cons9.Head);
+
             return new object[] { temp11, cons9.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_SequenceValue/1
@@ -1966,7 +2297,8 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "{")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return Pass_asn1ct_parser2.Run_parse_SequenceValue_2(cons2.Tail, temp4);
         }
         throw NoClause("asn1ct_parser2", "parse_SequenceValue", new object[] { arg0 });
@@ -1979,35 +2311,38 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
-        {
-            object temp4 = Pass_asn1ct_parser2.Run_parse_Value_1(cons2.Tail);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = Asn1Services.Call("erlang", "get", new object[] { "asn1_module" });
-            object temp7 = new object[] { "seqtag", tuple3[1], temp6, tuple3[2] };
-            _ = temp7;
-            object temp8 = tuple5[1];
-            if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is ",")
-            {
-                object temp12 = new object[] { temp7, tuple5[0] };
-                object temp13 = new Link(temp12, arg1);
-                next0 = cons10.Tail;
-                next1 = temp13;
-                continue;
-            }
-            if (temp8 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "}")
-            {
-                object temp16 = new object[] { temp7, tuple5[0] };
-                object temp17 = new Link(temp16, Empty);
-                object temp18 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp17 });
-                return new object[] { temp18, cons14.Tail };
-            }
+                object temp4 = Pass_asn1ct_parser2.Run_parse_Value_1(cons2.Tail);
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = Asn1Services.Call("erlang", "get", new object[] { "asn1_module" });
+                object temp7 = new object[] { "seqtag", tuple3[1], temp6, tuple3[2] };
+                _ = temp7;
+                object temp8 = tuple5[1];
+                if (temp8 is Link cons10 && cons10.Head is object[] { Length: 2 } tuple11 && tuple11[0] is ",")
+                {
+                    object temp12 = new object[] { temp7, tuple5[0] };
+                    object temp13 = new Link(temp12, arg1);
+                    next0 = cons10.Tail;
+                    next1 = temp13;
+                    continue;
+                }
+                if (temp8 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "}")
+                {
+                    object temp16 = new object[] { temp7, tuple5[0] };
+                    object temp17 = new Link(temp16, Empty);
+                    object temp18 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp17 });
+
+                    return new object[] { temp18, cons14.Tail };
+                }
+
                 return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
-        }
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -2017,7 +2352,8 @@ internal static partial class Pass_asn1ct_parser2
     {
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "{")
         {
-            object temp4 = ListOn(Empty, new object[] {  });
+            object temp4 = ListOn(Empty, new object[] { });
+
             return Pass_asn1ct_parser2.Run_parse_SequenceOfValue_2(cons2.Tail, temp4);
         }
         throw NoClause("asn1ct_parser2", "parse_SequenceOfValue", new object[] { arg0 });
@@ -2048,9 +2384,11 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp11 = new Link(tuple3[0], Empty);
                 object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
+
                 return new object[] { temp12, cons9.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple3[1]);
         }
     }
 
@@ -2076,9 +2414,11 @@ internal static partial class Pass_asn1ct_parser2
                 _ = temp10;
                 object temp12 = Asn1Services.Call("erlang", "get", new object[] { "asn1_module" });
                 object temp13 = new object[] { "valuedef", "false", tuple3[1], tuple3[2], tuple5[0], tuple11[0], temp12 };
+
                 return new object[] { temp13, tuple11[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ValueSetTypeAssignment", new object[] { arg0 });
     }
@@ -2098,11 +2438,14 @@ internal static partial class Pass_asn1ct_parser2
             if (temp6 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "}")
             {
                 object temp10 = new object[] { "valueset", tuple5[0] };
+
                 return new object[] { temp10, cons8.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_ValueAssignment/1
@@ -2127,9 +2470,11 @@ internal static partial class Pass_asn1ct_parser2
                 _ = temp10;
                 object temp12 = Asn1Services.Call("erlang", "get", new object[] { "asn1_module" });
                 object temp13 = new object[] { "valuedef", "false", tuple3[1], tuple3[2], tuple5[0], tuple11[0], temp12 };
+
                 return new object[] { temp13, tuple11[1] };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple5[1]);
         }
         throw NoClause("asn1ct_parser2", "parse_ValueAssignment", new object[] { arg0 });
     }
@@ -2147,6 +2492,7 @@ internal static partial class Pass_asn1ct_parser2
             _ = temp4;
             object temp6 = Record(tuple5[0], "constraint", 3)[1];
             object temp7 = new object[] { "SizeConstraint", temp6 };
+
             return new object[] { temp7, tuple5[1] };
         }
         if (arg0 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is "FROM")
@@ -2159,6 +2505,7 @@ internal static partial class Pass_asn1ct_parser2
             _ = temp10;
             object temp12 = Record(tuple11[0], "constraint", 3)[1];
             object temp13 = new object[] { "PermittedAlphabet", temp12 };
+
             return new object[] { temp13, tuple11[1] };
         }
         if (arg0 is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "WITH" && cons14.Tail is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "COMPONENT")
@@ -2170,6 +2517,7 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp18;
             object temp20 = new object[] { "WITH COMPONENT", tuple19[0] };
+
             return new object[] { temp20, tuple19[1] };
         }
         if (arg0 is Link cons21 && cons21.Head is object[] { Length: 2 } tuple22 && tuple22[0] is "WITH" && cons21.Tail is Link cons23 && cons23.Head is object[] { Length: 2 } tuple24 && tuple24[0] is "COMPONENTS" && cons23.Tail is Link cons25 && cons25.Head is object[] { Length: 2 } tuple26 && tuple26[0] is "{" && cons25.Tail is Link cons27 && cons27.Head is object[] { Length: 2 } tuple28 && tuple28[0] is "..." && cons27.Tail is Link cons29 && cons29.Head is object[] { Length: 2 } tuple30 && tuple30[0] is ",")
@@ -2185,9 +2533,11 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp37 = new object[] { "PartialSpecification", tuple32[0] };
                 object temp38 = new object[] { "WITH COMPONENTS", temp37 };
+
                 return new object[] { temp38, cons35.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple32[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple32[1]);
         }
         if (arg0 is Link cons39 && cons39.Head is object[] { Length: 2 } tuple40 && tuple40[0] is "WITH" && cons39.Tail is Link cons41 && cons41.Head is object[] { Length: 2 } tuple42 && tuple42[0] is "COMPONENTS" && cons41.Tail is Link cons43 && cons43.Head is object[] { Length: 2 } tuple44 && tuple44[0] is "{")
         {
@@ -2202,9 +2552,11 @@ internal static partial class Pass_asn1ct_parser2
             {
                 object temp51 = new object[] { "FullSpecification", tuple46[0] };
                 object temp52 = new object[] { "WITH COMPONENTS", temp51 };
+
                 return new object[] { temp52, cons49.Tail };
             }
-                return Pass_asn1ct_parser2.Run_parse_error_1(tuple46[1]);
+
+            return Pass_asn1ct_parser2.Run_parse_error_1(tuple46[1]);
         }
         if (arg0 is Link cons53 && cons53.Head is object[] { Length: 2 } tuple54 && tuple54[0] is "PATTERN")
         {
@@ -2215,54 +2567,78 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp55;
             object temp57 = new object[] { "pattern", tuple56[0] };
+
             return new object[] { temp57, tuple56[1] };
         }
-            object temp59 = new Closure(1, args58 => Pass_asn1ct_parser2.Run_parse_ContainedSubtype_1(args58[0]), "asn1ct_parser2", "parse_ContainedSubtype");
-            object temp61 = new Closure(1, args60 => Pass_asn1ct_parser2.Run_parse_Value_1(args60[0]), "asn1ct_parser2", "parse_Value");
-            object temp63 = new Closure(1, args62 => Pass_asn1ct_parser2.Run_parse_MIN_1(args62[0]), "asn1ct_parser2", "parse_MIN");
-            object temp65 = new Closure(1, args64 => Pass_asn1ct_parser2.Run_parse_Type_1(args64[0]), "asn1ct_parser2", "parse_Type");
-            object temp66 = ListOn(Empty, new object[] { temp59, temp61, temp63, temp65 });
-            _ = temp66;
-            object temp67 = Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp66);
-            if (temp67 is object[] { Length: 2 } tuple69 && tuple69[0] is object[] { Length: 6 } tuple70 && tuple70[0] is "type")
+        object temp59 = new Closure(
+            1,
+            args58 => Pass_asn1ct_parser2.Run_parse_ContainedSubtype_1(args58[0]),
+            "asn1ct_parser2",
+            "parse_ContainedSubtype"
+        );
+        object temp61 = new Closure(
+            1,
+            args60 => Pass_asn1ct_parser2.Run_parse_Value_1(args60[0]),
+            "asn1ct_parser2",
+            "parse_Value"
+        );
+        object temp63 = new Closure(
+            1,
+            args62 => Pass_asn1ct_parser2.Run_parse_MIN_1(args62[0]),
+            "asn1ct_parser2",
+            "parse_MIN"
+        );
+        object temp65 = new Closure(
+            1,
+            args64 => Pass_asn1ct_parser2.Run_parse_Type_1(args64[0]),
+            "asn1ct_parser2",
+            "parse_Type"
+        );
+        object temp66 = ListOn(Empty, new object[] { temp59, temp61, temp63, temp65 });
+        _ = temp66;
+        object temp67 = Pass_asn1ct_parser2.Run_parse_or_2(arg0, temp66);
+        if (temp67 is object[] { Length: 2 } tuple69 && tuple69[0] is object[] { Length: 6 } tuple70 && tuple70[0] is "type")
+        {
+            return temp67;
+        }
+        if (temp67 is object[] { Length: 2 } tuple71 && tuple71[1] is Link cons72 && cons72.Head is object[] { Length: 2 } tuple73 && tuple73[0] is "..")
+        {
+            object temp74 = Pass_asn1ct_parser2.Run_parse_UpperEndpoint_1(cons72.Tail);
+            if (!(temp74 is object[] { Length: 2 } tuple75))
             {
-                return temp67;
+                throw Failure("badmatch", temp74);
             }
-            if (temp67 is object[] { Length: 2 } tuple71 && tuple71[1] is Link cons72 && cons72.Head is object[] { Length: 2 } tuple73 && tuple73[0] is "..")
+            _ = temp74;
+            object temp76 = new object[] { tuple71[0], tuple75[0] };
+            object temp77 = new object[] { "ValueRange", temp76 };
+
+            return new object[] { temp77, tuple75[1] };
+        }
+        if (temp67 is object[] { Length: 2 } tuple78 && tuple78[1] is Link cons79 && cons79.Head is object[] { Length: 2 } tuple80 && tuple80[0] is "\u003C" && cons79.Tail is Link cons81 && cons81.Head is object[] { Length: 2 } tuple82 && tuple82[0] is "..")
+        {
+            object temp83 = Pass_asn1ct_parser2.Run_parse_UpperEndpoint_1(cons81.Tail);
+            if (!(temp83 is object[] { Length: 2 } tuple84))
             {
-                object temp74 = Pass_asn1ct_parser2.Run_parse_UpperEndpoint_1(cons72.Tail);
-                if (!(temp74 is object[] { Length: 2 } tuple75))
-                {
-                    throw Failure("badmatch", temp74);
-                }
-                _ = temp74;
-                object temp76 = new object[] { tuple71[0], tuple75[0] };
-                object temp77 = new object[] { "ValueRange", temp76 };
-                return new object[] { temp77, tuple75[1] };
+                throw Failure("badmatch", temp83);
             }
-            if (temp67 is object[] { Length: 2 } tuple78 && tuple78[1] is Link cons79 && cons79.Head is object[] { Length: 2 } tuple80 && tuple80[0] is "\u003C" && cons79.Tail is Link cons81 && cons81.Head is object[] { Length: 2 } tuple82 && tuple82[0] is "..")
-            {
-                object temp83 = Pass_asn1ct_parser2.Run_parse_UpperEndpoint_1(cons81.Tail);
-                if (!(temp83 is object[] { Length: 2 } tuple84))
-                {
-                    throw Failure("badmatch", temp83);
-                }
-                _ = temp83;
-                object temp85 = new object[] { "gt", tuple78[0] };
-                object temp86 = new object[] { temp85, tuple84[0] };
-                object temp87 = new object[] { "ValueRange", temp86 };
-                return new object[] { temp87, tuple84[1] };
-            }
-            if (temp67 is object[] { Length: 2 } tuple88 && tuple88[0] is object[] { Length: 2 } tuple89 && tuple89[0] is "ContainedSubtype")
-            {
-                return new object[] { tuple88[0], tuple88[1] };
-            }
-            if (temp67 is object[] { Length: 2 } tuple90)
-            {
-                object temp91 = new object[] { "SingleValue", tuple90[0] };
-                return new object[] { temp91, tuple90[1] };
-            }
-            throw Failure("case_clause", temp67);
+            _ = temp83;
+            object temp85 = new object[] { "gt", tuple78[0] };
+            object temp86 = new object[] { temp85, tuple84[0] };
+            object temp87 = new object[] { "ValueRange", temp86 };
+
+            return new object[] { temp87, tuple84[1] };
+        }
+        if (temp67 is object[] { Length: 2 } tuple88 && tuple88[0] is object[] { Length: 2 } tuple89 && tuple89[0] is "ContainedSubtype")
+        {
+            return new object[] { tuple88[0], tuple88[1] };
+        }
+        if (temp67 is object[] { Length: 2 } tuple90)
+        {
+            object temp91 = new object[] { "SingleValue", tuple90[0] };
+
+            return new object[] { temp91, tuple90[1] };
+        }
+        throw Failure("case_clause", temp67);
     }
 
     // asn1ct_parser2:parse_ContainedSubtype/1
@@ -2277,9 +2653,11 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp4;
             object temp6 = new object[] { "ContainedSubtype", tuple5[0] };
+
             return new object[] { temp6, tuple5[1] };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_UpperEndpoint/1
@@ -2289,30 +2667,42 @@ internal static partial class Pass_asn1ct_parser2
         {
             return Pass_asn1ct_parser2.Run_parse_UpperEndpoint_2("lt", cons2.Tail);
         }
-            return Pass_asn1ct_parser2.Run_parse_UpperEndpoint_2("false", arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_UpperEndpoint_2("false", arg0);
     }
 
     // asn1ct_parser2:parse_UpperEndpoint/2
     internal static object Run_parse_UpperEndpoint_2(object arg0, object arg1)
     {
-            object temp3 = new Closure(1, args2 => Pass_asn1ct_parser2.Run_parse_MAX_1(args2[0]), "asn1ct_parser2", "parse_MAX");
-            object temp5 = new Closure(1, args4 => Pass_asn1ct_parser2.Run_parse_Value_1(args4[0]), "asn1ct_parser2", "parse_Value");
-            object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
-            _ = temp6;
-            object temp7 = Pass_asn1ct_parser2.Run_parse_or_2(arg1, temp6);
-            if (temp7 is object[] { Length: 2 } tuple9 && Guard(() =>
-            {
-                return Binary("=:=", arg0, "lt");
-            }))
-            {
-                object temp10 = new object[] { "lt", tuple9[0] };
-                return new object[] { temp10, tuple9[1] };
-            }
-            if (temp7 is object[] { Length: 2 } tuple11)
-            {
-                return new object[] { tuple11[0], tuple11[1] };
-            }
-            throw Failure("case_clause", temp7);
+        object temp3 = new Closure(
+            1,
+            args2 => Pass_asn1ct_parser2.Run_parse_MAX_1(args2[0]),
+            "asn1ct_parser2",
+            "parse_MAX"
+        );
+        object temp5 = new Closure(
+            1,
+            args4 => Pass_asn1ct_parser2.Run_parse_Value_1(args4[0]),
+            "asn1ct_parser2",
+            "parse_Value"
+        );
+        object temp6 = ListOn(Empty, new object[] { temp3, temp5 });
+        _ = temp6;
+        object temp7 = Pass_asn1ct_parser2.Run_parse_or_2(arg1, temp6);
+        if (temp7 is object[] { Length: 2 } tuple9 && Guard(() =>
+        {
+            return Binary("=:=", arg0, "lt");
+        }))
+        {
+            object temp10 = new object[] { "lt", tuple9[0] };
+
+            return new object[] { temp10, tuple9[1] };
+        }
+        if (temp7 is object[] { Length: 2 } tuple11)
+        {
+            return new object[] { tuple11[0], tuple11[1] };
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // asn1ct_parser2:parse_MIN/1
@@ -2322,7 +2712,8 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { "MIN", cons2.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_MAX/1
@@ -2332,14 +2723,16 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { "MAX", cons2.Tail };
         }
-            return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
+
+        return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
     }
 
     // asn1ct_parser2:parse_TypeConstraints/1
     internal static object Run_parse_TypeConstraints_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_parse_TypeConstraints_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_parse_TypeConstraints_2(arg0, temp2);
     }
 
     // asn1ct_parser2:parse_TypeConstraints/2
@@ -2349,26 +2742,28 @@ internal static partial class Pass_asn1ct_parser2
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
-        {
-            object temp4 = Pass_asn1ct_parser2.Run_parse_ComponentConstraint_1(cons2.Tail);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "identifier")
             {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = tuple5[1];
-            if (temp6 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is ",")
-            {
-                object temp10 = new Link(tuple5[0], arg1);
-                next0 = cons8.Tail;
-                next1 = temp10;
-                continue;
-            }
+                object temp4 = Pass_asn1ct_parser2.Run_parse_ComponentConstraint_1(cons2.Tail);
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = tuple5[1];
+                if (temp6 is Link cons8 && cons8.Head is object[] { Length: 2 } tuple9 && tuple9[0] is ",")
+                {
+                    object temp10 = new Link(tuple5[0], arg1);
+                    next0 = cons8.Tail;
+                    next1 = temp10;
+                    continue;
+                }
                 object temp11 = new Link(tuple5[0], Empty);
                 object temp12 = Asn1Services.Call("lists", "reverse", new object[] { arg1, temp11 });
+
                 return new object[] { temp12, tuple5[1] };
-        }
+            }
+
             return Pass_asn1ct_parser2.Run_parse_error_1(arg0);
         }
     }
@@ -2391,16 +2786,18 @@ internal static partial class Pass_asn1ct_parser2
             }
             _ = temp6;
             object temp8 = new object[] { tuple5[0], tuple7[0] };
+
             return new object[] { temp8, tuple7[1] };
         }
-            object temp9 = Pass_asn1ct_parser2.Run_parse_PresenceConstraint_1(arg0);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = new object[] { "asn1_empty", tuple10[0] };
-            return new object[] { temp11, tuple10[1] };
+        object temp9 = Pass_asn1ct_parser2.Run_parse_PresenceConstraint_1(arg0);
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = new object[] { "asn1_empty", tuple10[0] };
+
+        return new object[] { temp11, tuple10[1] };
     }
 
     // asn1ct_parser2:parse_PresenceConstraint/1
@@ -2418,15 +2815,17 @@ internal static partial class Pass_asn1ct_parser2
         {
             return new object[] { "OPTIONAL", cons6.Tail };
         }
-            return new object[] { "asn1_empty", arg0 };
+
+        return new object[] { "asn1_empty", arg0 };
     }
 
     // asn1ct_parser2:merge_constraints/1
     internal static object Run_merge_constraints_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_asn1ct_parser2.Run_merge_constraints_3(arg0, temp2, temp3);
+        object temp2 = ListOn(Empty, new object[] { });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_asn1ct_parser2.Run_merge_constraints_3(arg0, temp2, temp3);
     }
 
     // asn1ct_parser2:merge_constraints/3
@@ -2437,44 +2836,45 @@ internal static partial class Pass_asn1ct_parser2
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "constraint")
-        {
-            object temp4 = tuple3[2];
-            object result5;
-            if (temp4 is "undefined")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "constraint")
             {
-                result5 = arg2;
+                object temp4 = tuple3[2];
+                object result5;
+                if (temp4 is "undefined")
+                {
+                    result5 = arg2;
+                }
+                else if (Same(temp4, tuple3[2]))
+                {
+                    result5 = new Link(tuple3[2], arg2);
+                }
+                else
+                {
+                    throw Failure("case_clause", temp4);
+                }
+                object temp6 = result5;
+                _ = temp6;
+                object temp7 = new Link(tuple3[1], arg1);
+                _ = temp7;
+                next0 = cons2.Tail;
+                next1 = temp7;
+                next2 = temp6;
+                continue;
             }
-            else if (Same(temp4, tuple3[2]))
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
             {
-                result5 = new Link(tuple3[2], arg2);
+                return Asn1Services.Call("lists", "reverse", new object[] { arg1 });
             }
-            else
+            if (ReferenceEquals(arg0, Empty))
             {
-                throw Failure("case_clause", temp4);
+                object temp8 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
+                object temp9 = new object[] { "Errors", arg2 };
+                object temp10 = new object[] { "element_set", temp9, "none" };
+                object temp11 = new Link(temp10, Empty);
+
+                return Binary("\u002B\u002B", temp8, temp11);
             }
-            object temp6 = result5;
-            _ = temp6;
-            object temp7 = new Link(tuple3[1], arg1);
-            _ = temp7;
-            next0 = cons2.Tail;
-            next1 = temp7;
-            next2 = temp6;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg2, Empty))
-        {
-            return Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp8 = Asn1Services.Call("lists", "reverse", new object[] { arg1 });
-            object temp9 = new object[] { "Errors", arg2 };
-            object temp10 = new object[] { "element_set", temp9, "none" };
-            object temp11 = new Link(temp10, Empty);
-            return Binary("\u002B\u002B", temp8, temp11);
-        }
-        throw NoClause("asn1ct_parser2", "merge_constraints", new object[] { arg0, arg1, arg2 });
+            throw NoClause("asn1ct_parser2", "merge_constraints", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -2484,6 +2884,7 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is object[] { Length: 3 } tuple2 && Guard(() =>
         {
             object temp3 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple2[1] });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_atom", new object[] { tuple2[0] });
@@ -2495,6 +2896,7 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is object[] { Length: 2 } tuple4 && Guard(() =>
         {
             object temp5 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple4[1] });
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_atom", new object[] { tuple4[0] });
@@ -2513,17 +2915,20 @@ internal static partial class Pass_asn1ct_parser2
         {
             object temp3 = Asn1Services.Call("erlang", "atom_to_list", new object[] { tuple2[2] });
             object temp4 = new Link(38L, temp3);
+
             return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp4 });
         }
         if (arg0 is object[] { Length: 3 } tuple5 && tuple5[0] is "typefieldreference")
         {
             object temp6 = Asn1Services.Call("erlang", "atom_to_list", new object[] { tuple5[2] });
             object temp7 = new Link(38L, temp6);
+
             return Asn1Services.Call("erlang", "list_to_atom", new object[] { temp7 });
         }
         if (arg0 is object[] { Length: 3 } tuple8 && Guard(() =>
         {
             object temp9 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple8[1] });
+
             return (Truth(temp9) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_atom", new object[] { tuple8[0] });
@@ -2542,6 +2947,7 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is object[] { Length: 2 } tuple11 && Guard(() =>
         {
             object temp12 = Asn1Services.Call("erlang", "is_integer", new object[] { tuple11[1] });
+
             return (Truth(temp12) ? Evaluate(() =>
             {
                 return Asn1Services.Call("erlang", "is_atom", new object[] { tuple11[0] });
@@ -2559,6 +2965,7 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "typereference")
         {
             object temp3 = Pass_asn1ct_parser2.Run_resolve_module_1(tuple2[2]);
+
             return new object[] { "Externaltypereference", tuple2[1], temp3, tuple2[2] };
         }
         throw NoClause("asn1ct_parser2", "tref2Exttref", new object[] { arg0 });
@@ -2567,8 +2974,9 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:tref2Exttref/2
     internal static object Run_tref2Exttref_2(object arg0, object arg1)
     {
-            object temp2 = Pass_asn1ct_parser2.Run_resolve_module_1(arg1);
-            return new object[] { "Externaltypereference", arg0, temp2, arg1 };
+        object temp2 = Pass_asn1ct_parser2.Run_resolve_module_1(arg1);
+
+        return new object[] { "Externaltypereference", arg0, temp2, arg1 };
     }
 
     // asn1ct_parser2:identifier2Extvalueref/1
@@ -2577,6 +2985,7 @@ internal static partial class Pass_asn1ct_parser2
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "identifier")
         {
             object temp3 = Pass_asn1ct_parser2.Run_resolve_module_1(tuple2[2]);
+
             return new object[] { "Externalvaluereference", tuple2[1], temp3, tuple2[2] };
         }
         throw NoClause("asn1ct_parser2", "identifier2Extvalueref", new object[] { arg0 });
@@ -2585,9 +2994,10 @@ internal static partial class Pass_asn1ct_parser2
     // asn1ct_parser2:parse_error/1
     internal static object Run_parse_error_1(object arg0)
     {
-            object temp2 = new object[] { "parse_error", arg0 };
-            object temp3 = new object[] { "asn1_error", temp2 };
-            return Asn1Services.Call("erlang", "throw", new object[] { temp3 });
+        object temp2 = new object[] { "parse_error", arg0 };
+        object temp3 = new object[] { "asn1_error", temp2 };
+
+        return Asn1Services.Call("erlang", "throw", new object[] { temp3 });
     }
 
 }

@@ -33,7 +33,7 @@ internal static class BeamClosedTryTailLineChecks
         await BeamPassProbe.Verify(
             "beam_closed_try_tail_line",
             source,
-            "be9ec70fd3104b8c5e624a9c768076f54a03163c4bb1b5d4d4d9c5ef1e2810a2"
+            "2774a90768d071e1da7287de8006aac3014130229829eb827d9b29e8b43bfe13"
         );
     }
 }

@@ -25,7 +25,7 @@ internal static class BeamEntryTupleFunctionCallChecks
         await BeamPassProbe.Verify(
             "beam_entry_tuple_function_call",
             source,
-            "7c2e533b137fc92b9d6acb6dd2242c1ad396a4fce73c8bb4d1f4a879c8505a76"
+            "2db76ae8c2c2a6ba5e4a6eb343e1bda261d9c916291512590cc794fc21a23259"
         );
     }
 }

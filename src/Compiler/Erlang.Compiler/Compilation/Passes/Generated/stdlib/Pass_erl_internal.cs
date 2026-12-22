@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_internal
 {
     // erl_internal:guard_bif/2
@@ -130,18 +131,20 @@ internal static partial class Pass_erl_internal
         {
             return "true";
         }
-            return Pass_erl_internal.Run_new_type_test_2(arg0, arg1);
+
+        return Pass_erl_internal.Run_new_type_test_2(arg0, arg1);
     }
 
     // erl_internal:type_test/2
     internal static object Run_type_test_2(object arg0, object arg1)
     {
-            object temp2 = Pass_erl_internal.Run_new_type_test_2(arg0, arg1);
-            if (Truth(temp2))
-            {
-                return temp2;
-            }
-            return Pass_erl_internal.Run_old_type_test_2(arg0, arg1);
+        object temp2 = Pass_erl_internal.Run_new_type_test_2(arg0, arg1);
+        if (Truth(temp2))
+        {
+            return temp2;
+        }
+
+        return Pass_erl_internal.Run_old_type_test_2(arg0, arg1);
     }
 
     // erl_internal:new_type_test/2
@@ -222,6 +225,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -287,6 +291,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -360,6 +365,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -393,6 +399,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -442,6 +449,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -589,6 +597,7 @@ internal static partial class Pass_erl_internal
             {
                 return Builtin("erlang", "is_atom", new object[] { arg1 });
             }) : "false");
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg2 });
@@ -1338,6 +1347,7 @@ internal static partial class Pass_erl_internal
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_atom", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -1540,98 +1550,102 @@ internal static partial class Pass_erl_internal
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // erl_internal:add_predefined_functions/1
     internal static object Run_add_predefined_functions_1(object arg0)
     {
-            object temp2 = Pass_erl_internal.Run_predefined_functions_1(arg0);
-            return Binary("\u002B\u002B", arg0, temp2);
+        object temp2 = Pass_erl_internal.Run_predefined_functions_1(arg0);
+
+        return Binary("\u002B\u002B", arg0, temp2);
     }
 
     // erl_internal:predefined_functions/1
     internal static object Run_predefined_functions_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute"))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute"))
-                {
-                    continue;
-                }
-                items2.Add(new object[] { tuple5[2], tuple5[3] });
+                continue;
             }
-            object temp6 = From(items2);
-            _ = temp6;
-            object temp7 = Builtin("lists", "keyfind", new object[] { "module", 1L, temp6 });
-            if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "module"))
+            items2.Add(new object[] { tuple5[2], tuple5[3] });
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+        object temp7 = Builtin("lists", "keyfind", new object[] { "module", 1L, temp6 });
+        if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "module"))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        var items9 = new List<object>();
+        object temp10 = temp6;
+        foreach (object item11 in Each(temp10))
+        {
+            if (!(item11 is object[] { Length: 2 } tuple12 && tuple12[0] is "callback"))
             {
-                throw Failure("badmatch", temp7);
+                continue;
             }
-            _ = temp7;
-            var items9 = new List<object>();
-            object temp10 = temp6;
-            foreach (object item11 in Each(temp10))
+            items9.Add(tuple12[1]);
+        }
+        object temp13 = From(items9);
+        _ = temp13;
+        object temp14 = Pass_erl_internal.Run_get_optional_callbacks_1(temp6);
+        _ = temp14;
+        object temp15 = Pass_erl_internal.Run_module_predef_func_beh_info_2(temp13, temp14);
+        _ = temp15;
+        object temp16 = Pass_erl_internal.Run_module_predef_funcs_mod_info_1(tuple8[1]);
+        _ = temp16;
+        var items17 = new List<object>();
+        object temp18 = Binary("\u002B\u002B", temp15, temp16);
+        foreach (object item19 in Each(temp18))
+        {
+            items17.Add(Pass_erl_parse.Run_new_anno_1(item19));
+        }
+        object temp20 = From(items17);
+        _ = temp20;
+        var items21 = new List<object>();
+        object temp22 = temp20;
+        foreach (object item23 in Each(temp22))
+        {
+            if (!(item23 is object[] { Length: 5 } tuple24 && tuple24[0] is "function"))
             {
-                if (!(item11 is object[] { Length: 2 } tuple12 && tuple12[0] is "callback"))
-                {
-                    continue;
-                }
-                items9.Add(tuple12[1]);
+                continue;
             }
-            object temp13 = From(items9);
-            _ = temp13;
-            object temp14 = Pass_erl_internal.Run_get_optional_callbacks_1(temp6);
-            _ = temp14;
-            object temp15 = Pass_erl_internal.Run_module_predef_func_beh_info_2(temp13, temp14);
-            _ = temp15;
-            object temp16 = Pass_erl_internal.Run_module_predef_funcs_mod_info_1(tuple8[1]);
-            _ = temp16;
-            var items17 = new List<object>();
-            object temp18 = Binary("\u002B\u002B", temp15, temp16);
-            foreach (object item19 in Each(temp18))
-            {
-                items17.Add(Pass_erl_parse.Run_new_anno_1(item19));
-            }
-            object temp20 = From(items17);
-            _ = temp20;
-            var items21 = new List<object>();
-            object temp22 = temp20;
-            foreach (object item23 in Each(temp22))
-            {
-                if (!(item23 is object[] { Length: 5 } tuple24 && tuple24[0] is "function"))
-                {
-                    continue;
-                }
-                items21.Add(new object[] { tuple24[2], tuple24[3] });
-            }
-            object temp25 = From(items21);
-            _ = temp25;
-            object temp26 = new object[] { "attribute", 0L, "export", temp25 };
-            return new Link(temp26, temp20);
+            items21.Add(new object[] { tuple24[2], tuple24[3] });
+        }
+        object temp25 = From(items21);
+        _ = temp25;
+        object temp26 = new object[] { "attribute", 0L, "export", temp25 };
+
+        return new Link(temp26, temp20);
     }
 
     // erl_internal:get_optional_callbacks/1
     internal static object Run_get_optional_callbacks_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is "optional_callbacks"))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is "optional_callbacks"))
-                {
-                    continue;
-                }
-                if (Truth(Pass_erl_internal.Run_is_fa_list_1(tuple5[1])))
-                {
-                    items2.Add(tuple5[1]);
-                }
+                continue;
             }
-            object temp6 = From(items2);
-            _ = temp6;
-            return Builtin("lists", "append", new object[] { temp6 });
+            if (Truth(Pass_erl_internal.Run_is_fa_list_1(tuple5[1])))
+            {
+                items2.Add(tuple5[1]);
+            }
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+
+        return Builtin("lists", "append", new object[] { temp6 });
     }
 
     // erl_internal:is_fa_list/1
@@ -1640,26 +1654,28 @@ internal static partial class Pass_erl_internal
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
-        {
-            object temp4 = Builtin("erlang", "is_atom", new object[] { tuple3[0] });
-            object temp5 = (Truth(temp4) ? Evaluate(() =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && Guard(() =>
             {
-                return Builtin("erlang", "is_integer", new object[] { tuple3[1] });
-            }) : "false");
-            return (Truth(temp5) ? Evaluate(() =>
+                object temp4 = Builtin("erlang", "is_atom", new object[] { tuple3[0] });
+                object temp5 = (Truth(temp4) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { tuple3[1] });
+                }) : "false");
+
+                return (Truth(temp5) ? Evaluate(() =>
+                {
+                    return Binary("\u003E=", tuple3[1], 0L);
+                }) : "false");
+            }))
             {
-                return Binary("\u003E=", tuple3[1], 0L);
-            }) : "false");
-        }))
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
+                next0 = cons2.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "true";
+            }
+
             return "false";
         }
     }
@@ -1669,37 +1685,38 @@ internal static partial class Pass_erl_internal
     {
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 2 } tuple6))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 2 } tuple6))
-                {
-                    continue;
-                }
-                items2.Add(tuple5[0]);
+                continue;
             }
-            object temp7 = From(items2);
-            _ = temp7;
-            object temp8 = Pass_erl_internal.Run_make_list_1(temp7);
-            _ = temp8;
-            object temp9 = Pass_erl_internal.Run_make_list_1(arg1);
-            _ = temp9;
-            object temp10 = new object[] { "atom", 0L, "callbacks" };
-            object temp11 = new Link(temp10, Empty);
-            object temp12 = ListOn(Empty, new object[] {  });
-            object temp13 = new Link(temp8, Empty);
-            object temp14 = new object[] { "clause", 0L, temp11, temp12, temp13 };
-            object temp15 = new object[] { "atom", 0L, "optional_callbacks" };
-            object temp16 = new Link(temp15, Empty);
-            object temp17 = ListOn(Empty, new object[] {  });
-            object temp18 = new Link(temp9, Empty);
-            object temp19 = new object[] { "clause", 0L, temp16, temp17, temp18 };
-            object temp20 = ListOn(Empty, new object[] { temp14, temp19 });
-            object temp21 = new object[] { "function", 0L, "behaviour_info", 1L, temp20 };
-            return new Link(temp21, Empty);
+            items2.Add(tuple5[0]);
+        }
+        object temp7 = From(items2);
+        _ = temp7;
+        object temp8 = Pass_erl_internal.Run_make_list_1(temp7);
+        _ = temp8;
+        object temp9 = Pass_erl_internal.Run_make_list_1(arg1);
+        _ = temp9;
+        object temp10 = new object[] { "atom", 0L, "callbacks" };
+        object temp11 = new Link(temp10, Empty);
+        object temp12 = ListOn(Empty, new object[] { });
+        object temp13 = new Link(temp8, Empty);
+        object temp14 = new object[] { "clause", 0L, temp11, temp12, temp13 };
+        object temp15 = new object[] { "atom", 0L, "optional_callbacks" };
+        object temp16 = new Link(temp15, Empty);
+        object temp17 = ListOn(Empty, new object[] { });
+        object temp18 = new Link(temp9, Empty);
+        object temp19 = new object[] { "clause", 0L, temp16, temp17, temp18 };
+        object temp20 = ListOn(Empty, new object[] { temp14, temp19 });
+        object temp21 = new object[] { "function", 0L, "behaviour_info", 1L, temp20 };
+
+        return new Link(temp21, Empty);
     }
 
     // erl_internal:make_list/1
@@ -1716,6 +1733,7 @@ internal static partial class Pass_erl_internal
             object temp6 = ListOn(Empty, new object[] { temp4, temp5 });
             object temp7 = new object[] { "tuple", 0L, temp6 };
             object temp8 = Pass_erl_internal.Run_make_list_1(cons2.Tail);
+
             return new object[] { "cons", 0L, temp7, temp8 };
         }
         throw NoClause("erl_internal", "make_list", new object[] { arg0 });
@@ -1724,33 +1742,34 @@ internal static partial class Pass_erl_internal
     // erl_internal:module_predef_funcs_mod_info/1
     internal static object Run_module_predef_funcs_mod_info_1(object arg0)
     {
-            object temp2 = new object[] { "atom", 0L, arg0 };
-            _ = temp2;
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = new object[] { "atom", 0L, "erlang" };
-            object temp6 = new object[] { "atom", 0L, "get_module_info" };
-            object temp7 = new object[] { "remote", 0L, temp5, temp6 };
-            object temp8 = new Link(temp2, Empty);
-            object temp9 = new object[] { "call", 0L, temp7, temp8 };
-            object temp10 = new Link(temp9, Empty);
-            object temp11 = new object[] { "clause", 0L, temp3, temp4, temp10 };
-            object temp12 = new Link(temp11, Empty);
-            object temp13 = new object[] { "function", 0L, "module_info", 0L, temp12 };
-            object temp14 = new object[] { "var", 0L, "X" };
-            object temp15 = new Link(temp14, Empty);
-            object temp16 = ListOn(Empty, new object[] {  });
-            object temp17 = new object[] { "atom", 0L, "erlang" };
-            object temp18 = new object[] { "atom", 0L, "get_module_info" };
-            object temp19 = new object[] { "remote", 0L, temp17, temp18 };
-            object temp20 = new object[] { "var", 0L, "X" };
-            object temp21 = ListOn(Empty, new object[] { temp2, temp20 });
-            object temp22 = new object[] { "call", 0L, temp19, temp21 };
-            object temp23 = new Link(temp22, Empty);
-            object temp24 = new object[] { "clause", 0L, temp15, temp16, temp23 };
-            object temp25 = new Link(temp24, Empty);
-            object temp26 = new object[] { "function", 0L, "module_info", 1L, temp25 };
-            return ListOn(Empty, new object[] { temp13, temp26 });
+        object temp2 = new object[] { "atom", 0L, arg0 };
+        _ = temp2;
+        object temp3 = ListOn(Empty, new object[] { });
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = new object[] { "atom", 0L, "erlang" };
+        object temp6 = new object[] { "atom", 0L, "get_module_info" };
+        object temp7 = new object[] { "remote", 0L, temp5, temp6 };
+        object temp8 = new Link(temp2, Empty);
+        object temp9 = new object[] { "call", 0L, temp7, temp8 };
+        object temp10 = new Link(temp9, Empty);
+        object temp11 = new object[] { "clause", 0L, temp3, temp4, temp10 };
+        object temp12 = new Link(temp11, Empty);
+        object temp13 = new object[] { "function", 0L, "module_info", 0L, temp12 };
+        object temp14 = new object[] { "var", 0L, "X" };
+        object temp15 = new Link(temp14, Empty);
+        object temp16 = ListOn(Empty, new object[] { });
+        object temp17 = new object[] { "atom", 0L, "erlang" };
+        object temp18 = new object[] { "atom", 0L, "get_module_info" };
+        object temp19 = new object[] { "remote", 0L, temp17, temp18 };
+        object temp20 = new object[] { "var", 0L, "X" };
+        object temp21 = ListOn(Empty, new object[] { temp2, temp20 });
+        object temp22 = new object[] { "call", 0L, temp19, temp21 };
+        object temp23 = new Link(temp22, Empty);
+        object temp24 = new object[] { "clause", 0L, temp15, temp16, temp23 };
+        object temp25 = new Link(temp24, Empty);
+        object temp26 = new object[] { "function", 0L, "module_info", 1L, temp25 };
+
+        return ListOn(Empty, new object[] { temp13, temp26 });
     }
 
 }

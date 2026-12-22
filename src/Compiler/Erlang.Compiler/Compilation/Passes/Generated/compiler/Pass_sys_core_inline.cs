@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_sys_core_inline
 {
     // sys_core_inline:module/2
@@ -36,13 +37,15 @@ internal static partial class Pass_sys_core_inline
             if (temp3 is object[] { Length: 2 } tuple5 && (Guard(() =>
             {
                 object temp6 = Builtin("erlang", "is_integer", new object[] { tuple5[0] });
+
                 return (Truth(temp6) ? Evaluate(() =>
                 {
                     return Binary("\u003E", tuple5[0], 0L);
                 }) : "false");
             }) || Guard(() =>
             {
-                object temp7 = ListOn(Empty, new object[] {  });
+                object temp7 = ListOn(Empty, new object[] { });
+
                 return Binary("=/=", tuple5[1], temp7);
             })))
             {
@@ -69,9 +72,11 @@ internal static partial class Pass_sys_core_inline
                 var record14 = (object[])Record(temp13, "c_module", 6).Clone();
                 record14[5] = temp12;
                 object temp15 = record14;
+
                 return new object[] { "ok", temp15 };
             }
-                return new object[] { "ok", arg0 };
+
+            return new object[] { "ok", arg0 };
         }
         throw NoClause("sys_core_inline", "module", new object[] { arg0, arg1 });
     }
@@ -79,153 +84,172 @@ internal static partial class Pass_sys_core_inline
     // sys_core_inline:inline_option/1
     internal static object Run_inline_option_1(object arg0)
     {
-            object temp15 = new Closure(2, args2 =>
+        object temp15 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is "inline" && tuple5[1] is object[] { Length: 2 } tuple6 && args2[1] is object[] { Length: 2 } tuple7)
             {
-                object result4;
-                if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is "inline" && tuple5[1] is object[] { Length: 2 } tuple6 && args2[1] is object[] { Length: 2 } tuple7)
-                {
-                    object temp8 = new Link(tuple5[1], tuple7[1]);
-                    result4 = new object[] { tuple7[0], temp8 };
-                }
-                else if (args2[0] is object[] { Length: 2 } tuple9 && tuple9[0] is "inline" && args2[1] is object[] { Length: 2 } tuple10 && Guard(() =>
-                {
-                    return Builtin("erlang", "is_list", new object[] { tuple9[1] });
-                }))
-                {
-                    object temp11 = Binary("\u002B\u002B", tuple9[1], tuple10[1]);
-                    result4 = new object[] { tuple10[0], temp11 };
-                }
-                else if (args2[0] is object[] { Length: 2 } tuple12 && tuple12[0] is "inline" && args2[1] is object[] { Length: 2 } tuple13 && Guard(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple12[1] });
-                }))
-                {
-                    result4 = new object[] { tuple12[1], tuple13[1] };
-                }
-                else if (args2[1] is object[] { Length: 2 } tuple14)
-                {
-                    result4 = args2[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp16 = ListOn(Empty, new object[] {  });
-            object temp17 = new object[] { 0L, temp16 };
-            return Builtin("lists", "foldl", new object[] { temp15, temp17, arg0 });
+                object temp8 = new Link(tuple5[1], tuple7[1]);
+                result4 = new object[] { tuple7[0], temp8 };
+            }
+            else if (args2[0] is object[] { Length: 2 } tuple9 && tuple9[0] is "inline" && args2[1] is object[] { Length: 2 } tuple10 && Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { tuple9[1] });
+            }))
+            {
+                object temp11 = Binary("\u002B\u002B", tuple9[1], tuple10[1]);
+                result4 = new object[] { tuple10[0], temp11 };
+            }
+            else if (args2[0] is object[] { Length: 2 } tuple12 && tuple12[0] is "inline" && args2[1] is object[] { Length: 2 } tuple13 && Guard(() =>
+            {
+                return Builtin("erlang", "is_integer", new object[] { tuple12[1] });
+            }))
+            {
+                result4 = new object[] { tuple12[1], tuple13[1] };
+            }
+            else if (args2[1] is object[] { Length: 2 } tuple14)
+            {
+                result4 = args2[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp16 = ListOn(Empty, new object[] { });
+        object temp17 = new object[] { 0L, temp16 };
+
+        return Builtin("lists", "foldl", new object[] { temp15, temp17, arg0 });
     }
 
     // sys_core_inline:inline/2
     internal static object Run_inline_2(object arg0, object arg1)
     {
-            object temp17 = new Closure(1, args2 =>
+        object temp17 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_F_12;
+            object merged_A_13;
+            object merged_B_14;
+            object merged_Def_15;
+            object merged_Weight_16;
+            if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && tuple6[2] is object[] { Length: 2 } tuple7 && tuple5[1] is object[] { Length: 4 } tuple8 && tuple8[0] is "c_fun")
             {
-                object result4;
-                object merged_F_12;
-                object merged_A_13;
-                object merged_B_14;
-                object merged_Def_15;
-                object merged_Weight_16;
-                if (args2[0] is object[] { Length: 2 } tuple5 && tuple5[0] is object[] { Length: 3 } tuple6 && tuple6[0] is "c_var" && tuple6[2] is object[] { Length: 2 } tuple7 && tuple5[1] is object[] { Length: 4 } tuple8 && tuple8[0] is "c_fun")
+                object temp10 = new Closure(
+                    2,
+                    args9 => Pass_sys_core_inline.Run_weight_func_2(args9[0], args9[1]),
+                    "sys_core_inline",
+                    "weight_func"
+                );
+                object temp11 = Pass_cerl_trees.Run_fold_3(temp10, 0L, tuple8[3]);
+                _ = temp11;
+                result4 = new object[] { "fstat", tuple7[0], tuple7[1], args2[0], temp11, "false", "false" };
+                merged_F_12 = tuple7[0];
+                merged_A_13 = tuple7[1];
+                merged_B_14 = tuple8[3];
+                merged_Def_15 = args2[0];
+                merged_Weight_16 = temp11;
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp18 = Builtin("lists", "map", new object[] { temp17, arg0 });
+        _ = temp18;
+        object temp40 = new Closure(
+            2,
+            args19 =>
+        {
+            object result21;
+            object merged_Fst_38;
+            object merged_Ifs_39;
+            object temp22 = Record(arg1, "inline", 4)[2];
+            object temp23 = Record(arg1, "inline", 4)[3];
+            object temp24 = Pass_sys_core_inline.Run_is_inlineable_3(args19[0], temp22, temp23);
+            object result25;
+            if (temp24 is "true")
+            {
+                object temp26 = Record(args19[0], "fstat", 7)[3];
+                if (!(temp26 is object[] { Length: 2 } tuple27))
                 {
-                    object temp10 = new Closure(2, args9 => Pass_sys_core_inline.Run_weight_func_2(args9[0], args9[1]), "sys_core_inline", "weight_func");
-                    object temp11 = Pass_cerl_trees.Run_fold_3(temp10, 0L, tuple8[3]);
-                    _ = temp11;
-                    result4 = new object[] { "fstat", tuple7[0], tuple7[1], args2[0], temp11, "false", "false" };
-                    merged_F_12 = tuple7[0];
-                    merged_A_13 = tuple7[1];
-                    merged_B_14 = tuple8[3];
-                    merged_Def_15 = args2[0];
-                    merged_Weight_16 = temp11;
+                    throw Failure("badmatch", temp26);
                 }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp18 = Builtin("lists", "map", new object[] { temp17, arg0 });
-            _ = temp18;
-            object temp40 = new Closure(2, args19 =>
-            {
-                object result21;
-                object merged_Fst_38;
-                object merged_Ifs_39;
-                    object temp22 = Record(arg1, "inline", 4)[2];
-                    object temp23 = Record(arg1, "inline", 4)[3];
-                    object temp24 = Pass_sys_core_inline.Run_is_inlineable_3(args19[0], temp22, temp23);
-                    object result25;
-                    if (temp24 is "true")
-                    {
-                        object temp26 = Record(args19[0], "fstat", 7)[3];
-                        if (!(temp26 is object[] { Length: 2 } tuple27))
-                        {
-                            throw Failure("badmatch", temp26);
-                        }
-                        _ = temp26;
-                        object temp28 = Record(args19[0], "fstat", 7)[1];
-                        object temp29 = Record(args19[0], "fstat", 7)[2];
-                        object temp30 = Record(tuple27[1], "c_fun", 4)[2];
-                        object temp31 = Record(tuple27[1], "c_fun", 4)[3];
-                        object temp32 = Record(args19[0], "fstat", 7)[4];
-                        object temp33 = new object[] { "ifun", temp28, temp29, temp30, temp31, temp32 };
-                        _ = temp33;
-                        object temp34 = args19[0];
-                        var record35 = (object[])Record(temp34, "fstat", 7).Clone();
-                        record35[5] = "true";
-                        object temp36 = record35;
-                        object temp37 = new Link(temp33, args19[1]);
-                        result25 = new object[] { temp36, temp37 };
-                    }
-                    else if (temp24 is "false")
-                    {
-                        result25 = new object[] { args19[0], args19[1] };
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp24);
-                    }
-                    result21 = result25;
-                merged_Fst_38 = args19[0];
-                merged_Ifs_39 = args19[1];
-                return result21;
-            });
-            object temp41 = ListOn(Empty, new object[] {  });
-            object temp42 = Builtin("lists", "mapfoldl", new object[] { temp40, temp41, temp18 });
-            if (!(temp42 is object[] { Length: 2 } tuple43))
-            {
-                throw Failure("badmatch", temp42);
+                _ = temp26;
+                object temp28 = Record(args19[0], "fstat", 7)[1];
+                object temp29 = Record(args19[0], "fstat", 7)[2];
+                object temp30 = Record(tuple27[1], "c_fun", 4)[2];
+                object temp31 = Record(tuple27[1], "c_fun", 4)[3];
+                object temp32 = Record(args19[0], "fstat", 7)[4];
+                object temp33 = new object[] { "ifun", temp28, temp29, temp30, temp31, temp32 };
+                _ = temp33;
+                object temp34 = args19[0];
+                var record35 = (object[])Record(temp34, "fstat", 7).Clone();
+                record35[5] = "true";
+                object temp36 = record35;
+                object temp37 = new Link(temp33, args19[1]);
+                result25 = new object[] { temp36, temp37 };
             }
-            _ = temp42;
-            var items44 = new List<object>();
-            object temp45 = tuple43[1];
-            foreach (object item46 in Each(temp45))
+            else if (temp24 is "false")
             {
-                items44.Add(Pass_sys_core_inline.Run_inline_inline_2(item46, tuple43[1]));
+                result25 = new object[] { args19[0], args19[1] };
             }
-            object temp47 = From(items44);
-            _ = temp47;
-            var items48 = new List<object>();
-            object temp49 = tuple43[0];
-            foreach (object item50 in Each(temp49))
+            else
             {
-                items48.Add(Pass_sys_core_inline.Run_inline_func_2(item50, temp47));
+                throw Failure("case_clause", temp24);
             }
-            object temp51 = From(items48);
-            _ = temp51;
-            var items52 = new List<object>();
-            object temp53 = temp51;
-            foreach (object item54 in Each(temp53))
+            result21 = result25;
+            merged_Fst_38 = args19[0];
+            merged_Ifs_39 = args19[1];
+
+            return result21;
+        }
+        );
+        object temp41 = ListOn(Empty, new object[] { });
+        object temp42 = Builtin("lists", "mapfoldl", new object[] { temp40, temp41, temp18 });
+        if (!(temp42 is object[] { Length: 2 } tuple43))
+        {
+            throw Failure("badmatch", temp42);
+        }
+        _ = temp42;
+        var items44 = new List<object>();
+        object temp45 = tuple43[1];
+        foreach (object item46 in Each(temp45))
+        {
+            items44.Add(Pass_sys_core_inline.Run_inline_inline_2(item46, tuple43[1]));
+        }
+        object temp47 = From(items44);
+        _ = temp47;
+        var items48 = new List<object>();
+        object temp49 = tuple43[0];
+        foreach (object item50 in Each(temp49))
+        {
+            items48.Add(Pass_sys_core_inline.Run_inline_func_2(item50, temp47));
+        }
+        object temp51 = From(items48);
+        _ = temp51;
+        var items52 = new List<object>();
+        object temp53 = temp51;
+        foreach (object item54 in Each(temp53))
+        {
+            if (!(item54 is object[] { Length: 7 } tuple55 && tuple55[0] is "fstat"))
             {
-                if (!(item54 is object[] { Length: 7 } tuple55 && tuple55[0] is "fstat"))
-                {
-                    throw Failure("badmatch", item54);
-                }
-                items52.Add(tuple55[3]);
+                throw Failure("badmatch", item54);
             }
-            return From(items52);
+            items52.Add(tuple55[3]);
+        }
+
+        return From(items52);
     }
 
     // sys_core_inline:is_inlineable/3
@@ -241,6 +265,7 @@ internal static partial class Pass_sys_core_inline
         if (arg0 is object[] { Length: 7 } tuple3 && tuple3[0] is "fstat")
         {
             object temp4 = new object[] { tuple3[1], tuple3[2] };
+
             return Builtin("lists", "member", new object[] { temp4, arg2 });
         }
         throw NoClause("sys_core_inline", "is_inlineable", new object[] { arg0, arg1, arg2 });
@@ -251,7 +276,9 @@ internal static partial class Pass_sys_core_inline
     {
         if (arg0 is object[] { Length: 6 } tuple2 && tuple2[0] is "ifun")
         {
-            object temp16 = new Closure(1, args3 =>
+            object temp16 = new Closure(
+                1,
+                args3 =>
             {
                 object result5;
                 if (args3[0] is object[] { Length: 4 } tuple6 && tuple6[0] is "c_apply" && tuple6[2] is object[] { Length: 3 } tuple7 && tuple7[0] is "c_var" && tuple7[2] is object[] { Length: 2 } tuple8)
@@ -263,7 +290,7 @@ internal static partial class Pass_sys_core_inline
                         return Binary("\u003C", tuple11[5], tuple2[5]);
                     }))
                     {
-                        object temp12 = ListOn(Empty, new object[] {  });
+                        object temp12 = ListOn(Empty, new object[] { });
                         object temp13 = Pass_core_lib.Run_make_values_1(tuple6[3]);
                         object temp14 = Pass_sys_core_inline.Run_kill_id_anns_1(temp13);
                         object temp15 = Pass_sys_core_inline.Run_kill_id_anns_1(tuple11[4]);
@@ -279,13 +306,16 @@ internal static partial class Pass_sys_core_inline
                 {
                     result5 = args3[0];
                 }
+
                 return result5;
-            });
+            }
+            );
             _ = temp16;
             object temp17 = arg0;
             object temp18 = Pass_cerl_trees.Run_map_2(temp16, tuple2[4]);
             var record19 = (object[])Record(temp17, "ifun", 6).Clone();
             record19[4] = temp18;
+
             return record19;
         }
         throw NoClause("sys_core_inline", "inline_inline", new object[] { arg0, arg1 });
@@ -296,7 +326,9 @@ internal static partial class Pass_sys_core_inline
     {
         if (arg0 is object[] { Length: 7 } tuple2 && tuple2[0] is "fstat" && tuple2[3] is object[] { Length: 2 } tuple3)
         {
-            object temp19 = new Closure(2, args4 =>
+            object temp19 = new Closure(
+                2,
+                args4 =>
             {
                 object result6;
                 object merged_Mod_18;
@@ -306,7 +338,7 @@ internal static partial class Pass_sys_core_inline
                     object result11;
                     if (temp10 is object[] { Length: 6 } tuple12 && tuple12[0] is "ifun")
                     {
-                        object temp13 = ListOn(Empty, new object[] {  });
+                        object temp13 = ListOn(Empty, new object[] { });
                         object temp14 = Pass_core_lib.Run_make_values_1(tuple7[3]);
                         object temp15 = Pass_sys_core_inline.Run_kill_id_anns_1(temp14);
                         object temp16 = Pass_sys_core_inline.Run_kill_id_anns_1(tuple12[4]);
@@ -325,8 +357,10 @@ internal static partial class Pass_sys_core_inline
                     result6 = new object[] { args4[0], args4[1] };
                     merged_Mod_18 = args4[1];
                 }
+
                 return result6;
-            });
+            }
+            );
             _ = temp19;
             object temp20 = Pass_cerl_trees.Run_mapfold_3(temp19, "false", tuple3[1]);
             if (!(temp20 is object[] { Length: 2 } tuple21))
@@ -339,6 +373,7 @@ internal static partial class Pass_sys_core_inline
             var record24 = (object[])Record(temp22, "fstat", 7).Clone();
             record24[3] = temp23;
             record24[6] = tuple21[1];
+
             return record24;
         }
         throw NoClause("sys_core_inline", "inline_func", new object[] { arg0, arg1 });
@@ -347,7 +382,7 @@ internal static partial class Pass_sys_core_inline
     // sys_core_inline:weight_func/2
     internal static object Run_weight_func_2(object arg0, object arg1)
     {
-            return Binary("\u002B", arg1, 1L);
+        return Binary("\u002B", arg1, 1L);
     }
 
     // sys_core_inline:find_inl/3
@@ -358,63 +393,68 @@ internal static partial class Pass_sys_core_inline
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg2 is Link cons2 && cons2.Head is object[] { Length: 6 } tuple3 && tuple3[0] is "ifun" && Same(tuple3[1], arg0) && Same(tuple3[2], arg1))
-        {
-            return cons2.Head;
-        }
-        if (arg2 is Link cons4)
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = cons4.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg2, Empty))
-        {
-            return "no";
-        }
-        throw NoClause("sys_core_inline", "find_inl", new object[] { arg0, arg1, arg2 });
+            if (arg2 is Link cons2 && cons2.Head is object[] { Length: 6 } tuple3 && tuple3[0] is "ifun" && Same(tuple3[1], arg0) && Same(tuple3[2], arg1))
+            {
+                return cons2.Head;
+            }
+            if (arg2 is Link cons4)
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = cons4.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg2, Empty))
+            {
+                return "no";
+            }
+            throw NoClause("sys_core_inline", "find_inl", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // sys_core_inline:kill_id_anns/1
     internal static object Run_kill_id_anns_1(object arg0)
     {
-            object temp16 = new Closure(1, args2 =>
+        object temp16 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_A_15;
+            if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "c_fun")
             {
-                object result4;
-                object merged_A_15;
-                if (args2[0] is object[] { Length: 4 } tuple5 && tuple5[0] is "c_fun")
-                {
-                    object temp6 = Pass_sys_core_inline.Run_kill_id_anns_1_1(tuple5[1]);
-                    _ = temp6;
-                    object temp7 = args2[0];
-                    var record8 = (object[])Record(temp7, "c_fun", 4).Clone();
-                    record8[1] = temp6;
-                    result4 = record8;
-                    merged_A_15 = temp6;
-                }
-                else if (args2[0] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_var")
-                {
-                    object temp10 = Pass_sys_core_inline.Run_kill_id_anns_1_1(tuple9[1]);
-                    _ = temp10;
-                    object temp11 = args2[0];
-                    var record12 = (object[])Record(temp11, "c_var", 3).Clone();
-                    record12[1] = temp10;
-                    result4 = record12;
-                    merged_A_15 = temp10;
-                }
-                else
-                {
-                    object temp13 = Pass_cerl.Run_get_ann_1(args2[0]);
-                    object temp14 = Pass_sys_core_inline.Run_compiler_generated_1(temp13);
-                    _ = temp14;
-                    result4 = Pass_cerl.Run_set_ann_2(args2[0], temp14);
-                    merged_A_15 = temp14;
-                }
-                return result4;
-            });
-            return Pass_cerl_trees.Run_map_2(temp16, arg0);
+                object temp6 = Pass_sys_core_inline.Run_kill_id_anns_1_1(tuple5[1]);
+                _ = temp6;
+                object temp7 = args2[0];
+                var record8 = (object[])Record(temp7, "c_fun", 4).Clone();
+                record8[1] = temp6;
+                result4 = record8;
+                merged_A_15 = temp6;
+            }
+            else if (args2[0] is object[] { Length: 3 } tuple9 && tuple9[0] is "c_var")
+            {
+                object temp10 = Pass_sys_core_inline.Run_kill_id_anns_1_1(tuple9[1]);
+                _ = temp10;
+                object temp11 = args2[0];
+                var record12 = (object[])Record(temp11, "c_var", 3).Clone();
+                record12[1] = temp10;
+                result4 = record12;
+                merged_A_15 = temp10;
+            }
+            else
+            {
+                object temp13 = Pass_cerl.Run_get_ann_1(args2[0]);
+                object temp14 = Pass_sys_core_inline.Run_compiler_generated_1(temp13);
+                _ = temp14;
+                result4 = Pass_cerl.Run_set_ann_2(args2[0], temp14);
+                merged_A_15 = temp14;
+            }
+
+            return result4;
+        }
+        );
+
+        return Pass_cerl_trees.Run_map_2(temp16, arg0);
     }
 
     // sys_core_inline:kill_id_anns_1/1
@@ -428,21 +468,22 @@ internal static partial class Pass_sys_core_inline
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "id")
-        {
-            next0 = cons2.Tail;
-            continue;
-        }
-        if (arg0 is Link cons4)
-        {
-            object temp5 = cons4.Head;
-            return TransferCons(temp5, () => Pass_sys_core_inline.Step_Run_kill_id_anns_1_1(cons4.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("sys_core_inline", "kill_id_anns_1", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "id")
+            {
+                next0 = cons2.Tail;
+                continue;
+            }
+            if (arg0 is Link cons4)
+            {
+                object temp5 = cons4.Head;
+
+                return TransferCons(temp5, () => Pass_sys_core_inline.Step_Run_kill_id_anns_1_1(cons4.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("sys_core_inline", "kill_id_anns_1", new object[] { arg0 });
         }
     }
 
@@ -453,9 +494,10 @@ internal static partial class Pass_sys_core_inline
         {
             return arg0;
         }
-            object temp3 = new Link("compiler_generated", Empty);
-            object temp4 = Binary("--", arg0, temp3);
-            return new Link("compiler_generated", temp4);
+        object temp3 = new Link("compiler_generated", Empty);
+        object temp4 = Binary("--", arg0, temp3);
+
+        return new Link("compiler_generated", temp4);
     }
 
 }

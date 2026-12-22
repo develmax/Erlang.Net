@@ -56,17 +56,17 @@ internal static class BeamEppLintChecks
         Accept(
             "module_info_two",
             "-export([module_info/2]).\nmodule_info(X,Y) -> {Y,X}.\n",
-            "89b80b5c54a2a184bf6dbf18839cbde506fb52070eb981d6c74f7d899c539c22"
+            "57488f30360725a8de50dfc6a9919d229f50d0c441c8dfc737372530c11b92ab"
         );
         Accept(
             "fresh_binding",
             "-export([read/1]).\nread(X) -> case X of left -> Y = 1; right -> Y = 2 end, Y.\n",
-            "7c80a9a614e0ee5b0e763cd07ce95831844fa4269345d7f9892f4d8a00ef2e07"
+            "a2aa7f815047cde262cde90208d44749e3bb07fac8b0cdda83ec7aeb4ffb38cb"
         );
         Accept(
             "shadow_name",
             "-export([read/1]).\nread(X) -> lists:map(fun(X) -> X + 1 end, X).\n",
-            "46d5c8797c9001d6c4c56b4d103dfd8ae16cdfb26265e917beb5d829277c750b"
+            "32db885d388d9edc79f340bfae14124908ba4f00d2ea83c952fb8853d1e0fbab"
         );
 
         CheckLongContinuations();
@@ -92,7 +92,7 @@ internal static class BeamEppLintChecks
         Accept(
             "long_continuation",
             body.ToString(),
-            "23367f9a3dbb8603b9abd8737dd0d56d11a43f68ade5444d0c018c284419c5ab"
+            "1646e91fa918d0576fd49862a6c7ee259d0f9637ae2ef56ec68250e0228e26a4"
         );
     }
 

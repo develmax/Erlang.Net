@@ -25,141 +25,424 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_scan
 {
     // erl_scan:scan_check/6
-    internal static object Run_scan_check_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_check_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_check_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_check_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_check_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_check_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg0 is Link cons2 && Same(cons2.Head, 37L) && cons2.Tail is Link cons3 && Same(cons3.Head, 37L) && cons3.Tail is Link cons4 && Same(cons4.Head, 115L) && cons4.Tail is Link cons5 && Same(cons5.Head, 115L) && cons5.Tail is Link cons6 && Same(cons6.Head, 97L) && cons6.Tail is Link cons7 && Same(cons7.Head, 37L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(cons7.Tail, arg1, arg2, arg4, arg3, 7L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(
+                cons7.Tail,
+                arg1,
+                arg2,
+                arg4,
+                arg3,
+                7L
+            ));
         }
         if (Same(arg0, Text("%%ssa")))
         {
-            object temp9 = new Closure(6, args8 => Pass_erl_scan.Run_scan_check_6(args8[0], args8[1], args8[2], args8[3], args8[4], args8[5]), "erl_scan", "scan_check");
+            object temp9 = new Closure(
+                6,
+                args8 => Pass_erl_scan.Run_scan_check_6(
+                    args8[0],
+                    args8[1],
+                    args8[2],
+                    args8[3],
+                    args8[4],
+                    args8[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp10 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp9 };
+
             return new object[] { "more", temp10 };
         }
         if (Same(arg0, Text("%%ss")))
         {
-            object temp12 = new Closure(6, args11 => Pass_erl_scan.Run_scan_check_6(args11[0], args11[1], args11[2], args11[3], args11[4], args11[5]), "erl_scan", "scan_check");
+            object temp12 = new Closure(
+                6,
+                args11 => Pass_erl_scan.Run_scan_check_6(
+                    args11[0],
+                    args11[1],
+                    args11[2],
+                    args11[3],
+                    args11[4],
+                    args11[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp13 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp12 };
+
             return new object[] { "more", temp13 };
         }
         if (Same(arg0, Text("%%s")))
         {
-            object temp15 = new Closure(6, args14 => Pass_erl_scan.Run_scan_check_6(args14[0], args14[1], args14[2], args14[3], args14[4], args14[5]), "erl_scan", "scan_check");
+            object temp15 = new Closure(
+                6,
+                args14 => Pass_erl_scan.Run_scan_check_6(
+                    args14[0],
+                    args14[1],
+                    args14[2],
+                    args14[3],
+                    args14[4],
+                    args14[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp16 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp15 };
+
             return new object[] { "more", temp16 };
         }
         if (Same(arg0, Text("%%")))
         {
-            object temp18 = new Closure(6, args17 => Pass_erl_scan.Run_scan_check_6(args17[0], args17[1], args17[2], args17[3], args17[4], args17[5]), "erl_scan", "scan_check");
+            object temp18 = new Closure(
+                6,
+                args17 => Pass_erl_scan.Run_scan_check_6(
+                    args17[0],
+                    args17[1],
+                    args17[2],
+                    args17[3],
+                    args17[4],
+                    args17[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp19 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp18 };
+
             return new object[] { "more", temp19 };
         }
         if (Same(arg0, Text("%")))
         {
-            object temp21 = new Closure(6, args20 => Pass_erl_scan.Run_scan_check_6(args20[0], args20[1], args20[2], args20[3], args20[4], args20[5]), "erl_scan", "scan_check");
+            object temp21 = new Closure(
+                6,
+                args20 => Pass_erl_scan.Run_scan_check_6(
+                    args20[0],
+                    args20[1],
+                    args20[2],
+                    args20[3],
+                    args20[4],
+                    args20[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp22 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp21 };
+
             return new object[] { "more", temp22 };
         }
         if (arg0 is Link cons23 && Same(cons23.Head, 37L) && cons23.Tail is Link cons24 && Same(cons24.Head, 115L) && cons24.Tail is Link cons25 && Same(cons25.Head, 115L) && cons25.Tail is Link cons26 && Same(cons26.Head, 97L) && cons26.Tail is Link cons27 && Same(cons27.Head, 37L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(cons27.Tail, arg1, arg2, arg4, arg3, 6L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(
+                cons27.Tail,
+                arg1,
+                arg2,
+                arg4,
+                arg3,
+                6L
+            ));
         }
         if (Same(arg0, Text("%ssa")))
         {
-            object temp29 = new Closure(6, args28 => Pass_erl_scan.Run_scan_check_6(args28[0], args28[1], args28[2], args28[3], args28[4], args28[5]), "erl_scan", "scan_check");
+            object temp29 = new Closure(
+                6,
+                args28 => Pass_erl_scan.Run_scan_check_6(
+                    args28[0],
+                    args28[1],
+                    args28[2],
+                    args28[3],
+                    args28[4],
+                    args28[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp30 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp29 };
+
             return new object[] { "more", temp30 };
         }
         if (Same(arg0, Text("%ss")))
         {
-            object temp32 = new Closure(6, args31 => Pass_erl_scan.Run_scan_check_6(args31[0], args31[1], args31[2], args31[3], args31[4], args31[5]), "erl_scan", "scan_check");
+            object temp32 = new Closure(
+                6,
+                args31 => Pass_erl_scan.Run_scan_check_6(
+                    args31[0],
+                    args31[1],
+                    args31[2],
+                    args31[3],
+                    args31[4],
+                    args31[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp33 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp32 };
+
             return new object[] { "more", temp33 };
         }
         if (Same(arg0, Text("%s")))
         {
-            object temp35 = new Closure(6, args34 => Pass_erl_scan.Run_scan_check_6(args34[0], args34[1], args34[2], args34[3], args34[4], args34[5]), "erl_scan", "scan_check");
+            object temp35 = new Closure(
+                6,
+                args34 => Pass_erl_scan.Run_scan_check_6(
+                    args34[0],
+                    args34[1],
+                    args34[2],
+                    args34[3],
+                    args34[4],
+                    args34[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp36 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp35 };
+
             return new object[] { "more", temp36 };
         }
         if (arg0 is Link cons37 && Same(cons37.Head, 115L) && cons37.Tail is Link cons38 && Same(cons38.Head, 115L) && cons38.Tail is Link cons39 && Same(cons39.Head, 97L) && cons39.Tail is Link cons40 && Same(cons40.Head, 37L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(cons40.Tail, arg1, arg2, arg4, arg3, 5L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_check1_6(
+                cons40.Tail,
+                arg1,
+                arg2,
+                arg4,
+                arg3,
+                5L
+            ));
         }
         if (Same(arg0, Text("ssa")))
         {
-            object temp42 = new Closure(6, args41 => Pass_erl_scan.Run_scan_check_6(args41[0], args41[1], args41[2], args41[3], args41[4], args41[5]), "erl_scan", "scan_check");
+            object temp42 = new Closure(
+                6,
+                args41 => Pass_erl_scan.Run_scan_check_6(
+                    args41[0],
+                    args41[1],
+                    args41[2],
+                    args41[3],
+                    args41[4],
+                    args41[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp43 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp42 };
+
             return new object[] { "more", temp43 };
         }
         if (Same(arg0, Text("ss")))
         {
-            object temp45 = new Closure(6, args44 => Pass_erl_scan.Run_scan_check_6(args44[0], args44[1], args44[2], args44[3], args44[4], args44[5]), "erl_scan", "scan_check");
+            object temp45 = new Closure(
+                6,
+                args44 => Pass_erl_scan.Run_scan_check_6(
+                    args44[0],
+                    args44[1],
+                    args44[2],
+                    args44[3],
+                    args44[4],
+                    args44[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp46 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp45 };
+
             return new object[] { "more", temp46 };
         }
         if (Same(arg0, Text("s")))
         {
-            object temp48 = new Closure(6, args47 => Pass_erl_scan.Run_scan_check_6(args47[0], args47[1], args47[2], args47[3], args47[4], args47[5]), "erl_scan", "scan_check");
+            object temp48 = new Closure(
+                6,
+                args47 => Pass_erl_scan.Run_scan_check_6(
+                    args47[0],
+                    args47[1],
+                    args47[2],
+                    args47[3],
+                    args47[4],
+                    args47[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp49 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp48 };
+
             return new object[] { "more", temp49 };
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp51 = new Closure(6, args50 => Pass_erl_scan.Run_scan_check_6(args50[0], args50[1], args50[2], args50[3], args50[4], args50[5]), "erl_scan", "scan_check");
+            object temp51 = new Closure(
+                6,
+                args50 => Pass_erl_scan.Run_scan_check_6(
+                    args50[0],
+                    args50[1],
+                    args50[2],
+                    args50[3],
+                    args50[4],
+                    args50[5]
+                ),
+                "erl_scan",
+                "scan_check"
+            );
             object temp52 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp51 };
+
             return new object[] { "more", temp52 };
         }
         if (arg1 is object[] { Length: 8 } tuple53 && tuple53[0] is "erl_scan" && tuple53[4] is "true")
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_comment_6(arg0, arg1, arg2, arg3, arg4, arg5));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_comment_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            ));
         }
-            return Transfer(() => Pass_erl_scan.Step_Run_skip_comment_6(arg0, arg1, arg2, arg3, arg4, 1L));
+
+        return Transfer(() => Pass_erl_scan.Step_Run_skip_comment_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            1L
+        ));
     }
 
     // erl_scan:scan_check1/6
-    internal static object Run_scan_check1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_check1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_check1_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_check1_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_check1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_check1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[7] is "true")
         {
             object temp3 = Pass_erl_scan.Run_incr_column_2(arg4, arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp3, arg3));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp3,
+                arg3
+            ));
         }
-            object temp4 = arg1;
-            var record5 = (object[])Record(temp4, "erl_scan", 8).Clone();
-            record5[7] = "true";
-            object temp6 = record5;
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(arg0, temp6, arg2, arg4, arg3, Text("%ssa%"), "%ssa%", arg5));
+        object temp4 = arg1;
+        var record5 = (object[])Record(temp4, "erl_scan", 8).Clone();
+        record5[7] = "true";
+        object temp6 = record5;
+
+        return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+            arg0,
+            temp6,
+            arg2,
+            arg4,
+            arg3,
+            Text("%ssa%"),
+            "%ssa%",
+            arg5
+        ));
     }
 
     // erl_scan:tok2/7
-    internal static object Run_tok2_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_tok2_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_tok2_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_tok2_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_tok2_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_tok2_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false" && arg3 is "no_col")
         {
             object temp3 = Pass_erl_scan.Run_anno_1(arg2);
             object temp4 = new object[] { arg6, temp3 };
             object temp5 = new Link(temp4, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, temp5));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp5
+            ));
         }
         if (arg1 is object[] { Length: 8 } tuple6 && tuple6[0] is "erl_scan")
         {
@@ -168,6 +451,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp8 = Record(arg1, "erl_scan", 8)[2];
                 object temp9 = arg5;
+
                 return Apply(temp8, new object[] { arg6, temp9 });
             }) : "false");
             object result11;
@@ -177,38 +461,84 @@ internal static partial class Pass_erl_scan
             }
             else if (temp10 is "false")
             {
-                result11 = ListOn(Empty, new object[] {  });
+                result11 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp10);
             }
             object temp12 = result11;
-            object temp13 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp12);
+            object temp13 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp12
+            );
             _ = temp13;
             object temp14 = Builtin("erlang", "length", new object[] { arg5 });
             object temp15 = Pass_erl_scan.Run_incr_column_2(arg3, temp14);
             object temp16 = new object[] { arg6, temp13 };
             object temp17 = new Link(temp16, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp15, temp17));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp15,
+                temp17
+            ));
         }
         throw NoClause("erl_scan", "tok2", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_scan:tok2/8
-    internal static object Run_tok2_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_tok2_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_tok2_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_tok2_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_tok2_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_tok2_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false" && arg3 is "no_col")
         {
             object temp3 = Pass_erl_scan.Run_anno_1(arg2);
             object temp4 = new object[] { arg6, temp3 };
             object temp5 = new Link(temp4, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, temp5));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp5
+            ));
         }
         if (arg1 is object[] { Length: 8 } tuple6 && tuple6[0] is "erl_scan")
         {
@@ -217,6 +547,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp8 = Record(arg1, "erl_scan", 8)[2];
                 object temp9 = arg5;
+
                 return Apply(temp8, new object[] { arg6, temp9 });
             }) : "false");
             object result11;
@@ -226,37 +557,83 @@ internal static partial class Pass_erl_scan
             }
             else if (temp10 is "false")
             {
-                result11 = ListOn(Empty, new object[] {  });
+                result11 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp10);
             }
             object temp12 = result11;
-            object temp13 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp12);
+            object temp13 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp12
+            );
             _ = temp13;
             object temp14 = Pass_erl_scan.Run_incr_column_2(arg3, arg7);
             object temp15 = new object[] { arg6, temp13 };
             object temp16 = new Link(temp15, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp14, temp16));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp14,
+                temp16
+            ));
         }
         throw NoClause("erl_scan", "tok2", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }
 
     // erl_scan:tok3/8
-    internal static object Run_tok3_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_tok3_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_tok3_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_tok3_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_tok3_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_tok3_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false" && arg3 is "no_col")
         {
             object temp3 = Pass_erl_scan.Run_anno_1(arg2);
             object temp4 = new object[] { arg5, temp3, arg7 };
             object temp5 = new Link(temp4, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, temp5));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp5
+            ));
         }
         if (arg1 is object[] { Length: 8 } tuple6 && tuple6[0] is "erl_scan")
         {
@@ -265,6 +642,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp8 = Record(arg1, "erl_scan", 8)[2];
                 object temp9 = arg6;
+
                 return Apply(temp8, new object[] { arg5, temp9 });
             }) : "false");
             object result11;
@@ -274,38 +652,87 @@ internal static partial class Pass_erl_scan
             }
             else if (temp10 is "false")
             {
-                result11 = ListOn(Empty, new object[] {  });
+                result11 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp10);
             }
             object temp12 = result11;
-            object temp13 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp12);
+            object temp13 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp12
+            );
             object temp14 = new object[] { arg5, temp13, arg7 };
             _ = temp14;
             object temp15 = Builtin("erlang", "length", new object[] { arg6 });
             object temp16 = Pass_erl_scan.Run_incr_column_2(arg3, temp15);
             object temp17 = new Link(temp14, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp16, temp17));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp16,
+                temp17
+            ));
         }
         throw NoClause("erl_scan", "tok3", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7 });
     }
 
     // erl_scan:tok3/9
-    internal static object Run_tok3_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Run_tok3_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
-        return CompleteTransfers(Step_Run_tok3_9(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8));
+        return CompleteTransfers(Step_Run_tok3_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8
+        ));
     }
 
-    internal static object Step_Run_tok3_9(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8)
+    internal static object Step_Run_tok3_9(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false" && arg3 is "no_col")
         {
             object temp3 = Pass_erl_scan.Run_anno_1(arg2);
             object temp4 = new object[] { arg5, temp3, arg7 };
             object temp5 = new Link(temp4, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, temp5));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp5
+            ));
         }
         if (arg1 is object[] { Length: 8 } tuple6 && tuple6[0] is "erl_scan")
         {
@@ -314,6 +741,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp8 = Record(arg1, "erl_scan", 8)[2];
                 object temp9 = arg6;
+
                 return Apply(temp8, new object[] { arg5, temp9 });
             }) : "false");
             object result11;
@@ -323,43 +751,79 @@ internal static partial class Pass_erl_scan
             }
             else if (temp10 is "false")
             {
-                result11 = ListOn(Empty, new object[] {  });
+                result11 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp10);
             }
             object temp12 = result11;
-            object temp13 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp12);
+            object temp13 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp12
+            );
             object temp14 = new object[] { arg5, temp13, arg7 };
             _ = temp14;
             object temp15 = Pass_erl_scan.Run_incr_column_2(arg3, arg8);
             object temp16 = new Link(temp14, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp15, temp16));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp15,
+                temp16
+            ));
         }
         throw NoClause("erl_scan", "tok3", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8 });
     }
 
     // erl_scan:scan_error/6
-    internal static object Run_scan_error_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_error_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_erl_scan.Run_location_2(arg1, arg2);
-            _ = temp2;
-            object temp3 = Pass_erl_scan.Run_location_2(arg3, arg4);
-            _ = temp3;
-            return Pass_erl_scan.Run_scan_error_4(arg0, temp2, temp3, arg5);
+        object temp2 = Pass_erl_scan.Run_location_2(arg1, arg2);
+        _ = temp2;
+        object temp3 = Pass_erl_scan.Run_location_2(arg3, arg4);
+        _ = temp3;
+
+        return Pass_erl_scan.Run_scan_error_4(
+            arg0,
+            temp2,
+            temp3,
+            arg5
+        );
     }
 
     // erl_scan:scan_error/4
-    internal static object Run_scan_error_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_scan_error_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = new object[] { arg1, "erl_scan", arg0 };
-            object temp3 = new object[] { "error", temp2, arg2 };
-            return new object[] { temp3, arg3 };
+        object temp2 = new object[] { arg1, "erl_scan", arg0 };
+        object temp3 = new object[] { "error", temp2, arg2 };
+
+        return new object[] { temp3, arg3 };
     }
 
     // erl_scan:anno/4
-    internal static object Run_anno_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_anno_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg1 is "no_col" && arg2 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false")
         {
@@ -373,16 +837,19 @@ internal static partial class Pass_erl_scan
         {
             object temp5 = Pass_erl_scan.Run_anno_1(arg0);
             _ = temp5;
+
             return Pass_erl_anno.Run_set_text_2(arg3, temp5);
         }
         if (arg2 is object[] { Length: 8 } tuple6 && tuple6[0] is "erl_scan" && tuple6[5] is "false")
         {
             object temp7 = new object[] { arg0, arg1 };
+
             return Pass_erl_scan.Run_anno_1(temp7);
         }
         if (arg2 is object[] { Length: 8 } tuple8 && tuple8[0] is "erl_scan" && tuple8[5] is "true" && ReferenceEquals(arg3, Empty))
         {
             object temp9 = new object[] { arg0, arg1 };
+
             return Pass_erl_scan.Run_anno_1(temp9);
         }
         if (arg2 is object[] { Length: 8 } tuple10 && tuple10[0] is "erl_scan" && tuple10[5] is "true")
@@ -390,6 +857,7 @@ internal static partial class Pass_erl_scan
             object temp11 = new object[] { arg0, arg1 };
             object temp12 = Pass_erl_scan.Run_anno_1(temp11);
             _ = temp12;
+
             return Pass_erl_anno.Run_set_text_2(arg3, temp12);
         }
         throw NoClause("erl_scan", "anno", new object[] { arg0, arg1, arg2, arg3 });
@@ -415,7 +883,7 @@ internal static partial class Pass_erl_scan
     // erl_scan:anno/1
     internal static object Run_anno_1(object arg0)
     {
-            return Pass_erl_anno.Run_new_1(arg0);
+        return Pass_erl_anno.Run_new_1(arg0);
     }
 
     // erl_scan:incr_column/2
@@ -501,10 +969,10 @@ internal static partial class Pass_erl_scan
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (Same(arg0, 0L))
-        {
-            return arg2;
-        }
+            if (Same(arg0, 0L))
+            {
+                return arg2;
+            }
             object temp2 = Binary("-", arg0, 1L);
             object temp3 = new Link(arg1, arg2);
             next0 = temp2;
@@ -517,8 +985,9 @@ internal static partial class Pass_erl_scan
     // erl_scan:lists_foldl_reverse/2
     internal static object Run_lists_foldl_reverse_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("erlang", "make_fun", new object[] { "lists", "reverse", 2L });
-            return Builtin("lists", "foldl", new object[] { temp2, arg1, arg0 });
+        object temp2 = Builtin("erlang", "make_fun", new object[] { "lists", "reverse", 2L });
+
+        return Builtin("lists", "foldl", new object[] { temp2, arg1, arg0 });
     }
 
     // erl_scan:nl_spcs/1
@@ -756,17 +1225,18 @@ internal static partial class Pass_erl_scan
     // erl_scan:reserved_word/1
     internal static object Run_reserved_word_1(object arg0)
     {
-            object temp2 = Pass_erl_scan.Run_f_reserved_word_1(arg0);
-            if (temp2 is "true")
-            {
-                return "true";
-            }
-            if (temp2 is "false")
-            {
-                object temp4 = Pass_erl_features.Run_keywords_0();
-                return Builtin("lists", "member", new object[] { arg0, temp4 });
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_erl_scan.Run_f_reserved_word_1(arg0);
+        if (temp2 is "true")
+        {
+            return "true";
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_erl_features.Run_keywords_0();
+
+            return Builtin("lists", "member", new object[] { arg0, temp4 });
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_scan:f_reserved_word/1
@@ -880,7 +1350,8 @@ internal static partial class Pass_erl_scan
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
 }

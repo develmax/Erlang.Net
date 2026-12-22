@@ -25,20 +25,23 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_scan
 {
     // erl_scan:string/1
     internal static object Run_string_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_string_3(arg0, 1L, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_scan.Run_string_3(arg0, 1L, temp2);
     }
 
     // erl_scan:string/2
     internal static object Run_string_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_string_3(arg0, arg1, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_erl_scan.Run_string_3(arg0, arg1, temp2);
     }
 
     // erl_scan:string/3
@@ -47,6 +50,7 @@ internal static partial class Pass_erl_scan
         if (Guard(() =>
         {
             object temp2 = Builtin("erlang", "is_list", new object[] { arg0 });
+
             return (Truth(temp2) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { arg1 });
@@ -54,8 +58,15 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp3 = Pass_erl_scan.Run_options_1(arg2);
-            object temp4 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_string1_5(arg0, temp3, arg1, "no_col", temp4);
+            object temp4 = ListOn(Empty, new object[] { });
+
+            return Pass_erl_scan.Run_string1_5(
+                arg0,
+                temp3,
+                arg1,
+                "no_col",
+                temp4
+            );
         }
         if (arg1 is object[] { Length: 2 } tuple5 && Guard(() =>
         {
@@ -64,9 +75,11 @@ internal static partial class Pass_erl_scan
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple5[0] });
             }) : "false");
+
             return (Truth(temp7) ? Evaluate(() =>
             {
                 object temp8 = Builtin("erlang", "is_integer", new object[] { tuple5[1] });
+
                 return (Truth(temp8) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple5[1], 1L);
@@ -75,14 +88,26 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp9 = Pass_erl_scan.Run_options_1(arg2);
-            object temp10 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_string1_5(arg0, temp9, tuple5[0], tuple5[1], temp10);
+            object temp10 = ListOn(Empty, new object[] { });
+
+            return Pass_erl_scan.Run_string1_5(
+                arg0,
+                temp9,
+                tuple5[0],
+                tuple5[1],
+                temp10
+            );
         }
         throw NoClause("erl_scan", "string", new object[] { arg0, arg1, arg2 });
     }
 
     // erl_scan:tokens/4
-    internal static object Run_tokens_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_tokens_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (ReferenceEquals(arg0, Empty) && Guard(() =>
         {
@@ -90,17 +115,40 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp2 = Pass_erl_scan.Run_options_1(arg3);
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp5 = new Closure(6, args4 => Pass_erl_scan.Run_scan_6(args4[0], args4[1], args4[2], args4[3], args4[4], args4[5]), "erl_scan", "scan");
-            object temp6 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_tokens1_7(arg1, temp2, arg2, "no_col", temp3, temp5, temp6);
+            object temp3 = ListOn(Empty, new object[] { });
+            object temp5 = new Closure(
+                6,
+                args4 => Pass_erl_scan.Run_scan_6(
+                    args4[0],
+                    args4[1],
+                    args4[2],
+                    args4[3],
+                    args4[4],
+                    args4[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
+            object temp6 = ListOn(Empty, new object[] { });
+
+            return Pass_erl_scan.Run_tokens1_7(
+                arg1,
+                temp2,
+                arg2,
+                "no_col",
+                temp3,
+                temp5,
+                temp6
+            );
         }
         if (ReferenceEquals(arg0, Empty) && arg2 is object[] { Length: 2 } tuple7 && Guard(() =>
         {
             object temp8 = Builtin("erlang", "is_integer", new object[] { tuple7[0] });
+
             return (Truth(temp8) ? Evaluate(() =>
             {
                 object temp9 = Builtin("erlang", "is_integer", new object[] { tuple7[1] });
+
                 return (Truth(temp9) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", tuple7[1], 1L);
@@ -109,15 +157,45 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp10 = Pass_erl_scan.Run_options_1(arg3);
-            object temp11 = ListOn(Empty, new object[] {  });
-            object temp13 = new Closure(6, args12 => Pass_erl_scan.Run_scan_6(args12[0], args12[1], args12[2], args12[3], args12[4], args12[5]), "erl_scan", "scan");
-            object temp14 = ListOn(Empty, new object[] {  });
-            return Pass_erl_scan.Run_tokens1_7(arg1, temp10, tuple7[0], tuple7[1], temp11, temp13, temp14);
+            object temp11 = ListOn(Empty, new object[] { });
+            object temp13 = new Closure(
+                6,
+                args12 => Pass_erl_scan.Run_scan_6(
+                    args12[0],
+                    args12[1],
+                    args12[2],
+                    args12[3],
+                    args12[4],
+                    args12[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
+            object temp14 = ListOn(Empty, new object[] { });
+
+            return Pass_erl_scan.Run_tokens1_7(
+                arg1,
+                temp10,
+                tuple7[0],
+                tuple7[1],
+                temp11,
+                temp13,
+                temp14
+            );
         }
         if (arg0 is object[] { Length: 8 } tuple15 && tuple15[0] is "erl_scan_continuation")
         {
             object temp16 = Binary("\u002B\u002B", tuple15[1], arg1);
-            return Pass_erl_scan.Run_tokens1_7(temp16, tuple15[5], tuple15[4], tuple15[2], tuple15[3], tuple15[7], tuple15[6]);
+
+            return Pass_erl_scan.Run_tokens1_7(
+                temp16,
+                tuple15[5],
+                tuple15[4],
+                tuple15[2],
+                tuple15[3],
+                tuple15[7],
+                tuple15[6]
+            );
         }
         throw NoClause("erl_scan", "tokens", new object[] { arg0, arg1, arg2, arg3 });
     }
@@ -125,22 +203,25 @@ internal static partial class Pass_erl_scan
     // erl_scan:line/1
     internal static object Run_line_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
-            return Pass_erl_anno.Run_line_1(temp2);
+        object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
+
+        return Pass_erl_anno.Run_line_1(temp2);
     }
 
     // erl_scan:location/1
     internal static object Run_location_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
-            return Pass_erl_anno.Run_location_1(temp2);
+        object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
+
+        return Pass_erl_anno.Run_location_1(temp2);
     }
 
     // erl_scan:text/1
     internal static object Run_text_1(object arg0)
     {
-            object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
-            return Pass_erl_anno.Run_text_1(temp2);
+        object temp2 = Builtin("erlang", "element", new object[] { 2L, arg0 });
+
+        return Pass_erl_anno.Run_text_1(temp2);
     }
 
     // erl_scan:symbol/1
@@ -154,8 +235,9 @@ internal static partial class Pass_erl_scan
         {
             return tuple3[2];
         }
-            object temp4 = new Link(arg0, Empty);
-            return Builtin("erlang", "error", new object[] { "badarg", temp4 });
+        object temp4 = new Link(arg0, Empty);
+
+        return Builtin("erlang", "error", new object[] { "badarg", temp4 });
     }
 
     // erl_scan:options/1
@@ -164,88 +246,95 @@ internal static partial class Pass_erl_scan
         while (true)
         {
             object arg0 = next0;
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg0 });
-        }))
-        {
-            object temp3 = new Closure(2, args2 => Pass_erl_scan.Run_expand_opt_2(args2[0], args2[1]), "erl_scan", "expand_opt");
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Builtin("lists", "foldr", new object[] { temp3, temp4, arg0 });
-            _ = temp5;
-            object temp6 = new Link("reserved_word_fun", Empty);
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = Pass_erl_scan.Run_opts_3(temp5, temp6, temp7);
-            object result9;
-            if (temp8 is "badarg")
-            {
-                object temp10 = new Link(arg0, Empty);
-                result9 = Builtin("erlang", "error", new object[] { "badarg", temp10 });
-            }
-            else
-            {
-                result9 = temp8;
-            }
-            object temp11 = result9;
-            if (!(temp11 is Link cons12 && ReferenceEquals(cons12.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp11);
-            }
-            _ = temp11;
-            object temp13 = Pass_proplists.Run_get_bool_2("return_comments", temp5);
-            _ = temp13;
-            object temp14 = Pass_proplists.Run_get_bool_2("return_white_spaces", temp5);
-            _ = temp14;
-            object temp15 = Pass_proplists.Run_get_bool_2("text", temp5);
-            _ = temp15;
-            object temp16 = Pass_proplists.Run_get_value_3("text_fun", temp5, "none");
-            _ = temp16;
-            object temp17 = ListOn(Empty, new object[] {  });
-            object temp18 = Pass_proplists.Run_get_value_3("compiler_internal", temp5, temp17);
-            _ = temp18;
-            object temp19 = Pass_proplists.Run_get_bool_2("ssa_checks", temp18);
-            _ = temp19;
-            object temp23 = new Closure(2, args20 =>
-            {
-                object result22;
-                    result22 = temp15;
-                return result22;
-            });
-            _ = temp23;
-            object result24;
             if (Guard(() =>
             {
-                return temp15;
+                return Builtin("erlang", "is_list", new object[] { arg0 });
             }))
             {
-                result24 = new object[] { temp15, temp23 };
+                object temp3 = new Closure(
+                    2,
+                    args2 => Pass_erl_scan.Run_expand_opt_2(args2[0], args2[1]),
+                    "erl_scan",
+                    "expand_opt"
+                );
+                object temp4 = ListOn(Empty, new object[] { });
+                object temp5 = Builtin("lists", "foldr", new object[] { temp3, temp4, arg0 });
+                _ = temp5;
+                object temp6 = new Link("reserved_word_fun", Empty);
+                object temp7 = ListOn(Empty, new object[] { });
+                object temp8 = Pass_erl_scan.Run_opts_3(temp5, temp6, temp7);
+                object result9;
+                if (temp8 is "badarg")
+                {
+                    object temp10 = new Link(arg0, Empty);
+                    result9 = Builtin("erlang", "error", new object[] { "badarg", temp10 });
+                }
+                else
+                {
+                    result9 = temp8;
+                }
+                object temp11 = result9;
+                if (!(temp11 is Link cons12 && ReferenceEquals(cons12.Tail, Empty)))
+                {
+                    throw Failure("badmatch", temp11);
+                }
+                _ = temp11;
+                object temp13 = Pass_proplists.Run_get_bool_2("return_comments", temp5);
+                _ = temp13;
+                object temp14 = Pass_proplists.Run_get_bool_2("return_white_spaces", temp5);
+                _ = temp14;
+                object temp15 = Pass_proplists.Run_get_bool_2("text", temp5);
+                _ = temp15;
+                object temp16 = Pass_proplists.Run_get_value_3("text_fun", temp5, "none");
+                _ = temp16;
+                object temp17 = ListOn(Empty, new object[] { });
+                object temp18 = Pass_proplists.Run_get_value_3("compiler_internal", temp5, temp17);
+                _ = temp18;
+                object temp19 = Pass_proplists.Run_get_bool_2("ssa_checks", temp18);
+                _ = temp19;
+                object temp23 = new Closure(2, args20 =>
+                {
+                    object result22;
+                    result22 = temp15;
+
+                    return result22;
+                });
+                _ = temp23;
+                object result24;
+                if (Guard(() =>
+                {
+                    return temp15;
+                }))
+                {
+                    result24 = new object[] { temp15, temp23 };
+                }
+                else if (Guard(() =>
+                {
+                    return Binary("==", temp16, "none");
+                }))
+                {
+                    result24 = new object[] { temp15, temp23 };
+                }
+                else if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    result24 = new object[] { "true", temp16 };
+                }
+                else
+                {
+                    throw Failure("if_clause");
+                }
+                object temp25 = result24;
+                if (!(temp25 is object[] { Length: 2 } tuple26))
+                {
+                    throw Failure("badmatch", temp25);
+                }
+                _ = temp25;
+
+                return new object[] { "erl_scan", cons12.Head, tuple26[1], temp14, temp13, tuple26[0], temp19, "false" };
             }
-            else if (Guard(() =>
-            {
-                return Binary("==", temp16, "none");
-            }))
-            {
-                result24 = new object[] { temp15, temp23 };
-            }
-            else if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                result24 = new object[] { "true", temp16 };
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp25 = result24;
-            if (!(temp25 is object[] { Length: 2 } tuple26))
-            {
-                throw Failure("badmatch", temp25);
-            }
-            _ = temp25;
-            return new object[] { "erl_scan", cons12.Head, tuple26[1], temp14, temp13, tuple26[0], temp19, "false" };
-        }
             object temp27 = new Link(arg0, Empty);
             next0 = temp27;
             continue;
@@ -260,52 +349,52 @@ internal static partial class Pass_erl_scan
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg1 is Link cons2)
-        {
-            object temp3 = Builtin("lists", "keyfind", new object[] { cons2.Head, 1L, arg0 });
-            object result4;
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "reserved_word_fun" && Guard(() =>
+            if (arg1 is Link cons2)
             {
-                return Builtin("erlang", "is_function", new object[] { tuple5[1], 1L });
-            }))
-            {
-                result4 = new object[] { "ok", tuple5[1] };
+                object temp3 = Builtin("lists", "keyfind", new object[] { cons2.Head, 1L, arg0 });
+                object result4;
+                if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "reserved_word_fun" && Guard(() =>
+                {
+                    return Builtin("erlang", "is_function", new object[] { tuple5[1], 1L });
+                }))
+                {
+                    result4 = new object[] { "ok", tuple5[1] };
+                }
+                else if (temp3 is object[] { Length: 2 } tuple6 && Same(tuple6[0], cons2.Head))
+                {
+                    result4 = "badarg";
+                }
+                else if (temp3 is "false")
+                {
+                    object temp7 = Pass_erl_scan.Run_default_option_1(cons2.Head);
+                    result4 = new object[] { "ok", temp7 };
+                }
+                else
+                {
+                    throw Failure("case_clause", temp3);
+                }
+                object temp8 = result4;
+                _ = temp8;
+                object temp9 = temp8;
+                if (temp9 is "badarg")
+                {
+                    return "badarg";
+                }
+                if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "ok")
+                {
+                    object temp12 = new Link(tuple11[1], arg2);
+                    next0 = arg0;
+                    next1 = cons2.Tail;
+                    next2 = temp12;
+                    continue;
+                }
+                throw Failure("case_clause", temp9);
             }
-            else if (temp3 is object[] { Length: 2 } tuple6 && Same(tuple6[0], cons2.Head))
+            if (ReferenceEquals(arg1, Empty))
             {
-                result4 = "badarg";
+                return Builtin("lists", "reverse", new object[] { arg2 });
             }
-            else if (temp3 is "false")
-            {
-                object temp7 = Pass_erl_scan.Run_default_option_1(cons2.Head);
-                result4 = new object[] { "ok", temp7 };
-            }
-            else
-            {
-                throw Failure("case_clause", temp3);
-            }
-            object temp8 = result4;
-            _ = temp8;
-            object temp9 = temp8;
-            if (temp9 is "badarg")
-            {
-                return "badarg";
-            }
-            if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "ok")
-            {
-                object temp12 = new Link(tuple11[1], arg2);
-                next0 = arg0;
-                next1 = cons2.Tail;
-                next2 = temp12;
-                continue;
-            }
-            throw Failure("case_clause", temp9);
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg2 });
-        }
-        throw NoClause("erl_scan", "opts", new object[] { arg0, arg1, arg2 });
+            throw NoClause("erl_scan", "opts", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -314,7 +403,12 @@ internal static partial class Pass_erl_scan
     {
         if (arg0 is "reserved_word_fun")
         {
-            return new Closure(1, args2 => Pass_erl_scan.Run_reserved_word_1(args2[0]), "erl_scan", "reserved_word");
+            return new Closure(
+                1,
+                args2 => Pass_erl_scan.Run_reserved_word_1(args2[0]),
+                "erl_scan",
+                "reserved_word"
+            );
         }
         throw NoClause("erl_scan", "default_option", new object[] { arg0 });
     }
@@ -326,11 +420,20 @@ internal static partial class Pass_erl_scan
         {
             return ListOn(arg1, new object[] { "return_comments", "return_white_spaces" });
         }
-            return new Link(arg0, arg1);
+
+        return new Link(arg0, arg1);
     }
 
     // erl_scan:tokens1/7
-    internal static object Run_tokens1_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_tokens1_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if ((Guard(() =>
         {
@@ -345,6 +448,7 @@ internal static partial class Pass_erl_scan
             if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "more" && tuple5[1] is object[] { Length: 7 } tuple6)
             {
                 object temp7 = new object[] { "erl_scan_continuation", tuple6[0], tuple6[2], tuple6[3], tuple6[4], tuple6[1], tuple6[5], tuple6[6] };
+
                 return new object[] { "more", temp7 };
             }
             if (temp3 is object[] { Length: 5 } tuple8 && tuple8[0] is "ok" && tuple8[2] is "eof")
@@ -364,6 +468,7 @@ internal static partial class Pass_erl_scan
                 }
                 object temp14 = result10;
                 _ = temp14;
+
                 return new object[] { "done", temp14, "eof" };
             }
             if (temp3 is object[] { Length: 5 } tuple15 && tuple15[0] is "ok")
@@ -371,6 +476,7 @@ internal static partial class Pass_erl_scan
                 object temp16 = Builtin("lists", "reverse", new object[] { tuple15[1] });
                 object temp17 = Pass_erl_scan.Run_location_2(tuple15[3], tuple15[4]);
                 object temp18 = new object[] { "ok", temp16, temp17 };
+
                 return new object[] { "done", temp18, tuple15[2] };
             }
             if (temp3 is object[] { Length: 2 } tuple19 && tuple19[0] is object[] { Length: 3 } tuple20 && tuple20[0] is "error")
@@ -383,7 +489,13 @@ internal static partial class Pass_erl_scan
     }
 
     // erl_scan:string1/5
-    internal static object Run_string1_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_string1_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -392,7 +504,13 @@ internal static partial class Pass_erl_scan
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-            object temp2 = Pass_erl_scan.Run_scan1_5(arg0, arg1, arg2, arg3, arg4);
+            object temp2 = Pass_erl_scan.Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
             if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more" && tuple4[1] is object[] { Length: 7 } tuple5)
             {
                 object temp6 = tuple5[6];
@@ -402,6 +520,7 @@ internal static partial class Pass_erl_scan
                 {
                     object temp11 = Builtin("lists", "reverse", new object[] { tuple10[1] });
                     object temp12 = Pass_erl_scan.Run_location_2(tuple10[3], tuple10[4]);
+
                     return new object[] { "ok", temp11, temp12 };
                 }
                 if (temp8 is object[] { Length: 2 } tuple13 && tuple13[0] is object[] { Length: 3 } tuple14 && tuple14[0] is "error")
@@ -423,6 +542,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp18 = Builtin("lists", "reverse", new object[] { tuple17[1] });
                 object temp19 = Pass_erl_scan.Run_location_2(tuple17[3], tuple17[4]);
+
                 return new object[] { "ok", temp18, temp19 };
             }
             if (temp2 is object[] { Length: 2 } tuple20 && tuple20[0] is object[] { Length: 3 } tuple21 && tuple21[0] is "error")
@@ -434,83 +554,222 @@ internal static partial class Pass_erl_scan
     }
 
     // erl_scan:scan/6
-    internal static object Run_scan_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_scan1_5(arg0, arg1, arg2, arg3, arg4);
+            return Pass_erl_scan.Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
         }
         throw NoClause("erl_scan", "scan", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan1/5
-    internal static object Run_scan1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_scan1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_scan1_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_scan1_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_scan1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_scan1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is Link cons2 && Same(cons2.Head, 32L) && Guard(() =>
         {
             return Record(arg1, "erl_scan", 8)[3];
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_spcs_6(cons2.Tail, arg1, arg2, arg3, arg4, 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_spcs_6(
+                cons2.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L
+            ));
         }
         if (arg0 is Link cons3 && Same(cons3.Head, 32L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(cons3.Tail, arg1, arg2, arg3, arg4, 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(
+                cons3.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L
+            ));
         }
         if (arg0 is Link cons4 && Same(cons4.Head, 10L) && Guard(() =>
         {
             return Record(arg1, "erl_scan", 8)[3];
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(cons4.Tail, arg1, arg2, arg3, arg4));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(
+                cons4.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
         if (arg0 is Link cons5 && Same(cons5.Head, 10L))
         {
             object temp6 = Binary("\u002B", arg2, 1L);
             object temp7 = Pass_erl_scan.Run_new_column_2(arg3, 1L);
-            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(cons5.Tail, arg1, temp6, temp7, arg4, 0L));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(
+                cons5.Tail,
+                arg1,
+                temp6,
+                temp7,
+                arg4,
+                0L
+            ));
         }
         if (arg0 is Link cons8 && Same(cons8.Head, 44L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons8.Tail, arg1, arg2, arg3, arg4, Text(","), ",", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons8.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(","),
+                ",",
+                1L
+            ));
         }
         if (arg0 is Link cons9 && Same(cons9.Head, 40L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons9.Tail, arg1, arg2, arg3, arg4, Text("("), "(", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons9.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("("),
+                "(",
+                1L
+            ));
         }
         if (arg0 is Link cons10 && Same(cons10.Head, 41L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons10.Tail, arg1, arg2, arg3, arg4, Text(")"), ")", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons10.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(")"),
+                ")",
+                1L
+            ));
         }
         if (arg0 is Link cons11 && Same(cons11.Head, 123L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons11.Tail, arg1, arg2, arg3, arg4, Text("{"), "{", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons11.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("{"),
+                "{",
+                1L
+            ));
         }
         if (arg0 is Link cons12 && Same(cons12.Head, 125L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons12.Tail, arg1, arg2, arg3, arg4, Text("}"), "}", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons12.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("}"),
+                "}",
+                1L
+            ));
         }
         if (arg0 is Link cons13 && Same(cons13.Head, 91L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons13.Tail, arg1, arg2, arg3, arg4, Text("["), "[", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons13.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("["),
+                "[",
+                1L
+            ));
         }
         if (arg0 is Link cons14 && Same(cons14.Head, 93L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons14.Tail, arg1, arg2, arg3, arg4, Text("]"), "]", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons14.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("]"),
+                "]",
+                1L
+            ));
         }
         if (arg0 is Link cons15 && Same(cons15.Head, 59L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons15.Tail, arg1, arg2, arg3, arg4, Text(";"), ";", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons15.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(";"),
+                ";",
+                1L
+            ));
         }
         if (arg0 is Link cons16 && Same(cons16.Head, 95L))
         {
             object temp17 = new Link(cons16.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(cons16.Tail, arg1, arg2, arg3, arg4, temp17));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(
+                cons16.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp17
+            ));
         }
         if (arg0 is Link cons18 && Same(cons18.Head, 37L) && Guard(() =>
         {
@@ -518,39 +777,69 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp19 = new Link(cons18.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_check_6(cons18.Tail, arg1, arg2, arg3, arg4, temp19));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_check_6(
+                cons18.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp19
+            ));
         }
         if (arg0 is Link cons20 && Same(cons20.Head, 37L) && Guard(() =>
         {
             return Unary("not", Record(arg1, "erl_scan", 8)[4]);
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_skip_comment_6(cons20.Tail, arg1, arg2, arg3, arg4, 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_skip_comment_6(
+                cons20.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L
+            ));
         }
         if (arg0 is Link cons21 && Same(cons21.Head, 37L))
         {
             object temp22 = new Link(cons21.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_comment_6(cons21.Tail, arg1, arg2, arg3, arg4, temp22));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_comment_6(
+                cons21.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp22
+            ));
         }
         if (arg0 is Link cons23 && Guard(() =>
         {
             object temp24 = Builtin("erlang", "is_integer", new object[] { cons23.Head });
-            return Unary("not", (Truth(temp24) ? Evaluate(() =>
+
+            return Unary(
+                "not",
+                (Truth(temp24) ? Evaluate(() =>
             {
                 object temp25 = Binary("=\u003C", 0L, cons23.Head);
+
                 return (Truth(temp25) ? Evaluate(() =>
                 {
                     return Binary("\u003C", cons23.Head, 1114112L);
                 }) : "false");
-            }) : "false"));
+            }) : "false")
+            );
         }))
         {
             object temp26 = new object[] { "not_character", cons23.Head };
+
             return Builtin("erlang", "error", new object[] { temp26 });
         }
         if (arg0 is Link cons27 && Guard(() =>
         {
             object temp28 = Binary("\u003E=", cons27.Head, 65L);
+
             return (Truth(temp28) ? Evaluate(() =>
             {
                 return Binary("=\u003C", cons27.Head, 90L);
@@ -558,11 +847,20 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp29 = new Link(cons27.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(cons27.Tail, arg1, arg2, arg3, arg4, temp29));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(
+                cons27.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp29
+            ));
         }
         if (arg0 is Link cons30 && Guard(() =>
         {
             object temp31 = Binary("\u003E=", cons30.Head, 97L);
+
             return (Truth(temp31) ? Evaluate(() =>
             {
                 return Binary("=\u003C", cons30.Head, 122L);
@@ -570,14 +868,24 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp32 = new Link(cons30.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_atom_6(cons30.Tail, arg1, arg2, arg3, arg4, temp32));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_atom_6(
+                cons30.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp32
+            ));
         }
         if (arg0 is Link cons33 && Guard(() =>
         {
             object temp34 = Builtin("erlang", "is_integer", new object[] { cons33.Head });
+
             return (Truth(temp34) ? Evaluate(() =>
             {
                 object temp35 = Binary("=\u003C", 48L, cons33.Head);
+
                 return (Truth(temp35) ? Evaluate(() =>
                 {
                     return Binary("=\u003C", cons33.Head, 57L);
@@ -586,74 +894,202 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp36 = new Link(cons33.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_number_7(cons33.Tail, arg1, arg2, arg3, arg4, temp36, "no_underscore"));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_number_7(
+                cons33.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp36,
+                "no_underscore"
+            ));
         }
         if (arg0 is Link cons37 && Same(cons37.Head, 46L) && cons37.Tail is Link cons38 && Same(cons38.Head, 46L) && cons38.Tail is Link cons39 && Same(cons39.Head, 46L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons39.Tail, arg1, arg2, arg3, arg4, Text("..."), "...", 3L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons39.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("..."),
+                "...",
+                3L
+            ));
         }
         if (Same(arg0, Text("..")))
         {
-            object temp40 = ListOn(Empty, new object[] {  });
-            object temp42 = new Closure(6, args41 => Pass_erl_scan.Run_scan_6(args41[0], args41[1], args41[2], args41[3], args41[4], args41[5]), "erl_scan", "scan");
+            object temp40 = ListOn(Empty, new object[] { });
+            object temp42 = new Closure(
+                6,
+                args41 => Pass_erl_scan.Run_scan_6(
+                    args41[0],
+                    args41[1],
+                    args41[2],
+                    args41[3],
+                    args41[4],
+                    args41[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp43 = new object[] { arg0, arg1, arg3, arg4, arg2, temp40, temp42 };
+
             return new object[] { "more", temp43 };
         }
         if (arg0 is Link cons44 && Same(cons44.Head, 46L) && cons44.Tail is Link cons45 && Same(cons45.Head, 46L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons45.Tail, arg1, arg2, arg3, arg4, Text(".."), "..", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons45.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(".."),
+                "..",
+                2L
+            ));
         }
         if (Same(arg0, Text(".")))
         {
-            object temp46 = ListOn(Empty, new object[] {  });
-            object temp48 = new Closure(6, args47 => Pass_erl_scan.Run_scan_6(args47[0], args47[1], args47[2], args47[3], args47[4], args47[5]), "erl_scan", "scan");
+            object temp46 = ListOn(Empty, new object[] { });
+            object temp48 = new Closure(
+                6,
+                args47 => Pass_erl_scan.Run_scan_6(
+                    args47[0],
+                    args47[1],
+                    args47[2],
+                    args47[3],
+                    args47[4],
+                    args47[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp49 = new object[] { arg0, arg1, arg3, arg4, arg2, temp46, temp48 };
+
             return new object[] { "more", temp49 };
         }
         if (arg0 is Link cons50 && Same(cons50.Head, 38L) && cons50.Tail is Link cons51 && Same(cons51.Head, 38L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons51.Tail, arg1, arg2, arg3, arg4, Text("\u0026\u0026"), "\u0026\u0026", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons51.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u0026\u0026"),
+                "\u0026\u0026",
+                2L
+            ));
         }
         if (Same(arg0, Text("\u0026")))
         {
-            object temp52 = ListOn(Empty, new object[] {  });
-            object temp54 = new Closure(6, args53 => Pass_erl_scan.Run_scan_6(args53[0], args53[1], args53[2], args53[3], args53[4], args53[5]), "erl_scan", "scan");
+            object temp52 = ListOn(Empty, new object[] { });
+            object temp54 = new Closure(
+                6,
+                args53 => Pass_erl_scan.Run_scan_6(
+                    args53[0],
+                    args53[1],
+                    args53[2],
+                    args53[3],
+                    args53[4],
+                    args53[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp55 = new object[] { arg0, arg1, arg3, arg4, arg2, temp52, temp54 };
+
             return new object[] { "more", temp55 };
         }
         if (arg0 is Link cons56 && Same(cons56.Head, 38L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons56.Tail, arg1, arg2, arg3, arg4, Text("\u0026"), "\u0026", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons56.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u0026"),
+                "\u0026",
+                1L
+            ));
         }
         if (arg0 is Link cons57 && Same(cons57.Head, 46L))
         {
             object temp58 = new Link(cons57.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_dot_6(cons57.Tail, arg1, arg2, arg3, arg4, temp58));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_dot_6(
+                cons57.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp58
+            ));
         }
         if (arg0 is Link cons59 && Same(cons59.Head, 39L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_qatom_5(cons59.Tail, arg1, arg2, arg3, arg4));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_qatom_5(
+                cons59.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
         if (arg0 is Link cons60 && Same(cons60.Head, 34L))
         {
-            object temp61 = new object[] {  };
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_string_6(arg0, arg1, arg2, arg3, arg4, temp61));
+            object temp61 = new object[] { };
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_string_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp61
+            ));
         }
         if (arg0 is Link cons62 && Same(cons62.Head, 126L))
         {
             object temp63 = new Link(cons62.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_prefix_6(cons62.Tail, arg1, arg2, arg3, arg4, temp63));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_prefix_6(
+                cons62.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp63
+            ));
         }
         if (arg0 is Link cons64 && Same(cons64.Head, 36L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_char_5(cons64.Tail, arg1, arg2, arg3, arg4));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_char_5(
+                cons64.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
         if (arg0 is Link cons65 && Same(cons65.Head, 13L) && Guard(() =>
         {
             return Record(arg1, "erl_scan", 8)[3];
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(cons65.Tail, arg1, arg2, arg3, arg4, 1L, Text("\r")));
+            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(
+                cons65.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L,
+                Text("\r")
+            ));
         }
         if (arg0 is Link cons66 && Guard(() =>
         {
@@ -662,6 +1098,7 @@ internal static partial class Pass_erl_scan
             {
                 return Binary("=\u003C", cons66.Head, 255L);
             }) : "false");
+
             return (Truth(temp68) ? Evaluate(() =>
             {
                 return Binary("=/=", cons66.Head, 247L);
@@ -669,7 +1106,15 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp69 = new Link(cons66.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_atom_6(cons66.Tail, arg1, arg2, arg3, arg4, temp69));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_atom_6(
+                cons66.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp69
+            ));
         }
         if (arg0 is Link cons70 && Guard(() =>
         {
@@ -678,6 +1123,7 @@ internal static partial class Pass_erl_scan
             {
                 return Binary("=\u003C", cons70.Head, 222L);
             }) : "false");
+
             return (Truth(temp72) ? Evaluate(() =>
             {
                 return Binary("/=", cons70.Head, 215L);
@@ -685,22 +1131,45 @@ internal static partial class Pass_erl_scan
         }))
         {
             object temp73 = new Link(cons70.Head, Empty);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(cons70.Tail, arg1, arg2, arg3, arg4, temp73));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_variable_6(
+                cons70.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp73
+            ));
         }
         if (arg0 is Link cons74 && Same(cons74.Head, 9L) && Guard(() =>
         {
             return Record(arg1, "erl_scan", 8)[3];
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_tabs_6(cons74.Tail, arg1, arg2, arg3, arg4, 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_tabs_6(
+                cons74.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L
+            ));
         }
         if (arg0 is Link cons75 && Same(cons75.Head, 9L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(cons75.Tail, arg1, arg2, arg3, arg4, 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(
+                cons75.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                1L
+            ));
         }
         if (arg0 is Link cons76 && Guard(() =>
         {
             object temp77 = Builtin("erlang", "is_integer", new object[] { cons76.Head });
+
             return (Truth(temp77) ? Evaluate(() =>
             {
                 object temp78 = Binary("\u003E=", cons76.Head, 0L);
@@ -708,9 +1177,11 @@ internal static partial class Pass_erl_scan
                 {
                     return Binary("=\u003C", cons76.Head, 32L);
                 }) : "false");
+
                 return (Truth(temp79) ? "true" : Evaluate(() =>
                 {
                     object temp80 = Binary("\u003E=", cons76.Head, 128L);
+
                     return (Truth(temp80) ? Evaluate(() =>
                     {
                         return Binary("=\u003C", cons76.Head, 160L);
@@ -723,263 +1194,791 @@ internal static partial class Pass_erl_scan
             if (temp81 is "true")
             {
                 object temp83 = new Link(cons76.Head, Empty);
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_white_space_6(cons76.Tail, arg1, arg2, arg3, arg4, temp83));
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_white_space_6(
+                    cons76.Tail,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    temp83
+                ));
             }
             if (temp81 is "false")
             {
-                return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(cons76.Tail, arg1, arg2, arg3, arg4, 1L));
+                return Transfer(() => Pass_erl_scan.Step_Run_skip_white_space_6(
+                    cons76.Tail,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    1L
+                ));
             }
             throw Failure("case_clause", temp81);
         }
         if (arg0 is Link cons84 && Same(cons84.Head, 63L) && cons84.Tail is Link cons85 && Same(cons85.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons85.Tail, arg1, arg2, arg3, arg4, Text("?="), "?=", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons85.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("?="),
+                "?=",
+                2L
+            ));
         }
         if (Same(arg0, Text("?")))
         {
-            object temp86 = ListOn(Empty, new object[] {  });
-            object temp88 = new Closure(6, args87 => Pass_erl_scan.Run_scan_6(args87[0], args87[1], args87[2], args87[3], args87[4], args87[5]), "erl_scan", "scan");
+            object temp86 = ListOn(Empty, new object[] { });
+            object temp88 = new Closure(
+                6,
+                args87 => Pass_erl_scan.Run_scan_6(
+                    args87[0],
+                    args87[1],
+                    args87[2],
+                    args87[3],
+                    args87[4],
+                    args87[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp89 = new object[] { arg0, arg1, arg3, arg4, arg2, temp86, temp88 };
+
             return new object[] { "more", temp89 };
         }
         if (arg0 is Link cons90 && Same(cons90.Head, 60L) && cons90.Tail is Link cons91 && Same(cons91.Head, 60L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons91.Tail, arg1, arg2, arg3, arg4, Text("\u003C\u003C"), "\u003C\u003C", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons91.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C\u003C"),
+                "\u003C\u003C",
+                2L
+            ));
         }
         if (arg0 is Link cons92 && Same(cons92.Head, 60L) && cons92.Tail is Link cons93 && Same(cons93.Head, 58L) && cons93.Tail is Link cons94 && Same(cons94.Head, 45L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons94.Tail, arg1, arg2, arg3, arg4, Text("\u003C:-"), "\u003C:-", 3L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons94.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C:-"),
+                "\u003C:-",
+                3L
+            ));
         }
         if (arg0 is Link cons95 && Same(cons95.Head, 60L) && cons95.Tail is Link cons96 && Same(cons96.Head, 45L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons96.Tail, arg1, arg2, arg3, arg4, Text("\u003C-"), "\u003C-", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons96.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C-"),
+                "\u003C-",
+                2L
+            ));
         }
         if (arg0 is Link cons97 && Same(cons97.Head, 60L) && cons97.Tail is Link cons98 && Same(cons98.Head, 58L) && cons98.Tail is Link cons99 && Same(cons99.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons99.Tail, arg1, arg2, arg3, arg4, Text("\u003C:="), "\u003C:=", 3L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons99.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C:="),
+                "\u003C:=",
+                3L
+            ));
         }
         if (arg0 is Link cons100 && Same(cons100.Head, 60L) && cons100.Tail is Link cons101 && Same(cons101.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons101.Tail, arg1, arg2, arg3, arg4, Text("\u003C="), "\u003C=", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons101.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C="),
+                "\u003C=",
+                2L
+            ));
         }
         if (Same(arg0, Text("\u003C:")))
         {
-            object temp102 = ListOn(Empty, new object[] {  });
-            object temp104 = new Closure(6, args103 => Pass_erl_scan.Run_scan_6(args103[0], args103[1], args103[2], args103[3], args103[4], args103[5]), "erl_scan", "scan");
+            object temp102 = ListOn(Empty, new object[] { });
+            object temp104 = new Closure(
+                6,
+                args103 => Pass_erl_scan.Run_scan_6(
+                    args103[0],
+                    args103[1],
+                    args103[2],
+                    args103[3],
+                    args103[4],
+                    args103[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp105 = new object[] { arg0, arg1, arg3, arg4, arg2, temp102, temp104 };
+
             return new object[] { "more", temp105 };
         }
         if (Same(arg0, Text("\u003C")))
         {
-            object temp106 = ListOn(Empty, new object[] {  });
-            object temp108 = new Closure(6, args107 => Pass_erl_scan.Run_scan_6(args107[0], args107[1], args107[2], args107[3], args107[4], args107[5]), "erl_scan", "scan");
+            object temp106 = ListOn(Empty, new object[] { });
+            object temp108 = new Closure(
+                6,
+                args107 => Pass_erl_scan.Run_scan_6(
+                    args107[0],
+                    args107[1],
+                    args107[2],
+                    args107[3],
+                    args107[4],
+                    args107[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp109 = new object[] { arg0, arg1, arg3, arg4, arg2, temp106, temp108 };
+
             return new object[] { "more", temp109 };
         }
         if (arg0 is Link cons110 && Same(cons110.Head, 62L) && cons110.Tail is Link cons111 && Same(cons111.Head, 62L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons111.Tail, arg1, arg2, arg3, arg4, Text("\u003E\u003E"), "\u003E\u003E", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons111.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003E\u003E"),
+                "\u003E\u003E",
+                2L
+            ));
         }
         if (arg0 is Link cons112 && Same(cons112.Head, 62L) && cons112.Tail is Link cons113 && Same(cons113.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons113.Tail, arg1, arg2, arg3, arg4, Text("\u003E="), "\u003E=", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons113.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003E="),
+                "\u003E=",
+                2L
+            ));
         }
         if (Same(arg0, Text("\u003E")))
         {
-            object temp114 = ListOn(Empty, new object[] {  });
-            object temp116 = new Closure(6, args115 => Pass_erl_scan.Run_scan_6(args115[0], args115[1], args115[2], args115[3], args115[4], args115[5]), "erl_scan", "scan");
+            object temp114 = ListOn(Empty, new object[] { });
+            object temp116 = new Closure(
+                6,
+                args115 => Pass_erl_scan.Run_scan_6(
+                    args115[0],
+                    args115[1],
+                    args115[2],
+                    args115[3],
+                    args115[4],
+                    args115[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp117 = new object[] { arg0, arg1, arg3, arg4, arg2, temp114, temp116 };
+
             return new object[] { "more", temp117 };
         }
         if (arg0 is Link cons118 && Same(cons118.Head, 45L) && cons118.Tail is Link cons119 && Same(cons119.Head, 62L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons119.Tail, arg1, arg2, arg3, arg4, Text("-\u003E"), "-\u003E", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons119.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("-\u003E"),
+                "-\u003E",
+                2L
+            ));
         }
         if (arg0 is Link cons120 && Same(cons120.Head, 45L) && cons120.Tail is Link cons121 && Same(cons121.Head, 45L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons121.Tail, arg1, arg2, arg3, arg4, Text("--"), "--", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons121.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("--"),
+                "--",
+                2L
+            ));
         }
         if (Same(arg0, Text("-")))
         {
-            object temp122 = ListOn(Empty, new object[] {  });
-            object temp124 = new Closure(6, args123 => Pass_erl_scan.Run_scan_6(args123[0], args123[1], args123[2], args123[3], args123[4], args123[5]), "erl_scan", "scan");
+            object temp122 = ListOn(Empty, new object[] { });
+            object temp124 = new Closure(
+                6,
+                args123 => Pass_erl_scan.Run_scan_6(
+                    args123[0],
+                    args123[1],
+                    args123[2],
+                    args123[3],
+                    args123[4],
+                    args123[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp125 = new object[] { arg0, arg1, arg3, arg4, arg2, temp122, temp124 };
+
             return new object[] { "more", temp125 };
         }
         if (arg0 is Link cons126 && Same(cons126.Head, 43L) && cons126.Tail is Link cons127 && Same(cons127.Head, 43L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons127.Tail, arg1, arg2, arg3, arg4, Text("\u002B\u002B"), "\u002B\u002B", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons127.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u002B\u002B"),
+                "\u002B\u002B",
+                2L
+            ));
         }
         if (Same(arg0, Text("\u002B")))
         {
-            object temp128 = ListOn(Empty, new object[] {  });
-            object temp130 = new Closure(6, args129 => Pass_erl_scan.Run_scan_6(args129[0], args129[1], args129[2], args129[3], args129[4], args129[5]), "erl_scan", "scan");
+            object temp128 = ListOn(Empty, new object[] { });
+            object temp130 = new Closure(
+                6,
+                args129 => Pass_erl_scan.Run_scan_6(
+                    args129[0],
+                    args129[1],
+                    args129[2],
+                    args129[3],
+                    args129[4],
+                    args129[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp131 = new object[] { arg0, arg1, arg3, arg4, arg2, temp128, temp130 };
+
             return new object[] { "more", temp131 };
         }
         if (arg0 is Link cons132 && Same(cons132.Head, 61L) && cons132.Tail is Link cons133 && Same(cons133.Head, 58L) && cons133.Tail is Link cons134 && Same(cons134.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons134.Tail, arg1, arg2, arg3, arg4, Text("=:="), "=:=", 3L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons134.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("=:="),
+                "=:=",
+                3L
+            ));
         }
         if (Same(arg0, Text("=:")))
         {
-            object temp135 = ListOn(Empty, new object[] {  });
-            object temp137 = new Closure(6, args136 => Pass_erl_scan.Run_scan_6(args136[0], args136[1], args136[2], args136[3], args136[4], args136[5]), "erl_scan", "scan");
+            object temp135 = ListOn(Empty, new object[] { });
+            object temp137 = new Closure(
+                6,
+                args136 => Pass_erl_scan.Run_scan_6(
+                    args136[0],
+                    args136[1],
+                    args136[2],
+                    args136[3],
+                    args136[4],
+                    args136[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp138 = new object[] { arg0, arg1, arg3, arg4, arg2, temp135, temp137 };
+
             return new object[] { "more", temp138 };
         }
         if (arg0 is Link cons139 && Same(cons139.Head, 61L) && cons139.Tail is Link cons140 && Same(cons140.Head, 47L) && cons140.Tail is Link cons141 && Same(cons141.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons141.Tail, arg1, arg2, arg3, arg4, Text("=/="), "=/=", 3L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons141.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("=/="),
+                "=/=",
+                3L
+            ));
         }
         if (Same(arg0, Text("=/")))
         {
-            object temp142 = ListOn(Empty, new object[] {  });
-            object temp144 = new Closure(6, args143 => Pass_erl_scan.Run_scan_6(args143[0], args143[1], args143[2], args143[3], args143[4], args143[5]), "erl_scan", "scan");
+            object temp142 = ListOn(Empty, new object[] { });
+            object temp144 = new Closure(
+                6,
+                args143 => Pass_erl_scan.Run_scan_6(
+                    args143[0],
+                    args143[1],
+                    args143[2],
+                    args143[3],
+                    args143[4],
+                    args143[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp145 = new object[] { arg0, arg1, arg3, arg4, arg2, temp142, temp144 };
+
             return new object[] { "more", temp145 };
         }
         if (arg0 is Link cons146 && Same(cons146.Head, 61L) && cons146.Tail is Link cons147 && Same(cons147.Head, 60L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons147.Tail, arg1, arg2, arg3, arg4, Text("=\u003C"), "=\u003C", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons147.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("=\u003C"),
+                "=\u003C",
+                2L
+            ));
         }
         if (arg0 is Link cons148 && Same(cons148.Head, 61L) && cons148.Tail is Link cons149 && Same(cons149.Head, 62L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons149.Tail, arg1, arg2, arg3, arg4, Text("=\u003E"), "=\u003E", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons149.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("=\u003E"),
+                "=\u003E",
+                2L
+            ));
         }
         if (arg0 is Link cons150 && Same(cons150.Head, 61L) && cons150.Tail is Link cons151 && Same(cons151.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons151.Tail, arg1, arg2, arg3, arg4, Text("=="), "==", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons151.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("=="),
+                "==",
+                2L
+            ));
         }
         if (Same(arg0, Text("=")))
         {
-            object temp152 = ListOn(Empty, new object[] {  });
-            object temp154 = new Closure(6, args153 => Pass_erl_scan.Run_scan_6(args153[0], args153[1], args153[2], args153[3], args153[4], args153[5]), "erl_scan", "scan");
+            object temp152 = ListOn(Empty, new object[] { });
+            object temp154 = new Closure(
+                6,
+                args153 => Pass_erl_scan.Run_scan_6(
+                    args153[0],
+                    args153[1],
+                    args153[2],
+                    args153[3],
+                    args153[4],
+                    args153[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp155 = new object[] { arg0, arg1, arg3, arg4, arg2, temp152, temp154 };
+
             return new object[] { "more", temp155 };
         }
         if (arg0 is Link cons156 && Same(cons156.Head, 47L) && cons156.Tail is Link cons157 && Same(cons157.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons157.Tail, arg1, arg2, arg3, arg4, Text("/="), "/=", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons157.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("/="),
+                "/=",
+                2L
+            ));
         }
         if (Same(arg0, Text("/")))
         {
-            object temp158 = ListOn(Empty, new object[] {  });
-            object temp160 = new Closure(6, args159 => Pass_erl_scan.Run_scan_6(args159[0], args159[1], args159[2], args159[3], args159[4], args159[5]), "erl_scan", "scan");
+            object temp158 = ListOn(Empty, new object[] { });
+            object temp160 = new Closure(
+                6,
+                args159 => Pass_erl_scan.Run_scan_6(
+                    args159[0],
+                    args159[1],
+                    args159[2],
+                    args159[3],
+                    args159[4],
+                    args159[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp161 = new object[] { arg0, arg1, arg3, arg4, arg2, temp158, temp160 };
+
             return new object[] { "more", temp161 };
         }
         if (arg0 is Link cons162 && Same(cons162.Head, 124L) && cons162.Tail is Link cons163 && Same(cons163.Head, 124L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons163.Tail, arg1, arg2, arg3, arg4, Text("||"), "||", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons163.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("||"),
+                "||",
+                2L
+            ));
         }
         if (Same(arg0, Text("|")))
         {
-            object temp164 = ListOn(Empty, new object[] {  });
-            object temp166 = new Closure(6, args165 => Pass_erl_scan.Run_scan_6(args165[0], args165[1], args165[2], args165[3], args165[4], args165[5]), "erl_scan", "scan");
+            object temp164 = ListOn(Empty, new object[] { });
+            object temp166 = new Closure(
+                6,
+                args165 => Pass_erl_scan.Run_scan_6(
+                    args165[0],
+                    args165[1],
+                    args165[2],
+                    args165[3],
+                    args165[4],
+                    args165[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp167 = new object[] { arg0, arg1, arg3, arg4, arg2, temp164, temp166 };
+
             return new object[] { "more", temp167 };
         }
         if (arg0 is Link cons168 && Same(cons168.Head, 58L) && cons168.Tail is Link cons169 && Same(cons169.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons169.Tail, arg1, arg2, arg3, arg4, Text(":="), ":=", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons169.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(":="),
+                ":=",
+                2L
+            ));
         }
         if (arg0 is Link cons170 && Same(cons170.Head, 58L) && cons170.Tail is Link cons171 && Same(cons171.Head, 58L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons171.Tail, arg1, arg2, arg3, arg4, Text("::"), "::", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons171.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("::"),
+                "::",
+                2L
+            ));
         }
         if (Same(arg0, Text(":")))
         {
-            object temp172 = ListOn(Empty, new object[] {  });
-            object temp174 = new Closure(6, args173 => Pass_erl_scan.Run_scan_6(args173[0], args173[1], args173[2], args173[3], args173[4], args173[5]), "erl_scan", "scan");
+            object temp172 = ListOn(Empty, new object[] { });
+            object temp174 = new Closure(
+                6,
+                args173 => Pass_erl_scan.Run_scan_6(
+                    args173[0],
+                    args173[1],
+                    args173[2],
+                    args173[3],
+                    args173[4],
+                    args173[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp175 = new object[] { arg0, arg1, arg3, arg4, arg2, temp172, temp174 };
+
             return new object[] { "more", temp175 };
         }
         if (arg0 is Link cons176 && Same(cons176.Head, 61L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons176.Tail, arg1, arg2, arg3, arg4, Text("="), "=", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons176.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("="),
+                "=",
+                1L
+            ));
         }
         if (arg0 is Link cons177 && Same(cons177.Head, 58L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons177.Tail, arg1, arg2, arg3, arg4, Text(":"), ":", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons177.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text(":"),
+                ":",
+                1L
+            ));
         }
         if (arg0 is Link cons178 && Same(cons178.Head, 124L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons178.Tail, arg1, arg2, arg3, arg4, Text("|"), "|", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons178.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("|"),
+                "|",
+                1L
+            ));
         }
         if (arg0 is Link cons179 && Same(cons179.Head, 35L) && cons179.Tail is Link cons180 && Same(cons180.Head, 95L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons180.Tail, arg1, arg2, arg3, arg4, Text("#_"), "#_", 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons180.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("#_"),
+                "#_",
+                2L
+            ));
         }
         if (Same(arg0, Text("#")))
         {
-            object temp181 = ListOn(Empty, new object[] {  });
-            object temp183 = new Closure(6, args182 => Pass_erl_scan.Run_scan_6(args182[0], args182[1], args182[2], args182[3], args182[4], args182[5]), "erl_scan", "scan");
+            object temp181 = ListOn(Empty, new object[] { });
+            object temp183 = new Closure(
+                6,
+                args182 => Pass_erl_scan.Run_scan_6(
+                    args182[0],
+                    args182[1],
+                    args182[2],
+                    args182[3],
+                    args182[4],
+                    args182[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp184 = new object[] { arg0, arg1, arg3, arg4, arg2, temp181, temp183 };
+
             return new object[] { "more", temp184 };
         }
         if (arg0 is Link cons185 && Same(cons185.Head, 35L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons185.Tail, arg1, arg2, arg3, arg4, Text("#"), "#", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons185.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("#"),
+                "#",
+                1L
+            ));
         }
         if (arg0 is Link cons186 && Same(cons186.Head, 47L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons186.Tail, arg1, arg2, arg3, arg4, Text("/"), "/", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons186.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("/"),
+                "/",
+                1L
+            ));
         }
         if (arg0 is Link cons187 && Same(cons187.Head, 63L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons187.Tail, arg1, arg2, arg3, arg4, Text("?"), "?", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons187.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("?"),
+                "?",
+                1L
+            ));
         }
         if (arg0 is Link cons188 && Same(cons188.Head, 45L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons188.Tail, arg1, arg2, arg3, arg4, Text("-"), "-", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons188.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("-"),
+                "-",
+                1L
+            ));
         }
         if (arg0 is Link cons189 && Same(cons189.Head, 43L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons189.Tail, arg1, arg2, arg3, arg4, Text("\u002B"), "\u002B", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons189.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u002B"),
+                "\u002B",
+                1L
+            ));
         }
         if (arg0 is Link cons190 && Same(cons190.Head, 42L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons190.Tail, arg1, arg2, arg3, arg4, Text("*"), "*", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons190.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("*"),
+                "*",
+                1L
+            ));
         }
         if (arg0 is Link cons191 && Same(cons191.Head, 60L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons191.Tail, arg1, arg2, arg3, arg4, Text("\u003C"), "\u003C", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons191.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003C"),
+                "\u003C",
+                1L
+            ));
         }
         if (arg0 is Link cons192 && Same(cons192.Head, 62L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons192.Tail, arg1, arg2, arg3, arg4, Text("\u003E"), "\u003E", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons192.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u003E"),
+                "\u003E",
+                1L
+            ));
         }
         if (arg0 is Link cons193 && Same(cons193.Head, 33L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons193.Tail, arg1, arg2, arg3, arg4, Text("!"), "!", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons193.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("!"),
+                "!",
+                1L
+            ));
         }
         if (arg0 is Link cons194 && Same(cons194.Head, 64L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons194.Tail, arg1, arg2, arg3, arg4, Text("@"), "@", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons194.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("@"),
+                "@",
+                1L
+            ));
         }
         if (arg0 is Link cons195 && Same(cons195.Head, 92L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons195.Tail, arg1, arg2, arg3, arg4, Text("\\"), "\\", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons195.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\\"),
+                "\\",
+                1L
+            ));
         }
         if (arg0 is Link cons196 && Same(cons196.Head, 94L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons196.Tail, arg1, arg2, arg3, arg4, Text("^"), "^", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons196.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("^"),
+                "^",
+                1L
+            ));
         }
         if (arg0 is Link cons197 && Same(cons197.Head, 96L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons197.Tail, arg1, arg2, arg3, arg4, Text("\u0060"), "\u0060", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons197.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("\u0060"),
+                "\u0060",
+                1L
+            ));
         }
         if (arg0 is Link cons198 && Same(cons198.Head, 126L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons198.Tail, arg1, arg2, arg3, arg4, Text("~"), "~", 1L));
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons198.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                Text("~"),
+                "~",
+                1L
+            ));
         }
         if (arg0 is Link cons199 && Guard(() =>
         {
             object temp200 = Builtin("erlang", "is_integer", new object[] { cons199.Head });
+
             return (Truth(temp200) ? Evaluate(() =>
             {
                 object temp201 = Binary("=\u003C", 0L, cons199.Head);
+
                 return (Truth(temp201) ? Evaluate(() =>
                 {
                     return Binary("=\u003C", cons199.Head, 255L);
@@ -990,14 +1989,26 @@ internal static partial class Pass_erl_scan
             object temp202 = new Link(cons199.Head, Empty);
             _ = temp202;
             object temp203 = Builtin("erlang", "list_to_atom", new object[] { temp202 });
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(cons199.Tail, arg1, arg2, arg3, arg4, temp202, temp203, 1L));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                cons199.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp202,
+                temp203,
+                1L
+            ));
         }
         if (arg0 is Link cons204 && Guard(() =>
         {
             object temp205 = Builtin("erlang", "is_integer", new object[] { cons204.Head });
+
             return (Truth(temp205) ? Evaluate(() =>
             {
                 object temp206 = Binary("=\u003C", 0L, cons204.Head);
+
                 return (Truth(temp206) ? Evaluate(() =>
                 {
                     return Binary("\u003C", cons204.Head, 1114112L);
@@ -1008,13 +2019,34 @@ internal static partial class Pass_erl_scan
             object temp207 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
             _ = temp207;
             object temp208 = new object[] { "illegal", "character" };
-            return Pass_erl_scan.Run_scan_error_6(temp208, arg2, arg3, arg2, temp207, cons204.Tail);
+
+            return Pass_erl_scan.Run_scan_error_6(
+                temp208,
+                arg2,
+                arg3,
+                arg2,
+                temp207,
+                cons204.Tail
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            object temp209 = ListOn(Empty, new object[] {  });
-            object temp211 = new Closure(6, args210 => Pass_erl_scan.Run_scan_6(args210[0], args210[1], args210[2], args210[3], args210[4], args210[5]), "erl_scan", "scan");
+            object temp209 = ListOn(Empty, new object[] { });
+            object temp211 = new Closure(
+                6,
+                args210 => Pass_erl_scan.Run_scan_6(
+                    args210[0],
+                    args210[1],
+                    args210[2],
+                    args210[3],
+                    args210[4],
+                    args210[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp212 = new object[] { arg0, arg1, arg3, arg4, arg2, temp209, temp211 };
+
             return new object[] { "more", temp212 };
         }
         if (arg0 is "eof")
@@ -1025,119 +2057,258 @@ internal static partial class Pass_erl_scan
     }
 
     // erl_scan:scan_atom_fun/6
-    internal static object Run_scan_atom_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_atom_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_scan_atom_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_atom_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_atom_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_atom/6
-    internal static object Run_scan_atom_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_atom_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_atom_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_atom_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_atom_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_atom_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        {
+            object temp5 = ListOn(Empty, new object[] { });
+            object temp7 = new Closure(
+                6,
+                args6 => Pass_erl_scan.Run_scan_atom_fun_6(
+                    args6[0],
+                    args6[1],
+                    args6[2],
+                    args6[3],
+                    args6[4],
+                    args6[5]
+                ),
+                "erl_scan",
+                "scan_atom_fun"
+            );
+            object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
+
+            return new object[] { "more", temp8 };
+        }
+        if (temp2 is object[] { Length: 2 } tuple9)
+        {
+            object temp10 = Builtin("lists", "reverse", new object[] { tuple9[0] });
+            _ = temp10;
+            object tried11;
+            try
             {
-                object temp5 = ListOn(Empty, new object[] {  });
-                object temp7 = new Closure(6, args6 => Pass_erl_scan.Run_scan_atom_fun_6(args6[0], args6[1], args6[2], args6[3], args6[4], args6[5]), "erl_scan", "scan_atom_fun");
-                object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
-                return new object[] { "more", temp8 };
+                tried11 = Builtin("erlang", "list_to_atom", new object[] { temp10 });
             }
-            if (temp2 is object[] { Length: 2 } tuple9)
+            catch (Fault exc12)
             {
-                object temp10 = Builtin("lists", "reverse", new object[] { tuple9[0] });
-                _ = temp10;
-                object tried11;
-                try
+                object temp13 = exc12.Triple;
+                if (temp13 is object[] { Length: 3 } tuple15)
                 {
-                    tried11 = Builtin("erlang", "list_to_atom", new object[] { temp10 });
+                    object temp16 = Builtin("erlang", "length", new object[] { temp10 });
+                    object temp17 = Pass_erl_scan.Run_incr_column_2(arg3, temp16);
+                    _ = temp17;
+                    object temp18 = new object[] { "illegal", "atom" };
+
+                    return Pass_erl_scan.Run_scan_error_6(
+                        temp18,
+                        arg2,
+                        arg3,
+                        arg2,
+                        temp17,
+                        tuple9[1]
+                    );
                 }
-                catch (Fault exc12)
-                {
-                    object temp13 = exc12.Triple;
-                    if (temp13 is object[] { Length: 3 } tuple15)
-                    {
-                        object temp16 = Builtin("erlang", "length", new object[] { temp10 });
-                        object temp17 = Pass_erl_scan.Run_incr_column_2(arg3, temp16);
-                        _ = temp17;
-                        object temp18 = new object[] { "illegal", "atom" };
-                        return Pass_erl_scan.Run_scan_error_6(temp18, arg2, arg3, arg2, temp17, tuple9[1]);
-                    }
-                    throw;
-                }
-                    object temp20 = Record(arg1, "erl_scan", 8)[1];
-                    object temp21 = Apply(temp20, new object[] { tried11 });
-                    if (temp21 is "true")
-                    {
-                        return Transfer(() => Pass_erl_scan.Step_Run_tok2_7(tuple9[1], arg1, arg2, arg3, arg4, temp10, tried11));
-                    }
-                    if (temp21 is "false")
-                    {
-                        return Transfer(() => Pass_erl_scan.Step_Run_tok3_8(tuple9[1], arg1, arg2, arg3, arg4, "atom", temp10, tried11));
-                    }
-                    throw Failure("case_clause", temp21);
+                throw;
             }
-            throw Failure("case_clause", temp2);
+            object temp20 = Record(arg1, "erl_scan", 8)[1];
+            object temp21 = Apply(temp20, new object[] { tried11 });
+            if (temp21 is "true")
+            {
+                return Transfer(() => Pass_erl_scan.Step_Run_tok2_7(
+                    tuple9[1],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    temp10,
+                    tried11
+                ));
+            }
+            if (temp21 is "false")
+            {
+                return Transfer(() => Pass_erl_scan.Step_Run_tok3_8(
+                    tuple9[1],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    "atom",
+                    temp10,
+                    tried11
+                ));
+            }
+            throw Failure("case_clause", temp21);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_scan:scan_variable_fun/6
-    internal static object Run_scan_variable_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_variable_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_scan_variable_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_variable_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_variable_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_variable/6
-    internal static object Run_scan_variable_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_variable_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_variable_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_variable_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_variable_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_variable_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        {
+            object temp5 = ListOn(Empty, new object[] { });
+            object temp7 = new Closure(
+                6,
+                args6 => Pass_erl_scan.Run_scan_variable_fun_6(
+                    args6[0],
+                    args6[1],
+                    args6[2],
+                    args6[3],
+                    args6[4],
+                    args6[5]
+                ),
+                "erl_scan",
+                "scan_variable_fun"
+            );
+            object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
+
+            return new object[] { "more", temp8 };
+        }
+        if (temp2 is object[] { Length: 2 } tuple9)
+        {
+            object temp10 = Builtin("lists", "reverse", new object[] { tuple9[0] });
+            _ = temp10;
+            object tried11;
+            try
             {
-                object temp5 = ListOn(Empty, new object[] {  });
-                object temp7 = new Closure(6, args6 => Pass_erl_scan.Run_scan_variable_fun_6(args6[0], args6[1], args6[2], args6[3], args6[4], args6[5]), "erl_scan", "scan_variable_fun");
-                object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
-                return new object[] { "more", temp8 };
+                tried11 = Builtin("erlang", "list_to_atom", new object[] { temp10 });
             }
-            if (temp2 is object[] { Length: 2 } tuple9)
+            catch (Fault exc12)
             {
-                object temp10 = Builtin("lists", "reverse", new object[] { tuple9[0] });
-                _ = temp10;
-                object tried11;
-                try
+                object temp13 = exc12.Triple;
+                if (temp13 is object[] { Length: 3 } tuple15)
                 {
-                    tried11 = Builtin("erlang", "list_to_atom", new object[] { temp10 });
+                    object temp16 = Builtin("erlang", "length", new object[] { temp10 });
+                    object temp17 = Pass_erl_scan.Run_incr_column_2(arg3, temp16);
+                    _ = temp17;
+                    object temp18 = new object[] { "illegal", "var" };
+
+                    return Pass_erl_scan.Run_scan_error_6(
+                        temp18,
+                        arg2,
+                        arg3,
+                        arg2,
+                        temp17,
+                        tuple9[1]
+                    );
                 }
-                catch (Fault exc12)
-                {
-                    object temp13 = exc12.Triple;
-                    if (temp13 is object[] { Length: 3 } tuple15)
-                    {
-                        object temp16 = Builtin("erlang", "length", new object[] { temp10 });
-                        object temp17 = Pass_erl_scan.Run_incr_column_2(arg3, temp16);
-                        _ = temp17;
-                        object temp18 = new object[] { "illegal", "var" };
-                        return Pass_erl_scan.Run_scan_error_6(temp18, arg2, arg3, arg2, temp17, tuple9[1]);
-                    }
-                    throw;
-                }
-                    return Transfer(() => Pass_erl_scan.Step_Run_tok3_8(tuple9[1], arg1, arg2, arg3, arg4, "var", temp10, tried11));
+                throw;
             }
-            throw Failure("case_clause", temp2);
+
+            return Transfer(() => Pass_erl_scan.Step_Run_tok3_8(
+                tuple9[1],
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                "var",
+                temp10,
+                tried11
+            ));
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_scan:scan_name/2
@@ -1147,136 +2318,170 @@ internal static partial class Pass_erl_scan
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && Guard(() =>
-        {
-            object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
-            return Unary("not", (Truth(temp3) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Guard(() =>
             {
-                object temp4 = Binary("=\u003C", 0L, cons2.Head);
-                return (Truth(temp4) ? Evaluate(() =>
+                object temp3 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
+
+                return Unary(
+                    "not",
+                    (Truth(temp3) ? Evaluate(() =>
                 {
-                    return Binary("\u003C", cons2.Head, 1114112L);
-                }) : "false");
-            }) : "false"));
-        }))
-        {
-            return new object[] { arg1, arg0 };
-        }
-        if (arg0 is Link cons5 && Guard(() =>
-        {
-            object temp6 = Binary("\u003E=", cons5.Head, 97L);
-            return (Truth(temp6) ? Evaluate(() =>
+                    object temp4 = Binary("=\u003C", 0L, cons2.Head);
+
+                    return (Truth(temp4) ? Evaluate(() =>
+                    {
+                        return Binary("\u003C", cons2.Head, 1114112L);
+                    }) : "false");
+                }) : "false")
+                );
+            }))
             {
-                return Binary("=\u003C", cons5.Head, 122L);
-            }) : "false");
-        }))
-        {
-            object temp7 = new Link(cons5.Head, arg1);
-            next0 = cons5.Tail;
-            next1 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8 && Guard(() =>
-        {
-            object temp9 = Binary("\u003E=", cons8.Head, 65L);
-            return (Truth(temp9) ? Evaluate(() =>
+                return new object[] { arg1, arg0 };
+            }
+            if (arg0 is Link cons5 && Guard(() =>
             {
-                return Binary("=\u003C", cons8.Head, 90L);
-            }) : "false");
-        }))
-        {
-            object temp10 = new Link(cons8.Head, arg1);
-            next0 = cons8.Tail;
-            next1 = temp10;
-            continue;
-        }
-        if (arg0 is Link cons11 && Same(cons11.Head, 95L))
-        {
-            object temp12 = new Link(cons11.Head, arg1);
-            next0 = cons11.Tail;
-            next1 = temp12;
-            continue;
-        }
-        if (arg0 is Link cons13 && Guard(() =>
-        {
-            object temp14 = Builtin("erlang", "is_integer", new object[] { cons13.Head });
-            return (Truth(temp14) ? Evaluate(() =>
-            {
-                object temp15 = Binary("=\u003C", 48L, cons13.Head);
-                return (Truth(temp15) ? Evaluate(() =>
+                object temp6 = Binary("\u003E=", cons5.Head, 97L);
+
+                return (Truth(temp6) ? Evaluate(() =>
                 {
-                    return Binary("=\u003C", cons13.Head, 57L);
+                    return Binary("=\u003C", cons5.Head, 122L);
                 }) : "false");
-            }) : "false");
-        }))
-        {
-            object temp16 = new Link(cons13.Head, arg1);
-            next0 = cons13.Tail;
-            next1 = temp16;
-            continue;
-        }
-        if (arg0 is Link cons17 && Same(cons17.Head, 64L))
-        {
-            object temp18 = new Link(cons17.Head, arg1);
-            next0 = cons17.Tail;
-            next1 = temp18;
-            continue;
-        }
-        if (arg0 is Link cons19 && Guard(() =>
-        {
-            object temp20 = Binary("\u003E=", cons19.Head, 223L);
-            object temp21 = (Truth(temp20) ? Evaluate(() =>
+            }))
             {
-                return Binary("=\u003C", cons19.Head, 255L);
-            }) : "false");
-            return (Truth(temp21) ? Evaluate(() =>
+                object temp7 = new Link(cons5.Head, arg1);
+                next0 = cons5.Tail;
+                next1 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons8 && Guard(() =>
             {
-                return Binary("=/=", cons19.Head, 247L);
-            }) : "false");
-        }))
-        {
-            object temp22 = new Link(cons19.Head, arg1);
-            next0 = cons19.Tail;
-            next1 = temp22;
-            continue;
-        }
-        if (arg0 is Link cons23 && Guard(() =>
-        {
-            object temp24 = Binary("\u003E=", cons23.Head, 192L);
-            object temp25 = (Truth(temp24) ? Evaluate(() =>
+                object temp9 = Binary("\u003E=", cons8.Head, 65L);
+
+                return (Truth(temp9) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons8.Head, 90L);
+                }) : "false");
+            }))
             {
-                return Binary("=\u003C", cons23.Head, 222L);
-            }) : "false");
-            return (Truth(temp25) ? Evaluate(() =>
+                object temp10 = new Link(cons8.Head, arg1);
+                next0 = cons8.Tail;
+                next1 = temp10;
+                continue;
+            }
+            if (arg0 is Link cons11 && Same(cons11.Head, 95L))
             {
-                return Binary("=/=", cons23.Head, 215L);
-            }) : "false");
-        }))
-        {
-            object temp26 = new Link(cons23.Head, arg1);
-            next0 = cons23.Tail;
-            next1 = temp26;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { "more", arg1 };
-        }
+                object temp12 = new Link(cons11.Head, arg1);
+                next0 = cons11.Tail;
+                next1 = temp12;
+                continue;
+            }
+            if (arg0 is Link cons13 && Guard(() =>
+            {
+                object temp14 = Builtin("erlang", "is_integer", new object[] { cons13.Head });
+
+                return (Truth(temp14) ? Evaluate(() =>
+                {
+                    object temp15 = Binary("=\u003C", 48L, cons13.Head);
+
+                    return (Truth(temp15) ? Evaluate(() =>
+                    {
+                        return Binary("=\u003C", cons13.Head, 57L);
+                    }) : "false");
+                }) : "false");
+            }))
+            {
+                object temp16 = new Link(cons13.Head, arg1);
+                next0 = cons13.Tail;
+                next1 = temp16;
+                continue;
+            }
+            if (arg0 is Link cons17 && Same(cons17.Head, 64L))
+            {
+                object temp18 = new Link(cons17.Head, arg1);
+                next0 = cons17.Tail;
+                next1 = temp18;
+                continue;
+            }
+            if (arg0 is Link cons19 && Guard(() =>
+            {
+                object temp20 = Binary("\u003E=", cons19.Head, 223L);
+                object temp21 = (Truth(temp20) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons19.Head, 255L);
+                }) : "false");
+
+                return (Truth(temp21) ? Evaluate(() =>
+                {
+                    return Binary("=/=", cons19.Head, 247L);
+                }) : "false");
+            }))
+            {
+                object temp22 = new Link(cons19.Head, arg1);
+                next0 = cons19.Tail;
+                next1 = temp22;
+                continue;
+            }
+            if (arg0 is Link cons23 && Guard(() =>
+            {
+                object temp24 = Binary("\u003E=", cons23.Head, 192L);
+                object temp25 = (Truth(temp24) ? Evaluate(() =>
+                {
+                    return Binary("=\u003C", cons23.Head, 222L);
+                }) : "false");
+
+                return (Truth(temp25) ? Evaluate(() =>
+                {
+                    return Binary("=/=", cons23.Head, 215L);
+                }) : "false");
+            }))
+            {
+                object temp26 = new Link(cons23.Head, arg1);
+                next0 = cons23.Tail;
+                next1 = temp26;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { "more", arg1 };
+            }
+
             return new object[] { arg1, arg0 };
         }
     }
 
     // erl_scan:scan_dot/6
-    internal static object Run_scan_dot_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_dot_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_dot_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_dot_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_dot_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_dot_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg0 is Link cons2 && Guard(() =>
         {
             object temp3 = Record(arg1, "erl_scan", 8)[7];
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("=/=", cons2.Head, 46L);
@@ -1287,7 +2492,17 @@ internal static partial class Pass_erl_scan
             var record5 = (object[])Record(temp4, "erl_scan", 8).Clone();
             record5[7] = "false";
             object temp6 = record5;
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(arg0, temp6, arg2, arg3, arg4, arg5, ".", 1L));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+                arg0,
+                temp6,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                ".",
+                1L
+            ));
         }
         if (arg0 is Link cons7 && Same(cons7.Head, 37L))
         {
@@ -1296,6 +2511,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp9 = Record(arg1, "erl_scan", 8)[2];
                 object temp10 = arg5;
+
                 return Apply(temp9, new object[] { "dot", temp10 });
             }) : "false");
             object result12;
@@ -1305,18 +2521,24 @@ internal static partial class Pass_erl_scan
             }
             else if (temp11 is "false")
             {
-                result12 = ListOn(Empty, new object[] {  });
+                result12 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp11);
             }
             object temp13 = result12;
-            object temp14 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp13);
+            object temp14 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp13
+            );
             _ = temp14;
             object temp15 = new object[] { "dot", temp14 };
             object temp16 = new Link(temp15, arg4);
             object temp17 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
+
             return new object[] { "ok", temp16, arg0, arg2, temp17 };
         }
         if (arg0 is Link cons18 && Same(cons18.Head, 10L))
@@ -1327,6 +2549,7 @@ internal static partial class Pass_erl_scan
                 object temp20 = Record(arg1, "erl_scan", 8)[2];
                 object temp21 = new Link(cons18.Head, Empty);
                 object temp22 = Binary("\u002B\u002B", arg5, temp21);
+
                 return Apply(temp20, new object[] { "dot", temp22 });
             }) : "false");
             object result24;
@@ -1337,24 +2560,31 @@ internal static partial class Pass_erl_scan
             }
             else if (temp23 is "false")
             {
-                result24 = ListOn(Empty, new object[] {  });
+                result24 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp23);
             }
             object temp26 = result24;
-            object temp27 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp26);
+            object temp27 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp26
+            );
             _ = temp27;
             object temp28 = new object[] { "dot", temp27 };
             object temp29 = new Link(temp28, arg4);
             object temp30 = Binary("\u002B", arg2, 1L);
             object temp31 = Pass_erl_scan.Run_new_column_2(arg3, 1L);
+
             return new object[] { "ok", temp29, cons18.Tail, temp30, temp31 };
         }
         if (arg0 is Link cons32 && Guard(() =>
         {
             object temp33 = Builtin("erlang", "is_integer", new object[] { cons32.Head });
+
             return (Truth(temp33) ? Evaluate(() =>
             {
                 object temp34 = Binary("\u003E=", cons32.Head, 0L);
@@ -1362,9 +2592,11 @@ internal static partial class Pass_erl_scan
                 {
                     return Binary("=\u003C", cons32.Head, 32L);
                 }) : "false");
+
                 return (Truth(temp35) ? "true" : Evaluate(() =>
                 {
                     object temp36 = Binary("\u003E=", cons32.Head, 128L);
+
                     return (Truth(temp36) ? Evaluate(() =>
                     {
                         return Binary("=\u003C", cons32.Head, 160L);
@@ -1379,6 +2611,7 @@ internal static partial class Pass_erl_scan
                 object temp38 = Record(arg1, "erl_scan", 8)[2];
                 object temp39 = new Link(cons32.Head, Empty);
                 object temp40 = Binary("\u002B\u002B", arg5, temp39);
+
                 return Apply(temp38, new object[] { "dot", temp40 });
             }) : "false");
             object result42;
@@ -1389,18 +2622,24 @@ internal static partial class Pass_erl_scan
             }
             else if (temp41 is "false")
             {
-                result42 = ListOn(Empty, new object[] {  });
+                result42 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp41);
             }
             object temp44 = result42;
-            object temp45 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp44);
+            object temp45 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp44
+            );
             _ = temp45;
             object temp46 = new object[] { "dot", temp45 };
             object temp47 = new Link(temp46, arg4);
             object temp48 = Pass_erl_scan.Run_incr_column_2(arg3, 2L);
+
             return new object[] { "ok", temp47, cons32.Tail, arg2, temp48 };
         }
         if (arg0 is "eof")
@@ -1410,6 +2649,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp50 = Record(arg1, "erl_scan", 8)[2];
                 object temp51 = arg5;
+
                 return Apply(temp50, new object[] { "dot", temp51 });
             }) : "false");
             object result53;
@@ -1419,78 +2659,198 @@ internal static partial class Pass_erl_scan
             }
             else if (temp52 is "false")
             {
-                result53 = ListOn(Empty, new object[] {  });
+                result53 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp52);
             }
             object temp54 = result53;
-            object temp55 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp54);
+            object temp55 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp54
+            );
             _ = temp55;
             object temp56 = new object[] { "dot", temp55 };
             object temp57 = new Link(temp56, arg4);
             object temp58 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
+
             return new object[] { "ok", temp57, arg0, arg2, temp58 };
         }
-            return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(arg0, arg1, arg2, arg3, arg4, arg5, ".", 1L));
+
+        return Transfer(() => Pass_erl_scan.Step_Run_tok2_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            ".",
+            1L
+        ));
     }
 
     // erl_scan:scan_newline/5
-    internal static object Run_scan_newline_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_scan_newline_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_scan_newline_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_scan_newline_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_scan_newline_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_scan_newline_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is Link cons2 && Same(cons2.Head, 32L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_spcs_6(cons2.Tail, arg1, arg2, arg3, arg4, 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_spcs_6(
+                cons2.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                2L
+            ));
         }
         if (arg0 is Link cons3 && Same(cons3.Head, 9L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_tabs_6(cons3.Tail, arg1, arg2, arg3, arg4, 2L));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_tabs_6(
+                cons3.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                2L
+            ));
         }
         if (arg0 is Link cons4 && Same(cons4.Head, 13L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(cons4.Tail, arg1, arg2, arg3, arg4, 2L, Text("\n\r")));
+            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(
+                cons4.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                2L,
+                Text("\n\r")
+            ));
         }
         if (arg0 is Link cons5 && Same(cons5.Head, 12L))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(cons5.Tail, arg1, arg2, arg3, arg4, 2L, Text("\n\f")));
+            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(
+                cons5.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                2L,
+                Text("\n\f")
+            ));
         }
         if (ReferenceEquals(arg0, Empty))
         {
             object temp6 = new Link(10L, Empty);
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp9 = new Closure(6, args8 => Pass_erl_scan.Run_scan_6(args8[0], args8[1], args8[2], args8[3], args8[4], args8[5]), "erl_scan", "scan");
+            object temp7 = ListOn(Empty, new object[] { });
+            object temp9 = new Closure(
+                6,
+                args8 => Pass_erl_scan.Run_scan_6(
+                    args8[0],
+                    args8[1],
+                    args8[2],
+                    args8[3],
+                    args8[4],
+                    args8[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp10 = new object[] { temp6, arg1, arg3, arg4, arg2, temp7, temp9 };
+
             return new object[] { "more", temp10 };
         }
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_white_space_6(arg0, arg1, arg2, arg3, arg4, Text("\n")));
+
+        return Transfer(() => Pass_erl_scan.Step_Run_scan_nl_white_space_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            Text("\n")
+        ));
     }
 
     // erl_scan:scan_nl_spcs_fun/6
-    internal static object Run_scan_nl_spcs_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_spcs_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && Guard(() =>
         {
             return Builtin("erlang", "is_integer", new object[] { arg5 });
         }))
         {
-            return Pass_erl_scan.Run_scan_nl_spcs_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_nl_spcs_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_nl_spcs_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_nl_spcs/6
-    internal static object Run_scan_nl_spcs_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_spcs_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_nl_spcs_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_nl_spcs_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_nl_spcs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_nl_spcs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1500,51 +2860,108 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 32L) && Guard(() =>
-        {
-            return Binary("\u003C", arg5, 17L);
-        }))
-        {
-            object temp3 = Binary("\u002B", arg5, 1L);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp5 = new Closure(6, args4 => Pass_erl_scan.Run_scan_nl_spcs_fun_6(args4[0], args4[1], args4[2], args4[3], args4[4], args4[5]), "erl_scan", "scan_nl_spcs_fun");
-            object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
-            return new object[] { "more", temp6 };
-        }
+            if (arg0 is Link cons2 && Same(cons2.Head, 32L) && Guard(() =>
+            {
+                return Binary("\u003C", arg5, 17L);
+            }))
+            {
+                object temp3 = Binary("\u002B", arg5, 1L);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp5 = new Closure(
+                    6,
+                    args4 => Pass_erl_scan.Run_scan_nl_spcs_fun_6(
+                        args4[0],
+                        args4[1],
+                        args4[2],
+                        args4[3],
+                        args4[4],
+                        args4[5]
+                    ),
+                    "erl_scan",
+                    "scan_nl_spcs_fun"
+                );
+                object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
+
+                return new object[] { "more", temp6 };
+            }
             object temp7 = Pass_erl_scan.Run_nl_spcs_1(arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(arg0, arg1, arg2, arg3, arg4, arg5, temp7));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp7
+            ));
         }
     }
 
     // erl_scan:scan_nl_tabs_fun/6
-    internal static object Run_scan_nl_tabs_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_tabs_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && Guard(() =>
         {
             return Builtin("erlang", "is_integer", new object[] { arg5 });
         }))
         {
-            return Pass_erl_scan.Run_scan_nl_tabs_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_nl_tabs_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_nl_tabs_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_nl_tabs/6
-    internal static object Run_scan_nl_tabs_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_tabs_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_nl_tabs_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_nl_tabs_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_nl_tabs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_nl_tabs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1554,48 +2971,105 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 9L) && Guard(() =>
-        {
-            return Binary("\u003C", arg5, 11L);
-        }))
-        {
-            object temp3 = Binary("\u002B", arg5, 1L);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp5 = new Closure(6, args4 => Pass_erl_scan.Run_scan_nl_tabs_fun_6(args4[0], args4[1], args4[2], args4[3], args4[4], args4[5]), "erl_scan", "scan_nl_tabs_fun");
-            object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
-            return new object[] { "more", temp6 };
-        }
+            if (arg0 is Link cons2 && Same(cons2.Head, 9L) && Guard(() =>
+            {
+                return Binary("\u003C", arg5, 11L);
+            }))
+            {
+                object temp3 = Binary("\u002B", arg5, 1L);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp5 = new Closure(
+                    6,
+                    args4 => Pass_erl_scan.Run_scan_nl_tabs_fun_6(
+                        args4[0],
+                        args4[1],
+                        args4[2],
+                        args4[3],
+                        args4[4],
+                        args4[5]
+                    ),
+                    "erl_scan",
+                    "scan_nl_tabs_fun"
+                );
+                object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
+
+                return new object[] { "more", temp6 };
+            }
             object temp7 = Pass_erl_scan.Run_nl_tabs_1(arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(arg0, arg1, arg2, arg3, arg4, arg5, temp7));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_newline_end_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp7
+            ));
         }
     }
 
     // erl_scan:scan_nl_white_space_fun/6
-    internal static object Run_scan_nl_white_space_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_white_space_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_scan_nl_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_nl_white_space_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_nl_white_space_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_nl_white_space/6
-    internal static object Run_scan_nl_white_space_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_nl_white_space_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_nl_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_nl_white_space_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_nl_white_space_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_nl_white_space_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1605,97 +3079,140 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L) && arg1 is object[] { Length: 8 } tuple3 && tuple3[0] is "erl_scan" && tuple3[5] is "false" && arg3 is "no_col")
-        {
-            object temp4 = Pass_erl_scan.Run_anno_1(arg2);
-            object temp5 = Builtin("lists", "reverse", new object[] { arg5 });
-            object temp6 = new object[] { "white_space", temp4, temp5 };
-            object temp7 = new Link(temp6, arg4);
-            _ = temp7;
-            object temp8 = Binary("\u002B", arg2, 1L);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(cons2.Tail, arg1, temp8, arg3, temp7));
-        }
-        if (arg0 is Link cons9 && Same(cons9.Head, 10L))
-        {
-            object temp10 = Builtin("lists", "reverse", new object[] { arg5 });
-            _ = temp10;
-            object temp11 = Record(arg1, "erl_scan", 8)[5];
-            object temp14 = (Truth(temp11) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L) && arg1 is object[] { Length: 8 } tuple3 && tuple3[0] is "erl_scan" && tuple3[5] is "false" && arg3 is "no_col")
             {
-                object temp12 = Record(arg1, "erl_scan", 8)[2];
-                object temp13 = temp10;
-                return Apply(temp12, new object[] { "white_space", temp13 });
-            }) : "false");
-            object result15;
-            if (temp14 is "true")
-            {
-                result15 = temp10;
+                object temp4 = Pass_erl_scan.Run_anno_1(arg2);
+                object temp5 = Builtin("lists", "reverse", new object[] { arg5 });
+                object temp6 = new object[] { "white_space", temp4, temp5 };
+                object temp7 = new Link(temp6, arg4);
+                _ = temp7;
+                object temp8 = Binary("\u002B", arg2, 1L);
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(
+                    cons2.Tail,
+                    arg1,
+                    temp8,
+                    arg3,
+                    temp7
+                ));
             }
-            else if (temp14 is "false")
+            if (arg0 is Link cons9 && Same(cons9.Head, 10L))
             {
-                result15 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                throw Failure("case_clause", temp14);
-            }
-            object temp16 = result15;
-            object temp17 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp16);
-            _ = temp17;
-            object temp18 = new object[] { "white_space", temp17, temp10 };
-            _ = temp18;
-            object temp19 = Binary("\u002B", arg2, 1L);
-            object temp20 = Builtin("erlang", "length", new object[] { temp10 });
-            object temp21 = Pass_erl_scan.Run_new_column_2(arg3, temp20);
-            object temp22 = new Link(temp18, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(cons9.Tail, arg1, temp19, temp21, temp22));
-        }
-        if (arg0 is Link cons23 && Guard(() =>
-        {
-            object temp24 = Builtin("erlang", "is_integer", new object[] { cons23.Head });
-            return (Truth(temp24) ? Evaluate(() =>
-            {
-                object temp25 = Binary("\u003E=", cons23.Head, 0L);
-                object temp26 = (Truth(temp25) ? Evaluate(() =>
+                object temp10 = Builtin("lists", "reverse", new object[] { arg5 });
+                _ = temp10;
+                object temp11 = Record(arg1, "erl_scan", 8)[5];
+                object temp14 = (Truth(temp11) ? Evaluate(() =>
                 {
-                    return Binary("=\u003C", cons23.Head, 32L);
+                    object temp12 = Record(arg1, "erl_scan", 8)[2];
+                    object temp13 = temp10;
+
+                    return Apply(temp12, new object[] { "white_space", temp13 });
                 }) : "false");
-                return (Truth(temp26) ? "true" : Evaluate(() =>
+                object result15;
+                if (temp14 is "true")
                 {
-                    object temp27 = Binary("\u003E=", cons23.Head, 128L);
-                    return (Truth(temp27) ? Evaluate(() =>
+                    result15 = temp10;
+                }
+                else if (temp14 is "false")
+                {
+                    result15 = ListOn(Empty, new object[] { });
+                }
+                else
+                {
+                    throw Failure("case_clause", temp14);
+                }
+                object temp16 = result15;
+                object temp17 = Pass_erl_scan.Run_anno_4(
+                    arg2,
+                    arg3,
+                    arg1,
+                    temp16
+                );
+                _ = temp17;
+                object temp18 = new object[] { "white_space", temp17, temp10 };
+                _ = temp18;
+                object temp19 = Binary("\u002B", arg2, 1L);
+                object temp20 = Builtin("erlang", "length", new object[] { temp10 });
+                object temp21 = Pass_erl_scan.Run_new_column_2(arg3, temp20);
+                object temp22 = new Link(temp18, arg4);
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_newline_5(
+                    cons9.Tail,
+                    arg1,
+                    temp19,
+                    temp21,
+                    temp22
+                ));
+            }
+            if (arg0 is Link cons23 && Guard(() =>
+            {
+                object temp24 = Builtin("erlang", "is_integer", new object[] { cons23.Head });
+
+                return (Truth(temp24) ? Evaluate(() =>
+                {
+                    object temp25 = Binary("\u003E=", cons23.Head, 0L);
+                    object temp26 = (Truth(temp25) ? Evaluate(() =>
                     {
-                        return Binary("=\u003C", cons23.Head, 160L);
+                        return Binary("=\u003C", cons23.Head, 32L);
                     }) : "false");
-                }));
-            }) : "false");
-        }))
-        {
-            object temp28 = new Link(cons23.Head, arg5);
-            next0 = cons23.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp28;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp30 = new Closure(6, args29 => Pass_erl_scan.Run_scan_nl_white_space_fun_6(args29[0], args29[1], args29[2], args29[3], args29[4], args29[5]), "erl_scan", "scan_nl_white_space_fun");
-            object temp31 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp30 };
-            return new object[] { "more", temp31 };
-        }
-        if (arg1 is object[] { Length: 8 } tuple32 && tuple32[0] is "erl_scan" && tuple32[5] is "false" && arg3 is "no_col")
-        {
-            object temp33 = Pass_erl_scan.Run_anno_1(arg2);
-            _ = temp33;
-            object temp34 = Binary("\u002B", arg2, 1L);
-            object temp35 = Builtin("lists", "reverse", new object[] { arg5 });
-            object temp36 = new object[] { "white_space", temp33, temp35 };
-            object temp37 = new Link(temp36, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, temp34, arg3, temp37));
-        }
+
+                    return (Truth(temp26) ? "true" : Evaluate(() =>
+                    {
+                        object temp27 = Binary("\u003E=", cons23.Head, 128L);
+
+                        return (Truth(temp27) ? Evaluate(() =>
+                        {
+                            return Binary("=\u003C", cons23.Head, 160L);
+                        }) : "false");
+                    }));
+                }) : "false");
+            }))
+            {
+                object temp28 = new Link(cons23.Head, arg5);
+                next0 = cons23.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp28;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp30 = new Closure(
+                    6,
+                    args29 => Pass_erl_scan.Run_scan_nl_white_space_fun_6(
+                        args29[0],
+                        args29[1],
+                        args29[2],
+                        args29[3],
+                        args29[4],
+                        args29[5]
+                    ),
+                    "erl_scan",
+                    "scan_nl_white_space_fun"
+                );
+                object temp31 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp30 };
+
+                return new object[] { "more", temp31 };
+            }
+            if (arg1 is object[] { Length: 8 } tuple32 && tuple32[0] is "erl_scan" && tuple32[5] is "false" && arg3 is "no_col")
+            {
+                object temp33 = Pass_erl_scan.Run_anno_1(arg2);
+                _ = temp33;
+                object temp34 = Binary("\u002B", arg2, 1L);
+                object temp35 = Builtin("lists", "reverse", new object[] { arg5 });
+                object temp36 = new object[] { "white_space", temp33, temp35 };
+                object temp37 = new Link(temp36, arg4);
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                    arg0,
+                    arg1,
+                    temp34,
+                    arg3,
+                    temp37
+                ));
+            }
             object temp38 = Builtin("lists", "reverse", new object[] { arg5 });
             _ = temp38;
             object temp39 = Record(arg1, "erl_scan", 8)[5];
@@ -1703,6 +3220,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp40 = Record(arg1, "erl_scan", 8)[2];
                 object temp41 = temp38;
+
                 return Apply(temp40, new object[] { "white_space", temp41 });
             }) : "false");
             object result43;
@@ -1712,14 +3230,19 @@ internal static partial class Pass_erl_scan
             }
             else if (temp42 is "false")
             {
-                result43 = ListOn(Empty, new object[] {  });
+                result43 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp42);
             }
             object temp44 = result43;
-            object temp45 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp44);
+            object temp45 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp44
+            );
             _ = temp45;
             object temp46 = new object[] { "white_space", temp45, temp38 };
             _ = temp46;
@@ -1727,17 +3250,48 @@ internal static partial class Pass_erl_scan
             object temp48 = Builtin("erlang", "length", new object[] { temp38 });
             object temp49 = Pass_erl_scan.Run_new_column_2(arg3, temp48);
             object temp50 = new Link(temp46, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, temp47, temp49, temp50));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                temp47,
+                temp49,
+                temp50
+            ));
         }
     }
 
     // erl_scan:newline_end/7
-    internal static object Run_newline_end_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_newline_end_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_newline_end_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_newline_end_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_newline_end_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_newline_end_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && tuple2[5] is "false" && arg3 is "no_col")
         {
@@ -1745,7 +3299,14 @@ internal static partial class Pass_erl_scan
             object temp4 = Pass_erl_scan.Run_anno_1(arg2);
             object temp5 = new object[] { "white_space", temp4, arg6 };
             object temp6 = new Link(temp5, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, temp3, arg3, temp6));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                temp3,
+                arg3,
+                temp6
+            ));
         }
         if (arg1 is object[] { Length: 8 } tuple7 && tuple7[0] is "erl_scan")
         {
@@ -1754,6 +3315,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp9 = Record(arg1, "erl_scan", 8)[2];
                 object temp10 = arg6;
+
                 return Apply(temp9, new object[] { "white_space", temp10 });
             }) : "false");
             object result12;
@@ -1763,48 +3325,96 @@ internal static partial class Pass_erl_scan
             }
             else if (temp11 is "false")
             {
-                result12 = ListOn(Empty, new object[] {  });
+                result12 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp11);
             }
             object temp13 = result12;
-            object temp14 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp13);
+            object temp14 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp13
+            );
             _ = temp14;
             object temp15 = Binary("\u002B", arg2, 1L);
             object temp16 = Pass_erl_scan.Run_new_column_2(arg3, arg5);
             object temp17 = new object[] { "white_space", temp14, arg6 };
             object temp18 = new Link(temp17, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, temp15, temp16, temp18));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                temp15,
+                temp16,
+                temp18
+            ));
         }
         throw NoClause("erl_scan", "newline_end", new object[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6 });
     }
 
     // erl_scan:scan_spcs_fun/6
-    internal static object Run_scan_spcs_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_spcs_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { arg5 });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg5, 1L);
             }) : "false");
         }))
         {
-            return Pass_erl_scan.Run_scan_spcs_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_spcs_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_spcs_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_spcs/6
-    internal static object Run_scan_spcs_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_spcs_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_spcs_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_spcs_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_spcs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_spcs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1814,55 +3424,113 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 32L) && Guard(() =>
-        {
-            return Binary("\u003C", arg5, 16L);
-        }))
-        {
-            object temp3 = Binary("\u002B", arg5, 1L);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp5 = new Closure(6, args4 => Pass_erl_scan.Run_scan_spcs_fun_6(args4[0], args4[1], args4[2], args4[3], args4[4], args4[5]), "erl_scan", "scan_spcs_fun");
-            object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
-            return new object[] { "more", temp6 };
-        }
+            if (arg0 is Link cons2 && Same(cons2.Head, 32L) && Guard(() =>
+            {
+                return Binary("\u003C", arg5, 16L);
+            }))
+            {
+                object temp3 = Binary("\u002B", arg5, 1L);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp5 = new Closure(
+                    6,
+                    args4 => Pass_erl_scan.Run_scan_spcs_fun_6(
+                        args4[0],
+                        args4[1],
+                        args4[2],
+                        args4[3],
+                        args4[4],
+                        args4[5]
+                    ),
+                    "erl_scan",
+                    "scan_spcs_fun"
+                );
+                object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
+
+                return new object[] { "more", temp6 };
+            }
             object temp7 = Pass_erl_scan.Run_spcs_1(arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(arg0, arg1, arg2, arg3, arg4, arg5, temp7));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp7
+            ));
         }
     }
 
     // erl_scan:scan_tabs_fun/6
-    internal static object Run_scan_tabs_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_tabs_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && Guard(() =>
         {
             object temp3 = Builtin("erlang", "is_integer", new object[] { arg5 });
+
             return (Truth(temp3) ? Evaluate(() =>
             {
                 return Binary("\u003E=", arg5, 1L);
             }) : "false");
         }))
         {
-            return Pass_erl_scan.Run_scan_tabs_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_tabs_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_tabs_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_tabs/6
-    internal static object Run_scan_tabs_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_tabs_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_tabs_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_tabs_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_tabs_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_tabs_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1872,48 +3540,105 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 9L) && Guard(() =>
-        {
-            return Binary("\u003C", arg5, 10L);
-        }))
-        {
-            object temp3 = Binary("\u002B", arg5, 1L);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp3;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp5 = new Closure(6, args4 => Pass_erl_scan.Run_scan_tabs_fun_6(args4[0], args4[1], args4[2], args4[3], args4[4], args4[5]), "erl_scan", "scan_tabs_fun");
-            object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
-            return new object[] { "more", temp6 };
-        }
+            if (arg0 is Link cons2 && Same(cons2.Head, 9L) && Guard(() =>
+            {
+                return Binary("\u003C", arg5, 10L);
+            }))
+            {
+                object temp3 = Binary("\u002B", arg5, 1L);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp3;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp5 = new Closure(
+                    6,
+                    args4 => Pass_erl_scan.Run_scan_tabs_fun_6(
+                        args4[0],
+                        args4[1],
+                        args4[2],
+                        args4[3],
+                        args4[4],
+                        args4[5]
+                    ),
+                    "erl_scan",
+                    "scan_tabs_fun"
+                );
+                object temp6 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp5 };
+
+                return new object[] { "more", temp6 };
+            }
             object temp7 = Pass_erl_scan.Run_tabs_1(arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(arg0, arg1, arg2, arg3, arg4, arg5, temp7));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                temp7
+            ));
         }
     }
 
     // erl_scan:skip_white_space_fun/6
-    internal static object Run_skip_white_space_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_skip_white_space_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_skip_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_skip_white_space_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "skip_white_space_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:skip_white_space/6
-    internal static object Run_skip_white_space_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_skip_white_space_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_skip_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_skip_white_space_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_skip_white_space_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_skip_white_space_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1923,76 +3648,134 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L))
-        {
-            object temp3 = Binary("\u002B", arg2, 1L);
-            object temp4 = Pass_erl_scan.Run_new_column_2(arg3, 1L);
-            next0 = cons2.Tail;
-            next1 = arg1;
-            next2 = temp3;
-            next3 = temp4;
-            next4 = arg4;
-            next5 = 0L;
-            continue;
-        }
-        if (arg0 is Link cons5 && Guard(() =>
-        {
-            object temp6 = Builtin("erlang", "is_integer", new object[] { cons5.Head });
-            return (Truth(temp6) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L))
             {
-                object temp7 = Binary("\u003E=", cons5.Head, 0L);
-                object temp8 = (Truth(temp7) ? Evaluate(() =>
+                object temp3 = Binary("\u002B", arg2, 1L);
+                object temp4 = Pass_erl_scan.Run_new_column_2(arg3, 1L);
+                next0 = cons2.Tail;
+                next1 = arg1;
+                next2 = temp3;
+                next3 = temp4;
+                next4 = arg4;
+                next5 = 0L;
+                continue;
+            }
+            if (arg0 is Link cons5 && Guard(() =>
+            {
+                object temp6 = Builtin("erlang", "is_integer", new object[] { cons5.Head });
+
+                return (Truth(temp6) ? Evaluate(() =>
                 {
-                    return Binary("=\u003C", cons5.Head, 32L);
-                }) : "false");
-                return (Truth(temp8) ? "true" : Evaluate(() =>
-                {
-                    object temp9 = Binary("\u003E=", cons5.Head, 128L);
-                    return (Truth(temp9) ? Evaluate(() =>
+                    object temp7 = Binary("\u003E=", cons5.Head, 0L);
+                    object temp8 = (Truth(temp7) ? Evaluate(() =>
                     {
-                        return Binary("=\u003C", cons5.Head, 160L);
+                        return Binary("=\u003C", cons5.Head, 32L);
                     }) : "false");
-                }));
-            }) : "false");
-        }))
-        {
-            object temp10 = Binary("\u002B", arg5, 1L);
-            next0 = cons5.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp10;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp12 = new Closure(6, args11 => Pass_erl_scan.Run_skip_white_space_fun_6(args11[0], args11[1], args11[2], args11[3], args11[4], args11[5]), "erl_scan", "skip_white_space_fun");
-            object temp13 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp12 };
-            return new object[] { "more", temp13 };
-        }
+
+                    return (Truth(temp8) ? "true" : Evaluate(() =>
+                    {
+                        object temp9 = Binary("\u003E=", cons5.Head, 128L);
+
+                        return (Truth(temp9) ? Evaluate(() =>
+                        {
+                            return Binary("=\u003C", cons5.Head, 160L);
+                        }) : "false");
+                    }));
+                }) : "false");
+            }))
+            {
+                object temp10 = Binary("\u002B", arg5, 1L);
+                next0 = cons5.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp10;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp12 = new Closure(
+                    6,
+                    args11 => Pass_erl_scan.Run_skip_white_space_fun_6(
+                        args11[0],
+                        args11[1],
+                        args11[2],
+                        args11[3],
+                        args11[4],
+                        args11[5]
+                    ),
+                    "erl_scan",
+                    "skip_white_space_fun"
+                );
+                object temp13 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp12 };
+
+                return new object[] { "more", temp13 };
+            }
             object temp14 = Pass_erl_scan.Run_incr_column_2(arg3, arg5);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, temp14, arg4));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                temp14,
+                arg4
+            ));
         }
     }
 
     // erl_scan:scan_white_space_fun/6
-    internal static object Run_scan_white_space_fun_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_white_space_fun_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan")
         {
-            return Pass_erl_scan.Run_scan_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5);
+            return Pass_erl_scan.Run_scan_white_space_6(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5
+            );
         }
         throw NoClause("erl_scan", "scan_white_space_fun", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_white_space/6
-    internal static object Run_scan_white_space_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_white_space_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_white_space_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_white_space_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_white_space_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_white_space_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -2002,72 +3785,158 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg0 is Link cons2 && Same(cons2.Head, 10L))
-        {
-            object temp3 = Builtin("erlang", "length", new object[] { arg5 });
-            object temp4 = Builtin("lists", "reverse", new object[] { arg5 });
-            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(arg0, arg1, arg2, arg3, arg4, temp3, temp4));
-        }
-        if (arg0 is Link cons5 && Guard(() =>
-        {
-            object temp6 = Builtin("erlang", "is_integer", new object[] { cons5.Head });
-            return (Truth(temp6) ? Evaluate(() =>
+            if (arg0 is Link cons2 && Same(cons2.Head, 10L))
             {
-                object temp7 = Binary("\u003E=", cons5.Head, 0L);
-                object temp8 = (Truth(temp7) ? Evaluate(() =>
+                object temp3 = Builtin("erlang", "length", new object[] { arg5 });
+                object temp4 = Builtin("lists", "reverse", new object[] { arg5 });
+
+                return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    temp3,
+                    temp4
+                ));
+            }
+            if (arg0 is Link cons5 && Guard(() =>
+            {
+                object temp6 = Builtin("erlang", "is_integer", new object[] { cons5.Head });
+
+                return (Truth(temp6) ? Evaluate(() =>
                 {
-                    return Binary("=\u003C", cons5.Head, 32L);
-                }) : "false");
-                return (Truth(temp8) ? "true" : Evaluate(() =>
-                {
-                    object temp9 = Binary("\u003E=", cons5.Head, 128L);
-                    return (Truth(temp9) ? Evaluate(() =>
+                    object temp7 = Binary("\u003E=", cons5.Head, 0L);
+                    object temp8 = (Truth(temp7) ? Evaluate(() =>
                     {
-                        return Binary("=\u003C", cons5.Head, 160L);
+                        return Binary("=\u003C", cons5.Head, 32L);
                     }) : "false");
-                }));
-            }) : "false");
-        }))
-        {
-            object temp10 = new Link(cons5.Head, arg5);
-            next0 = cons5.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = temp10;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp12 = new Closure(6, args11 => Pass_erl_scan.Run_scan_white_space_fun_6(args11[0], args11[1], args11[2], args11[3], args11[4], args11[5]), "erl_scan", "scan_white_space_fun");
-            object temp13 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp12 };
-            return new object[] { "more", temp13 };
-        }
+
+                    return (Truth(temp8) ? "true" : Evaluate(() =>
+                    {
+                        object temp9 = Binary("\u003E=", cons5.Head, 128L);
+
+                        return (Truth(temp9) ? Evaluate(() =>
+                        {
+                            return Binary("=\u003C", cons5.Head, 160L);
+                        }) : "false");
+                    }));
+                }) : "false");
+            }))
+            {
+                object temp10 = new Link(cons5.Head, arg5);
+                next0 = cons5.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp10;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp12 = new Closure(
+                    6,
+                    args11 => Pass_erl_scan.Run_scan_white_space_fun_6(
+                        args11[0],
+                        args11[1],
+                        args11[2],
+                        args11[3],
+                        args11[4],
+                        args11[5]
+                    ),
+                    "erl_scan",
+                    "scan_white_space_fun"
+                );
+                object temp13 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp12 };
+
+                return new object[] { "more", temp13 };
+            }
             object temp14 = Builtin("erlang", "length", new object[] { arg5 });
             object temp15 = Builtin("lists", "reverse", new object[] { arg5 });
-            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(arg0, arg1, arg2, arg3, arg4, temp14, temp15));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_white_space_end_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                temp14,
+                temp15
+            ));
         }
     }
 
     // erl_scan:white_space_end/7
-    internal static object Run_white_space_end_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_white_space_end_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_white_space_end_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_white_space_end_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_white_space_end_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_white_space_end_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            return Transfer(() => Pass_erl_scan.Step_Run_tok3_9(arg0, arg1, arg2, arg3, arg4, "white_space", arg6, arg6, arg5));
+        return Transfer(() => Pass_erl_scan.Step_Run_tok3_9(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            "white_space",
+            arg6,
+            arg6,
+            arg5
+        ));
     }
 
     // erl_scan:scan_char/5
-    internal static object Run_scan_char_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_scan_char_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_scan_char_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_scan_char_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_scan_char_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_scan_char_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg0 is Link cons2 && Same(cons2.Head, 92L))
         {
@@ -2076,19 +3945,47 @@ internal static partial class Pass_erl_scan
             if (temp4 is "more")
             {
                 object temp6 = new Link(36L, arg0);
-                object temp7 = ListOn(Empty, new object[] {  });
-                object temp9 = new Closure(6, args8 => Pass_erl_scan.Run_scan_6(args8[0], args8[1], args8[2], args8[3], args8[4], args8[5]), "erl_scan", "scan");
+                object temp7 = ListOn(Empty, new object[] { });
+                object temp9 = new Closure(
+                    6,
+                    args8 => Pass_erl_scan.Run_scan_6(
+                        args8[0],
+                        args8[1],
+                        args8[2],
+                        args8[3],
+                        args8[4],
+                        args8[5]
+                    ),
+                    "erl_scan",
+                    "scan"
+                );
                 object temp10 = new object[] { temp6, arg1, arg3, arg4, arg2, temp7, temp9 };
+
                 return new object[] { "more", temp10 };
             }
             if (temp4 is object[] { Length: 4 } tuple11 && tuple11[0] is "error")
             {
-                return Pass_erl_scan.Run_scan_error_6(tuple11[2], arg2, arg3, arg2, tuple11[3], tuple11[1]);
+                return Pass_erl_scan.Run_scan_error_6(
+                    tuple11[2],
+                    arg2,
+                    arg3,
+                    arg2,
+                    tuple11[3],
+                    tuple11[1]
+                );
             }
             if (temp4 is object[] { Length: 2 } tuple12 && tuple12[0] is "eof")
             {
                 object temp13 = new object[] { "unterminated", "char" };
-                return Pass_erl_scan.Run_scan_error_6(temp13, arg2, arg3, arg2, tuple12[1], "eof");
+
+                return Pass_erl_scan.Run_scan_error_6(
+                    temp13,
+                    arg2,
+                    arg3,
+                    arg2,
+                    tuple12[1],
+                    "eof"
+                );
             }
             if (temp4 is object[] { Length: 5 } tuple14 && tuple14[0] is "nl")
             {
@@ -2097,6 +3994,7 @@ internal static partial class Pass_erl_scan
                 {
                     object temp16 = Record(arg1, "erl_scan", 8)[2];
                     object temp17 = Binary("\u002B\u002B", Text("$\\"), tuple14[2]);
+
                     return Apply(temp16, new object[] { "char", temp17 });
                 }) : "false");
                 object result19;
@@ -2106,20 +4004,32 @@ internal static partial class Pass_erl_scan
                 }
                 else if (temp18 is "false")
                 {
-                    result19 = ListOn(Empty, new object[] {  });
+                    result19 = ListOn(Empty, new object[] { });
                 }
                 else
                 {
                     throw Failure("case_clause", temp18);
                 }
                 object temp20 = result19;
-                object temp21 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp20);
+                object temp21 = Pass_erl_scan.Run_anno_4(
+                    arg2,
+                    arg3,
+                    arg1,
+                    temp20
+                );
                 _ = temp21;
                 object temp22 = new object[] { "char", temp21, tuple14[1] };
                 object temp23 = new Link(temp22, arg4);
                 _ = temp23;
                 object temp24 = Binary("\u002B", arg2, 1L);
-                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(tuple14[3], arg1, temp24, tuple14[4], temp23));
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                    tuple14[3],
+                    arg1,
+                    temp24,
+                    tuple14[4],
+                    temp23
+                ));
             }
             if (temp4 is object[] { Length: 4 } tuple25)
             {
@@ -2128,6 +4038,7 @@ internal static partial class Pass_erl_scan
                 {
                     object temp27 = Record(arg1, "erl_scan", 8)[2];
                     object temp28 = Binary("\u002B\u002B", Text("$\\"), tuple25[1]);
+
                     return Apply(temp27, new object[] { "char", temp28 });
                 }) : "false");
                 object result30;
@@ -2137,19 +4048,31 @@ internal static partial class Pass_erl_scan
                 }
                 else if (temp29 is "false")
                 {
-                    result30 = ListOn(Empty, new object[] {  });
+                    result30 = ListOn(Empty, new object[] { });
                 }
                 else
                 {
                     throw Failure("case_clause", temp29);
                 }
                 object temp31 = result30;
-                object temp32 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp31);
+                object temp32 = Pass_erl_scan.Run_anno_4(
+                    arg2,
+                    arg3,
+                    arg1,
+                    temp31
+                );
                 _ = temp32;
                 object temp33 = new object[] { "char", temp32, tuple25[0] };
                 object temp34 = new Link(temp33, arg4);
                 _ = temp34;
-                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(tuple25[2], arg1, arg2, tuple25[3], temp34));
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                    tuple25[2],
+                    arg1,
+                    arg2,
+                    tuple25[3],
+                    temp34
+                ));
             }
             throw Failure("case_clause", temp4);
         }
@@ -2160,6 +4083,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp37 = Record(arg1, "erl_scan", 8)[2];
                 object temp38 = ListOn(Empty, new object[] { 36L, cons35.Head });
+
                 return Apply(temp37, new object[] { "char", temp38 });
             }) : "false");
             object result40;
@@ -2169,24 +4093,37 @@ internal static partial class Pass_erl_scan
             }
             else if (temp39 is "false")
             {
-                result40 = ListOn(Empty, new object[] {  });
+                result40 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp39);
             }
             object temp41 = result40;
-            object temp42 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp41);
+            object temp42 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp41
+            );
             _ = temp42;
             object temp43 = Binary("\u002B", arg2, 1L);
             object temp44 = Pass_erl_scan.Run_new_column_2(arg3, 1L);
             object temp45 = new object[] { "char", temp42, cons35.Head };
             object temp46 = new Link(temp45, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(cons35.Tail, arg1, temp43, temp44, temp46));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                cons35.Tail,
+                arg1,
+                temp43,
+                temp44,
+                temp46
+            ));
         }
         if (arg0 is Link cons47 && Guard(() =>
         {
             object temp48 = Builtin("erlang", "is_integer", new object[] { cons47.Head });
+
             return (Truth(temp48) ? Evaluate(() =>
             {
                 object temp49 = Binary("\u003E=", cons47.Head, 0L);
@@ -2194,6 +4131,7 @@ internal static partial class Pass_erl_scan
                 {
                     return Binary("\u003C", cons47.Head, 55296L);
                 }) : "false");
+
                 return (Truth(temp50) ? "true" : Evaluate(() =>
                 {
                     object temp51 = Binary("\u003E", cons47.Head, 57343L);
@@ -2201,9 +4139,11 @@ internal static partial class Pass_erl_scan
                     {
                         return Binary("\u003C", cons47.Head, 65534L);
                     }) : "false");
+
                     return (Truth(temp52) ? "true" : Evaluate(() =>
                     {
                         object temp53 = Binary("\u003E", cons47.Head, 65535L);
+
                         return (Truth(temp53) ? Evaluate(() =>
                         {
                             return Binary("=\u003C", cons47.Head, 1114111L);
@@ -2218,6 +4158,7 @@ internal static partial class Pass_erl_scan
             {
                 object temp55 = Record(arg1, "erl_scan", 8)[2];
                 object temp56 = ListOn(Empty, new object[] { 36L, cons47.Head });
+
                 return Apply(temp55, new object[] { "char", temp56 });
             }) : "false");
             object result58;
@@ -2227,26 +4168,40 @@ internal static partial class Pass_erl_scan
             }
             else if (temp57 is "false")
             {
-                result58 = ListOn(Empty, new object[] {  });
+                result58 = ListOn(Empty, new object[] { });
             }
             else
             {
                 throw Failure("case_clause", temp57);
             }
             object temp59 = result58;
-            object temp60 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp59);
+            object temp60 = Pass_erl_scan.Run_anno_4(
+                arg2,
+                arg3,
+                arg1,
+                temp59
+            );
             _ = temp60;
             object temp61 = Pass_erl_scan.Run_incr_column_2(arg3, 2L);
             object temp62 = new object[] { "char", temp60, cons47.Head };
             object temp63 = new Link(temp62, arg4);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(cons47.Tail, arg1, arg2, temp61, temp63));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                cons47.Tail,
+                arg1,
+                arg2,
+                temp61,
+                temp63
+            ));
         }
         if (arg0 is Link cons64 && Guard(() =>
         {
             object temp65 = Builtin("erlang", "is_integer", new object[] { cons64.Head });
+
             return (Truth(temp65) ? Evaluate(() =>
             {
                 object temp66 = Binary("=\u003C", 0L, cons64.Head);
+
                 return (Truth(temp66) ? Evaluate(() =>
                 {
                     return Binary("\u003C", cons64.Head, 1114112L);
@@ -2256,234 +4211,479 @@ internal static partial class Pass_erl_scan
         {
             object temp67 = new object[] { "illegal", "character" };
             object temp68 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
-            return Pass_erl_scan.Run_scan_error_6(temp67, arg2, arg3, arg2, temp68, "eof");
+
+            return Pass_erl_scan.Run_scan_error_6(
+                temp67,
+                arg2,
+                arg3,
+                arg2,
+                temp68,
+                "eof"
+            );
         }
         if (ReferenceEquals(arg0, Empty))
         {
             object temp69 = new Link(36L, Empty);
-            object temp70 = ListOn(Empty, new object[] {  });
-            object temp72 = new Closure(6, args71 => Pass_erl_scan.Run_scan_6(args71[0], args71[1], args71[2], args71[3], args71[4], args71[5]), "erl_scan", "scan");
+            object temp70 = ListOn(Empty, new object[] { });
+            object temp72 = new Closure(
+                6,
+                args71 => Pass_erl_scan.Run_scan_6(
+                    args71[0],
+                    args71[1],
+                    args71[2],
+                    args71[3],
+                    args71[4],
+                    args71[5]
+                ),
+                "erl_scan",
+                "scan"
+            );
             object temp73 = new object[] { temp69, arg1, arg3, arg4, arg2, temp70, temp72 };
+
             return new object[] { "more", temp73 };
         }
         if (arg0 is "eof")
         {
             object temp74 = new object[] { "unterminated", "char" };
             object temp75 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
-            return Pass_erl_scan.Run_scan_error_6(temp74, arg2, arg3, arg2, temp75, "eof");
+
+            return Pass_erl_scan.Run_scan_error_6(
+                temp74,
+                arg2,
+                arg3,
+                arg2,
+                temp75,
+                "eof"
+            );
         }
         throw NoClause("erl_scan", "scan_char", new object[] { arg0, arg1, arg2, arg3, arg4 });
     }
 
     // erl_scan:scan_sigil_prefix/6
-    internal static object Run_scan_sigil_prefix_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_sigil_prefix_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_sigil_prefix_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_sigil_prefix_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_sigil_prefix_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_sigil_prefix_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        object temp2 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "more")
+        {
+            object temp5 = ListOn(Empty, new object[] { });
+            object temp7 = new Closure(
+                6,
+                args6 => Pass_erl_scan.Run_scan_sigil_prefix_6(
+                    args6[0],
+                    args6[1],
+                    args6[2],
+                    args6[3],
+                    args6[4],
+                    args6[5]
+                ),
+                "erl_scan",
+                "scan_sigil_prefix"
+            );
+            object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
+
+            return new object[] { "more", temp8 };
+        }
+        if (temp2 is object[] { Length: 2 } tuple9)
+        {
+            object temp10 = "sigil_prefix";
+            _ = temp10;
+            object temp11 = Builtin("erlang", "length", new object[] { tuple9[0] });
+            object temp12 = Pass_erl_scan.Run_incr_column_2(arg3, temp11);
+            _ = temp12;
+            object temp13 = Builtin("lists", "reverse", new object[] { tuple9[0] });
+            _ = temp13;
+            object tried14;
+            try
             {
-                object temp5 = ListOn(Empty, new object[] {  });
-                object temp7 = new Closure(6, args6 => Pass_erl_scan.Run_scan_sigil_prefix_6(args6[0], args6[1], args6[2], args6[3], args6[4], args6[5]), "erl_scan", "scan_sigil_prefix");
-                object temp8 = new object[] { temp5, arg1, arg3, arg4, arg2, tuple4[1], temp7 };
-                return new object[] { "more", temp8 };
+                object temp15 = Builtin("erlang", "tl", new object[] { temp13 });
+                tried14 = Builtin("erlang", "list_to_atom", new object[] { temp15 });
             }
-            if (temp2 is object[] { Length: 2 } tuple9)
+            catch (Fault exc16)
             {
-                object temp10 = "sigil_prefix";
-                _ = temp10;
-                object temp11 = Builtin("erlang", "length", new object[] { tuple9[0] });
-                object temp12 = Pass_erl_scan.Run_incr_column_2(arg3, temp11);
-                _ = temp12;
-                object temp13 = Builtin("lists", "reverse", new object[] { tuple9[0] });
-                _ = temp13;
-                object tried14;
-                try
+                object temp17 = exc16.Triple;
+                if (temp17 is object[] { Length: 3 } tuple19)
                 {
-                    object temp15 = Builtin("erlang", "tl", new object[] { temp13 });
-                    tried14 = Builtin("erlang", "list_to_atom", new object[] { temp15 });
+                    object temp20 = new object[] { "illegal", temp10 };
+
+                    return Pass_erl_scan.Run_scan_error_6(
+                        temp20,
+                        arg2,
+                        arg3,
+                        arg2,
+                        temp12,
+                        tuple9[1]
+                    );
                 }
-                catch (Fault exc16)
-                {
-                    object temp17 = exc16.Triple;
-                    if (temp17 is object[] { Length: 3 } tuple19)
-                    {
-                        object temp20 = new object[] { "illegal", temp10 };
-                        return Pass_erl_scan.Run_scan_error_6(temp20, arg2, arg3, arg2, temp12, tuple9[1]);
-                    }
-                    throw;
-                }
-                if (Guard(() =>
-                {
-                    return Builtin("erlang", "is_atom", new object[] { tried14 });
-                }))
-                {
-                    object temp22 = Record(arg1, "erl_scan", 8)[5];
-                    object temp25 = (Truth(temp22) ? Evaluate(() =>
-                    {
-                        object temp23 = Record(arg1, "erl_scan", 8)[2];
-                        object temp24 = temp13;
-                        return Apply(temp23, new object[] { temp10, temp24 });
-                    }) : "false");
-                    object result26;
-                    if (temp25 is "true")
-                    {
-                        result26 = temp13;
-                    }
-                    else if (temp25 is "false")
-                    {
-                        result26 = ListOn(Empty, new object[] {  });
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp25);
-                    }
-                    object temp27 = result26;
-                    object temp28 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp27);
-                    _ = temp28;
-                    object temp29 = new object[] { temp10, temp28, tried14 };
-                    _ = temp29;
-                    object temp30 = new Link(temp29, arg4);
-                    return Transfer(() => Pass_erl_scan.Step_Run_scan_string_6(tuple9[1], arg1, arg2, temp12, temp30, tried14));
-                }
-                throw Failure("try_clause", tried14);
+                throw;
             }
-            throw Failure("case_clause", temp2);
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_atom", new object[] { tried14 });
+            }))
+            {
+                object temp22 = Record(arg1, "erl_scan", 8)[5];
+                object temp25 = (Truth(temp22) ? Evaluate(() =>
+                {
+                    object temp23 = Record(arg1, "erl_scan", 8)[2];
+                    object temp24 = temp13;
+
+                    return Apply(temp23, new object[] { temp10, temp24 });
+                }) : "false");
+                object result26;
+                if (temp25 is "true")
+                {
+                    result26 = temp13;
+                }
+                else if (temp25 is "false")
+                {
+                    result26 = ListOn(Empty, new object[] { });
+                }
+                else
+                {
+                    throw Failure("case_clause", temp25);
+                }
+                object temp27 = result26;
+                object temp28 = Pass_erl_scan.Run_anno_4(
+                    arg2,
+                    arg3,
+                    arg1,
+                    temp27
+                );
+                _ = temp28;
+                object temp29 = new object[] { temp10, temp28, tried14 };
+                _ = temp29;
+                object temp30 = new Link(temp29, arg4);
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_string_6(
+                    tuple9[1],
+                    arg1,
+                    arg2,
+                    temp12,
+                    temp30,
+                    tried14
+                ));
+            }
+            throw Failure("try_clause", tried14);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_scan:scan_string/6
-    internal static object Run_scan_string_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_string_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_string_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_string_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_string_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_string_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = arg0;
-            if (temp2 is Link cons4 && Same(cons4.Head, 34L) && cons4.Tail is Link cons5 && Same(cons5.Head, 34L) && cons5.Tail is Link cons6 && Same(cons6.Head, 34L))
+        object temp2 = arg0;
+        if (temp2 is Link cons4 && Same(cons4.Head, 34L) && cons4.Tail is Link cons5 && Same(cons5.Head, 34L) && cons5.Tail is Link cons6 && Same(cons6.Head, 34L))
+        {
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_7(
+                cons6.Tail,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                3L
+            ));
+        }
+        if (temp2 is Link cons7 && Same(cons7.Head, 34L) && cons7.Tail is Link cons8 && Same(cons8.Head, 34L) && ReferenceEquals(cons8.Tail, Empty))
+        {
+            object temp10 = new Closure(
+                6,
+                args9 => Pass_erl_scan.Run_scan_string_6(
+                    args9[0],
+                    args9[1],
+                    args9[2],
+                    args9[3],
+                    args9[4],
+                    args9[5]
+                ),
+                "erl_scan",
+                "scan_string"
+            );
+            object temp11 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp10 };
+
+            return new object[] { "more", temp11 };
+        }
+        if (temp2 is Link cons12 && Same(cons12.Head, 34L) && ReferenceEquals(cons12.Tail, Empty))
+        {
+            object temp14 = new Closure(
+                6,
+                args13 => Pass_erl_scan.Run_scan_string_6(
+                    args13[0],
+                    args13[1],
+                    args13[2],
+                    args13[3],
+                    args13[4],
+                    args13[5]
+                ),
+                "erl_scan",
+                "scan_string"
+            );
+            object temp15 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp14 };
+
+            return new object[] { "more", temp15 };
+        }
+        if (temp2 is Link cons16)
+        {
+            object temp17 = Pass_erl_scan.Run_string_right_delimiter_1(cons16.Head);
+            if (temp17 is "undefined")
             {
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_7(cons6.Tail, arg1, arg2, arg3, arg4, arg5, 3L));
+                object temp19 = new object[] { "illegal", "string" };
+
+                return Pass_erl_scan.Run_scan_error_6(
+                    temp19,
+                    arg2,
+                    arg3,
+                    arg2,
+                    arg3,
+                    arg0
+                );
             }
-            if (temp2 is Link cons7 && Same(cons7.Head, 34L) && cons7.Tail is Link cons8 && Same(cons8.Head, 34L) && ReferenceEquals(cons8.Tail, Empty))
+            if (Guard(() =>
             {
-                object temp10 = new Closure(6, args9 => Pass_erl_scan.Run_scan_string_6(args9[0], args9[1], args9[2], args9[3], args9[4], args9[5]), "erl_scan", "scan_string");
-                object temp11 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp10 };
-                return new object[] { "more", temp11 };
-            }
-            if (temp2 is Link cons12 && Same(cons12.Head, 34L) && ReferenceEquals(cons12.Tail, Empty))
+                return Builtin("erlang", "is_integer", new object[] { temp17 });
+            }))
             {
-                object temp14 = new Closure(6, args13 => Pass_erl_scan.Run_scan_string_6(args13[0], args13[1], args13[2], args13[3], args13[4], args13[5]), "erl_scan", "scan_string");
-                object temp15 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp14 };
-                return new object[] { "more", temp15 };
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_qstring_8(
+                    cons16.Tail,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    cons16.Head,
+                    temp17
+                ));
             }
-            if (temp2 is Link cons16)
-            {
-                object temp17 = Pass_erl_scan.Run_string_right_delimiter_1(cons16.Head);
-                if (temp17 is "undefined")
-                {
-                    object temp19 = new object[] { "illegal", "string" };
-                    return Pass_erl_scan.Run_scan_error_6(temp19, arg2, arg3, arg2, arg3, arg0);
-                }
-                if (Guard(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { temp17 });
-                }))
-                {
-                    return Transfer(() => Pass_erl_scan.Step_Run_scan_qstring_8(cons16.Tail, arg1, arg2, arg3, arg4, arg5, cons16.Head, temp17));
-                }
-                throw Failure("case_clause", temp17);
-            }
-            if (ReferenceEquals(temp2, Empty))
-            {
-                object temp21 = new Closure(6, args20 => Pass_erl_scan.Run_scan_string_6(args20[0], args20[1], args20[2], args20[3], args20[4], args20[5]), "erl_scan", "scan_string");
-                object temp22 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp21 };
-                return new object[] { "more", temp22 };
-            }
-            if (temp2 is "eof")
-            {
-                object temp23 = new object[] { "illegal", "string" };
-                return Pass_erl_scan.Run_scan_error_6(temp23, arg2, arg3, arg2, arg3, arg0);
-            }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp17);
+        }
+        if (ReferenceEquals(temp2, Empty))
+        {
+            object temp21 = new Closure(
+                6,
+                args20 => Pass_erl_scan.Run_scan_string_6(
+                    args20[0],
+                    args20[1],
+                    args20[2],
+                    args20[3],
+                    args20[4],
+                    args20[5]
+                ),
+                "erl_scan",
+                "scan_string"
+            );
+            object temp22 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp21 };
+
+            return new object[] { "more", temp22 };
+        }
+        if (temp2 is "eof")
+        {
+            object temp23 = new object[] { "illegal", "string" };
+
+            return Pass_erl_scan.Run_scan_error_6(
+                temp23,
+                arg2,
+                arg3,
+                arg2,
+                arg3,
+                arg0
+            );
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // erl_scan:string_right_delimiter/1
     internal static object Run_string_right_delimiter_1(object arg0)
     {
-            object temp2 = arg0;
-            if (Same(temp2, 40L))
-            {
-                return 41L;
-            }
-            if (Same(temp2, 91L))
-            {
-                return 93L;
-            }
-            if (Same(temp2, 123L))
-            {
-                return 125L;
-            }
-            if (Same(temp2, 60L))
-            {
-                return 62L;
-            }
-            if ((Guard(() =>
-            {
-                return Binary("=:=", arg0, 47L);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg0, 124L);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg0, 35L);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg0, 96L);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg0, 39L);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg0, 34L);
-            })))
-            {
-                return arg0;
-            }
-                return "undefined";
+        object temp2 = arg0;
+        if (Same(temp2, 40L))
+        {
+            return 41L;
+        }
+        if (Same(temp2, 91L))
+        {
+            return 93L;
+        }
+        if (Same(temp2, 123L))
+        {
+            return 125L;
+        }
+        if (Same(temp2, 60L))
+        {
+            return 62L;
+        }
+        if ((Guard(() =>
+        {
+            return Binary("=:=", arg0, 47L);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg0, 124L);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg0, 35L);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg0, 96L);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg0, 39L);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg0, 34L);
+        })))
+        {
+            return arg0;
+        }
+
+        return "undefined";
     }
 
     // erl_scan:scan_tqstring/7
-    internal static object Run_scan_tqstring_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_scan_tqstring_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_scan_tqstring_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_scan_tqstring_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_scan_tqstring_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_scan_tqstring_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = new object[] { arg5, arg6 };
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_6(arg0, arg1, arg2, arg3, arg4, temp2));
+        object temp2 = new object[] { arg5, arg6 };
+
+        return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            temp2
+        ));
     }
 
     // erl_scan:scan_tqstring/6
-    internal static object Run_scan_tqstring_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_tqstring_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_tqstring_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_tqstring_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_tqstring_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_tqstring_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg5 is object[] { Length: 2 } tuple2)
         {
             object temp3 = Pass_erl_scan.Run_scan_count_3(arg0, 34L, tuple2[1]);
             if (temp3 is object[] { Length: 2 } tuple5 && ReferenceEquals(tuple5[0], Empty))
             {
-                object temp6 = ListOn(Empty, new object[] {  });
+                object temp6 = ListOn(Empty, new object[] { });
                 object temp7 = new object[] { tuple2[0], tuple5[1] };
-                object temp9 = new Closure(6, args8 => Pass_erl_scan.Run_scan_tqstring_6(args8[0], args8[1], args8[2], args8[3], args8[4], args8[5]), "erl_scan", "scan_tqstring");
+                object temp9 = new Closure(
+                    6,
+                    args8 => Pass_erl_scan.Run_scan_tqstring_6(
+                        args8[0],
+                        args8[1],
+                        args8[2],
+                        args8[3],
+                        args8[4],
+                        args8[5]
+                    ),
+                    "erl_scan",
+                    "scan_tqstring"
+                );
                 object temp10 = new object[] { temp6, arg1, arg3, arg4, arg2, temp7, temp9 };
+
                 return new object[] { "more", temp10 };
             }
             if (temp3 is object[] { Length: 2 } tuple11)
@@ -2513,12 +4713,20 @@ internal static partial class Pass_erl_scan
                 object temp13 = result12;
                 _ = temp13;
                 object temp14 = Pass_erl_scan.Run_lists_duplicate_3(tuple11[1], 34L, Empty);
-                object temp15 = ListOn(Empty, new object[] {  });
+                object temp15 = ListOn(Empty, new object[] { });
                 object temp16 = new object[] { "tqs", arg2, arg3, tuple2[0], tuple11[1], temp13, "undefined", temp14, temp15, Empty };
                 _ = temp16;
                 object temp17 = Pass_erl_scan.Run_int_column_1(arg3);
                 object temp18 = Binary("\u002B", temp17, tuple2[1]);
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_lines_6(tuple11[0], arg1, arg2, temp18, arg4, temp16));
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_lines_6(
+                    tuple11[0],
+                    arg1,
+                    arg2,
+                    temp18,
+                    arg4,
+                    temp16
+                ));
             }
             throw Failure("case_clause", temp3);
         }
@@ -2533,70 +4741,139 @@ internal static partial class Pass_erl_scan
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && Same(arg1, cons2.Head))
-        {
-            object temp3 = Binary("\u002B", arg2, 1L);
-            next0 = cons2.Tail;
-            next1 = cons2.Head;
-            next2 = temp3;
-            continue;
-        }
+            if (arg0 is Link cons2 && Same(arg1, cons2.Head))
+            {
+                object temp3 = Binary("\u002B", arg2, 1L);
+                next0 = cons2.Tail;
+                next1 = cons2.Head;
+                next2 = temp3;
+                continue;
+            }
+
             return new object[] { arg0, arg2 };
         }
     }
 
     // erl_scan:scan_tqstring_lines/6
-    internal static object Run_scan_tqstring_lines_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_tqstring_lines_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_tqstring_lines_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_tqstring_lines_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_tqstring_lines_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_tqstring_lines_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = arg5;
-            if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_scan.Run_int_column_1(arg3);
-            object temp5 = Pass_erl_scan.Run_scan_tqstring_lines_8(arg0, arg5, arg2, temp4, tuple3[7], tuple3[6], tuple3[8], tuple3[9]);
-            if (temp5 is object[] { Length: 7 } tuple7 && tuple7[0] is "ok")
-            {
-                object temp8 = arg5;
-                var record9 = (object[])Record(temp8, "tqs", 10).Clone();
-                record9[7] = tuple7[4];
-                record9[8] = tuple7[5];
-                record9[9] = tuple7[6];
-                object temp10 = record9;
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_finish_6(tuple7[1], arg1, tuple7[2], tuple7[3], arg4, temp10));
-            }
-            if (temp5 is object[] { Length: 8 } tuple11 && tuple11[0] is "more")
-            {
-                object temp12 = arg5;
-                var record13 = (object[])Record(temp12, "tqs", 10).Clone();
-                record13[6] = tuple11[5];
-                record13[7] = tuple11[4];
-                record13[8] = tuple11[6];
-                record13[9] = tuple11[7];
-                object temp14 = record13;
-                object temp16 = new Closure(6, args15 => Pass_erl_scan.Run_scan_tqstring_lines_6(args15[0], args15[1], args15[2], args15[3], args15[4], args15[5]), "erl_scan", "scan_tqstring_lines");
-                object temp17 = new object[] { tuple11[1], arg1, tuple11[3], arg4, tuple11[2], temp14, temp16 };
-                return new object[] { "more", temp17 };
-            }
-            if (temp5 is object[] { Length: 7 } tuple18 && tuple18[0] is "error")
-            {
-                object temp19 = Record(arg5, "tqs", 10)[2];
-                _ = temp19;
-                object temp20 = Pass_erl_scan.Run_new_column_2(temp19, tuple18[3]);
-                object temp21 = Pass_erl_scan.Run_new_column_2(temp19, tuple18[5]);
-                return Pass_erl_scan.Run_scan_error_6(tuple18[6], tuple18[2], temp20, tuple18[4], temp21, tuple18[1]);
-            }
-            throw Failure("case_clause", temp5);
+        object temp2 = arg5;
+        if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_scan.Run_int_column_1(arg3);
+        object temp5 = Pass_erl_scan.Run_scan_tqstring_lines_8(
+            arg0,
+            arg5,
+            arg2,
+            temp4,
+            tuple3[7],
+            tuple3[6],
+            tuple3[8],
+            tuple3[9]
+        );
+        if (temp5 is object[] { Length: 7 } tuple7 && tuple7[0] is "ok")
+        {
+            object temp8 = arg5;
+            var record9 = (object[])Record(temp8, "tqs", 10).Clone();
+            record9[7] = tuple7[4];
+            record9[8] = tuple7[5];
+            record9[9] = tuple7[6];
+            object temp10 = record9;
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_tqstring_finish_6(
+                tuple7[1],
+                arg1,
+                tuple7[2],
+                tuple7[3],
+                arg4,
+                temp10
+            ));
+        }
+        if (temp5 is object[] { Length: 8 } tuple11 && tuple11[0] is "more")
+        {
+            object temp12 = arg5;
+            var record13 = (object[])Record(temp12, "tqs", 10).Clone();
+            record13[6] = tuple11[5];
+            record13[7] = tuple11[4];
+            record13[8] = tuple11[6];
+            record13[9] = tuple11[7];
+            object temp14 = record13;
+            object temp16 = new Closure(
+                6,
+                args15 => Pass_erl_scan.Run_scan_tqstring_lines_6(
+                    args15[0],
+                    args15[1],
+                    args15[2],
+                    args15[3],
+                    args15[4],
+                    args15[5]
+                ),
+                "erl_scan",
+                "scan_tqstring_lines"
+            );
+            object temp17 = new object[] { tuple11[1], arg1, tuple11[3], arg4, tuple11[2], temp14, temp16 };
+
+            return new object[] { "more", temp17 };
+        }
+        if (temp5 is object[] { Length: 7 } tuple18 && tuple18[0] is "error")
+        {
+            object temp19 = Record(arg5, "tqs", 10)[2];
+            _ = temp19;
+            object temp20 = Pass_erl_scan.Run_new_column_2(temp19, tuple18[3]);
+            object temp21 = Pass_erl_scan.Run_new_column_2(temp19, tuple18[5]);
+
+            return Pass_erl_scan.Run_scan_error_6(
+                tuple18[6],
+                tuple18[2],
+                temp20,
+                tuple18[4],
+                temp21,
+                tuple18[1]
+            );
+        }
+        throw Failure("case_clause", temp5);
     }
 
     // erl_scan:scan_tqstring_lines/8
-    internal static object Run_scan_tqstring_lines_8(object next0, object next1, object next2, object next3, object next4, object next5, object next6, object next7)
+    internal static object Run_scan_tqstring_lines_8(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5,
+        object next6,
+        object next7
+    )
     {
         while (true)
         {
@@ -2616,7 +4893,7 @@ internal static partial class Pass_erl_scan
                 object temp7 = Record(arg1, "tqs", 10)[4];
                 object temp8 = new Link(cons4.Head, arg7);
                 object temp9 = new Link(temp8, arg6);
-                object temp10 = ListOn(Empty, new object[] {  });
+                object temp10 = ListOn(Empty, new object[] { });
                 next0 = cons4.Tail;
                 next1 = arg1;
                 next2 = temp5;
@@ -2632,6 +4909,7 @@ internal static partial class Pass_erl_scan
                 if (Guard(() =>
                 {
                     object temp13 = Binary("=:=", cons11.Head, 34L);
+
                     return (Truth(temp13) ? Evaluate(() =>
                     {
                         return Builtin("erlang", "is_integer", new object[] { arg5 });
@@ -2653,6 +4931,7 @@ internal static partial class Pass_erl_scan
                         object temp19 = Builtin("lists", "nthtail", new object[] { temp18, temp15 });
                         _ = temp19;
                         object temp20 = Binary("\u002B", arg3, 1L);
+
                         return new object[] { "ok", cons11.Tail, arg2, temp20, temp14, arg6, temp19 };
                     }
                     if (Guard(() =>
@@ -2683,15 +4962,18 @@ internal static partial class Pass_erl_scan
                         {
                             return Binary("=\u003C", cons11.Head, 32L);
                         }) : "false");
+
                         return (Truth(temp24) ? "true" : Evaluate(() =>
                         {
                             object temp25 = Binary("\u003E=", cons11.Head, 128L);
+
                             return (Truth(temp25) ? Evaluate(() =>
                             {
                                 return Binary("=\u003C", cons11.Head, 160L);
                             }) : "false");
                         }));
                     }) : "false");
+
                     return (Truth(temp26) ? Evaluate(() =>
                     {
                         return Builtin("erlang", "is_integer", new object[] { arg5 });
@@ -2707,6 +4989,7 @@ internal static partial class Pass_erl_scan
                     if (Guard(() =>
                     {
                         object temp31 = Record(arg1, "tqs", 10)[4];
+
                         return Binary("=:=", arg5, temp31);
                     }))
                     {
@@ -2740,6 +5023,7 @@ internal static partial class Pass_erl_scan
                 if (Guard(() =>
                 {
                     object temp32 = Binary("=:=", cons11.Head, 92L);
+
                     return (Truth(temp32) ? Evaluate(() =>
                     {
                         return Unary("not", Record(arg1, "tqs", 10)[5]);
@@ -2754,13 +5038,20 @@ internal static partial class Pass_erl_scan
                     if (temp33 is object[] { Length: 4 } tuple35 && tuple35[0] is "error")
                     {
                         object temp36 = Binary("\u002B", tuple35[3], 1L);
+
                         return new object[] { "error", tuple35[1], arg2, tuple35[3], arg2, temp36, tuple35[2] };
                     }
                     if (temp33 is object[] { Length: 2 } tuple37 && tuple37[0] is "eof")
                     {
                         object temp38 = new Link(arg7, arg6);
                         object temp39 = Binary("\u002B", tuple37[1], 1L);
-                        return Pass_erl_scan.Run_scan_tqstring_eof_4(temp38, arg1, arg2, temp39);
+
+                        return Pass_erl_scan.Run_scan_tqstring_eof_4(
+                            temp38,
+                            arg1,
+                            arg2,
+                            temp39
+                        );
                     }
                     if (temp33 is object[] { Length: 5 } tuple40 && tuple40[0] is "nl")
                     {
@@ -2771,7 +5062,7 @@ internal static partial class Pass_erl_scan
                         object temp44 = Record(arg1, "tqs", 10)[4];
                         object temp45 = new Link(tuple40[1], arg7);
                         object temp46 = new Link(temp45, arg6);
-                        object temp47 = ListOn(Empty, new object[] {  });
+                        object temp47 = ListOn(Empty, new object[] { });
                         next0 = tuple40[3];
                         next1 = arg1;
                         next2 = temp43;
@@ -2804,6 +5095,7 @@ internal static partial class Pass_erl_scan
                 if (Guard(() =>
                 {
                     object temp53 = Builtin("erlang", "is_integer", new object[] { cons11.Head });
+
                     return (Truth(temp53) ? Evaluate(() =>
                     {
                         object temp54 = Binary("\u003E=", cons11.Head, 0L);
@@ -2811,6 +5103,7 @@ internal static partial class Pass_erl_scan
                         {
                             return Binary("\u003C", cons11.Head, 55296L);
                         }) : "false");
+
                         return (Truth(temp55) ? "true" : Evaluate(() =>
                         {
                             object temp56 = Binary("\u003E", cons11.Head, 57343L);
@@ -2818,9 +5111,11 @@ internal static partial class Pass_erl_scan
                             {
                                 return Binary("\u003C", cons11.Head, 65534L);
                             }) : "false");
+
                             return (Truth(temp57) ? "true" : Evaluate(() =>
                             {
                                 object temp58 = Binary("\u003E", cons11.Head, 65535L);
+
                                 return (Truth(temp58) ? Evaluate(() =>
                                 {
                                     return Binary("=\u003C", cons11.Head, 1114111L);
@@ -2846,9 +5141,11 @@ internal static partial class Pass_erl_scan
                 if (Guard(() =>
                 {
                     object temp62 = Builtin("erlang", "is_integer", new object[] { cons11.Head });
+
                     return (Truth(temp62) ? Evaluate(() =>
                     {
                         object temp63 = Binary("=\u003C", 0L, cons11.Head);
+
                         return (Truth(temp63) ? Evaluate(() =>
                         {
                             return Binary("\u003C", cons11.Head, 1114112L);
@@ -2858,6 +5155,7 @@ internal static partial class Pass_erl_scan
                 {
                     object temp64 = Binary("\u002B", arg3, 1L);
                     object temp65 = new object[] { "illegal", "character" };
+
                     return new object[] { "error", cons11.Tail, arg2, arg3, arg2, temp64, temp65 };
                 }
                 throw Failure("if_clause");
@@ -2869,133 +5167,196 @@ internal static partial class Pass_erl_scan
             if (temp2 is "eof")
             {
                 object temp66 = new Link(arg7, arg6);
-                return Pass_erl_scan.Run_scan_tqstring_eof_4(temp66, arg1, arg2, arg3);
+
+                return Pass_erl_scan.Run_scan_tqstring_eof_4(
+                    temp66,
+                    arg1,
+                    arg2,
+                    arg3
+                );
             }
             throw Failure("case_clause", temp2);
         }
     }
 
     // erl_scan:scan_tqstring_eof/4
-    internal static object Run_scan_tqstring_eof_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_scan_tqstring_eof_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = arg1;
-            if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_scan.Run_incr_column_2(tuple3[2], tuple3[4]);
-            object result5;
-            if (Guard(() =>
-            {
-                object temp6 = new object[] {  };
-                return Binary("=:=", tuple3[3], temp6);
-            }))
-            {
-                result5 = new object[] { "string", tuple3[4] };
-            }
-            else if (Guard(() =>
-            {
-                return Builtin("erlang", "is_atom", new object[] { tuple3[3] });
-            }))
-            {
-                result5 = new object[] { "sigil", tuple3[3], tuple3[4] };
-            }
-            else
-            {
-                throw Failure("if_clause");
-            }
-            object temp7 = result5;
-            object temp8 = Pass_erl_scan.Run_string_head_1(arg0);
-            object temp9 = new object[] { "unterminated", temp7, temp8 };
-            return new object[] { "error", "eof", tuple3[1], temp4, arg2, arg3, temp9 };
+        object temp2 = arg1;
+        if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_scan.Run_incr_column_2(tuple3[2], tuple3[4]);
+        object result5;
+        if (Guard(() =>
+        {
+            object temp6 = new object[] { };
+
+            return Binary("=:=", tuple3[3], temp6);
+        }))
+        {
+            result5 = new object[] { "string", tuple3[4] };
+        }
+        else if (Guard(() =>
+        {
+            return Builtin("erlang", "is_atom", new object[] { tuple3[3] });
+        }))
+        {
+            result5 = new object[] { "sigil", tuple3[3], tuple3[4] };
+        }
+        else
+        {
+            throw Failure("if_clause");
+        }
+        object temp7 = result5;
+        object temp8 = Pass_erl_scan.Run_string_head_1(arg0);
+        object temp9 = new object[] { "unterminated", temp7, temp8 };
+
+        return new object[] { "error", "eof", tuple3[1], temp4, arg2, arg3, temp9 };
     }
 
     // erl_scan:scan_tqstring_finish/6
-    internal static object Run_scan_tqstring_finish_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_tqstring_finish_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_tqstring_finish_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_tqstring_finish_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_tqstring_finish_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_tqstring_finish_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = arg5;
-            if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
+        object temp2 = arg5;
+        if (!(temp2 is object[] { Length: 10 } tuple3 && tuple3[0] is "tqs"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_scan.Run_strip_last_line_newline_r_1(tuple3[8]);
+        _ = temp4;
+        object temp5 = Builtin("lists", "reverse", new object[] { tuple3[9] });
+        object temp6 = Binary("-", arg2, 1L);
+        object temp7 = Pass_erl_scan.Run_tqstring_finish_3(temp5, temp4, temp6);
+        if (Guard(() =>
+        {
+            return Builtin("erlang", "is_list", new object[] { temp7 });
+        }))
+        {
+            object temp9 = arg5;
+            if (!(temp9 is object[] { Length: 10 } tuple10 && tuple10[0] is "tqs"))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", temp9);
             }
-            _ = temp2;
-            object temp4 = Pass_erl_scan.Run_strip_last_line_newline_r_1(tuple3[8]);
-            _ = temp4;
-            object temp5 = Builtin("lists", "reverse", new object[] { tuple3[9] });
-            object temp6 = Binary("-", arg2, 1L);
-            object temp7 = Pass_erl_scan.Run_tqstring_finish_3(temp5, temp4, temp6);
-            if (Guard(() =>
+            _ = temp9;
+            object temp11 = Record(arg1, "erl_scan", 8)[5];
+            object result12;
+            if (temp11 is "true")
             {
-                return Builtin("erlang", "is_list", new object[] { temp7 });
-            }))
-            {
-                object temp9 = arg5;
-                if (!(temp9 is object[] { Length: 10 } tuple10 && tuple10[0] is "tqs"))
+                object temp13 = Builtin("lists", "reverse", new object[] { tuple10[7] });
+                _ = temp13;
+                object temp14 = Record(arg1, "erl_scan", 8)[2];
+                object temp15 = Apply(temp14, new object[] { "string", temp13 });
+                object result16;
+                if (temp15 is "true")
                 {
-                    throw Failure("badmatch", temp9);
+                    result16 = temp13;
                 }
-                _ = temp9;
-                object temp11 = Record(arg1, "erl_scan", 8)[5];
-                object result12;
-                if (temp11 is "true")
+                else if (temp15 is "false")
                 {
-                    object temp13 = Builtin("lists", "reverse", new object[] { tuple10[7] });
-                    _ = temp13;
-                    object temp14 = Record(arg1, "erl_scan", 8)[2];
-                    object temp15 = Apply(temp14, new object[] { "string", temp13 });
-                    object result16;
-                    if (temp15 is "true")
-                    {
-                        result16 = temp13;
-                    }
-                    else if (temp15 is "false")
-                    {
-                        result16 = ListOn(Empty, new object[] {  });
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp15);
-                    }
-                    result12 = result16;
-                }
-                else if (temp11 is "false")
-                {
-                    result12 = ListOn(Empty, new object[] {  });
+                    result16 = ListOn(Empty, new object[] { });
                 }
                 else
                 {
-                    throw Failure("case_clause", temp11);
+                    throw Failure("case_clause", temp15);
                 }
-                object temp17 = result12;
-                _ = temp17;
-                object temp18 = Pass_erl_scan.Run_anno_4(tuple3[1], tuple3[2], arg1, temp17);
-                object temp19 = new object[] { "string", temp18, temp7 };
-                _ = temp19;
-                object temp20 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
-                object temp21 = new Link(temp19, arg4);
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_suffix_6(arg0, arg1, arg2, temp20, temp21, tuple10[3]));
+                result12 = result16;
             }
-            if (temp7 is object[] { Length: 3 } tuple22 && tuple22[0] is "indentation")
+            else if (temp11 is "false")
             {
-                object temp23 = Pass_erl_scan.Run_new_column_2(tuple3[2], tuple22[2]);
-                object temp24 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
-                return Pass_erl_scan.Run_scan_error_6(tuple22[0], tuple22[1], temp23, arg2, temp24, arg0);
+                result12 = ListOn(Empty, new object[] { });
             }
-            if (temp7 is object[] { Length: 2 } tuple25 && tuple25[0] is "white_space")
+            else
             {
-                object temp26 = Record(arg5, "tqs", 10)[4];
-                object temp27 = Binary("\u002B", temp26, tuple25[1]);
-                object temp28 = Pass_erl_scan.Run_incr_column_2(tuple3[2], temp27);
-                object temp29 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
-                return Pass_erl_scan.Run_scan_error_6(tuple25[0], tuple3[1], temp28, arg2, temp29, arg0);
+                throw Failure("case_clause", temp11);
             }
-            throw Failure("case_clause", temp7);
+            object temp17 = result12;
+            _ = temp17;
+            object temp18 = Pass_erl_scan.Run_anno_4(
+                tuple3[1],
+                tuple3[2],
+                arg1,
+                temp17
+            );
+            object temp19 = new object[] { "string", temp18, temp7 };
+            _ = temp19;
+            object temp20 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
+            object temp21 = new Link(temp19, arg4);
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_suffix_6(
+                arg0,
+                arg1,
+                arg2,
+                temp20,
+                temp21,
+                tuple10[3]
+            ));
+        }
+        if (temp7 is object[] { Length: 3 } tuple22 && tuple22[0] is "indentation")
+        {
+            object temp23 = Pass_erl_scan.Run_new_column_2(tuple3[2], tuple22[2]);
+            object temp24 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
+
+            return Pass_erl_scan.Run_scan_error_6(
+                tuple22[0],
+                tuple22[1],
+                temp23,
+                arg2,
+                temp24,
+                arg0
+            );
+        }
+        if (temp7 is object[] { Length: 2 } tuple25 && tuple25[0] is "white_space")
+        {
+            object temp26 = Record(arg5, "tqs", 10)[4];
+            object temp27 = Binary("\u002B", temp26, tuple25[1]);
+            object temp28 = Pass_erl_scan.Run_incr_column_2(tuple3[2], temp27);
+            object temp29 = Pass_erl_scan.Run_new_column_2(tuple3[2], arg3);
+
+            return Pass_erl_scan.Run_scan_error_6(
+                tuple25[0],
+                tuple3[1],
+                temp28,
+                arg2,
+                temp29,
+                arg0
+            );
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // erl_scan:strip_last_line_newline_r/1
@@ -3008,6 +5369,7 @@ internal static partial class Pass_erl_scan
         if (arg0 is Link cons3)
         {
             object temp4 = Pass_erl_scan.Run_strip_newline_r_1(cons3.Head);
+
             return new Link(temp4, cons3.Tail);
         }
         throw NoClause("erl_scan", "strip_last_line_newline_r", new object[] { arg0 });
@@ -3030,11 +5392,23 @@ internal static partial class Pass_erl_scan
     // erl_scan:tqstring_finish/3
     internal static object Run_tqstring_finish_3(object arg0, object arg1, object arg2)
     {
-            return Pass_erl_scan.Run_tqstring_finish_5(arg0, arg1, arg2, "undefined", Empty);
+        return Pass_erl_scan.Run_tqstring_finish_5(
+            arg0,
+            arg1,
+            arg2,
+            "undefined",
+            Empty
+        );
     }
 
     // erl_scan:tqstring_finish/5
-    internal static object Run_tqstring_finish_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_tqstring_finish_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -3043,88 +5417,90 @@ internal static partial class Pass_erl_scan
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg1 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
-        {
-            object temp3 = Pass_erl_scan.Run_strip_newline_r_1(cons2.Head);
-            _ = temp3;
-            object temp4 = Builtin("lists", "reverse", new object[] { temp3 });
-            _ = temp4;
-            object temp5 = Pass_erl_scan.Run_check_white_space_1(temp4);
-            if (temp5 is "ok")
+            if (arg1 is Link cons2 && ReferenceEquals(cons2.Tail, Empty))
             {
-                if (Guard(() =>
+                object temp3 = Pass_erl_scan.Run_strip_newline_r_1(cons2.Head);
+                _ = temp3;
+                object temp4 = Builtin("lists", "reverse", new object[] { temp3 });
+                _ = temp4;
+                object temp5 = Pass_erl_scan.Run_check_white_space_1(temp4);
+                if (temp5 is "ok")
                 {
-                    return Binary("=:=", arg3, "undefined");
-                }))
-                {
-                    return arg4;
+                    if (Guard(() =>
+                    {
+                        return Binary("=:=", arg3, "undefined");
+                    }))
+                    {
+                        return arg4;
+                    }
+                    if (Guard(() =>
+                    {
+                        return "true";
+                    }))
+                    {
+                        return arg3;
+                    }
+                    throw Failure("if_clause");
                 }
-                if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    return arg3;
-                }
-                throw Failure("if_clause");
-            }
+
                 return new object[] { "white_space", temp5 };
-        }
-        if (arg1 is Link cons8)
-        {
-            object temp9 = Builtin("lists", "reverse", new object[] { cons8.Head, arg4 });
-            object temp10 = Pass_erl_scan.Run_strip_indent_2(arg0, temp9);
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_list", new object[] { temp10 });
-            }))
-            {
-                object temp12 = Binary("-", arg2, 1L);
-                next0 = arg0;
-                next1 = cons8.Tail;
-                next2 = temp12;
-                next3 = arg3;
-                next4 = temp10;
-                continue;
             }
-            if (Guard(() =>
+            if (arg1 is Link cons8)
             {
-                return Builtin("erlang", "is_integer", new object[] { temp10 });
-            }))
-            {
-                object temp13 = new object[] { "indentation", arg2, temp10 };
-                _ = temp13;
-                object temp14 = Binary("-", arg2, 1L);
-                next0 = arg0;
-                next1 = cons8.Tail;
-                next2 = temp14;
-                next3 = temp13;
-                next4 = Empty;
-                continue;
+                object temp9 = Builtin("lists", "reverse", new object[] { cons8.Head, arg4 });
+                object temp10 = Pass_erl_scan.Run_strip_indent_2(arg0, temp9);
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_list", new object[] { temp10 });
+                }))
+                {
+                    object temp12 = Binary("-", arg2, 1L);
+                    next0 = arg0;
+                    next1 = cons8.Tail;
+                    next2 = temp12;
+                    next3 = arg3;
+                    next4 = temp10;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_integer", new object[] { temp10 });
+                }))
+                {
+                    object temp13 = new object[] { "indentation", arg2, temp10 };
+                    _ = temp13;
+                    object temp14 = Binary("-", arg2, 1L);
+                    next0 = arg0;
+                    next1 = cons8.Tail;
+                    next2 = temp14;
+                    next3 = temp13;
+                    next4 = Empty;
+                    continue;
+                }
+                throw Failure("case_clause", temp10);
             }
-            throw Failure("case_clause", temp10);
-        }
-        throw NoClause("erl_scan", "tqstring_finish", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            throw NoClause("erl_scan", "tqstring_finish", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // erl_scan:strip_indent/2
     internal static object Run_strip_indent_2(object arg0, object arg1)
     {
-            object temp2 = arg1;
-            if (temp2 is Link cons4 && Same(cons4.Head, 13L) && cons4.Tail is Link cons5 && Same(cons5.Head, 10L))
-            {
-                return arg1;
-            }
-            if (temp2 is Link cons6 && Same(cons6.Head, 10L))
-            {
-                return arg1;
-            }
-            if (Same(temp2, Empty))
-            {
-                return arg1;
-            }
-                return Pass_erl_scan.Run_strip_indent_3(arg0, arg1, 1L);
+        object temp2 = arg1;
+        if (temp2 is Link cons4 && Same(cons4.Head, 13L) && cons4.Tail is Link cons5 && Same(cons5.Head, 10L))
+        {
+            return arg1;
+        }
+        if (temp2 is Link cons6 && Same(cons6.Head, 10L))
+        {
+            return arg1;
+        }
+        if (Same(temp2, Empty))
+        {
+            return arg1;
+        }
+
+        return Pass_erl_scan.Run_strip_indent_3(arg0, arg1, 1L);
     }
 
     // erl_scan:strip_indent/3
@@ -3135,18 +5511,19 @@ internal static partial class Pass_erl_scan
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && arg1 is Link cons3 && Same(cons3.Head, cons2.Head))
-        {
-            object temp4 = Binary("\u002B", arg2, 1L);
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            next2 = temp4;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
+            if (arg0 is Link cons2 && arg1 is Link cons3 && Same(cons3.Head, cons2.Head))
+            {
+                object temp4 = Binary("\u002B", arg2, 1L);
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                next2 = temp4;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+
             return arg2;
         }
     }
@@ -3154,7 +5531,7 @@ internal static partial class Pass_erl_scan
     // erl_scan:check_white_space/1
     internal static object Run_check_white_space_1(object arg0)
     {
-            return Pass_erl_scan.Run_check_white_space_2(arg0, 0L);
+        return Pass_erl_scan.Run_check_white_space_2(arg0, 0L);
     }
 
     // erl_scan:check_white_space/2
@@ -3164,100 +5541,177 @@ internal static partial class Pass_erl_scan
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "ok";
-        }
-        if (arg0 is Link cons2)
-        {
-            if (Guard(() =>
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp4 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
-                return (Truth(temp4) ? Evaluate(() =>
+                return "ok";
+            }
+            if (arg0 is Link cons2)
+            {
+                if (Guard(() =>
                 {
-                    object temp5 = Binary("\u003E=", cons2.Head, 0L);
-                    object temp6 = (Truth(temp5) ? Evaluate(() =>
+                    object temp4 = Builtin("erlang", "is_integer", new object[] { cons2.Head });
+
+                    return (Truth(temp4) ? Evaluate(() =>
                     {
-                        return Binary("=\u003C", cons2.Head, 32L);
-                    }) : "false");
-                    return (Truth(temp6) ? "true" : Evaluate(() =>
-                    {
-                        object temp7 = Binary("\u003E=", cons2.Head, 128L);
-                        return (Truth(temp7) ? Evaluate(() =>
+                        object temp5 = Binary("\u003E=", cons2.Head, 0L);
+                        object temp6 = (Truth(temp5) ? Evaluate(() =>
                         {
-                            return Binary("=\u003C", cons2.Head, 160L);
+                            return Binary("=\u003C", cons2.Head, 32L);
                         }) : "false");
-                    }));
-                }) : "false");
-            }))
-            {
-                object temp8 = Binary("\u002B", arg1, 1L);
-                next0 = cons2.Tail;
-                next1 = temp8;
-                continue;
+
+                        return (Truth(temp6) ? "true" : Evaluate(() =>
+                        {
+                            object temp7 = Binary("\u003E=", cons2.Head, 128L);
+
+                            return (Truth(temp7) ? Evaluate(() =>
+                            {
+                                return Binary("=\u003C", cons2.Head, 160L);
+                            }) : "false");
+                        }));
+                    }) : "false");
+                }))
+                {
+                    object temp8 = Binary("\u002B", arg1, 1L);
+                    next0 = cons2.Tail;
+                    next1 = temp8;
+                    continue;
+                }
+                if (Guard(() =>
+                {
+                    return "true";
+                }))
+                {
+                    return arg1;
+                }
+                throw Failure("if_clause");
             }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return arg1;
-            }
-            throw Failure("if_clause");
-        }
-        throw NoClause("erl_scan", "check_white_space", new object[] { arg0, arg1 });
+            throw NoClause("erl_scan", "check_white_space", new object[] { arg0, arg1 });
         }
     }
 
     // erl_scan:scan_qstring/8
-    internal static object Run_scan_qstring_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_scan_qstring_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_scan_qstring_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_scan_qstring_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_scan_qstring_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_scan_qstring_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-            if ((Guard(() =>
-            {
-                object temp3 = new object[] {  };
-                return Binary("=:=", arg5, temp3);
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg5, "");
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg5, "b");
-            }) || Guard(() =>
-            {
-                return Binary("=:=", arg5, "s");
-            })))
-            {
-                object temp4 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
-                _ = temp4;
-                object temp5 = new object[] { "qstring", arg2, arg3, arg5, arg6, arg7, "undefined", Empty };
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_qstring_6(arg0, arg1, arg2, temp4, arg4, temp5));
-            }
-            if (Guard(() =>
-            {
-                return "true";
-            }))
-            {
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_vstring_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
-            }
-            throw Failure("if_clause");
+        if ((Guard(() =>
+        {
+            object temp3 = new object[] { };
+
+            return Binary("=:=", arg5, temp3);
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg5, "");
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg5, "b");
+        }) || Guard(() =>
+        {
+            return Binary("=:=", arg5, "s");
+        })))
+        {
+            object temp4 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
+            _ = temp4;
+            object temp5 = new object[] { "qstring", arg2, arg3, arg5, arg6, arg7, "undefined", Empty };
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_qstring_6(
+                arg0,
+                arg1,
+                arg2,
+                temp4,
+                arg4,
+                temp5
+            ));
+        }
+        if (Guard(() =>
+        {
+            return "true";
+        }))
+        {
+            return Transfer(() => Pass_erl_scan.Step_Run_scan_vstring_8(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6,
+                arg7
+            ));
+        }
+        throw Failure("if_clause");
     }
 
     // erl_scan:scan_qstring/6
-    internal static object Run_scan_qstring_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_qstring_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_qstring_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_qstring_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_qstring_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_qstring_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 8 } tuple2 && tuple2[0] is "erl_scan" && arg5 is object[] { Length: 8 } tuple3 && tuple3[0] is "qstring")
         {
-            object temp4 = Pass_erl_scan.Run_scan_string0_7(arg0, arg1, arg2, arg3, tuple3[5], tuple3[6], tuple3[7]);
+            object temp4 = Pass_erl_scan.Run_scan_string0_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                tuple3[5],
+                tuple3[6],
+                tuple3[7]
+            );
             if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "ok" && tuple6[1] is object[] { Length: 5 } tuple7)
             {
                 object temp8 = arg5;
@@ -3283,7 +5737,7 @@ internal static partial class Pass_erl_scan
                     }
                     else if (temp16 is "false")
                     {
-                        result17 = ListOn(Empty, new object[] {  });
+                        result17 = ListOn(Empty, new object[] { });
                     }
                     else
                     {
@@ -3293,7 +5747,7 @@ internal static partial class Pass_erl_scan
                 }
                 else if (temp10 is "false")
                 {
-                    result11 = ListOn(Empty, new object[] {  });
+                    result11 = ListOn(Empty, new object[] { });
                 }
                 else
                 {
@@ -3301,13 +5755,26 @@ internal static partial class Pass_erl_scan
                 }
                 object temp18 = result11;
                 _ = temp18;
-                object temp19 = Pass_erl_scan.Run_anno_4(tuple9[1], tuple9[2], arg1, temp18);
+                object temp19 = Pass_erl_scan.Run_anno_4(
+                    tuple9[1],
+                    tuple9[2],
+                    arg1,
+                    temp18
+                );
                 _ = temp19;
                 object temp20 = Builtin("lists", "reverse", new object[] { tuple7[4] });
                 object temp21 = new object[] { "string", temp19, temp20 };
                 _ = temp21;
                 object temp22 = new Link(temp21, arg4);
-                return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_suffix_6(tuple7[0], arg1, tuple7[1], tuple7[2], temp22, tuple9[3]));
+
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_sigil_suffix_6(
+                    tuple7[0],
+                    arg1,
+                    tuple7[1],
+                    tuple7[2],
+                    temp22,
+                    tuple9[3]
+                ));
             }
             if (temp4 is object[] { Length: 2 } tuple23 && tuple23[0] is "more" && tuple23[1] is object[] { Length: 5 } tuple24)
             {
@@ -3317,8 +5784,21 @@ internal static partial class Pass_erl_scan
                 record26[7] = tuple24[4];
                 object temp27 = record26;
                 _ = temp27;
-                object temp29 = new Closure(6, args28 => Pass_erl_scan.Run_scan_qstring_6(args28[0], args28[1], args28[2], args28[3], args28[4], args28[5]), "erl_scan", "scan_qstring");
+                object temp29 = new Closure(
+                    6,
+                    args28 => Pass_erl_scan.Run_scan_qstring_6(
+                        args28[0],
+                        args28[1],
+                        args28[2],
+                        args28[3],
+                        args28[4],
+                        args28[5]
+                    ),
+                    "erl_scan",
+                    "scan_qstring"
+                );
                 object temp30 = new object[] { tuple24[0], arg1, tuple24[2], arg4, tuple24[1], temp27, temp29 };
+
                 return new object[] { "more", temp30 };
             }
             if (temp4 is object[] { Length: 2 } tuple31 && tuple31[0] is "eof" && tuple31[1] is object[] { Length: 4 } tuple32)
@@ -3332,7 +5812,8 @@ internal static partial class Pass_erl_scan
                 object result35;
                 if (Guard(() =>
                 {
-                    object temp36 = new object[] {  };
+                    object temp36 = new object[] { };
+
                     return Binary("=:=", tuple34[3], temp36);
                 }))
                 {
@@ -3354,7 +5835,15 @@ internal static partial class Pass_erl_scan
                 object temp39 = Pass_erl_scan.Run_string_head_1(temp38);
                 object temp40 = new object[] { "unterminated", temp37, temp39 };
                 object temp41 = Pass_erl_scan.Run_incr_column_2(tuple34[2], 1L);
-                return Pass_erl_scan.Run_scan_error_6(temp40, tuple34[1], temp41, tuple32[1], tuple32[2], tuple32[0]);
+
+                return Pass_erl_scan.Run_scan_error_6(
+                    temp40,
+                    tuple34[1],
+                    temp41,
+                    tuple32[1],
+                    tuple32[2],
+                    tuple32[0]
+                );
             }
             if (temp4 is object[] { Length: 2 } tuple42 && tuple42[0] is object[] { Length: 3 } tuple43 && tuple43[0] is "error")
             {
@@ -3366,12 +5855,33 @@ internal static partial class Pass_erl_scan
     }
 
     // erl_scan:scan_sigil_suffix/6
-    internal static object Run_scan_sigil_suffix_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_sigil_suffix_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_sigil_suffix_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_sigil_suffix_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_sigil_suffix_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Step_Run_scan_sigil_suffix_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -3381,146 +5891,277 @@ internal static partial class Pass_erl_scan
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (arg5 is object[] { Length: 0 } tuple2)
-        {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_string_concat_6(arg0, arg1, arg2, arg3, arg4, Empty));
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_atom", new object[] { arg5 });
-        }))
-        {
-            next0 = arg0;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = arg3;
-            next4 = arg4;
-            next5 = Empty;
-            continue;
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg5 });
-        }))
-        {
-            object temp3 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
-            if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "more")
+            if (arg5 is object[] { Length: 0 } tuple2)
             {
-                object temp6 = ListOn(Empty, new object[] {  });
-                object temp8 = new Closure(6, args7 => Pass_erl_scan.Run_scan_sigil_suffix_6(args7[0], args7[1], args7[2], args7[3], args7[4], args7[5]), "erl_scan", "scan_sigil_suffix");
-                object temp9 = new object[] { temp6, arg1, arg3, arg4, arg2, tuple5[1], temp8 };
-                return new object[] { "more", temp9 };
+                return Transfer(() => Pass_erl_scan.Step_Run_scan_string_concat_6(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    Empty
+                ));
             }
-            if (temp3 is object[] { Length: 2 } tuple10)
+            if (Guard(() =>
             {
-                object temp11 = "sigil_suffix";
-                _ = temp11;
-                object temp12 = Builtin("erlang", "length", new object[] { tuple10[0] });
-                object temp13 = Pass_erl_scan.Run_incr_column_2(arg3, temp12);
-                _ = temp13;
-                object temp14 = Builtin("lists", "reverse", new object[] { tuple10[0] });
-                _ = temp14;
-                object tried15;
-                try
-                {
-                    tried15 = Builtin("erlang", "list_to_atom", new object[] { temp14 });
-                }
-                catch (Fault exc16)
-                {
-                    object temp17 = exc16.Triple;
-                    if (temp17 is object[] { Length: 3 } tuple19)
-                    {
-                        object temp20 = new object[] { "illegal", temp11 };
-                        return Pass_erl_scan.Run_scan_error_6(temp20, arg2, arg3, arg2, temp13, tuple10[1]);
-                    }
-                    throw;
-                }
-                if (Guard(() =>
-                {
-                    return Builtin("erlang", "is_atom", new object[] { tried15 });
-                }))
-                {
-                    object temp22 = Record(arg1, "erl_scan", 8)[5];
-                    object temp25 = (Truth(temp22) ? Evaluate(() =>
-                    {
-                        object temp23 = Record(arg1, "erl_scan", 8)[2];
-                        object temp24 = temp14;
-                        return Apply(temp23, new object[] { temp11, temp24 });
-                    }) : "false");
-                    object result26;
-                    if (temp25 is "true")
-                    {
-                        result26 = temp14;
-                    }
-                    else if (temp25 is "false")
-                    {
-                        result26 = ListOn(Empty, new object[] {  });
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp25);
-                    }
-                    object temp27 = result26;
-                    object temp28 = Pass_erl_scan.Run_anno_4(arg2, arg3, arg1, temp27);
-                    _ = temp28;
-                    object temp29 = new object[] { temp11, temp28, temp14 };
-                    _ = temp29;
-                    object temp30 = new Link(temp29, arg4);
-                    return Transfer(() => Pass_erl_scan.Step_Run_scan_string_concat_6(tuple10[1], arg1, arg2, temp13, temp30, temp14));
-                }
-                throw Failure("try_clause", tried15);
+                return Builtin("erlang", "is_atom", new object[] { arg5 });
+            }))
+            {
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = Empty;
+                continue;
             }
-            throw Failure("case_clause", temp3);
-        }
-        throw NoClause("erl_scan", "scan_sigil_suffix", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { arg5 });
+            }))
+            {
+                object temp3 = Pass_erl_scan.Run_scan_name_2(arg0, arg5);
+                if (temp3 is object[] { Length: 2 } tuple5 && tuple5[0] is "more")
+                {
+                    object temp6 = ListOn(Empty, new object[] { });
+                    object temp8 = new Closure(
+                        6,
+                        args7 => Pass_erl_scan.Run_scan_sigil_suffix_6(
+                            args7[0],
+                            args7[1],
+                            args7[2],
+                            args7[3],
+                            args7[4],
+                            args7[5]
+                        ),
+                        "erl_scan",
+                        "scan_sigil_suffix"
+                    );
+                    object temp9 = new object[] { temp6, arg1, arg3, arg4, arg2, tuple5[1], temp8 };
+
+                    return new object[] { "more", temp9 };
+                }
+                if (temp3 is object[] { Length: 2 } tuple10)
+                {
+                    object temp11 = "sigil_suffix";
+                    _ = temp11;
+                    object temp12 = Builtin("erlang", "length", new object[] { tuple10[0] });
+                    object temp13 = Pass_erl_scan.Run_incr_column_2(arg3, temp12);
+                    _ = temp13;
+                    object temp14 = Builtin("lists", "reverse", new object[] { tuple10[0] });
+                    _ = temp14;
+                    object tried15;
+                    try
+                    {
+                        tried15 = Builtin("erlang", "list_to_atom", new object[] { temp14 });
+                    }
+                    catch (Fault exc16)
+                    {
+                        object temp17 = exc16.Triple;
+                        if (temp17 is object[] { Length: 3 } tuple19)
+                        {
+                            object temp20 = new object[] { "illegal", temp11 };
+
+                            return Pass_erl_scan.Run_scan_error_6(
+                                temp20,
+                                arg2,
+                                arg3,
+                                arg2,
+                                temp13,
+                                tuple10[1]
+                            );
+                        }
+                        throw;
+                    }
+                    if (Guard(() =>
+                    {
+                        return Builtin("erlang", "is_atom", new object[] { tried15 });
+                    }))
+                    {
+                        object temp22 = Record(arg1, "erl_scan", 8)[5];
+                        object temp25 = (Truth(temp22) ? Evaluate(() =>
+                        {
+                            object temp23 = Record(arg1, "erl_scan", 8)[2];
+                            object temp24 = temp14;
+
+                            return Apply(temp23, new object[] { temp11, temp24 });
+                        }) : "false");
+                        object result26;
+                        if (temp25 is "true")
+                        {
+                            result26 = temp14;
+                        }
+                        else if (temp25 is "false")
+                        {
+                            result26 = ListOn(Empty, new object[] { });
+                        }
+                        else
+                        {
+                            throw Failure("case_clause", temp25);
+                        }
+                        object temp27 = result26;
+                        object temp28 = Pass_erl_scan.Run_anno_4(
+                            arg2,
+                            arg3,
+                            arg1,
+                            temp27
+                        );
+                        _ = temp28;
+                        object temp29 = new object[] { temp11, temp28, temp14 };
+                        _ = temp29;
+                        object temp30 = new Link(temp29, arg4);
+
+                        return Transfer(() => Pass_erl_scan.Step_Run_scan_string_concat_6(
+                            tuple10[1],
+                            arg1,
+                            arg2,
+                            temp13,
+                            temp30,
+                            temp14
+                        ));
+                    }
+                    throw Failure("try_clause", tried15);
+                }
+                throw Failure("case_clause", temp3);
+            }
+            throw NoClause("erl_scan", "scan_sigil_suffix", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
         }
     }
 
     // erl_scan:scan_string_concat/6
-    internal static object Run_scan_string_concat_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_scan_string_concat_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_scan_string_concat_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_scan_string_concat_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_scan_string_concat_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_scan_string_concat_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (Same(arg5, Empty))
         {
             object temp2 = arg0;
             if (temp2 is Link cons4 && Same(cons4.Head, 34L))
             {
-                return Pass_erl_scan.Run_scan_error_6("string_concat", arg2, arg3, arg2, arg3, arg0);
+                return Pass_erl_scan.Run_scan_error_6(
+                    "string_concat",
+                    arg2,
+                    arg3,
+                    arg2,
+                    arg3,
+                    arg0
+                );
             }
             if (ReferenceEquals(temp2, Empty))
             {
-                object temp6 = new Closure(6, args5 => Pass_erl_scan.Run_scan_string_concat_6(args5[0], args5[1], args5[2], args5[3], args5[4], args5[5]), "erl_scan", "scan_string_concat");
+                object temp6 = new Closure(
+                    6,
+                    args5 => Pass_erl_scan.Run_scan_string_concat_6(
+                        args5[0],
+                        args5[1],
+                        args5[2],
+                        args5[3],
+                        args5[4],
+                        args5[5]
+                    ),
+                    "erl_scan",
+                    "scan_string_concat"
+                );
                 object temp7 = new object[] { arg0, arg1, arg3, arg4, arg2, arg5, temp6 };
+
                 return new object[] { "more", temp7 };
             }
-                return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, arg4));
+
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
         if (Guard(() =>
         {
             return Builtin("erlang", "is_list", new object[] { arg5 });
         }))
         {
-            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(arg0, arg1, arg2, arg3, arg4));
+            return Transfer(() => Pass_erl_scan.Step_Run_scan1_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
         }
         throw NoClause("erl_scan", "scan_string_concat", new object[] { arg0, arg1, arg2, arg3, arg4, arg5 });
     }
 
     // erl_scan:scan_vstring/8
-    internal static object Run_scan_vstring_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Run_scan_vstring_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-        return CompleteTransfers(Step_Run_scan_vstring_8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+        return CompleteTransfers(Step_Run_scan_vstring_8(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7
+        ));
     }
 
-    internal static object Step_Run_scan_vstring_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
+    internal static object Step_Run_scan_vstring_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
     {
-            object temp2 = new object[] { "vstring", arg2, arg3, arg5, arg6, arg7, Empty };
-            _ = temp2;
-            object temp3 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
-            return Transfer(() => Pass_erl_scan.Step_Run_scan_vstring_6(arg0, arg1, arg2, temp3, arg4, temp2));
+        object temp2 = new object[] { "vstring", arg2, arg3, arg5, arg6, arg7, Empty };
+        _ = temp2;
+        object temp3 = Pass_erl_scan.Run_incr_column_2(arg3, 1L);
+
+        return Transfer(() => Pass_erl_scan.Step_Run_scan_vstring_6(
+            arg0,
+            arg1,
+            arg2,
+            temp3,
+            arg4,
+            temp2
+        ));
     }
 
 }

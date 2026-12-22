@@ -26,36 +26,37 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_cerl_inline
 {
     // cerl_inline:debug_runtime/0
     internal static object Run_debug_runtime_0()
     {
-            return "false";
+        return "false";
     }
 
     // cerl_inline:debug_counters/0
     internal static object Run_debug_counters_0()
     {
-            return "false";
+        return "false";
     }
 
     // cerl_inline:default_effort/0
     internal static object Run_default_effort_0()
     {
-            return 150L;
+        return 150L;
     }
 
     // cerl_inline:default_size/0
     internal static object Run_default_size_0()
     {
-            return 24L;
+        return 24L;
     }
 
     // cerl_inline:default_unroll/0
     internal static object Run_default_unroll_0()
     {
-            return 1L;
+        return 1L;
     }
 
     // cerl_inline:weight/1
@@ -163,1956 +164,3071 @@ internal static partial class Pass_cerl_inline
     // cerl_inline:core_transform/2
     internal static object Run_core_transform_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl.Run_from_records_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_transform_2(temp2, arg1);
-            return Pass_cerl.Run_to_records_1(temp3);
+        object temp2 = Pass_cerl.Run_from_records_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_transform_2(temp2, arg1);
+
+        return Pass_cerl.Run_to_records_1(temp3);
     }
 
     // cerl_inline:transform/2
     internal static object Run_transform_2(object arg0, object arg1)
     {
-            return Pass_cerl_inline.Run_main_3(arg0, "value", arg1);
+        return Pass_cerl_inline.Run_main_3(arg0, "value", arg1);
     }
 
     // cerl_inline:main/3
     internal static object Run_main_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl_inline.Run_default_size_0();
-            object temp3 = new object[] { "inline_size", temp2 };
-            object temp4 = Pass_cerl_inline.Run_default_effort_0();
-            object temp5 = new object[] { "inline_effort", temp4 };
-            object temp6 = Pass_cerl_inline.Run_default_unroll_0();
-            object temp7 = new object[] { "inline_unroll", temp6 };
-            object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
-            object temp9 = Binary("\u002B\u002B", arg2, temp8);
-            _ = temp9;
-            object temp10 = Builtin("erlang", "self", new object[] {  });
-            _ = temp10;
-            object temp14 = new Closure(0, args11 =>
-            {
-                object result13;
-                    result13 = Pass_cerl_inline.Run_start_4(temp10, arg0, arg1, temp9);
-                return result13;
-            });
-            object temp15 = Builtin("erlang", "spawn_link", new object[] { temp14 });
-            _ = temp15;
-            return Receive(message16 =>             {
-                if (message16 is object[] { Length: 2 } tuple17 && Same(tuple17[0], temp15))
-                {
-                    return () =>
-                    {
-                        return tuple17[1];
-                    };
-                }
-                return null;
-            }, "infinity", null);
+        object temp2 = Pass_cerl_inline.Run_default_size_0();
+        object temp3 = new object[] { "inline_size", temp2 };
+        object temp4 = Pass_cerl_inline.Run_default_effort_0();
+        object temp5 = new object[] { "inline_effort", temp4 };
+        object temp6 = Pass_cerl_inline.Run_default_unroll_0();
+        object temp7 = new object[] { "inline_unroll", temp6 };
+        object temp8 = ListOn(Empty, new object[] { temp3, temp5, temp7 });
+        object temp9 = Binary("\u002B\u002B", arg2, temp8);
+        _ = temp9;
+        object temp10 = Builtin("erlang", "self", new object[] { });
+        _ = temp10;
+        object temp14 = new Closure(0, args11 =>
+        {
+            object result13;
+            result13 = Pass_cerl_inline.Run_start_4(
+                temp10,
+                arg0,
+                arg1,
+                temp9
+            );
+
+            return result13;
+        });
+        object temp15 = Builtin("erlang", "spawn_link", new object[] { temp14 });
+        _ = temp15;
+
+        return Receive(
+            message16 =>
+         {
+             if (message16 is object[] { Length: 2 } tuple17 && Same(tuple17[0], temp15))
+             {
+                 return () =>
+                     {
+                         return tuple17[1];
+                     };
+             }
+
+             return null;
+         },
+            "infinity",
+            null
+        );
     }
 
     // cerl_inline:start/4
-    internal static object Run_start_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_start_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            _ = Pass_cerl_inline.Run_init_debug_0();
-            object temp2 = Pass_cerl_inline.Run_debug_runtime_0();
-            object result3;
-            if (temp2 is "false")
-            {
-                result3 = "ok";
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            _ = result3;
-            object temp4 = Pass_proplists.Run_get_value_2("inline_size", arg3);
-            object temp5 = Builtin("erlang", "max", new object[] { 1L, temp4 });
-            _ = temp5;
-            object temp6 = Pass_proplists.Run_get_value_2("inline_effort", arg3);
-            object temp7 = Builtin("erlang", "max", new object[] { 1L, temp6 });
-            _ = temp7;
-            object temp8 = Pass_proplists.Run_get_value_2("inline_unroll", arg3);
-            object temp9 = Builtin("erlang", "max", new object[] { 1L, temp8 });
-            _ = temp9;
-            object temp10 = Pass_proplists.Run_get_bool_2("verbose", arg3);
-            object result11;
-            if (temp10 is "true")
-            {
-                object temp12 = ListOn(Empty, new object[] { temp5, temp7 });
-                result11 = Builtin("io", "fwrite", new object[] { Text("Inlining: inline_size=~w inline_effort=~w\n"), temp12 });
-            }
-            else if (temp10 is "false")
-            {
-                result11 = "ok";
-            }
-            else
-            {
-                throw Failure("case_clause", temp10);
-            }
-            _ = result11;
-            object temp13 = Pass_cerl_inline.Run_st__new_3(temp7, temp5, temp9);
-            _ = temp13;
-            object temp14 = Pass_cerl_inline.Run_i_3(arg1, arg2, temp13);
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            _ = Pass_cerl_inline.Run_report_debug_0();
-            object temp16 = Builtin("erlang", "self", new object[] {  });
-            object temp17 = new object[] { temp16, tuple15[0] };
-            return Binary("!", arg0, temp17);
+        _ = Pass_cerl_inline.Run_init_debug_0();
+        object temp2 = Pass_cerl_inline.Run_debug_runtime_0();
+        object result3;
+        if (temp2 is "false")
+        {
+            result3 = "ok";
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        _ = result3;
+        object temp4 = Pass_proplists.Run_get_value_2("inline_size", arg3);
+        object temp5 = Builtin("erlang", "max", new object[] { 1L, temp4 });
+        _ = temp5;
+        object temp6 = Pass_proplists.Run_get_value_2("inline_effort", arg3);
+        object temp7 = Builtin("erlang", "max", new object[] { 1L, temp6 });
+        _ = temp7;
+        object temp8 = Pass_proplists.Run_get_value_2("inline_unroll", arg3);
+        object temp9 = Builtin("erlang", "max", new object[] { 1L, temp8 });
+        _ = temp9;
+        object temp10 = Pass_proplists.Run_get_bool_2("verbose", arg3);
+        object result11;
+        if (temp10 is "true")
+        {
+            object temp12 = ListOn(Empty, new object[] { temp5, temp7 });
+            result11 = Builtin("io", "fwrite", new object[] { Text("Inlining: inline_size=~w inline_effort=~w\n"), temp12 });
+        }
+        else if (temp10 is "false")
+        {
+            result11 = "ok";
+        }
+        else
+        {
+            throw Failure("case_clause", temp10);
+        }
+        _ = result11;
+        object temp13 = Pass_cerl_inline.Run_st__new_3(temp7, temp5, temp9);
+        _ = temp13;
+        object temp14 = Pass_cerl_inline.Run_i_3(arg1, arg2, temp13);
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+        _ = Pass_cerl_inline.Run_report_debug_0();
+        object temp16 = Builtin("erlang", "self", new object[] { });
+        object temp17 = new object[] { temp16, tuple15[0] };
+
+        return Binary("!", arg0, temp17);
     }
 
     // cerl_inline:init_debug/0
     internal static object Run_init_debug_0()
     {
-            object temp2 = Pass_cerl_inline.Run_debug_counters_0();
-            if (temp2 is "false")
-            {
-                return "ok";
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_cerl_inline.Run_debug_counters_0();
+        if (temp2 is "false")
+        {
+            return "ok";
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_inline:report_debug/0
     internal static object Run_report_debug_0()
     {
-            object temp2 = Pass_cerl_inline.Run_debug_runtime_0();
-            object result3;
-            if (temp2 is "false")
-            {
-                result3 = "ok";
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            _ = result3;
-            object temp4 = Pass_cerl_inline.Run_debug_counters_0();
-            if (temp4 is "false")
-            {
-                return "ok";
-            }
-            throw Failure("case_clause", temp4);
+        object temp2 = Pass_cerl_inline.Run_debug_runtime_0();
+        object result3;
+        if (temp2 is "false")
+        {
+            result3 = "ok";
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        _ = result3;
+        object temp4 = Pass_cerl_inline.Run_debug_counters_0();
+        if (temp4 is "false")
+        {
+            return "ok";
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // cerl_inline:i/3
     internal static object Run_i_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl_inline.Run_ren__identity_0();
-            object temp3 = Pass_cerl_inline.Run_env__empty_0();
-            return Pass_cerl_inline.Run_i_5(arg0, arg1, temp2, temp3, arg2);
+        object temp2 = Pass_cerl_inline.Run_ren__identity_0();
+        object temp3 = Pass_cerl_inline.Run_env__empty_0();
+
+        return Pass_cerl_inline.Run_i_5(
+            arg0,
+            arg1,
+            temp2,
+            temp3,
+            arg2
+        );
     }
 
     // cerl_inline:i/5
-    internal static object Run_i_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_i_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_i_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_i_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_i_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_count_effort_2(1L, arg4);
-            _ = temp2;
-            object temp3 = Pass_cerl.Run_is_data_1(arg0);
-            if (temp3 is "true")
+        object temp2 = Pass_cerl_inline.Run_count_effort_2(1L, arg4);
+        _ = temp2;
+        object temp3 = Pass_cerl.Run_is_data_1(arg0);
+        if (temp3 is "true")
+        {
+            return Pass_cerl_inline.Run_i_data_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp2
+            );
+        }
+        if (temp3 is "false")
+        {
+            object temp5 = Pass_cerl.Run_type_1(arg0);
+            if (temp5 is "var")
             {
-                return Pass_cerl_inline.Run_i_data_5(arg0, arg1, arg2, arg3, temp2);
+                return Pass_cerl_inline.Run_i_var_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
             }
-            if (temp3 is "false")
+            if (temp5 is "values")
             {
-                object temp5 = Pass_cerl.Run_type_1(arg0);
-                if (temp5 is "var")
-                {
-                    return Pass_cerl_inline.Run_i_var_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "values")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_values_5(arg0, arg1, arg2, arg3, temp2));
-                }
-                if (temp5 is "fun")
-                {
-                    return Pass_cerl_inline.Run_i_fun_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "seq")
-                {
-                    return Pass_cerl_inline.Run_i_seq_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "let")
-                {
-                    return Pass_cerl_inline.Run_i_let_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "letrec")
-                {
-                    return Pass_cerl_inline.Run_i_letrec_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "case")
-                {
-                    return Pass_cerl_inline.Run_i_case_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "receive")
-                {
-                    return Pass_cerl_inline.Run_i_receive_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "apply")
-                {
-                    return Pass_cerl_inline.Run_i_apply_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "call")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_5(arg0, arg1, arg2, arg3, temp2));
-                }
-                if (temp5 is "primop")
-                {
-                    return Pass_cerl_inline.Run_i_primop_4(arg0, arg2, arg3, temp2);
-                }
-                if (temp5 is "try")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_try_5(arg0, arg1, arg2, arg3, temp2));
-                }
-                if (temp5 is "catch")
-                {
-                    return Pass_cerl_inline.Run_i_catch_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "binary")
-                {
-                    return Pass_cerl_inline.Run_i_binary_4(arg0, arg2, arg3, temp2);
-                }
-                if (temp5 is "map")
-                {
-                    return Pass_cerl_inline.Run_i_map_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "module")
-                {
-                    return Pass_cerl_inline.Run_i_module_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                if (temp5 is "record")
-                {
-                    return Pass_cerl_inline.Run_i_record_5(arg0, arg1, arg2, arg3, temp2);
-                }
-                throw Failure("case_clause", temp5);
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_values_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                ));
             }
-            throw Failure("case_clause", temp3);
+            if (temp5 is "fun")
+            {
+                return Pass_cerl_inline.Run_i_fun_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "seq")
+            {
+                return Pass_cerl_inline.Run_i_seq_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "let")
+            {
+                return Pass_cerl_inline.Run_i_let_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "letrec")
+            {
+                return Pass_cerl_inline.Run_i_letrec_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "case")
+            {
+                return Pass_cerl_inline.Run_i_case_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "receive")
+            {
+                return Pass_cerl_inline.Run_i_receive_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "apply")
+            {
+                return Pass_cerl_inline.Run_i_apply_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "call")
+            {
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_call_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                ));
+            }
+            if (temp5 is "primop")
+            {
+                return Pass_cerl_inline.Run_i_primop_4(
+                    arg0,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "try")
+            {
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_try_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                ));
+            }
+            if (temp5 is "catch")
+            {
+                return Pass_cerl_inline.Run_i_catch_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "binary")
+            {
+                return Pass_cerl_inline.Run_i_binary_4(
+                    arg0,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "map")
+            {
+                return Pass_cerl_inline.Run_i_map_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "module")
+            {
+                return Pass_cerl_inline.Run_i_module_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            if (temp5 is "record")
+            {
+                return Pass_cerl_inline.Run_i_record_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp2
+                );
+            }
+            throw Failure("case_clause", temp5);
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_inline:i_data/5
-    internal static object Run_i_data_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_data_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_is_literal_1(arg0);
-            if (temp2 is "true")
+        object temp2 = Pass_cerl.Run_is_literal_1(arg0);
+        if (temp2 is "true")
+        {
+            object temp4 = arg1;
+            if (temp4 is "effect")
             {
-                object temp4 = arg1;
-                if (temp4 is "effect")
-                {
-                    object temp6 = Pass_cerl_inline.Run_void_0();
-                    object temp7 = Pass_cerl_inline.Run_weight_1("literal");
-                    object temp8 = Pass_cerl_inline.Run_count_size_2(temp7, arg4);
-                    return new object[] { temp6, temp8 };
-                }
-                    object temp9 = Pass_cerl_inline.Run_weight_1("literal");
-                    object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, arg4);
-                    return new object[] { arg0, temp10 };
-            }
-            if (temp2 is "false")
-            {
-                object temp11 = arg1;
-                if (temp11 is "effect")
-                {
-                    object temp18 = new Closure(2, args13 =>
-                    {
-                        object result15;
-                        object merged_E_i_16;
-                        object merged_S_i_17;
-                            result15 = Pass_cerl_inline.Run_i_5(args13[0], "effect", arg2, arg3, args13[1]);
-                        merged_E_i_16 = args13[0];
-                        merged_S_i_17 = args13[1];
-                        return result15;
-                    });
-                    object temp19 = Pass_cerl.Run_data_es_1(arg0);
-                    object temp20 = Builtin("lists", "mapfoldl", new object[] { temp18, arg4, temp19 });
-                    if (!(temp20 is object[] { Length: 2 } tuple21))
-                    {
-                        throw Failure("badmatch", temp20);
-                    }
-                    _ = temp20;
-                    object temp27 = new Closure(2, args22 =>
-                    {
-                        object result24;
-                        object merged_E1_25;
-                        object merged_E2_26;
-                            result24 = Pass_cerl_inline.Run_make_seq_2(args22[0], args22[1]);
-                        merged_E1_25 = args22[0];
-                        merged_E2_26 = args22[1];
-                        return result24;
-                    });
-                    object temp28 = Pass_cerl_inline.Run_void_0();
-                    object temp29 = Builtin("lists", "foldl", new object[] { temp27, temp28, tuple21[0] });
-                    _ = temp29;
-                    return new object[] { temp29, tuple21[1] };
-                }
-                    object temp35 = new Closure(2, args30 =>
-                    {
-                        object result32;
-                        object merged_E_i_33;
-                        object merged_S_i_34;
-                            result32 = Pass_cerl_inline.Run_i_5(args30[0], "value", arg2, arg3, args30[1]);
-                        merged_E_i_33 = args30[0];
-                        merged_S_i_34 = args30[1];
-                        return result32;
-                    });
-                    object temp36 = Pass_cerl.Run_data_es_1(arg0);
-                    object temp37 = Builtin("lists", "mapfoldl", new object[] { temp35, arg4, temp36 });
-                    if (!(temp37 is object[] { Length: 2 } tuple38))
-                    {
-                        throw Failure("badmatch", temp37);
-                    }
-                    _ = temp37;
-                    object temp39 = Pass_cerl_inline.Run_weight_1("data");
-                    object temp40 = Builtin("erlang", "length", new object[] { tuple38[0] });
-                    object temp41 = Pass_cerl_inline.Run_weight_1("element");
-                    object temp42 = Binary("*", temp40, temp41);
-                    object temp43 = Binary("\u002B", temp39, temp42);
-                    _ = temp43;
-                    object temp44 = Pass_cerl_inline.Run_count_size_2(temp43, tuple38[1]);
-                    _ = temp44;
-                    object temp45 = Pass_cerl.Run_data_type_1(arg0);
-                    object temp46 = Pass_cerl.Run_update_data_3(arg0, temp45, tuple38[0]);
-                    return new object[] { temp46, temp44 };
-            }
-            throw Failure("case_clause", temp2);
-    }
+                object temp6 = Pass_cerl_inline.Run_void_0();
+                object temp7 = Pass_cerl_inline.Run_weight_1("literal");
+                object temp8 = Pass_cerl_inline.Run_count_size_2(temp7, arg4);
 
-    // cerl_inline:i_var/5
-    internal static object Run_i_var_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = arg1;
-            if (temp2 is "effect")
-            {
-                object temp4 = Pass_cerl_inline.Run_void_0();
-                object temp5 = Pass_cerl_inline.Run_weight_1("literal");
-                object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, arg4);
-                return new object[] { temp4, temp6 };
+                return new object[] { temp6, temp8 };
             }
-                object temp7 = Pass_cerl.Run_var_name_1(arg0);
-                _ = temp7;
-                object temp8 = Pass_cerl_inline.Run_ren__map_2(temp7, arg2);
-                object temp9 = Pass_cerl_inline.Run_env__lookup_2(temp8, arg3);
-                if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "ok")
-                {
-                    object temp12 = Record(tuple11[1], "ref", 4)[2];
-                    if (temp12 is "undefined")
-                    {
-                        return Pass_cerl_inline.Run_residualize_var_2(tuple11[1], arg4);
-                    }
-                        return Pass_cerl_inline.Run_i_var_1_5(tuple11[1], temp12, arg1, arg3, arg4);
-                }
-                if (temp9 is "error")
-                {
-                    object temp14 = Pass_cerl_inline.Run_weight_1("var");
-                    object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, arg4);
-                    return new object[] { arg0, temp15 };
-                }
-                throw Failure("case_clause", temp9);
-    }
+            object temp9 = Pass_cerl_inline.Run_weight_1("literal");
+            object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, arg4);
 
-    // cerl_inline:i_var_1/5
-    internal static object Run_i_var_1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Record(arg1, "opnd", 7)[4];
-            _ = temp2;
-            object temp3 = Pass_cerl_inline.Run_st__test_inner_pending_2(temp2, arg4);
-            if (temp3 is "true")
+            return new object[] { arg0, temp10 };
+        }
+        if (temp2 is "false")
+        {
+            object temp11 = arg1;
+            if (temp11 is "effect")
             {
-                return Pass_cerl_inline.Run_residualize_var_2(arg0, arg4);
-            }
-            if (temp3 is "false")
-            {
-                object temp5 = Pass_cerl_inline.Run_st__mark_inner_pending_2(temp2, arg4);
-                _ = temp5;
-                object tried6;
-                try
+                object temp18 = new Closure(
+                    2,
+                    args13 =>
                 {
-                    tried6 = Pass_cerl_inline.Run_visit_2(arg1, temp5);
-                }
-                catch (Fault exc7)
-                {
-                    object temp8 = exc7.Triple;
-                    if (temp8 is object[] { Length: 3 } tuple10 && tuple10[0] is "throw")
-                    {
-                        object temp11 = Record(arg1, "opnd", 7)[4];
-                        object temp12 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp11, temp5);
-                        _ = temp12;
-                        return Builtin("erlang", "throw", new object[] { tuple10[1] });
-                    }
-                    throw;
-                }
-                if (tried6 is object[] { Length: 2 } tuple14)
-                {
-                    object temp15 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp2, tuple14[1]);
-                    _ = temp15;
-                    return Pass_cerl_inline.Run_copy_6(arg0, arg1, tuple14[0], arg2, arg3, temp15);
-                }
-                throw Failure("try_clause", tried6);
-            }
-            throw Failure("case_clause", temp3);
-    }
+                    object result15;
+                    object merged_E_i_16;
+                    object merged_S_i_17;
+                    result15 = Pass_cerl_inline.Run_i_5(
+                        args13[0],
+                        "effect",
+                        arg2,
+                        arg3,
+                        args13[1]
+                    );
+                    merged_E_i_16 = args13[0];
+                    merged_S_i_17 = args13[1];
 
-    // cerl_inline:i_values/5
-    internal static object Run_i_values_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-        return CompleteTransfers(Step_Run_i_values_5(arg0, arg1, arg2, arg3, arg4));
-    }
-
-    internal static object Step_Run_i_values_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_values_es_1(arg0);
-            if (temp2 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-            {
-                return Transfer(() => Pass_cerl_inline.Step_Run_i_5(cons4.Head, arg1, arg2, arg3, arg4));
-            }
-                object temp5 = arg1;
-                if (temp5 is "effect")
-                {
-                    object temp12 = new Closure(2, args7 =>
-                    {
-                        object result9;
-                        object merged_E_i_10;
-                        object merged_S_i_11;
-                            result9 = Pass_cerl_inline.Run_i_5(args7[0], "effect", arg2, arg3, args7[1]);
-                        merged_E_i_10 = args7[0];
-                        merged_S_i_11 = args7[1];
-                        return result9;
-                    });
-                    object temp13 = Builtin("lists", "mapfoldl", new object[] { temp12, arg4, temp2 });
-                    if (!(temp13 is object[] { Length: 2 } tuple14))
-                    {
-                        throw Failure("badmatch", temp13);
-                    }
-                    _ = temp13;
-                    object temp20 = new Closure(2, args15 =>
-                    {
-                        object result17;
-                        object merged_E1_18;
-                        object merged_E2_19;
-                            result17 = Pass_cerl_inline.Run_make_seq_2(args15[0], args15[1]);
-                        merged_E1_18 = args15[0];
-                        merged_E2_19 = args15[1];
-                        return result17;
-                    });
-                    object temp21 = Pass_cerl_inline.Run_void_0();
-                    object temp22 = Builtin("lists", "foldl", new object[] { temp20, temp21, tuple14[0] });
-                    _ = temp22;
-                    return new object[] { temp22, tuple14[1] };
+                    return result15;
                 }
-                    object temp28 = new Closure(2, args23 =>
-                    {
-                        object result25;
-                        object merged_E_i_26;
-                        object merged_S_i_27;
-                            result25 = Pass_cerl_inline.Run_i_5(args23[0], "value", arg2, arg3, args23[1]);
-                        merged_E_i_26 = args23[0];
-                        merged_S_i_27 = args23[1];
-                        return result25;
-                    });
-                    object temp29 = Builtin("lists", "mapfoldl", new object[] { temp28, arg4, temp2 });
-                    if (!(temp29 is object[] { Length: 2 } tuple30))
-                    {
-                        throw Failure("badmatch", temp29);
-                    }
-                    _ = temp29;
-                    object temp31 = Pass_cerl_inline.Run_weight_1("values");
-                    object temp32 = Pass_cerl_inline.Run_count_size_2(temp31, tuple30[1]);
-                    _ = temp32;
-                    object temp33 = Pass_cerl.Run_update_c_values_2(arg0, tuple30[0]);
-                    return new object[] { temp33, temp32 };
-    }
-
-    // cerl_inline:i_let/5
-    internal static object Run_i_let_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_let_vars_1(arg0);
-            if (temp2 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
-            {
-                return Pass_cerl_inline.Run_i_let_1_6(cons4.Head, arg0, arg1, arg2, arg3, arg4);
-            }
-                object temp5 = Pass_cerl.Run_let_arg_1(arg0);
-                object temp6 = Pass_cerl_inline.Run_i_5(temp5, "value", arg2, arg3, arg4);
-                if (!(temp6 is object[] { Length: 2 } tuple7))
+                );
+                object temp19 = Pass_cerl.Run_data_es_1(arg0);
+                object temp20 = Builtin("lists", "mapfoldl", new object[] { temp18, arg4, temp19 });
+                if (!(temp20 is object[] { Length: 2 } tuple21))
                 {
-                    throw Failure("badmatch", temp6);
+                    throw Failure("badmatch", temp20);
                 }
-                _ = temp6;
-                object temp8 = Builtin("erlang", "length", new object[] { temp2 });
-                object temp9 = Pass_cerl_inline.Run_result_1(tuple7[0]);
-                object temp10 = Pass_cerl_inline.Run_get_components_2(temp8, temp9);
-                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "true")
+                _ = temp20;
+                object temp27 = new Closure(
+                    2,
+                    args22 =>
                 {
-                    object temp13 = Pass_cerl_inline.Run_i_let_2_7(temp2, tuple12[1], arg0, arg1, arg2, arg3, tuple7[1]);
-                    if (!(temp13 is object[] { Length: 2 } tuple14))
-                    {
-                        throw Failure("badmatch", temp13);
-                    }
-                    _ = temp13;
-                    object temp15 = Pass_cerl_inline.Run_hoist_effects_2(tuple7[0], tuple14[0]);
-                    return new object[] { temp15, tuple14[1] };
-                }
-                if (temp10 is "false")
-                {
-                    object temp16 = Pass_cerl_inline.Run_bind_locals_4(temp2, arg2, arg3, tuple7[1]);
-                    if (!(temp16 is object[] { Length: 4 } tuple17))
-                    {
-                        throw Failure("badmatch", temp16);
-                    }
-                    _ = temp16;
-                    object temp18 = Pass_cerl_inline.Run_i_params_3(temp2, tuple17[1], tuple17[2]);
-                    _ = temp18;
-                    object temp19 = Pass_cerl.Run_let_body_1(arg0);
-                    object temp20 = Pass_cerl_inline.Run_i_5(temp19, "value", tuple17[1], tuple17[2], tuple17[3]);
-                    if (!(temp20 is object[] { Length: 2 } tuple21))
-                    {
-                        throw Failure("badmatch", temp20);
-                    }
-                    _ = temp20;
-                    object temp22 = Pass_cerl_inline.Run_weight_1("let");
-                    object temp23 = Pass_cerl_inline.Run_count_size_2(temp22, tuple21[1]);
-                    _ = temp23;
-                    object temp24 = Pass_cerl.Run_update_c_let_4(arg0, temp18, tuple7[0], tuple21[0]);
-                    return new object[] { temp24, temp23 };
-                }
-                throw Failure("case_clause", temp10);
-    }
-
-    // cerl_inline:i_let_1/6
-    internal static object Run_i_let_1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
-    {
-            object temp2 = Pass_cerl.Run_let_arg_1(arg1);
-            object temp3 = Pass_cerl_inline.Run_make_opnd_4(temp2, arg3, arg4, arg5);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = new Link(arg0, Empty);
-            object temp6 = new Link(tuple4[0], Empty);
-            object temp7 = Pass_cerl_inline.Run_bind_locals_5(temp5, temp6, arg3, arg4, tuple4[1]);
-            if (!(temp7 is object[] { Length: 4 } tuple8 && tuple8[0] is Link cons9 && ReferenceEquals(cons9.Tail, Empty)))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp10 = Pass_cerl.Run_let_body_1(arg1);
-            object temp11 = Pass_cerl_inline.Run_i_5(temp10, arg2, tuple8[1], tuple8[2], tuple8[3]);
-            if (!(temp11 is object[] { Length: 2 } tuple12))
-            {
-                throw Failure("badmatch", temp11);
-            }
-            _ = temp11;
-            object temp13 = new Link(cons9.Head, Empty);
-            object temp14 = new Link(tuple4[0], Empty);
-            return Pass_cerl_inline.Run_i_let_3_4(temp13, temp14, tuple12[0], tuple12[1]);
-    }
-
-    // cerl_inline:i_let_2/7
-    internal static object Run_i_let_2_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
-    {
-            object temp8 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_i_6;
-                object merged_S_i_7;
-                    object temp5 = Pass_cerl_inline.Run_ren__identity_0();
-                    result4 = Pass_cerl_inline.Run_make_opnd_4(args2[0], temp5, arg5, args2[1]);
-                merged_E_i_6 = args2[0];
-                merged_S_i_7 = args2[1];
-                return result4;
-            });
-            object temp9 = Builtin("lists", "mapfoldl", new object[] { temp8, arg6, arg1 });
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = Pass_cerl_inline.Run_bind_locals_5(arg0, tuple10[0], arg4, arg5, tuple10[1]);
-            if (!(temp11 is object[] { Length: 4 } tuple12))
-            {
-                throw Failure("badmatch", temp11);
-            }
-            _ = temp11;
-            object temp13 = Pass_cerl.Run_let_body_1(arg2);
-            object temp14 = Pass_cerl_inline.Run_i_5(temp13, arg3, tuple12[1], tuple12[2], tuple12[3]);
-            if (!(temp14 is object[] { Length: 2 } tuple15))
-            {
-                throw Failure("badmatch", temp14);
-            }
-            _ = temp14;
-            return Pass_cerl_inline.Run_i_let_3_4(tuple12[0], tuple10[0], tuple15[0], tuple15[1]);
-    }
-
-    // cerl_inline:i_let_3/4
-    internal static object Run_i_let_3_4(object arg0, object arg1, object arg2, object arg3)
-    {
-            object temp2 = Pass_cerl_inline.Run_make_let_bindings_3(arg0, arg2, arg3);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            return Pass_cerl_inline.Run_residualize_operands_3(arg1, tuple3[0], tuple3[1]);
-    }
-
-    // cerl_inline:i_seq/5
-    internal static object Run_i_seq_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_seq_arg_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "effect", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_seq_body_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, arg1, arg2, arg3, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl_inline.Run_make_seq_2(tuple4[0], tuple7[0]);
-            return new object[] { temp8, tuple7[1] };
-    }
-
-    // cerl_inline:i_case/5
-    internal static object Run_i_case_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_case_arg_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl_inline.Run_result_1(tuple4[0]);
-            _ = temp5;
-            object temp6 = Pass_cerl_inline.Run_safe_context_1(arg1);
-            _ = temp6;
-            object temp7 = Pass_cerl.Run_case_arity_1(arg0);
-            object temp8 = Pass_cerl_inline.Run_get_components_2(temp7, temp5);
-            object result9;
-            if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "true")
-            {
-                result9 = Pass_cerl_inline.Run_i_case_1_6(tuple10[1], arg0, temp6, arg2, arg3, tuple4[1]);
-            }
-            else if (temp8 is "false")
-            {
-                object temp11 = ListOn(Empty, new object[] {  });
-                result9 = Pass_cerl_inline.Run_i_case_1_6(temp11, arg0, temp6, arg2, arg3, tuple4[1]);
-            }
-            else
-            {
-                throw Failure("case_clause", temp8);
-            }
-            object temp12 = result9;
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = Pass_cerl_inline.Run_hoist_effects_2(tuple4[0], tuple13[0]);
-            return new object[] { temp14, tuple13[1] };
-    }
-
-    // cerl_inline:i_case_1/6
-    internal static object Run_i_case_1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
-    {
-            object temp2 = Pass_cerl.Run_case_clauses_1(arg1);
-            object temp3 = Pass_cerl_inline.Run_i_clauses_6(arg0, temp2, arg2, arg3, arg4, arg5);
-            if (temp3 is object[] { Length: 3 } tuple5 && tuple5[0] is "false" && tuple5[1] is object[] { Length: 4 } tuple6)
-            {
-                object result7;
-                if (Guard(() =>
-                {
-                    object temp8 = ListOn(Empty, new object[] {  });
-                    return Binary("=:=", tuple6[3], temp8);
-                }))
-                {
-                    result7 = Pass_cerl_inline.Run_report_warning_1(Text("empty list of clauses in residual program!.\n"));
-                }
-                else if (Guard(() =>
-                {
-                    return "true";
-                }))
-                {
-                    result7 = "ok";
-                }
-                else
-                {
-                    throw Failure("if_clause");
-                }
-                _ = result7;
-                object temp9 = Pass_cerl.Run_c_values_1(tuple6[0]);
-                object temp10 = Pass_cerl_inline.Run_ren__identity_0();
-                object temp11 = Pass_cerl_inline.Run_i_5(temp9, "value", temp10, tuple6[2], tuple5[2]);
-                if (!(temp11 is object[] { Length: 2 } tuple12))
-                {
-                    throw Failure("badmatch", temp11);
-                }
-                _ = temp11;
-                object temp13 = Pass_cerl_inline.Run_i_case_2_4(tuple6[3], tuple12[0], arg1, tuple12[1]);
-                if (!(temp13 is object[] { Length: 2 } tuple14))
-                {
-                    throw Failure("badmatch", temp13);
-                }
-                _ = temp13;
-                return Pass_cerl_inline.Run_i_case_3_4(tuple6[1], tuple6[2], tuple14[0], tuple14[1]);
-            }
-            if (temp3 is object[] { Length: 3 } tuple15 && tuple15[0] is "true" && tuple15[1] is object[] { Length: 4 } tuple16 && tuple16[3] is Link cons17 && ReferenceEquals(cons17.Tail, Empty))
-            {
-                object temp18 = Pass_cerl.Run_clause_body_1(cons17.Head);
-                return Pass_cerl_inline.Run_i_case_3_4(tuple16[1], tuple16[2], temp18, tuple15[2]);
-            }
-            throw Failure("case_clause", temp3);
-    }
-
-    // cerl_inline:i_case_2/4
-    internal static object Run_i_case_2_4(object arg0, object arg1, object arg2, object arg3)
-    {
-            object temp2 = Pass_cerl_inline.Run_equivalent_clauses_1(arg0);
-            if (temp2 is "false")
-            {
-                object temp4 = Pass_cerl_inline.Run_weight_1("case");
-                object temp5 = Pass_cerl_inline.Run_weight_1("clause");
-                object temp6 = Builtin("erlang", "length", new object[] { arg0 });
-                object temp7 = Binary("*", temp5, temp6);
-                object temp8 = Binary("\u002B", temp4, temp7);
-                _ = temp8;
-                object temp9 = Pass_cerl_inline.Run_count_size_2(temp8, arg3);
-                _ = temp9;
-                object temp10 = Pass_cerl.Run_update_c_case_3(arg2, arg1, arg0);
-                return new object[] { temp10, temp9 };
-            }
-            if (temp2 is "true")
-            {
-                object temp11 = Pass_cerl_clauses.Run_any_catchall_1(arg0);
-                if (temp11 is "true")
-                {
-                    object temp13 = Builtin("erlang", "hd", new object[] { arg0 });
-                    object temp14 = Pass_cerl.Run_clause_body_1(temp13);
-                    object temp15 = Pass_cerl_inline.Run_make_seq_2(arg1, temp14);
-                    _ = temp15;
-                    return new object[] { temp15, arg3 };
-                }
-                if (temp11 is "false")
-                {
-                    object temp16 = Pass_cerl_inline.Run_void_0();
-                    object temp17 = Pass_cerl_inline.Run_set_clause_bodies_2(arg0, temp16);
-                    object temp18 = Pass_cerl.Run_update_c_case_3(arg2, arg1, temp17);
-                    _ = temp18;
-                    object temp19 = Builtin("erlang", "hd", new object[] { arg0 });
-                    object temp20 = Pass_cerl.Run_clause_body_1(temp19);
-                    object temp21 = Pass_cerl_inline.Run_make_seq_2(temp18, temp20);
-                    return new object[] { temp21, arg3 };
-                }
-                throw Failure("case_clause", temp11);
-            }
-            throw Failure("case_clause", temp2);
-    }
-
-    // cerl_inline:i_case_3/4
-    internal static object Run_i_case_3_4(object arg0, object arg1, object arg2, object arg3)
-    {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                object temp5 = Pass_cerl.Run_var_name_1(item4);
-                items2.Add(Pass_cerl_inline.Run_env__get_2(temp5, arg1));
-            }
-            object temp6 = From(items2);
-            _ = temp6;
-            object temp7 = Pass_cerl_inline.Run_make_let_bindings_3(temp6, arg2, arg3);
-            if (!(temp7 is object[] { Length: 2 } tuple8))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            var items9 = new List<object>();
-            object temp10 = temp6;
-            foreach (object item11 in Each(temp10))
-            {
-                items9.Add(Record(item11, "ref", 4)[2]);
-            }
-            object temp12 = From(items9);
-            _ = temp12;
-            return Pass_cerl_inline.Run_residualize_operands_3(temp12, tuple8[0], tuple8[1]);
-    }
-
-    // cerl_inline:i_clauses/5
-    internal static object Run_i_clauses_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_inline.Run_i_clauses_6(temp2, arg0, arg1, arg2, arg3, arg4);
-    }
-
-    // cerl_inline:i_clauses/6
-    internal static object Run_i_clauses_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
-    {
-            object temp16 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_10;
-                object merged_Vs_11;
-                object merged_Env_i_12;
-                object merged_T_13;
-                object merged_Vs1_14;
-                object merged_Env1_15;
-                if (args2[1] is object[] { Length: 2 } tuple5)
-                {
-                    object temp6 = Pass_cerl_inline.Run_make_template_2(args2[0], tuple5[1]);
-                    if (!(temp6 is object[] { Length: 3 } tuple7))
-                    {
-                        throw Failure("badmatch", temp6);
-                    }
-                    _ = temp6;
-                    object temp8 = Binary("\u002B\u002B", tuple7[1], tuple5[0]);
-                    object temp9 = new object[] { temp8, tuple7[2] };
-                    result4 = new object[] { tuple7[0], temp9 };
-                    merged_E_10 = args2[0];
-                    merged_Vs_11 = tuple5[0];
-                    merged_Env_i_12 = tuple5[1];
-                    merged_T_13 = tuple7[0];
-                    merged_Vs1_14 = tuple7[1];
-                    merged_Env1_15 = tuple7[2];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp17 = ListOn(Empty, new object[] {  });
-            object temp18 = new object[] { temp17, arg4 };
-            object temp19 = Builtin("lists", "mapfoldl", new object[] { temp16, temp18, arg0 });
-            if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is object[] { Length: 2 } tuple21))
-            {
-                throw Failure("badmatch", temp19);
-            }
-            _ = temp19;
-            object temp22 = Builtin("lists", "reverse", new object[] { tuple21[0] });
-            _ = temp22;
-            object temp46 = new Closure(2, args23 =>
-            {
-                object result25;
-                object merged_V_36;
-                object merged_Ren_i_37;
-                object merged_Env_i_38;
-                object merged_S_i_39;
-                object merged_E_40;
-                object merged_Opnd_41;
-                object merged_S_1_42;
-                object merged_Ren1_43;
-                object merged_Env1_44;
-                object merged_S_2_45;
-                if (args23[1] is object[] { Length: 3 } tuple26)
-                {
-                    object temp27 = Pass_cerl.Run_var_name_1(args23[0]);
-                    object temp28 = Pass_cerl_inline.Run_env__get_2(temp27, tuple21[1]);
-                    _ = temp28;
-                    object temp29 = Pass_cerl_inline.Run_ren__identity_0();
-                    object temp30 = Pass_cerl_inline.Run_make_opnd_4(temp28, temp29, tuple26[1], tuple26[2]);
-                    if (!(temp30 is object[] { Length: 2 } tuple31))
-                    {
-                        throw Failure("badmatch", temp30);
-                    }
-                    _ = temp30;
-                    object temp32 = new Link(args23[0], Empty);
-                    object temp33 = new Link(tuple31[0], Empty);
-                    object temp34 = Pass_cerl_inline.Run_bind_locals_5(temp32, temp33, tuple26[0], tuple26[1], tuple31[1]);
-                    if (!(temp34 is object[] { Length: 4 } tuple35))
-                    {
-                        throw Failure("badmatch", temp34);
-                    }
-                    _ = temp34;
-                    result25 = new object[] { tuple35[1], tuple35[2], tuple35[3] };
-                    merged_V_36 = args23[0];
-                    merged_Ren_i_37 = tuple26[0];
-                    merged_Env_i_38 = tuple26[1];
-                    merged_S_i_39 = tuple26[2];
-                    merged_E_40 = temp28;
-                    merged_Opnd_41 = tuple31[0];
-                    merged_S_1_42 = tuple31[1];
-                    merged_Ren1_43 = tuple35[1];
-                    merged_Env1_44 = tuple35[2];
-                    merged_S_2_45 = tuple35[3];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result25;
-            });
-            object temp47 = new object[] { arg3, arg4, arg5 };
-            object temp48 = Builtin("lists", "foldl", new object[] { temp46, temp47, temp22 });
-            if (!(temp48 is object[] { Length: 3 } tuple49))
-            {
-                throw Failure("badmatch", temp48);
-            }
-            _ = temp48;
-            object temp55 = new Closure(2, args50 =>
-            {
-                object result52;
-                object merged_C_53;
-                object merged_S_i_54;
-                    result52 = Pass_cerl_inline.Run_i_clause_head_5(args50[0], tuple20[0], tuple49[0], tuple49[1], args50[1]);
-                merged_C_53 = args50[0];
-                merged_S_i_54 = args50[1];
-                return result52;
-            });
-            object temp56 = Builtin("lists", "mapfoldl", new object[] { temp55, tuple49[2], arg1 });
-            if (!(temp56 is object[] { Length: 2 } tuple57))
-            {
-                throw Failure("badmatch", temp56);
-            }
-            _ = temp56;
-            var items58 = new List<object>();
-            object temp59 = tuple20[0];
-            foreach (object item60 in Each(temp59))
-            {
-                object temp61 = Pass_cerl.Run_get_ann_1(item60);
-                items58.Add(Builtin("erlang", "hd", new object[] { temp61 }));
-            }
-            object temp62 = From(items58);
-            _ = temp62;
-            object temp63 = Pass_cerl_clauses.Run_reduce_2(tuple57[0], tuple20[0]);
-            if (temp63 is object[] { Length: 2 } tuple65 && tuple65[0] is "false")
-            {
-                object temp71 = new Closure(2, args66 =>
-                {
-                    object result68;
-                    object merged_C_69;
-                    object merged_S_i_70;
-                        result68 = Pass_cerl_inline.Run_i_clause_body_3(args66[0], arg2, args66[1]);
-                    merged_C_69 = args66[0];
-                    merged_S_i_70 = args66[1];
-                    return result68;
-                });
-                object temp72 = Builtin("lists", "mapfoldl", new object[] { temp71, tuple57[1], tuple65[1] });
-                if (!(temp72 is object[] { Length: 2 } tuple73))
-                {
-                    throw Failure("badmatch", temp72);
-                }
-                _ = temp72;
-                object temp74 = new object[] { temp62, temp22, tuple49[1], tuple73[0] };
-                return new object[] { "false", temp74, tuple73[1] };
-            }
-            if (temp63 is object[] { Length: 2 } tuple75 && tuple75[0] is "true" && tuple75[1] is object[] { Length: 2 } tuple76)
-            {
-                object temp77 = Pass_cerl_inline.Run_get_clause_extras_1(tuple76[0]);
-                if (!(temp77 is object[] { Length: 4 } tuple78))
-                {
-                    throw Failure("badmatch", temp77);
-                }
-                _ = temp77;
-                object temp79 = Pass_cerl.Run_clause_body_1(tuple76[0]);
-                object temp80 = Pass_cerl_inline.Run_i_5(temp79, arg2, tuple78[1], tuple78[2], tuple57[1]);
-                if (!(temp80 is object[] { Length: 2 } tuple81))
-                {
-                    throw Failure("badmatch", temp80);
-                }
-                _ = temp80;
-                object temp82 = Pass_cerl.Run_clause_pats_1(tuple78[0]);
-                object temp83 = Pass_cerl.Run_clause_guard_1(tuple78[0]);
-                object temp84 = Pass_cerl.Run_update_c_clause_4(tuple78[0], temp82, temp83, tuple81[0]);
-                _ = temp84;
-                object temp85 = new Link(temp84, Empty);
-                object temp86 = new object[] { temp62, temp22, tuple49[1], temp85 };
-                return new object[] { "true", temp86, tuple81[1] };
-            }
-            throw Failure("case_clause", temp63);
-    }
-
-    // cerl_inline:i_clause_head/5
-    internal static object Run_i_clause_head_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_clause_pats_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_cerl_clauses.Run_match_list_2(temp2, arg1);
-            object result4;
-            if (temp3 is object[] { Length: 2 } tuple5)
-            {
-                result4 = tuple5[1];
-            }
-            else if (temp3 is "none")
-            {
-                result4 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                throw Failure("case_clause", temp3);
-            }
-            object temp6 = result4;
-            _ = temp6;
-            object temp7 = Pass_cerl.Run_clause_vars_1(arg0);
-            object temp8 = Pass_cerl_inline.Run_bind_locals_4(temp7, arg2, arg3, arg4);
-            if (!(temp8 is object[] { Length: 4 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = Pass_cerl_inline.Run_get_size_limit_1(tuple9[3]);
-            object temp11 = Pass_cerl_inline.Run_new_passive_size_2(temp10, tuple9[3]);
-            _ = temp11;
-            object temp17 = new Closure(2, args12 =>
-            {
-                object result14;
-                object merged_P_15;
-                object merged_S_i_16;
-                    result14 = Pass_cerl_inline.Run_i_pattern_6(args12[0], tuple9[1], tuple9[2], arg2, arg3, args12[1]);
-                merged_P_15 = args12[0];
-                merged_S_i_16 = args12[1];
-                return result14;
-            });
-            object temp18 = Builtin("lists", "mapfoldl", new object[] { temp17, temp11, temp2 });
-            if (!(temp18 is object[] { Length: 2 } tuple19))
-            {
-                throw Failure("badmatch", temp18);
-            }
-            _ = temp18;
-            object temp20 = Pass_cerl.Run_clause_guard_1(arg0);
-            object temp21 = Pass_cerl_inline.Run_add_match_bindings_2(temp6, temp20);
-            _ = temp21;
-            object temp22 = Pass_cerl.Run_clause_body_1(arg0);
-            object temp23 = Pass_cerl_inline.Run_add_match_bindings_2(temp6, temp22);
-            _ = temp23;
-            object temp24 = Pass_cerl_inline.Run_i_5(temp21, "value", tuple9[1], tuple9[2], tuple19[1]);
-            if (!(temp24 is object[] { Length: 2 } tuple25))
-            {
-                throw Failure("badmatch", temp24);
-            }
-            _ = temp24;
-            object temp26 = Pass_cerl.Run_is_literal_1(tuple25[0]);
-            object result27;
-            if (temp26 is "true")
-            {
-                result27 = Pass_cerl_inline.Run_revert_size_2(tuple19[1], tuple25[1]);
-            }
-            else if (temp26 is "false")
-            {
-                result27 = tuple25[1];
-            }
-            else
-            {
-                throw Failure("case_clause", temp26);
-            }
-            object temp28 = result27;
-            _ = temp28;
-            object temp29 = Pass_cerl_inline.Run_get_size_value_1(temp28);
-            _ = temp29;
-            object temp30 = Pass_cerl.Run_update_c_clause_4(arg0, tuple19[0], tuple25[0], temp23);
-            _ = temp30;
-            object temp31 = Pass_cerl_inline.Run_set_clause_extras_4(temp30, tuple9[1], tuple9[2], temp29);
-            object temp32 = Pass_cerl_inline.Run_revert_size_2(arg4, temp28);
-            return new object[] { temp31, temp32 };
-    }
-
-    // cerl_inline:add_match_bindings/2
-    internal static object Run_add_match_bindings_2(object arg0, object arg1)
-    {
-            object temp2 = Pass_cerl.Run_is_literal_1(arg1);
-            if (temp2 is "true")
-            {
-                return arg1;
-            }
-            if (temp2 is "false")
-            {
-                var items4 = new List<object>();
-                object temp5 = arg0;
-                foreach (object item6 in Each(temp5))
-                {
-                    if (!(item6 is object[] { Length: 2 } tuple7))
-                    {
-                        throw Failure("badmatch", item6);
-                    }
-                    if (Truth(Binary("=/=", tuple7[1], "any")))
-                    {
-                        items4.Add(tuple7[0]);
-                    }
-                }
-                object temp8 = From(items4);
-                _ = temp8;
-                var items9 = new List<object>();
-                object temp10 = arg0;
-                foreach (object item11 in Each(temp10))
-                {
-                    if (!(item11 is object[] { Length: 2 } tuple12))
-                    {
-                        throw Failure("badmatch", item11);
-                    }
-                    if (Truth(Binary("=/=", tuple12[1], "any")))
-                    {
-                        object temp13 = Pass_cerl.Run_get_ann_1(tuple12[1]);
-                        items9.Add(Builtin("erlang", "hd", new object[] { temp13 }));
-                    }
-                }
-                object temp14 = From(items9);
-                _ = temp14;
-                object temp15 = Pass_cerl.Run_c_values_1(temp14);
-                return Pass_cerl.Run_c_let_3(temp8, temp15, arg1);
-            }
-            throw Failure("case_clause", temp2);
-    }
-
-    // cerl_inline:i_clause_body/3
-    internal static object Run_i_clause_body_3(object arg0, object arg1, object arg2)
-    {
-            object temp2 = Pass_cerl_inline.Run_get_clause_extras_1(arg0);
-            if (!(temp2 is object[] { Length: 4 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_cerl_inline.Run_count_size_2(tuple3[3], arg2);
-            _ = temp4;
-            object temp5 = Pass_cerl.Run_clause_body_1(tuple3[0]);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, arg1, tuple3[1], tuple3[2], temp4);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_clause_pats_1(tuple3[0]);
-            object temp9 = Pass_cerl.Run_clause_guard_1(tuple3[0]);
-            object temp10 = Pass_cerl.Run_update_c_clause_4(tuple3[0], temp8, temp9, tuple7[0]);
-            _ = temp10;
-            return new object[] { temp10, tuple7[1] };
-    }
-
-    // cerl_inline:get_clause_extras/1
-    internal static object Run_get_clause_extras_1(object arg0)
-    {
-            object temp2 = Pass_cerl.Run_get_ann_1(arg0);
-            if (!(temp2 is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_cerl.Run_set_ann_2(arg0, cons3.Tail);
-            return new object[] { temp5, tuple4[0], tuple4[1], tuple4[2] };
-    }
-
-    // cerl_inline:set_clause_extras/4
-    internal static object Run_set_clause_extras_4(object arg0, object arg1, object arg2, object arg3)
-    {
-            object temp2 = new object[] { arg1, arg2, arg3 };
-            object temp3 = Pass_cerl.Run_get_ann_1(arg0);
-            object temp4 = new Link(temp2, temp3);
-            _ = temp4;
-            return Pass_cerl.Run_set_ann_2(arg0, temp4);
-    }
-
-    // cerl_inline:i_fun/5
-    internal static object Run_i_fun_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = arg1;
-            if (temp2 is "effect")
-            {
-                object temp4 = Pass_cerl_inline.Run_void_0();
-                object temp5 = Pass_cerl_inline.Run_weight_1("literal");
-                object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, arg4);
-                return new object[] { temp4, temp6 };
-            }
-            if (temp2 is "value")
-            {
-                object temp7 = Pass_cerl.Run_fun_vars_1(arg0);
-                _ = temp7;
-                object temp8 = Pass_cerl_inline.Run_bind_locals_4(temp7, arg2, arg3, arg4);
-                if (!(temp8 is object[] { Length: 4 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Pass_cerl_inline.Run_i_params_3(temp7, tuple9[1], tuple9[2]);
-                _ = temp10;
-                object temp11 = Pass_cerl.Run_fun_body_1(arg0);
-                object temp12 = Pass_cerl_inline.Run_i_5(temp11, "value", tuple9[1], tuple9[2], tuple9[3]);
-                if (!(temp12 is object[] { Length: 2 } tuple13))
-                {
-                    throw Failure("badmatch", temp12);
-                }
-                _ = temp12;
-                object temp14 = Pass_cerl_inline.Run_weight_1("fun");
-                object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
-                _ = temp15;
-                object temp16 = Pass_cerl.Run_c_fun_2(temp10, tuple13[0]);
-                object temp17 = Pass_cerl.Run_get_ann_1(arg0);
-                object temp18 = Pass_cerl_inline.Run_kill_id_anns_1(temp17);
-                object temp19 = Pass_cerl.Run_set_ann_2(temp16, temp18);
-                return new object[] { temp19, temp15 };
-            }
-            if (temp2 is object[] { Length: 4 } tuple20 && tuple20[0] is "app")
-            {
-                return Pass_cerl_inline.Run_inline_5(arg0, arg1, arg2, arg3, arg4);
-            }
-            throw Failure("case_clause", temp2);
-    }
-
-    // cerl_inline:i_letrec/5
-    internal static object Run_i_letrec_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl.Run_get_ann_1(arg0);
-            object temp3 = Builtin("lists", "member", new object[] { "no_inline", temp2 });
-            _ = temp3;
-            object temp4 = Pass_cerl.Run_letrec_defs_1(arg0);
-            object temp5 = Pass_cerl.Run_letrec_body_1(arg0);
-            object temp6 = ListOn(Empty, new object[] {  });
-            object temp7 = Pass_cerl_inline.Run_i_letrec_8(temp4, temp5, temp6, arg1, arg2, arg3, temp3, arg4);
-            if (!(temp7 is object[] { Length: 4 } tuple8))
-            {
-                throw Failure("badmatch", temp7);
-            }
-            _ = temp7;
-            object temp9 = tuple8[0];
-            if (ReferenceEquals(temp9, Empty))
-            {
-                return new object[] { tuple8[1], tuple8[3] };
-            }
-                object temp11 = Pass_cerl_inline.Run_weight_1("letrec");
-                object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple8[3]);
-                _ = temp12;
-                object temp13 = Pass_cerl.Run_update_c_letrec_3(arg0, tuple8[0], tuple8[1]);
-                return new object[] { temp13, temp12 };
-    }
-
-    // cerl_inline:i_letrec/8
-    internal static object Run_i_letrec_8(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7)
-    {
-            object temp8 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_6;
-                object merged_S_i_7;
-                if (args2[0] is object[] { Length: 2 } tuple5)
-                {
-                    result4 = Pass_cerl_inline.Run_make_opnd_5(tuple5[1], "undefined", "undefined", arg6, args2[1]);
-                    merged_E_6 = tuple5[1];
-                    merged_S_i_7 = args2[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp9 = Builtin("lists", "mapfoldl", new object[] { temp8, arg7, arg0 });
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            var items11 = new List<object>();
-            object temp12 = arg0;
-            foreach (object item13 in Each(temp12))
-            {
-                if (!(item13 is object[] { Length: 2 } tuple14))
-                {
-                    throw Failure("badmatch", item13);
-                }
-                items11.Add(tuple14[0]);
-            }
-            object temp15 = From(items11);
-            object temp16 = Pass_cerl_inline.Run_bind_recursive_5(temp15, tuple10[0], arg4, arg5, tuple10[1]);
-            if (!(temp16 is object[] { Length: 4 } tuple17))
-            {
-                throw Failure("badmatch", temp16);
-            }
-            _ = temp16;
-            object temp34 = new Closure(2, args18 =>
-            {
-                object result20;
-                object merged_X_31;
-                object merged_S_i_32;
-                object merged_Name_33;
-                    object temp21 = Pass_cerl.Run_var_name_1(args18[0]);
-                    object temp22 = Pass_cerl_inline.Run_ren__map_2(temp21, tuple17[1]);
-                    _ = temp22;
-                    object temp23 = Pass_cerl_inline.Run_env__lookup_2(temp22, tuple17[2]);
                     object result24;
-                    if (temp23 is object[] { Length: 2 } tuple25 && tuple25[0] is "ok")
-                    {
-                        object temp26 = Pass_cerl_inline.Run_i_letrec_export_2(tuple25[1], args18[1]);
-                        _ = temp26;
-                        object temp27 = Pass_cerl_inline.Run_ref_to_var_1(tuple25[1]);
-                        result24 = new object[] { temp27, temp26 };
-                    }
-                    else if (temp23 is "error")
-                    {
-                        object temp28 = Pass_cerl.Run_var_name_1(args18[0]);
-                        if (!(temp28 is object[] { Length: 2 } tuple29))
-                        {
-                            throw Failure("badmatch", temp28);
-                        }
-                        _ = temp28;
-                        object temp30 = ListOn(Empty, new object[] { tuple29[0], tuple29[1] });
-                        _ = Pass_cerl_inline.Run_report_warning_2(Text("export \u0060~w\u0027/~w not defined.\n"), temp30);
-                        result24 = new object[] { args18[0], args18[1] };
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp23);
-                    }
-                    result20 = result24;
-                merged_X_31 = args18[0];
-                merged_S_i_32 = args18[1];
-                merged_Name_33 = temp22;
-                return result20;
-            });
-            object temp35 = Builtin("lists", "mapfoldl", new object[] { temp34, tuple17[3], arg2 });
-            if (!(temp35 is object[] { Length: 2 } tuple36))
-            {
-                throw Failure("badmatch", temp35);
+                    object merged_E1_25;
+                    object merged_E2_26;
+                    result24 = Pass_cerl_inline.Run_make_seq_2(args22[0], args22[1]);
+                    merged_E1_25 = args22[0];
+                    merged_E2_26 = args22[1];
+
+                    return result24;
+                }
+                );
+                object temp28 = Pass_cerl_inline.Run_void_0();
+                object temp29 = Builtin("lists", "foldl", new object[] { temp27, temp28, tuple21[0] });
+                _ = temp29;
+
+                return new object[] { temp29, tuple21[1] };
             }
-            _ = temp35;
-            object temp37 = Pass_cerl_inline.Run_i_5(arg1, arg3, tuple17[1], tuple17[2], tuple36[1]);
+            object temp35 = new Closure(
+                2,
+                args30 =>
+            {
+                object result32;
+                object merged_E_i_33;
+                object merged_S_i_34;
+                result32 = Pass_cerl_inline.Run_i_5(
+                    args30[0],
+                    "value",
+                    arg2,
+                    arg3,
+                    args30[1]
+                );
+                merged_E_i_33 = args30[0];
+                merged_S_i_34 = args30[1];
+
+                return result32;
+            }
+            );
+            object temp36 = Pass_cerl.Run_data_es_1(arg0);
+            object temp37 = Builtin("lists", "mapfoldl", new object[] { temp35, arg4, temp36 });
             if (!(temp37 is object[] { Length: 2 } tuple38))
             {
                 throw Failure("badmatch", temp37);
             }
             _ = temp37;
-            object temp39 = Pass_cerl_inline.Run_keep_referenced_2(tuple17[0], tuple38[1]);
-            _ = temp39;
-            object temp52 = new Closure(2, args40 =>
-            {
-                object result42;
-                object merged_R_48;
-                object merged_S_i_49;
-                object merged_E_1_50;
-                object merged_S_1_51;
-                    object temp43 = Record(args40[0], "ref", 4)[2];
-                    object temp44 = Pass_cerl_inline.Run_visit_2(temp43, args40[1]);
-                    if (!(temp44 is object[] { Length: 2 } tuple45))
-                    {
-                        throw Failure("badmatch", temp44);
-                    }
-                    _ = temp44;
-                    object temp46 = Pass_cerl_inline.Run_ref_to_var_1(args40[0]);
-                    object temp47 = new object[] { temp46, tuple45[0] };
-                    result42 = new object[] { temp47, tuple45[1] };
-                merged_R_48 = args40[0];
-                merged_S_i_49 = args40[1];
-                merged_E_1_50 = tuple45[0];
-                merged_S_1_51 = tuple45[1];
-                return result42;
-            });
-            object temp53 = Builtin("lists", "mapfoldl", new object[] { temp52, tuple38[1], temp39 });
-            if (!(temp53 is object[] { Length: 2 } tuple54))
-            {
-                throw Failure("badmatch", temp53);
-            }
-            _ = temp53;
-            return new object[] { tuple54[0], tuple38[0], tuple36[0], tuple54[1] };
+            object temp39 = Pass_cerl_inline.Run_weight_1("data");
+            object temp40 = Builtin("erlang", "length", new object[] { tuple38[0] });
+            object temp41 = Pass_cerl_inline.Run_weight_1("element");
+            object temp42 = Binary("*", temp40, temp41);
+            object temp43 = Binary("\u002B", temp39, temp42);
+            _ = temp43;
+            object temp44 = Pass_cerl_inline.Run_count_size_2(temp43, tuple38[1]);
+            _ = temp44;
+            object temp45 = Pass_cerl.Run_data_type_1(arg0);
+            object temp46 = Pass_cerl.Run_update_data_3(arg0, temp45, tuple38[0]);
+
+            return new object[] { temp46, temp44 };
+        }
+        throw Failure("case_clause", temp2);
     }
 
-    // cerl_inline:i_letrec_export/2
-    internal static object Run_i_letrec_export_2(object arg0, object arg1)
+    // cerl_inline:i_var/5
+    internal static object Run_i_var_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Record(arg0, "ref", 4)[2];
-            _ = temp2;
-            object temp3 = Record(temp2, "opnd", 7)[4];
-            object temp4 = Pass_cerl_inline.Run_st__mark_inner_pending_2(temp3, arg1);
-            _ = temp4;
-            object temp5 = Pass_cerl_inline.Run_visit_2(temp2, temp4);
-            if (!(temp5 is object[] { Length: 2 } tuple6))
+        object temp2 = arg1;
+        if (temp2 is "effect")
+        {
+            object temp4 = Pass_cerl_inline.Run_void_0();
+            object temp5 = Pass_cerl_inline.Run_weight_1("literal");
+            object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, arg4);
+
+            return new object[] { temp4, temp6 };
+        }
+        object temp7 = Pass_cerl.Run_var_name_1(arg0);
+        _ = temp7;
+        object temp8 = Pass_cerl_inline.Run_ren__map_2(temp7, arg2);
+        object temp9 = Pass_cerl_inline.Run_env__lookup_2(temp8, arg3);
+        if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "ok")
+        {
+            object temp12 = Record(tuple11[1], "ref", 4)[2];
+            if (temp12 is "undefined")
             {
-                throw Failure("badmatch", temp5);
+                return Pass_cerl_inline.Run_residualize_var_2(tuple11[1], arg4);
             }
+
+            return Pass_cerl_inline.Run_i_var_1_5(
+                tuple11[1],
+                temp12,
+                arg1,
+                arg3,
+                arg4
+            );
+        }
+        if (temp9 is "error")
+        {
+            object temp14 = Pass_cerl_inline.Run_weight_1("var");
+            object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, arg4);
+
+            return new object[] { arg0, temp15 };
+        }
+        throw Failure("case_clause", temp9);
+    }
+
+    // cerl_inline:i_var_1/5
+    internal static object Run_i_var_1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Record(arg1, "opnd", 7)[4];
+        _ = temp2;
+        object temp3 = Pass_cerl_inline.Run_st__test_inner_pending_2(temp2, arg4);
+        if (temp3 is "true")
+        {
+            return Pass_cerl_inline.Run_residualize_var_2(arg0, arg4);
+        }
+        if (temp3 is "false")
+        {
+            object temp5 = Pass_cerl_inline.Run_st__mark_inner_pending_2(temp2, arg4);
             _ = temp5;
-            object temp7 = Record(temp2, "opnd", 7)[4];
-            object temp8 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp7, tuple6[1]);
-            object temp9 = Pass_cerl_inline.Run_residualize_var_2(arg0, temp8);
-            if (!(temp9 is object[] { Length: 2 } tuple10))
+            object tried6;
+            try
             {
-                throw Failure("badmatch", temp9);
+                tried6 = Pass_cerl_inline.Run_visit_2(arg1, temp5);
             }
-            _ = temp9;
-            return tuple10[1];
+            catch (Fault exc7)
+            {
+                object temp8 = exc7.Triple;
+                if (temp8 is object[] { Length: 3 } tuple10 && tuple10[0] is "throw")
+                {
+                    object temp11 = Record(arg1, "opnd", 7)[4];
+                    object temp12 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp11, temp5);
+                    _ = temp12;
+
+                    return Builtin("erlang", "throw", new object[] { tuple10[1] });
+                }
+                throw;
+            }
+            if (tried6 is object[] { Length: 2 } tuple14)
+            {
+                object temp15 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp2, tuple14[1]);
+                _ = temp15;
+
+                return Pass_cerl_inline.Run_copy_6(
+                    arg0,
+                    arg1,
+                    tuple14[0],
+                    arg2,
+                    arg3,
+                    temp15
+                );
+            }
+            throw Failure("try_clause", tried6);
+        }
+        throw Failure("case_clause", temp3);
     }
 
-    // cerl_inline:i_apply/5
-    internal static object Run_i_apply_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    // cerl_inline:i_values/5
+    internal static object Run_i_values_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp7 = new Closure(2, args2 =>
+        return CompleteTransfers(Step_Run_i_values_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
+    }
+
+    internal static object Step_Run_i_values_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_values_es_1(arg0);
+        if (temp2 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+        {
+            return Transfer(() => Pass_cerl_inline.Step_Run_i_5(
+                cons4.Head,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            ));
+        }
+        object temp5 = arg1;
+        if (temp5 is "effect")
+        {
+            object temp12 = new Closure(
+                2,
+                args7 =>
             {
-                object result4;
-                object merged_E_i_5;
-                object merged_S_i_6;
-                    result4 = Pass_cerl_inline.Run_make_opnd_4(args2[0], arg2, arg3, args2[1]);
-                merged_E_i_5 = args2[0];
-                merged_S_i_6 = args2[1];
-                return result4;
-            });
-            object temp8 = Pass_cerl.Run_apply_args_1(arg0);
-            object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg4, temp8 });
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
+                object result9;
+                object merged_E_i_10;
+                object merged_S_i_11;
+                result9 = Pass_cerl_inline.Run_i_5(
+                    args7[0],
+                    "effect",
+                    arg2,
+                    arg3,
+                    args7[1]
+                );
+                merged_E_i_10 = args7[0];
+                merged_S_i_11 = args7[1];
+
+                return result9;
             }
-            _ = temp9;
-            object temp11 = Pass_cerl_inline.Run_st__new_app_loc_1(tuple10[1]);
+            );
+            object temp13 = Builtin("lists", "mapfoldl", new object[] { temp12, arg4, temp2 });
+            if (!(temp13 is object[] { Length: 2 } tuple14))
+            {
+                throw Failure("badmatch", temp13);
+            }
+            _ = temp13;
+            object temp20 = new Closure(
+                2,
+                args15 =>
+            {
+                object result17;
+                object merged_E1_18;
+                object merged_E2_19;
+                result17 = Pass_cerl_inline.Run_make_seq_2(args15[0], args15[1]);
+                merged_E1_18 = args15[0];
+                merged_E2_19 = args15[1];
+
+                return result17;
+            }
+            );
+            object temp21 = Pass_cerl_inline.Run_void_0();
+            object temp22 = Builtin("lists", "foldl", new object[] { temp20, temp21, tuple14[0] });
+            _ = temp22;
+
+            return new object[] { temp22, tuple14[1] };
+        }
+        object temp28 = new Closure(
+            2,
+            args23 =>
+        {
+            object result25;
+            object merged_E_i_26;
+            object merged_S_i_27;
+            result25 = Pass_cerl_inline.Run_i_5(
+                args23[0],
+                "value",
+                arg2,
+                arg3,
+                args23[1]
+            );
+            merged_E_i_26 = args23[0];
+            merged_S_i_27 = args23[1];
+
+            return result25;
+        }
+        );
+        object temp29 = Builtin("lists", "mapfoldl", new object[] { temp28, arg4, temp2 });
+        if (!(temp29 is object[] { Length: 2 } tuple30))
+        {
+            throw Failure("badmatch", temp29);
+        }
+        _ = temp29;
+        object temp31 = Pass_cerl_inline.Run_weight_1("values");
+        object temp32 = Pass_cerl_inline.Run_count_size_2(temp31, tuple30[1]);
+        _ = temp32;
+        object temp33 = Pass_cerl.Run_update_c_values_2(arg0, tuple30[0]);
+
+        return new object[] { temp33, temp32 };
+    }
+
+    // cerl_inline:i_let/5
+    internal static object Run_i_let_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_let_vars_1(arg0);
+        if (temp2 is Link cons4 && ReferenceEquals(cons4.Tail, Empty))
+        {
+            return Pass_cerl_inline.Run_i_let_1_6(
+                cons4.Head,
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
+        }
+        object temp5 = Pass_cerl.Run_let_arg_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Builtin("erlang", "length", new object[] { temp2 });
+        object temp9 = Pass_cerl_inline.Run_result_1(tuple7[0]);
+        object temp10 = Pass_cerl_inline.Run_get_components_2(temp8, temp9);
+        if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "true")
+        {
+            object temp13 = Pass_cerl_inline.Run_i_let_2_7(
+                temp2,
+                tuple12[1],
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                tuple7[1]
+            );
+            if (!(temp13 is object[] { Length: 2 } tuple14))
+            {
+                throw Failure("badmatch", temp13);
+            }
+            _ = temp13;
+            object temp15 = Pass_cerl_inline.Run_hoist_effects_2(tuple7[0], tuple14[0]);
+
+            return new object[] { temp15, tuple14[1] };
+        }
+        if (temp10 is "false")
+        {
+            object temp16 = Pass_cerl_inline.Run_bind_locals_4(
+                temp2,
+                arg2,
+                arg3,
+                tuple7[1]
+            );
+            if (!(temp16 is object[] { Length: 4 } tuple17))
+            {
+                throw Failure("badmatch", temp16);
+            }
+            _ = temp16;
+            object temp18 = Pass_cerl_inline.Run_i_params_3(temp2, tuple17[1], tuple17[2]);
+            _ = temp18;
+            object temp19 = Pass_cerl.Run_let_body_1(arg0);
+            object temp20 = Pass_cerl_inline.Run_i_5(
+                temp19,
+                "value",
+                tuple17[1],
+                tuple17[2],
+                tuple17[3]
+            );
+            if (!(temp20 is object[] { Length: 2 } tuple21))
+            {
+                throw Failure("badmatch", temp20);
+            }
+            _ = temp20;
+            object temp22 = Pass_cerl_inline.Run_weight_1("let");
+            object temp23 = Pass_cerl_inline.Run_count_size_2(temp22, tuple21[1]);
+            _ = temp23;
+            object temp24 = Pass_cerl.Run_update_c_let_4(
+                arg0,
+                temp18,
+                tuple7[0],
+                tuple21[0]
+            );
+
+            return new object[] { temp24, temp23 };
+        }
+        throw Failure("case_clause", temp10);
+    }
+
+    // cerl_inline:i_let_1/6
+    internal static object Run_i_let_1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
+        object temp2 = Pass_cerl.Run_let_arg_1(arg1);
+        object temp3 = Pass_cerl_inline.Run_make_opnd_4(
+            temp2,
+            arg3,
+            arg4,
+            arg5
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = new Link(arg0, Empty);
+        object temp6 = new Link(tuple4[0], Empty);
+        object temp7 = Pass_cerl_inline.Run_bind_locals_5(
+            temp5,
+            temp6,
+            arg3,
+            arg4,
+            tuple4[1]
+        );
+        if (!(temp7 is object[] { Length: 4 } tuple8 && tuple8[0] is Link cons9 && ReferenceEquals(cons9.Tail, Empty)))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp10 = Pass_cerl.Run_let_body_1(arg1);
+        object temp11 = Pass_cerl_inline.Run_i_5(
+            temp10,
+            arg2,
+            tuple8[1],
+            tuple8[2],
+            tuple8[3]
+        );
+        if (!(temp11 is object[] { Length: 2 } tuple12))
+        {
+            throw Failure("badmatch", temp11);
+        }
+        _ = temp11;
+        object temp13 = new Link(cons9.Head, Empty);
+        object temp14 = new Link(tuple4[0], Empty);
+
+        return Pass_cerl_inline.Run_i_let_3_4(
+            temp13,
+            temp14,
+            tuple12[0],
+            tuple12[1]
+        );
+    }
+
+    // cerl_inline:i_let_2/7
+    internal static object Run_i_let_2_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
+    {
+        object temp8 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_i_6;
+            object merged_S_i_7;
+            object temp5 = Pass_cerl_inline.Run_ren__identity_0();
+            result4 = Pass_cerl_inline.Run_make_opnd_4(
+                args2[0],
+                temp5,
+                arg5,
+                args2[1]
+            );
+            merged_E_i_6 = args2[0];
+            merged_S_i_7 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp9 = Builtin("lists", "mapfoldl", new object[] { temp8, arg6, arg1 });
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = Pass_cerl_inline.Run_bind_locals_5(
+            arg0,
+            tuple10[0],
+            arg4,
+            arg5,
+            tuple10[1]
+        );
+        if (!(temp11 is object[] { Length: 4 } tuple12))
+        {
+            throw Failure("badmatch", temp11);
+        }
+        _ = temp11;
+        object temp13 = Pass_cerl.Run_let_body_1(arg2);
+        object temp14 = Pass_cerl_inline.Run_i_5(
+            temp13,
+            arg3,
+            tuple12[1],
+            tuple12[2],
+            tuple12[3]
+        );
+        if (!(temp14 is object[] { Length: 2 } tuple15))
+        {
+            throw Failure("badmatch", temp14);
+        }
+        _ = temp14;
+
+        return Pass_cerl_inline.Run_i_let_3_4(
+            tuple12[0],
+            tuple10[0],
+            tuple15[0],
+            tuple15[1]
+        );
+    }
+
+    // cerl_inline:i_let_3/4
+    internal static object Run_i_let_3_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        object temp2 = Pass_cerl_inline.Run_make_let_bindings_3(arg0, arg2, arg3);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+
+        return Pass_cerl_inline.Run_residualize_operands_3(arg1, tuple3[0], tuple3[1]);
+    }
+
+    // cerl_inline:i_seq/5
+    internal static object Run_i_seq_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_seq_arg_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "effect",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_seq_body_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            arg1,
+            arg2,
+            arg3,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl_inline.Run_make_seq_2(tuple4[0], tuple7[0]);
+
+        return new object[] { temp8, tuple7[1] };
+    }
+
+    // cerl_inline:i_case/5
+    internal static object Run_i_case_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_case_arg_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl_inline.Run_result_1(tuple4[0]);
+        _ = temp5;
+        object temp6 = Pass_cerl_inline.Run_safe_context_1(arg1);
+        _ = temp6;
+        object temp7 = Pass_cerl.Run_case_arity_1(arg0);
+        object temp8 = Pass_cerl_inline.Run_get_components_2(temp7, temp5);
+        object result9;
+        if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is "true")
+        {
+            result9 = Pass_cerl_inline.Run_i_case_1_6(
+                tuple10[1],
+                arg0,
+                temp6,
+                arg2,
+                arg3,
+                tuple4[1]
+            );
+        }
+        else if (temp8 is "false")
+        {
+            object temp11 = ListOn(Empty, new object[] { });
+            result9 = Pass_cerl_inline.Run_i_case_1_6(
+                temp11,
+                arg0,
+                temp6,
+                arg2,
+                arg3,
+                tuple4[1]
+            );
+        }
+        else
+        {
+            throw Failure("case_clause", temp8);
+        }
+        object temp12 = result9;
+        if (!(temp12 is object[] { Length: 2 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = Pass_cerl_inline.Run_hoist_effects_2(tuple4[0], tuple13[0]);
+
+        return new object[] { temp14, tuple13[1] };
+    }
+
+    // cerl_inline:i_case_1/6
+    internal static object Run_i_case_1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
+        object temp2 = Pass_cerl.Run_case_clauses_1(arg1);
+        object temp3 = Pass_cerl_inline.Run_i_clauses_6(
+            arg0,
+            temp2,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        );
+        if (temp3 is object[] { Length: 3 } tuple5 && tuple5[0] is "false" && tuple5[1] is object[] { Length: 4 } tuple6)
+        {
+            object result7;
+            if (Guard(() =>
+            {
+                object temp8 = ListOn(Empty, new object[] { });
+
+                return Binary("=:=", tuple6[3], temp8);
+            }))
+            {
+                result7 = Pass_cerl_inline.Run_report_warning_1(Text("empty list of clauses in residual program!.\n"));
+            }
+            else if (Guard(() =>
+            {
+                return "true";
+            }))
+            {
+                result7 = "ok";
+            }
+            else
+            {
+                throw Failure("if_clause");
+            }
+            _ = result7;
+            object temp9 = Pass_cerl.Run_c_values_1(tuple6[0]);
+            object temp10 = Pass_cerl_inline.Run_ren__identity_0();
+            object temp11 = Pass_cerl_inline.Run_i_5(
+                temp9,
+                "value",
+                temp10,
+                tuple6[2],
+                tuple5[2]
+            );
             if (!(temp11 is object[] { Length: 2 } tuple12))
             {
                 throw Failure("badmatch", temp11);
             }
             _ = temp11;
-            object temp13 = new object[] { "app", tuple10[0], arg1, tuple12[0] };
+            object temp13 = Pass_cerl_inline.Run_i_case_2_4(
+                tuple6[3],
+                tuple12[0],
+                arg1,
+                tuple12[1]
+            );
+            if (!(temp13 is object[] { Length: 2 } tuple14))
+            {
+                throw Failure("badmatch", temp13);
+            }
             _ = temp13;
-            object temp14 = Pass_cerl.Run_apply_op_1(arg0);
-            object temp15 = Pass_cerl_inline.Run_i_5(temp14, temp13, arg2, arg3, tuple12[1]);
-            if (!(temp15 is object[] { Length: 2 } tuple16))
+
+            return Pass_cerl_inline.Run_i_case_3_4(
+                tuple6[1],
+                tuple6[2],
+                tuple14[0],
+                tuple14[1]
+            );
+        }
+        if (temp3 is object[] { Length: 3 } tuple15 && tuple15[0] is "true" && tuple15[1] is object[] { Length: 4 } tuple16 && tuple16[3] is Link cons17 && ReferenceEquals(cons17.Tail, Empty))
+        {
+            object temp18 = Pass_cerl.Run_clause_body_1(cons17.Head);
+
+            return Pass_cerl_inline.Run_i_case_3_4(
+                tuple16[1],
+                tuple16[2],
+                temp18,
+                tuple15[2]
+            );
+        }
+        throw Failure("case_clause", temp3);
+    }
+
+    // cerl_inline:i_case_2/4
+    internal static object Run_i_case_2_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        object temp2 = Pass_cerl_inline.Run_equivalent_clauses_1(arg0);
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_cerl_inline.Run_weight_1("case");
+            object temp5 = Pass_cerl_inline.Run_weight_1("clause");
+            object temp6 = Builtin("erlang", "length", new object[] { arg0 });
+            object temp7 = Binary("*", temp5, temp6);
+            object temp8 = Binary("\u002B", temp4, temp7);
+            _ = temp8;
+            object temp9 = Pass_cerl_inline.Run_count_size_2(temp8, arg3);
+            _ = temp9;
+            object temp10 = Pass_cerl.Run_update_c_case_3(arg2, arg1, arg0);
+
+            return new object[] { temp10, temp9 };
+        }
+        if (temp2 is "true")
+        {
+            object temp11 = Pass_cerl_clauses.Run_any_catchall_1(arg0);
+            if (temp11 is "true")
             {
-                throw Failure("badmatch", temp15);
+                object temp13 = Builtin("erlang", "hd", new object[] { arg0 });
+                object temp14 = Pass_cerl.Run_clause_body_1(temp13);
+                object temp15 = Pass_cerl_inline.Run_make_seq_2(arg1, temp14);
+                _ = temp15;
+
+                return new object[] { temp15, arg3 };
             }
+            if (temp11 is "false")
+            {
+                object temp16 = Pass_cerl_inline.Run_void_0();
+                object temp17 = Pass_cerl_inline.Run_set_clause_bodies_2(arg0, temp16);
+                object temp18 = Pass_cerl.Run_update_c_case_3(arg2, arg1, temp17);
+                _ = temp18;
+                object temp19 = Builtin("erlang", "hd", new object[] { arg0 });
+                object temp20 = Pass_cerl.Run_clause_body_1(temp19);
+                object temp21 = Pass_cerl_inline.Run_make_seq_2(temp18, temp20);
+
+                return new object[] { temp21, arg3 };
+            }
+            throw Failure("case_clause", temp11);
+        }
+        throw Failure("case_clause", temp2);
+    }
+
+    // cerl_inline:i_case_3/4
+    internal static object Run_i_case_3_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_cerl.Run_var_name_1(item4);
+            items2.Add(Pass_cerl_inline.Run_env__get_2(temp5, arg1));
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+        object temp7 = Pass_cerl_inline.Run_make_let_bindings_3(temp6, arg2, arg3);
+        if (!(temp7 is object[] { Length: 2 } tuple8))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        var items9 = new List<object>();
+        object temp10 = temp6;
+        foreach (object item11 in Each(temp10))
+        {
+            items9.Add(Record(item11, "ref", 4)[2]);
+        }
+        object temp12 = From(items9);
+        _ = temp12;
+
+        return Pass_cerl_inline.Run_residualize_operands_3(temp12, tuple8[0], tuple8[1]);
+    }
+
+    // cerl_inline:i_clauses/5
+    internal static object Run_i_clauses_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_inline.Run_i_clauses_6(
+            temp2,
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        );
+    }
+
+    // cerl_inline:i_clauses/6
+    internal static object Run_i_clauses_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
+    {
+        object temp16 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_10;
+            object merged_Vs_11;
+            object merged_Env_i_12;
+            object merged_T_13;
+            object merged_Vs1_14;
+            object merged_Env1_15;
+            if (args2[1] is object[] { Length: 2 } tuple5)
+            {
+                object temp6 = Pass_cerl_inline.Run_make_template_2(args2[0], tuple5[1]);
+                if (!(temp6 is object[] { Length: 3 } tuple7))
+                {
+                    throw Failure("badmatch", temp6);
+                }
+                _ = temp6;
+                object temp8 = Binary("\u002B\u002B", tuple7[1], tuple5[0]);
+                object temp9 = new object[] { temp8, tuple7[2] };
+                result4 = new object[] { tuple7[0], temp9 };
+                merged_E_10 = args2[0];
+                merged_Vs_11 = tuple5[0];
+                merged_Env_i_12 = tuple5[1];
+                merged_T_13 = tuple7[0];
+                merged_Vs1_14 = tuple7[1];
+                merged_Env1_15 = tuple7[2];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp17 = ListOn(Empty, new object[] { });
+        object temp18 = new object[] { temp17, arg4 };
+        object temp19 = Builtin("lists", "mapfoldl", new object[] { temp16, temp18, arg0 });
+        if (!(temp19 is object[] { Length: 2 } tuple20 && tuple20[1] is object[] { Length: 2 } tuple21))
+        {
+            throw Failure("badmatch", temp19);
+        }
+        _ = temp19;
+        object temp22 = Builtin("lists", "reverse", new object[] { tuple21[0] });
+        _ = temp22;
+        object temp46 = new Closure(
+            2,
+            args23 =>
+        {
+            object result25;
+            object merged_V_36;
+            object merged_Ren_i_37;
+            object merged_Env_i_38;
+            object merged_S_i_39;
+            object merged_E_40;
+            object merged_Opnd_41;
+            object merged_S_1_42;
+            object merged_Ren1_43;
+            object merged_Env1_44;
+            object merged_S_2_45;
+            if (args23[1] is object[] { Length: 3 } tuple26)
+            {
+                object temp27 = Pass_cerl.Run_var_name_1(args23[0]);
+                object temp28 = Pass_cerl_inline.Run_env__get_2(temp27, tuple21[1]);
+                _ = temp28;
+                object temp29 = Pass_cerl_inline.Run_ren__identity_0();
+                object temp30 = Pass_cerl_inline.Run_make_opnd_4(
+                    temp28,
+                    temp29,
+                    tuple26[1],
+                    tuple26[2]
+                );
+                if (!(temp30 is object[] { Length: 2 } tuple31))
+                {
+                    throw Failure("badmatch", temp30);
+                }
+                _ = temp30;
+                object temp32 = new Link(args23[0], Empty);
+                object temp33 = new Link(tuple31[0], Empty);
+                object temp34 = Pass_cerl_inline.Run_bind_locals_5(
+                    temp32,
+                    temp33,
+                    tuple26[0],
+                    tuple26[1],
+                    tuple31[1]
+                );
+                if (!(temp34 is object[] { Length: 4 } tuple35))
+                {
+                    throw Failure("badmatch", temp34);
+                }
+                _ = temp34;
+                result25 = new object[] { tuple35[1], tuple35[2], tuple35[3] };
+                merged_V_36 = args23[0];
+                merged_Ren_i_37 = tuple26[0];
+                merged_Env_i_38 = tuple26[1];
+                merged_S_i_39 = tuple26[2];
+                merged_E_40 = temp28;
+                merged_Opnd_41 = tuple31[0];
+                merged_S_1_42 = tuple31[1];
+                merged_Ren1_43 = tuple35[1];
+                merged_Env1_44 = tuple35[2];
+                merged_S_2_45 = tuple35[3];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result25;
+        }
+        );
+        object temp47 = new object[] { arg3, arg4, arg5 };
+        object temp48 = Builtin("lists", "foldl", new object[] { temp46, temp47, temp22 });
+        if (!(temp48 is object[] { Length: 3 } tuple49))
+        {
+            throw Failure("badmatch", temp48);
+        }
+        _ = temp48;
+        object temp55 = new Closure(
+            2,
+            args50 =>
+        {
+            object result52;
+            object merged_C_53;
+            object merged_S_i_54;
+            result52 = Pass_cerl_inline.Run_i_clause_head_5(
+                args50[0],
+                tuple20[0],
+                tuple49[0],
+                tuple49[1],
+                args50[1]
+            );
+            merged_C_53 = args50[0];
+            merged_S_i_54 = args50[1];
+
+            return result52;
+        }
+        );
+        object temp56 = Builtin("lists", "mapfoldl", new object[] { temp55, tuple49[2], arg1 });
+        if (!(temp56 is object[] { Length: 2 } tuple57))
+        {
+            throw Failure("badmatch", temp56);
+        }
+        _ = temp56;
+        var items58 = new List<object>();
+        object temp59 = tuple20[0];
+        foreach (object item60 in Each(temp59))
+        {
+            object temp61 = Pass_cerl.Run_get_ann_1(item60);
+            items58.Add(Builtin("erlang", "hd", new object[] { temp61 }));
+        }
+        object temp62 = From(items58);
+        _ = temp62;
+        object temp63 = Pass_cerl_clauses.Run_reduce_2(tuple57[0], tuple20[0]);
+        if (temp63 is object[] { Length: 2 } tuple65 && tuple65[0] is "false")
+        {
+            object temp71 = new Closure(
+                2,
+                args66 =>
+            {
+                object result68;
+                object merged_C_69;
+                object merged_S_i_70;
+                result68 = Pass_cerl_inline.Run_i_clause_body_3(args66[0], arg2, args66[1]);
+                merged_C_69 = args66[0];
+                merged_S_i_70 = args66[1];
+
+                return result68;
+            }
+            );
+            object temp72 = Builtin("lists", "mapfoldl", new object[] { temp71, tuple57[1], tuple65[1] });
+            if (!(temp72 is object[] { Length: 2 } tuple73))
+            {
+                throw Failure("badmatch", temp72);
+            }
+            _ = temp72;
+            object temp74 = new object[] { temp62, temp22, tuple49[1], tuple73[0] };
+
+            return new object[] { "false", temp74, tuple73[1] };
+        }
+        if (temp63 is object[] { Length: 2 } tuple75 && tuple75[0] is "true" && tuple75[1] is object[] { Length: 2 } tuple76)
+        {
+            object temp77 = Pass_cerl_inline.Run_get_clause_extras_1(tuple76[0]);
+            if (!(temp77 is object[] { Length: 4 } tuple78))
+            {
+                throw Failure("badmatch", temp77);
+            }
+            _ = temp77;
+            object temp79 = Pass_cerl.Run_clause_body_1(tuple76[0]);
+            object temp80 = Pass_cerl_inline.Run_i_5(
+                temp79,
+                arg2,
+                tuple78[1],
+                tuple78[2],
+                tuple57[1]
+            );
+            if (!(temp80 is object[] { Length: 2 } tuple81))
+            {
+                throw Failure("badmatch", temp80);
+            }
+            _ = temp80;
+            object temp82 = Pass_cerl.Run_clause_pats_1(tuple78[0]);
+            object temp83 = Pass_cerl.Run_clause_guard_1(tuple78[0]);
+            object temp84 = Pass_cerl.Run_update_c_clause_4(
+                tuple78[0],
+                temp82,
+                temp83,
+                tuple81[0]
+            );
+            _ = temp84;
+            object temp85 = new Link(temp84, Empty);
+            object temp86 = new object[] { temp62, temp22, tuple49[1], temp85 };
+
+            return new object[] { "true", temp86, tuple81[1] };
+        }
+        throw Failure("case_clause", temp63);
+    }
+
+    // cerl_inline:i_clause_head/5
+    internal static object Run_i_clause_head_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_clause_pats_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_cerl_clauses.Run_match_list_2(temp2, arg1);
+        object result4;
+        if (temp3 is object[] { Length: 2 } tuple5)
+        {
+            result4 = tuple5[1];
+        }
+        else if (temp3 is "none")
+        {
+            result4 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            throw Failure("case_clause", temp3);
+        }
+        object temp6 = result4;
+        _ = temp6;
+        object temp7 = Pass_cerl.Run_clause_vars_1(arg0);
+        object temp8 = Pass_cerl_inline.Run_bind_locals_4(
+            temp7,
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp8 is object[] { Length: 4 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = Pass_cerl_inline.Run_get_size_limit_1(tuple9[3]);
+        object temp11 = Pass_cerl_inline.Run_new_passive_size_2(temp10, tuple9[3]);
+        _ = temp11;
+        object temp17 = new Closure(
+            2,
+            args12 =>
+        {
+            object result14;
+            object merged_P_15;
+            object merged_S_i_16;
+            result14 = Pass_cerl_inline.Run_i_pattern_6(
+                args12[0],
+                tuple9[1],
+                tuple9[2],
+                arg2,
+                arg3,
+                args12[1]
+            );
+            merged_P_15 = args12[0];
+            merged_S_i_16 = args12[1];
+
+            return result14;
+        }
+        );
+        object temp18 = Builtin("lists", "mapfoldl", new object[] { temp17, temp11, temp2 });
+        if (!(temp18 is object[] { Length: 2 } tuple19))
+        {
+            throw Failure("badmatch", temp18);
+        }
+        _ = temp18;
+        object temp20 = Pass_cerl.Run_clause_guard_1(arg0);
+        object temp21 = Pass_cerl_inline.Run_add_match_bindings_2(temp6, temp20);
+        _ = temp21;
+        object temp22 = Pass_cerl.Run_clause_body_1(arg0);
+        object temp23 = Pass_cerl_inline.Run_add_match_bindings_2(temp6, temp22);
+        _ = temp23;
+        object temp24 = Pass_cerl_inline.Run_i_5(
+            temp21,
+            "value",
+            tuple9[1],
+            tuple9[2],
+            tuple19[1]
+        );
+        if (!(temp24 is object[] { Length: 2 } tuple25))
+        {
+            throw Failure("badmatch", temp24);
+        }
+        _ = temp24;
+        object temp26 = Pass_cerl.Run_is_literal_1(tuple25[0]);
+        object result27;
+        if (temp26 is "true")
+        {
+            result27 = Pass_cerl_inline.Run_revert_size_2(tuple19[1], tuple25[1]);
+        }
+        else if (temp26 is "false")
+        {
+            result27 = tuple25[1];
+        }
+        else
+        {
+            throw Failure("case_clause", temp26);
+        }
+        object temp28 = result27;
+        _ = temp28;
+        object temp29 = Pass_cerl_inline.Run_get_size_value_1(temp28);
+        _ = temp29;
+        object temp30 = Pass_cerl.Run_update_c_clause_4(
+            arg0,
+            tuple19[0],
+            tuple25[0],
+            temp23
+        );
+        _ = temp30;
+        object temp31 = Pass_cerl_inline.Run_set_clause_extras_4(
+            temp30,
+            tuple9[1],
+            tuple9[2],
+            temp29
+        );
+        object temp32 = Pass_cerl_inline.Run_revert_size_2(arg4, temp28);
+
+        return new object[] { temp31, temp32 };
+    }
+
+    // cerl_inline:add_match_bindings/2
+    internal static object Run_add_match_bindings_2(object arg0, object arg1)
+    {
+        object temp2 = Pass_cerl.Run_is_literal_1(arg1);
+        if (temp2 is "true")
+        {
+            return arg1;
+        }
+        if (temp2 is "false")
+        {
+            var items4 = new List<object>();
+            object temp5 = arg0;
+            foreach (object item6 in Each(temp5))
+            {
+                if (!(item6 is object[] { Length: 2 } tuple7))
+                {
+                    throw Failure("badmatch", item6);
+                }
+                if (Truth(Binary("=/=", tuple7[1], "any")))
+                {
+                    items4.Add(tuple7[0]);
+                }
+            }
+            object temp8 = From(items4);
+            _ = temp8;
+            var items9 = new List<object>();
+            object temp10 = arg0;
+            foreach (object item11 in Each(temp10))
+            {
+                if (!(item11 is object[] { Length: 2 } tuple12))
+                {
+                    throw Failure("badmatch", item11);
+                }
+                if (Truth(Binary("=/=", tuple12[1], "any")))
+                {
+                    object temp13 = Pass_cerl.Run_get_ann_1(tuple12[1]);
+                    items9.Add(Builtin("erlang", "hd", new object[] { temp13 }));
+                }
+            }
+            object temp14 = From(items9);
+            _ = temp14;
+            object temp15 = Pass_cerl.Run_c_values_1(temp14);
+
+            return Pass_cerl.Run_c_let_3(temp8, temp15, arg1);
+        }
+        throw Failure("case_clause", temp2);
+    }
+
+    // cerl_inline:i_clause_body/3
+    internal static object Run_i_clause_body_3(object arg0, object arg1, object arg2)
+    {
+        object temp2 = Pass_cerl_inline.Run_get_clause_extras_1(arg0);
+        if (!(temp2 is object[] { Length: 4 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_cerl_inline.Run_count_size_2(tuple3[3], arg2);
+        _ = temp4;
+        object temp5 = Pass_cerl.Run_clause_body_1(tuple3[0]);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            arg1,
+            tuple3[1],
+            tuple3[2],
+            temp4
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_clause_pats_1(tuple3[0]);
+        object temp9 = Pass_cerl.Run_clause_guard_1(tuple3[0]);
+        object temp10 = Pass_cerl.Run_update_c_clause_4(
+            tuple3[0],
+            temp8,
+            temp9,
+            tuple7[0]
+        );
+        _ = temp10;
+
+        return new object[] { temp10, tuple7[1] };
+    }
+
+    // cerl_inline:get_clause_extras/1
+    internal static object Run_get_clause_extras_1(object arg0)
+    {
+        object temp2 = Pass_cerl.Run_get_ann_1(arg0);
+        if (!(temp2 is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_cerl.Run_set_ann_2(arg0, cons3.Tail);
+
+        return new object[] { temp5, tuple4[0], tuple4[1], tuple4[2] };
+    }
+
+    // cerl_inline:set_clause_extras/4
+    internal static object Run_set_clause_extras_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
+    {
+        object temp2 = new object[] { arg1, arg2, arg3 };
+        object temp3 = Pass_cerl.Run_get_ann_1(arg0);
+        object temp4 = new Link(temp2, temp3);
+        _ = temp4;
+
+        return Pass_cerl.Run_set_ann_2(arg0, temp4);
+    }
+
+    // cerl_inline:i_fun/5
+    internal static object Run_i_fun_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = arg1;
+        if (temp2 is "effect")
+        {
+            object temp4 = Pass_cerl_inline.Run_void_0();
+            object temp5 = Pass_cerl_inline.Run_weight_1("literal");
+            object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, arg4);
+
+            return new object[] { temp4, temp6 };
+        }
+        if (temp2 is "value")
+        {
+            object temp7 = Pass_cerl.Run_fun_vars_1(arg0);
+            _ = temp7;
+            object temp8 = Pass_cerl_inline.Run_bind_locals_4(
+                temp7,
+                arg2,
+                arg3,
+                arg4
+            );
+            if (!(temp8 is object[] { Length: 4 } tuple9))
+            {
+                throw Failure("badmatch", temp8);
+            }
+            _ = temp8;
+            object temp10 = Pass_cerl_inline.Run_i_params_3(temp7, tuple9[1], tuple9[2]);
+            _ = temp10;
+            object temp11 = Pass_cerl.Run_fun_body_1(arg0);
+            object temp12 = Pass_cerl_inline.Run_i_5(
+                temp11,
+                "value",
+                tuple9[1],
+                tuple9[2],
+                tuple9[3]
+            );
+            if (!(temp12 is object[] { Length: 2 } tuple13))
+            {
+                throw Failure("badmatch", temp12);
+            }
+            _ = temp12;
+            object temp14 = Pass_cerl_inline.Run_weight_1("fun");
+            object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
             _ = temp15;
-            object temp17 = Pass_cerl_inline.Run_st__get_app_inlined_2(tuple12[0], tuple16[1]);
-            if (temp17 is "true")
+            object temp16 = Pass_cerl.Run_c_fun_2(temp10, tuple13[0]);
+            object temp17 = Pass_cerl.Run_get_ann_1(arg0);
+            object temp18 = Pass_cerl_inline.Run_kill_id_anns_1(temp17);
+            object temp19 = Pass_cerl.Run_set_ann_2(temp16, temp18);
+
+            return new object[] { temp19, temp15 };
+        }
+        if (temp2 is object[] { Length: 4 } tuple20 && tuple20[0] is "app")
+        {
+            return Pass_cerl_inline.Run_inline_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
+        }
+        throw Failure("case_clause", temp2);
+    }
+
+    // cerl_inline:i_letrec/5
+    internal static object Run_i_letrec_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl.Run_get_ann_1(arg0);
+        object temp3 = Builtin("lists", "member", new object[] { "no_inline", temp2 });
+        _ = temp3;
+        object temp4 = Pass_cerl.Run_letrec_defs_1(arg0);
+        object temp5 = Pass_cerl.Run_letrec_body_1(arg0);
+        object temp6 = ListOn(Empty, new object[] { });
+        object temp7 = Pass_cerl_inline.Run_i_letrec_8(
+            temp4,
+            temp5,
+            temp6,
+            arg1,
+            arg2,
+            arg3,
+            temp3,
+            arg4
+        );
+        if (!(temp7 is object[] { Length: 4 } tuple8))
+        {
+            throw Failure("badmatch", temp7);
+        }
+        _ = temp7;
+        object temp9 = tuple8[0];
+        if (ReferenceEquals(temp9, Empty))
+        {
+            return new object[] { tuple8[1], tuple8[3] };
+        }
+        object temp11 = Pass_cerl_inline.Run_weight_1("letrec");
+        object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple8[3]);
+        _ = temp12;
+        object temp13 = Pass_cerl.Run_update_c_letrec_3(arg0, tuple8[0], tuple8[1]);
+
+        return new object[] { temp13, temp12 };
+    }
+
+    // cerl_inline:i_letrec/8
+    internal static object Run_i_letrec_8(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7
+    )
+    {
+        object temp8 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_6;
+            object merged_S_i_7;
+            if (args2[0] is object[] { Length: 2 } tuple5)
             {
-                return Pass_cerl_inline.Run_residualize_operands_3(tuple10[0], tuple16[0], tuple16[1]);
+                result4 = Pass_cerl_inline.Run_make_opnd_5(
+                    tuple5[1],
+                    "undefined",
+                    "undefined",
+                    arg6,
+                    args2[1]
+                );
+                merged_E_6 = tuple5[1];
+                merged_S_i_7 = args2[1];
             }
-            if (temp17 is "false")
+            else
             {
-                object temp24 = new Closure(2, args19 =>
-                {
-                    object result21;
-                    object merged_Opnd_22;
-                    object merged_S_i_23;
-                        result21 = Pass_cerl_inline.Run_visit_and_count_size_2(args19[0], args19[1]);
-                    merged_Opnd_22 = args19[0];
-                    merged_S_i_23 = args19[1];
-                    return result21;
-                });
-                object temp25 = Builtin("lists", "mapfoldl", new object[] { temp24, tuple16[1], tuple10[0] });
-                if (!(temp25 is object[] { Length: 2 } tuple26))
-                {
-                    throw Failure("badmatch", temp25);
-                }
-                _ = temp25;
-                object temp27 = Builtin("erlang", "length", new object[] { tuple26[0] });
-                _ = temp27;
-                object temp28 = Pass_cerl.Run_is_c_fname_1(tuple16[0]);
-                object temp31 = (Truth(temp28) ? Evaluate(() =>
-                {
-                    object temp29 = Builtin("erlang", "length", new object[] { tuple26[0] });
-                    object temp30 = Pass_cerl.Run_fname_arity_1(tuple16[0]);
-                    return Binary("=/=", temp29, temp30);
-                }) : "false");
-                object result32;
-                if (temp31 is "true")
-                {
-                    object temp33 = Pass_cerl_inline.Run_new_var_1(arg3);
-                    _ = temp33;
-                    object temp34 = Pass_cerl.Run_get_ann_1(arg0);
-                    object temp35 = new Link(temp33, Empty);
-                    object temp36 = Pass_cerl.Run_update_c_apply_3(arg0, temp33, tuple26[0]);
-                    result32 = Pass_cerl.Run_ann_c_let_4(temp34, temp35, tuple16[0], temp36);
-                }
-                else if (temp31 is "false")
-                {
-                    result32 = Pass_cerl.Run_update_c_apply_3(arg0, tuple16[0], tuple26[0]);
-                }
-                else
-                {
-                    throw Failure("case_clause", temp31);
-                }
-                object temp37 = result32;
-                _ = temp37;
-                object temp38 = Pass_cerl_inline.Run_apply_size_1(temp27);
-                _ = temp38;
-                object temp39 = Pass_cerl_inline.Run_count_size_2(temp38, tuple26[1]);
-                return new object[] { temp37, temp39 };
+                throw Failure("function_clause");
             }
-            throw Failure("case_clause", temp17);
+
+            return result4;
+        }
+        );
+        object temp9 = Builtin("lists", "mapfoldl", new object[] { temp8, arg7, arg0 });
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        var items11 = new List<object>();
+        object temp12 = arg0;
+        foreach (object item13 in Each(temp12))
+        {
+            if (!(item13 is object[] { Length: 2 } tuple14))
+            {
+                throw Failure("badmatch", item13);
+            }
+            items11.Add(tuple14[0]);
+        }
+        object temp15 = From(items11);
+        object temp16 = Pass_cerl_inline.Run_bind_recursive_5(
+            temp15,
+            tuple10[0],
+            arg4,
+            arg5,
+            tuple10[1]
+        );
+        if (!(temp16 is object[] { Length: 4 } tuple17))
+        {
+            throw Failure("badmatch", temp16);
+        }
+        _ = temp16;
+        object temp34 = new Closure(
+            2,
+            args18 =>
+        {
+            object result20;
+            object merged_X_31;
+            object merged_S_i_32;
+            object merged_Name_33;
+            object temp21 = Pass_cerl.Run_var_name_1(args18[0]);
+            object temp22 = Pass_cerl_inline.Run_ren__map_2(temp21, tuple17[1]);
+            _ = temp22;
+            object temp23 = Pass_cerl_inline.Run_env__lookup_2(temp22, tuple17[2]);
+            object result24;
+            if (temp23 is object[] { Length: 2 } tuple25 && tuple25[0] is "ok")
+            {
+                object temp26 = Pass_cerl_inline.Run_i_letrec_export_2(tuple25[1], args18[1]);
+                _ = temp26;
+                object temp27 = Pass_cerl_inline.Run_ref_to_var_1(tuple25[1]);
+                result24 = new object[] { temp27, temp26 };
+            }
+            else if (temp23 is "error")
+            {
+                object temp28 = Pass_cerl.Run_var_name_1(args18[0]);
+                if (!(temp28 is object[] { Length: 2 } tuple29))
+                {
+                    throw Failure("badmatch", temp28);
+                }
+                _ = temp28;
+                object temp30 = ListOn(Empty, new object[] { tuple29[0], tuple29[1] });
+                _ = Pass_cerl_inline.Run_report_warning_2(Text("export \u0060~w\u0027/~w not defined.\n"), temp30);
+                result24 = new object[] { args18[0], args18[1] };
+            }
+            else
+            {
+                throw Failure("case_clause", temp23);
+            }
+            result20 = result24;
+            merged_X_31 = args18[0];
+            merged_S_i_32 = args18[1];
+            merged_Name_33 = temp22;
+
+            return result20;
+        }
+        );
+        object temp35 = Builtin("lists", "mapfoldl", new object[] { temp34, tuple17[3], arg2 });
+        if (!(temp35 is object[] { Length: 2 } tuple36))
+        {
+            throw Failure("badmatch", temp35);
+        }
+        _ = temp35;
+        object temp37 = Pass_cerl_inline.Run_i_5(
+            arg1,
+            arg3,
+            tuple17[1],
+            tuple17[2],
+            tuple36[1]
+        );
+        if (!(temp37 is object[] { Length: 2 } tuple38))
+        {
+            throw Failure("badmatch", temp37);
+        }
+        _ = temp37;
+        object temp39 = Pass_cerl_inline.Run_keep_referenced_2(tuple17[0], tuple38[1]);
+        _ = temp39;
+        object temp52 = new Closure(
+            2,
+            args40 =>
+        {
+            object result42;
+            object merged_R_48;
+            object merged_S_i_49;
+            object merged_E_1_50;
+            object merged_S_1_51;
+            object temp43 = Record(args40[0], "ref", 4)[2];
+            object temp44 = Pass_cerl_inline.Run_visit_2(temp43, args40[1]);
+            if (!(temp44 is object[] { Length: 2 } tuple45))
+            {
+                throw Failure("badmatch", temp44);
+            }
+            _ = temp44;
+            object temp46 = Pass_cerl_inline.Run_ref_to_var_1(args40[0]);
+            object temp47 = new object[] { temp46, tuple45[0] };
+            result42 = new object[] { temp47, tuple45[1] };
+            merged_R_48 = args40[0];
+            merged_S_i_49 = args40[1];
+            merged_E_1_50 = tuple45[0];
+            merged_S_1_51 = tuple45[1];
+
+            return result42;
+        }
+        );
+        object temp53 = Builtin("lists", "mapfoldl", new object[] { temp52, tuple38[1], temp39 });
+        if (!(temp53 is object[] { Length: 2 } tuple54))
+        {
+            throw Failure("badmatch", temp53);
+        }
+        _ = temp53;
+
+        return new object[] { tuple54[0], tuple38[0], tuple36[0], tuple54[1] };
+    }
+
+    // cerl_inline:i_letrec_export/2
+    internal static object Run_i_letrec_export_2(object arg0, object arg1)
+    {
+        object temp2 = Record(arg0, "ref", 4)[2];
+        _ = temp2;
+        object temp3 = Record(temp2, "opnd", 7)[4];
+        object temp4 = Pass_cerl_inline.Run_st__mark_inner_pending_2(temp3, arg1);
+        _ = temp4;
+        object temp5 = Pass_cerl_inline.Run_visit_2(temp2, temp4);
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Record(temp2, "opnd", 7)[4];
+        object temp8 = Pass_cerl_inline.Run_st__clear_inner_pending_2(temp7, tuple6[1]);
+        object temp9 = Pass_cerl_inline.Run_residualize_var_2(arg0, temp8);
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+
+        return tuple10[1];
+    }
+
+    // cerl_inline:i_apply/5
+    internal static object Run_i_apply_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_i_5;
+            object merged_S_i_6;
+            result4 = Pass_cerl_inline.Run_make_opnd_4(
+                args2[0],
+                arg2,
+                arg3,
+                args2[1]
+            );
+            merged_E_i_5 = args2[0];
+            merged_S_i_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = Pass_cerl.Run_apply_args_1(arg0);
+        object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg4, temp8 });
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = Pass_cerl_inline.Run_st__new_app_loc_1(tuple10[1]);
+        if (!(temp11 is object[] { Length: 2 } tuple12))
+        {
+            throw Failure("badmatch", temp11);
+        }
+        _ = temp11;
+        object temp13 = new object[] { "app", tuple10[0], arg1, tuple12[0] };
+        _ = temp13;
+        object temp14 = Pass_cerl.Run_apply_op_1(arg0);
+        object temp15 = Pass_cerl_inline.Run_i_5(
+            temp14,
+            temp13,
+            arg2,
+            arg3,
+            tuple12[1]
+        );
+        if (!(temp15 is object[] { Length: 2 } tuple16))
+        {
+            throw Failure("badmatch", temp15);
+        }
+        _ = temp15;
+        object temp17 = Pass_cerl_inline.Run_st__get_app_inlined_2(tuple12[0], tuple16[1]);
+        if (temp17 is "true")
+        {
+            return Pass_cerl_inline.Run_residualize_operands_3(tuple10[0], tuple16[0], tuple16[1]);
+        }
+        if (temp17 is "false")
+        {
+            object temp24 = new Closure(
+                2,
+                args19 =>
+            {
+                object result21;
+                object merged_Opnd_22;
+                object merged_S_i_23;
+                result21 = Pass_cerl_inline.Run_visit_and_count_size_2(args19[0], args19[1]);
+                merged_Opnd_22 = args19[0];
+                merged_S_i_23 = args19[1];
+
+                return result21;
+            }
+            );
+            object temp25 = Builtin("lists", "mapfoldl", new object[] { temp24, tuple16[1], tuple10[0] });
+            if (!(temp25 is object[] { Length: 2 } tuple26))
+            {
+                throw Failure("badmatch", temp25);
+            }
+            _ = temp25;
+            object temp27 = Builtin("erlang", "length", new object[] { tuple26[0] });
+            _ = temp27;
+            object temp28 = Pass_cerl.Run_is_c_fname_1(tuple16[0]);
+            object temp31 = (Truth(temp28) ? Evaluate(() =>
+            {
+                object temp29 = Builtin("erlang", "length", new object[] { tuple26[0] });
+                object temp30 = Pass_cerl.Run_fname_arity_1(tuple16[0]);
+
+                return Binary("=/=", temp29, temp30);
+            }) : "false");
+            object result32;
+            if (temp31 is "true")
+            {
+                object temp33 = Pass_cerl_inline.Run_new_var_1(arg3);
+                _ = temp33;
+                object temp34 = Pass_cerl.Run_get_ann_1(arg0);
+                object temp35 = new Link(temp33, Empty);
+                object temp36 = Pass_cerl.Run_update_c_apply_3(arg0, temp33, tuple26[0]);
+                result32 = Pass_cerl.Run_ann_c_let_4(
+                    temp34,
+                    temp35,
+                    tuple16[0],
+                    temp36
+                );
+            }
+            else if (temp31 is "false")
+            {
+                result32 = Pass_cerl.Run_update_c_apply_3(arg0, tuple16[0], tuple26[0]);
+            }
+            else
+            {
+                throw Failure("case_clause", temp31);
+            }
+            object temp37 = result32;
+            _ = temp37;
+            object temp38 = Pass_cerl_inline.Run_apply_size_1(temp27);
+            _ = temp38;
+            object temp39 = Pass_cerl_inline.Run_count_size_2(temp38, tuple26[1]);
+
+            return new object[] { temp37, temp39 };
+        }
+        throw Failure("case_clause", temp17);
     }
 
     // cerl_inline:apply_size/1
     internal static object Run_apply_size_1(object arg0)
     {
-            object temp2 = Pass_cerl_inline.Run_weight_1("apply");
-            object temp3 = Pass_cerl_inline.Run_weight_1("argument");
-            object temp4 = Binary("*", temp3, arg0);
-            return Binary("\u002B", temp2, temp4);
+        object temp2 = Pass_cerl_inline.Run_weight_1("apply");
+        object temp3 = Pass_cerl_inline.Run_weight_1("argument");
+        object temp4 = Binary("*", temp3, arg0);
+
+        return Binary("\u002B", temp2, temp4);
     }
 
     // cerl_inline:i_call/5
-    internal static object Run_i_call_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_call_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_i_call_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_i_call_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_i_call_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_i_call_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_call_module_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+        object temp2 = Pass_cerl.Run_call_module_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_call_name_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            "value",
+            arg2,
+            arg3,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_call_args_1(arg0);
+        _ = temp8;
+        object temp9 = Builtin("erlang", "length", new object[] { temp8 });
+        _ = temp9;
+        object temp10 = Pass_cerl.Run_is_c_atom_1(tuple4[0]);
+        object temp11 = (Truth(temp10) ? Evaluate(() =>
+        {
+            return Pass_cerl.Run_is_c_atom_1(tuple7[0]);
+        }) : "false");
+        _ = temp11;
+        object temp12 = temp11;
+        object result13;
+        if (temp12 is "true")
+        {
+            result13 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple7[1]);
+        }
+        else if (temp12 is "false")
+        {
+            result13 = tuple7[1];
+        }
+        else
+        {
+            throw Failure("case_clause", temp12);
+        }
+        object temp14 = result13;
+        _ = temp14;
+        object temp15 = arg1;
+        if (temp15 is "effect" && Guard(() =>
+        {
+            return Binary("=:=", temp11, "true");
+        }))
+        {
+            object temp17 = Pass_cerl.Run_atom_val_1(tuple4[0]);
+            object temp18 = Pass_cerl.Run_atom_val_1(tuple7[0]);
+            object temp19 = Pass_cerl_inline.Run_is_safe_call_3(temp17, temp18, temp9);
+            if (temp19 is "true")
             {
-                throw Failure("badmatch", temp3);
+                object temp21 = Pass_cerl.Run_c_values_1(temp8);
+
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_5(
+                    temp21,
+                    "effect",
+                    arg2,
+                    arg3,
+                    temp14
+                ));
             }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_call_name_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, "value", arg2, arg3, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
+            if (temp19 is "false")
             {
-                throw Failure("badmatch", temp6);
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_call_1_10(
+                    temp11,
+                    tuple4[0],
+                    tuple7[0],
+                    temp9,
+                    temp8,
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp14
+                ));
             }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_call_args_1(arg0);
-            _ = temp8;
-            object temp9 = Builtin("erlang", "length", new object[] { temp8 });
-            _ = temp9;
-            object temp10 = Pass_cerl.Run_is_c_atom_1(tuple4[0]);
-            object temp11 = (Truth(temp10) ? Evaluate(() =>
-            {
-                return Pass_cerl.Run_is_c_atom_1(tuple7[0]);
-            }) : "false");
-            _ = temp11;
-            object temp12 = temp11;
-            object result13;
-            if (temp12 is "true")
-            {
-                result13 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple7[1]);
-            }
-            else if (temp12 is "false")
-            {
-                result13 = tuple7[1];
-            }
-            else
-            {
-                throw Failure("case_clause", temp12);
-            }
-            object temp14 = result13;
-            _ = temp14;
-            object temp15 = arg1;
-            if (temp15 is "effect" && Guard(() =>
-            {
-                return Binary("=:=", temp11, "true");
-            }))
-            {
-                object temp17 = Pass_cerl.Run_atom_val_1(tuple4[0]);
-                object temp18 = Pass_cerl.Run_atom_val_1(tuple7[0]);
-                object temp19 = Pass_cerl_inline.Run_is_safe_call_3(temp17, temp18, temp9);
-                if (temp19 is "true")
-                {
-                    object temp21 = Pass_cerl.Run_c_values_1(temp8);
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_5(temp21, "effect", arg2, arg3, temp14));
-                }
-                if (temp19 is "false")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_1_10(temp11, tuple4[0], tuple7[0], temp9, temp8, arg0, arg1, arg2, arg3, temp14));
-                }
-                throw Failure("case_clause", temp19);
-            }
-                return Transfer(() => Pass_cerl_inline.Step_Run_i_call_1_10(temp11, tuple4[0], tuple7[0], temp9, temp8, arg0, arg1, arg2, arg3, temp14));
+            throw Failure("case_clause", temp19);
+        }
+
+        return Transfer(() => Pass_cerl_inline.Step_Run_i_call_1_10(
+            temp11,
+            tuple4[0],
+            tuple7[0],
+            temp9,
+            temp8,
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp14
+        ));
     }
 
     // cerl_inline:i_call_1/10
-    internal static object Run_i_call_1_10(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9)
+    internal static object Run_i_call_1_10(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8,
+        object arg9
+    )
     {
-        return CompleteTransfers(Step_Run_i_call_1_10(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9));
+        return CompleteTransfers(Step_Run_i_call_1_10(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6,
+            arg7,
+            arg8,
+            arg9
+        ));
     }
 
-    internal static object Step_Run_i_call_1_10(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6, object arg7, object arg8, object arg9)
+    internal static object Step_Run_i_call_1_10(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6,
+        object arg7,
+        object arg8,
+        object arg9
+    )
     {
-            object temp7 = new Closure(2, args2 =>
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_X_5;
+            object merged_A_6;
+            result4 = Pass_cerl_inline.Run_i_5(
+                args2[0],
+                "value",
+                arg7,
+                arg8,
+                args2[1]
+            );
+            merged_X_5 = args2[0];
+            merged_A_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = Builtin("lists", "mapfoldl", new object[] { temp7, arg9, arg4 });
+        if (!(temp8 is object[] { Length: 2 } tuple9))
+        {
+            throw Failure("badmatch", temp8);
+        }
+        _ = temp8;
+        object temp10 = arg0;
+        if (temp10 is "true")
+        {
+            object temp12 = Pass_cerl.Run_atom_val_1(arg1);
+            object temp13 = Pass_cerl.Run_atom_val_1(arg2);
+            object temp14 = Pass_erl_bifs.Run_is_pure_3(temp12, temp13, arg3);
+            if (temp14 is "true")
             {
-                object result4;
-                object merged_X_5;
-                object merged_A_6;
-                    result4 = Pass_cerl_inline.Run_i_5(args2[0], "value", arg7, arg8, args2[1]);
-                merged_X_5 = args2[0];
-                merged_A_6 = args2[1];
-                return result4;
-            });
-            object temp8 = Builtin("lists", "mapfoldl", new object[] { temp7, arg9, arg4 });
-            if (!(temp8 is object[] { Length: 2 } tuple9))
-            {
-                throw Failure("badmatch", temp8);
-            }
-            _ = temp8;
-            object temp10 = arg0;
-            if (temp10 is "true")
-            {
-                object temp12 = Pass_cerl.Run_atom_val_1(arg1);
-                object temp13 = Pass_cerl.Run_atom_val_1(arg2);
-                object temp14 = Pass_erl_bifs.Run_is_pure_3(temp12, temp13, arg3);
-                if (temp14 is "true")
+                object temp16 = Pass_cerl_inline.Run_all_static_1(tuple9[0]);
+                if (temp16 is "true")
                 {
-                    object temp16 = Pass_cerl_inline.Run_all_static_1(tuple9[0]);
-                    if (temp16 is "true")
-                    {
-                        return Transfer(() => Pass_cerl_inline.Step_Run_i_call_3_7(arg1, arg2, tuple9[0], arg5, arg6, arg8, tuple9[1]));
-                    }
-                    if (temp16 is "false")
-                    {
-                        return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(arg1, arg2, tuple9[0], arg5, arg6, arg8, tuple9[1]));
-                    }
-                    throw Failure("case_clause", temp16);
+                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_3_7(
+                        arg1,
+                        arg2,
+                        tuple9[0],
+                        arg5,
+                        arg6,
+                        arg8,
+                        tuple9[1]
+                    ));
                 }
-                if (temp14 is "false")
+                if (temp16 is "false")
                 {
-                    return Pass_cerl_inline.Run_i_call_2_5(arg1, arg2, tuple9[0], arg5, tuple9[1]);
+                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(
+                        arg1,
+                        arg2,
+                        tuple9[0],
+                        arg5,
+                        arg6,
+                        arg8,
+                        tuple9[1]
+                    ));
                 }
-                throw Failure("case_clause", temp14);
+                throw Failure("case_clause", temp16);
             }
-            if (temp10 is "false")
+            if (temp14 is "false")
             {
-                return Pass_cerl_inline.Run_i_call_2_5(arg1, arg2, tuple9[0], arg5, tuple9[1]);
+                return Pass_cerl_inline.Run_i_call_2_5(
+                    arg1,
+                    arg2,
+                    tuple9[0],
+                    arg5,
+                    tuple9[1]
+                );
             }
-            throw Failure("case_clause", temp10);
+            throw Failure("case_clause", temp14);
+        }
+        if (temp10 is "false")
+        {
+            return Pass_cerl_inline.Run_i_call_2_5(
+                arg1,
+                arg2,
+                tuple9[0],
+                arg5,
+                tuple9[1]
+            );
+        }
+        throw Failure("case_clause", temp10);
     }
 
     // cerl_inline:i_call_2/5
-    internal static object Run_i_call_2_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_call_2_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_weight_1("call");
-            object temp3 = Pass_cerl_inline.Run_weight_1("argument");
-            object temp4 = Builtin("erlang", "length", new object[] { arg2 });
-            object temp5 = Binary("*", temp3, temp4);
-            object temp6 = Binary("\u002B", temp2, temp5);
-            _ = temp6;
-            object temp7 = Pass_cerl.Run_update_c_call_4(arg3, arg0, arg1, arg2);
-            object temp8 = Pass_cerl_inline.Run_count_size_2(temp6, arg4);
-            return new object[] { temp7, temp8 };
+        object temp2 = Pass_cerl_inline.Run_weight_1("call");
+        object temp3 = Pass_cerl_inline.Run_weight_1("argument");
+        object temp4 = Builtin("erlang", "length", new object[] { arg2 });
+        object temp5 = Binary("*", temp3, temp4);
+        object temp6 = Binary("\u002B", temp2, temp5);
+        _ = temp6;
+        object temp7 = Pass_cerl.Run_update_c_call_4(
+            arg3,
+            arg0,
+            arg1,
+            arg2
+        );
+        object temp8 = Pass_cerl_inline.Run_count_size_2(temp6, arg4);
+
+        return new object[] { temp7, temp8 };
     }
 
     // cerl_inline:i_call_3/7
-    internal static object Run_i_call_3_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_i_call_3_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_i_call_3_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_i_call_3_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_i_call_3_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_i_call_3_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            var items2 = new List<object>();
-            object temp3 = arg2;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg2;
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Pass_cerl_inline.Run_result_1(item4);
+            items2.Add(Pass_cerl.Run_concrete_1(temp5));
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+        object tried7;
+        try
+        {
+            object temp8 = Pass_cerl.Run_atom_val_1(arg0);
+            object temp9 = Pass_cerl.Run_atom_val_1(arg1);
+            tried7 = Builtin("erlang", "apply", new object[] { temp8, temp9, temp6 });
+        }
+        catch (Fault exc10)
+        {
+            object temp11 = exc10.Triple;
+            if (temp11 is object[] { Length: 3 } tuple13 && tuple13[0] is "error")
             {
-                object temp5 = Pass_cerl_inline.Run_result_1(item4);
-                items2.Add(Pass_cerl.Run_concrete_1(temp5));
+                return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5,
+                    arg6
+                ));
             }
-            object temp6 = From(items2);
-            _ = temp6;
-            object tried7;
-            try
-            {
-                object temp8 = Pass_cerl.Run_atom_val_1(arg0);
-                object temp9 = Pass_cerl.Run_atom_val_1(arg1);
-                tried7 = Builtin("erlang", "apply", new object[] { temp8, temp9, temp6 });
-            }
-            catch (Fault exc10)
-            {
-                object temp11 = exc10.Triple;
-                if (temp11 is object[] { Length: 3 } tuple13 && tuple13[0] is "error")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
-                }
-                throw;
-            }
-                object temp15 = Pass_cerl.Run_is_literal_term_1(tried7);
-                if (temp15 is "true")
-                {
-                    object temp17 = Pass_cerl_inline.Run_weight_1("values");
-                    object temp18 = Pass_cerl_inline.Run_count_size_2(temp17, arg6);
-                    _ = temp18;
-                    object temp19 = Pass_cerl_inline.Run_weight_1("literal");
-                    object temp20 = Pass_cerl_inline.Run_count_size_2(temp19, temp18);
-                    _ = temp20;
-                    object temp21 = Pass_cerl.Run_c_values_1(arg2);
-                    object temp22 = Pass_cerl.Run_abstract_1(tried7);
-                    object temp23 = Pass_cerl_inline.Run_make_seq_2(temp21, temp22);
-                    return new object[] { temp23, temp20 };
-                }
-                if (temp15 is "false")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
-                }
-                throw Failure("case_clause", temp15);
+            throw;
+        }
+        object temp15 = Pass_cerl.Run_is_literal_term_1(tried7);
+        if (temp15 is "true")
+        {
+            object temp17 = Pass_cerl_inline.Run_weight_1("values");
+            object temp18 = Pass_cerl_inline.Run_count_size_2(temp17, arg6);
+            _ = temp18;
+            object temp19 = Pass_cerl_inline.Run_weight_1("literal");
+            object temp20 = Pass_cerl_inline.Run_count_size_2(temp19, temp18);
+            _ = temp20;
+            object temp21 = Pass_cerl.Run_c_values_1(arg2);
+            object temp22 = Pass_cerl.Run_abstract_1(tried7);
+            object temp23 = Pass_cerl_inline.Run_make_seq_2(temp21, temp22);
+
+            return new object[] { temp23, temp20 };
+        }
+        if (temp15 is "false")
+        {
+            return Transfer(() => Pass_cerl_inline.Step_Run_i_call_4_7(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
+        }
+        throw Failure("case_clause", temp15);
     }
 
     // cerl_inline:i_call_4/7
-    internal static object Run_i_call_4_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_i_call_4_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_i_call_4_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_i_call_4_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_i_call_4_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_i_call_4_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_cerl.Run_atom_val_1(arg0);
-            object temp3 = Pass_cerl.Run_atom_val_1(arg1);
-            object temp4 = Pass_cerl_inline.Run_reduce_bif_call_4(temp2, temp3, arg2, arg5);
-            if (temp4 is "false")
-            {
-                return Pass_cerl_inline.Run_i_call_2_5(arg0, arg1, arg2, arg3, arg6);
-            }
-            if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "true")
-            {
-                object temp7 = Pass_cerl_inline.Run_ren__identity_0();
-                return Transfer(() => Pass_cerl_inline.Step_Run_i_5(tuple6[1], arg4, temp7, arg5, arg6));
-            }
-            throw Failure("case_clause", temp4);
+        object temp2 = Pass_cerl.Run_atom_val_1(arg0);
+        object temp3 = Pass_cerl.Run_atom_val_1(arg1);
+        object temp4 = Pass_cerl_inline.Run_reduce_bif_call_4(
+            temp2,
+            temp3,
+            arg2,
+            arg5
+        );
+        if (temp4 is "false")
+        {
+            return Pass_cerl_inline.Run_i_call_2_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg6
+            );
+        }
+        if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "true")
+        {
+            object temp7 = Pass_cerl_inline.Run_ren__identity_0();
+
+            return Transfer(() => Pass_cerl_inline.Step_Run_i_5(
+                tuple6[1],
+                arg4,
+                temp7,
+                arg5,
+                arg6
+            ));
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // cerl_inline:i_primop/4
-    internal static object Run_i_primop_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_i_primop_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp7 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_i_5;
-                object merged_S_i_6;
-                    result4 = Pass_cerl_inline.Run_i_5(args2[0], "value", arg1, arg2, args2[1]);
-                merged_E_i_5 = args2[0];
-                merged_S_i_6 = args2[1];
-                return result4;
-            });
-            object temp8 = Pass_cerl.Run_primop_args_1(arg0);
-            object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg3, temp8 });
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = Pass_cerl_inline.Run_weight_1("primop");
-            object temp12 = Pass_cerl_inline.Run_weight_1("argument");
-            object temp13 = Builtin("erlang", "length", new object[] { tuple10[0] });
-            object temp14 = Binary("*", temp12, temp13);
-            object temp15 = Binary("\u002B", temp11, temp14);
-            _ = temp15;
-            object temp16 = Pass_cerl.Run_primop_name_1(arg0);
-            object temp17 = Pass_cerl.Run_update_c_primop_3(arg0, temp16, tuple10[0]);
-            object temp18 = Pass_cerl_inline.Run_count_size_2(temp15, tuple10[1]);
-            return new object[] { temp17, temp18 };
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_i_5;
+            object merged_S_i_6;
+            result4 = Pass_cerl_inline.Run_i_5(
+                args2[0],
+                "value",
+                arg1,
+                arg2,
+                args2[1]
+            );
+            merged_E_i_5 = args2[0];
+            merged_S_i_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = Pass_cerl.Run_primop_args_1(arg0);
+        object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg3, temp8 });
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = Pass_cerl_inline.Run_weight_1("primop");
+        object temp12 = Pass_cerl_inline.Run_weight_1("argument");
+        object temp13 = Builtin("erlang", "length", new object[] { tuple10[0] });
+        object temp14 = Binary("*", temp12, temp13);
+        object temp15 = Binary("\u002B", temp11, temp14);
+        _ = temp15;
+        object temp16 = Pass_cerl.Run_primop_name_1(arg0);
+        object temp17 = Pass_cerl.Run_update_c_primop_3(arg0, temp16, tuple10[0]);
+        object temp18 = Pass_cerl_inline.Run_count_size_2(temp15, tuple10[1]);
+
+        return new object[] { temp17, temp18 };
     }
 
     // cerl_inline:i_try/5
-    internal static object Run_i_try_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_try_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-        return CompleteTransfers(Step_Run_i_try_5(arg0, arg1, arg2, arg3, arg4));
+        return CompleteTransfers(Step_Run_i_try_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4
+        ));
     }
 
-    internal static object Step_Run_i_try_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Step_Run_i_try_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_try_arg_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+        object temp2 = Pass_cerl.Run_try_arg_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_try_vars_1(arg0);
+        _ = temp5;
+        object temp6 = Pass_cerl_inline.Run_bind_locals_4(
+            temp5,
+            arg2,
+            arg3,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 4 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl_inline.Run_i_params_3(temp5, tuple7[1], tuple7[2]);
+        _ = temp8;
+        object temp9 = Pass_cerl.Run_try_body_1(arg0);
+        object temp10 = Pass_cerl_inline.Run_i_5(
+            temp9,
+            arg1,
+            tuple7[1],
+            tuple7[2],
+            tuple7[3]
+        );
+        if (!(temp10 is object[] { Length: 2 } tuple11))
+        {
+            throw Failure("badmatch", temp10);
+        }
+        _ = temp10;
+        object temp12 = Pass_cerl_inline.Run_is_safe_1(tuple4[0]);
+        if (temp12 is "true")
+        {
+            object temp14 = Pass_cerl.Run_c_let_3(temp8, tuple4[0], tuple11[0]);
+            object temp15 = Pass_cerl_inline.Run_ren__identity_0();
+
+            return Transfer(() => Pass_cerl_inline.Step_Run_i_5(
+                temp14,
+                arg1,
+                temp15,
+                arg3,
+                tuple11[1]
+            ));
+        }
+        if (temp12 is "false")
+        {
+            object temp16 = Pass_cerl.Run_try_evars_1(arg0);
+            _ = temp16;
+            object temp17 = Pass_cerl_inline.Run_bind_locals_4(
+                temp16,
+                arg2,
+                arg3,
+                tuple11[1]
+            );
+            if (!(temp17 is object[] { Length: 4 } tuple18))
             {
-                throw Failure("badmatch", temp3);
+                throw Failure("badmatch", temp17);
             }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_try_vars_1(arg0);
-            _ = temp5;
-            object temp6 = Pass_cerl_inline.Run_bind_locals_4(temp5, arg2, arg3, tuple4[1]);
-            if (!(temp6 is object[] { Length: 4 } tuple7))
+            _ = temp17;
+            object temp19 = Pass_cerl_inline.Run_i_params_3(temp16, tuple18[1], tuple18[2]);
+            _ = temp19;
+            object temp20 = Pass_cerl.Run_try_handler_1(arg0);
+            object temp21 = Pass_cerl_inline.Run_i_5(
+                temp20,
+                arg1,
+                tuple18[1],
+                tuple18[2],
+                tuple18[3]
+            );
+            if (!(temp21 is object[] { Length: 2 } tuple22))
             {
-                throw Failure("badmatch", temp6);
+                throw Failure("badmatch", temp21);
             }
-            _ = temp6;
-            object temp8 = Pass_cerl_inline.Run_i_params_3(temp5, tuple7[1], tuple7[2]);
-            _ = temp8;
-            object temp9 = Pass_cerl.Run_try_body_1(arg0);
-            object temp10 = Pass_cerl_inline.Run_i_5(temp9, arg1, tuple7[1], tuple7[2], tuple7[3]);
-            if (!(temp10 is object[] { Length: 2 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
-            }
-            _ = temp10;
-            object temp12 = Pass_cerl_inline.Run_is_safe_1(tuple4[0]);
-            if (temp12 is "true")
-            {
-                object temp14 = Pass_cerl.Run_c_let_3(temp8, tuple4[0], tuple11[0]);
-                object temp15 = Pass_cerl_inline.Run_ren__identity_0();
-                return Transfer(() => Pass_cerl_inline.Step_Run_i_5(temp14, arg1, temp15, arg3, tuple11[1]));
-            }
-            if (temp12 is "false")
-            {
-                object temp16 = Pass_cerl.Run_try_evars_1(arg0);
-                _ = temp16;
-                object temp17 = Pass_cerl_inline.Run_bind_locals_4(temp16, arg2, arg3, tuple11[1]);
-                if (!(temp17 is object[] { Length: 4 } tuple18))
-                {
-                    throw Failure("badmatch", temp17);
-                }
-                _ = temp17;
-                object temp19 = Pass_cerl_inline.Run_i_params_3(temp16, tuple18[1], tuple18[2]);
-                _ = temp19;
-                object temp20 = Pass_cerl.Run_try_handler_1(arg0);
-                object temp21 = Pass_cerl_inline.Run_i_5(temp20, arg1, tuple18[1], tuple18[2], tuple18[3]);
-                if (!(temp21 is object[] { Length: 2 } tuple22))
-                {
-                    throw Failure("badmatch", temp21);
-                }
-                _ = temp21;
-                object temp23 = Pass_cerl_inline.Run_weight_1("try");
-                object temp24 = Pass_cerl_inline.Run_count_size_2(temp23, tuple22[1]);
-                _ = temp24;
-                object temp25 = Pass_cerl.Run_update_c_try_6(arg0, tuple4[0], temp8, tuple11[0], temp19, tuple22[0]);
-                return new object[] { temp25, temp24 };
-            }
-            throw Failure("case_clause", temp12);
+            _ = temp21;
+            object temp23 = Pass_cerl_inline.Run_weight_1("try");
+            object temp24 = Pass_cerl_inline.Run_count_size_2(temp23, tuple22[1]);
+            _ = temp24;
+            object temp25 = Pass_cerl.Run_update_c_try_6(
+                arg0,
+                tuple4[0],
+                temp8,
+                tuple11[0],
+                temp19,
+                tuple22[0]
+            );
+
+            return new object[] { temp25, temp24 };
+        }
+        throw Failure("case_clause", temp12);
     }
 
     // cerl_inline:i_catch/5
-    internal static object Run_i_catch_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_catch_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_catch_body_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_safe_context_1(arg1);
-            object temp4 = Pass_cerl_inline.Run_i_5(temp2, temp3, arg2, arg3, arg4);
-            object temp5 = temp4;
-            if (!(temp5 is object[] { Length: 2 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = Pass_cerl_inline.Run_is_safe_1(tuple6[0]);
-            if (temp7 is "true")
-            {
-                return temp4;
-            }
-            if (temp7 is "false")
-            {
-                object temp9 = Pass_cerl_inline.Run_weight_1("catch");
-                object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple6[1]);
-                _ = temp10;
-                object temp11 = Pass_cerl.Run_update_c_catch_2(arg0, tuple6[0]);
-                return new object[] { temp11, temp10 };
-            }
-            throw Failure("case_clause", temp7);
+        object temp2 = Pass_cerl.Run_catch_body_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_safe_context_1(arg1);
+        object temp4 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            temp3,
+            arg2,
+            arg3,
+            arg4
+        );
+        object temp5 = temp4;
+        if (!(temp5 is object[] { Length: 2 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = Pass_cerl_inline.Run_is_safe_1(tuple6[0]);
+        if (temp7 is "true")
+        {
+            return temp4;
+        }
+        if (temp7 is "false")
+        {
+            object temp9 = Pass_cerl_inline.Run_weight_1("catch");
+            object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple6[1]);
+            _ = temp10;
+            object temp11 = Pass_cerl.Run_update_c_catch_2(arg0, tuple6[0]);
+
+            return new object[] { temp11, temp10 };
+        }
+        throw Failure("case_clause", temp7);
     }
 
     // cerl_inline:i_receive/5
-    internal static object Run_i_receive_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_receive_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_receive_timeout_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
+        object temp2 = Pass_cerl.Run_receive_timeout_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_receive_action_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            arg1,
+            arg2,
+            arg3,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl_inline.Run_safe_context_1(arg1);
+        _ = temp8;
+        object temp9 = Pass_cerl.Run_receive_clauses_1(arg0);
+        object temp10 = Pass_cerl_inline.Run_i_clauses_5(
+            temp9,
+            temp8,
+            arg2,
+            arg3,
+            tuple7[1]
+        );
+        if (temp10 is object[] { Length: 3 } tuple12 && tuple12[0] is "false" && tuple12[1] is object[] { Length: 4 } tuple13 && ReferenceEquals(tuple13[0], Empty))
+        {
+            if (Guard(() =>
             {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_receive_action_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, arg1, arg2, arg3, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
+                object temp15 = ListOn(Empty, new object[] { });
+
+                return Binary("=:=", tuple13[3], temp15);
+            }))
             {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl_inline.Run_safe_context_1(arg1);
-            _ = temp8;
-            object temp9 = Pass_cerl.Run_receive_clauses_1(arg0);
-            object temp10 = Pass_cerl_inline.Run_i_clauses_5(temp9, temp8, arg2, arg3, tuple7[1]);
-            if (temp10 is object[] { Length: 3 } tuple12 && tuple12[0] is "false" && tuple12[1] is object[] { Length: 4 } tuple13 && ReferenceEquals(tuple13[0], Empty))
-            {
-                if (Guard(() =>
+                object temp16 = Pass_cerl.Run_is_c_int_1(tuple4[0]);
+                object temp18 = (Truth(temp16) ? Evaluate(() =>
                 {
-                    object temp15 = ListOn(Empty, new object[] {  });
-                    return Binary("=:=", tuple13[3], temp15);
-                }))
+                    object temp17 = Pass_cerl.Run_int_val_1(tuple4[0]);
+
+                    return Binary("=:=", temp17, 0L);
+                }) : "false");
+                if (temp18 is "true")
                 {
-                    object temp16 = Pass_cerl.Run_is_c_int_1(tuple4[0]);
-                    object temp18 = (Truth(temp16) ? Evaluate(() =>
-                    {
-                        object temp17 = Pass_cerl.Run_int_val_1(tuple4[0]);
-                        return Binary("=:=", temp17, 0L);
-                    }) : "false");
-                    if (temp18 is "true")
-                    {
-                        return new object[] { tuple7[0], tuple12[2] };
-                    }
-                    if (temp18 is "false")
-                    {
-                        return Pass_cerl_inline.Run_i_receive_1_5(arg0, tuple13[3], tuple4[0], tuple7[0], tuple12[2]);
-                    }
-                    throw Failure("case_clause", temp18);
+                    return new object[] { tuple7[0], tuple12[2] };
                 }
-                if (Guard(() =>
+                if (temp18 is "false")
                 {
-                    return "true";
-                }))
-                {
-                    return Pass_cerl_inline.Run_i_receive_1_5(arg0, tuple13[3], tuple4[0], tuple7[0], tuple12[2]);
+                    return Pass_cerl_inline.Run_i_receive_1_5(
+                        arg0,
+                        tuple13[3],
+                        tuple4[0],
+                        tuple7[0],
+                        tuple12[2]
+                    );
                 }
-                throw Failure("if_clause");
+                throw Failure("case_clause", temp18);
             }
-            if (temp10 is object[] { Length: 3 } tuple20 && tuple20[0] is "true" && tuple20[1] is object[] { Length: 4 } tuple21)
+            if (Guard(() =>
             {
-                return Pass_cerl_inline.Run_i_receive_1_5(arg0, tuple21[3], tuple4[0], tuple7[0], tuple20[2]);
+                return "true";
+            }))
+            {
+                return Pass_cerl_inline.Run_i_receive_1_5(
+                    arg0,
+                    tuple13[3],
+                    tuple4[0],
+                    tuple7[0],
+                    tuple12[2]
+                );
             }
-            throw Failure("case_clause", temp10);
+            throw Failure("if_clause");
+        }
+        if (temp10 is object[] { Length: 3 } tuple20 && tuple20[0] is "true" && tuple20[1] is object[] { Length: 4 } tuple21)
+        {
+            return Pass_cerl_inline.Run_i_receive_1_5(
+                arg0,
+                tuple21[3],
+                tuple4[0],
+                tuple7[0],
+                tuple20[2]
+            );
+        }
+        throw Failure("case_clause", temp10);
     }
 
     // cerl_inline:i_receive_1/5
-    internal static object Run_i_receive_1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_receive_1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_weight_1("receive");
-            object temp3 = Pass_cerl_inline.Run_weight_1("clause");
-            object temp4 = Builtin("erlang", "length", new object[] { arg1 });
-            object temp5 = Binary("*", temp3, temp4);
-            object temp6 = Binary("\u002B", temp2, temp5);
-            _ = temp6;
-            object temp7 = Pass_cerl.Run_update_c_receive_4(arg0, arg1, arg2, arg3);
-            object temp8 = Pass_cerl_inline.Run_count_size_2(temp6, arg4);
-            return new object[] { temp7, temp8 };
+        object temp2 = Pass_cerl_inline.Run_weight_1("receive");
+        object temp3 = Pass_cerl_inline.Run_weight_1("clause");
+        object temp4 = Builtin("erlang", "length", new object[] { arg1 });
+        object temp5 = Binary("*", temp3, temp4);
+        object temp6 = Binary("\u002B", temp2, temp5);
+        _ = temp6;
+        object temp7 = Pass_cerl.Run_update_c_receive_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        );
+        object temp8 = Pass_cerl_inline.Run_count_size_2(temp6, arg4);
+
+        return new object[] { temp7, temp8 };
     }
 
     // cerl_inline:i_module/5
-    internal static object Run_i_module_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_module_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_i_module_exports_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_cerl.Run_module_defs_1(arg0);
-            object temp4 = Pass_cerl_inline.Run_void_0();
-            object temp5 = Pass_cerl_inline.Run_i_letrec_8(temp3, temp4, temp2, arg1, arg2, arg3, "false", arg4);
-            if (!(temp5 is object[] { Length: 4 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            object temp7 = tuple6[0];
-            object result8;
-            if (ReferenceEquals(temp7, Empty))
-            {
-                object temp9 = Pass_cerl.Run_module_name_1(arg0);
-                object temp10 = Pass_cerl.Run_atom_name_1(temp9);
-                object temp11 = new Link(temp10, Empty);
-                result8 = Pass_cerl_inline.Run_report_warning_2(Text("no function definitions remaining in module \u0060~s\u0027.\n"), temp11);
-            }
-            else
-            {
-                result8 = "ok";
-            }
-            _ = result8;
-            object temp12 = Pass_cerl.Run_module_name_1(arg0);
-            object temp13 = Pass_cerl.Run_module_attrs_1(arg0);
-            object temp14 = Pass_cerl.Run_update_c_module_5(arg0, temp12, tuple6[2], temp13, tuple6[0]);
-            _ = temp14;
-            object temp15 = Pass_cerl_inline.Run_weight_1("module");
-            object temp16 = Pass_cerl_inline.Run_count_size_2(temp15, tuple6[3]);
-            return new object[] { temp14, temp16 };
+        object temp2 = Pass_cerl_inline.Run_i_module_exports_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_cerl.Run_module_defs_1(arg0);
+        object temp4 = Pass_cerl_inline.Run_void_0();
+        object temp5 = Pass_cerl_inline.Run_i_letrec_8(
+            temp3,
+            temp4,
+            temp2,
+            arg1,
+            arg2,
+            arg3,
+            "false",
+            arg4
+        );
+        if (!(temp5 is object[] { Length: 4 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+        object temp7 = tuple6[0];
+        object result8;
+        if (ReferenceEquals(temp7, Empty))
+        {
+            object temp9 = Pass_cerl.Run_module_name_1(arg0);
+            object temp10 = Pass_cerl.Run_atom_name_1(temp9);
+            object temp11 = new Link(temp10, Empty);
+            result8 = Pass_cerl_inline.Run_report_warning_2(Text("no function definitions remaining in module \u0060~s\u0027.\n"), temp11);
+        }
+        else
+        {
+            result8 = "ok";
+        }
+        _ = result8;
+        object temp12 = Pass_cerl.Run_module_name_1(arg0);
+        object temp13 = Pass_cerl.Run_module_attrs_1(arg0);
+        object temp14 = Pass_cerl.Run_update_c_module_5(
+            arg0,
+            temp12,
+            tuple6[2],
+            temp13,
+            tuple6[0]
+        );
+        _ = temp14;
+        object temp15 = Pass_cerl_inline.Run_weight_1("module");
+        object temp16 = Pass_cerl_inline.Run_count_size_2(temp15, tuple6[3]);
+
+        return new object[] { temp14, temp16 };
     }
 
     // cerl_inline:i_module_exports/1
     internal static object Run_i_module_exports_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_module_exports_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_cerl.Run_module_attrs_1(arg0);
-            _ = temp3;
-            object temp4 = Pass_cerl_inline.Run_i_module_on_load_1(temp3);
-            if (temp4 is "none")
-            {
-                return temp2;
-            }
-            if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && ReferenceEquals(cons6.Tail, Empty))
-            {
-                object temp8 = Pass_cerl.Run_c_var_1(cons6.Head);
-                return Pass_ordsets.Run_add_element_2(temp8, temp2);
-            }
-            throw Failure("case_clause", temp4);
+        object temp2 = Pass_cerl.Run_module_exports_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_cerl.Run_module_attrs_1(arg0);
+        _ = temp3;
+        object temp4 = Pass_cerl_inline.Run_i_module_on_load_1(temp3);
+        if (temp4 is "none")
+        {
+            return temp2;
+        }
+        if (temp4 is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && ReferenceEquals(cons6.Tail, Empty))
+        {
+            object temp8 = Pass_cerl.Run_c_var_1(cons6.Head);
+
+            return Pass_ordsets.Run_add_element_2(temp8, temp2);
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // cerl_inline:i_module_on_load/1
@@ -2121,193 +3237,321 @@ internal static partial class Pass_cerl_inline
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
-        {
-            object temp4 = Pass_cerl.Run_concrete_1(tuple3[0]);
-            if (temp4 is "on_load")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3)
             {
-                return Pass_cerl.Run_concrete_1(tuple3[1]);
-            }
+                object temp4 = Pass_cerl.Run_concrete_1(tuple3[0]);
+                if (temp4 is "on_load")
+                {
+                    return Pass_cerl.Run_concrete_1(tuple3[1]);
+                }
                 next0 = cons2.Tail;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "none";
-        }
-        throw NoClause("cerl_inline", "i_module_on_load", new object[] { arg0 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return "none";
+            }
+            throw NoClause("cerl_inline", "i_module_on_load", new object[] { arg0 });
         }
     }
 
     // cerl_inline:i_binary/4
-    internal static object Run_i_binary_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_i_binary_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp7 = new Closure(2, args2 =>
-            {
-                object result4;
-                object merged_E_i_5;
-                object merged_S_i_6;
-                    result4 = Pass_cerl_inline.Run_i_bitstr_4(args2[0], arg1, arg2, args2[1]);
-                merged_E_i_5 = args2[0];
-                merged_S_i_6 = args2[1];
-                return result4;
-            });
-            object temp8 = Pass_cerl.Run_binary_segments_1(arg0);
-            object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg3, temp8 });
-            if (!(temp9 is object[] { Length: 2 } tuple10))
-            {
-                throw Failure("badmatch", temp9);
-            }
-            _ = temp9;
-            object temp11 = Pass_cerl_inline.Run_weight_1("binary");
-            object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple10[1]);
-            _ = temp12;
-            object temp13 = Pass_cerl.Run_update_c_binary_2(arg0, tuple10[0]);
-            return new object[] { temp13, temp12 };
+        object temp7 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_E_i_5;
+            object merged_S_i_6;
+            result4 = Pass_cerl_inline.Run_i_bitstr_4(
+                args2[0],
+                arg1,
+                arg2,
+                args2[1]
+            );
+            merged_E_i_5 = args2[0];
+            merged_S_i_6 = args2[1];
+
+            return result4;
+        }
+        );
+        object temp8 = Pass_cerl.Run_binary_segments_1(arg0);
+        object temp9 = Builtin("lists", "mapfoldl", new object[] { temp7, arg3, temp8 });
+        if (!(temp9 is object[] { Length: 2 } tuple10))
+        {
+            throw Failure("badmatch", temp9);
+        }
+        _ = temp9;
+        object temp11 = Pass_cerl_inline.Run_weight_1("binary");
+        object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple10[1]);
+        _ = temp12;
+        object temp13 = Pass_cerl.Run_update_c_binary_2(arg0, tuple10[0]);
+
+        return new object[] { temp13, temp12 };
     }
 
     // cerl_inline:i_bitstr/4
-    internal static object Run_i_bitstr_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_i_bitstr_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_cerl.Run_bitstr_val_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg1, arg2, arg3);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_bitstr_size_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, "value", arg1, arg2, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_bitstr_unit_1(arg0);
-            _ = temp8;
-            object temp9 = Pass_cerl.Run_bitstr_type_1(arg0);
-            _ = temp9;
-            object temp10 = Pass_cerl.Run_bitstr_flags_1(arg0);
-            _ = temp10;
-            object temp11 = Pass_cerl_inline.Run_weight_1("bitstr");
-            object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple7[1]);
-            _ = temp12;
-            object temp13 = Pass_cerl.Run_update_c_bitstr_6(arg0, tuple4[0], tuple7[0], temp8, temp9, temp10);
-            return new object[] { temp13, temp12 };
+        object temp2 = Pass_cerl.Run_bitstr_val_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg1,
+            arg2,
+            arg3
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_bitstr_size_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            "value",
+            arg1,
+            arg2,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_bitstr_unit_1(arg0);
+        _ = temp8;
+        object temp9 = Pass_cerl.Run_bitstr_type_1(arg0);
+        _ = temp9;
+        object temp10 = Pass_cerl.Run_bitstr_flags_1(arg0);
+        _ = temp10;
+        object temp11 = Pass_cerl_inline.Run_weight_1("bitstr");
+        object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple7[1]);
+        _ = temp12;
+        object temp13 = Pass_cerl.Run_update_c_bitstr_6(
+            arg0,
+            tuple4[0],
+            tuple7[0],
+            temp8,
+            temp9,
+            temp10
+        );
+
+        return new object[] { temp13, temp12 };
     }
 
     // cerl_inline:i_map/5
-    internal static object Run_i_map_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_map_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_map_arg_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp10 = new Closure(2, args5 =>
-            {
-                object result7;
-                object merged_E_i_8;
-                object merged_S_i_9;
-                    result7 = Pass_cerl_inline.Run_i_map_pair_5(args5[0], arg1, arg2, arg3, args5[1]);
-                merged_E_i_8 = args5[0];
-                merged_S_i_9 = args5[1];
-                return result7;
-            });
-            object temp11 = Pass_cerl.Run_map_es_1(arg0);
-            object temp12 = Builtin("lists", "mapfoldl", new object[] { temp10, tuple4[1], temp11 });
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = Pass_cerl_inline.Run_weight_1("map");
-            object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
-            _ = temp15;
-            object temp16 = Pass_cerl.Run_update_c_map_3(arg0, tuple4[0], tuple13[0]);
-            return new object[] { temp16, temp15 };
+        object temp2 = Pass_cerl.Run_map_arg_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp10 = new Closure(
+            2,
+            args5 =>
+        {
+            object result7;
+            object merged_E_i_8;
+            object merged_S_i_9;
+            result7 = Pass_cerl_inline.Run_i_map_pair_5(
+                args5[0],
+                arg1,
+                arg2,
+                arg3,
+                args5[1]
+            );
+            merged_E_i_8 = args5[0];
+            merged_S_i_9 = args5[1];
+
+            return result7;
+        }
+        );
+        object temp11 = Pass_cerl.Run_map_es_1(arg0);
+        object temp12 = Builtin("lists", "mapfoldl", new object[] { temp10, tuple4[1], temp11 });
+        if (!(temp12 is object[] { Length: 2 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = Pass_cerl_inline.Run_weight_1("map");
+        object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
+        _ = temp15;
+        object temp16 = Pass_cerl.Run_update_c_map_3(arg0, tuple4[0], tuple13[0]);
+
+        return new object[] { temp16, temp15 };
     }
 
     // cerl_inline:i_map_pair/5
-    internal static object Run_i_map_pair_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_map_pair_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_map_pair_key_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_map_pair_val_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, arg1, arg2, arg3, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_map_pair_op_1(arg0);
-            _ = temp8;
-            object temp9 = Pass_cerl_inline.Run_weight_1("map_pair");
-            object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple7[1]);
-            _ = temp10;
-            object temp11 = Pass_cerl.Run_update_c_map_pair_4(arg0, temp8, tuple4[0], tuple7[0]);
-            return new object[] { temp11, temp10 };
+        object temp2 = Pass_cerl.Run_map_pair_key_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_map_pair_val_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            arg1,
+            arg2,
+            arg3,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_map_pair_op_1(arg0);
+        _ = temp8;
+        object temp9 = Pass_cerl_inline.Run_weight_1("map_pair");
+        object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple7[1]);
+        _ = temp10;
+        object temp11 = Pass_cerl.Run_update_c_map_pair_4(
+            arg0,
+            temp8,
+            tuple4[0],
+            tuple7[0]
+        );
+
+        return new object[] { temp11, temp10 };
     }
 
     // cerl_inline:i_record/5
-    internal static object Run_i_record_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_record_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_record_arg_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg2, arg3, arg4);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp10 = new Closure(2, args5 =>
-            {
-                object result7;
-                object merged_E_i_8;
-                object merged_S_i_9;
-                    result7 = Pass_cerl_inline.Run_i_record_pair_5(args5[0], arg1, arg2, arg3, args5[1]);
-                merged_E_i_8 = args5[0];
-                merged_S_i_9 = args5[1];
-                return result7;
-            });
-            object temp11 = Pass_cerl.Run_record_es_1(arg0);
-            object temp12 = Builtin("lists", "mapfoldl", new object[] { temp10, tuple4[1], temp11 });
-            if (!(temp12 is object[] { Length: 2 } tuple13))
-            {
-                throw Failure("badmatch", temp12);
-            }
-            _ = temp12;
-            object temp14 = Pass_cerl_inline.Run_weight_1("record");
-            object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
-            _ = temp15;
-            object temp16 = Pass_cerl.Run_record_id_1(arg0);
-            object temp17 = Pass_cerl.Run_update_c_record_4(arg0, tuple4[0], temp16, tuple13[0]);
-            return new object[] { temp17, temp15 };
+        object temp2 = Pass_cerl.Run_record_arg_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp10 = new Closure(
+            2,
+            args5 =>
+        {
+            object result7;
+            object merged_E_i_8;
+            object merged_S_i_9;
+            result7 = Pass_cerl_inline.Run_i_record_pair_5(
+                args5[0],
+                arg1,
+                arg2,
+                arg3,
+                args5[1]
+            );
+            merged_E_i_8 = args5[0];
+            merged_S_i_9 = args5[1];
+
+            return result7;
+        }
+        );
+        object temp11 = Pass_cerl.Run_record_es_1(arg0);
+        object temp12 = Builtin("lists", "mapfoldl", new object[] { temp10, tuple4[1], temp11 });
+        if (!(temp12 is object[] { Length: 2 } tuple13))
+        {
+            throw Failure("badmatch", temp12);
+        }
+        _ = temp12;
+        object temp14 = Pass_cerl_inline.Run_weight_1("record");
+        object temp15 = Pass_cerl_inline.Run_count_size_2(temp14, tuple13[1]);
+        _ = temp15;
+        object temp16 = Pass_cerl.Run_record_id_1(arg0);
+        object temp17 = Pass_cerl.Run_update_c_record_4(
+            arg0,
+            tuple4[0],
+            temp16,
+            tuple13[0]
+        );
+
+        return new object[] { temp17, temp15 };
     }
 
     // cerl_inline:i_record_pair/5
-    internal static object Run_i_record_pair_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_i_record_pair_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl.Run_record_pair_key_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_cerl.Run_record_pair_val_1(arg0);
-            object temp4 = Pass_cerl_inline.Run_i_5(temp3, "value", arg2, arg3, arg4);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp6 = Pass_cerl_inline.Run_weight_1("record_pair");
-            object temp7 = Pass_cerl_inline.Run_count_size_2(temp6, tuple5[1]);
-            _ = temp7;
-            object temp8 = Pass_cerl.Run_update_c_record_pair_3(arg0, temp2, tuple5[0]);
-            return new object[] { temp8, temp7 };
+        object temp2 = Pass_cerl.Run_record_pair_key_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_cerl.Run_record_pair_val_1(arg0);
+        object temp4 = Pass_cerl_inline.Run_i_5(
+            temp3,
+            "value",
+            arg2,
+            arg3,
+            arg4
+        );
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp6 = Pass_cerl_inline.Run_weight_1("record_pair");
+        object temp7 = Pass_cerl_inline.Run_count_size_2(temp6, tuple5[1]);
+        _ = temp7;
+        object temp8 = Pass_cerl.Run_update_c_record_pair_3(arg0, temp2, tuple5[0]);
+
+        return new object[] { temp8, temp7 };
     }
 
     // cerl_inline:i_params/3
@@ -2327,277 +3571,432 @@ internal static partial class Pass_cerl_inline
             if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok")
             {
                 object temp8 = Pass_cerl_inline.Run_ref_to_var_1(tuple7[1]);
+
                 return TransferCons(temp8, () => Pass_cerl_inline.Step_Run_i_params_3(cons2.Tail, arg1, arg2));
             }
             if (temp5 is "error")
             {
                 object temp9 = new Link(temp4, Empty);
                 _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp9);
+
                 return Builtin("erlang", "exit", new object[] { "error" });
             }
             throw Failure("case_clause", temp5);
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("cerl_inline", "i_params", new object[] { arg0, arg1, arg2 });
     }
 
     // cerl_inline:i_pattern/6
-    internal static object Run_i_pattern_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_i_pattern_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_cerl.Run_type_1(arg0);
-            if (temp2 is "var")
+        object temp2 = Pass_cerl.Run_type_1(arg0);
+        if (temp2 is "var")
+        {
+            object temp4 = Pass_cerl.Run_var_name_1(arg0);
+            object temp5 = Pass_cerl_inline.Run_ren__map_2(temp4, arg1);
+            _ = temp5;
+            object temp6 = Pass_cerl_inline.Run_env__lookup_2(temp5, arg2);
+            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
             {
-                object temp4 = Pass_cerl.Run_var_name_1(arg0);
-                object temp5 = Pass_cerl_inline.Run_ren__map_2(temp4, arg1);
-                _ = temp5;
-                object temp6 = Pass_cerl_inline.Run_env__lookup_2(temp5, arg2);
-                if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
-                {
-                    object temp9 = Pass_cerl_inline.Run_ref_to_var_1(tuple8[1]);
-                    return new object[] { temp9, arg5 };
-                }
-                if (temp6 is "error")
-                {
-                    object temp10 = new Link(temp5, Empty);
-                    _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp10);
-                    return Builtin("erlang", "exit", new object[] { "error" });
-                }
-                throw Failure("case_clause", temp6);
+                object temp9 = Pass_cerl_inline.Run_ref_to_var_1(tuple8[1]);
+
+                return new object[] { temp9, arg5 };
             }
-            if (temp2 is "alias")
+            if (temp6 is "error")
             {
-                object temp11 = Pass_cerl.Run_alias_var_1(arg0);
-                _ = temp11;
-                object temp12 = Pass_cerl.Run_var_name_1(temp11);
-                object temp13 = Pass_cerl_inline.Run_ren__map_2(temp12, arg1);
-                _ = temp13;
-                object temp14 = Pass_cerl_inline.Run_env__lookup_2(temp13, arg2);
-                if (temp14 is object[] { Length: 2 } tuple16 && tuple16[0] is "ok")
-                {
-                    object temp17 = Pass_cerl_inline.Run_ref_to_var_1(tuple16[1]);
-                    _ = temp17;
-                    object temp18 = Pass_cerl.Run_alias_pat_1(arg0);
-                    object temp19 = Pass_cerl_inline.Run_i_pattern_6(temp18, arg1, arg2, arg3, arg4, arg5);
-                    if (!(temp19 is object[] { Length: 2 } tuple20))
-                    {
-                        throw Failure("badmatch", temp19);
-                    }
-                    _ = temp19;
-                    object temp21 = Pass_cerl.Run_update_c_alias_3(arg0, temp17, tuple20[0]);
-                    return new object[] { temp21, tuple20[1] };
-                }
-                if (temp14 is "error")
-                {
-                    object temp22 = new Link(temp13, Empty);
-                    _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp22);
-                    return Builtin("erlang", "exit", new object[] { "error" });
-                }
-                throw Failure("case_clause", temp14);
+                object temp10 = new Link(temp5, Empty);
+                _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp10);
+
+                return Builtin("erlang", "exit", new object[] { "error" });
             }
-            if (temp2 is "binary")
+            throw Failure("case_clause", temp6);
+        }
+        if (temp2 is "alias")
+        {
+            object temp11 = Pass_cerl.Run_alias_var_1(arg0);
+            _ = temp11;
+            object temp12 = Pass_cerl.Run_var_name_1(temp11);
+            object temp13 = Pass_cerl_inline.Run_ren__map_2(temp12, arg1);
+            _ = temp13;
+            object temp14 = Pass_cerl_inline.Run_env__lookup_2(temp13, arg2);
+            if (temp14 is object[] { Length: 2 } tuple16 && tuple16[0] is "ok")
             {
-                object temp28 = new Closure(2, args23 =>
+                object temp17 = Pass_cerl_inline.Run_ref_to_var_1(tuple16[1]);
+                _ = temp17;
+                object temp18 = Pass_cerl.Run_alias_pat_1(arg0);
+                object temp19 = Pass_cerl_inline.Run_i_pattern_6(
+                    temp18,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
+                if (!(temp19 is object[] { Length: 2 } tuple20))
                 {
-                    object result25;
-                    object merged_E_i_26;
-                    object merged_S_i_27;
-                        result25 = Pass_cerl_inline.Run_i_bitstr_pattern_6(args23[0], arg1, arg2, arg3, arg4, args23[1]);
-                    merged_E_i_26 = args23[0];
-                    merged_S_i_27 = args23[1];
-                    return result25;
-                });
-                object temp29 = Pass_cerl.Run_binary_segments_1(arg0);
-                object temp30 = Builtin("lists", "mapfoldl", new object[] { temp28, arg5, temp29 });
-                if (!(temp30 is object[] { Length: 2 } tuple31))
-                {
-                    throw Failure("badmatch", temp30);
+                    throw Failure("badmatch", temp19);
                 }
-                _ = temp30;
-                object temp32 = Pass_cerl_inline.Run_weight_1("binary");
-                object temp33 = Pass_cerl_inline.Run_count_size_2(temp32, tuple31[1]);
-                _ = temp33;
-                object temp34 = Pass_cerl.Run_update_c_binary_2(arg0, tuple31[0]);
-                return new object[] { temp34, temp33 };
+                _ = temp19;
+                object temp21 = Pass_cerl.Run_update_c_alias_3(arg0, temp17, tuple20[0]);
+
+                return new object[] { temp21, tuple20[1] };
             }
-            if (temp2 is "map")
+            if (temp14 is "error")
             {
-                object temp40 = new Closure(2, args35 =>
-                {
-                    object result37;
-                    object merged_E_i_38;
-                    object merged_S_i_39;
-                        result37 = Pass_cerl_inline.Run_i_map_pair_pattern_6(args35[0], arg1, arg2, arg3, arg4, args35[1]);
-                    merged_E_i_38 = args35[0];
-                    merged_S_i_39 = args35[1];
-                    return result37;
-                });
-                object temp41 = Pass_cerl.Run_map_es_1(arg0);
-                object temp42 = Builtin("lists", "mapfoldl", new object[] { temp40, arg5, temp41 });
-                if (!(temp42 is object[] { Length: 2 } tuple43))
-                {
-                    throw Failure("badmatch", temp42);
-                }
-                _ = temp42;
-                object temp44 = Pass_cerl_inline.Run_weight_1("map");
-                object temp45 = Pass_cerl_inline.Run_count_size_2(temp44, tuple43[1]);
-                _ = temp45;
-                object temp46 = Pass_cerl.Run_map_arg_1(arg0);
-                object temp47 = Pass_cerl.Run_update_c_map_3(arg0, temp46, tuple43[0]);
-                return new object[] { temp47, temp45 };
+                object temp22 = new Link(temp13, Empty);
+                _ = Pass_cerl_inline.Run_report_internal_error_2(Text("variable \u0060~w\u0027 not bound in pattern.\n"), temp22);
+
+                return Builtin("erlang", "exit", new object[] { "error" });
             }
-            if (temp2 is "record")
+            throw Failure("case_clause", temp14);
+        }
+        if (temp2 is "binary")
+        {
+            object temp28 = new Closure(
+                2,
+                args23 =>
             {
-                object temp53 = new Closure(2, args48 =>
-                {
-                    object result50;
-                    object merged_E_i_51;
-                    object merged_S_i_52;
-                        result50 = Pass_cerl_inline.Run_i_record_pair_pattern_6(args48[0], arg1, arg2, arg3, arg4, args48[1]);
-                    merged_E_i_51 = args48[0];
-                    merged_S_i_52 = args48[1];
-                    return result50;
-                });
-                object temp54 = Pass_cerl.Run_record_es_1(arg0);
-                object temp55 = Builtin("lists", "mapfoldl", new object[] { temp53, arg5, temp54 });
-                if (!(temp55 is object[] { Length: 2 } tuple56))
-                {
-                    throw Failure("badmatch", temp55);
-                }
-                _ = temp55;
-                object temp57 = Pass_cerl_inline.Run_weight_1("record");
-                object temp58 = Pass_cerl_inline.Run_count_size_2(temp57, tuple56[1]);
-                _ = temp58;
-                object temp59 = Pass_cerl_inline.Run_void_0();
-                object temp60 = Pass_cerl.Run_record_id_1(arg0);
-                object temp61 = Pass_cerl.Run_update_c_record_4(arg0, temp59, temp60, tuple56[0]);
-                return new object[] { temp61, temp58 };
+                object result25;
+                object merged_E_i_26;
+                object merged_S_i_27;
+                result25 = Pass_cerl_inline.Run_i_bitstr_pattern_6(
+                    args23[0],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    args23[1]
+                );
+                merged_E_i_26 = args23[0];
+                merged_S_i_27 = args23[1];
+
+                return result25;
             }
-                object temp62 = Pass_cerl.Run_is_literal_1(arg0);
-                if (temp62 is "true")
-                {
-                    object temp64 = Pass_cerl_inline.Run_weight_1("literal");
-                    object temp65 = Pass_cerl_inline.Run_count_size_2(temp64, arg5);
-                    return new object[] { arg0, temp65 };
-                }
-                if (temp62 is "false")
-                {
-                    object temp71 = new Closure(2, args66 =>
-                    {
-                        object result68;
-                        object merged_E_i_69;
-                        object merged_S_i_70;
-                            result68 = Pass_cerl_inline.Run_i_pattern_6(args66[0], arg1, arg2, arg3, arg4, args66[1]);
-                        merged_E_i_69 = args66[0];
-                        merged_S_i_70 = args66[1];
-                        return result68;
-                    });
-                    object temp72 = Pass_cerl.Run_data_es_1(arg0);
-                    object temp73 = Builtin("lists", "mapfoldl", new object[] { temp71, arg5, temp72 });
-                    if (!(temp73 is object[] { Length: 2 } tuple74))
-                    {
-                        throw Failure("badmatch", temp73);
-                    }
-                    _ = temp73;
-                    object temp75 = Pass_cerl_inline.Run_weight_1("data");
-                    object temp76 = Builtin("erlang", "length", new object[] { tuple74[0] });
-                    object temp77 = Pass_cerl_inline.Run_weight_1("element");
-                    object temp78 = Binary("*", temp76, temp77);
-                    object temp79 = Binary("\u002B", temp75, temp78);
-                    _ = temp79;
-                    object temp80 = Pass_cerl_inline.Run_count_size_2(temp79, tuple74[1]);
-                    _ = temp80;
-                    object temp81 = Pass_cerl.Run_data_type_1(arg0);
-                    object temp82 = Pass_cerl.Run_update_data_3(arg0, temp81, tuple74[0]);
-                    return new object[] { temp82, temp80 };
-                }
-                throw Failure("case_clause", temp62);
+            );
+            object temp29 = Pass_cerl.Run_binary_segments_1(arg0);
+            object temp30 = Builtin("lists", "mapfoldl", new object[] { temp28, arg5, temp29 });
+            if (!(temp30 is object[] { Length: 2 } tuple31))
+            {
+                throw Failure("badmatch", temp30);
+            }
+            _ = temp30;
+            object temp32 = Pass_cerl_inline.Run_weight_1("binary");
+            object temp33 = Pass_cerl_inline.Run_count_size_2(temp32, tuple31[1]);
+            _ = temp33;
+            object temp34 = Pass_cerl.Run_update_c_binary_2(arg0, tuple31[0]);
+
+            return new object[] { temp34, temp33 };
+        }
+        if (temp2 is "map")
+        {
+            object temp40 = new Closure(
+                2,
+                args35 =>
+            {
+                object result37;
+                object merged_E_i_38;
+                object merged_S_i_39;
+                result37 = Pass_cerl_inline.Run_i_map_pair_pattern_6(
+                    args35[0],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    args35[1]
+                );
+                merged_E_i_38 = args35[0];
+                merged_S_i_39 = args35[1];
+
+                return result37;
+            }
+            );
+            object temp41 = Pass_cerl.Run_map_es_1(arg0);
+            object temp42 = Builtin("lists", "mapfoldl", new object[] { temp40, arg5, temp41 });
+            if (!(temp42 is object[] { Length: 2 } tuple43))
+            {
+                throw Failure("badmatch", temp42);
+            }
+            _ = temp42;
+            object temp44 = Pass_cerl_inline.Run_weight_1("map");
+            object temp45 = Pass_cerl_inline.Run_count_size_2(temp44, tuple43[1]);
+            _ = temp45;
+            object temp46 = Pass_cerl.Run_map_arg_1(arg0);
+            object temp47 = Pass_cerl.Run_update_c_map_3(arg0, temp46, tuple43[0]);
+
+            return new object[] { temp47, temp45 };
+        }
+        if (temp2 is "record")
+        {
+            object temp53 = new Closure(
+                2,
+                args48 =>
+            {
+                object result50;
+                object merged_E_i_51;
+                object merged_S_i_52;
+                result50 = Pass_cerl_inline.Run_i_record_pair_pattern_6(
+                    args48[0],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    args48[1]
+                );
+                merged_E_i_51 = args48[0];
+                merged_S_i_52 = args48[1];
+
+                return result50;
+            }
+            );
+            object temp54 = Pass_cerl.Run_record_es_1(arg0);
+            object temp55 = Builtin("lists", "mapfoldl", new object[] { temp53, arg5, temp54 });
+            if (!(temp55 is object[] { Length: 2 } tuple56))
+            {
+                throw Failure("badmatch", temp55);
+            }
+            _ = temp55;
+            object temp57 = Pass_cerl_inline.Run_weight_1("record");
+            object temp58 = Pass_cerl_inline.Run_count_size_2(temp57, tuple56[1]);
+            _ = temp58;
+            object temp59 = Pass_cerl_inline.Run_void_0();
+            object temp60 = Pass_cerl.Run_record_id_1(arg0);
+            object temp61 = Pass_cerl.Run_update_c_record_4(
+                arg0,
+                temp59,
+                temp60,
+                tuple56[0]
+            );
+
+            return new object[] { temp61, temp58 };
+        }
+        object temp62 = Pass_cerl.Run_is_literal_1(arg0);
+        if (temp62 is "true")
+        {
+            object temp64 = Pass_cerl_inline.Run_weight_1("literal");
+            object temp65 = Pass_cerl_inline.Run_count_size_2(temp64, arg5);
+
+            return new object[] { arg0, temp65 };
+        }
+        if (temp62 is "false")
+        {
+            object temp71 = new Closure(
+                2,
+                args66 =>
+            {
+                object result68;
+                object merged_E_i_69;
+                object merged_S_i_70;
+                result68 = Pass_cerl_inline.Run_i_pattern_6(
+                    args66[0],
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    args66[1]
+                );
+                merged_E_i_69 = args66[0];
+                merged_S_i_70 = args66[1];
+
+                return result68;
+            }
+            );
+            object temp72 = Pass_cerl.Run_data_es_1(arg0);
+            object temp73 = Builtin("lists", "mapfoldl", new object[] { temp71, arg5, temp72 });
+            if (!(temp73 is object[] { Length: 2 } tuple74))
+            {
+                throw Failure("badmatch", temp73);
+            }
+            _ = temp73;
+            object temp75 = Pass_cerl_inline.Run_weight_1("data");
+            object temp76 = Builtin("erlang", "length", new object[] { tuple74[0] });
+            object temp77 = Pass_cerl_inline.Run_weight_1("element");
+            object temp78 = Binary("*", temp76, temp77);
+            object temp79 = Binary("\u002B", temp75, temp78);
+            _ = temp79;
+            object temp80 = Pass_cerl_inline.Run_count_size_2(temp79, tuple74[1]);
+            _ = temp80;
+            object temp81 = Pass_cerl.Run_data_type_1(arg0);
+            object temp82 = Pass_cerl.Run_update_data_3(arg0, temp81, tuple74[0]);
+
+            return new object[] { temp82, temp80 };
+        }
+        throw Failure("case_clause", temp62);
     }
 
     // cerl_inline:i_bitstr_pattern/6
-    internal static object Run_i_bitstr_pattern_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_i_bitstr_pattern_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_cerl.Run_bitstr_val_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_pattern_6(temp2, arg1, arg2, arg3, arg4, arg5);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_bitstr_size_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_5(temp5, "value", arg3, arg4, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_bitstr_unit_1(arg0);
-            _ = temp8;
-            object temp9 = Pass_cerl.Run_bitstr_type_1(arg0);
-            _ = temp9;
-            object temp10 = Pass_cerl.Run_bitstr_flags_1(arg0);
-            _ = temp10;
-            object temp11 = Pass_cerl_inline.Run_weight_1("bitstr");
-            object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple7[1]);
-            _ = temp12;
-            object temp13 = Pass_cerl.Run_update_c_bitstr_6(arg0, tuple4[0], tuple7[0], temp8, temp9, temp10);
-            return new object[] { temp13, temp12 };
+        object temp2 = Pass_cerl.Run_bitstr_val_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_pattern_6(
+            temp2,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_bitstr_size_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_5(
+            temp5,
+            "value",
+            arg3,
+            arg4,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_bitstr_unit_1(arg0);
+        _ = temp8;
+        object temp9 = Pass_cerl.Run_bitstr_type_1(arg0);
+        _ = temp9;
+        object temp10 = Pass_cerl.Run_bitstr_flags_1(arg0);
+        _ = temp10;
+        object temp11 = Pass_cerl_inline.Run_weight_1("bitstr");
+        object temp12 = Pass_cerl_inline.Run_count_size_2(temp11, tuple7[1]);
+        _ = temp12;
+        object temp13 = Pass_cerl.Run_update_c_bitstr_6(
+            arg0,
+            tuple4[0],
+            tuple7[0],
+            temp8,
+            temp9,
+            temp10
+        );
+
+        return new object[] { temp13, temp12 };
     }
 
     // cerl_inline:i_map_pair_pattern/6
-    internal static object Run_i_map_pair_pattern_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_i_map_pair_pattern_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_cerl.Run_map_pair_key_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg3, arg4, arg5);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_map_pair_val_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_pattern_6(temp5, arg1, arg2, arg3, arg4, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl.Run_map_pair_op_1(arg0);
-            _ = temp8;
-            object temp9 = Pass_cerl_inline.Run_weight_1("map_pair");
-            object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple7[1]);
-            _ = temp10;
-            object temp11 = Pass_cerl.Run_update_c_map_pair_4(arg0, temp8, tuple4[0], tuple7[0]);
-            return new object[] { temp11, temp10 };
+        object temp2 = Pass_cerl.Run_map_pair_key_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg3,
+            arg4,
+            arg5
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_map_pair_val_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_pattern_6(
+            temp5,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl.Run_map_pair_op_1(arg0);
+        _ = temp8;
+        object temp9 = Pass_cerl_inline.Run_weight_1("map_pair");
+        object temp10 = Pass_cerl_inline.Run_count_size_2(temp9, tuple7[1]);
+        _ = temp10;
+        object temp11 = Pass_cerl.Run_update_c_map_pair_4(
+            arg0,
+            temp8,
+            tuple4[0],
+            tuple7[0]
+        );
+
+        return new object[] { temp11, temp10 };
     }
 
     // cerl_inline:i_record_pair_pattern/6
-    internal static object Run_i_record_pair_pattern_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_i_record_pair_pattern_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_cerl.Run_record_pair_key_1(arg0);
-            object temp3 = Pass_cerl_inline.Run_i_5(temp2, "value", arg3, arg4, arg5);
-            if (!(temp3 is object[] { Length: 2 } tuple4))
-            {
-                throw Failure("badmatch", temp3);
-            }
-            _ = temp3;
-            object temp5 = Pass_cerl.Run_record_pair_val_1(arg0);
-            object temp6 = Pass_cerl_inline.Run_i_pattern_6(temp5, arg1, arg2, arg3, arg4, tuple4[1]);
-            if (!(temp6 is object[] { Length: 2 } tuple7))
-            {
-                throw Failure("badmatch", temp6);
-            }
-            _ = temp6;
-            object temp8 = Pass_cerl_inline.Run_weight_1("map_pair");
-            object temp9 = Pass_cerl_inline.Run_count_size_2(temp8, tuple7[1]);
-            _ = temp9;
-            object temp10 = Pass_cerl.Run_update_c_record_pair_3(arg0, tuple4[0], tuple7[0]);
-            return new object[] { temp10, temp9 };
+        object temp2 = Pass_cerl.Run_record_pair_key_1(arg0);
+        object temp3 = Pass_cerl_inline.Run_i_5(
+            temp2,
+            "value",
+            arg3,
+            arg4,
+            arg5
+        );
+        if (!(temp3 is object[] { Length: 2 } tuple4))
+        {
+            throw Failure("badmatch", temp3);
+        }
+        _ = temp3;
+        object temp5 = Pass_cerl.Run_record_pair_val_1(arg0);
+        object temp6 = Pass_cerl_inline.Run_i_pattern_6(
+            temp5,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            tuple4[1]
+        );
+        if (!(temp6 is object[] { Length: 2 } tuple7))
+        {
+            throw Failure("badmatch", temp6);
+        }
+        _ = temp6;
+        object temp8 = Pass_cerl_inline.Run_weight_1("map_pair");
+        object temp9 = Pass_cerl_inline.Run_count_size_2(temp8, tuple7[1]);
+        _ = temp9;
+        object temp10 = Pass_cerl.Run_update_c_record_pair_3(arg0, tuple4[0], tuple7[0]);
+
+        return new object[] { temp10, temp9 };
     }
 
     // cerl_inline:inline/5
-    internal static object Run_inline_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_inline_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
         if (arg1 is object[] { Length: 4 } tuple2 && tuple2[0] is "app")
         {
@@ -2607,6 +4006,7 @@ internal static partial class Pass_cerl_inline
             {
                 object temp5 = Builtin("erlang", "length", new object[] { tuple2[1] });
                 object temp6 = Builtin("erlang", "length", new object[] { temp3 });
+
                 return Binary("=/=", temp5, temp6);
             }))
             {
@@ -2617,14 +4017,26 @@ internal static partial class Pass_cerl_inline
                 return "true";
             }))
             {
-                object temp7 = Pass_cerl_inline.Run_bind_locals_5(temp3, tuple2[1], arg2, arg3, arg4);
+                object temp7 = Pass_cerl_inline.Run_bind_locals_5(
+                    temp3,
+                    tuple2[1],
+                    arg2,
+                    arg3,
+                    arg4
+                );
                 if (!(temp7 is object[] { Length: 4 } tuple8))
                 {
                     throw Failure("badmatch", temp7);
                 }
                 _ = temp7;
                 object temp9 = Pass_cerl.Run_fun_body_1(arg0);
-                object temp10 = Pass_cerl_inline.Run_i_5(temp9, tuple2[2], tuple8[1], tuple8[2], tuple8[3]);
+                object temp10 = Pass_cerl_inline.Run_i_5(
+                    temp9,
+                    tuple2[2],
+                    tuple8[1],
+                    tuple8[2],
+                    tuple8[3]
+                );
                 if (!(temp10 is object[] { Length: 2 } tuple11))
                 {
                     throw Failure("badmatch", temp10);
@@ -2637,6 +4049,7 @@ internal static partial class Pass_cerl_inline
                 }
                 _ = temp12;
                 object temp14 = Pass_cerl_inline.Run_st__set_app_inlined_2(tuple2[3], tuple13[1]);
+
                 return new object[] { tuple13[0], temp14 };
             }
             throw Failure("if_clause");
@@ -2655,6 +4068,7 @@ internal static partial class Pass_cerl_inline
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
+
             return Pass_cerl_inline.Run_make_let_binding_3(cons2.Head, tuple4[0], tuple4[1]);
         }
         if (ReferenceEquals(arg0, Empty))
@@ -2667,310 +4081,441 @@ internal static partial class Pass_cerl_inline
     // cerl_inline:make_let_binding/3
     internal static object Run_make_let_binding_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl.Run_is_literal_1(arg1);
-            if (temp2 is "true")
+        object temp2 = Pass_cerl.Run_is_literal_1(arg1);
+        if (temp2 is "true")
+        {
+            return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_cerl.Run_is_c_var_1(arg1);
+            if (temp4 is "true")
             {
-                return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
+                object temp6 = Pass_cerl.Run_var_name_1(arg1);
+                object temp7 = Record(arg0, "ref", 4)[1];
+                object temp8 = Binary("=:=", temp6, temp7);
+                if (temp8 is "true")
+                {
+                    object temp10 = Record(arg0, "ref", 4)[2];
+
+                    return Pass_cerl_inline.Run_visit_and_count_size_2(temp10, arg2);
+                }
+                if (temp8 is "false")
+                {
+                    return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
+                }
+                throw Failure("case_clause", temp8);
             }
-            if (temp2 is "false")
+            if (temp4 is "false")
             {
-                object temp4 = Pass_cerl.Run_is_c_var_1(arg1);
-                if (temp4 is "true")
+                object temp11 = Record(arg0, "ref", 4)[3];
+                object temp12 = Pass_cerl_inline.Run_st__get_var_referenced_2(temp11, arg2);
+                if (temp12 is "true")
                 {
-                    object temp6 = Pass_cerl.Run_var_name_1(arg1);
-                    object temp7 = Record(arg0, "ref", 4)[1];
-                    object temp8 = Binary("=:=", temp6, temp7);
-                    if (temp8 is "true")
+                    object temp14 = Record(arg0, "ref", 4)[2];
+                    object temp15 = Pass_cerl_inline.Run_visit_and_count_size_2(temp14, arg2);
+                    if (!(temp15 is object[] { Length: 2 } tuple16))
                     {
-                        object temp10 = Record(arg0, "ref", 4)[2];
-                        return Pass_cerl_inline.Run_visit_and_count_size_2(temp10, arg2);
+                        throw Failure("badmatch", temp15);
                     }
-                    if (temp8 is "false")
-                    {
-                        return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
-                    }
-                    throw Failure("case_clause", temp8);
+                    _ = temp15;
+                    object temp17 = Pass_cerl_inline.Run_weight_1("let");
+                    object temp18 = Pass_cerl_inline.Run_count_size_2(temp17, tuple16[1]);
+                    _ = temp18;
+                    object temp19 = Pass_cerl_inline.Run_ref_to_var_1(arg0);
+                    object temp20 = new Link(temp19, Empty);
+                    object temp21 = Pass_cerl.Run_c_let_3(temp20, tuple16[0], arg1);
+
+                    return new object[] { temp21, temp18 };
                 }
-                if (temp4 is "false")
+                if (temp12 is "false")
                 {
-                    object temp11 = Record(arg0, "ref", 4)[3];
-                    object temp12 = Pass_cerl_inline.Run_st__get_var_referenced_2(temp11, arg2);
-                    if (temp12 is "true")
-                    {
-                        object temp14 = Record(arg0, "ref", 4)[2];
-                        object temp15 = Pass_cerl_inline.Run_visit_and_count_size_2(temp14, arg2);
-                        if (!(temp15 is object[] { Length: 2 } tuple16))
-                        {
-                            throw Failure("badmatch", temp15);
-                        }
-                        _ = temp15;
-                        object temp17 = Pass_cerl_inline.Run_weight_1("let");
-                        object temp18 = Pass_cerl_inline.Run_count_size_2(temp17, tuple16[1]);
-                        _ = temp18;
-                        object temp19 = Pass_cerl_inline.Run_ref_to_var_1(arg0);
-                        object temp20 = new Link(temp19, Empty);
-                        object temp21 = Pass_cerl.Run_c_let_3(temp20, tuple16[0], arg1);
-                        return new object[] { temp21, temp18 };
-                    }
-                    if (temp12 is "false")
-                    {
-                        return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
-                    }
-                    throw Failure("case_clause", temp12);
+                    return Pass_cerl_inline.Run_make_let_binding_1_3(arg0, arg1, arg2);
                 }
-                throw Failure("case_clause", temp4);
+                throw Failure("case_clause", temp12);
             }
-            throw Failure("case_clause", temp2);
+            throw Failure("case_clause", temp4);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_inline:make_let_binding_1/3
     internal static object Run_make_let_binding_1_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Record(arg0, "ref", 4)[2];
-            _ = temp2;
-            object temp3 = Record(temp2, "opnd", 7)[4];
-            object temp4 = Pass_cerl_inline.Run_st__set_opnd_effect_2(temp3, arg2);
-            return new object[] { arg1, temp4 };
+        object temp2 = Record(arg0, "ref", 4)[2];
+        _ = temp2;
+        object temp3 = Record(temp2, "opnd", 7)[4];
+        object temp4 = Pass_cerl_inline.Run_st__set_opnd_effect_2(temp3, arg2);
+
+        return new object[] { arg1, temp4 };
     }
 
     // cerl_inline:copy/6
-    internal static object Run_copy_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_copy_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Pass_cerl.Run_is_c_var_1(arg2);
-            object temp3 = (Truth(temp2) ? Evaluate(() =>
+        object temp2 = Pass_cerl.Run_is_c_var_1(arg2);
+        object temp3 = (Truth(temp2) ? Evaluate(() =>
+        {
+            return Unary("not", Pass_cerl.Run_is_c_fname_1(arg2));
+        }) : "false");
+        if (temp3 is "true")
+        {
+            object temp5 = Pass_cerl.Run_var_name_1(arg2);
+            object temp6 = Record(arg1, "opnd", 7)[3];
+            object temp7 = Pass_cerl_inline.Run_env__get_2(temp5, temp6);
+
+            return Pass_cerl_inline.Run_copy_var_4(
+                temp7,
+                arg3,
+                arg4,
+                arg5
+            );
+        }
+        if (temp3 is "false")
+        {
+            object temp8 = Pass_cerl.Run_is_literal_1(arg2);
+            if (temp8 is "true")
             {
-                return Unary("not", Pass_cerl.Run_is_c_fname_1(arg2));
-            }) : "false");
-            if (temp3 is "true")
-            {
-                object temp5 = Pass_cerl.Run_var_name_1(arg2);
-                object temp6 = Record(arg1, "opnd", 7)[3];
-                object temp7 = Pass_cerl_inline.Run_env__get_2(temp5, temp6);
-                return Pass_cerl_inline.Run_copy_var_4(temp7, arg3, arg4, arg5);
+                object temp10 = Pass_cerl_inline.Run_weight_1("literal");
+                object temp11 = Pass_cerl_inline.Run_count_size_2(temp10, arg5);
+
+                return new object[] { arg2, temp11 };
             }
-            if (temp3 is "false")
+            if (temp8 is "false")
             {
-                object temp8 = Pass_cerl.Run_is_literal_1(arg2);
-                if (temp8 is "true")
-                {
-                    object temp10 = Pass_cerl_inline.Run_weight_1("literal");
-                    object temp11 = Pass_cerl_inline.Run_count_size_2(temp10, arg5);
-                    return new object[] { arg2, temp11 };
-                }
-                if (temp8 is "false")
-                {
-                    return Pass_cerl_inline.Run_copy_1_6(arg0, arg1, arg2, arg3, arg4, arg5);
-                }
-                throw Failure("case_clause", temp8);
+                return Pass_cerl_inline.Run_copy_1_6(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    arg4,
+                    arg5
+                );
             }
-            throw Failure("case_clause", temp3);
+            throw Failure("case_clause", temp8);
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_inline:copy_var/4
-    internal static object Run_copy_var_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_copy_var_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-        return CompleteTransfers(Step_Run_copy_var_4(arg0, arg1, arg2, arg3));
+        return CompleteTransfers(Step_Run_copy_var_4(
+            arg0,
+            arg1,
+            arg2,
+            arg3
+        ));
     }
 
-    internal static object Step_Run_copy_var_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Step_Run_copy_var_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Record(arg0, "ref", 4)[2];
-            if (temp2 is "undefined")
-            {
-                return Pass_cerl_inline.Run_residualize_var_2(arg0, arg3);
-            }
-                object temp4 = Record(temp2, "opnd", 7)[4];
-                object temp5 = Pass_cerl_inline.Run_st__lookup_opnd_cache_2(temp4, arg3);
-                if (temp5 is "error")
-                {
-                    return Pass_cerl_inline.Run_residualize_var_2(arg0, arg3);
-                }
-                if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok" && tuple7[1] is object[] { Length: 3 } tuple8 && tuple8[0] is "cache")
-                {
-                    return Transfer(() => Pass_cerl_inline.Step_Run_copy_1_6(arg0, temp2, tuple8[1], arg1, arg2, arg3));
-                }
-                throw Failure("case_clause", temp5);
+        object temp2 = Record(arg0, "ref", 4)[2];
+        if (temp2 is "undefined")
+        {
+            return Pass_cerl_inline.Run_residualize_var_2(arg0, arg3);
+        }
+        object temp4 = Record(temp2, "opnd", 7)[4];
+        object temp5 = Pass_cerl_inline.Run_st__lookup_opnd_cache_2(temp4, arg3);
+        if (temp5 is "error")
+        {
+            return Pass_cerl_inline.Run_residualize_var_2(arg0, arg3);
+        }
+        if (temp5 is object[] { Length: 2 } tuple7 && tuple7[0] is "ok" && tuple7[1] is object[] { Length: 3 } tuple8 && tuple8[0] is "cache")
+        {
+            return Transfer(() => Pass_cerl_inline.Step_Run_copy_1_6(
+                arg0,
+                temp2,
+                tuple8[1],
+                arg1,
+                arg2,
+                arg3
+            ));
+        }
+        throw Failure("case_clause", temp5);
     }
 
     // cerl_inline:copy_1/6
-    internal static object Run_copy_1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_copy_1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-        return CompleteTransfers(Step_Run_copy_1_6(arg0, arg1, arg2, arg3, arg4, arg5));
+        return CompleteTransfers(Step_Run_copy_1_6(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5
+        ));
     }
 
-    internal static object Step_Run_copy_1_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Step_Run_copy_1_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
         if (arg1 is object[] { Length: 7 } tuple2 && tuple2[0] is "opnd" && tuple2[6] is "true")
         {
             return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
         }
-            object temp3 = Pass_cerl.Run_type_1(arg2);
-            if (temp3 is "fun")
+        object temp3 = Pass_cerl.Run_type_1(arg2);
+        if (temp3 is "fun")
+        {
+            object temp5 = arg3;
+            if (temp5 is object[] { Length: 4 } tuple7 && tuple7[0] is "app")
             {
-                object temp5 = arg3;
-                if (temp5 is object[] { Length: 4 } tuple7 && tuple7[0] is "app")
+                object temp8 = Record(arg1, "opnd", 7)[4];
+                object temp9 = Pass_cerl_inline.Run_st__test_outer_pending_2(temp8, arg5);
+                if (temp9 is "false")
                 {
-                    object temp8 = Record(arg1, "opnd", 7)[4];
-                    object temp9 = Pass_cerl_inline.Run_st__test_outer_pending_2(temp8, arg5);
-                    if (temp9 is "false")
-                    {
-                        return Pass_cerl_inline.Run_copy_inline_6(arg0, arg1, arg2, arg3, arg4, arg5);
-                    }
-                    if (temp9 is "true")
-                    {
-                        return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
-                    }
-                    throw Failure("case_clause", temp9);
+                    return Pass_cerl_inline.Run_copy_inline_6(
+                        arg0,
+                        arg1,
+                        arg2,
+                        arg3,
+                        arg4,
+                        arg5
+                    );
                 }
+                if (temp9 is "true")
+                {
                     return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
+                }
+                throw Failure("case_clause", temp9);
             }
-            if (temp3 is "var")
+
+            return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
+        }
+        if (temp3 is "var")
+        {
+            object temp11 = arg3;
+            if (temp11 is object[] { Length: 4 } tuple13 && tuple13[0] is "app")
             {
-                object temp11 = arg3;
-                if (temp11 is object[] { Length: 4 } tuple13 && tuple13[0] is "app")
+                object temp14 = Record(arg1, "opnd", 7)[4];
+                object temp15 = Pass_cerl_inline.Run_st__test_outer_pending_2(temp14, arg5);
+                if (temp15 is "false")
                 {
-                    object temp14 = Record(arg1, "opnd", 7)[4];
-                    object temp15 = Pass_cerl_inline.Run_st__test_outer_pending_2(temp14, arg5);
-                    if (temp15 is "false")
-                    {
-                        object temp17 = Pass_cerl.Run_var_name_1(arg2);
-                        object temp18 = Record(arg1, "opnd", 7)[3];
-                        object temp19 = Pass_cerl_inline.Run_env__get_2(temp17, temp18);
-                        _ = temp19;
-                        return Transfer(() => Pass_cerl_inline.Step_Run_copy_var_4(temp19, arg3, arg4, arg5));
-                    }
-                    if (temp15 is "true")
-                    {
-                        return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
-                    }
-                    throw Failure("case_clause", temp15);
+                    object temp17 = Pass_cerl.Run_var_name_1(arg2);
+                    object temp18 = Record(arg1, "opnd", 7)[3];
+                    object temp19 = Pass_cerl_inline.Run_env__get_2(temp17, temp18);
+                    _ = temp19;
+
+                    return Transfer(() => Pass_cerl_inline.Step_Run_copy_var_4(
+                        temp19,
+                        arg3,
+                        arg4,
+                        arg5
+                    ));
                 }
+                if (temp15 is "true")
+                {
                     return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
+                }
+                throw Failure("case_clause", temp15);
             }
-                return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
+
+            return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
+        }
+
+        return Pass_cerl_inline.Run_residualize_var_2(arg0, arg5);
     }
 
     // cerl_inline:copy_inline/6
-    internal static object Run_copy_inline_6(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5)
+    internal static object Run_copy_inline_6(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5
+    )
     {
-            object temp2 = Record(arg1, "opnd", 7)[4];
-            object temp3 = Pass_cerl_inline.Run_st__mark_outer_pending_2(temp2, arg5);
-            _ = temp3;
-            object tried4;
-            try
+        object temp2 = Record(arg1, "opnd", 7)[4];
+        object temp3 = Pass_cerl_inline.Run_st__mark_outer_pending_2(temp2, arg5);
+        _ = temp3;
+        object tried4;
+        try
+        {
+            tried4 = Pass_cerl_inline.Run_copy_inline_1_5(
+                arg0,
+                arg2,
+                arg3,
+                arg4,
+                temp3
+            );
+        }
+        catch (Fault exc5)
+        {
+            object temp6 = exc5.Triple;
+            if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw")
             {
-                tried4 = Pass_cerl_inline.Run_copy_inline_1_5(arg0, arg2, arg3, arg4, temp3);
+                object temp9 = Record(arg1, "opnd", 7)[4];
+                object temp10 = Pass_cerl_inline.Run_st__clear_outer_pending_2(temp9, temp3);
+                _ = temp10;
+
+                return Builtin("erlang", "throw", new object[] { tuple8[1] });
             }
-            catch (Fault exc5)
-            {
-                object temp6 = exc5.Triple;
-                if (temp6 is object[] { Length: 3 } tuple8 && tuple8[0] is "throw")
-                {
-                    object temp9 = Record(arg1, "opnd", 7)[4];
-                    object temp10 = Pass_cerl_inline.Run_st__clear_outer_pending_2(temp9, temp3);
-                    _ = temp10;
-                    return Builtin("erlang", "throw", new object[] { tuple8[1] });
-                }
-                throw;
-            }
-            if (tried4 is object[] { Length: 2 } tuple12)
-            {
-                object temp13 = Record(arg1, "opnd", 7)[4];
-                object temp14 = Pass_cerl_inline.Run_st__clear_outer_pending_2(temp13, tuple12[1]);
-                return new object[] { tuple12[0], temp14 };
-            }
-            throw Failure("try_clause", tried4);
+            throw;
+        }
+        if (tried4 is object[] { Length: 2 } tuple12)
+        {
+            object temp13 = Record(arg1, "opnd", 7)[4];
+            object temp14 = Pass_cerl_inline.Run_st__clear_outer_pending_2(temp13, tuple12[1]);
+
+            return new object[] { tuple12[0], temp14 };
+        }
+        throw Failure("try_clause", tried4);
     }
 
     // cerl_inline:copy_inline_1/5
-    internal static object Run_copy_inline_1_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_copy_inline_1_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_effort_is_active_1(arg4);
-            if (temp2 is "true")
-            {
-                return Pass_cerl_inline.Run_copy_inline_2_5(arg0, arg1, arg2, arg3, arg4);
-            }
-            if (temp2 is "false")
-            {
-                object temp4 = Pass_cerl_inline.Run_get_effort_limit_1(arg4);
-                object temp5 = Pass_cerl_inline.Run_new_active_effort_2(temp4, arg4);
-                _ = temp5;
-                object tried6;
-                try
-                {
-                    tried6 = Pass_cerl_inline.Run_copy_inline_2_5(arg0, arg1, arg2, arg3, temp5);
-                }
-                catch (Fault exc7)
-                {
-                    object temp8 = exc7.Triple;
-                    if (temp8 is object[] { Length: 3 } tuple10 && tuple10[0] is "throw" && tuple10[1] is object[] { Length: 3 } tuple11 && tuple11[0] is "counter_exceeded" && tuple11[1] is "effort")
-                    {
-                        return Pass_cerl_inline.Run_residualize_var_2(arg0, arg4);
-                    }
-                    throw;
-                }
-                if (tried6 is object[] { Length: 2 } tuple13)
-                {
-                    object temp14 = Pass_cerl_inline.Run_revert_effort_2(arg4, tuple13[1]);
-                    return new object[] { tuple13[0], temp14 };
-                }
-                throw Failure("try_clause", tried6);
-            }
-            throw Failure("case_clause", temp2);
-    }
-
-    // cerl_inline:copy_inline_2/5
-    internal static object Run_copy_inline_2_5(object arg0, object arg1, object arg2, object arg3, object arg4)
-    {
-            object temp2 = Pass_cerl_inline.Run_size_is_active_1(arg4);
-            object result3;
-            if (temp2 is "true")
-            {
-                object temp4 = Pass_cerl_inline.Run_get_size_limit_1(arg4);
-                object temp5 = Pass_cerl_inline.Run_get_size_value_1(arg4);
-                result3 = Binary("-", temp4, temp5);
-            }
-            else if (temp2 is "false")
-            {
-                result3 = Pass_cerl_inline.Run_get_size_limit_1(arg4);
-            }
-            else
-            {
-                throw Failure("case_clause", temp2);
-            }
-            object temp6 = result3;
-            _ = temp6;
-            object temp7 = Record(arg2, "app", 4)[1];
-            object temp8 = Builtin("erlang", "length", new object[] { temp7 });
-            object temp9 = Pass_cerl_inline.Run_apply_size_1(temp8);
-            object temp10 = Binary("\u002B", temp6, temp9);
-            object temp11 = Pass_cerl_inline.Run_new_active_size_2(temp10, arg4);
-            _ = temp11;
-            object tried12;
+        object temp2 = Pass_cerl_inline.Run_effort_is_active_1(arg4);
+        if (temp2 is "true")
+        {
+            return Pass_cerl_inline.Run_copy_inline_2_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                arg4
+            );
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_cerl_inline.Run_get_effort_limit_1(arg4);
+            object temp5 = Pass_cerl_inline.Run_new_active_effort_2(temp4, arg4);
+            _ = temp5;
+            object tried6;
             try
             {
-                object temp13 = Pass_cerl_inline.Run_ren__identity_0();
-                tried12 = Pass_cerl_inline.Run_inline_5(arg1, arg2, temp13, arg3, temp11);
+                tried6 = Pass_cerl_inline.Run_copy_inline_2_5(
+                    arg0,
+                    arg1,
+                    arg2,
+                    arg3,
+                    temp5
+                );
             }
-            catch (Fault exc14)
+            catch (Fault exc7)
             {
-                object temp15 = exc14.Triple;
-                if (temp15 is object[] { Length: 3 } tuple17 && tuple17[0] is "throw" && tuple17[1] is object[] { Length: 3 } tuple18 && tuple18[0] is "counter_exceeded" && tuple18[1] is "size")
+                object temp8 = exc7.Triple;
+                if (temp8 is object[] { Length: 3 } tuple10 && tuple10[0] is "throw" && tuple10[1] is object[] { Length: 3 } tuple11 && tuple11[0] is "counter_exceeded" && tuple11[1] is "effort")
                 {
-                    object temp19 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple18[2]);
-                    _ = temp19;
-                    object temp20 = Pass_cerl_inline.Run_reset_nested_apps_2(arg2, temp19);
-                    _ = temp20;
-                    return Pass_cerl_inline.Run_residualize_var_2(arg0, temp20);
+                    return Pass_cerl_inline.Run_residualize_var_2(arg0, arg4);
                 }
                 throw;
             }
-            if (tried12 is object[] { Length: 2 } tuple22)
+            if (tried6 is object[] { Length: 2 } tuple13)
             {
-                object temp23 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple22[1]);
-                return new object[] { tuple22[0], temp23 };
+                object temp14 = Pass_cerl_inline.Run_revert_effort_2(arg4, tuple13[1]);
+
+                return new object[] { tuple13[0], temp14 };
             }
-            throw Failure("try_clause", tried12);
+            throw Failure("try_clause", tried6);
+        }
+        throw Failure("case_clause", temp2);
+    }
+
+    // cerl_inline:copy_inline_2/5
+    internal static object Run_copy_inline_2_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
+    {
+        object temp2 = Pass_cerl_inline.Run_size_is_active_1(arg4);
+        object result3;
+        if (temp2 is "true")
+        {
+            object temp4 = Pass_cerl_inline.Run_get_size_limit_1(arg4);
+            object temp5 = Pass_cerl_inline.Run_get_size_value_1(arg4);
+            result3 = Binary("-", temp4, temp5);
+        }
+        else if (temp2 is "false")
+        {
+            result3 = Pass_cerl_inline.Run_get_size_limit_1(arg4);
+        }
+        else
+        {
+            throw Failure("case_clause", temp2);
+        }
+        object temp6 = result3;
+        _ = temp6;
+        object temp7 = Record(arg2, "app", 4)[1];
+        object temp8 = Builtin("erlang", "length", new object[] { temp7 });
+        object temp9 = Pass_cerl_inline.Run_apply_size_1(temp8);
+        object temp10 = Binary("\u002B", temp6, temp9);
+        object temp11 = Pass_cerl_inline.Run_new_active_size_2(temp10, arg4);
+        _ = temp11;
+        object tried12;
+        try
+        {
+            object temp13 = Pass_cerl_inline.Run_ren__identity_0();
+            tried12 = Pass_cerl_inline.Run_inline_5(
+                arg1,
+                arg2,
+                temp13,
+                arg3,
+                temp11
+            );
+        }
+        catch (Fault exc14)
+        {
+            object temp15 = exc14.Triple;
+            if (temp15 is object[] { Length: 3 } tuple17 && tuple17[0] is "throw" && tuple17[1] is object[] { Length: 3 } tuple18 && tuple18[0] is "counter_exceeded" && tuple18[1] is "size")
+            {
+                object temp19 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple18[2]);
+                _ = temp19;
+                object temp20 = Pass_cerl_inline.Run_reset_nested_apps_2(arg2, temp19);
+                _ = temp20;
+
+                return Pass_cerl_inline.Run_residualize_var_2(arg0, temp20);
+            }
+            throw;
+        }
+        if (tried12 is object[] { Length: 2 } tuple22)
+        {
+            object temp23 = Pass_cerl_inline.Run_revert_size_2(arg4, tuple22[1]);
+
+            return new object[] { tuple22[0], temp23 };
+        }
+        throw Failure("try_clause", tried12);
     }
 
     // cerl_inline:reset_nested_apps/2
@@ -2980,13 +4525,14 @@ internal static partial class Pass_cerl_inline
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "app")
-        {
-            object temp3 = Pass_cerl_inline.Run_st__clear_app_inlined_2(tuple2[3], arg1);
-            next0 = tuple2[2];
-            next1 = temp3;
-            continue;
-        }
+            if (arg0 is object[] { Length: 4 } tuple2 && tuple2[0] is "app")
+            {
+                object temp3 = Pass_cerl_inline.Run_st__clear_app_inlined_2(tuple2[3], arg1);
+                next0 = tuple2[2];
+                next1 = temp3;
+                continue;
+            }
+
             return arg1;
         }
     }
@@ -2994,114 +4540,120 @@ internal static partial class Pass_cerl_inline
     // cerl_inline:new_var/1
     internal static object Run_new_var_1(object arg0)
     {
-            object temp2 = Pass_cerl_inline.Run_env__new_vname_1(arg0);
-            _ = temp2;
-            return Pass_cerl.Run_c_var_1(temp2);
+        object temp2 = Pass_cerl_inline.Run_env__new_vname_1(arg0);
+        _ = temp2;
+
+        return Pass_cerl.Run_c_var_1(temp2);
     }
 
     // cerl_inline:new_template_var/1
     internal static object Run_new_template_var_1(object arg0)
     {
-            object temp2 = Pass_cerl_inline.Run_env__new_tname_1(arg0);
-            _ = temp2;
-            return Pass_cerl.Run_c_var_1(temp2);
+        object temp2 = Pass_cerl_inline.Run_env__new_tname_1(arg0);
+        _ = temp2;
+
+        return Pass_cerl.Run_c_var_1(temp2);
     }
 
     // cerl_inline:residualize_var/2
     internal static object Run_residualize_var_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl_inline.Run_weight_1("var");
-            object temp3 = Pass_cerl_inline.Run_count_size_2(temp2, arg1);
-            _ = temp3;
-            object temp4 = Pass_cerl_inline.Run_ref_to_var_1(arg0);
-            object temp5 = Record(arg0, "ref", 4)[3];
-            object temp6 = Pass_cerl_inline.Run_st__set_var_referenced_2(temp5, temp3);
-            return new object[] { temp4, temp6 };
+        object temp2 = Pass_cerl_inline.Run_weight_1("var");
+        object temp3 = Pass_cerl_inline.Run_count_size_2(temp2, arg1);
+        _ = temp3;
+        object temp4 = Pass_cerl_inline.Run_ref_to_var_1(arg0);
+        object temp5 = Record(arg0, "ref", 4)[3];
+        object temp6 = Pass_cerl_inline.Run_st__set_var_referenced_2(temp5, temp3);
+
+        return new object[] { temp4, temp6 };
     }
 
     // cerl_inline:result/1
     internal static object Run_result_1(object arg0)
     {
-            object temp2 = Pass_cerl.Run_is_c_seq_1(arg0);
-            if (temp2 is "true")
-            {
-                return Pass_cerl.Run_seq_body_1(arg0);
-            }
-            if (temp2 is "false")
-            {
-                return arg0;
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_cerl.Run_is_c_seq_1(arg0);
+        if (temp2 is "true")
+        {
+            return Pass_cerl.Run_seq_body_1(arg0);
+        }
+        if (temp2 is "false")
+        {
+            return arg0;
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_inline:hoist_effects/2
     internal static object Run_hoist_effects_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl.Run_type_1(arg0);
-            if (temp2 is "seq")
-            {
-                object temp4 = Pass_cerl.Run_seq_arg_1(arg0);
-                return Pass_cerl_inline.Run_make_seq_2(temp4, arg1);
-            }
-                return arg1;
+        object temp2 = Pass_cerl.Run_type_1(arg0);
+        if (temp2 is "seq")
+        {
+            object temp4 = Pass_cerl.Run_seq_arg_1(arg0);
+
+            return Pass_cerl_inline.Run_make_seq_2(temp4, arg1);
+        }
+
+        return arg1;
     }
 
     // cerl_inline:make_seq/2
     internal static object Run_make_seq_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl_inline.Run_is_safe_1(arg0);
-            if (temp2 is "true")
+        object temp2 = Pass_cerl_inline.Run_is_safe_1(arg0);
+        if (temp2 is "true")
+        {
+            return arg1;
+        }
+        if (temp2 is "false")
+        {
+            object temp4 = Pass_cerl.Run_is_c_seq_1(arg0);
+            object result5;
+            if (temp4 is "true")
             {
-                return arg1;
-            }
-            if (temp2 is "false")
-            {
-                object temp4 = Pass_cerl.Run_is_c_seq_1(arg0);
-                object result5;
-                if (temp4 is "true")
+                object temp6 = Pass_cerl.Run_seq_body_1(arg0);
+                object temp7 = Pass_cerl_inline.Run_is_safe_1(temp6);
+                object result8;
+                if (temp7 is "true")
                 {
-                    object temp6 = Pass_cerl.Run_seq_body_1(arg0);
-                    object temp7 = Pass_cerl_inline.Run_is_safe_1(temp6);
-                    object result8;
-                    if (temp7 is "true")
-                    {
-                        result8 = Pass_cerl.Run_seq_arg_1(arg0);
-                    }
-                    else if (temp7 is "false")
-                    {
-                        result8 = arg0;
-                    }
-                    else
-                    {
-                        throw Failure("case_clause", temp7);
-                    }
-                    result5 = result8;
+                    result8 = Pass_cerl.Run_seq_arg_1(arg0);
                 }
-                else if (temp4 is "false")
+                else if (temp7 is "false")
                 {
-                    result5 = arg0;
+                    result8 = arg0;
                 }
                 else
                 {
-                    throw Failure("case_clause", temp4);
+                    throw Failure("case_clause", temp7);
                 }
-                object temp9 = result5;
-                _ = temp9;
-                object temp10 = Pass_cerl.Run_is_c_seq_1(arg1);
-                if (temp10 is "true")
-                {
-                    object temp12 = Pass_cerl.Run_seq_arg_1(arg1);
-                    object temp13 = Pass_cerl.Run_c_seq_2(temp9, temp12);
-                    object temp14 = Pass_cerl.Run_seq_body_1(arg1);
-                    return Pass_cerl.Run_c_seq_2(temp13, temp14);
-                }
-                if (temp10 is "false")
-                {
-                    return Pass_cerl.Run_c_seq_2(temp9, arg1);
-                }
-                throw Failure("case_clause", temp10);
+                result5 = result8;
             }
-            throw Failure("case_clause", temp2);
+            else if (temp4 is "false")
+            {
+                result5 = arg0;
+            }
+            else
+            {
+                throw Failure("case_clause", temp4);
+            }
+            object temp9 = result5;
+            _ = temp9;
+            object temp10 = Pass_cerl.Run_is_c_seq_1(arg1);
+            if (temp10 is "true")
+            {
+                object temp12 = Pass_cerl.Run_seq_arg_1(arg1);
+                object temp13 = Pass_cerl.Run_c_seq_2(temp9, temp12);
+                object temp14 = Pass_cerl.Run_seq_body_1(arg1);
+
+                return Pass_cerl.Run_c_seq_2(temp13, temp14);
+            }
+            if (temp10 is "false")
+            {
+                return Pass_cerl.Run_c_seq_2(temp9, arg1);
+            }
+            throw Failure("case_clause", temp10);
+        }
+        throw Failure("case_clause", temp2);
     }
 
     // cerl_inline:is_safe/1
@@ -3114,6 +4666,7 @@ internal static partial class Pass_cerl_inline
             if (temp2 is "true")
             {
                 object temp4 = Pass_cerl.Run_data_es_1(arg0);
+
                 return Pass_cerl_inline.Run_is_safe_list_1(temp4);
             }
             if (temp2 is "false")
@@ -3130,6 +4683,7 @@ internal static partial class Pass_cerl_inline
                 if (temp5 is "values")
                 {
                     object temp7 = Pass_cerl.Run_values_es_1(arg0);
+
                     return Pass_cerl_inline.Run_is_safe_list_1(temp7);
                 }
                 if (temp5 is "seq")
@@ -3203,6 +4757,7 @@ internal static partial class Pass_cerl_inline
                         object temp26 = Pass_cerl.Run_atom_val_1(temp19);
                         object temp27 = Pass_cerl.Run_atom_val_1(temp20);
                         object temp28 = Builtin("erlang", "length", new object[] { temp24 });
+
                         return Pass_cerl_inline.Run_is_safe_call_3(temp26, temp27, temp28);
                     }
                     if (temp22 is "false")
@@ -3211,7 +4766,8 @@ internal static partial class Pass_cerl_inline
                     }
                     throw Failure("case_clause", temp22);
                 }
-                    return "false";
+
+                return "false";
             }
             throw Failure("case_clause", temp2);
         }
@@ -3223,43 +4779,54 @@ internal static partial class Pass_cerl_inline
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl_inline.Run_is_safe_1(cons2.Head);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                next0 = cons2.Tail;
-                continue;
+                object temp3 = Pass_cerl_inline.Run_is_safe_1(cons2.Head);
+                if (temp3 is "true")
+                {
+                    next0 = cons2.Tail;
+                    continue;
+                }
+                if (temp3 is "false")
+                {
+                    return "false";
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                return "false";
+                return "true";
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "true";
-        }
-        throw NoClause("cerl_inline", "is_safe_list", new object[] { arg0 });
+            throw NoClause("cerl_inline", "is_safe_list", new object[] { arg0 });
         }
     }
 
     // cerl_inline:is_safe_call/3
     internal static object Run_is_safe_call_3(object arg0, object arg1, object arg2)
     {
-            return Pass_erl_bifs.Run_is_safe_3(arg0, arg1, arg2);
+        return Pass_erl_bifs.Run_is_safe_3(arg0, arg1, arg2);
     }
 
     // cerl_inline:make_locals/3
     internal static object Run_make_locals_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_inline.Run_make_locals_4(arg0, temp2, arg1, arg2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_inline.Run_make_locals_4(
+            arg0,
+            temp2,
+            arg1,
+            arg2
+        );
     }
 
     // cerl_inline:make_locals/4
-    internal static object Run_make_locals_4(object next0, object next1, object next2, object next3)
+    internal static object Run_make_locals_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -3267,100 +4834,132 @@ internal static partial class Pass_cerl_inline
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_cerl.Run_var_name_1(cons2.Head);
-            _ = temp3;
-            object temp4 = Pass_cerl_inline.Run_env__is_defined_2(temp3, arg3);
-            object result5;
-            object merged_Name1_13;
-            object merged_Ren1_14;
-            if (temp4 is "false")
+            if (arg0 is Link cons2)
             {
-                object temp6 = temp3;
-                _ = temp6;
-                object temp7 = Pass_cerl_inline.Run_ren__add_identity_2(temp3, arg2);
-                result5 = temp7;
-                merged_Name1_13 = temp6;
-                merged_Ren1_14 = temp7;
-            }
-            else if (temp4 is "true")
-            {
-                object temp8 = temp3;
-                object result9;
-                if (temp8 is object[] { Length: 2 } tuple10)
+                object temp3 = Pass_cerl.Run_var_name_1(cons2.Head);
+                _ = temp3;
+                object temp4 = Pass_cerl_inline.Run_env__is_defined_2(temp3, arg3);
+                object result5;
+                object merged_Name1_13;
+                object merged_Ren1_14;
+                if (temp4 is "false")
                 {
-                    result9 = Pass_cerl_inline.Run_env__new_fname_3(tuple10[0], tuple10[1], arg3);
+                    object temp6 = temp3;
+                    _ = temp6;
+                    object temp7 = Pass_cerl_inline.Run_ren__add_identity_2(temp3, arg2);
+                    result5 = temp7;
+                    merged_Name1_13 = temp6;
+                    merged_Ren1_14 = temp7;
+                }
+                else if (temp4 is "true")
+                {
+                    object temp8 = temp3;
+                    object result9;
+                    if (temp8 is object[] { Length: 2 } tuple10)
+                    {
+                        result9 = Pass_cerl_inline.Run_env__new_fname_3(tuple10[0], tuple10[1], arg3);
+                    }
+                    else
+                    {
+                        result9 = Pass_cerl_inline.Run_env__new_vname_1(arg3);
+                    }
+                    object temp11 = result9;
+                    _ = temp11;
+                    object temp12 = Pass_cerl_inline.Run_ren__add_3(temp3, temp11, arg2);
+                    result5 = temp12;
+                    merged_Name1_13 = temp11;
+                    merged_Ren1_14 = temp12;
                 }
                 else
                 {
-                    result9 = Pass_cerl_inline.Run_env__new_vname_1(arg3);
+                    throw Failure("case_clause", temp4);
                 }
-                object temp11 = result9;
-                _ = temp11;
-                object temp12 = Pass_cerl_inline.Run_ren__add_3(temp3, temp11, arg2);
-                result5 = temp12;
-                merged_Name1_13 = temp11;
-                merged_Ren1_14 = temp12;
+                _ = result5;
+                object temp15 = Pass_cerl_inline.Run_env__bind_3(merged_Name1_13, "dummy", arg3);
+                _ = temp15;
+                object temp16 = new Link(merged_Name1_13, arg1);
+                next0 = cons2.Tail;
+                next1 = temp16;
+                next2 = merged_Ren1_14;
+                next3 = temp15;
+                continue;
             }
-            else
+            if (ReferenceEquals(arg0, Empty))
             {
-                throw Failure("case_clause", temp4);
+                object temp17 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                return new object[] { temp17, arg2, arg3 };
             }
-            _ = result5;
-            object temp15 = Pass_cerl_inline.Run_env__bind_3(merged_Name1_13, "dummy", arg3);
-            _ = temp15;
-            object temp16 = new Link(merged_Name1_13, arg1);
-            next0 = cons2.Tail;
-            next1 = temp16;
-            next2 = merged_Ren1_14;
-            next3 = temp15;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp17 = Builtin("lists", "reverse", new object[] { arg1 });
-            return new object[] { temp17, arg2, arg3 };
-        }
-        throw NoClause("cerl_inline", "make_locals", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("cerl_inline", "make_locals", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // cerl_inline:bind_locals/4
-    internal static object Run_bind_locals_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_bind_locals_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
-            {
-                items2.Add("undefined");
-            }
-            object temp5 = From(items2);
-            _ = temp5;
-            return Pass_cerl_inline.Run_bind_locals_5(arg0, temp5, arg1, arg2, arg3);
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            items2.Add("undefined");
+        }
+        object temp5 = From(items2);
+        _ = temp5;
+
+        return Pass_cerl_inline.Run_bind_locals_5(
+            arg0,
+            temp5,
+            arg1,
+            arg2,
+            arg3
+        );
     }
 
     // cerl_inline:bind_locals/5
-    internal static object Run_bind_locals_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_bind_locals_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_make_locals_3(arg0, arg2, arg3);
-            if (!(temp2 is object[] { Length: 3 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_cerl_inline.Run_bind_locals_1_5(tuple3[0], arg1, temp4, tuple3[2], arg4);
-            if (!(temp5 is object[] { Length: 3 } tuple6))
-            {
-                throw Failure("badmatch", temp5);
-            }
-            _ = temp5;
-            return new object[] { tuple6[0], tuple3[1], tuple6[1], tuple6[2] };
+        object temp2 = Pass_cerl_inline.Run_make_locals_3(arg0, arg2, arg3);
+        if (!(temp2 is object[] { Length: 3 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Pass_cerl_inline.Run_bind_locals_1_5(
+            tuple3[0],
+            arg1,
+            temp4,
+            tuple3[2],
+            arg4
+        );
+        if (!(temp5 is object[] { Length: 3 } tuple6))
+        {
+            throw Failure("badmatch", temp5);
+        }
+        _ = temp5;
+
+        return new object[] { tuple6[0], tuple3[1], tuple6[1], tuple6[2] };
     }
 
     // cerl_inline:bind_locals_1/5
-    internal static object Run_bind_locals_1_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_bind_locals_1_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -3369,42 +4968,54 @@ internal static partial class Pass_cerl_inline
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_cerl_inline.Run_new_ref_3(cons2.Head, cons3.Head, arg4);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                throw Failure("badmatch", temp4);
+                object temp4 = Pass_cerl_inline.Run_new_ref_3(cons2.Head, cons3.Head, arg4);
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = Pass_cerl_inline.Run_env__bind_3(cons2.Head, tuple5[0], arg3);
+                _ = temp6;
+                object temp7 = new Link(tuple5[0], arg2);
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                next2 = temp7;
+                next3 = temp6;
+                next4 = tuple5[1];
+                continue;
             }
-            _ = temp4;
-            object temp6 = Pass_cerl_inline.Run_env__bind_3(cons2.Head, tuple5[0], arg3);
-            _ = temp6;
-            object temp7 = new Link(tuple5[0], arg2);
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            next2 = temp7;
-            next3 = temp6;
-            next4 = tuple5[1];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            object temp8 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { temp8, arg3, arg4 };
-        }
-        throw NoClause("cerl_inline", "bind_locals_1", new object[] { arg0, arg1, arg2, arg3, arg4 });
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                object temp8 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { temp8, arg3, arg4 };
+            }
+            throw NoClause("cerl_inline", "bind_locals_1", new object[] { arg0, arg1, arg2, arg3, arg4 });
         }
     }
 
     // cerl_inline:new_refs/3
     internal static object Run_new_refs_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_inline.Run_new_refs_4(arg0, arg1, temp2, arg2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_inline.Run_new_refs_4(
+            arg0,
+            arg1,
+            temp2,
+            arg2
+        );
     }
 
     // cerl_inline:new_refs/4
-    internal static object Run_new_refs_4(object next0, object next1, object next2, object next3)
+    internal static object Run_new_refs_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -3412,94 +5023,113 @@ internal static partial class Pass_cerl_inline
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && arg1 is Link cons3)
-        {
-            object temp4 = Pass_cerl_inline.Run_new_ref_3(cons2.Head, cons3.Head, arg3);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
+            if (arg0 is Link cons2 && arg1 is Link cons3)
             {
-                throw Failure("badmatch", temp4);
+                object temp4 = Pass_cerl_inline.Run_new_ref_3(cons2.Head, cons3.Head, arg3);
+                if (!(temp4 is object[] { Length: 2 } tuple5))
+                {
+                    throw Failure("badmatch", temp4);
+                }
+                _ = temp4;
+                object temp6 = new Link(tuple5[0], arg2);
+                next0 = cons2.Tail;
+                next1 = cons3.Tail;
+                next2 = temp6;
+                next3 = tuple5[1];
+                continue;
             }
-            _ = temp4;
-            object temp6 = new Link(tuple5[0], arg2);
-            next0 = cons2.Tail;
-            next1 = cons3.Tail;
-            next2 = temp6;
-            next3 = tuple5[1];
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
-        {
-            object temp7 = Builtin("lists", "reverse", new object[] { arg2 });
-            return new object[] { temp7, arg3 };
-        }
-        throw NoClause("cerl_inline", "new_refs", new object[] { arg0, arg1, arg2, arg3 });
+            if (ReferenceEquals(arg0, Empty) && ReferenceEquals(arg1, Empty))
+            {
+                object temp7 = Builtin("lists", "reverse", new object[] { arg2 });
+
+                return new object[] { temp7, arg3 };
+            }
+            throw NoClause("cerl_inline", "new_refs", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // cerl_inline:new_ref/3
     internal static object Run_new_ref_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_cerl_inline.Run_st__new_ref_loc_1(arg2);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = new object[] { "ref", arg0, arg1, tuple3[0] };
-            return new object[] { temp4, tuple3[1] };
+        object temp2 = Pass_cerl_inline.Run_st__new_ref_loc_1(arg2);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = new object[] { "ref", arg0, arg1, tuple3[0] };
+
+        return new object[] { temp4, tuple3[1] };
     }
 
     // cerl_inline:bind_recursive/5
-    internal static object Run_bind_recursive_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_bind_recursive_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_make_locals_3(arg0, arg2, arg3);
-            if (!(temp2 is object[] { Length: 3 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_cerl_inline.Run_new_refs_3(tuple3[0], arg1, arg4);
-            if (!(temp4 is object[] { Length: 2 } tuple5))
-            {
-                throw Failure("badmatch", temp4);
-            }
-            _ = temp4;
-            object temp18 = new Closure(2, args6 =>
-            {
-                object result8;
-                object merged_R_15;
-                object merged_Env_i_16;
-                object merged_Opnd_17;
-                    object temp9 = Record(args6[0], "ref", 4)[2];
-                    _ = temp9;
-                    object temp10 = args6[0];
-                    object temp11 = temp9;
-                    var record12 = (object[])Record(temp11, "opnd", 7).Clone();
-                    record12[2] = tuple3[1];
-                    record12[3] = args6[1];
-                    object temp13 = record12;
-                    var record14 = (object[])Record(temp10, "ref", 4).Clone();
-                    record14[2] = temp13;
-                    result8 = record14;
-                merged_R_15 = args6[0];
-                merged_Env_i_16 = args6[1];
-                merged_Opnd_17 = temp9;
-                return result8;
-            });
-            _ = temp18;
-            object temp19 = Pass_cerl_inline.Run_env__bind_recursive_4(tuple3[0], tuple5[0], temp18, tuple3[2]);
-            return new object[] { tuple5[0], tuple3[1], temp19, tuple5[1] };
+        object temp2 = Pass_cerl_inline.Run_make_locals_3(arg0, arg2, arg3);
+        if (!(temp2 is object[] { Length: 3 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_cerl_inline.Run_new_refs_3(tuple3[0], arg1, arg4);
+        if (!(temp4 is object[] { Length: 2 } tuple5))
+        {
+            throw Failure("badmatch", temp4);
+        }
+        _ = temp4;
+        object temp18 = new Closure(
+            2,
+            args6 =>
+        {
+            object result8;
+            object merged_R_15;
+            object merged_Env_i_16;
+            object merged_Opnd_17;
+            object temp9 = Record(args6[0], "ref", 4)[2];
+            _ = temp9;
+            object temp10 = args6[0];
+            object temp11 = temp9;
+            var record12 = (object[])Record(temp11, "opnd", 7).Clone();
+            record12[2] = tuple3[1];
+            record12[3] = args6[1];
+            object temp13 = record12;
+            var record14 = (object[])Record(temp10, "ref", 4).Clone();
+            record14[2] = temp13;
+            result8 = record14;
+            merged_R_15 = args6[0];
+            merged_Env_i_16 = args6[1];
+            merged_Opnd_17 = temp9;
+
+            return result8;
+        }
+        );
+        _ = temp18;
+        object temp19 = Pass_cerl_inline.Run_env__bind_recursive_4(
+            tuple3[0],
+            tuple5[0],
+            temp18,
+            tuple3[2]
+        );
+
+        return new object[] { tuple5[0], tuple3[1], temp19, tuple5[1] };
     }
 
     // cerl_inline:safe_context/1
     internal static object Run_safe_context_1(object arg0)
     {
-            object temp2 = arg0;
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "app")
-            {
-                return "value";
-            }
-                return arg0;
+        object temp2 = arg0;
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "app")
+        {
+            return "value";
+        }
+
+        return arg0;
     }
 
     // cerl_inline:ref_to_var/1
@@ -3513,194 +5143,235 @@ internal static partial class Pass_cerl_inline
     }
 
     // cerl_inline:make_opnd/4
-    internal static object Run_make_opnd_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_make_opnd_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            return Pass_cerl_inline.Run_make_opnd_5(arg0, arg1, arg2, "false", arg3);
+        return Pass_cerl_inline.Run_make_opnd_5(
+            arg0,
+            arg1,
+            arg2,
+            "false",
+            arg3
+        );
     }
 
     // cerl_inline:make_opnd/5
-    internal static object Run_make_opnd_5(object arg0, object arg1, object arg2, object arg3, object arg4)
+    internal static object Run_make_opnd_5(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4
+    )
     {
-            object temp2 = Pass_cerl_inline.Run_st__new_opnd_loc_1(arg4);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_cerl_inline.Run_st__get_effort_1(tuple3[1]);
-            _ = temp4;
-            object temp5 = new object[] { "opnd", arg0, arg1, arg2, tuple3[0], temp4, arg3 };
-            _ = temp5;
-            return new object[] { temp5, tuple3[1] };
+        object temp2 = Pass_cerl_inline.Run_st__new_opnd_loc_1(arg4);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_cerl_inline.Run_st__get_effort_1(tuple3[1]);
+        _ = temp4;
+        object temp5 = new object[] { "opnd", arg0, arg1, arg2, tuple3[0], temp4, arg3 };
+        _ = temp5;
+
+        return new object[] { temp5, tuple3[1] };
     }
 
     // cerl_inline:keep_referenced/2
     internal static object Run_keep_referenced_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            object temp5 = Record(item4, "ref", 4)[3];
+            if (Truth(Pass_cerl_inline.Run_st__get_var_referenced_2(temp5, arg1)))
             {
-                object temp5 = Record(item4, "ref", 4)[3];
-                if (Truth(Pass_cerl_inline.Run_st__get_var_referenced_2(temp5, arg1)))
-                {
-                    items2.Add(item4);
-                }
+                items2.Add(item4);
             }
-            return From(items2);
+        }
+
+        return From(items2);
     }
 
     // cerl_inline:residualize_operands/3
     internal static object Run_residualize_operands_3(object arg0, object arg1, object arg2)
     {
-            object temp9 = new Closure(2, args2 =>
+        object temp9 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_Opnd_6;
+            object merged_E_i_7;
+            object merged_S_i_8;
+            if (args2[1] is object[] { Length: 2 } tuple5)
             {
-                object result4;
-                object merged_Opnd_6;
-                object merged_E_i_7;
-                object merged_S_i_8;
-                if (args2[1] is object[] { Length: 2 } tuple5)
-                {
-                    result4 = Pass_cerl_inline.Run_residualize_operand_3(args2[0], tuple5[0], tuple5[1]);
-                    merged_Opnd_6 = args2[0];
-                    merged_E_i_7 = tuple5[0];
-                    merged_S_i_8 = tuple5[1];
-                }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result4;
-            });
-            object temp10 = new object[] { arg1, arg2 };
-            return Builtin("lists", "foldr", new object[] { temp9, temp10, arg0 });
+                result4 = Pass_cerl_inline.Run_residualize_operand_3(args2[0], tuple5[0], tuple5[1]);
+                merged_Opnd_6 = args2[0];
+                merged_E_i_7 = tuple5[0];
+                merged_S_i_8 = tuple5[1];
+            }
+            else
+            {
+                throw Failure("function_clause");
+            }
+
+            return result4;
+        }
+        );
+        object temp10 = new object[] { arg1, arg2 };
+
+        return Builtin("lists", "foldr", new object[] { temp9, temp10, arg0 });
     }
 
     // cerl_inline:residualize_operand/3
     internal static object Run_residualize_operand_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Record(arg0, "opnd", 7)[4];
-            object temp3 = Pass_cerl_inline.Run_st__get_opnd_effect_2(temp2, arg2);
-            if (temp3 is "true")
+        object temp2 = Record(arg0, "opnd", 7)[4];
+        object temp3 = Pass_cerl_inline.Run_st__get_opnd_effect_2(temp2, arg2);
+        if (temp3 is "true")
+        {
+            object temp5 = Record(arg0, "opnd", 7)[1];
+            object temp6 = Record(arg0, "opnd", 7)[2];
+            object temp7 = Record(arg0, "opnd", 7)[3];
+            object temp8 = Pass_cerl_inline.Run_i_5(
+                temp5,
+                "effect",
+                temp6,
+                temp7,
+                arg2
+            );
+            if (!(temp8 is object[] { Length: 2 } tuple9))
             {
-                object temp5 = Record(arg0, "opnd", 7)[1];
-                object temp6 = Record(arg0, "opnd", 7)[2];
-                object temp7 = Record(arg0, "opnd", 7)[3];
-                object temp8 = Pass_cerl_inline.Run_i_5(temp5, "effect", temp6, temp7, arg2);
-                if (!(temp8 is object[] { Length: 2 } tuple9))
-                {
-                    throw Failure("badmatch", temp8);
-                }
-                _ = temp8;
-                object temp10 = Pass_cerl_inline.Run_make_seq_2(tuple9[0], arg1);
-                return new object[] { temp10, tuple9[1] };
+                throw Failure("badmatch", temp8);
             }
-            if (temp3 is "false")
-            {
-                return new object[] { arg1, arg2 };
-            }
-            throw Failure("case_clause", temp3);
+            _ = temp8;
+            object temp10 = Pass_cerl_inline.Run_make_seq_2(tuple9[0], arg1);
+
+            return new object[] { temp10, tuple9[1] };
+        }
+        if (temp3 is "false")
+        {
+            return new object[] { arg1, arg2 };
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_inline:visit/2
     internal static object Run_visit_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl_inline.Run_visit_1_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Record(tuple3[0], "cache", 3)[1];
-            return new object[] { temp4, tuple3[1] };
+        object temp2 = Pass_cerl_inline.Run_visit_1_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Record(tuple3[0], "cache", 3)[1];
+
+        return new object[] { temp4, tuple3[1] };
     }
 
     // cerl_inline:visit_and_count_size/2
     internal static object Run_visit_and_count_size_2(object arg0, object arg1)
     {
-            object temp2 = Pass_cerl_inline.Run_visit_1_2(arg0, arg1);
-            if (!(temp2 is object[] { Length: 2 } tuple3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Record(tuple3[0], "cache", 3)[1];
-            object temp5 = Record(tuple3[0], "cache", 3)[2];
-            object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, tuple3[1]);
-            return new object[] { temp4, temp6 };
+        object temp2 = Pass_cerl_inline.Run_visit_1_2(arg0, arg1);
+        if (!(temp2 is object[] { Length: 2 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Record(tuple3[0], "cache", 3)[1];
+        object temp5 = Record(tuple3[0], "cache", 3)[2];
+        object temp6 = Pass_cerl_inline.Run_count_size_2(temp5, tuple3[1]);
+
+        return new object[] { temp4, temp6 };
     }
 
     // cerl_inline:visit_1/2
     internal static object Run_visit_1_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg0, "opnd", 7)[4];
-            object temp3 = Pass_cerl_inline.Run_st__lookup_opnd_cache_2(temp2, arg1);
-            if (temp3 is "error")
+        object temp2 = Record(arg0, "opnd", 7)[4];
+        object temp3 = Pass_cerl_inline.Run_st__lookup_opnd_cache_2(temp2, arg1);
+        if (temp3 is "error")
+        {
+            object temp5 = Record(arg0, "opnd", 7)[5];
+            _ = temp5;
+            object temp6 = Pass_cerl_inline.Run_counter__is_active_1(temp5);
+            _ = temp6;
+            object temp7 = temp6;
+            object result8;
+            if (temp7 is "true")
             {
-                object temp5 = Record(arg0, "opnd", 7)[5];
-                _ = temp5;
-                object temp6 = Pass_cerl_inline.Run_counter__is_active_1(temp5);
-                _ = temp6;
-                object temp7 = temp6;
-                object result8;
-                if (temp7 is "true")
-                {
-                    result8 = arg1;
-                }
-                else if (temp7 is "false")
-                {
-                    result8 = Pass_cerl_inline.Run_st__set_effort_2(temp5, arg1);
-                }
-                else
-                {
-                    throw Failure("case_clause", temp7);
-                }
-                object temp9 = result8;
-                _ = temp9;
-                object temp10 = Pass_cerl_inline.Run_get_size_limit_1(temp9);
-                object temp11 = Pass_cerl_inline.Run_new_passive_size_2(temp10, temp9);
-                _ = temp11;
-                object temp12 = Record(arg0, "opnd", 7)[1];
-                object temp13 = Record(arg0, "opnd", 7)[2];
-                object temp14 = Record(arg0, "opnd", 7)[3];
-                object temp15 = Pass_cerl_inline.Run_i_5(temp12, "value", temp13, temp14, temp11);
-                if (!(temp15 is object[] { Length: 2 } tuple16))
-                {
-                    throw Failure("badmatch", temp15);
-                }
-                _ = temp15;
-                object temp17 = Pass_cerl_inline.Run_get_size_value_1(tuple16[1]);
-                _ = temp17;
-                object temp18 = new object[] { "cache", tuple16[0], temp17 };
-                _ = temp18;
-                object temp19 = Record(arg0, "opnd", 7)[4];
-                object temp20 = Pass_cerl_inline.Run_st__set_opnd_cache_3(temp19, temp18, tuple16[1]);
-                object temp21 = Pass_cerl_inline.Run_revert_size_2(arg1, temp20);
-                _ = temp21;
-                object temp22 = temp6;
-                if (temp22 is "true")
-                {
-                    return new object[] { temp18, temp21 };
-                }
-                if (temp22 is "false")
-                {
-                    object temp24 = Pass_cerl_inline.Run_revert_effort_2(arg1, temp21);
-                    return new object[] { temp18, temp24 };
-                }
-                throw Failure("case_clause", temp22);
+                result8 = arg1;
             }
-            if (temp3 is object[] { Length: 2 } tuple25 && tuple25[0] is "ok")
+            else if (temp7 is "false")
             {
-                return new object[] { tuple25[1], arg1 };
+                result8 = Pass_cerl_inline.Run_st__set_effort_2(temp5, arg1);
             }
-            throw Failure("case_clause", temp3);
+            else
+            {
+                throw Failure("case_clause", temp7);
+            }
+            object temp9 = result8;
+            _ = temp9;
+            object temp10 = Pass_cerl_inline.Run_get_size_limit_1(temp9);
+            object temp11 = Pass_cerl_inline.Run_new_passive_size_2(temp10, temp9);
+            _ = temp11;
+            object temp12 = Record(arg0, "opnd", 7)[1];
+            object temp13 = Record(arg0, "opnd", 7)[2];
+            object temp14 = Record(arg0, "opnd", 7)[3];
+            object temp15 = Pass_cerl_inline.Run_i_5(
+                temp12,
+                "value",
+                temp13,
+                temp14,
+                temp11
+            );
+            if (!(temp15 is object[] { Length: 2 } tuple16))
+            {
+                throw Failure("badmatch", temp15);
+            }
+            _ = temp15;
+            object temp17 = Pass_cerl_inline.Run_get_size_value_1(tuple16[1]);
+            _ = temp17;
+            object temp18 = new object[] { "cache", tuple16[0], temp17 };
+            _ = temp18;
+            object temp19 = Record(arg0, "opnd", 7)[4];
+            object temp20 = Pass_cerl_inline.Run_st__set_opnd_cache_3(temp19, temp18, tuple16[1]);
+            object temp21 = Pass_cerl_inline.Run_revert_size_2(arg1, temp20);
+            _ = temp21;
+            object temp22 = temp6;
+            if (temp22 is "true")
+            {
+                return new object[] { temp18, temp21 };
+            }
+            if (temp22 is "false")
+            {
+                object temp24 = Pass_cerl_inline.Run_revert_effort_2(arg1, temp21);
+
+                return new object[] { temp18, temp24 };
+            }
+            throw Failure("case_clause", temp22);
+        }
+        if (temp3 is object[] { Length: 2 } tuple25 && tuple25[0] is "ok")
+        {
+            return new object[] { tuple25[1], arg1 };
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // cerl_inline:make_template/2
     internal static object Run_make_template_2(object arg0, object arg1)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_cerl_inline.Run_make_template_3(arg0, temp2, arg1);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_cerl_inline.Run_make_template_3(arg0, temp2, arg1);
     }
 
 }

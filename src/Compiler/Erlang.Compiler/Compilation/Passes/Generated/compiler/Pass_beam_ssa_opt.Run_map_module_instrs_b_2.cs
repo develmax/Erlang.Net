@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_ssa_opt
 {
     // beam_ssa_opt:map_module_instrs_b/2
@@ -43,6 +44,7 @@ internal static partial class Pass_beam_ssa_opt
             object temp8 = From(items4);
             var record9 = (object[])Record(temp3, "b_blk", 4).Clone();
             record9[2] = temp8;
+
             return record9;
         }
         throw NoClause("beam_ssa_opt", "map_module_instrs_b", new object[] { arg0, arg1 });
@@ -70,7 +72,9 @@ internal static partial class Pass_beam_ssa_opt
             }
             object temp10 = From(items4);
             _ = temp10;
-            object temp24 = new Closure(1, args11 =>
+            object temp24 = new Closure(
+                1,
+                args11 =>
             {
                 object result13;
                 object merged_I_23;
@@ -103,8 +107,10 @@ internal static partial class Pass_beam_ssa_opt
                     result13 = args11[0];
                     merged_I_23 = args11[0];
                 }
+
                 return result13;
-            });
+            }
+            );
             _ = temp24;
             object temp25 = Pass_beam_ssa_opt.Run_map_module_instrs_2(temp24, arg0);
             if (!(temp25 is object[] { Length: 6 } tuple26 && tuple26[0] is "b_module"))
@@ -116,6 +122,7 @@ internal static partial class Pass_beam_ssa_opt
             var record28 = (object[])Record(temp27, "b_module", 6).Clone();
             record28[3] = temp10;
             record28[5] = tuple26[5];
+
             return record28;
         }
         throw NoClause("beam_ssa_opt", "restore_nifs", new object[] { arg0, arg1 });
@@ -128,7 +135,8 @@ internal static partial class Pass_beam_ssa_opt
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
 }

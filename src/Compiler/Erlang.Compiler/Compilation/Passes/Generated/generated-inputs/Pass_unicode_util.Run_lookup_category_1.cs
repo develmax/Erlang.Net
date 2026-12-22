@@ -8,6 +8,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_unicode_util
 {
     // unicode_util:lookup_category/1
@@ -9963,7 +9964,8 @@ internal static partial class Pass_unicode_util
         {
             return new object[] { "other", "private" };
         }
-            return new object[] { "other", "not_assigned" };
+
+        return new object[] { "other", "not_assigned" };
     }
 
 }

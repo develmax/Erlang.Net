@@ -45,7 +45,7 @@ internal static class BeamCheckedPairCallReturnsChecks
         await BeamPassProbe.Verify(
             "beam_checked_pair_call_returns",
             source,
-            "e4d5e7c939de0af5fe6f81e3c5604023150b533c0a14b8cde2a4895e131e1744"
+            "48757d429731c0c25ba0c302dd8323a306861b714f3d5361995b43614cdbada2"
         );
     }
 

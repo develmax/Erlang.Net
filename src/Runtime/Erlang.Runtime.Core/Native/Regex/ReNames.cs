@@ -13,8 +13,8 @@ internal static class ReNames
     internal const uint LoadFlags = 0x100 | 0x800;
     internal const uint Utf = 0x00080000;
     internal const int LoopBudget = 10000;
-    internal const int LoopLimit = -76;
-    internal const int Utf8Yield = -77;
+    internal const int LoopLimit = -101;
+    internal const int Utf8Yield = -102;
     internal const int NoMatch = -1;
     internal static readonly HashSet<string> ValidHeldOptions = new(StringComparer.Ordinal)
     {

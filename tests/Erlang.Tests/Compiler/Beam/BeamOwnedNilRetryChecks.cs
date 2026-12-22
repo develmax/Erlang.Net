@@ -25,7 +25,7 @@ internal static class BeamOwnedNilRetryChecks
         await BeamPassProbe.Verify(
             "beam_owned_nil_retry",
             source,
-            "8d66c7066fa9508045c5f133803462e515cb73e8ce3e53d0fc59998ac21a34d2"
+            "681e1294f9cee375982eeb0681cb15bd57cbce1e6525bc58f5e3f08e4d4e0731"
         );
     }
 }

@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_bounds
 {
     // beam_bounds:bounds/2
@@ -43,9 +44,11 @@ internal static partial class Pass_beam_bounds
                 object temp10 = Pass_beam_bounds.Run_inf_add_2(temp8, temp9);
                 object temp11 = new object[] { temp7, temp10 };
                 _ = temp11;
+
                 return Pass_beam_bounds.Run_normalize_1(temp11);
             }
-                return "any";
+
+            return "any";
         }
         if (arg0 is "abs")
         {
@@ -53,6 +56,7 @@ internal static partial class Pass_beam_bounds
             if (temp12 is object[] { Length: 2 } tuple14 && Guard(() =>
             {
                 object temp15 = Builtin("erlang", "is_integer", new object[] { tuple14[0] });
+
                 return (Truth(temp15) ? Evaluate(() =>
                 {
                     return Builtin("erlang", "is_integer", new object[] { tuple14[1] });
@@ -65,9 +69,11 @@ internal static partial class Pass_beam_bounds
                 object temp18 = Builtin("erlang", "abs", new object[] { tuple14[1] });
                 object temp19 = Builtin("erlang", "max", new object[] { temp17, temp18 });
                 _ = temp19;
+
                 return new object[] { temp16, temp19 };
             }
-                return new object[] { 0L, "\u002Binf" };
+
+            return new object[] { 0L, "\u002Binf" };
         }
         throw NoClause("beam_bounds", "bounds", new object[] { arg0, arg1 });
     }
@@ -80,659 +86,762 @@ internal static partial class Pass_beam_bounds
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is "\u002B")
-        {
-            object temp2 = new object[] { arg1, arg2 };
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is object[] { Length: 2 } tuple5 && tuple4[1] is object[] { Length: 2 } tuple6 && Guard(() =>
+            if (arg0 is "\u002B")
             {
-                object temp7 = Builtin("erlang", "abs", new object[] { tuple5[0] });
-                object temp8 = Binary("bsr", temp7, 128L);
-                object temp9 = Binary("=:=", temp8, 0L);
-                object temp12 = (Truth(temp9) ? Evaluate(() =>
+                object temp2 = new object[] { arg1, arg2 };
+                if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is object[] { Length: 2 } tuple5 && tuple4[1] is object[] { Length: 2 } tuple6 && Guard(() =>
                 {
-                    object temp10 = Builtin("erlang", "abs", new object[] { tuple5[1] });
-                    object temp11 = Binary("bsr", temp10, 128L);
-                    return Binary("=:=", temp11, 0L);
-                }) : "false");
-                object temp15 = (Truth(temp12) ? Evaluate(() =>
-                {
-                    object temp13 = Builtin("erlang", "abs", new object[] { tuple6[0] });
-                    object temp14 = Binary("bsr", temp13, 128L);
-                    return Binary("=:=", temp14, 0L);
-                }) : "false");
-                return (Truth(temp15) ? Evaluate(() =>
-                {
-                    object temp16 = Builtin("erlang", "abs", new object[] { tuple6[1] });
-                    object temp17 = Binary("bsr", temp16, 128L);
-                    return Binary("=:=", temp17, 0L);
-                }) : "false");
-            }))
-            {
-                object temp18 = Binary("\u002B", tuple5[0], tuple6[0]);
-                object temp19 = Binary("\u002B", tuple5[1], tuple6[1]);
-                object temp20 = new object[] { temp18, temp19 };
-                return Pass_beam_bounds.Run_normalize_1(temp20);
-            }
-            if (temp2 is object[] { Length: 2 } tuple21 && tuple21[0] is object[] { Length: 2 } tuple22 && tuple22[0] is "-inf" && tuple21[1] is object[] { Length: 2 } tuple23 && Guard(() =>
-            {
-                object temp24 = Builtin("erlang", "abs", new object[] { tuple22[1] });
-                object temp25 = Binary("bsr", temp24, 128L);
-                object temp26 = Binary("=:=", temp25, 0L);
-                return (Truth(temp26) ? Evaluate(() =>
-                {
-                    object temp27 = Builtin("erlang", "abs", new object[] { tuple23[1] });
-                    object temp28 = Binary("bsr", temp27, 128L);
-                    return Binary("=:=", temp28, 0L);
-                }) : "false");
-            }))
-            {
-                object temp29 = Binary("\u002B", tuple22[1], tuple23[1]);
-                object temp30 = new object[] { "-inf", temp29 };
-                return Pass_beam_bounds.Run_normalize_1(temp30);
-            }
-            if (temp2 is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && tuple31[1] is object[] { Length: 2 } tuple33 && tuple33[0] is "-inf" && Guard(() =>
-            {
-                object temp34 = Builtin("erlang", "abs", new object[] { tuple32[1] });
-                object temp35 = Binary("bsr", temp34, 128L);
-                object temp36 = Binary("=:=", temp35, 0L);
-                return (Truth(temp36) ? Evaluate(() =>
-                {
-                    object temp37 = Builtin("erlang", "abs", new object[] { tuple33[1] });
-                    object temp38 = Binary("bsr", temp37, 128L);
-                    return Binary("=:=", temp38, 0L);
-                }) : "false");
-            }))
-            {
-                object temp39 = Binary("\u002B", tuple32[1], tuple33[1]);
-                object temp40 = new object[] { "-inf", temp39 };
-                return Pass_beam_bounds.Run_normalize_1(temp40);
-            }
-            if (temp2 is object[] { Length: 2 } tuple41 && tuple41[0] is object[] { Length: 2 } tuple42 && tuple42[1] is "\u002Binf" && tuple41[1] is object[] { Length: 2 } tuple43 && Guard(() =>
-            {
-                object temp44 = Builtin("erlang", "abs", new object[] { tuple42[0] });
-                object temp45 = Binary("bsr", temp44, 128L);
-                object temp46 = Binary("=:=", temp45, 0L);
-                return (Truth(temp46) ? Evaluate(() =>
-                {
-                    object temp47 = Builtin("erlang", "abs", new object[] { tuple43[0] });
-                    object temp48 = Binary("bsr", temp47, 128L);
-                    return Binary("=:=", temp48, 0L);
-                }) : "false");
-            }))
-            {
-                object temp49 = Binary("\u002B", tuple42[0], tuple43[0]);
-                object temp50 = new object[] { temp49, "\u002Binf" };
-                return Pass_beam_bounds.Run_normalize_1(temp50);
-            }
-            if (temp2 is object[] { Length: 2 } tuple51 && tuple51[0] is object[] { Length: 2 } tuple52 && tuple51[1] is object[] { Length: 2 } tuple53 && tuple53[1] is "\u002Binf" && Guard(() =>
-            {
-                object temp54 = Builtin("erlang", "abs", new object[] { tuple52[0] });
-                object temp55 = Binary("bsr", temp54, 128L);
-                object temp56 = Binary("=:=", temp55, 0L);
-                return (Truth(temp56) ? Evaluate(() =>
-                {
-                    object temp57 = Builtin("erlang", "abs", new object[] { tuple53[0] });
-                    object temp58 = Binary("bsr", temp57, 128L);
-                    return Binary("=:=", temp58, 0L);
-                }) : "false");
-            }))
-            {
-                object temp59 = Binary("\u002B", tuple52[0], tuple53[0]);
-                object temp60 = new object[] { temp59, "\u002Binf" };
-                return Pass_beam_bounds.Run_normalize_1(temp60);
-            }
-            if (temp2 is object[] { Length: 2 } tuple61)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp2);
-        }
-        if (arg0 is "-")
-        {
-            object temp62 = new object[] { arg1, arg2 };
-            if (temp62 is object[] { Length: 2 } tuple64 && tuple64[0] is object[] { Length: 2 } tuple65 && tuple64[1] is object[] { Length: 2 } tuple66 && Guard(() =>
-            {
-                object temp67 = Builtin("erlang", "abs", new object[] { tuple65[0] });
-                object temp68 = Binary("bsr", temp67, 128L);
-                object temp69 = Binary("=:=", temp68, 0L);
-                object temp72 = (Truth(temp69) ? Evaluate(() =>
-                {
-                    object temp70 = Builtin("erlang", "abs", new object[] { tuple65[1] });
-                    object temp71 = Binary("bsr", temp70, 128L);
-                    return Binary("=:=", temp71, 0L);
-                }) : "false");
-                object temp75 = (Truth(temp72) ? Evaluate(() =>
-                {
-                    object temp73 = Builtin("erlang", "abs", new object[] { tuple66[0] });
-                    object temp74 = Binary("bsr", temp73, 128L);
-                    return Binary("=:=", temp74, 0L);
-                }) : "false");
-                return (Truth(temp75) ? Evaluate(() =>
-                {
-                    object temp76 = Builtin("erlang", "abs", new object[] { tuple66[1] });
-                    object temp77 = Binary("bsr", temp76, 128L);
-                    return Binary("=:=", temp77, 0L);
-                }) : "false");
-            }))
-            {
-                object temp78 = Binary("-", tuple65[0], tuple66[1]);
-                object temp79 = Binary("-", tuple65[1], tuple66[0]);
-                object temp80 = new object[] { temp78, temp79 };
-                return Pass_beam_bounds.Run_normalize_1(temp80);
-            }
-            if (temp62 is object[] { Length: 2 } tuple81 && tuple81[0] is object[] { Length: 2 } tuple82 && tuple82[1] is "\u002Binf" && tuple81[1] is object[] { Length: 2 } tuple83 && Guard(() =>
-            {
-                object temp84 = Builtin("erlang", "abs", new object[] { tuple82[0] });
-                object temp85 = Binary("bsr", temp84, 128L);
-                object temp86 = Binary("=:=", temp85, 0L);
-                return (Truth(temp86) ? Evaluate(() =>
-                {
-                    object temp87 = Builtin("erlang", "abs", new object[] { tuple83[1] });
-                    object temp88 = Binary("bsr", temp87, 128L);
-                    return Binary("=:=", temp88, 0L);
-                }) : "false");
-            }))
-            {
-                object temp89 = Binary("-", tuple82[0], tuple83[1]);
-                object temp90 = new object[] { temp89, "\u002Binf" };
-                return Pass_beam_bounds.Run_normalize_1(temp90);
-            }
-            if (temp62 is object[] { Length: 2 } tuple91 && tuple91[0] is object[] { Length: 2 } tuple92 && tuple91[1] is object[] { Length: 2 } tuple93 && tuple93[1] is "\u002Binf" && Guard(() =>
-            {
-                object temp94 = Builtin("erlang", "abs", new object[] { tuple92[1] });
-                object temp95 = Binary("bsr", temp94, 128L);
-                object temp96 = Binary("=:=", temp95, 0L);
-                return (Truth(temp96) ? Evaluate(() =>
-                {
-                    object temp97 = Builtin("erlang", "abs", new object[] { tuple93[0] });
-                    object temp98 = Binary("bsr", temp97, 128L);
-                    return Binary("=:=", temp98, 0L);
-                }) : "false");
-            }))
-            {
-                object temp99 = Binary("-", tuple92[1], tuple93[0]);
-                object temp100 = new object[] { "-inf", temp99 };
-                return Pass_beam_bounds.Run_normalize_1(temp100);
-            }
-            if (temp62 is object[] { Length: 2 } tuple101 && tuple101[0] is object[] { Length: 2 } tuple102 && tuple102[0] is "-inf" && tuple101[1] is object[] { Length: 2 } tuple103 && Guard(() =>
-            {
-                object temp104 = Builtin("erlang", "abs", new object[] { tuple102[1] });
-                object temp105 = Binary("bsr", temp104, 128L);
-                object temp106 = Binary("=:=", temp105, 0L);
-                return (Truth(temp106) ? Evaluate(() =>
-                {
-                    object temp107 = Builtin("erlang", "abs", new object[] { tuple103[0] });
-                    object temp108 = Binary("bsr", temp107, 128L);
-                    return Binary("=:=", temp108, 0L);
-                }) : "false");
-            }))
-            {
-                object temp109 = Binary("-", tuple102[1], tuple103[0]);
-                object temp110 = new object[] { "-inf", temp109 };
-                return Pass_beam_bounds.Run_normalize_1(temp110);
-            }
-            if (temp62 is object[] { Length: 2 } tuple111 && tuple111[0] is object[] { Length: 2 } tuple112 && tuple111[1] is object[] { Length: 2 } tuple113 && tuple113[0] is "-inf" && Guard(() =>
-            {
-                object temp114 = Builtin("erlang", "abs", new object[] { tuple112[0] });
-                object temp115 = Binary("bsr", temp114, 128L);
-                object temp116 = Binary("=:=", temp115, 0L);
-                return (Truth(temp116) ? Evaluate(() =>
-                {
-                    object temp117 = Builtin("erlang", "abs", new object[] { tuple113[1] });
-                    object temp118 = Binary("bsr", temp117, 128L);
-                    return Binary("=:=", temp118, 0L);
-                }) : "false");
-            }))
-            {
-                object temp119 = Binary("-", tuple112[0], tuple113[1]);
-                object temp120 = new object[] { temp119, "\u002Binf" };
-                return Pass_beam_bounds.Run_normalize_1(temp120);
-            }
-            if (temp62 is object[] { Length: 2 } tuple121)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp62);
-        }
-        if (arg0 is "*")
-        {
-            object temp122 = new object[] { arg1, arg2 };
-            if (temp122 is object[] { Length: 2 } tuple124 && tuple124[0] is object[] { Length: 2 } tuple125 && tuple124[1] is object[] { Length: 2 } tuple126 && Guard(() =>
-            {
-                object temp127 = Builtin("erlang", "abs", new object[] { tuple125[0] });
-                object temp128 = Binary("bsr", temp127, 128L);
-                object temp129 = Binary("=:=", temp128, 0L);
-                object temp132 = (Truth(temp129) ? Evaluate(() =>
-                {
-                    object temp130 = Builtin("erlang", "abs", new object[] { tuple125[1] });
-                    object temp131 = Binary("bsr", temp130, 128L);
-                    return Binary("=:=", temp131, 0L);
-                }) : "false");
-                object temp135 = (Truth(temp132) ? Evaluate(() =>
-                {
-                    object temp133 = Builtin("erlang", "abs", new object[] { tuple126[0] });
-                    object temp134 = Binary("bsr", temp133, 128L);
-                    return Binary("=:=", temp134, 0L);
-                }) : "false");
-                return (Truth(temp135) ? Evaluate(() =>
-                {
-                    object temp136 = Builtin("erlang", "abs", new object[] { tuple126[1] });
-                    object temp137 = Binary("bsr", temp136, 128L);
-                    return Binary("=:=", temp137, 0L);
-                }) : "false");
-            }))
-            {
-                var items138 = new List<object>();
-                object temp139 = ListOn(Empty, new object[] { tuple125[0], tuple125[1] });
-                foreach (object item140 in Each(temp139))
-                {
-                    object temp141 = ListOn(Empty, new object[] { tuple126[0], tuple126[1] });
-                    foreach (object item142 in Each(temp141))
+                    object temp7 = Builtin("erlang", "abs", new object[] { tuple5[0] });
+                    object temp8 = Binary("bsr", temp7, 128L);
+                    object temp9 = Binary("=:=", temp8, 0L);
+                    object temp12 = (Truth(temp9) ? Evaluate(() =>
                     {
-                        items138.Add(Binary("*", item140, item142));
-                    }
+                        object temp10 = Builtin("erlang", "abs", new object[] { tuple5[1] });
+                        object temp11 = Binary("bsr", temp10, 128L);
+
+                        return Binary("=:=", temp11, 0L);
+                    }) : "false");
+                    object temp15 = (Truth(temp12) ? Evaluate(() =>
+                    {
+                        object temp13 = Builtin("erlang", "abs", new object[] { tuple6[0] });
+                        object temp14 = Binary("bsr", temp13, 128L);
+
+                        return Binary("=:=", temp14, 0L);
+                    }) : "false");
+
+                    return (Truth(temp15) ? Evaluate(() =>
+                    {
+                        object temp16 = Builtin("erlang", "abs", new object[] { tuple6[1] });
+                        object temp17 = Binary("bsr", temp16, 128L);
+
+                        return Binary("=:=", temp17, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp18 = Binary("\u002B", tuple5[0], tuple6[0]);
+                    object temp19 = Binary("\u002B", tuple5[1], tuple6[1]);
+                    object temp20 = new object[] { temp18, temp19 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp20);
                 }
-                object temp143 = From(items138);
-                _ = temp143;
-                object temp144 = Builtin("lists", "min", new object[] { temp143 });
-                _ = temp144;
-                object temp145 = Builtin("lists", "max", new object[] { temp143 });
-                _ = temp145;
-                object temp146 = new object[] { temp144, temp145 };
-                return Pass_beam_bounds.Run_normalize_1(temp146);
-            }
-            if (temp122 is object[] { Length: 2 } tuple147 && tuple147[0] is object[] { Length: 2 } tuple148 && tuple148[1] is "\u002Binf" && tuple147[1] is object[] { Length: 2 } tuple149 && tuple149[1] is "\u002Binf" && Guard(() =>
-            {
-                object temp150 = Builtin("erlang", "abs", new object[] { tuple148[0] });
-                object temp151 = Binary("bsr", temp150, 128L);
-                object temp152 = Binary("=:=", temp151, 0L);
-                object temp153 = (Truth(temp152) ? Evaluate(() =>
+                if (temp2 is object[] { Length: 2 } tuple21 && tuple21[0] is object[] { Length: 2 } tuple22 && tuple22[0] is "-inf" && tuple21[1] is object[] { Length: 2 } tuple23 && Guard(() =>
                 {
-                    return Binary("\u003E=", tuple148[0], 0L);
-                }) : "false");
-                object temp156 = (Truth(temp153) ? Evaluate(() =>
-                {
-                    object temp154 = Builtin("erlang", "abs", new object[] { tuple149[0] });
-                    object temp155 = Binary("bsr", temp154, 128L);
-                    return Binary("=:=", temp155, 0L);
-                }) : "false");
-                return (Truth(temp156) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple149[0], 0L);
-                }) : "false");
-            }))
-            {
-                object temp157 = Binary("*", tuple148[0], tuple149[0]);
-                return new object[] { temp157, "\u002Binf" };
-            }
-            if (temp122 is object[] { Length: 2 } tuple158 && tuple158[0] is object[] { Length: 2 } tuple159 && tuple159[1] is "\u002Binf" && tuple158[1] is object[] { Length: 2 } tuple160 && Guard(() =>
-            {
-                object temp161 = Builtin("erlang", "abs", new object[] { tuple159[0] });
-                object temp162 = Binary("bsr", temp161, 128L);
-                object temp163 = Binary("=:=", temp162, 0L);
-                object temp166 = (Truth(temp163) ? Evaluate(() =>
-                {
-                    object temp164 = Builtin("erlang", "abs", new object[] { tuple160[0] });
-                    object temp165 = Binary("bsr", temp164, 128L);
-                    return Binary("=:=", temp165, 0L);
-                }) : "false");
-                object temp169 = (Truth(temp166) ? Evaluate(() =>
-                {
-                    object temp167 = Builtin("erlang", "abs", new object[] { tuple160[1] });
-                    object temp168 = Binary("bsr", temp167, 128L);
-                    return Binary("=:=", temp168, 0L);
-                }) : "false");
-                return (Truth(temp169) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple160[0], 0L);
-                }) : "false");
-            }))
-            {
-                object temp170 = Binary("*", tuple159[0], tuple160[0]);
-                object temp171 = Binary("*", tuple159[0], tuple160[1]);
-                object temp172 = Builtin("erlang", "min", new object[] { temp170, temp171 });
-                return new object[] { temp172, "\u002Binf" };
-            }
-            if (temp122 is object[] { Length: 2 } tuple173 && tuple173[0] is object[] { Length: 2 } tuple174 && tuple174[0] is "-inf" && tuple173[1] is object[] { Length: 2 } tuple175 && Guard(() =>
-            {
-                object temp176 = Builtin("erlang", "abs", new object[] { tuple174[1] });
-                object temp177 = Binary("bsr", temp176, 128L);
-                object temp178 = Binary("=:=", temp177, 0L);
-                object temp181 = (Truth(temp178) ? Evaluate(() =>
-                {
-                    object temp179 = Builtin("erlang", "abs", new object[] { tuple175[0] });
-                    object temp180 = Binary("bsr", temp179, 128L);
-                    return Binary("=:=", temp180, 0L);
-                }) : "false");
-                object temp184 = (Truth(temp181) ? Evaluate(() =>
-                {
-                    object temp182 = Builtin("erlang", "abs", new object[] { tuple175[1] });
-                    object temp183 = Binary("bsr", temp182, 128L);
-                    return Binary("=:=", temp183, 0L);
-                }) : "false");
-                return (Truth(temp184) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple175[0], 0L);
-                }) : "false");
-            }))
-            {
-                object temp185 = Binary("*", tuple174[1], tuple175[0]);
-                object temp186 = Binary("*", tuple174[1], tuple175[1]);
-                object temp187 = Builtin("erlang", "max", new object[] { temp185, temp186 });
-                return new object[] { "-inf", temp187 };
-            }
-            if (temp122 is object[] { Length: 2 } tuple188 && tuple188[0] is object[] { Length: 2 } tuple189 && tuple188[1] is object[] { Length: 2 } tuple190 && tuple190[0] is "-inf" && Guard(() =>
-            {
-                object temp191 = Builtin("erlang", "is_integer", new object[] { tuple189[0] });
-                return (Truth(temp191) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple189[1] });
-                }) : "false");
-            }))
-            {
-                next0 = "*";
-                next1 = arg2;
-                next2 = arg1;
-                continue;
-            }
-            if (temp122 is object[] { Length: 2 } tuple192 && tuple192[0] is object[] { Length: 2 } tuple193 && tuple192[1] is object[] { Length: 2 } tuple194 && tuple194[1] is "\u002Binf" && Guard(() =>
-            {
-                object temp195 = Builtin("erlang", "is_integer", new object[] { tuple193[0] });
-                return (Truth(temp195) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple193[1] });
-                }) : "false");
-            }))
-            {
-                next0 = "*";
-                next1 = arg2;
-                next2 = arg1;
-                continue;
-            }
-            if (temp122 is object[] { Length: 2 } tuple196)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp122);
-        }
-        if (arg0 is "div")
-        {
-            return Pass_beam_bounds.Run_div_bounds_2(arg1, arg2);
-        }
-        if (arg0 is "rem")
-        {
-            return Pass_beam_bounds.Run_rem_bounds_2(arg1, arg2);
-        }
-        if (arg0 is "band")
-        {
-            object temp197 = new object[] { arg1, arg2 };
-            if (temp197 is object[] { Length: 2 } tuple199 && tuple199[0] is object[] { Length: 2 } tuple200 && tuple199[1] is object[] { Length: 2 } tuple201 && Guard(() =>
-            {
-                object temp202 = Binary("bsr", tuple200[0], 128L);
-                object temp203 = Binary("=:=", temp202, 0L);
-                object temp204 = (Truth(temp203) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple200[0], 0L);
-                }) : "false");
-                object temp206 = (Truth(temp204) ? Evaluate(() =>
-                {
-                    object temp205 = Binary("bsr", tuple201[0], 128L);
-                    return Binary("=:=", temp205, 0L);
-                }) : "false");
-                object temp207 = (Truth(temp206) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple201[0], 0L);
-                }) : "false");
-                object temp208 = (Truth(temp207) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple200[1] });
-                }) : "false");
-                return (Truth(temp208) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple201[1] });
-                }) : "false");
-            }))
-            {
-                object temp209 = Pass_beam_bounds.Run_min_band_4(tuple200[0], tuple200[1], tuple201[0], tuple201[1]);
-                _ = temp209;
-                object temp210 = Pass_beam_bounds.Run_max_band_4(tuple200[0], tuple200[1], tuple201[0], tuple201[1]);
-                _ = temp210;
-                return new object[] { temp209, temp210 };
-            }
-            if (temp197 is object[] { Length: 2 } tuple211 && tuple211[1] is object[] { Length: 2 } tuple212 && Guard(() =>
-            {
-                object temp213 = Builtin("erlang", "is_integer", new object[] { tuple212[0] });
-                return (Truth(temp213) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple212[0], 0L);
-                }) : "false");
-            }))
-            {
-                return new object[] { 0L, tuple212[1] };
-            }
-            if (temp197 is object[] { Length: 2 } tuple214 && tuple214[0] is object[] { Length: 2 } tuple215 && Guard(() =>
-            {
-                object temp216 = Builtin("erlang", "is_integer", new object[] { tuple215[0] });
-                return (Truth(temp216) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple215[0], 0L);
-                }) : "false");
-            }))
-            {
-                return new object[] { 0L, tuple215[1] };
-            }
-            if (temp197 is object[] { Length: 2 } tuple217)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp197);
-        }
-        if (arg0 is "bor")
-        {
-            object temp218 = new object[] { arg1, arg2 };
-            if (temp218 is object[] { Length: 2 } tuple220 && tuple220[0] is object[] { Length: 2 } tuple221 && tuple220[1] is object[] { Length: 2 } tuple222 && Guard(() =>
-            {
-                object temp223 = Binary("=:=", tuple221[0], "-inf");
-                object temp226 = (Truth(temp223) ? "true" : Evaluate(() =>
-                {
-                    object temp224 = Builtin("erlang", "abs", new object[] { tuple221[0] });
-                    object temp225 = Binary("bsr", temp224, 128L);
-                    return Binary("=:=", temp225, 0L);
-                }));
-                object temp230 = (Truth(temp226) ? Evaluate(() =>
-                {
-                    object temp227 = Binary("=:=", tuple222[0], "-inf");
-                    return (Truth(temp227) ? "true" : Evaluate(() =>
+                    object temp24 = Builtin("erlang", "abs", new object[] { tuple22[1] });
+                    object temp25 = Binary("bsr", temp24, 128L);
+                    object temp26 = Binary("=:=", temp25, 0L);
+
+                    return (Truth(temp26) ? Evaluate(() =>
                     {
-                        object temp228 = Builtin("erlang", "abs", new object[] { tuple222[0] });
-                        object temp229 = Binary("bsr", temp228, 128L);
-                        return Binary("=:=", temp229, 0L);
-                    }));
-                }) : "false");
-                object temp234 = (Truth(temp230) ? Evaluate(() =>
+                        object temp27 = Builtin("erlang", "abs", new object[] { tuple23[1] });
+                        object temp28 = Binary("bsr", temp27, 128L);
+
+                        return Binary("=:=", temp28, 0L);
+                    }) : "false");
+                }))
                 {
-                    object temp231 = Binary("=:=", tuple221[1], "\u002Binf");
-                    return (Truth(temp231) ? "true" : Evaluate(() =>
+                    object temp29 = Binary("\u002B", tuple22[1], tuple23[1]);
+                    object temp30 = new object[] { "-inf", temp29 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp30);
+                }
+                if (temp2 is object[] { Length: 2 } tuple31 && tuple31[0] is object[] { Length: 2 } tuple32 && tuple31[1] is object[] { Length: 2 } tuple33 && tuple33[0] is "-inf" && Guard(() =>
+                {
+                    object temp34 = Builtin("erlang", "abs", new object[] { tuple32[1] });
+                    object temp35 = Binary("bsr", temp34, 128L);
+                    object temp36 = Binary("=:=", temp35, 0L);
+
+                    return (Truth(temp36) ? Evaluate(() =>
                     {
-                        object temp232 = Builtin("erlang", "abs", new object[] { tuple221[1] });
-                        object temp233 = Binary("bsr", temp232, 128L);
-                        return Binary("=:=", temp233, 0L);
-                    }));
-                }) : "false");
-                return (Truth(temp234) ? Evaluate(() =>
+                        object temp37 = Builtin("erlang", "abs", new object[] { tuple33[1] });
+                        object temp38 = Binary("bsr", temp37, 128L);
+
+                        return Binary("=:=", temp38, 0L);
+                    }) : "false");
+                }))
                 {
-                    object temp235 = Binary("=:=", tuple222[1], "\u002Binf");
-                    return (Truth(temp235) ? "true" : Evaluate(() =>
+                    object temp39 = Binary("\u002B", tuple32[1], tuple33[1]);
+                    object temp40 = new object[] { "-inf", temp39 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp40);
+                }
+                if (temp2 is object[] { Length: 2 } tuple41 && tuple41[0] is object[] { Length: 2 } tuple42 && tuple42[1] is "\u002Binf" && tuple41[1] is object[] { Length: 2 } tuple43 && Guard(() =>
+                {
+                    object temp44 = Builtin("erlang", "abs", new object[] { tuple42[0] });
+                    object temp45 = Binary("bsr", temp44, 128L);
+                    object temp46 = Binary("=:=", temp45, 0L);
+
+                    return (Truth(temp46) ? Evaluate(() =>
                     {
-                        object temp236 = Builtin("erlang", "abs", new object[] { tuple222[1] });
-                        object temp237 = Binary("bsr", temp236, 128L);
-                        return Binary("=:=", temp237, 0L);
-                    }));
-                }) : "false");
-            }))
-            {
-                object temp238 = Pass_beam_bounds.Run_min_bor_4(tuple221[0], tuple221[1], tuple222[0], tuple222[1]);
-                _ = temp238;
-                object temp239 = Pass_beam_bounds.Run_max_bor_4(tuple221[0], tuple221[1], tuple222[0], tuple222[1]);
-                _ = temp239;
-                object temp240 = new object[] { temp238, temp239 };
-                return Pass_beam_bounds.Run_normalize_1(temp240);
-            }
-            if (temp218 is object[] { Length: 2 } tuple241)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp218);
-        }
-        if (arg0 is "bxor")
-        {
-            object temp242 = new object[] { arg1, arg2 };
-            if (temp242 is object[] { Length: 2 } tuple244 && tuple244[0] is object[] { Length: 2 } tuple245 && tuple244[1] is object[] { Length: 2 } tuple246 && Guard(() =>
-            {
-                object temp247 = Binary("bsr", tuple245[0], 128L);
-                object temp248 = Binary("=:=", temp247, 0L);
-                object temp249 = (Truth(temp248) ? Evaluate(() =>
+                        object temp47 = Builtin("erlang", "abs", new object[] { tuple43[0] });
+                        object temp48 = Binary("bsr", temp47, 128L);
+
+                        return Binary("=:=", temp48, 0L);
+                    }) : "false");
+                }))
                 {
-                    return Binary("\u003E=", tuple245[0], 0L);
-                }) : "false");
-                object temp251 = (Truth(temp249) ? Evaluate(() =>
+                    object temp49 = Binary("\u002B", tuple42[0], tuple43[0]);
+                    object temp50 = new object[] { temp49, "\u002Binf" };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp50);
+                }
+                if (temp2 is object[] { Length: 2 } tuple51 && tuple51[0] is object[] { Length: 2 } tuple52 && tuple51[1] is object[] { Length: 2 } tuple53 && tuple53[1] is "\u002Binf" && Guard(() =>
                 {
-                    object temp250 = Binary("bsr", tuple246[0], 128L);
-                    return Binary("=:=", temp250, 0L);
-                }) : "false");
-                object temp252 = (Truth(temp251) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple246[0], 0L);
-                }) : "false");
-                object temp253 = (Truth(temp252) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple245[1] });
-                }) : "false");
-                return (Truth(temp253) ? Evaluate(() =>
-                {
-                    return Builtin("erlang", "is_integer", new object[] { tuple246[1] });
-                }) : "false");
-            }))
-            {
-                object temp254 = Pass_beam_bounds.Run_max_bxor_4(tuple245[0], tuple245[1], tuple246[0], tuple246[1]);
-                _ = temp254;
-                return new object[] { 0L, temp254 };
-            }
-            if (temp242 is object[] { Length: 2 } tuple255)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp242);
-        }
-        if (arg0 is "bsr")
-        {
-            object temp256 = new object[] { arg1, arg2 };
-            if (temp256 is object[] { Length: 2 } tuple258 && tuple258[0] is object[] { Length: 2 } tuple259 && tuple258[1] is object[] { Length: 2 } tuple260 && Guard(() =>
-            {
-                object temp261 = Builtin("erlang", "is_integer", new object[] { tuple260[0] });
-                return (Truth(temp261) ? Evaluate(() =>
-                {
-                    return Binary("\u003E=", tuple260[0], 0L);
-                }) : "false");
-            }))
-            {
-                object temp262 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[0], tuple260[0]);
-                object temp263 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[0], tuple260[1]);
-                object temp264 = Pass_beam_bounds.Run_inf_min_2(temp262, temp263);
-                _ = temp264;
-                object temp265 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[1], tuple260[0]);
-                object temp266 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[1], tuple260[1]);
-                object temp267 = Pass_beam_bounds.Run_inf_max_2(temp265, temp266);
-                _ = temp267;
-                object temp268 = new object[] { temp264, temp267 };
-                return Pass_beam_bounds.Run_normalize_1(temp268);
-            }
-            if (temp256 is object[] { Length: 2 } tuple269)
-            {
-                return "any";
-            }
-            throw Failure("case_clause", temp256);
-        }
-        if (arg0 is "bsl")
-        {
-            object temp270 = new object[] { arg1, arg2 };
-            if (temp270 is object[] { Length: 2 } tuple272 && tuple272[0] is object[] { Length: 2 } tuple273 && tuple272[1] is object[] { Length: 2 } tuple274 && Guard(() =>
-            {
-                object temp275 = Binary("=:=", tuple273[0], "-inf");
-                object temp278 = (Truth(temp275) ? "true" : Evaluate(() =>
-                {
-                    object temp276 = Builtin("erlang", "abs", new object[] { tuple273[0] });
-                    object temp277 = Binary("bsr", temp276, 128L);
-                    return Binary("=:=", temp277, 0L);
-                }));
-                return (Truth(temp278) ? Evaluate(() =>
-                {
-                    object temp279 = Binary("=:=", tuple273[1], "\u002Binf");
-                    return (Truth(temp279) ? "true" : Evaluate(() =>
+                    object temp54 = Builtin("erlang", "abs", new object[] { tuple52[0] });
+                    object temp55 = Binary("bsr", temp54, 128L);
+                    object temp56 = Binary("=:=", temp55, 0L);
+
+                    return (Truth(temp56) ? Evaluate(() =>
                     {
-                        object temp280 = Builtin("erlang", "abs", new object[] { tuple273[1] });
-                        object temp281 = Binary("bsr", temp280, 128L);
-                        return Binary("=:=", temp281, 0L);
+                        object temp57 = Builtin("erlang", "abs", new object[] { tuple53[0] });
+                        object temp58 = Binary("bsr", temp57, 128L);
+
+                        return Binary("=:=", temp58, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp59 = Binary("\u002B", tuple52[0], tuple53[0]);
+                    object temp60 = new object[] { temp59, "\u002Binf" };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp60);
+                }
+                if (temp2 is object[] { Length: 2 } tuple61)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp2);
+            }
+            if (arg0 is "-")
+            {
+                object temp62 = new object[] { arg1, arg2 };
+                if (temp62 is object[] { Length: 2 } tuple64 && tuple64[0] is object[] { Length: 2 } tuple65 && tuple64[1] is object[] { Length: 2 } tuple66 && Guard(() =>
+                {
+                    object temp67 = Builtin("erlang", "abs", new object[] { tuple65[0] });
+                    object temp68 = Binary("bsr", temp67, 128L);
+                    object temp69 = Binary("=:=", temp68, 0L);
+                    object temp72 = (Truth(temp69) ? Evaluate(() =>
+                    {
+                        object temp70 = Builtin("erlang", "abs", new object[] { tuple65[1] });
+                        object temp71 = Binary("bsr", temp70, 128L);
+
+                        return Binary("=:=", temp71, 0L);
+                    }) : "false");
+                    object temp75 = (Truth(temp72) ? Evaluate(() =>
+                    {
+                        object temp73 = Builtin("erlang", "abs", new object[] { tuple66[0] });
+                        object temp74 = Binary("bsr", temp73, 128L);
+
+                        return Binary("=:=", temp74, 0L);
+                    }) : "false");
+
+                    return (Truth(temp75) ? Evaluate(() =>
+                    {
+                        object temp76 = Builtin("erlang", "abs", new object[] { tuple66[1] });
+                        object temp77 = Binary("bsr", temp76, 128L);
+
+                        return Binary("=:=", temp77, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp78 = Binary("-", tuple65[0], tuple66[1]);
+                    object temp79 = Binary("-", tuple65[1], tuple66[0]);
+                    object temp80 = new object[] { temp78, temp79 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp80);
+                }
+                if (temp62 is object[] { Length: 2 } tuple81 && tuple81[0] is object[] { Length: 2 } tuple82 && tuple82[1] is "\u002Binf" && tuple81[1] is object[] { Length: 2 } tuple83 && Guard(() =>
+                {
+                    object temp84 = Builtin("erlang", "abs", new object[] { tuple82[0] });
+                    object temp85 = Binary("bsr", temp84, 128L);
+                    object temp86 = Binary("=:=", temp85, 0L);
+
+                    return (Truth(temp86) ? Evaluate(() =>
+                    {
+                        object temp87 = Builtin("erlang", "abs", new object[] { tuple83[1] });
+                        object temp88 = Binary("bsr", temp87, 128L);
+
+                        return Binary("=:=", temp88, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp89 = Binary("-", tuple82[0], tuple83[1]);
+                    object temp90 = new object[] { temp89, "\u002Binf" };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp90);
+                }
+                if (temp62 is object[] { Length: 2 } tuple91 && tuple91[0] is object[] { Length: 2 } tuple92 && tuple91[1] is object[] { Length: 2 } tuple93 && tuple93[1] is "\u002Binf" && Guard(() =>
+                {
+                    object temp94 = Builtin("erlang", "abs", new object[] { tuple92[1] });
+                    object temp95 = Binary("bsr", temp94, 128L);
+                    object temp96 = Binary("=:=", temp95, 0L);
+
+                    return (Truth(temp96) ? Evaluate(() =>
+                    {
+                        object temp97 = Builtin("erlang", "abs", new object[] { tuple93[0] });
+                        object temp98 = Binary("bsr", temp97, 128L);
+
+                        return Binary("=:=", temp98, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp99 = Binary("-", tuple92[1], tuple93[0]);
+                    object temp100 = new object[] { "-inf", temp99 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp100);
+                }
+                if (temp62 is object[] { Length: 2 } tuple101 && tuple101[0] is object[] { Length: 2 } tuple102 && tuple102[0] is "-inf" && tuple101[1] is object[] { Length: 2 } tuple103 && Guard(() =>
+                {
+                    object temp104 = Builtin("erlang", "abs", new object[] { tuple102[1] });
+                    object temp105 = Binary("bsr", temp104, 128L);
+                    object temp106 = Binary("=:=", temp105, 0L);
+
+                    return (Truth(temp106) ? Evaluate(() =>
+                    {
+                        object temp107 = Builtin("erlang", "abs", new object[] { tuple103[0] });
+                        object temp108 = Binary("bsr", temp107, 128L);
+
+                        return Binary("=:=", temp108, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp109 = Binary("-", tuple102[1], tuple103[0]);
+                    object temp110 = new object[] { "-inf", temp109 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp110);
+                }
+                if (temp62 is object[] { Length: 2 } tuple111 && tuple111[0] is object[] { Length: 2 } tuple112 && tuple111[1] is object[] { Length: 2 } tuple113 && tuple113[0] is "-inf" && Guard(() =>
+                {
+                    object temp114 = Builtin("erlang", "abs", new object[] { tuple112[0] });
+                    object temp115 = Binary("bsr", temp114, 128L);
+                    object temp116 = Binary("=:=", temp115, 0L);
+
+                    return (Truth(temp116) ? Evaluate(() =>
+                    {
+                        object temp117 = Builtin("erlang", "abs", new object[] { tuple113[1] });
+                        object temp118 = Binary("bsr", temp117, 128L);
+
+                        return Binary("=:=", temp118, 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp119 = Binary("-", tuple112[0], tuple113[1]);
+                    object temp120 = new object[] { temp119, "\u002Binf" };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp120);
+                }
+                if (temp62 is object[] { Length: 2 } tuple121)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp62);
+            }
+            if (arg0 is "*")
+            {
+                object temp122 = new object[] { arg1, arg2 };
+                if (temp122 is object[] { Length: 2 } tuple124 && tuple124[0] is object[] { Length: 2 } tuple125 && tuple124[1] is object[] { Length: 2 } tuple126 && Guard(() =>
+                {
+                    object temp127 = Builtin("erlang", "abs", new object[] { tuple125[0] });
+                    object temp128 = Binary("bsr", temp127, 128L);
+                    object temp129 = Binary("=:=", temp128, 0L);
+                    object temp132 = (Truth(temp129) ? Evaluate(() =>
+                    {
+                        object temp130 = Builtin("erlang", "abs", new object[] { tuple125[1] });
+                        object temp131 = Binary("bsr", temp130, 128L);
+
+                        return Binary("=:=", temp131, 0L);
+                    }) : "false");
+                    object temp135 = (Truth(temp132) ? Evaluate(() =>
+                    {
+                        object temp133 = Builtin("erlang", "abs", new object[] { tuple126[0] });
+                        object temp134 = Binary("bsr", temp133, 128L);
+
+                        return Binary("=:=", temp134, 0L);
+                    }) : "false");
+
+                    return (Truth(temp135) ? Evaluate(() =>
+                    {
+                        object temp136 = Builtin("erlang", "abs", new object[] { tuple126[1] });
+                        object temp137 = Binary("bsr", temp136, 128L);
+
+                        return Binary("=:=", temp137, 0L);
+                    }) : "false");
+                }))
+                {
+                    var items138 = new List<object>();
+                    object temp139 = ListOn(Empty, new object[] { tuple125[0], tuple125[1] });
+                    foreach (object item140 in Each(temp139))
+                    {
+                        object temp141 = ListOn(Empty, new object[] { tuple126[0], tuple126[1] });
+                        foreach (object item142 in Each(temp141))
+                        {
+                            items138.Add(Binary("*", item140, item142));
+                        }
+                    }
+                    object temp143 = From(items138);
+                    _ = temp143;
+                    object temp144 = Builtin("lists", "min", new object[] { temp143 });
+                    _ = temp144;
+                    object temp145 = Builtin("lists", "max", new object[] { temp143 });
+                    _ = temp145;
+                    object temp146 = new object[] { temp144, temp145 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp146);
+                }
+                if (temp122 is object[] { Length: 2 } tuple147 && tuple147[0] is object[] { Length: 2 } tuple148 && tuple148[1] is "\u002Binf" && tuple147[1] is object[] { Length: 2 } tuple149 && tuple149[1] is "\u002Binf" && Guard(() =>
+                {
+                    object temp150 = Builtin("erlang", "abs", new object[] { tuple148[0] });
+                    object temp151 = Binary("bsr", temp150, 128L);
+                    object temp152 = Binary("=:=", temp151, 0L);
+                    object temp153 = (Truth(temp152) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple148[0], 0L);
+                    }) : "false");
+                    object temp156 = (Truth(temp153) ? Evaluate(() =>
+                    {
+                        object temp154 = Builtin("erlang", "abs", new object[] { tuple149[0] });
+                        object temp155 = Binary("bsr", temp154, 128L);
+
+                        return Binary("=:=", temp155, 0L);
+                    }) : "false");
+
+                    return (Truth(temp156) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple149[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp157 = Binary("*", tuple148[0], tuple149[0]);
+
+                    return new object[] { temp157, "\u002Binf" };
+                }
+                if (temp122 is object[] { Length: 2 } tuple158 && tuple158[0] is object[] { Length: 2 } tuple159 && tuple159[1] is "\u002Binf" && tuple158[1] is object[] { Length: 2 } tuple160 && Guard(() =>
+                {
+                    object temp161 = Builtin("erlang", "abs", new object[] { tuple159[0] });
+                    object temp162 = Binary("bsr", temp161, 128L);
+                    object temp163 = Binary("=:=", temp162, 0L);
+                    object temp166 = (Truth(temp163) ? Evaluate(() =>
+                    {
+                        object temp164 = Builtin("erlang", "abs", new object[] { tuple160[0] });
+                        object temp165 = Binary("bsr", temp164, 128L);
+
+                        return Binary("=:=", temp165, 0L);
+                    }) : "false");
+                    object temp169 = (Truth(temp166) ? Evaluate(() =>
+                    {
+                        object temp167 = Builtin("erlang", "abs", new object[] { tuple160[1] });
+                        object temp168 = Binary("bsr", temp167, 128L);
+
+                        return Binary("=:=", temp168, 0L);
+                    }) : "false");
+
+                    return (Truth(temp169) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple160[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp170 = Binary("*", tuple159[0], tuple160[0]);
+                    object temp171 = Binary("*", tuple159[0], tuple160[1]);
+                    object temp172 = Builtin("erlang", "min", new object[] { temp170, temp171 });
+
+                    return new object[] { temp172, "\u002Binf" };
+                }
+                if (temp122 is object[] { Length: 2 } tuple173 && tuple173[0] is object[] { Length: 2 } tuple174 && tuple174[0] is "-inf" && tuple173[1] is object[] { Length: 2 } tuple175 && Guard(() =>
+                {
+                    object temp176 = Builtin("erlang", "abs", new object[] { tuple174[1] });
+                    object temp177 = Binary("bsr", temp176, 128L);
+                    object temp178 = Binary("=:=", temp177, 0L);
+                    object temp181 = (Truth(temp178) ? Evaluate(() =>
+                    {
+                        object temp179 = Builtin("erlang", "abs", new object[] { tuple175[0] });
+                        object temp180 = Binary("bsr", temp179, 128L);
+
+                        return Binary("=:=", temp180, 0L);
+                    }) : "false");
+                    object temp184 = (Truth(temp181) ? Evaluate(() =>
+                    {
+                        object temp182 = Builtin("erlang", "abs", new object[] { tuple175[1] });
+                        object temp183 = Binary("bsr", temp182, 128L);
+
+                        return Binary("=:=", temp183, 0L);
+                    }) : "false");
+
+                    return (Truth(temp184) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple175[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp185 = Binary("*", tuple174[1], tuple175[0]);
+                    object temp186 = Binary("*", tuple174[1], tuple175[1]);
+                    object temp187 = Builtin("erlang", "max", new object[] { temp185, temp186 });
+
+                    return new object[] { "-inf", temp187 };
+                }
+                if (temp122 is object[] { Length: 2 } tuple188 && tuple188[0] is object[] { Length: 2 } tuple189 && tuple188[1] is object[] { Length: 2 } tuple190 && tuple190[0] is "-inf" && Guard(() =>
+                {
+                    object temp191 = Builtin("erlang", "is_integer", new object[] { tuple189[0] });
+
+                    return (Truth(temp191) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple189[1] });
+                    }) : "false");
+                }))
+                {
+                    next0 = "*";
+                    next1 = arg2;
+                    next2 = arg1;
+                    continue;
+                }
+                if (temp122 is object[] { Length: 2 } tuple192 && tuple192[0] is object[] { Length: 2 } tuple193 && tuple192[1] is object[] { Length: 2 } tuple194 && tuple194[1] is "\u002Binf" && Guard(() =>
+                {
+                    object temp195 = Builtin("erlang", "is_integer", new object[] { tuple193[0] });
+
+                    return (Truth(temp195) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple193[1] });
+                    }) : "false");
+                }))
+                {
+                    next0 = "*";
+                    next1 = arg2;
+                    next2 = arg1;
+                    continue;
+                }
+                if (temp122 is object[] { Length: 2 } tuple196)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp122);
+            }
+            if (arg0 is "div")
+            {
+                return Pass_beam_bounds.Run_div_bounds_2(arg1, arg2);
+            }
+            if (arg0 is "rem")
+            {
+                return Pass_beam_bounds.Run_rem_bounds_2(arg1, arg2);
+            }
+            if (arg0 is "band")
+            {
+                object temp197 = new object[] { arg1, arg2 };
+                if (temp197 is object[] { Length: 2 } tuple199 && tuple199[0] is object[] { Length: 2 } tuple200 && tuple199[1] is object[] { Length: 2 } tuple201 && Guard(() =>
+                {
+                    object temp202 = Binary("bsr", tuple200[0], 128L);
+                    object temp203 = Binary("=:=", temp202, 0L);
+                    object temp204 = (Truth(temp203) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple200[0], 0L);
+                    }) : "false");
+                    object temp206 = (Truth(temp204) ? Evaluate(() =>
+                    {
+                        object temp205 = Binary("bsr", tuple201[0], 128L);
+
+                        return Binary("=:=", temp205, 0L);
+                    }) : "false");
+                    object temp207 = (Truth(temp206) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple201[0], 0L);
+                    }) : "false");
+                    object temp208 = (Truth(temp207) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple200[1] });
+                    }) : "false");
+
+                    return (Truth(temp208) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple201[1] });
+                    }) : "false");
+                }))
+                {
+                    object temp209 = Pass_beam_bounds.Run_min_band_4(
+                        tuple200[0],
+                        tuple200[1],
+                        tuple201[0],
+                        tuple201[1]
+                    );
+                    _ = temp209;
+                    object temp210 = Pass_beam_bounds.Run_max_band_4(
+                        tuple200[0],
+                        tuple200[1],
+                        tuple201[0],
+                        tuple201[1]
+                    );
+                    _ = temp210;
+
+                    return new object[] { temp209, temp210 };
+                }
+                if (temp197 is object[] { Length: 2 } tuple211 && tuple211[1] is object[] { Length: 2 } tuple212 && Guard(() =>
+                {
+                    object temp213 = Builtin("erlang", "is_integer", new object[] { tuple212[0] });
+
+                    return (Truth(temp213) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple212[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    return new object[] { 0L, tuple212[1] };
+                }
+                if (temp197 is object[] { Length: 2 } tuple214 && tuple214[0] is object[] { Length: 2 } tuple215 && Guard(() =>
+                {
+                    object temp216 = Builtin("erlang", "is_integer", new object[] { tuple215[0] });
+
+                    return (Truth(temp216) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple215[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    return new object[] { 0L, tuple215[1] };
+                }
+                if (temp197 is object[] { Length: 2 } tuple217)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp197);
+            }
+            if (arg0 is "bor")
+            {
+                object temp218 = new object[] { arg1, arg2 };
+                if (temp218 is object[] { Length: 2 } tuple220 && tuple220[0] is object[] { Length: 2 } tuple221 && tuple220[1] is object[] { Length: 2 } tuple222 && Guard(() =>
+                {
+                    object temp223 = Binary("=:=", tuple221[0], "-inf");
+                    object temp226 = (Truth(temp223) ? "true" : Evaluate(() =>
+                    {
+                        object temp224 = Builtin("erlang", "abs", new object[] { tuple221[0] });
+                        object temp225 = Binary("bsr", temp224, 128L);
+
+                        return Binary("=:=", temp225, 0L);
                     }));
-                }) : "false");
-            }))
-            {
-                object temp282 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[0], tuple274[0]);
-                object temp283 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[0], tuple274[1]);
-                object temp284 = Pass_beam_bounds.Run_inf_min_2(temp282, temp283);
-                _ = temp284;
-                object temp285 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[1], tuple274[0]);
-                object temp286 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[1], tuple274[1]);
-                object temp287 = Pass_beam_bounds.Run_inf_max_2(temp285, temp286);
-                _ = temp287;
-                object temp288 = new object[] { temp284, temp287 };
-                return Pass_beam_bounds.Run_normalize_1(temp288);
+                    object temp230 = (Truth(temp226) ? Evaluate(() =>
+                    {
+                        object temp227 = Binary("=:=", tuple222[0], "-inf");
+
+                        return (Truth(temp227) ? "true" : Evaluate(() =>
+                        {
+                            object temp228 = Builtin("erlang", "abs", new object[] { tuple222[0] });
+                            object temp229 = Binary("bsr", temp228, 128L);
+
+                            return Binary("=:=", temp229, 0L);
+                        }));
+                    }) : "false");
+                    object temp234 = (Truth(temp230) ? Evaluate(() =>
+                    {
+                        object temp231 = Binary("=:=", tuple221[1], "\u002Binf");
+
+                        return (Truth(temp231) ? "true" : Evaluate(() =>
+                        {
+                            object temp232 = Builtin("erlang", "abs", new object[] { tuple221[1] });
+                            object temp233 = Binary("bsr", temp232, 128L);
+
+                            return Binary("=:=", temp233, 0L);
+                        }));
+                    }) : "false");
+
+                    return (Truth(temp234) ? Evaluate(() =>
+                    {
+                        object temp235 = Binary("=:=", tuple222[1], "\u002Binf");
+
+                        return (Truth(temp235) ? "true" : Evaluate(() =>
+                        {
+                            object temp236 = Builtin("erlang", "abs", new object[] { tuple222[1] });
+                            object temp237 = Binary("bsr", temp236, 128L);
+
+                            return Binary("=:=", temp237, 0L);
+                        }));
+                    }) : "false");
+                }))
+                {
+                    object temp238 = Pass_beam_bounds.Run_min_bor_4(
+                        tuple221[0],
+                        tuple221[1],
+                        tuple222[0],
+                        tuple222[1]
+                    );
+                    _ = temp238;
+                    object temp239 = Pass_beam_bounds.Run_max_bor_4(
+                        tuple221[0],
+                        tuple221[1],
+                        tuple222[0],
+                        tuple222[1]
+                    );
+                    _ = temp239;
+                    object temp240 = new object[] { temp238, temp239 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp240);
+                }
+                if (temp218 is object[] { Length: 2 } tuple241)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp218);
             }
-            if (temp270 is object[] { Length: 2 } tuple289)
+            if (arg0 is "bxor")
             {
-                return "any";
+                object temp242 = new object[] { arg1, arg2 };
+                if (temp242 is object[] { Length: 2 } tuple244 && tuple244[0] is object[] { Length: 2 } tuple245 && tuple244[1] is object[] { Length: 2 } tuple246 && Guard(() =>
+                {
+                    object temp247 = Binary("bsr", tuple245[0], 128L);
+                    object temp248 = Binary("=:=", temp247, 0L);
+                    object temp249 = (Truth(temp248) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple245[0], 0L);
+                    }) : "false");
+                    object temp251 = (Truth(temp249) ? Evaluate(() =>
+                    {
+                        object temp250 = Binary("bsr", tuple246[0], 128L);
+
+                        return Binary("=:=", temp250, 0L);
+                    }) : "false");
+                    object temp252 = (Truth(temp251) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple246[0], 0L);
+                    }) : "false");
+                    object temp253 = (Truth(temp252) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple245[1] });
+                    }) : "false");
+
+                    return (Truth(temp253) ? Evaluate(() =>
+                    {
+                        return Builtin("erlang", "is_integer", new object[] { tuple246[1] });
+                    }) : "false");
+                }))
+                {
+                    object temp254 = Pass_beam_bounds.Run_max_bxor_4(
+                        tuple245[0],
+                        tuple245[1],
+                        tuple246[0],
+                        tuple246[1]
+                    );
+                    _ = temp254;
+
+                    return new object[] { 0L, temp254 };
+                }
+                if (temp242 is object[] { Length: 2 } tuple255)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp242);
             }
-            throw Failure("case_clause", temp270);
-        }
-        if (arg0 is "max")
-        {
-            object temp290 = Pass_beam_bounds.Run_expand_1(arg1);
-            if (!(temp290 is object[] { Length: 2 } tuple291))
+            if (arg0 is "bsr")
             {
-                throw Failure("badmatch", temp290);
+                object temp256 = new object[] { arg1, arg2 };
+                if (temp256 is object[] { Length: 2 } tuple258 && tuple258[0] is object[] { Length: 2 } tuple259 && tuple258[1] is object[] { Length: 2 } tuple260 && Guard(() =>
+                {
+                    object temp261 = Builtin("erlang", "is_integer", new object[] { tuple260[0] });
+
+                    return (Truth(temp261) ? Evaluate(() =>
+                    {
+                        return Binary("\u003E=", tuple260[0], 0L);
+                    }) : "false");
+                }))
+                {
+                    object temp262 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[0], tuple260[0]);
+                    object temp263 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[0], tuple260[1]);
+                    object temp264 = Pass_beam_bounds.Run_inf_min_2(temp262, temp263);
+                    _ = temp264;
+                    object temp265 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[1], tuple260[0]);
+                    object temp266 = Pass_beam_bounds.Run_inf_bsr_2(tuple259[1], tuple260[1]);
+                    object temp267 = Pass_beam_bounds.Run_inf_max_2(temp265, temp266);
+                    _ = temp267;
+                    object temp268 = new object[] { temp264, temp267 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp268);
+                }
+                if (temp256 is object[] { Length: 2 } tuple269)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp256);
             }
-            _ = temp290;
-            object temp292 = Pass_beam_bounds.Run_expand_1(arg2);
-            if (!(temp292 is object[] { Length: 2 } tuple293))
+            if (arg0 is "bsl")
             {
-                throw Failure("badmatch", temp292);
+                object temp270 = new object[] { arg1, arg2 };
+                if (temp270 is object[] { Length: 2 } tuple272 && tuple272[0] is object[] { Length: 2 } tuple273 && tuple272[1] is object[] { Length: 2 } tuple274 && Guard(() =>
+                {
+                    object temp275 = Binary("=:=", tuple273[0], "-inf");
+                    object temp278 = (Truth(temp275) ? "true" : Evaluate(() =>
+                    {
+                        object temp276 = Builtin("erlang", "abs", new object[] { tuple273[0] });
+                        object temp277 = Binary("bsr", temp276, 128L);
+
+                        return Binary("=:=", temp277, 0L);
+                    }));
+
+                    return (Truth(temp278) ? Evaluate(() =>
+                    {
+                        object temp279 = Binary("=:=", tuple273[1], "\u002Binf");
+
+                        return (Truth(temp279) ? "true" : Evaluate(() =>
+                        {
+                            object temp280 = Builtin("erlang", "abs", new object[] { tuple273[1] });
+                            object temp281 = Binary("bsr", temp280, 128L);
+
+                            return Binary("=:=", temp281, 0L);
+                        }));
+                    }) : "false");
+                }))
+                {
+                    object temp282 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[0], tuple274[0]);
+                    object temp283 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[0], tuple274[1]);
+                    object temp284 = Pass_beam_bounds.Run_inf_min_2(temp282, temp283);
+                    _ = temp284;
+                    object temp285 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[1], tuple274[0]);
+                    object temp286 = Pass_beam_bounds.Run_inf_bsl_2(tuple273[1], tuple274[1]);
+                    object temp287 = Pass_beam_bounds.Run_inf_max_2(temp285, temp286);
+                    _ = temp287;
+                    object temp288 = new object[] { temp284, temp287 };
+
+                    return Pass_beam_bounds.Run_normalize_1(temp288);
+                }
+                if (temp270 is object[] { Length: 2 } tuple289)
+                {
+                    return "any";
+                }
+                throw Failure("case_clause", temp270);
             }
-            _ = temp292;
-            object temp294 = Pass_beam_bounds.Run_inf_max_2(tuple291[0], tuple293[0]);
-            object temp295 = Pass_beam_bounds.Run_inf_max_2(tuple291[1], tuple293[1]);
-            object temp296 = new object[] { temp294, temp295 };
-            return Pass_beam_bounds.Run_normalize_1(temp296);
-        }
-        if (arg0 is "min")
-        {
-            object temp297 = Pass_beam_bounds.Run_expand_1(arg1);
-            if (!(temp297 is object[] { Length: 2 } tuple298))
+            if (arg0 is "max")
             {
-                throw Failure("badmatch", temp297);
+                object temp290 = Pass_beam_bounds.Run_expand_1(arg1);
+                if (!(temp290 is object[] { Length: 2 } tuple291))
+                {
+                    throw Failure("badmatch", temp290);
+                }
+                _ = temp290;
+                object temp292 = Pass_beam_bounds.Run_expand_1(arg2);
+                if (!(temp292 is object[] { Length: 2 } tuple293))
+                {
+                    throw Failure("badmatch", temp292);
+                }
+                _ = temp292;
+                object temp294 = Pass_beam_bounds.Run_inf_max_2(tuple291[0], tuple293[0]);
+                object temp295 = Pass_beam_bounds.Run_inf_max_2(tuple291[1], tuple293[1]);
+                object temp296 = new object[] { temp294, temp295 };
+
+                return Pass_beam_bounds.Run_normalize_1(temp296);
             }
-            _ = temp297;
-            object temp299 = Pass_beam_bounds.Run_expand_1(arg2);
-            if (!(temp299 is object[] { Length: 2 } tuple300))
+            if (arg0 is "min")
             {
-                throw Failure("badmatch", temp299);
+                object temp297 = Pass_beam_bounds.Run_expand_1(arg1);
+                if (!(temp297 is object[] { Length: 2 } tuple298))
+                {
+                    throw Failure("badmatch", temp297);
+                }
+                _ = temp297;
+                object temp299 = Pass_beam_bounds.Run_expand_1(arg2);
+                if (!(temp299 is object[] { Length: 2 } tuple300))
+                {
+                    throw Failure("badmatch", temp299);
+                }
+                _ = temp299;
+                object temp301 = Pass_beam_bounds.Run_inf_min_2(tuple298[0], tuple300[0]);
+                object temp302 = Pass_beam_bounds.Run_inf_min_2(tuple298[1], tuple300[1]);
+                object temp303 = new object[] { temp301, temp302 };
+
+                return Pass_beam_bounds.Run_normalize_1(temp303);
             }
-            _ = temp299;
-            object temp301 = Pass_beam_bounds.Run_inf_min_2(tuple298[0], tuple300[0]);
-            object temp302 = Pass_beam_bounds.Run_inf_min_2(tuple298[1], tuple300[1]);
-            object temp303 = new object[] { temp301, temp302 };
-            return Pass_beam_bounds.Run_normalize_1(temp303);
-        }
-        throw NoClause("beam_bounds", "bounds", new object[] { arg0, arg1, arg2 });
+            throw NoClause("beam_bounds", "bounds", new object[] { arg0, arg1, arg2 });
         }
     }
 
@@ -799,7 +908,8 @@ internal static partial class Pass_beam_bounds
             }
             throw Failure("case_clause", temp30);
         }
-            return "maybe";
+
+        return "maybe";
     }
 
     // beam_bounds:infer_relop_types/3
@@ -827,6 +937,7 @@ internal static partial class Pass_beam_bounds
             object temp7 = Pass_beam_bounds.Run_inf_add_2(tuple6[0], 1L);
             object temp8 = new object[] { temp7, "\u002Binf" };
             object temp9 = Pass_beam_bounds.Run_normalize_1(temp8);
+
             return new object[] { arg1, temp9 };
         }
         if (arg0 is "\u003C" && arg1 is "any" && arg2 is object[] { Length: 2 } tuple10)
@@ -835,30 +946,35 @@ internal static partial class Pass_beam_bounds
             object temp12 = Pass_beam_bounds.Run_inf_add_2(tuple10[1], temp11);
             object temp13 = new object[] { "-inf", temp12 };
             object temp14 = Pass_beam_bounds.Run_normalize_1(temp13);
+
             return new object[] { temp14, arg2 };
         }
         if (arg0 is "=\u003C" && arg1 is object[] { Length: 2 } tuple15 && arg2 is "any")
         {
             object temp16 = new object[] { tuple15[0], "\u002Binf" };
             object temp17 = Pass_beam_bounds.Run_normalize_1(temp16);
+
             return new object[] { arg1, temp17 };
         }
         if (arg0 is "=\u003C" && arg1 is "any" && arg2 is object[] { Length: 2 } tuple18)
         {
             object temp19 = new object[] { "-inf", tuple18[1] };
             object temp20 = Pass_beam_bounds.Run_normalize_1(temp19);
+
             return new object[] { temp20, arg2 };
         }
         if (arg0 is "\u003E=" && arg1 is object[] { Length: 2 } tuple21 && arg2 is "any")
         {
             object temp22 = new object[] { "-inf", tuple21[1] };
             object temp23 = Pass_beam_bounds.Run_normalize_1(temp22);
+
             return new object[] { arg1, temp23 };
         }
         if (arg0 is "\u003E=" && arg1 is "any" && arg2 is object[] { Length: 2 } tuple24)
         {
             object temp25 = new object[] { tuple24[0], "\u002Binf" };
             object temp26 = Pass_beam_bounds.Run_normalize_1(temp25);
+
             return new object[] { temp26, arg2 };
         }
         if (arg0 is "\u003E" && arg1 is object[] { Length: 2 } tuple27 && arg2 is "any")
@@ -867,6 +983,7 @@ internal static partial class Pass_beam_bounds
             object temp29 = Pass_beam_bounds.Run_inf_add_2(tuple27[1], temp28);
             object temp30 = new object[] { "-inf", temp29 };
             object temp31 = Pass_beam_bounds.Run_normalize_1(temp30);
+
             return new object[] { arg1, temp31 };
         }
         if (arg0 is "\u003E" && arg1 is "any" && arg2 is object[] { Length: 2 } tuple32)
@@ -874,9 +991,11 @@ internal static partial class Pass_beam_bounds
             object temp33 = Pass_beam_bounds.Run_inf_add_2(tuple32[0], 1L);
             object temp34 = new object[] { temp33, "\u002Binf" };
             object temp35 = Pass_beam_bounds.Run_normalize_1(temp34);
+
             return new object[] { temp35, arg2 };
         }
-            return "any";
+
+        return "any";
     }
 
     // beam_bounds:is_masking_redundant/2
@@ -903,16 +1022,19 @@ internal static partial class Pass_beam_bounds
             {
                 return Binary("\u003E=", tuple2[0], 0L);
             }) : "false");
+
             return (Truth(temp8) ? Evaluate(() =>
             {
                 object temp9 = Binary("band", tuple2[1], arg1);
+
                 return Binary("=:=", temp9, tuple2[1]);
             }) : "false");
         }))
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // beam_bounds:div_bounds/2
@@ -933,6 +1055,7 @@ internal static partial class Pass_beam_bounds
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple5[0] });
             }) : "false");
+
             return (Truth(temp8) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple5[1] });
@@ -945,6 +1068,7 @@ internal static partial class Pass_beam_bounds
             if (Guard(() =>
             {
                 object temp12 = Binary("\u003C", tuple5[0], 0L);
+
                 return (Truth(temp12) ? Evaluate(() =>
                 {
                     return Binary("\u003C", 0L, tuple5[1]);
@@ -974,7 +1098,7 @@ internal static partial class Pass_beam_bounds
                 return "true";
             }))
             {
-                result11 = ListOn(Empty, new object[] {  });
+                result11 = ListOn(Empty, new object[] { });
             }
             else
             {
@@ -1003,6 +1127,7 @@ internal static partial class Pass_beam_bounds
             object temp24 = Builtin("lists", "max", new object[] { temp22 });
             _ = temp24;
             object temp25 = new object[] { temp23, temp24 };
+
             return Pass_beam_bounds.Run_normalize_1(temp25);
         }
         if (arg0 is object[] { Length: 2 } tuple26 && tuple26[1] is "\u002Binf" && arg1 is object[] { Length: 2 } tuple27 && Guard(() =>
@@ -1012,6 +1137,7 @@ internal static partial class Pass_beam_bounds
             {
                 return Binary("\u003E", tuple27[0], 0L);
             }) : "false");
+
             return (Truth(temp29) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple27[1] });
@@ -1025,6 +1151,7 @@ internal static partial class Pass_beam_bounds
             object temp33 = "\u002Binf";
             _ = temp33;
             object temp34 = new object[] { temp32, temp33 };
+
             return Pass_beam_bounds.Run_normalize_1(temp34);
         }
         if (arg0 is object[] { Length: 2 } tuple35 && tuple35[0] is "-inf" && arg1 is object[] { Length: 2 } tuple36 && Guard(() =>
@@ -1034,6 +1161,7 @@ internal static partial class Pass_beam_bounds
             {
                 return Binary("\u003E", tuple36[0], 0L);
             }) : "false");
+
             return (Truth(temp38) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple36[1] });
@@ -1047,11 +1175,13 @@ internal static partial class Pass_beam_bounds
             object temp42 = Builtin("erlang", "max", new object[] { temp40, temp41 });
             _ = temp42;
             object temp43 = new object[] { temp39, temp42 };
+
             return Pass_beam_bounds.Run_normalize_1(temp43);
         }
         if (arg0 is object[] { Length: 2 } tuple44 && Guard(() =>
         {
             object temp45 = Builtin("erlang", "is_integer", new object[] { tuple44[0] });
+
             return (Truth(temp45) ? Evaluate(() =>
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple44[1] });
@@ -1064,9 +1194,11 @@ internal static partial class Pass_beam_bounds
             _ = temp48;
             object temp49 = Unary("-", temp48);
             _ = temp49;
+
             return new object[] { temp49, temp48 };
         }
-            return "any";
+
+        return "any";
     }
 
     // beam_bounds:rem_bounds/2
@@ -1079,6 +1211,7 @@ internal static partial class Pass_beam_bounds
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple3[1] });
             }) : "false");
+
             return (Truth(temp5) ? Evaluate(() =>
             {
                 return Binary("\u003E", tuple3[0], 0L);
@@ -1117,6 +1250,7 @@ internal static partial class Pass_beam_bounds
             object temp9 = result8;
             _ = temp9;
             object temp10 = new object[] { temp9, temp7 };
+
             return Pass_beam_bounds.Run_normalize_1(temp10);
         }
         if (arg1 is object[] { Length: 2 } tuple11 && Guard(() =>
@@ -1126,9 +1260,11 @@ internal static partial class Pass_beam_bounds
             {
                 return Builtin("erlang", "is_integer", new object[] { tuple11[1] });
             }) : "false");
+
             return (Truth(temp13) ? Evaluate(() =>
             {
                 object temp14 = Binary("=/=", tuple11[0], 0L);
+
                 return (Truth(temp14) ? "true" : Evaluate(() =>
                 {
                     return Binary("=/=", tuple11[1], 0L);
@@ -1144,6 +1280,7 @@ internal static partial class Pass_beam_bounds
             object temp19 = Unary("-", temp18);
             _ = temp19;
             object temp20 = new object[] { temp19, temp18 };
+
             return Pass_beam_bounds.Run_normalize_1(temp20);
         }
         if (arg0 is object[] { Length: 2 } tuple21)
@@ -1153,24 +1290,44 @@ internal static partial class Pass_beam_bounds
             object temp23 = Pass_beam_bounds.Run_inf_max_2(0L, tuple21[1]);
             _ = temp23;
             object temp24 = new object[] { temp22, temp23 };
+
             return Pass_beam_bounds.Run_normalize_1(temp24);
         }
-            return "any";
+
+        return "any";
     }
 
     // beam_bounds:min_band/4
-    internal static object Run_min_band_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_min_band_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Binary("bor", arg0, arg2);
-            object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
-            object temp4 = Binary("\u002B", temp3, 1L);
-            object temp5 = Binary("bsl", 1L, temp4);
-            _ = temp5;
-            return Pass_beam_bounds.Run_min_band_5(arg0, arg1, arg2, arg3, temp5);
+        object temp2 = Binary("bor", arg0, arg2);
+        object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
+        object temp4 = Binary("\u002B", temp3, 1L);
+        object temp5 = Binary("bsl", 1L, temp4);
+        _ = temp5;
+
+        return Pass_beam_bounds.Run_min_band_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp5
+        );
     }
 
     // beam_bounds:min_band/5
-    internal static object Run_min_band_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_min_band_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1179,16 +1336,17 @@ internal static partial class Pass_beam_bounds
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Same(arg4, 0L))
-        {
-            return Binary("band", arg0, arg2);
-        }
+            if (Same(arg4, 0L))
+            {
+                return Binary("band", arg0, arg2);
+            }
             if (Guard(() =>
             {
                 object temp3 = Unary("bnot", arg0);
                 object temp4 = Unary("bnot", arg2);
                 object temp5 = Binary("band", temp3, temp4);
                 object temp6 = Binary("band", temp5, arg4);
+
                 return Binary("=/=", temp6, 0L);
             }))
             {
@@ -1207,28 +1365,28 @@ internal static partial class Pass_beam_bounds
                     next4 = 0L;
                     continue;
                 }
-                    object temp11 = Binary("bor", arg2, arg4);
-                    object temp12 = Unary("-", arg4);
-                    object temp13 = Binary("band", temp11, temp12);
-                    if (Guard(() =>
-                    {
-                        return Binary("=\u003C", temp13, arg3);
-                    }))
-                    {
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = temp13;
-                        next3 = arg3;
-                        next4 = 0L;
-                        continue;
-                    }
-                        object temp15 = Binary("bsr", arg4, 1L);
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = arg2;
-                        next3 = arg3;
-                        next4 = temp15;
-                        continue;
+                object temp11 = Binary("bor", arg2, arg4);
+                object temp12 = Unary("-", arg4);
+                object temp13 = Binary("band", temp11, temp12);
+                if (Guard(() =>
+                {
+                    return Binary("=\u003C", temp13, arg3);
+                }))
+                {
+                    next0 = arg0;
+                    next1 = arg1;
+                    next2 = temp13;
+                    next3 = arg3;
+                    next4 = 0L;
+                    continue;
+                }
+                object temp15 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp15;
+                continue;
             }
             if (Guard(() =>
             {
@@ -1248,17 +1406,35 @@ internal static partial class Pass_beam_bounds
     }
 
     // beam_bounds:max_band/4
-    internal static object Run_max_band_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_max_band_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Binary("bxor", arg1, arg3);
-            object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
-            object temp4 = Binary("bsl", 1L, temp3);
-            _ = temp4;
-            return Pass_beam_bounds.Run_max_band_5(arg0, arg1, arg2, arg3, temp4);
+        object temp2 = Binary("bxor", arg1, arg3);
+        object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
+        object temp4 = Binary("bsl", 1L, temp3);
+        _ = temp4;
+
+        return Pass_beam_bounds.Run_max_band_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp4
+        );
     }
 
     // beam_bounds:max_band/5
-    internal static object Run_max_band_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_max_band_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1267,15 +1443,16 @@ internal static partial class Pass_beam_bounds
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Same(arg4, 0L))
-        {
-            return Binary("band", arg1, arg3);
-        }
+            if (Same(arg4, 0L))
+            {
+                return Binary("band", arg1, arg3);
+            }
             if (Guard(() =>
             {
                 object temp3 = Unary("bnot", arg3);
                 object temp4 = Binary("band", arg1, temp3);
                 object temp5 = Binary("band", temp4, arg4);
+
                 return Binary("=/=", temp5, 0L);
             }))
             {
@@ -1295,19 +1472,20 @@ internal static partial class Pass_beam_bounds
                     next4 = 0L;
                     continue;
                 }
-                    object temp11 = Binary("bsr", arg4, 1L);
-                    next0 = arg0;
-                    next1 = arg1;
-                    next2 = arg2;
-                    next3 = arg3;
-                    next4 = temp11;
-                    continue;
+                object temp11 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp11;
+                continue;
             }
             if (Guard(() =>
             {
                 object temp12 = Unary("bnot", arg1);
                 object temp13 = Binary("band", temp12, arg3);
                 object temp14 = Binary("band", temp13, arg4);
+
                 return Binary("=/=", temp14, 0L);
             }))
             {
@@ -1327,13 +1505,13 @@ internal static partial class Pass_beam_bounds
                     next4 = 0L;
                     continue;
                 }
-                    object temp20 = Binary("bsr", arg4, 1L);
-                    next0 = arg0;
-                    next1 = arg1;
-                    next2 = arg2;
-                    next3 = arg3;
-                    next4 = temp20;
-                    continue;
+                object temp20 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp20;
+                continue;
             }
             if (Guard(() =>
             {
@@ -1353,27 +1531,45 @@ internal static partial class Pass_beam_bounds
     }
 
     // beam_bounds:min_bor/4
-    internal static object Run_min_bor_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_min_bor_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_beam_bounds.Run_inf_min_2(arg0, arg2);
-            object temp3 = Pass_beam_bounds.Run_inf_lt_2(temp2, 0L);
-            if (temp3 is "true")
-            {
-                return "-inf";
-            }
-            if (temp3 is "false")
-            {
-                object temp5 = Binary("bxor", arg0, arg2);
-                object temp6 = Pass_beam_bounds.Run_upper_bit_1(temp5);
-                object temp7 = Binary("bsl", 1L, temp6);
-                _ = temp7;
-                return Pass_beam_bounds.Run_min_bor_5(arg0, arg1, arg2, arg3, temp7);
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = Pass_beam_bounds.Run_inf_min_2(arg0, arg2);
+        object temp3 = Pass_beam_bounds.Run_inf_lt_2(temp2, 0L);
+        if (temp3 is "true")
+        {
+            return "-inf";
+        }
+        if (temp3 is "false")
+        {
+            object temp5 = Binary("bxor", arg0, arg2);
+            object temp6 = Pass_beam_bounds.Run_upper_bit_1(temp5);
+            object temp7 = Binary("bsl", 1L, temp6);
+            _ = temp7;
+
+            return Pass_beam_bounds.Run_min_bor_5(
+                arg0,
+                arg1,
+                arg2,
+                arg3,
+                temp7
+            );
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // beam_bounds:min_bor/5
-    internal static object Run_min_bor_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_min_bor_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1382,15 +1578,16 @@ internal static partial class Pass_beam_bounds
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Same(arg4, 0L))
-        {
-            return Binary("bor", arg0, arg2);
-        }
+            if (Same(arg4, 0L))
+            {
+                return Binary("bor", arg0, arg2);
+            }
             if (Guard(() =>
             {
                 object temp3 = Unary("bnot", arg0);
                 object temp4 = Binary("band", temp3, arg2);
                 object temp5 = Binary("band", temp4, arg4);
+
                 return Binary("=/=", temp5, 0L);
             }))
             {
@@ -1409,19 +1606,20 @@ internal static partial class Pass_beam_bounds
                     next4 = 0L;
                     continue;
                 }
-                    object temp10 = Binary("bsr", arg4, 1L);
-                    next0 = arg0;
-                    next1 = arg1;
-                    next2 = arg2;
-                    next3 = arg3;
-                    next4 = temp10;
-                    continue;
+                object temp10 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp10;
+                continue;
             }
             if (Guard(() =>
             {
                 object temp11 = Unary("bnot", arg2);
                 object temp12 = Binary("band", arg0, temp11);
                 object temp13 = Binary("band", temp12, arg4);
+
                 return Binary("=/=", temp13, 0L);
             }))
             {
@@ -1440,13 +1638,13 @@ internal static partial class Pass_beam_bounds
                     next4 = 0L;
                     continue;
                 }
-                    object temp18 = Binary("bsr", arg4, 1L);
-                    next0 = arg0;
-                    next1 = arg1;
-                    next2 = arg2;
-                    next3 = arg3;
-                    next4 = temp18;
-                    continue;
+                object temp18 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp18;
+                continue;
             }
             if (Guard(() =>
             {
@@ -1466,34 +1664,54 @@ internal static partial class Pass_beam_bounds
     }
 
     // beam_bounds:max_bor/4
-    internal static object Run_max_bor_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_max_bor_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Pass_beam_bounds.Run_inf_max_2(arg0, 0L);
-            _ = temp2;
-            object temp3 = Pass_beam_bounds.Run_inf_max_2(arg2, 0L);
-            _ = temp3;
-            object temp4 = Pass_beam_bounds.Run_inf_max_2(arg1, arg3);
-            if (temp4 is "\u002Binf")
-            {
-                return "\u002Binf";
-            }
-            if (Guard(() =>
-            {
-                return Binary("\u003C", temp4, 0L);
-            }))
-            {
-                return Unary("-", 1L);
-            }
-                object temp6 = Binary("band", arg1, arg3);
-                _ = temp6;
-                object temp7 = Pass_beam_bounds.Run_upper_bit_1(temp6);
-                object temp8 = Binary("bsl", 1L, temp7);
-                _ = temp8;
-                return Pass_beam_bounds.Run_max_bor_6(temp6, temp2, arg1, temp3, arg3, temp8);
+        object temp2 = Pass_beam_bounds.Run_inf_max_2(arg0, 0L);
+        _ = temp2;
+        object temp3 = Pass_beam_bounds.Run_inf_max_2(arg2, 0L);
+        _ = temp3;
+        object temp4 = Pass_beam_bounds.Run_inf_max_2(arg1, arg3);
+        if (temp4 is "\u002Binf")
+        {
+            return "\u002Binf";
+        }
+        if (Guard(() =>
+        {
+            return Binary("\u003C", temp4, 0L);
+        }))
+        {
+            return Unary("-", 1L);
+        }
+        object temp6 = Binary("band", arg1, arg3);
+        _ = temp6;
+        object temp7 = Pass_beam_bounds.Run_upper_bit_1(temp6);
+        object temp8 = Binary("bsl", 1L, temp7);
+        _ = temp8;
+
+        return Pass_beam_bounds.Run_max_bor_6(
+            temp6,
+            temp2,
+            arg1,
+            temp3,
+            arg3,
+            temp8
+        );
     }
 
     // beam_bounds:max_bor/6
-    internal static object Run_max_bor_6(object next0, object next1, object next2, object next3, object next4, object next5)
+    internal static object Run_max_bor_6(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4,
+        object next5
+    )
     {
         while (true)
         {
@@ -1503,13 +1721,14 @@ internal static partial class Pass_beam_bounds
             object arg3 = next3;
             object arg4 = next4;
             object arg5 = next5;
-        if (Same(arg5, 0L))
-        {
-            return Binary("bor", arg2, arg4);
-        }
+            if (Same(arg5, 0L))
+            {
+                return Binary("bor", arg2, arg4);
+            }
             if (Guard(() =>
             {
                 object temp3 = Binary("band", arg0, arg5);
+
                 return Binary("=/=", temp3, 0L);
             }))
             {
@@ -1529,30 +1748,30 @@ internal static partial class Pass_beam_bounds
                     next5 = 0L;
                     continue;
                 }
-                    object temp8 = Binary("-", arg4, arg5);
-                    object temp9 = Binary("-", arg5, 1L);
-                    object temp10 = Binary("bor", temp8, temp9);
-                    if (Guard(() =>
-                    {
-                        return Binary("\u003E=", temp10, arg3);
-                    }))
-                    {
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = arg2;
-                        next3 = arg3;
-                        next4 = temp10;
-                        next5 = 0L;
-                        continue;
-                    }
-                        object temp12 = Binary("bsr", arg5, 1L);
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = arg2;
-                        next3 = arg3;
-                        next4 = arg4;
-                        next5 = temp12;
-                        continue;
+                object temp8 = Binary("-", arg4, arg5);
+                object temp9 = Binary("-", arg5, 1L);
+                object temp10 = Binary("bor", temp8, temp9);
+                if (Guard(() =>
+                {
+                    return Binary("\u003E=", temp10, arg3);
+                }))
+                {
+                    next0 = arg0;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = arg3;
+                    next4 = temp10;
+                    next5 = 0L;
+                    continue;
+                }
+                object temp12 = Binary("bsr", arg5, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = arg4;
+                next5 = temp12;
+                continue;
             }
             if (Guard(() =>
             {
@@ -1573,17 +1792,35 @@ internal static partial class Pass_beam_bounds
     }
 
     // beam_bounds:max_bxor/4
-    internal static object Run_max_bxor_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_max_bxor_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Binary("band", arg1, arg3);
-            object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
-            object temp4 = Binary("bsl", 1L, temp3);
-            _ = temp4;
-            return Pass_beam_bounds.Run_max_bxor_5(arg0, arg1, arg2, arg3, temp4);
+        object temp2 = Binary("band", arg1, arg3);
+        object temp3 = Pass_beam_bounds.Run_upper_bit_1(temp2);
+        object temp4 = Binary("bsl", 1L, temp3);
+        _ = temp4;
+
+        return Pass_beam_bounds.Run_max_bxor_5(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            temp4
+        );
     }
 
     // beam_bounds:max_bxor/5
-    internal static object Run_max_bxor_5(object next0, object next1, object next2, object next3, object next4)
+    internal static object Run_max_bxor_5(
+        object next0,
+        object next1,
+        object next2,
+        object next3,
+        object next4
+    )
     {
         while (true)
         {
@@ -1592,14 +1829,15 @@ internal static partial class Pass_beam_bounds
             object arg2 = next2;
             object arg3 = next3;
             object arg4 = next4;
-        if (Same(arg4, 0L))
-        {
-            return Binary("bxor", arg1, arg3);
-        }
+            if (Same(arg4, 0L))
+            {
+                return Binary("bxor", arg1, arg3);
+            }
             if (Guard(() =>
             {
                 object temp3 = Binary("band", arg1, arg3);
                 object temp4 = Binary("band", temp3, arg4);
+
                 return Binary("=/=", temp4, 0L);
             }))
             {
@@ -1619,29 +1857,29 @@ internal static partial class Pass_beam_bounds
                     next4 = temp9;
                     continue;
                 }
-                    object temp10 = Binary("-", arg3, arg4);
-                    object temp11 = Binary("-", arg4, 1L);
-                    object temp12 = Binary("bor", temp10, temp11);
-                    if (Guard(() =>
-                    {
-                        return Binary("\u003E=", temp12, arg2);
-                    }))
-                    {
-                        object temp14 = Binary("bsr", arg4, 1L);
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = arg2;
-                        next3 = temp12;
-                        next4 = temp14;
-                        continue;
-                    }
-                        object temp15 = Binary("bsr", arg4, 1L);
-                        next0 = arg0;
-                        next1 = arg1;
-                        next2 = arg2;
-                        next3 = arg3;
-                        next4 = temp15;
-                        continue;
+                object temp10 = Binary("-", arg3, arg4);
+                object temp11 = Binary("-", arg4, 1L);
+                object temp12 = Binary("bor", temp10, temp11);
+                if (Guard(() =>
+                {
+                    return Binary("\u003E=", temp12, arg2);
+                }))
+                {
+                    object temp14 = Binary("bsr", arg4, 1L);
+                    next0 = arg0;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp12;
+                    next4 = temp14;
+                    continue;
+                }
+                object temp15 = Binary("bsr", arg4, 1L);
+                next0 = arg0;
+                next1 = arg1;
+                next2 = arg2;
+                next3 = arg3;
+                next4 = temp15;
+                continue;
             }
             if (Guard(() =>
             {
@@ -1663,7 +1901,7 @@ internal static partial class Pass_beam_bounds
     // beam_bounds:upper_bit/1
     internal static object Run_upper_bit_1(object arg0)
     {
-            return Pass_beam_bounds.Run_upper_bit_1_2(arg0, 0L);
+        return Pass_beam_bounds.Run_upper_bit_1_2(arg0, 0L);
     }
 
     // beam_bounds:upper_bit_1/2
@@ -1678,10 +1916,10 @@ internal static partial class Pass_beam_bounds
             {
                 return arg1;
             }
-                object temp4 = Binary("\u002B", arg1, 1L);
-                next0 = temp2;
-                next1 = temp4;
-                continue;
+            object temp4 = Binary("\u002B", arg1, 1L);
+            next0 = temp2;
+            next1 = temp4;
+            continue;
         }
     }
 
@@ -1701,6 +1939,7 @@ internal static partial class Pass_beam_bounds
             object temp11 = new object[] { temp10, tuple3[1] };
             object temp12 = Pass_beam_bounds.Run_normalize_1(temp11);
             _ = temp12;
+
             return new object[] { temp8, temp12 };
         }
         if (arg0 is "=\u003C" && arg1 is object[] { Length: 2 } tuple13 && arg2 is object[] { Length: 2 } tuple14)
@@ -1713,6 +1952,7 @@ internal static partial class Pass_beam_bounds
             object temp19 = new object[] { temp18, tuple14[1] };
             object temp20 = Pass_beam_bounds.Run_normalize_1(temp19);
             _ = temp20;
+
             return new object[] { temp17, temp20 };
         }
         if (arg0 is "\u003E=" && arg1 is object[] { Length: 2 } tuple21 && arg2 is object[] { Length: 2 } tuple22)
@@ -1725,6 +1965,7 @@ internal static partial class Pass_beam_bounds
             object temp27 = new object[] { tuple22[0], temp26 };
             object temp28 = Pass_beam_bounds.Run_normalize_1(temp27);
             _ = temp28;
+
             return new object[] { temp25, temp28 };
         }
         if (arg0 is "\u003E" && arg1 is object[] { Length: 2 } tuple29 && arg2 is object[] { Length: 2 } tuple30)
@@ -1740,6 +1981,7 @@ internal static partial class Pass_beam_bounds
             object temp38 = new object[] { tuple30[0], temp37 };
             object temp39 = Pass_beam_bounds.Run_normalize_1(temp38);
             _ = temp39;
+
             return new object[] { temp34, temp39 };
         }
         throw NoClause("beam_bounds", "infer_relop_types_1", new object[] { arg0, arg1, arg2 });
@@ -1765,6 +2007,7 @@ internal static partial class Pass_beam_bounds
         if (arg0 is object[] { Length: 2 } tuple2 && tuple2[0] is "-inf" && tuple2[1] is "-inf")
         {
             object temp3 = Unary("-", 1L);
+
             return new object[] { "-inf", temp3 };
         }
         if (arg0 is object[] { Length: 2 } tuple4 && tuple4[0] is "-inf" && tuple4[1] is "\u002Binf")
@@ -1783,6 +2026,7 @@ internal static partial class Pass_beam_bounds
                 throw Failure("badmatch", temp7);
             }
             _ = temp7;
+
             return arg0;
         }
         throw NoClause("beam_bounds", "normalize", new object[] { arg0 });
@@ -1791,8 +2035,9 @@ internal static partial class Pass_beam_bounds
     // beam_bounds:clamp/3
     internal static object Run_clamp_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Pass_beam_bounds.Run_inf_max_2(arg0, arg1);
-            return Pass_beam_bounds.Run_inf_min_2(temp2, arg2);
+        object temp2 = Pass_beam_bounds.Run_inf_max_2(arg0, arg1);
+
+        return Pass_beam_bounds.Run_inf_min_2(temp2, arg2);
     }
 
     // beam_bounds:inf_min/2
@@ -1864,7 +2109,8 @@ internal static partial class Pass_beam_bounds
         {
             return "-inf";
         }
-            return Unary("-", arg0);
+
+        return Unary("-", arg0);
     }
 
     // beam_bounds:inf_add/2
@@ -1877,7 +2123,8 @@ internal static partial class Pass_beam_bounds
         {
             return Binary("\u002B", arg0, arg1);
         }
-            return arg0;
+
+        return arg0;
     }
 
     // beam_bounds:inf_bsr/2
@@ -1904,6 +2151,7 @@ internal static partial class Pass_beam_bounds
             if (Guard(() =>
             {
                 object temp4 = Binary("\u003E=", temp2, 128L);
+
                 return (Truth(temp4) ? Evaluate(() =>
                 {
                     return Binary("\u003C", arg0, 0L);
@@ -1915,6 +2163,7 @@ internal static partial class Pass_beam_bounds
             if (Guard(() =>
             {
                 object temp5 = Binary("\u003E=", temp2, 128L);
+
                 return (Truth(temp5) ? Evaluate(() =>
                 {
                     return Binary("\u003E=", arg0, 0L);
@@ -1963,8 +2212,9 @@ internal static partial class Pass_beam_bounds
     // beam_bounds:inf_bsl/2
     internal static object Run_inf_bsl_2(object arg0, object arg1)
     {
-            object temp2 = Pass_beam_bounds.Run_inf_neg_1(arg1);
-            return Pass_beam_bounds.Run_inf_bsr_2(arg0, temp2);
+        object temp2 = Pass_beam_bounds.Run_inf_neg_1(arg1);
+
+        return Pass_beam_bounds.Run_inf_bsr_2(arg0, temp2);
     }
 
     // beam_bounds:inf_lt/2
@@ -1978,7 +2228,8 @@ internal static partial class Pass_beam_bounds
         {
             return "true";
         }
-            return Binary("\u003C", arg0, arg1);
+
+        return Binary("\u003C", arg0, arg1);
     }
 
     // beam_bounds:inf_ge/2
@@ -1992,19 +2243,20 @@ internal static partial class Pass_beam_bounds
         {
             return "false";
         }
-            return Binary("\u003E=", arg0, arg1);
+
+        return Binary("\u003E=", arg0, arg1);
     }
 
     // beam_bounds:inf_le/2
     internal static object Run_inf_le_2(object arg0, object arg1)
     {
-            return Pass_beam_bounds.Run_inf_ge_2(arg1, arg0);
+        return Pass_beam_bounds.Run_inf_ge_2(arg1, arg0);
     }
 
     // beam_bounds:inf_gt/2
     internal static object Run_inf_gt_2(object arg0, object arg1)
     {
-            return Pass_beam_bounds.Run_inf_lt_2(arg1, arg0);
+        return Pass_beam_bounds.Run_inf_lt_2(arg1, arg0);
     }
 
 }

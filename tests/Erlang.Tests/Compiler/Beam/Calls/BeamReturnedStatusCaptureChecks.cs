@@ -30,7 +30,7 @@ internal static class BeamReturnedStatusCaptureChecks
         await BeamPassProbe.Verify(
             "beam_returned_status_capture",
             source,
-            "c6803f0354779371b1fcb05d00e34ef78c19beeb26013eb856497ed5e597e3df"
+            "19f01bf1b6452c925a0b87d44c22f161faab6bc58b6b26bcfec76b3ea1ecd3e8"
         );
     }
 }

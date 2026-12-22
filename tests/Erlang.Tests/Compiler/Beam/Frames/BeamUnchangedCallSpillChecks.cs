@@ -23,7 +23,7 @@ internal static class BeamUnchangedCallSpillChecks
         await BeamPassProbe.Verify(
             "beam_unchanged_call_spill",
             source,
-            "bd031bee0b82bdf5f5e8cc19bba6e90625734f272aec1b7a8d2fce25ec81d865"
+            "53d71e39890494da1492ce139f11038988b7c0d2a99592e8dcbe6cfd5c2a9d58"
         );
     }
 }

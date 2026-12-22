@@ -25,80 +25,88 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_compile
 {
     // compile:legalize_vars/2
     internal static object Run_legalize_vars_2(object arg0, object arg1)
     {
-            object temp7 = new Closure(1, args2 =>
+        object temp7 = new Closure(
+            1,
+            args2 =>
+        {
+            object result4;
+            object merged_F_6;
+            if (args2[0] is object[] { Length: 5 } tuple5 && tuple5[0] is "function")
             {
-                object result4;
-                object merged_F_6;
-                if (args2[0] is object[] { Length: 5 } tuple5 && tuple5[0] is "function")
-                {
-                    result4 = Pass_erl_pp.Run_legalize_vars_1(args2[0]);
-                    merged_F_6 = args2[0];
-                }
-                else
-                {
-                    result4 = args2[0];
-                    merged_F_6 = args2[0];
-                }
-                return result4;
-            });
-            object temp8 = Builtin("lists", "map", new object[] { temp7, arg0 });
-            _ = temp8;
-            return new object[] { "ok", temp8, arg1 };
+                result4 = Pass_erl_pp.Run_legalize_vars_1(args2[0]);
+                merged_F_6 = args2[0];
+            }
+            else
+            {
+                result4 = args2[0];
+                merged_F_6 = args2[0];
+            }
+
+            return result4;
+        }
+        );
+        object temp8 = Builtin("lists", "map", new object[] { temp7, arg0 });
+        _ = temp8;
+
+        return new object[] { "ok", temp8, arg1 };
     }
 
     // compile:compile_directives/2
     internal static object Run_compile_directives_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
             {
-                if (!(item4 is object[] { Length: 4 } tuple5 && tuple5[0] is "attribute" && tuple5[2] is "compile"))
-                {
-                    continue;
-                }
-                items2.Add(tuple5[3]);
+                continue;
             }
-            object temp6 = From(items2);
-            _ = temp6;
-            return Pass_compile.Run_compile_directives_1_3(temp6, arg0, arg1);
+            items2.Add(tuple5[3]);
+        }
+        object temp6 = From(items2);
+        _ = temp6;
+
+        return Pass_compile.Run_compile_directives_1_3(temp6, arg0, arg1);
     }
 
     // compile:core_compile_directives/2
     internal static object Run_core_compile_directives_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = Pass_cerl.Run_module_attrs_1(arg0);
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = Pass_cerl.Run_module_attrs_1(arg0);
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5))
-                {
-                    throw Failure("badmatch", item4);
-                }
-                object temp6 = Pass_cerl.Run_concrete_1(tuple5[0]);
-                object temp7 = Pass_cerl.Run_concrete_1(tuple5[1]);
-                items2.Add(new object[] { temp6, temp7 });
+                throw Failure("badmatch", item4);
             }
-            object temp8 = From(items2);
-            _ = temp8;
-            var items9 = new List<object>();
-            object temp10 = temp8;
-            foreach (object item11 in Each(temp10))
+            object temp6 = Pass_cerl.Run_concrete_1(tuple5[0]);
+            object temp7 = Pass_cerl.Run_concrete_1(tuple5[1]);
+            items2.Add(new object[] { temp6, temp7 });
+        }
+        object temp8 = From(items2);
+        _ = temp8;
+        var items9 = new List<object>();
+        object temp10 = temp8;
+        foreach (object item11 in Each(temp10))
+        {
+            if (!(item11 is object[] { Length: 2 } tuple12 && tuple12[0] is "compile"))
             {
-                if (!(item11 is object[] { Length: 2 } tuple12 && tuple12[0] is "compile"))
-                {
-                    continue;
-                }
-                items9.Add(tuple12[1]);
+                continue;
             }
-            object temp13 = From(items9);
-            _ = temp13;
-            return Pass_compile.Run_compile_directives_1_3(temp13, arg0, arg1);
+            items9.Add(tuple12[1]);
+        }
+        object temp13 = From(items9);
+        _ = temp13;
+
+        return Pass_compile.Run_compile_directives_1_3(temp13, arg0, arg1);
     }
 
     // compile:compile_directives_1/3
@@ -131,6 +139,7 @@ internal static partial class Pass_compile
                 record20[11] = temp19;
                 object temp21 = record20;
                 _ = temp21;
+
                 return new object[] { "error", temp21 };
             }
             if (temp9 is "no")
@@ -148,25 +157,25 @@ internal static partial class Pass_compile
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_compile.Run_is_obsolete_1(cons2.Head);
-            if (temp3 is "true")
+            if (arg0 is Link cons2)
             {
-                return new object[] { "yes", cons2.Head };
+                object temp3 = Pass_compile.Run_is_obsolete_1(cons2.Head);
+                if (temp3 is "true")
+                {
+                    return new object[] { "yes", cons2.Head };
+                }
+                if (temp3 is "false")
+                {
+                    next0 = cons2.Tail;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            if (temp3 is "false")
+            if (ReferenceEquals(arg0, Empty))
             {
-                next0 = cons2.Tail;
-                continue;
+                return "no";
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return "no";
-        }
-        throw NoClause("compile", "any_obsolete_option", new object[] { arg0 });
+            throw NoClause("compile", "any_obsolete_option", new object[] { arg0 });
         }
     }
 
@@ -253,7 +262,8 @@ internal static partial class Pass_compile
         {
             return "true";
         }
-            return "false";
+
+        return "false";
     }
 
     // compile:core/2
@@ -278,6 +288,7 @@ internal static partial class Pass_compile
             record10[8] = tuple2[8];
             record10[12] = temp9;
             object temp11 = record10;
+
             return new object[] { "ok", tuple4[1], temp11 };
         }
         throw NoClause("compile", "core", new object[] { arg0, arg1 });
@@ -294,6 +305,7 @@ internal static partial class Pass_compile
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
+
             return new object[] { "ok", tuple4[1], arg1 };
         }
         throw NoClause("compile", "core_fold_module_after_inlining", new object[] { arg0, arg1 });
@@ -310,7 +322,7 @@ internal static partial class Pass_compile
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp5 = ListOn(Empty, new object[] { });
             object temp6 = Binary("=:=", tuple4[2], temp5);
             object temp7 = (Truth(temp6) ? "true" : Evaluate(() =>
             {
@@ -323,6 +335,7 @@ internal static partial class Pass_compile
                 var record11 = (object[])Record(temp9, "compile", 14).Clone();
                 record11[12] = temp10;
                 object temp12 = record11;
+
                 return new object[] { "ok", tuple4[1], temp12 };
             }
             if (temp7 is "true")
@@ -339,7 +352,9 @@ internal static partial class Pass_compile
     {
         if (arg0 is object[] { Length: 14 } tuple2 && tuple2[0] is "compile")
         {
-            object temp7 = new Closure(1, args3 =>
+            object temp7 = new Closure(
+                1,
+                args3 =>
             {
                 object result5;
                 if (args3[0] is object[] { Length: 2 } tuple6 && tuple6[0] is "inline")
@@ -350,8 +365,11 @@ internal static partial class Pass_compile
                 {
                     result5 = "false";
                 }
+
                 return result5;
-            });
+            }
+            );
+
             return Builtin("lists", "any", new object[] { temp7, tuple2[8] });
         }
         throw NoClause("compile", "test_old_inliner", new object[] { arg0 });
@@ -373,6 +391,7 @@ internal static partial class Pass_compile
                 {
                     result5 = "false";
                 }
+
                 return result5;
             });
             object temp7 = Builtin("lists", "any", new object[] { temp6, tuple2[8] });
@@ -393,8 +412,10 @@ internal static partial class Pass_compile
                     {
                         result11 = "false";
                     }
+
                     return result11;
                 });
+
                 return Builtin("lists", "any", new object[] { temp12, tuple2[8] });
             }
             throw Failure("case_clause", temp7);
@@ -405,12 +426,13 @@ internal static partial class Pass_compile
     // compile:test_any_inliner/1
     internal static object Run_test_any_inliner_1(object arg0)
     {
-            object temp2 = Pass_compile.Run_test_old_inliner_1(arg0);
-            if (Truth(temp2))
-            {
-                return temp2;
-            }
-            return Pass_compile.Run_test_core_inliner_1(arg0);
+        object temp2 = Pass_compile.Run_test_old_inliner_1(arg0);
+        if (Truth(temp2))
+        {
+            return temp2;
+        }
+
+        return Pass_compile.Run_test_core_inliner_1(arg0);
     }
 
     // compile:core_old_inliner/2
@@ -424,6 +446,7 @@ internal static partial class Pass_compile
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
+
             return new object[] { "ok", tuple4[1], arg1 };
         }
         throw NoClause("compile", "core_old_inliner", new object[] { arg0, arg1 });
@@ -436,6 +459,7 @@ internal static partial class Pass_compile
         {
             object temp3 = Pass_cerl_inline.Run_core_transform_2(arg0, tuple2[8]);
             _ = temp3;
+
             return new object[] { "ok", temp3, arg1 };
         }
         throw NoClause("compile", "core_inline_module", new object[] { arg0, arg1 });
@@ -444,12 +468,13 @@ internal static partial class Pass_compile
     // compile:save_abstract_code/2
     internal static object Run_save_abstract_code_2(object arg0, object arg1)
     {
-            object temp2 = arg1;
-            object temp3 = Pass_erl_parse.Run_anno_to_term_1(arg0);
-            var record4 = (object[])Record(temp2, "compile", 14).Clone();
-            record4[7] = temp3;
-            object temp5 = record4;
-            return new object[] { "ok", arg0, temp5 };
+        object temp2 = arg1;
+        object temp3 = Pass_erl_parse.Run_anno_to_term_1(arg0);
+        var record4 = (object[])Record(temp2, "compile", 14).Clone();
+        record4[7] = temp3;
+        object temp5 = record4;
+
+        return new object[] { "ok", arg0, temp5 };
     }
 
     // compile:beam_docs/2
@@ -459,7 +484,12 @@ internal static partial class Pass_compile
         {
             object temp3 = Pass_compile.Run_deterministic_filename_1(arg1);
             _ = temp3;
-            object temp4 = Pass_beam_doc.Run_main_4(tuple2[2], temp3, arg0, tuple2[8]);
+            object temp4 = Pass_beam_doc.Run_main_4(
+                tuple2[2],
+                temp3,
+                arg0,
+                tuple2[8]
+            );
             if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "ok")
             {
                 object temp7 = ListOn(Empty, new object[] { "deterministic", "compressed" });
@@ -476,6 +506,7 @@ internal static partial class Pass_compile
                 record15[13] = temp11;
                 record15[12] = temp14;
                 object temp16 = record15;
+
                 return new object[] { "ok", arg0, temp16 };
             }
             if (temp4 is object[] { Length: 2 } tuple17 && tuple17[0] is "error" && tuple17[1] is "no_docs")
@@ -490,37 +521,39 @@ internal static partial class Pass_compile
     // compile:remove_doc_attributes/2
     internal static object Run_remove_doc_attributes_2(object arg0, object arg1)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (Truth(Unary("not", Pass_compile.Run_is_doc_attribute_1(item4))))
             {
-                if (Truth(Unary("not", Pass_compile.Run_is_doc_attribute_1(item4))))
-                {
-                    items2.Add(item4);
-                }
+                items2.Add(item4);
             }
-            object temp5 = From(items2);
-            return new object[] { "ok", temp5, arg1 };
+        }
+        object temp5 = From(items2);
+
+        return new object[] { "ok", temp5, arg1 };
     }
 
     // compile:is_doc_attribute/1
     internal static object Run_is_doc_attribute_1(object arg0)
     {
-            object temp2 = arg0;
-            if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute" && (Guard(() =>
-            {
-                return Binary("=:=", tuple4[2], "doc");
-            }) || Guard(() =>
-            {
-                return Binary("=:=", tuple4[2], "moduledoc");
-            }) || Guard(() =>
-            {
-                return Binary("=:=", tuple4[2], "docformat");
-            })))
-            {
-                return "true";
-            }
-                return "false";
+        object temp2 = arg0;
+        if (temp2 is object[] { Length: 4 } tuple4 && tuple4[0] is "attribute" && (Guard(() =>
+        {
+            return Binary("=:=", tuple4[2], "doc");
+        }) || Guard(() =>
+        {
+            return Binary("=:=", tuple4[2], "moduledoc");
+        }) || Guard(() =>
+        {
+            return Binary("=:=", tuple4[2], "docformat");
+        })))
+        {
+            return "true";
+        }
+
+        return "false";
     }
 
     // compile:debug_info/1
@@ -542,6 +575,7 @@ internal static partial class Pass_compile
                 {
                     object temp11 = new object[] { "debug_info_key", "********" };
                     object temp12 = new Link(temp11, tuple9[2]);
+
                     return Pass_compile.Run_encrypt_debug_info_3(tuple4[0], tuple10[1], temp12);
                 }
                 if (temp7 is "false")
@@ -554,10 +588,12 @@ internal static partial class Pass_compile
                     {
                         object temp17 = new object[] { "none", "compile", "no_crypto_key" };
                         object temp18 = new Link(temp17, Empty);
+
                         return new object[] { "error", temp18 };
                     }
-                        object temp19 = new object[] { temp13, temp15 };
-                        return Pass_compile.Run_encrypt_debug_info_3(tuple4[0], temp19, tuple4[1]);
+                    object temp19 = new object[] { temp13, temp15 };
+
+                    return Pass_compile.Run_encrypt_debug_info_3(tuple4[0], temp19, tuple4[1]);
                 }
                 throw Failure("case_clause", temp7);
             }
@@ -581,6 +617,7 @@ internal static partial class Pass_compile
                 throw Failure("badmatch", temp3);
             }
             _ = temp3;
+
             return new object[] { "ok", tuple4[1], arg1 };
         }
         throw NoClause("compile", "beam_debug_info", new object[] { arg0, arg1 });
@@ -632,6 +669,7 @@ internal static partial class Pass_compile
             object temp16 = Pass_compile.Run_ensure_deterministic_2(tuple2[8], temp15);
             object temp17 = Builtin("erlang", "term_to_binary", new object[] { temp14, temp16 });
             _ = temp17;
+
             return new object[] { temp17, tuple13[2] };
         }
         throw NoClause("compile", "debug_info_chunk", new object[] { arg0 });
@@ -640,56 +678,63 @@ internal static partial class Pass_compile
     // compile:encrypt_debug_info/3
     internal static object Run_encrypt_debug_info_3(object arg0, object arg1, object arg2)
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            object temp3 = Pass_compile.Run_generate_key_1(arg1);
+            _ = temp3;
+            object temp4 = Pass_compile.Run_start_crypto_0();
+            object result5;
+            if (temp4 is "ok")
             {
-                object temp3 = Pass_compile.Run_generate_key_1(arg1);
-                _ = temp3;
-                object temp4 = Pass_compile.Run_start_crypto_0();
-                object result5;
-                if (temp4 is "ok")
-                {
-                    object temp6 = Pass_compile.Run_encrypt_2(temp3, arg0);
-                    result5 = new object[] { "ok", temp6, arg2 };
-                }
-                else if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "error")
-                {
-                    result5 = temp4;
-                }
-                else
-                {
-                    throw Failure("case_clause", temp4);
-                }
-                tried2 = result5;
+                object temp6 = Pass_compile.Run_encrypt_2(temp3, arg0);
+                result5 = new object[] { "ok", temp6, arg2 };
             }
-            catch (Fault exc8)
+            else if (temp4 is object[] { Length: 2 } tuple7 && tuple7[0] is "error")
             {
-                object temp9 = exc8.Triple;
-                if (temp9 is object[] { Length: 3 } tuple11 && tuple11[0] is "error")
-                {
-                    object temp12 = new object[] { "none", "compile", "bad_crypto_key" };
-                    object temp13 = new Link(temp12, Empty);
-                    return new object[] { "error", temp13 };
-                }
-                throw;
+                result5 = temp4;
             }
-            return tried2;
+            else
+            {
+                throw Failure("case_clause", temp4);
+            }
+            tried2 = result5;
+        }
+        catch (Fault exc8)
+        {
+            object temp9 = exc8.Triple;
+            if (temp9 is object[] { Length: 3 } tuple11 && tuple11[0] is "error")
+            {
+                object temp12 = new object[] { "none", "compile", "bad_crypto_key" };
+                object temp13 = new Link(temp12, Empty);
+
+                return new object[] { "error", temp13 };
+            }
+            throw;
+        }
+
+        return tried2;
     }
 
     // compile:cleanup_compile_options/1
     internal static object Run_cleanup_compile_options_1(object arg0)
     {
-            object temp2 = Builtin("lists", "member", new object[] { "deterministic", arg0 });
-            _ = temp2;
-            object temp7 = new Closure(1, args3 =>
-            {
-                object result5;
-                object merged_Opt_6;
-                    result5 = Pass_compile.Run_keep_compile_option_2(args3[0], temp2);
-                merged_Opt_6 = args3[0];
-                return result5;
-            });
-            return Builtin("lists", "filter", new object[] { temp7, arg0 });
+        object temp2 = Builtin("lists", "member", new object[] { "deterministic", arg0 });
+        _ = temp2;
+        object temp7 = new Closure(
+            1,
+            args3 =>
+        {
+            object result5;
+            object merged_Opt_6;
+            result5 = Pass_compile.Run_keep_compile_option_2(args3[0], temp2);
+            merged_Opt_6 = args3[0];
+
+            return result5;
+        }
+        );
+
+        return Builtin("lists", "filter", new object[] { temp7, arg0 });
     }
 
     // compile:keep_compile_option/2
@@ -723,37 +768,39 @@ internal static partial class Pass_compile
         {
             return "false";
         }
-            return Pass_compile.Run_effects_code_generation_1(arg0);
+
+        return Pass_compile.Run_effects_code_generation_1(arg0);
     }
 
     // compile:start_crypto/0
     internal static object Run_start_crypto_0()
     {
-            object tried2;
-            try
+        object tried2;
+        try
+        {
+            tried2 = Builtin("application", "start", new object[] { "crypto" });
+        }
+        catch (Fault exc3)
+        {
+            object temp4 = exc3.Triple;
+            if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "error")
             {
-                tried2 = Builtin("application", "start", new object[] { "crypto" });
+                object temp7 = new object[] { "none", "compile", "no_crypto" };
+                object temp8 = new Link(temp7, Empty);
+
+                return new object[] { "error", temp8 };
             }
-            catch (Fault exc3)
-            {
-                object temp4 = exc3.Triple;
-                if (temp4 is object[] { Length: 3 } tuple6 && tuple6[0] is "error")
-                {
-                    object temp7 = new object[] { "none", "compile", "no_crypto" };
-                    object temp8 = new Link(temp7, Empty);
-                    return new object[] { "error", temp8 };
-                }
-                throw;
-            }
-            if (tried2 is object[] { Length: 2 } tuple10 && tuple10[0] is "error" && tuple10[1] is object[] { Length: 2 } tuple11 && tuple11[0] is "already_started" && tuple11[1] is "crypto")
-            {
-                return "ok";
-            }
-            if (tried2 is "ok")
-            {
-                return "ok";
-            }
-            throw Failure("try_clause", tried2);
+            throw;
+        }
+        if (tried2 is object[] { Length: 2 } tuple10 && tuple10[0] is "error" && tuple10[1] is object[] { Length: 2 } tuple11 && tuple11[0] is "already_started" && tuple11[1] is "crypto")
+        {
+            return "ok";
+        }
+        if (tried2 is "ok")
+        {
+            return "ok";
+        }
+        throw Failure("try_clause", tried2);
     }
 
     // compile:generate_key/1
@@ -762,27 +809,28 @@ internal static partial class Pass_compile
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is object[] { Length: 2 } tuple2 && Guard(() =>
-        {
-            object temp3 = Builtin("erlang", "is_atom", new object[] { tuple2[0] });
-            return (Truth(temp3) ? Evaluate(() =>
+            if (arg0 is object[] { Length: 2 } tuple2 && Guard(() =>
             {
-                return Builtin("erlang", "is_list", new object[] { tuple2[1] });
-            }) : "false");
-        }))
-        {
-            return Builtin("beam_lib", "make_crypto_key", new object[] { tuple2[0], tuple2[1] });
-        }
-        if (Guard(() =>
-        {
-            return Builtin("erlang", "is_list", new object[] { arg0 });
-        }))
-        {
-            object temp4 = new object[] { "des3_cbc", arg0 };
-            next0 = temp4;
-            continue;
-        }
-        throw NoClause("compile", "generate_key", new object[] { arg0 });
+                object temp3 = Builtin("erlang", "is_atom", new object[] { tuple2[0] });
+
+                return (Truth(temp3) ? Evaluate(() =>
+                {
+                    return Builtin("erlang", "is_list", new object[] { tuple2[1] });
+                }) : "false");
+            }))
+            {
+                return Builtin("beam_lib", "make_crypto_key", new object[] { tuple2[0], tuple2[1] });
+            }
+            if (Guard(() =>
+            {
+                return Builtin("erlang", "is_list", new object[] { arg0 });
+            }))
+            {
+                object temp4 = new object[] { "des3_cbc", arg0 };
+                next0 = temp4;
+                continue;
+            }
+            throw NoClause("compile", "generate_key", new object[] { arg0 });
         }
     }
 
@@ -813,6 +861,7 @@ internal static partial class Pass_compile
             _ = temp11;
             object temp12 = Builtin("erlang", "length", new object[] { temp11 });
             object temp13 = ListOn(Empty, new object[] { 0L, temp12, temp11, temp10 });
+
             return Builtin("erlang", "list_to_binary", new object[] { temp13 });
         }
         throw NoClause("compile", "encrypt", new object[] { arg0, arg1 });
@@ -821,13 +870,13 @@ internal static partial class Pass_compile
     // compile:beam_validator_strong/2
     internal static object Run_beam_validator_strong_2(object arg0, object arg1)
     {
-            return Pass_compile.Run_beam_validator_1_3(arg0, arg1, "strong");
+        return Pass_compile.Run_beam_validator_1_3(arg0, arg1, "strong");
     }
 
     // compile:beam_validator_weak/2
     internal static object Run_beam_validator_weak_2(object arg0, object arg1)
     {
-            return Pass_compile.Run_beam_validator_1_3(arg0, arg1, "weak");
+        return Pass_compile.Run_beam_validator_1_3(arg0, arg1, "weak");
     }
 
     // compile:beam_validator_1/3
@@ -847,6 +896,7 @@ internal static partial class Pass_compile
                 var record8 = (object[])Record(temp6, "compile", 14).Clone();
                 record8[11] = temp7;
                 object temp9 = record8;
+
                 return new object[] { "error", temp9 };
             }
             throw Failure("case_clause", temp3);
@@ -879,17 +929,23 @@ internal static partial class Pass_compile
                 _ = temp12;
                 object temp13 = Pass_compile.Run_compile_info_3(tuple2[4], tuple2[8], temp9);
                 _ = temp13;
-                object temp14 = Pass_beam_asm.Run_module_4(arg0, temp12, temp13, tuple2[8]);
+                object temp14 = Pass_beam_asm.Run_module_4(
+                    arg0,
+                    temp12,
+                    temp13,
+                    tuple2[8]
+                );
                 if (!(temp14 is object[] { Length: 2 } tuple15 && tuple15[0] is "ok"))
                 {
                     throw Failure("badmatch", temp14);
                 }
                 _ = temp14;
                 object temp16 = arg1;
-                object temp17 = ListOn(Empty, new object[] {  });
+                object temp17 = ListOn(Empty, new object[] { });
                 var record18 = (object[])Record(temp16, "compile", 14).Clone();
                 record18[7] = temp17;
                 object temp19 = record18;
+
                 return new object[] { "ok", tuple15[1], temp19 };
             }
             if (temp3 is object[] { Length: 2 } tuple20 && tuple20[0] is "error")
@@ -902,6 +958,7 @@ internal static partial class Pass_compile
                 var record26 = (object[])Record(temp21, "compile", 14).Clone();
                 record26[11] = temp25;
                 object temp27 = record26;
+
                 return new object[] { "error", temp27 };
             }
             throw Failure("case_clause", temp3);
@@ -941,6 +998,7 @@ internal static partial class Pass_compile
                 throw Failure("badmatch", temp10);
             }
             _ = temp10;
+
             return new object[] { "ok", tuple11[1], arg1 };
         }
         throw NoClause("compile", "beam_strip_types", new object[] { arg0, arg1 });
@@ -949,52 +1007,54 @@ internal static partial class Pass_compile
     // compile:compile_info/3
     internal static object Run_compile_info_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Builtin("lists", "member", new object[] { "slim", arg1 });
-            _ = temp2;
-            object temp3 = Builtin("lists", "member", new object[] { "deterministic", arg1 });
-            _ = temp3;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_proplists.Run_get_value_3("compile_info", arg2, temp4);
-            _ = temp5;
-            object temp6 = Pass_compile.Run_paranoid_absname_1(arg0);
-            object result7;
-            if (temp6 is Link cons8 && Guard(() =>
+        object temp2 = Builtin("lists", "member", new object[] { "slim", arg1 });
+        _ = temp2;
+        object temp3 = Builtin("lists", "member", new object[] { "deterministic", arg1 });
+        _ = temp3;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Pass_proplists.Run_get_value_3("compile_info", arg2, temp4);
+        _ = temp5;
+        object temp6 = Pass_compile.Run_paranoid_absname_1(arg0);
+        object result7;
+        if (temp6 is Link cons8 && Guard(() =>
+        {
+            object temp9 = Unary("not", temp2);
+
+            return (Truth(temp9) ? Evaluate(() =>
             {
-                object temp9 = Unary("not", temp2);
-                return (Truth(temp9) ? Evaluate(() =>
-                {
-                    return Unary("not", temp3);
-                }) : "false");
-            }))
-            {
-                object temp10 = new object[] { "source", temp6 };
-                result7 = new Link(temp10, temp5);
-            }
-            else
-            {
-                result7 = temp5;
-            }
-            object temp11 = result7;
-            _ = temp11;
-            object temp12 = temp3;
-            object result13;
-            if (temp12 is "false")
-            {
-                object temp14 = Pass_proplists.Run_delete_2("compile_info", arg2);
-                object temp15 = new object[] { "options", temp14 };
-                result13 = new Link(temp15, temp11);
-            }
-            else if (temp12 is "true")
-            {
-                result13 = temp11;
-            }
-            else
-            {
-                throw Failure("case_clause", temp12);
-            }
-            object temp16 = result13;
-            _ = temp16;
-            return temp16;
+                return Unary("not", temp3);
+            }) : "false");
+        }))
+        {
+            object temp10 = new object[] { "source", temp6 };
+            result7 = new Link(temp10, temp5);
+        }
+        else
+        {
+            result7 = temp5;
+        }
+        object temp11 = result7;
+        _ = temp11;
+        object temp12 = temp3;
+        object result13;
+        if (temp12 is "false")
+        {
+            object temp14 = Pass_proplists.Run_delete_2("compile_info", arg2);
+            object temp15 = new object[] { "options", temp14 };
+            result13 = new Link(temp15, temp11);
+        }
+        else if (temp12 is "true")
+        {
+            result13 = temp11;
+        }
+        else
+        {
+            throw Failure("case_clause", temp12);
+        }
+        object temp16 = result13;
+        _ = temp16;
+
+        return temp16;
     }
 
     // compile:paranoid_absname/1
@@ -1004,59 +1064,61 @@ internal static partial class Pass_compile
         {
             return arg0;
         }
-            object temp2 = Builtin("file", "get_cwd", new object[] {  });
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
-            {
-                return Pass_filename.Run_absname_2(arg0, tuple4[1]);
-            }
-                return arg0;
+        object temp2 = Builtin("file", "get_cwd", new object[] { });
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "ok")
+        {
+            return Pass_filename.Run_absname_2(arg0, tuple4[1]);
+        }
+
+        return arg0;
     }
 
     // compile:effects_code_generation/1
     internal static object Run_effects_code_generation_1(object arg0)
     {
-            object temp2 = arg0;
-            if (temp2 is "beam")
-            {
-                return "false";
-            }
-            if (temp2 is "report_warnings")
-            {
-                return "false";
-            }
-            if (temp2 is "report_errors")
-            {
-                return "false";
-            }
-            if (temp2 is "return_errors")
-            {
-                return "false";
-            }
-            if (temp2 is "return_warnings")
-            {
-                return "false";
-            }
-            if (temp2 is "warnings_as_errors")
-            {
-                return "false";
-            }
-            if (temp2 is "binary")
-            {
-                return "false";
-            }
-            if (temp2 is "verbose")
-            {
-                return "false";
-            }
-            if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "cwd")
-            {
-                return "false";
-            }
-            if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "outdir")
-            {
-                return "false";
-            }
-                return "true";
+        object temp2 = arg0;
+        if (temp2 is "beam")
+        {
+            return "false";
+        }
+        if (temp2 is "report_warnings")
+        {
+            return "false";
+        }
+        if (temp2 is "report_errors")
+        {
+            return "false";
+        }
+        if (temp2 is "return_errors")
+        {
+            return "false";
+        }
+        if (temp2 is "return_warnings")
+        {
+            return "false";
+        }
+        if (temp2 is "warnings_as_errors")
+        {
+            return "false";
+        }
+        if (temp2 is "binary")
+        {
+            return "false";
+        }
+        if (temp2 is "verbose")
+        {
+            return "false";
+        }
+        if (temp2 is object[] { Length: 2 } tuple4 && tuple4[0] is "cwd")
+        {
+            return "false";
+        }
+        if (temp2 is object[] { Length: 2 } tuple5 && tuple5[0] is "outdir")
+        {
+            return "false";
+        }
+
+        return "true";
     }
 
     // compile:save_binary/2
@@ -1079,20 +1141,21 @@ internal static partial class Pass_compile
                 {
                     return Pass_compile.Run_save_binary_1_2(arg0, arg1);
                 }
-                    object temp9 = Record(arg1, "compile", 14)[5];
-                    object temp10 = new object[] { "module_name", tuple2[6], temp6 };
-                    object temp11 = new object[] { "none", "compile", temp10 };
-                    object temp12 = new Link(temp11, Empty);
-                    object temp13 = new object[] { temp9, temp12 };
-                    object temp14 = new Link(temp13, Empty);
-                    _ = temp14;
-                    object temp15 = arg1;
-                    object temp16 = Record(arg1, "compile", 14)[11];
-                    object temp17 = Binary("\u002B\u002B", temp16, temp14);
-                    var record18 = (object[])Record(temp15, "compile", 14).Clone();
-                    record18[11] = temp17;
-                    object temp19 = record18;
-                    return new object[] { "error", temp19 };
+                object temp9 = Record(arg1, "compile", 14)[5];
+                object temp10 = new object[] { "module_name", tuple2[6], temp6 };
+                object temp11 = new object[] { "none", "compile", temp10 };
+                object temp12 = new Link(temp11, Empty);
+                object temp13 = new object[] { temp9, temp12 };
+                object temp14 = new Link(temp13, Empty);
+                _ = temp14;
+                object temp15 = arg1;
+                object temp16 = Record(arg1, "compile", 14)[11];
+                object temp17 = Binary("\u002B\u002B", temp16, temp14);
+                var record18 = (object[])Record(temp15, "compile", 14).Clone();
+                record18[11] = temp17;
+                object temp19 = record18;
+
+                return new object[] { "error", temp19 };
             }
             throw Failure("case_clause", temp3);
         }
@@ -1102,87 +1165,89 @@ internal static partial class Pass_compile
     // compile:save_binary_1/2
     internal static object Run_save_binary_1_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg1, "compile", 14)[5];
-            _ = temp2;
-            object temp3 = Pass_compile.Run_tmpfile_1(temp2);
-            _ = temp3;
-            object temp4 = Pass_compile.Run_write_binary_3(temp3, arg0, arg1);
-            if (temp4 is "ok")
+        object temp2 = Record(arg1, "compile", 14)[5];
+        _ = temp2;
+        object temp3 = Pass_compile.Run_tmpfile_1(temp2);
+        _ = temp3;
+        object temp4 = Pass_compile.Run_write_binary_3(temp3, arg0, arg1);
+        if (temp4 is "ok")
+        {
+            object temp6 = Builtin("file", "rename", new object[] { temp3, temp2 });
+            if (temp6 is "ok")
             {
-                object temp6 = Builtin("file", "rename", new object[] { temp3, temp2 });
-                if (temp6 is "ok")
-                {
-                    return new object[] { "ok", "none", arg1 };
-                }
-                if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "error")
-                {
-                    object temp9 = new object[] { "rename", temp3, temp2, tuple8[1] };
-                    object temp10 = new object[] { "none", "compile", temp9 };
-                    object temp11 = new Link(temp10, Empty);
-                    object temp12 = new object[] { temp2, temp11 };
-                    object temp13 = new Link(temp12, Empty);
-                    _ = temp13;
-                    object temp14 = Builtin("file", "delete", new object[] { temp3 });
-                    _ = temp14;
-                    object temp15 = arg1;
-                    object temp16 = Record(arg1, "compile", 14)[11];
-                    object temp17 = Binary("\u002B\u002B", temp16, temp13);
-                    var record18 = (object[])Record(temp15, "compile", 14).Clone();
-                    record18[11] = temp17;
-                    object temp19 = record18;
-                    return new object[] { "error", temp19 };
-                }
-                throw Failure("case_clause", temp6);
+                return new object[] { "ok", "none", arg1 };
             }
-            if (temp4 is object[] { Length: 2 } tuple20 && tuple20[0] is "error")
+            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "error")
             {
-                object temp21 = new object[] { "write_error", tuple20[1] };
-                object temp22 = new object[] { "none", "compile", temp21 };
-                object temp23 = new Link(temp22, Empty);
-                object temp24 = new object[] { temp3, temp23 };
-                object temp25 = new Link(temp24, Empty);
-                _ = temp25;
-                object temp26 = arg1;
-                object temp27 = Record(arg1, "compile", 14)[11];
-                object temp28 = Binary("\u002B\u002B", temp27, temp25);
-                var record29 = (object[])Record(temp26, "compile", 14).Clone();
-                record29[11] = temp28;
-                object temp30 = record29;
-                return new object[] { "error", temp30 };
+                object temp9 = new object[] { "rename", temp3, temp2, tuple8[1] };
+                object temp10 = new object[] { "none", "compile", temp9 };
+                object temp11 = new Link(temp10, Empty);
+                object temp12 = new object[] { temp2, temp11 };
+                object temp13 = new Link(temp12, Empty);
+                _ = temp13;
+                object temp14 = Builtin("file", "delete", new object[] { temp3 });
+                _ = temp14;
+                object temp15 = arg1;
+                object temp16 = Record(arg1, "compile", 14)[11];
+                object temp17 = Binary("\u002B\u002B", temp16, temp13);
+                var record18 = (object[])Record(temp15, "compile", 14).Clone();
+                record18[11] = temp17;
+                object temp19 = record18;
+
+                return new object[] { "error", temp19 };
             }
-            throw Failure("case_clause", temp4);
+            throw Failure("case_clause", temp6);
+        }
+        if (temp4 is object[] { Length: 2 } tuple20 && tuple20[0] is "error")
+        {
+            object temp21 = new object[] { "write_error", tuple20[1] };
+            object temp22 = new object[] { "none", "compile", temp21 };
+            object temp23 = new Link(temp22, Empty);
+            object temp24 = new object[] { temp3, temp23 };
+            object temp25 = new Link(temp24, Empty);
+            _ = temp25;
+            object temp26 = arg1;
+            object temp27 = Record(arg1, "compile", 14)[11];
+            object temp28 = Binary("\u002B\u002B", temp27, temp25);
+            var record29 = (object[])Record(temp26, "compile", 14).Clone();
+            record29[11] = temp28;
+            object temp30 = record29;
+
+            return new object[] { "error", temp30 };
+        }
+        throw Failure("case_clause", temp4);
     }
 
     // compile:write_binary/3
     internal static object Run_write_binary_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = Record(arg2, "compile", 14)[8];
-            object temp3 = Builtin("lists", "member", new object[] { "compressed", temp2 });
-            object result4;
-            if (temp3 is "true")
-            {
-                result4 = new Link("compressed", Empty);
-            }
-            else if (temp3 is "false")
-            {
-                result4 = ListOn(Empty, new object[] {  });
-            }
-            else
-            {
-                throw Failure("case_clause", temp3);
-            }
-            object temp5 = result4;
-            _ = temp5;
-            object temp6 = Builtin("file", "write_file", new object[] { arg0, arg1, temp5 });
-            if (temp6 is "ok")
-            {
-                return "ok";
-            }
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "error")
-            {
-                return temp6;
-            }
-            throw Failure("case_clause", temp6);
+        object temp2 = Record(arg2, "compile", 14)[8];
+        object temp3 = Builtin("lists", "member", new object[] { "compressed", temp2 });
+        object result4;
+        if (temp3 is "true")
+        {
+            result4 = new Link("compressed", Empty);
+        }
+        else if (temp3 is "false")
+        {
+            result4 = ListOn(Empty, new object[] { });
+        }
+        else
+        {
+            throw Failure("case_clause", temp3);
+        }
+        object temp5 = result4;
+        _ = temp5;
+        object temp6 = Builtin("file", "write_file", new object[] { arg0, arg1, temp5 });
+        if (temp6 is "ok")
+        {
+            return "ok";
+        }
+        if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "error")
+        {
+            return temp6;
+        }
+        throw Failure("case_clause", temp6);
     }
 
     // compile:report_errors/1
@@ -1193,7 +1258,9 @@ internal static partial class Pass_compile
             object temp3 = Builtin("lists", "member", new object[] { "report_errors", tuple2[8] });
             if (temp3 is "true")
             {
-                object temp13 = new Closure(1, args5 =>
+                object temp13 = new Closure(
+                    1,
+                    args5 =>
                 {
                     object result7;
                     object merged_F_11;
@@ -1214,8 +1281,11 @@ internal static partial class Pass_compile
                     {
                         throw Failure("function_clause");
                     }
+
                     return result7;
-                });
+                }
+                );
+
                 return Builtin("lists", "foreach", new object[] { temp13, tuple2[11] });
             }
             if (temp3 is "false")
@@ -1263,7 +1333,9 @@ internal static partial class Pass_compile
             }));
             if (temp10 is "true")
             {
-                object temp20 = new Closure(1, args12 =>
+                object temp20 = new Closure(
+                    1,
+                    args12 =>
                 {
                     object result14;
                     object merged_F_18;
@@ -1284,13 +1356,17 @@ internal static partial class Pass_compile
                     {
                         throw Failure("function_clause");
                     }
+
                     return result14;
-                });
+                }
+                );
                 object temp21 = Builtin("lists", "flatmap", new object[] { temp20, tuple2[12] });
                 _ = temp21;
                 object temp22 = Builtin("lists", "sort", new object[] { temp21 });
                 _ = temp22;
-                object temp28 = new Closure(1, args23 =>
+                object temp28 = new Closure(
+                    1,
+                    args23 =>
                 {
                     object result25;
                     object merged_Str_27;
@@ -1303,8 +1379,11 @@ internal static partial class Pass_compile
                     {
                         throw Failure("function_clause");
                     }
+
                     return result25;
-                });
+                }
+                );
+
                 return Builtin("lists", "foreach", new object[] { temp28, temp22 });
             }
             if (temp10 is "false")
@@ -1319,12 +1398,13 @@ internal static partial class Pass_compile
     // compile:filter_warnings/2
     internal static object Run_filter_warnings_2(object arg0, object arg1)
     {
-            object temp2 = new object[] { "version", 2L };
-            object temp3 = new Link(temp2, Empty);
-            object temp4 = Pass_sets.Run_new_1(temp3);
-            object temp5 = Pass_compile.Run_ignore_tags_2(arg1, temp4);
-            _ = temp5;
-            return Pass_compile.Run_filter_warnings_1_2(arg0, temp5);
+        object temp2 = new object[] { "version", 2L };
+        object temp3 = new Link(temp2, Empty);
+        object temp4 = Pass_sets.Run_new_1(temp3);
+        object temp5 = Pass_compile.Run_ignore_tags_2(arg1, temp4);
+        _ = temp5;
+
+        return Pass_compile.Run_filter_warnings_1_2(arg0, temp5);
     }
 
     // compile:filter_warnings_1/2
@@ -1349,11 +1429,12 @@ internal static partial class Pass_compile
             object temp7 = From(items4);
             _ = temp7;
             object temp8 = new object[] { tuple3[0], temp7 };
+
             return TransferCons(temp8, () => Pass_compile.Step_Run_filter_warnings_1_2(cons2.Tail, arg1));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("compile", "filter_warnings_1", new object[] { arg0, arg1 });
     }
@@ -1388,9 +1469,11 @@ internal static partial class Pass_compile
             {
                 return temp7;
             }
+
             return Pass_sets.Run_is_element_2(tuple3[0], arg1);
         }
-            return "false";
+
+        return "false";
     }
 
     // compile:ignore_tags/2
@@ -1400,45 +1483,46 @@ internal static partial class Pass_compile
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is "nowarn_opportunistic")
-        {
-            object temp3 = ListOn(Empty, new object[] { "failed", "ignored", "nomatch" });
-            object temp4 = new object[] { "version", 2L };
-            object temp5 = new Link(temp4, Empty);
-            return Pass_sets.Run_from_list_2(temp3, temp5);
-        }
-        if (arg0 is Link cons6 && cons6.Head is "nowarn_failed")
-        {
-            object temp7 = Pass_sets.Run_add_element_2("failed", arg1);
-            next0 = cons6.Tail;
-            next1 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons8 && cons8.Head is "nowarn_ignored")
-        {
-            object temp9 = Pass_sets.Run_add_element_2("ignored", arg1);
-            next0 = cons8.Tail;
-            next1 = temp9;
-            continue;
-        }
-        if (arg0 is Link cons10 && cons10.Head is "nowarn_nomatch")
-        {
-            object temp11 = Pass_sets.Run_add_element_2("nomatch", arg1);
-            next0 = cons10.Tail;
-            next1 = temp11;
-            continue;
-        }
-        if (arg0 is Link cons12)
-        {
-            next0 = cons12.Tail;
-            next1 = arg1;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("compile", "ignore_tags", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is "nowarn_opportunistic")
+            {
+                object temp3 = ListOn(Empty, new object[] { "failed", "ignored", "nomatch" });
+                object temp4 = new object[] { "version", 2L };
+                object temp5 = new Link(temp4, Empty);
+
+                return Pass_sets.Run_from_list_2(temp3, temp5);
+            }
+            if (arg0 is Link cons6 && cons6.Head is "nowarn_failed")
+            {
+                object temp7 = Pass_sets.Run_add_element_2("failed", arg1);
+                next0 = cons6.Tail;
+                next1 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons8 && cons8.Head is "nowarn_ignored")
+            {
+                object temp9 = Pass_sets.Run_add_element_2("ignored", arg1);
+                next0 = cons8.Tail;
+                next1 = temp9;
+                continue;
+            }
+            if (arg0 is Link cons10 && cons10.Head is "nowarn_nomatch")
+            {
+                object temp11 = Pass_sets.Run_add_element_2("nomatch", arg1);
+                next0 = cons10.Tail;
+                next1 = temp11;
+                continue;
+            }
+            if (arg0 is Link cons12)
+            {
+                next0 = cons12.Tail;
+                next1 = arg1;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("compile", "ignore_tags", new object[] { arg0, arg1 });
         }
     }
 
@@ -1449,8 +1533,9 @@ internal static partial class Pass_compile
         {
             return Binary("\u002B\u002B", arg1, arg2);
         }
-            object temp2 = Binary("\u002B\u002B", arg1, arg2);
-            return Pass_filename.Run_join_2(arg0, temp2);
+        object temp2 = Binary("\u002B\u002B", arg1, arg2);
+
+        return Pass_filename.Run_join_2(arg0, temp2);
     }
 
     // compile:outfile/3
@@ -1474,6 +1559,7 @@ internal static partial class Pass_compile
             object temp5 = result3;
             _ = temp5;
             object temp6 = Binary("\u002B\u002B", Text("."), arg1);
+
             return Binary("\u002B\u002B", temp5, temp6);
         }
         throw NoClause("compile", "outfile", new object[] { arg0, arg1, arg2 });
@@ -1482,17 +1568,19 @@ internal static partial class Pass_compile
     // compile:objfile/2
     internal static object Run_objfile_2(object arg0, object arg1)
     {
-            object temp2 = Record(arg1, "compile", 14)[8];
-            return Pass_compile.Run_outfile_3(arg0, Text("beam"), temp2);
+        object temp2 = Record(arg1, "compile", 14)[8];
+
+        return Pass_compile.Run_outfile_3(arg0, Text("beam"), temp2);
     }
 
     // compile:tmpfile/1
     internal static object Run_tmpfile_1(object arg0)
     {
-            object temp2 = Builtin("lists", "reverse", new object[] { arg0 });
-            object temp3 = Builtin("erlang", "tl", new object[] { temp2 });
-            object temp4 = new Link(35L, temp3);
-            return Builtin("lists", "reverse", new object[] { temp4 });
+        object temp2 = Builtin("lists", "reverse", new object[] { arg0 });
+        object temp3 = Builtin("erlang", "tl", new object[] { temp2 });
+        object temp4 = new Link(35L, temp3);
+
+        return Builtin("lists", "reverse", new object[] { temp4 });
     }
 
     // compile:pre_defs/1
@@ -1506,225 +1594,270 @@ internal static partial class Pass_compile
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "d")
-        {
-            object temp4 = new object[] { tuple3[1], tuple3[2] };
-            return TransferCons(temp4, () => Pass_compile.Step_Run_pre_defs_1(cons2.Tail));
-        }
-        if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "d")
-        {
-            object temp7 = tuple6[1];
-            return TransferCons(temp7, () => Pass_compile.Step_Run_pre_defs_1(cons5.Tail));
-        }
-        if (arg0 is Link cons8)
-        {
-            next0 = cons8.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("compile", "pre_defs", new object[] { arg0 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "d")
+            {
+                object temp4 = new object[] { tuple3[1], tuple3[2] };
+
+                return TransferCons(temp4, () => Pass_compile.Step_Run_pre_defs_1(cons2.Tail));
+            }
+            if (arg0 is Link cons5 && cons5.Head is object[] { Length: 2 } tuple6 && tuple6[0] is "d")
+            {
+                object temp7 = tuple6[1];
+
+                return TransferCons(temp7, () => Pass_compile.Step_Run_pre_defs_1(cons5.Tail));
+            }
+            if (arg0 is Link cons8)
+            {
+                next0 = cons8.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("compile", "pre_defs", new object[] { arg0 });
         }
     }
 
     // compile:inc_paths/1
     internal static object Run_inc_paths_1(object arg0)
     {
-            var items2 = new List<object>();
-            object temp3 = arg0;
-            foreach (object item4 in Each(temp3))
+        var items2 = new List<object>();
+        object temp3 = arg0;
+        foreach (object item4 in Each(temp3))
+        {
+            if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is "i"))
             {
-                if (!(item4 is object[] { Length: 2 } tuple5 && tuple5[0] is "i"))
-                {
-                    continue;
-                }
-                if (Truth(Builtin("erlang", "is_list", new object[] { tuple5[1] })))
-                {
-                    items2.Add(tuple5[1]);
-                }
+                continue;
             }
-            return From(items2);
+            if (Truth(Builtin("erlang", "is_list", new object[] { tuple5[1] })))
+            {
+                items2.Add(tuple5[1]);
+            }
+        }
+
+        return From(items2);
     }
 
     // compile:src_listing/3
     internal static object Run_src_listing_3(object arg0, object arg1, object arg2)
     {
-            object temp8 = new Closure(2, args2 =>
+        object temp8 = new Closure(
+            2,
+            args2 =>
+        {
+            object result4;
+            object merged_Lf_6;
+            object merged_Fs_7;
+            if (args2[1] is object[] { Length: 3 } tuple5)
             {
-                object result4;
-                object merged_Lf_6;
-                object merged_Fs_7;
-                if (args2[1] is object[] { Length: 3 } tuple5)
-                {
-                    result4 = Pass_compile.Run_do_src_listing_2(args2[0], tuple5[2]);
-                    merged_Lf_6 = args2[0];
-                    merged_Fs_7 = tuple5[2];
-                }
-                else
-                {
-                    result4 = Pass_compile.Run_do_src_listing_2(args2[0], args2[1]);
-                    merged_Lf_6 = args2[0];
-                    merged_Fs_7 = args2[1];
-                }
-                return result4;
-            });
-            return Pass_compile.Run_listing_4(temp8, arg0, arg1, arg2);
+                result4 = Pass_compile.Run_do_src_listing_2(args2[0], tuple5[2]);
+                merged_Lf_6 = args2[0];
+                merged_Fs_7 = tuple5[2];
+            }
+            else
+            {
+                result4 = Pass_compile.Run_do_src_listing_2(args2[0], args2[1]);
+                merged_Lf_6 = args2[0];
+                merged_Fs_7 = args2[1];
+            }
+
+            return result4;
+        }
+        );
+
+        return Pass_compile.Run_listing_4(
+            temp8,
+            arg0,
+            arg1,
+            arg2
+        );
     }
 
     // compile:do_src_listing/2
     internal static object Run_do_src_listing_2(object arg0, object arg1)
     {
-            object temp2 = Builtin("io", "getopts", new object[] { arg0 });
-            object temp3 = Builtin("lists", "keyfind", new object[] { "encoding", 1L, temp2 });
-            object temp4 = new Link(temp3, Empty);
-            _ = temp4;
-            object temp11 = new Closure(1, args5 =>
-            {
-                object result7;
-                object merged_F_10;
-                    object temp8 = Pass_erl_pp.Run_form_2(args5[0], temp4);
-                    object temp9 = ListOn(Empty, new object[] { temp8, Text("\n") });
-                    result7 = Builtin("io", "put_chars", new object[] { arg0, temp9 });
-                merged_F_10 = args5[0];
-                return result7;
-            });
-            return Builtin("lists", "foreach", new object[] { temp11, arg1 });
+        object temp2 = Builtin("io", "getopts", new object[] { arg0 });
+        object temp3 = Builtin("lists", "keyfind", new object[] { "encoding", 1L, temp2 });
+        object temp4 = new Link(temp3, Empty);
+        _ = temp4;
+        object temp11 = new Closure(
+            1,
+            args5 =>
+        {
+            object result7;
+            object merged_F_10;
+            object temp8 = Pass_erl_pp.Run_form_2(args5[0], temp4);
+            object temp9 = ListOn(Empty, new object[] { temp8, Text("\n") });
+            result7 = Builtin("io", "put_chars", new object[] { arg0, temp9 });
+            merged_F_10 = args5[0];
+
+            return result7;
+        }
+        );
+
+        return Builtin("lists", "foreach", new object[] { temp11, arg1 });
     }
 
     // compile:listing/3
     internal static object Run_listing_3(object arg0, object arg1, object arg2)
     {
-            object temp32 = Evaluate(() =>
+        object temp32 = Evaluate(() =>
+        {
+            object temp2 = Pass_cerl.Run_is_c_module_1(arg1);
+            if (!(temp2 is "true"))
             {
-                object temp2 = Pass_cerl.Run_is_c_module_1(arg1);
-                if (!(temp2 is "true"))
-                {
-                    object result3;
-                        result3 = arg1;
-                    return result3;
-                }
-                _ = temp2;
-                object temp4 = Record(arg2, "compile", 14)[8];
-                object temp5 = Builtin("lists", "member", new object[] { "beam_debug_info", temp4 });
-                if (!(temp5 is "true"))
-                {
-                    object result6;
-                        result6 = arg1;
-                    return result6;
-                }
-                _ = temp5;
-                object temp7 = Pass_cerl.Run_module_attrs_1(arg1);
-                _ = temp7;
-                var items8 = new List<object>();
-                object temp9 = temp7;
-                foreach (object item10 in Each(temp9))
-                {
-                    if (!(item10 is object[] { Length: 2 } tuple11))
-                    {
-                        throw Failure("badmatch", item10);
-                    }
-                    object temp12 = Pass_cerl.Run_concrete_1(tuple11[0]);
-                    object temp13 = Pass_cerl.Run_concrete_1(tuple11[1]);
-                    items8.Add(new object[] { temp12, temp13 });
-                }
-                object temp14 = From(items8);
-                _ = temp14;
-                var items15 = new List<object>();
-                object temp16 = temp14;
-                foreach (object item17 in Each(temp16))
-                {
-                    if (!(item17 is object[] { Length: 2 } tuple18 && tuple18[0] is "compile"))
-                    {
-                        continue;
-                    }
-                    object temp19 = new Link(tuple18[1], Empty);
-                    object temp20 = Builtin("lists", "flatten", new object[] { temp19 });
-                    foreach (object item21 in Each(temp20))
-                    {
-                        items15.Add(item21);
-                    }
-                }
-                object temp22 = From(items15);
-                _ = temp22;
-                object temp23 = Builtin("lists", "member", new object[] { "beam_debug_info", temp22 });
-                if (!(temp23 is "false"))
-                {
-                    object result24;
-                        result24 = arg1;
-                    return result24;
-                }
-                _ = temp23;
-                object temp25 = Pass_cerl.Run_abstract_1("compile");
-                object temp26 = Pass_cerl.Run_abstract_1("beam_debug_info");
-                object temp27 = new object[] { temp25, temp26 };
-                _ = temp27;
-                object temp28 = new Link(temp27, temp7);
-                _ = temp28;
-                object temp29 = Pass_cerl.Run_module_name_1(arg1);
-                object temp30 = Pass_cerl.Run_module_exports_1(arg1);
-                object temp31 = Pass_cerl.Run_module_defs_1(arg1);
-                return Pass_cerl.Run_update_c_module_5(arg1, temp29, temp30, temp28, temp31);
-            });
-            _ = temp32;
-            object temp33 = arg2;
-            var record34 = (object[])Record(temp33, "compile", 14).Clone();
-            record34[10] = "none";
-            object temp35 = record34;
-            _ = temp35;
-            object temp41 = new Closure(2, args36 =>
+                object result3;
+                result3 = arg1;
+
+                return result3;
+            }
+            _ = temp2;
+            object temp4 = Record(arg2, "compile", 14)[8];
+            object temp5 = Builtin("lists", "member", new object[] { "beam_debug_info", temp4 });
+            if (!(temp5 is "true"))
             {
-                object result38;
-                object merged_Lf_39;
-                object merged_Fs_40;
-                    result38 = Builtin("beam_listing", "module", new object[] { args36[0], args36[1] });
-                merged_Lf_39 = args36[0];
-                merged_Fs_40 = args36[1];
-                return result38;
-            });
-            return Pass_compile.Run_listing_4(temp41, arg0, temp32, temp35);
+                object result6;
+                result6 = arg1;
+
+                return result6;
+            }
+            _ = temp5;
+            object temp7 = Pass_cerl.Run_module_attrs_1(arg1);
+            _ = temp7;
+            var items8 = new List<object>();
+            object temp9 = temp7;
+            foreach (object item10 in Each(temp9))
+            {
+                if (!(item10 is object[] { Length: 2 } tuple11))
+                {
+                    throw Failure("badmatch", item10);
+                }
+                object temp12 = Pass_cerl.Run_concrete_1(tuple11[0]);
+                object temp13 = Pass_cerl.Run_concrete_1(tuple11[1]);
+                items8.Add(new object[] { temp12, temp13 });
+            }
+            object temp14 = From(items8);
+            _ = temp14;
+            var items15 = new List<object>();
+            object temp16 = temp14;
+            foreach (object item17 in Each(temp16))
+            {
+                if (!(item17 is object[] { Length: 2 } tuple18 && tuple18[0] is "compile"))
+                {
+                    continue;
+                }
+                object temp19 = new Link(tuple18[1], Empty);
+                object temp20 = Builtin("lists", "flatten", new object[] { temp19 });
+                foreach (object item21 in Each(temp20))
+                {
+                    items15.Add(item21);
+                }
+            }
+            object temp22 = From(items15);
+            _ = temp22;
+            object temp23 = Builtin("lists", "member", new object[] { "beam_debug_info", temp22 });
+            if (!(temp23 is "false"))
+            {
+                object result24;
+                result24 = arg1;
+
+                return result24;
+            }
+            _ = temp23;
+            object temp25 = Pass_cerl.Run_abstract_1("compile");
+            object temp26 = Pass_cerl.Run_abstract_1("beam_debug_info");
+            object temp27 = new object[] { temp25, temp26 };
+            _ = temp27;
+            object temp28 = new Link(temp27, temp7);
+            _ = temp28;
+            object temp29 = Pass_cerl.Run_module_name_1(arg1);
+            object temp30 = Pass_cerl.Run_module_exports_1(arg1);
+            object temp31 = Pass_cerl.Run_module_defs_1(arg1);
+
+            return Pass_cerl.Run_update_c_module_5(
+                arg1,
+                temp29,
+                temp30,
+                temp28,
+                temp31
+            );
+        });
+        _ = temp32;
+        object temp33 = arg2;
+        var record34 = (object[])Record(temp33, "compile", 14).Clone();
+        record34[10] = "none";
+        object temp35 = record34;
+        _ = temp35;
+        object temp41 = new Closure(
+            2,
+            args36 =>
+        {
+            object result38;
+            object merged_Lf_39;
+            object merged_Fs_40;
+            result38 = Builtin("beam_listing", "module", new object[] { args36[0], args36[1] });
+            merged_Lf_39 = args36[0];
+            merged_Fs_40 = args36[1];
+
+            return result38;
+        }
+        );
+
+        return Pass_compile.Run_listing_4(
+            temp41,
+            arg0,
+            temp32,
+            temp35
+        );
     }
 
     // compile:listing/4
-    internal static object Run_listing_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_listing_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = Record(arg3, "compile", 14)[3];
-            object temp3 = Record(arg3, "compile", 14)[8];
-            object temp4 = Pass_compile.Run_outfile_3(temp2, arg1, temp3);
-            _ = temp4;
-            object temp5 = ListOn(Empty, new object[] { "write", "delayed_write" });
-            object temp6 = Builtin("file", "open", new object[] { temp4, temp5 });
-            if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
+        object temp2 = Record(arg3, "compile", 14)[3];
+        object temp3 = Record(arg3, "compile", 14)[8];
+        object temp4 = Pass_compile.Run_outfile_3(temp2, arg1, temp3);
+        _ = temp4;
+        object temp5 = ListOn(Empty, new object[] { "write", "delayed_write" });
+        object temp6 = Builtin("file", "open", new object[] { temp4, temp5 });
+        if (temp6 is object[] { Length: 2 } tuple8 && tuple8[0] is "ok")
+        {
+            _ = Pass_compile.Run_output_encoding_2(tuple8[1], arg3);
+            object temp9 = arg0;
+            _ = Apply(temp9, new object[] { tuple8[1], arg2 });
+            object temp10 = Builtin("file", "close", new object[] { tuple8[1] });
+            if (!(temp10 is "ok"))
             {
-                _ = Pass_compile.Run_output_encoding_2(tuple8[1], arg3);
-                object temp9 = arg0;
-                _ = Apply(temp9, new object[] { tuple8[1], arg2 });
-                object temp10 = Builtin("file", "close", new object[] { tuple8[1] });
-                if (!(temp10 is "ok"))
-                {
-                    throw Failure("badmatch", temp10);
-                }
-                _ = temp10;
-                return new object[] { "ok", arg2, arg3 };
+                throw Failure("badmatch", temp10);
             }
-            if (temp6 is object[] { Length: 2 } tuple11 && tuple11[0] is "error")
-            {
-                object temp12 = new object[] { "write_error", tuple11[1] };
-                object temp13 = new object[] { "none", "compile", temp12 };
-                object temp14 = new Link(temp13, Empty);
-                object temp15 = new object[] { temp4, temp14 };
-                object temp16 = new Link(temp15, Empty);
-                _ = temp16;
-                object temp17 = arg3;
-                object temp18 = Record(arg3, "compile", 14)[11];
-                object temp19 = Binary("\u002B\u002B", temp18, temp16);
-                var record20 = (object[])Record(temp17, "compile", 14).Clone();
-                record20[11] = temp19;
-                object temp21 = record20;
-                return new object[] { "error", temp21 };
-            }
-            throw Failure("case_clause", temp6);
+            _ = temp10;
+
+            return new object[] { "ok", arg2, arg3 };
+        }
+        if (temp6 is object[] { Length: 2 } tuple11 && tuple11[0] is "error")
+        {
+            object temp12 = new object[] { "write_error", tuple11[1] };
+            object temp13 = new object[] { "none", "compile", temp12 };
+            object temp14 = new Link(temp13, Empty);
+            object temp15 = new object[] { temp4, temp14 };
+            object temp16 = new Link(temp15, Empty);
+            _ = temp16;
+            object temp17 = arg3;
+            object temp18 = Record(arg3, "compile", 14)[11];
+            object temp19 = Binary("\u002B\u002B", temp18, temp16);
+            var record20 = (object[])Record(temp17, "compile", 14).Clone();
+            record20[11] = temp19;
+            object temp21 = record20;
+
+            return new object[] { "error", temp21 };
+        }
+        throw Failure("case_clause", temp6);
     }
 
     // compile:to_dis/2
@@ -1779,6 +1912,7 @@ internal static partial class Pass_compile
                 items18.Add(Builtin("code", "stick_mod", new object[] { tuple2[6] }));
             }
             _ = From(items18);
+
             return new object[] { "ok", arg0, arg1 };
         }
         throw NoClause("compile", "to_dis", new object[] { arg0, arg1 });
@@ -1797,6 +1931,7 @@ internal static partial class Pass_compile
             {
                 throw Failure("badmatch", temp6);
             }
+
             return temp6;
         }
         if (arg1 is object[] { Length: 14 } tuple7 && tuple7[0] is "compile")
@@ -1817,6 +1952,7 @@ internal static partial class Pass_compile
             {
                 throw Failure("badmatch", temp14);
             }
+
             return temp14;
         }
         throw NoClause("compile", "output_encoding", new object[] { arg0, arg1 });
@@ -1825,36 +1961,37 @@ internal static partial class Pass_compile
     // compile:diffable/2
     internal static object Run_diffable_2(object arg0, object arg1)
     {
-            object temp2 = arg0;
-            if (!(temp2 is object[] { Length: 6 } tuple3))
+        object temp2 = arg0;
+        if (!(temp2 is object[] { Length: 6 } tuple3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        var items4 = new List<object>();
+        object temp5 = tuple3[4];
+        foreach (object item6 in Each(temp5))
+        {
+            if (!(item6 is object[] { Length: 5 } tuple7 && tuple7[0] is "function"))
             {
-                throw Failure("badmatch", temp2);
+                throw Failure("badmatch", item6);
             }
-            _ = temp2;
-            var items4 = new List<object>();
-            object temp5 = tuple3[4];
-            foreach (object item6 in Each(temp5))
-            {
-                if (!(item6 is object[] { Length: 5 } tuple7 && tuple7[0] is "function"))
-                {
-                    throw Failure("badmatch", item6);
-                }
-                object temp8 = new object[] { tuple7[1], tuple7[2] };
-                items4.Add(new object[] { tuple7[3], temp8 });
-            }
-            object temp9 = MapFromPairs(items4);
-            _ = temp9;
-            var items10 = new List<object>();
-            object temp11 = tuple3[4];
-            foreach (object item12 in Each(temp11))
-            {
-                items10.Add(Pass_compile.Run_diffable_fix_function_2(item12, temp9));
-            }
-            object temp13 = From(items10);
-            _ = temp13;
-            object temp14 = new object[] { tuple3[0], tuple3[1], tuple3[2], tuple3[3], temp13, tuple3[5] };
-            _ = temp14;
-            return new object[] { "ok", temp14, arg1 };
+            object temp8 = new object[] { tuple7[1], tuple7[2] };
+            items4.Add(new object[] { tuple7[3], temp8 });
+        }
+        object temp9 = MapFromPairs(items4);
+        _ = temp9;
+        var items10 = new List<object>();
+        object temp11 = tuple3[4];
+        foreach (object item12 in Each(temp11))
+        {
+            items10.Add(Pass_compile.Run_diffable_fix_function_2(item12, temp9));
+        }
+        object temp13 = From(items10);
+        _ = temp13;
+        object temp14 = new object[] { tuple3[0], tuple3[1], tuple3[2], tuple3[3], temp13, tuple3[5] };
+        _ = temp14;
+
+        return new object[] { "ok", temp14, arg1 };
     }
 
     // compile:diffable_fix_function/2
@@ -1864,33 +2001,53 @@ internal static partial class Pass_compile
         {
             object temp3 = Builtin("maps", "get", new object[] { tuple2[3], arg1 });
             _ = temp3;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Pass_compile.Run_diffable_label_map_4(tuple2[4], 1L, arg1, temp4);
+            object temp4 = ListOn(Empty, new object[] { });
+            object temp5 = Pass_compile.Run_diffable_label_map_4(
+                tuple2[4],
+                1L,
+                arg1,
+                temp4
+            );
             if (!(temp5 is object[] { Length: 2 } tuple6))
             {
                 throw Failure("badmatch", temp5);
             }
             _ = temp5;
-            object temp12 = new Closure(1, args7 =>
+            object temp12 = new Closure(
+                1,
+                args7 =>
             {
                 object result9;
                 object merged_Old_11;
-                    object temp10 = new object[] { "no_fb", args7[0] };
-                    result9 = Builtin("erlang", "error", new object[] { temp10 });
+                object temp10 = new object[] { "no_fb", args7[0] };
+                result9 = Builtin("erlang", "error", new object[] { temp10 });
                 merged_Old_11 = args7[0];
+
                 return result9;
-            });
+            }
+            );
             _ = temp12;
-            object temp13 = ListOn(Empty, new object[] {  });
-            object temp14 = Pass_beam_utils.Run_replace_labels_4(tuple6[0], temp13, tuple6[1], temp12);
+            object temp13 = ListOn(Empty, new object[] { });
+            object temp14 = Pass_beam_utils.Run_replace_labels_4(
+                tuple6[0],
+                temp13,
+                tuple6[1],
+                temp12
+            );
             _ = temp14;
+
             return new object[] { "function", tuple2[1], tuple2[2], temp3, temp14 };
         }
         throw NoClause("compile", "diffable_fix_function", new object[] { arg0, arg1 });
     }
 
     // compile:diffable_label_map/4
-    internal static object Run_diffable_label_map_4(object next0, object next1, object next2, object next3)
+    internal static object Run_diffable_label_map_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -1898,86 +2055,88 @@ internal static partial class Pass_compile
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label")
-        {
-            object temp4 = arg2;
-            if (temp4 is Table map6 && map6.Find(tuple3[1], out var entry7))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "label")
             {
-                object temp8 = new object[] { "label", entry7 };
-                object temp9 = new Link(temp8, arg3);
-                next0 = cons2.Tail;
+                object temp4 = arg2;
+                if (temp4 is Table map6 && map6.Find(tuple3[1], out var entry7))
+                {
+                    object temp8 = new object[] { "label", entry7 };
+                    object temp9 = new Link(temp8, arg3);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp9;
+                    continue;
+                }
+                if (temp4 is Table map10)
+                {
+                    object temp11 = Binary("\u002B", arg1, 1L);
+                    object temp12 = arg2;
+                    object temp13 = ExpectMap(temp12).Set(tuple3[1], arg1, false);
+                    object temp14 = new object[] { "label", arg1 };
+                    object temp15 = new Link(temp14, arg3);
+                    next0 = cons2.Tail;
+                    next1 = temp11;
+                    next2 = temp13;
+                    next3 = temp15;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
+            }
+            if (arg0 is Link cons16)
+            {
+                object temp17 = new Link(cons16.Head, arg3);
+                next0 = cons16.Tail;
                 next1 = arg1;
                 next2 = arg2;
-                next3 = temp9;
+                next3 = temp17;
                 continue;
             }
-            if (temp4 is Table map10)
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp11 = Binary("\u002B", arg1, 1L);
-                object temp12 = arg2;
-                object temp13 = ExpectMap(temp12).Set(tuple3[1], arg1, false);
-                object temp14 = new object[] { "label", arg1 };
-                object temp15 = new Link(temp14, arg3);
-                next0 = cons2.Tail;
-                next1 = temp11;
-                next2 = temp13;
-                next3 = temp15;
-                continue;
+                return new object[] { arg3, arg2 };
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (arg0 is Link cons16)
-        {
-            object temp17 = new Link(cons16.Head, arg3);
-            next0 = cons16.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = temp17;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg3, arg2 };
-        }
-        throw NoClause("compile", "diffable_label_map", new object[] { arg0, arg1, arg2, arg3 });
+            throw NoClause("compile", "diffable_label_map", new object[] { arg0, arg1, arg2, arg3 });
         }
     }
 
     // compile:rel2fam/1
     internal static object Run_rel2fam_1(object arg0)
     {
-            object temp2 = Pass_sofs.Run_relation_1(arg0);
-            _ = temp2;
-            object temp3 = Pass_sofs.Run_rel2fam_1(temp2);
-            _ = temp3;
-            return Pass_sofs.Run_to_external_1(temp3);
+        object temp2 = Pass_sofs.Run_relation_1(arg0);
+        _ = temp2;
+        object temp3 = Pass_sofs.Run_rel2fam_1(temp2);
+        _ = temp3;
+
+        return Pass_sofs.Run_to_external_1(temp3);
     }
 
     // compile:shorten_filename/1
     internal static object Run_shorten_filename_1(object arg0)
     {
-            object temp2 = Builtin("file", "get_cwd", new object[] {  });
-            if (!(temp2 is object[] { Length: 2 } tuple3 && tuple3[0] is "ok"))
+        object temp2 = Builtin("file", "get_cwd", new object[] { });
+        if (!(temp2 is object[] { Length: 2 } tuple3 && tuple3[0] is "ok"))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Builtin("lists", "prefix", new object[] { tuple3[1], arg0 });
+        if (temp4 is "false")
+        {
+            return arg0;
+        }
+        if (temp4 is "true")
+        {
+            object temp6 = Builtin("erlang", "length", new object[] { tuple3[1] });
+            object temp7 = Builtin("lists", "nthtail", new object[] { temp6, arg0 });
+            if (temp7 is Link cons9 && Same(cons9.Head, 47L))
             {
-                throw Failure("badmatch", temp2);
+                return cons9.Tail;
             }
-            _ = temp2;
-            object temp4 = Builtin("lists", "prefix", new object[] { tuple3[1], arg0 });
-            if (temp4 is "false")
-            {
-                return arg0;
-            }
-            if (temp4 is "true")
-            {
-                object temp6 = Builtin("erlang", "length", new object[] { tuple3[1] });
-                object temp7 = Builtin("lists", "nthtail", new object[] { temp6, arg0 });
-                if (temp7 is Link cons9 && Same(cons9.Head, 47L))
-                {
-                    return cons9.Tail;
-                }
-                    return temp7;
-            }
-            throw Failure("case_clause", temp4);
+
+            return temp7;
+        }
+        throw Failure("case_clause", temp4);
     }
 
 }

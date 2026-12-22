@@ -45,7 +45,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 temporary.FullName,
-                "erts-17.1",
+                "erts-17.1.4",
                 [
                     "file_int.hrl",
                     "/daily_build/otp_src/lib/kernel/src/file_int.hrl"
@@ -54,7 +54,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 temporary.FullName,
-                "runtime_tools-2.5",
+                "runtime_tools-2.5.1",
                 [
                     "observer_backend.hrl",
                     "/daily_build/otp_src/lib/runtime_tools/src/../include/observer_backend.hrl"
@@ -63,7 +63,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 temporary.FullName,
-                "ssh-6.0.6",
+                "ssh-6.1.1",
                 [
                     "kernel/include/inet.hrl",
                     Bootstrap + "kernel/include/inet.hrl"
@@ -72,7 +72,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 temporary.FullName,
-                "compiler-10.0.6",
+                "compiler-10.0.10",
                 [
                     "erl_compile.hrl",
                     "/daily_build/otp_src/lib/compiler/src/../../stdlib/include/erl_compile.hrl"
@@ -81,7 +81,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 Path.Combine(temporary.FullName, "compiler-include-lib"),
-                "compiler-10.0.6",
+                "compiler-10.0.10",
                 [
                     "kernel/include/eep48.hrl",
                     Bootstrap + "kernel/include/eep48.hrl"
@@ -124,14 +124,14 @@ internal static class BeamBootstrapLibraryIncludeChecks
             );
             Verify(
                 Path.Combine(temporary.FullName, "diameter-transport"),
-                "diameter-2.7.2",
+                "diameter-2.7.3",
                 ["kernel/include/inet_sctp.hrl", Bootstrap + "kernel/include/inet_sctp.hrl"],
                 library: true,
                 sourceDirectory: "transport"
             );
             Verify(
                 Path.Combine(temporary.FullName, "ssl-distribution"),
-                "ssl-11.7.7",
+                "ssl-11.8.1",
                 ["kernel/include/dist.hrl", Bootstrap + "kernel/include/dist.hrl"],
                 library: true
             );
@@ -176,37 +176,37 @@ internal static class BeamBootstrapLibraryIncludeChecks
         );
         Write(Path.Combine(
             releaseLib,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "include",
             "file.hrl"
         ), "-define(KERNEL, bootstrap).");
         Write(Path.Combine(
             releaseLib,
-            "stdlib-8.1",
+            "stdlib-8.1.3",
             "include",
             "erl_compile.hrl"
         ), "-define(EXTRA, stdlib).");
         Write(Path.Combine(
             releaseLib,
-            "public_key-1.21.7",
+            "public_key-1.21.10",
             "include",
             "public_key.hrl"
         ), "-define(EXTRA, public_key).");
         Write(Path.Combine(
             releaseLib,
-            "stdlib-8.1",
+            "stdlib-8.1.3",
             "include",
             "assert.hrl"
         ), "-define(EXTRA, assertion).");
         Write(Path.Combine(
             releaseLib,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "src",
             "file_int.hrl"
         ), "-define(EXTRA, kernel_source).");
         Write(Path.Combine(
             releaseLib,
-            "runtime_tools-2.5",
+            "runtime_tools-2.5.1",
             "include",
             "observer_backend.hrl"
         ), "-define(EXTRA, observer_backend).");
@@ -218,13 +218,13 @@ internal static class BeamBootstrapLibraryIncludeChecks
         ), "-error(et_should_not_shadow_the_local_include).");
         Write(Path.Combine(
             releaseLib,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "include",
             "inet.hrl"
         ), "-define(EXTRA, inet).");
         Write(Path.Combine(
             releaseLib,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "include",
             "eep48.hrl"
         ), "-define(EXTRA, eep48).");
@@ -232,17 +232,17 @@ internal static class BeamBootstrapLibraryIncludeChecks
         {
             Write(Path.Combine(
                 releaseLib,
-                "kernel-11.0.4",
+                "kernel-11.0.6",
                 "include",
                 "inet_sctp.hrl"
             ), "-define(EXTRA, sctp).");
         }
 
-        if (application == "ssl-11.7.7")
+        if (application == "ssl-11.8.1")
         {
             Write(Path.Combine(
                 releaseLib,
-                "kernel-11.0.4",
+                "kernel-11.0.6",
                 "include",
                 "dist.hrl"
             ), "-define(EXTRA, distribution).");
@@ -340,7 +340,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
 
     private static void VerifyGeneratedHeaderOrder(string root)
     {
-        const string application = "eldap-1.3.1";
+        const string application = "eldap-1.4";
         const string sourceName = "eldap.erl";
         const string include = "/daily_build/otp_src/lib/eldap/src/../include/";
         const string ebin = "/daily_build/otp_src/lib/eldap/src/../ebin/";
@@ -377,7 +377,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
 
     private static void VerifyPrivateHeader(string root)
     {
-        const string application = "os_mon-2.12";
+        const string application = "os_mon-2.12.2";
         const string sourceName = "memsup.erl";
         string library = Path.Combine(root, "lib");
         string app = Path.Combine(library, application);
@@ -403,7 +403,7 @@ internal static class BeamBootstrapLibraryIncludeChecks
         ), "-define(PRIVATE, build_include).");
         Write(Path.Combine(
             library,
-            "kernel-11.0.4",
+            "kernel-11.0.6",
             "include",
             "file.hrl"
         ), "-define(KERNEL, bootstrap).");

@@ -29,7 +29,7 @@ internal static class BeamClearedTokenFrameSlotChecks
         await BeamPassProbe.Verify(
             "beam_cleared_token_frame_slot",
             source,
-            "744269fc60e545016cf917f68fe2e3dc48e91471b2463ffc213e8cf7486c43b5"
+            "8c089459f84ef7495545c5dd432c4744697350cd85d3e9922f9d909658be980e"
         );
     }
 }

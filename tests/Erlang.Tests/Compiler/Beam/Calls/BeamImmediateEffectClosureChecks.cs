@@ -89,7 +89,7 @@ internal static class BeamImmediateEffectClosureChecks
         await BeamPassProbe.Verify(
             "beam_immediate_effect_closure",
             source,
-            "174defb91b856a86aa841b72ae6a0667f5f3e6bc30ede61ea23ecb2a3eafb6aa"
+            "3b884c69961c0d52fec0568f7428e33f882119c87b611289fc1b03f9aad38b1c"
         );
     }
 }

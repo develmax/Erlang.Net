@@ -26,7 +26,7 @@ internal static class BeamTerminalCheckedTupleFieldChecks
         await BeamPassProbe.Verify(
             "beam_terminal_checked_tuple_field",
             source,
-            "2dcf2fa08f89905b6d754ae7d44af73892fced28e148a5d7d8a9e4c687e91360"
+            "9dc44ba252b85471000c2d103a18ae6a4ad1304c70a8c26b47200a83777a3d67"
         );
     }
 }

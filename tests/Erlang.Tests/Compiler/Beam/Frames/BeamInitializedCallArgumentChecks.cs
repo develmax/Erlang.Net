@@ -24,7 +24,7 @@ internal static class BeamInitializedCallArgumentChecks
         await BeamPassProbe.Verify(
             "beam_initialized_call_argument",
             source,
-            "bfa0806f2fb7da2d333c1b0e94e1e720c4c074808a122fffc0e46d106c90ef1d"
+            "c810b9b207227397f62e801c033b4bb4467cbb37e9af5157814cba467a6687f1"
         );
     }
 }

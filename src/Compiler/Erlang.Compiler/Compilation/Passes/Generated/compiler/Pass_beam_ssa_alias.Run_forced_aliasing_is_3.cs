@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_ssa_alias
 {
     // beam_ssa_alias:forced_aliasing_is/3
@@ -35,104 +36,128 @@ internal static partial class Pass_beam_ssa_alias
             object arg0 = next0;
             object arg1 = next1;
             object arg2 = next2;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "get_tuple_element" && tuple3[4] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
-        {
-            object temp6 = Pass_beam_ssa_alias.Run_forced_aliasing_get_aliases_3(cons4.Head, cons5.Head, arg1);
-            _ = temp6;
-            object temp7 = Pass_beam_ssa_alias.Run_forced_aliasing_extend_to_3(tuple3[2], temp6, arg2);
-            _ = temp7;
-            object temp8 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(cons4.Head, cons5.Head, tuple3[2], arg1);
-            next0 = cons2.Tail;
-            next1 = temp8;
-            next2 = temp7;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 5 } tuple10 && tuple10[0] is "b_set" && tuple10[3] is "phi")
-        {
-            object temp26 = new Closure(2, args11 =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 5 } tuple3 && tuple3[0] is "b_set" && tuple3[3] is "get_tuple_element" && tuple3[4] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty))
             {
-                object result13;
-                object merged_Src_23;
-                object merged_Acc0_24;
-                object merged_ExtractedIdxs_25;
-                if (args11[0] is object[] { Length: 2 } tuple14)
+                object temp6 = Pass_beam_ssa_alias.Run_forced_aliasing_get_aliases_3(cons4.Head, cons5.Head, arg1);
+                _ = temp6;
+                object temp7 = Pass_beam_ssa_alias.Run_forced_aliasing_extend_to_3(tuple3[2], temp6, arg2);
+                _ = temp7;
+                object temp8 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(
+                    cons4.Head,
+                    cons5.Head,
+                    tuple3[2],
+                    arg1
+                );
+                next0 = cons2.Tail;
+                next1 = temp8;
+                next2 = temp7;
+                continue;
+            }
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 5 } tuple10 && tuple10[0] is "b_set" && tuple10[3] is "phi")
+            {
+                object temp26 = new Closure(
+                    2,
+                    args11 =>
                 {
-                    object temp15 = ListOn(Empty, new object[] {  });
-                    object temp16 = Builtin("maps", "get", new object[] { tuple14[0], args11[1], temp15 });
-                    _ = temp16;
-                    object temp22 = new Closure(2, args17 =>
+                    object result13;
+                    object merged_Src_23;
+                    object merged_Acc0_24;
+                    object merged_ExtractedIdxs_25;
+                    if (args11[0] is object[] { Length: 2 } tuple14)
                     {
-                        object result19;
-                        object merged_Idx_20;
-                        object merged_Acc1_21;
-                            result19 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(tuple14[0], args17[0], tuple10[2], args17[1]);
-                        merged_Idx_20 = args17[0];
-                        merged_Acc1_21 = args17[1];
-                        return result19;
-                    });
-                    result13 = Builtin("lists", "foldl", new object[] { temp22, args11[1], temp16 });
-                    merged_Src_23 = tuple14[0];
-                    merged_Acc0_24 = args11[1];
-                    merged_ExtractedIdxs_25 = temp16;
+                        object temp15 = ListOn(Empty, new object[] { });
+                        object temp16 = Builtin("maps", "get", new object[] { tuple14[0], args11[1], temp15 });
+                        _ = temp16;
+                        object temp22 = new Closure(
+                            2,
+                            args17 =>
+                        {
+                            object result19;
+                            object merged_Idx_20;
+                            object merged_Acc1_21;
+                            result19 = Pass_beam_ssa_alias.Run_forced_aliasing_add_seen_4(
+                                tuple14[0],
+                                args17[0],
+                                tuple10[2],
+                                args17[1]
+                            );
+                            merged_Idx_20 = args17[0];
+                            merged_Acc1_21 = args17[1];
+
+                            return result19;
+                        }
+                        );
+                        result13 = Builtin("lists", "foldl", new object[] { temp22, args11[1], temp16 });
+                        merged_Src_23 = tuple14[0];
+                        merged_Acc0_24 = args11[1];
+                        merged_ExtractedIdxs_25 = temp16;
+                    }
+                    else
+                    {
+                        throw Failure("function_clause");
+                    }
+
+                    return result13;
                 }
-                else
-                {
-                    throw Failure("function_clause");
-                }
-                return result13;
-            });
-            object temp27 = Builtin("lists", "foldl", new object[] { temp26, arg1, tuple10[4] });
-            _ = temp27;
-            next0 = cons9.Tail;
-            next1 = temp27;
-            next2 = arg2;
-            continue;
-        }
-        if (arg0 is Link cons28)
-        {
-            next0 = cons28.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return new object[] { arg1, arg2 };
-        }
-        throw NoClause("beam_ssa_alias", "forced_aliasing_is", new object[] { arg0, arg1, arg2 });
+                );
+                object temp27 = Builtin("lists", "foldl", new object[] { temp26, arg1, tuple10[4] });
+                _ = temp27;
+                next0 = cons9.Tail;
+                next1 = temp27;
+                next2 = arg2;
+                continue;
+            }
+            if (arg0 is Link cons28)
+            {
+                next0 = cons28.Tail;
+                next1 = arg1;
+                next2 = arg2;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return new object[] { arg1, arg2 };
+            }
+            throw NoClause("beam_ssa_alias", "forced_aliasing_is", new object[] { arg0, arg1, arg2 });
         }
     }
 
     // beam_ssa_alias:forced_aliasing_get_aliases/3
     internal static object Run_forced_aliasing_get_aliases_3(object arg0, object arg1, object arg2)
     {
-            object temp2 = new object[] { "extracts", arg0, arg1 };
-            _ = temp2;
-            object temp3 = arg2;
-            if (temp3 is Table map5 && map5.Find(temp2, out var entry6))
-            {
-                return entry6;
-            }
-            if (temp3 is Table map7)
-            {
-                return ListOn(Empty, new object[] {  });
-            }
-            throw Failure("case_clause", temp3);
+        object temp2 = new object[] { "extracts", arg0, arg1 };
+        _ = temp2;
+        object temp3 = arg2;
+        if (temp3 is Table map5 && map5.Find(temp2, out var entry6))
+        {
+            return entry6;
+        }
+        if (temp3 is Table map7)
+        {
+            return ListOn(Empty, new object[] { });
+        }
+        throw Failure("case_clause", temp3);
     }
 
     // beam_ssa_alias:forced_aliasing_add_seen/4
-    internal static object Run_forced_aliasing_add_seen_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_forced_aliasing_add_seen_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
-            object temp2 = new object[] { "extracts", arg0, arg1 };
-            _ = temp2;
-            object temp3 = arg3;
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = Builtin("maps", "get", new object[] { temp2, arg3, temp4 });
-            object temp6 = Pass_ordsets.Run_add_element_2(arg2, temp5);
-            object temp7 = ListOn(Empty, new object[] {  });
-            object temp8 = Builtin("maps", "get", new object[] { arg0, arg3, temp7 });
-            object temp9 = Pass_ordsets.Run_add_element_2(arg1, temp8);
-            return ExpectMap(temp3).Set(temp2, temp6, false).Set(arg0, temp9, false);
+        object temp2 = new object[] { "extracts", arg0, arg1 };
+        _ = temp2;
+        object temp3 = arg3;
+        object temp4 = ListOn(Empty, new object[] { });
+        object temp5 = Builtin("maps", "get", new object[] { temp2, arg3, temp4 });
+        object temp6 = Pass_ordsets.Run_add_element_2(arg2, temp5);
+        object temp7 = ListOn(Empty, new object[] { });
+        object temp8 = Builtin("maps", "get", new object[] { arg0, arg3, temp7 });
+        object temp9 = Pass_ordsets.Run_add_element_2(arg1, temp8);
+
+        return ExpectMap(temp3).Set(temp2, temp6, false).Set(arg0, temp9, false);
     }
 
     // beam_ssa_alias:forced_aliasing_extend_to/3
@@ -142,9 +167,10 @@ internal static partial class Pass_beam_ssa_alias
         {
             return arg2;
         }
-            object temp2 = Builtin("erlang", "make_fun", new object[] { "sets", "add_element", 2L });
-            object temp3 = Pass_sets.Run_add_element_2(arg0, arg2);
-            return Builtin("lists", "foldl", new object[] { temp2, temp3, arg1 });
+        object temp2 = Builtin("erlang", "make_fun", new object[] { "sets", "add_element", 2L });
+        object temp3 = Pass_sets.Run_add_element_2(arg0, arg2);
+
+        return Builtin("lists", "foldl", new object[] { temp2, temp3, arg1 });
     }
 
     // beam_ssa_alias:fa_merge/3
@@ -154,29 +180,34 @@ internal static partial class Pass_beam_ssa_alias
         {
             return arg2;
         }
-            object temp2 = Table.Empty;
-            object temp3 = Builtin("maps", "get", new object[] { arg1, arg2, temp2 });
-            _ = temp3;
-            object temp8 = new Closure(3, args4 =>
+        object temp2 = Table.Empty;
+        object temp3 = Builtin("maps", "get", new object[] { arg1, arg2, temp2 });
+        _ = temp3;
+        object temp8 = new Closure(
+            3,
+            args4 =>
+        {
+            object result6;
+            object merged_A_7;
+            if (Same(args4[2], args4[1]))
             {
-                object result6;
-                object merged_A_7;
-                if (Same(args4[2], args4[1]))
-                {
-                    result6 = args4[1];
-                    merged_A_7 = args4[1];
-                }
-                else
-                {
-                    result6 = Pass_ordsets.Run_union_2(args4[1], args4[2]);
-                    merged_A_7 = args4[1];
-                }
-                return result6;
-            });
-            object temp9 = Builtin("maps", "merge_with", new object[] { temp8, arg0, temp3 });
-            _ = temp9;
-            object temp10 = arg2;
-            return ExpectMap(temp10).Set(arg1, temp9, false);
+                result6 = args4[1];
+                merged_A_7 = args4[1];
+            }
+            else
+            {
+                result6 = Pass_ordsets.Run_union_2(args4[1], args4[2]);
+                merged_A_7 = args4[1];
+            }
+
+            return result6;
+        }
+        );
+        object temp9 = Builtin("maps", "merge_with", new object[] { temp8, arg0, temp3 });
+        _ = temp9;
+        object temp10 = arg2;
+
+        return ExpectMap(temp10).Set(arg1, temp9, false);
     }
 
 }

@@ -25,6 +25,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_beam_block
 {
     // beam_block:module/2
@@ -41,6 +42,7 @@ internal static partial class Pass_beam_block
             object temp6 = From(items3);
             _ = temp6;
             object temp7 = new object[] { tuple2[0], tuple2[1], tuple2[2], tuple2[3], temp6, tuple2[5] };
+
             return new object[] { "ok", temp7 };
         }
         throw NoClause("beam_block", "module", new object[] { arg0, arg1 });
@@ -73,10 +75,12 @@ internal static partial class Pass_beam_block
                 {
                     object temp13 = ListOn(Empty, new object[] { tuple2[1], tuple2[2] });
                     _ = Builtin("io", "fwrite", new object[] { Text("Function: ~w/~w\n"), temp13 });
+
                     return Builtin("erlang", "raise", new object[] { tuple12[0], tuple12[1], tuple12[2] });
                 }
                 throw;
             }
+
             return tried3;
         }
         throw NoClause("beam_block", "function", new object[] { arg0 });
@@ -93,63 +97,76 @@ internal static partial class Pass_beam_block
         while (true)
         {
             object arg0 = next0;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "move" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "swap" && Same(tuple5[1], tuple3[2]) && Guard(() =>
-        {
-            return Binary("=/=", tuple3[1], tuple5[2]);
-        }))
-        {
-            object temp6 = new object[] { "move", tuple5[2], tuple3[2] };
-            object temp7 = new object[] { "move", tuple3[1], tuple5[2] };
-            object temp8 = ListOn(cons4.Tail, new object[] { temp6, temp7 });
-            next0 = temp8;
-            continue;
-        }
-        if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "move" && cons9.Tail is Link cons11 && cons11.Head is object[] { Length: 3 } tuple12 && tuple12[0] is "swap" && Same(tuple12[2], tuple10[2]) && Guard(() =>
-        {
-            return Binary("=/=", tuple10[1], tuple12[1]);
-        }))
-        {
-            object temp13 = new object[] { "move", tuple12[1], tuple10[2] };
-            object temp14 = new object[] { "move", tuple10[1], tuple12[1] };
-            object temp15 = ListOn(cons11.Tail, new object[] { temp13, temp14 });
-            next0 = temp15;
-            continue;
-        }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 3 } tuple17 && tuple17[0] is "move" && tuple17[2] is object[] { Length: 2 } tuple18 && tuple18[0] is "x" && cons16.Tail is Link cons19 && cons19.Head is object[] { Length: 3 } tuple20 && tuple20[0] is "move" && Same(tuple20[2], tuple17[1]) && Guard(() =>
-        {
-            return Binary("=/=", tuple17[1], tuple17[2]);
-        }))
-        {
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = Pass_beam_block.Run_swap_opt_end_4(cons19.Tail, tuple17[2], tuple20[1], temp21);
-            if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is "yes")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "move" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "swap" && Same(tuple5[1], tuple3[2]) && Guard(() =>
             {
-                object temp25 = new object[] { "swap", tuple17[1], tuple20[1] };
-                return TransferCons(temp25, () => Pass_beam_block.Step_Run_swap_opt_1(tuple24[1]));
-            }
-            if (temp22 is "no")
+                return Binary("=/=", tuple3[1], tuple5[2]);
+            }))
             {
-                object temp26 = cons16.Head;
-                object temp27 = new Link(cons19.Head, cons19.Tail);
-                return TransferCons(temp26, () => Pass_beam_block.Step_Run_swap_opt_1(temp27));
+                object temp6 = new object[] { "move", tuple5[2], tuple3[2] };
+                object temp7 = new object[] { "move", tuple3[1], tuple5[2] };
+                object temp8 = ListOn(cons4.Tail, new object[] { temp6, temp7 });
+                next0 = temp8;
+                continue;
             }
-            throw Failure("case_clause", temp22);
-        }
-        if (arg0 is Link cons28)
-        {
-            object temp29 = cons28.Head;
-            return TransferCons(temp29, () => Pass_beam_block.Step_Run_swap_opt_1(cons28.Tail));
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return ListOn(Empty, new object[] {  });
-        }
-        throw NoClause("beam_block", "swap_opt", new object[] { arg0 });
+            if (arg0 is Link cons9 && cons9.Head is object[] { Length: 3 } tuple10 && tuple10[0] is "move" && cons9.Tail is Link cons11 && cons11.Head is object[] { Length: 3 } tuple12 && tuple12[0] is "swap" && Same(tuple12[2], tuple10[2]) && Guard(() =>
+            {
+                return Binary("=/=", tuple10[1], tuple12[1]);
+            }))
+            {
+                object temp13 = new object[] { "move", tuple12[1], tuple10[2] };
+                object temp14 = new object[] { "move", tuple10[1], tuple12[1] };
+                object temp15 = ListOn(cons11.Tail, new object[] { temp13, temp14 });
+                next0 = temp15;
+                continue;
+            }
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 3 } tuple17 && tuple17[0] is "move" && tuple17[2] is object[] { Length: 2 } tuple18 && tuple18[0] is "x" && cons16.Tail is Link cons19 && cons19.Head is object[] { Length: 3 } tuple20 && tuple20[0] is "move" && Same(tuple20[2], tuple17[1]) && Guard(() =>
+            {
+                return Binary("=/=", tuple17[1], tuple17[2]);
+            }))
+            {
+                object temp21 = ListOn(Empty, new object[] { });
+                object temp22 = Pass_beam_block.Run_swap_opt_end_4(
+                    cons19.Tail,
+                    tuple17[2],
+                    tuple20[1],
+                    temp21
+                );
+                if (temp22 is object[] { Length: 2 } tuple24 && tuple24[0] is "yes")
+                {
+                    object temp25 = new object[] { "swap", tuple17[1], tuple20[1] };
+
+                    return TransferCons(temp25, () => Pass_beam_block.Step_Run_swap_opt_1(tuple24[1]));
+                }
+                if (temp22 is "no")
+                {
+                    object temp26 = cons16.Head;
+                    object temp27 = new Link(cons19.Head, cons19.Tail);
+
+                    return TransferCons(temp26, () => Pass_beam_block.Step_Run_swap_opt_1(temp27));
+                }
+                throw Failure("case_clause", temp22);
+            }
+            if (arg0 is Link cons28)
+            {
+                object temp29 = cons28.Head;
+
+                return TransferCons(temp29, () => Pass_beam_block.Step_Run_swap_opt_1(cons28.Tail));
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return ListOn(Empty, new object[] { });
+            }
+            throw NoClause("beam_block", "swap_opt", new object[] { arg0 });
         }
     }
 
     // beam_block:swap_opt_end/4
-    internal static object Run_swap_opt_end_4(object next0, object next1, object next2, object next3)
+    internal static object Run_swap_opt_end_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -157,65 +174,67 @@ internal static partial class Pass_beam_block
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "move")
-        {
-            object temp4 = new object[] { tuple3[1], tuple3[2] };
-            if (temp4 is object[] { Length: 2 } tuple6 && Same(tuple6[0], arg1) && Same(tuple6[1], arg2))
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "move")
             {
-                object temp7 = arg1;
-                if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "x"))
+                object temp4 = new object[] { tuple3[1], tuple3[2] };
+                if (temp4 is object[] { Length: 2 } tuple6 && Same(tuple6[0], arg1) && Same(tuple6[1], arg2))
                 {
-                    throw Failure("badmatch", temp7);
+                    object temp7 = arg1;
+                    if (!(temp7 is object[] { Length: 2 } tuple8 && tuple8[0] is "x"))
+                    {
+                        throw Failure("badmatch", temp7);
+                    }
+                    _ = temp7;
+                    object temp9 = Pass_beam_block.Run_is_unused_2(tuple8[1], cons2.Tail);
+                    if (temp9 is "true")
+                    {
+                        object temp11 = Builtin("lists", "reverse", new object[] { arg3, cons2.Tail });
+
+                        return new object[] { "yes", temp11 };
+                    }
+                    if (temp9 is "false")
+                    {
+                        return "no";
+                    }
+                    throw Failure("case_clause", temp9);
                 }
-                _ = temp7;
-                object temp9 = Pass_beam_block.Run_is_unused_2(tuple8[1], cons2.Tail);
-                if (temp9 is "true")
-                {
-                    object temp11 = Builtin("lists", "reverse", new object[] { arg3, cons2.Tail });
-                    return new object[] { "yes", temp11 };
-                }
-                if (temp9 is "false")
+                if (temp4 is object[] { Length: 2 } tuple12 && Same(tuple12[0], arg1))
                 {
                     return "no";
                 }
-                throw Failure("case_clause", temp9);
+                if (temp4 is object[] { Length: 2 } tuple13 && Same(tuple13[0], arg2))
+                {
+                    return "no";
+                }
+                if (temp4 is object[] { Length: 2 } tuple14 && Same(tuple14[1], arg1))
+                {
+                    return "no";
+                }
+                if (temp4 is object[] { Length: 2 } tuple15 && Same(tuple15[1], arg2))
+                {
+                    return "no";
+                }
+                if (temp4 is object[] { Length: 2 } tuple16)
+                {
+                    object temp17 = new Link(cons2.Head, arg3);
+                    next0 = cons2.Tail;
+                    next1 = arg1;
+                    next2 = arg2;
+                    next3 = temp17;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
             }
-            if (temp4 is object[] { Length: 2 } tuple12 && Same(tuple12[0], arg1))
+            if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "init_yregs")
             {
-                return "no";
-            }
-            if (temp4 is object[] { Length: 2 } tuple13 && Same(tuple13[0], arg2))
-            {
-                return "no";
-            }
-            if (temp4 is object[] { Length: 2 } tuple14 && Same(tuple14[1], arg1))
-            {
-                return "no";
-            }
-            if (temp4 is object[] { Length: 2 } tuple15 && Same(tuple15[1], arg2))
-            {
-                return "no";
-            }
-            if (temp4 is object[] { Length: 2 } tuple16)
-            {
-                object temp17 = new Link(cons2.Head, arg3);
-                next0 = cons2.Tail;
+                object temp20 = new Link(cons18.Head, arg3);
+                next0 = cons18.Tail;
                 next1 = arg1;
                 next2 = arg2;
-                next3 = temp17;
+                next3 = temp20;
                 continue;
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (arg0 is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "init_yregs")
-        {
-            object temp20 = new Link(cons18.Head, arg3);
-            next0 = cons18.Tail;
-            next1 = arg1;
-            next2 = arg2;
-            next3 = temp20;
-            continue;
-        }
+
             return "no";
         }
     }
@@ -227,45 +246,46 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "call" && Guard(() =>
-        {
-            return Binary("=\u003C", tuple3[1], arg0);
-        }))
-        {
-            return "true";
-        }
-        if (arg1 is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "call_ext" && Guard(() =>
-        {
-            return Binary("=\u003C", tuple5[1], arg0);
-        }))
-        {
-            return "true";
-        }
-        if (arg1 is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "move")
-        {
-            object temp8 = new object[] { tuple7[1], tuple7[2] };
-            if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is object[] { Length: 2 } tuple11 && tuple11[0] is "x" && Same(tuple11[1], arg0))
+            if (arg1 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "call" && Guard(() =>
             {
-                return "false";
-            }
-            if (temp8 is object[] { Length: 2 } tuple12 && tuple12[1] is object[] { Length: 2 } tuple13 && tuple13[0] is "x" && Same(tuple13[1], arg0))
+                return Binary("=\u003C", tuple3[1], arg0);
+            }))
             {
                 return "true";
             }
-            if (temp8 is object[] { Length: 2 } tuple14)
+            if (arg1 is Link cons4 && cons4.Head is object[] { Length: 3 } tuple5 && tuple5[0] is "call_ext" && Guard(() =>
+            {
+                return Binary("=\u003C", tuple5[1], arg0);
+            }))
+            {
+                return "true";
+            }
+            if (arg1 is Link cons6 && cons6.Head is object[] { Length: 3 } tuple7 && tuple7[0] is "move")
+            {
+                object temp8 = new object[] { tuple7[1], tuple7[2] };
+                if (temp8 is object[] { Length: 2 } tuple10 && tuple10[0] is object[] { Length: 2 } tuple11 && tuple11[0] is "x" && Same(tuple11[1], arg0))
+                {
+                    return "false";
+                }
+                if (temp8 is object[] { Length: 2 } tuple12 && tuple12[1] is object[] { Length: 2 } tuple13 && tuple13[0] is "x" && Same(tuple13[1], arg0))
+                {
+                    return "true";
+                }
+                if (temp8 is object[] { Length: 2 } tuple14)
+                {
+                    next0 = arg0;
+                    next1 = cons6.Tail;
+                    continue;
+                }
+                throw Failure("case_clause", temp8);
+            }
+            if (arg1 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "line")
             {
                 next0 = arg0;
-                next1 = cons6.Tail;
+                next1 = cons15.Tail;
                 continue;
             }
-            throw Failure("case_clause", temp8);
-        }
-        if (arg1 is Link cons15 && cons15.Head is object[] { Length: 2 } tuple16 && tuple16[0] is "line")
-        {
-            next0 = arg0;
-            next1 = cons15.Tail;
-            continue;
-        }
+
             return "false";
         }
     }
@@ -273,8 +293,9 @@ internal static partial class Pass_beam_block
     // beam_block:blockify/1
     internal static object Run_blockify_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_block.Run_blockify_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_block.Run_blockify_2(arg0, temp2);
     }
 
     // beam_block:blockify/2
@@ -284,53 +305,54 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2)
-        {
-            object temp3 = Pass_beam_block.Run_collect_1(cons2.Head);
-            if (temp3 is "error")
+            if (arg0 is Link cons2)
             {
-                object temp5 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp5;
-                continue;
-            }
-            if (Guard(() =>
-            {
-                return Builtin("erlang", "is_tuple", new object[] { temp3 });
-            }))
-            {
-                object temp6 = Pass_beam_block.Run_collect_block_1(arg0);
-                if (!(temp6 is object[] { Length: 2 } tuple7))
+                object temp3 = Pass_beam_block.Run_collect_1(cons2.Head);
+                if (temp3 is "error")
                 {
-                    throw Failure("badmatch", temp6);
+                    object temp5 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp5;
+                    continue;
                 }
-                _ = temp6;
-                object temp8 = Pass_beam_block.Run_sort_moves_1(tuple7[0]);
-                _ = temp8;
-                object temp9 = ListOn(Empty, new object[] {  });
-                object temp10 = Pass_beam_block.Run_swap_opt_block_2(temp8, temp9);
-                _ = temp10;
-                object temp11 = new object[] { "block", temp10 };
-                object temp12 = new Link(temp11, arg1);
-                next0 = tuple7[1];
-                next1 = temp12;
-                continue;
+                if (Guard(() =>
+                {
+                    return Builtin("erlang", "is_tuple", new object[] { temp3 });
+                }))
+                {
+                    object temp6 = Pass_beam_block.Run_collect_block_1(arg0);
+                    if (!(temp6 is object[] { Length: 2 } tuple7))
+                    {
+                        throw Failure("badmatch", temp6);
+                    }
+                    _ = temp6;
+                    object temp8 = Pass_beam_block.Run_sort_moves_1(tuple7[0]);
+                    _ = temp8;
+                    object temp9 = ListOn(Empty, new object[] { });
+                    object temp10 = Pass_beam_block.Run_swap_opt_block_2(temp8, temp9);
+                    _ = temp10;
+                    object temp11 = new object[] { "block", temp10 };
+                    object temp12 = new Link(temp11, arg1);
+                    next0 = tuple7[1];
+                    next1 = temp12;
+                    continue;
+                }
+                throw Failure("case_clause", temp3);
             }
-            throw Failure("case_clause", temp3);
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_block", "blockify", new object[] { arg0, arg1 });
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("beam_block", "blockify", new object[] { arg0, arg1 });
         }
     }
 
     // beam_block:collect_block/1
     internal static object Run_collect_block_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_block.Run_collect_block_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_block.Run_collect_block_2(arg0, temp2);
     }
 
     // beam_block:collect_block/2
@@ -340,57 +362,63 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "allocate")
-        {
-            object temp9 = new Closure(1, args4 =>
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 3 } tuple3 && tuple3[0] is "allocate")
             {
-                object result6;
-                if (args4[0] is object[] { Length: 2 } tuple7 && tuple7[0] is "init" && tuple7[1] is object[] { Length: 2 } tuple8 && tuple8[0] is "y")
+                object temp9 = new Closure(
+                    1,
+                    args4 =>
                 {
-                    result6 = "true";
+                    object result6;
+                    if (args4[0] is object[] { Length: 2 } tuple7 && tuple7[0] is "init" && tuple7[1] is object[] { Length: 2 } tuple8 && tuple8[0] is "y")
+                    {
+                        result6 = "true";
+                    }
+                    else
+                    {
+                        result6 = "false";
+                    }
+
+                    return result6;
                 }
-                else
+                );
+                object temp10 = Builtin("lists", "splitwith", new object[] { temp9, cons2.Tail });
+                if (!(temp10 is object[] { Length: 2 } tuple11))
                 {
-                    result6 = "false";
+                    throw Failure("badmatch", temp10);
                 }
-                return result6;
-            });
-            object temp10 = Builtin("lists", "splitwith", new object[] { temp9, cons2.Tail });
-            if (!(temp10 is object[] { Length: 2 } tuple11))
-            {
-                throw Failure("badmatch", temp10);
+                _ = temp10;
+                object temp12 = ListOn(Empty, new object[] { });
+                object temp13 = ListOn(Empty, new object[] { });
+                object temp14 = new object[] { "nozero", tuple3[1], 0L, tuple11[0] };
+                object temp15 = new object[] { "alloc", tuple3[2], temp14 };
+                object temp16 = new object[] { "set", temp12, temp13, temp15 };
+                object temp17 = new Link(temp16, arg1);
+                next0 = tuple11[1];
+                next1 = temp17;
+                continue;
             }
-            _ = temp10;
-            object temp12 = ListOn(Empty, new object[] {  });
-            object temp13 = ListOn(Empty, new object[] {  });
-            object temp14 = new object[] { "nozero", tuple3[1], 0L, tuple11[0] };
-            object temp15 = new object[] { "alloc", tuple3[2], temp14 };
-            object temp16 = new object[] { "set", temp12, temp13, temp15 };
-            object temp17 = new Link(temp16, arg1);
-            next0 = tuple11[1];
-            next1 = temp17;
-            continue;
-        }
-        if (arg0 is Link cons18)
-        {
-            object temp19 = Pass_beam_block.Run_collect_1(cons18.Head);
-            if (temp19 is "error")
+            if (arg0 is Link cons18)
             {
-                object temp21 = Builtin("lists", "reverse", new object[] { arg1 });
-                return new object[] { temp21, arg0 };
-            }
+                object temp19 = Pass_beam_block.Run_collect_1(cons18.Head);
+                if (temp19 is "error")
+                {
+                    object temp21 = Builtin("lists", "reverse", new object[] { arg1 });
+
+                    return new object[] { temp21, arg0 };
+                }
                 object temp22 = new Link(temp19, arg1);
                 next0 = cons18.Tail;
                 next1 = temp22;
                 continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            object temp23 = Builtin("lists", "reverse", new object[] { arg1 });
-            object temp24 = ListOn(Empty, new object[] {  });
-            return new object[] { temp23, temp24 };
-        }
-        throw NoClause("beam_block", "collect_block", new object[] { arg0, arg1 });
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                object temp23 = Builtin("lists", "reverse", new object[] { arg1 });
+                object temp24 = ListOn(Empty, new object[] { });
+
+                return new object[] { temp23, temp24 };
+            }
+            throw NoClause("beam_block", "collect_block", new object[] { arg0, arg1 });
         }
     }
 
@@ -399,29 +427,32 @@ internal static partial class Pass_beam_block
     {
         if (arg0 is object[] { Length: 3 } tuple2 && tuple2[0] is "allocate")
         {
-            object temp3 = ListOn(Empty, new object[] {  });
-            object temp4 = ListOn(Empty, new object[] {  });
-            object temp5 = ListOn(Empty, new object[] {  });
+            object temp3 = ListOn(Empty, new object[] { });
+            object temp4 = ListOn(Empty, new object[] { });
+            object temp5 = ListOn(Empty, new object[] { });
             object temp6 = new object[] { "nozero", tuple2[1], 0L, temp5 };
             object temp7 = new object[] { "alloc", tuple2[2], temp6 };
+
             return new object[] { "set", temp3, temp4, temp7 };
         }
         if (arg0 is object[] { Length: 4 } tuple8 && tuple8[0] is "allocate_heap")
         {
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = ListOn(Empty, new object[] {  });
-            object temp11 = ListOn(Empty, new object[] {  });
+            object temp9 = ListOn(Empty, new object[] { });
+            object temp10 = ListOn(Empty, new object[] { });
+            object temp11 = ListOn(Empty, new object[] { });
             object temp12 = new object[] { "nozero", tuple8[1], tuple8[2], temp11 };
             object temp13 = new object[] { "alloc", tuple8[3], temp12 };
+
             return new object[] { "set", temp9, temp10, temp13 };
         }
         if (arg0 is object[] { Length: 3 } tuple14 && tuple14[0] is "test_heap")
         {
-            object temp15 = ListOn(Empty, new object[] {  });
-            object temp16 = ListOn(Empty, new object[] {  });
-            object temp17 = ListOn(Empty, new object[] {  });
+            object temp15 = ListOn(Empty, new object[] { });
+            object temp16 = ListOn(Empty, new object[] { });
+            object temp17 = ListOn(Empty, new object[] { });
             object temp18 = new object[] { "nozero", "nostack", tuple14[1], temp17 };
             object temp19 = new object[] { "alloc", tuple14[2], temp18 };
+
             return new object[] { "set", temp15, temp16, temp19 };
         }
         if (arg0 is object[] { Length: 5 } tuple20 && tuple20[0] is "bif" && tuple20[2] is object[] { Length: 2 } tuple21 && tuple21[0] is "f" && Same(tuple21[1], 0L))
@@ -429,6 +460,7 @@ internal static partial class Pass_beam_block
             object temp22 = new Link(tuple20[4], Empty);
             object temp23 = new object[] { "f", 0L };
             object temp24 = new object[] { "bif", tuple20[1], temp23 };
+
             return new object[] { "set", temp22, tuple20[3], temp24 };
         }
         if (arg0 is object[] { Length: 6 } tuple25 && tuple25[0] is "gc_bif" && tuple25[2] is object[] { Length: 2 } tuple26 && tuple26[0] is "f" && Same(tuple26[1], 0L))
@@ -437,23 +469,27 @@ internal static partial class Pass_beam_block
             object temp28 = new object[] { "f", 0L };
             object temp29 = new object[] { "gc_bif", tuple25[1], temp28 };
             object temp30 = new object[] { "alloc", tuple25[3], temp29 };
+
             return new object[] { "set", temp27, tuple25[4], temp30 };
         }
         if (arg0 is object[] { Length: 3 } tuple31 && tuple31[0] is "move")
         {
             object temp32 = new Link(tuple31[2], Empty);
             object temp33 = new Link(tuple31[1], Empty);
+
             return new object[] { "set", temp32, temp33, "move" };
         }
         if (arg0 is object[] { Length: 4 } tuple34 && tuple34[0] is "put_list")
         {
             object temp35 = new Link(tuple34[3], Empty);
             object temp36 = ListOn(Empty, new object[] { tuple34[1], tuple34[2] });
+
             return new object[] { "set", temp35, temp36, "put_list" };
         }
         if (arg0 is object[] { Length: 3 } tuple37 && tuple37[0] is "put_tuple2" && tuple37[2] is object[] { Length: 2 } tuple38 && tuple38[0] is "list")
         {
             object temp39 = new Link(tuple37[1], Empty);
+
             return new object[] { "set", temp39, tuple38[1], "put_tuple2" };
         }
         if (arg0 is object[] { Length: 4 } tuple40 && tuple40[0] is "get_tuple_element")
@@ -461,24 +497,28 @@ internal static partial class Pass_beam_block
             object temp41 = new Link(tuple40[3], Empty);
             object temp42 = new Link(tuple40[1], Empty);
             object temp43 = new object[] { "get_tuple_element", tuple40[2] };
+
             return new object[] { "set", temp41, temp42, temp43 };
         }
         if (arg0 is object[] { Length: 3 } tuple44 && tuple44[0] is "get_hd")
         {
             object temp45 = new Link(tuple44[2], Empty);
             object temp46 = new Link(tuple44[1], Empty);
+
             return new object[] { "set", temp45, temp46, "get_hd" };
         }
         if (arg0 is object[] { Length: 3 } tuple47 && tuple47[0] is "get_tl")
         {
             object temp48 = new Link(tuple47[2], Empty);
             object temp49 = new Link(tuple47[1], Empty);
+
             return new object[] { "set", temp48, temp49, "get_tl" };
         }
         if (arg0 is "remove_message")
         {
-            object temp50 = ListOn(Empty, new object[] {  });
-            object temp51 = ListOn(Empty, new object[] {  });
+            object temp50 = ListOn(Empty, new object[] { });
+            object temp51 = ListOn(Empty, new object[] { });
+
             return new object[] { "set", temp50, temp51, "remove_message" };
         }
         if (arg0 is object[] { Length: 7 } tuple52 && tuple52[0] is "put_map" && tuple52[1] is object[] { Length: 2 } tuple53 && tuple53[0] is "f" && Same(tuple53[1], 0L) && tuple52[6] is object[] { Length: 2 } tuple54 && tuple54[0] is "list")
@@ -488,24 +528,28 @@ internal static partial class Pass_beam_block
             object temp57 = new object[] { "f", 0L };
             object temp58 = new object[] { "put_map", tuple52[2], temp57 };
             object temp59 = new object[] { "alloc", tuple52[5], temp58 };
+
             return new object[] { "set", temp55, temp56, temp59 };
         }
         if (arg0 is object[] { Length: 3 } tuple60 && tuple60[0] is "fmove")
         {
             object temp61 = new Link(tuple60[2], Empty);
             object temp62 = new Link(tuple60[1], Empty);
+
             return new object[] { "set", temp61, temp62, "fmove" };
         }
         if (arg0 is object[] { Length: 3 } tuple63 && tuple63[0] is "fconv")
         {
             object temp64 = new Link(tuple63[2], Empty);
             object temp65 = new Link(tuple63[1], Empty);
+
             return new object[] { "set", temp64, temp65, "fconv" };
         }
         if (arg0 is object[] { Length: 3 } tuple66 && tuple66[0] is "executable_line")
         {
-            object temp67 = ListOn(Empty, new object[] {  });
-            object temp68 = ListOn(Empty, new object[] {  });
+            object temp67 = ListOn(Empty, new object[] { });
+            object temp68 = ListOn(Empty, new object[] { });
+
             return new object[] { "set", temp67, temp68, arg0 };
         }
         if (arg0 is object[] { Length: 5 } tuple69 && tuple69[0] is "debug_line")
@@ -516,15 +560,18 @@ internal static partial class Pass_beam_block
         {
             object temp71 = ListOn(Empty, new object[] { tuple70[1], tuple70[2] });
             _ = temp71;
+
             return new object[] { "set", temp71, temp71, "swap" };
         }
         if (arg0 is object[] { Length: 6 } tuple72 && tuple72[0] is "make_fun3" && tuple72[5] is object[] { Length: 2 } tuple73 && tuple73[0] is "list")
         {
             object temp74 = new Link(tuple72[4], Empty);
             object temp75 = new object[] { "make_fun3", tuple72[1], tuple72[2], tuple72[3] };
+
             return new object[] { "set", temp74, tuple73[1], temp75 };
         }
-            return "error";
+
+        return "error";
     }
 
     // beam_block:collect_debug_line/1
@@ -532,7 +579,9 @@ internal static partial class Pass_beam_block
     {
         if (arg0 is object[] { Length: 5 } tuple2 && tuple2[0] is "debug_line" && tuple2[4] is Table map3 && map3.Find("vars", out var entry4))
         {
-            object temp11 = new Closure(1, args5 =>
+            object temp11 = new Closure(
+                1,
+                args5 =>
             {
                 object result7;
                 object merged__Name_9;
@@ -547,11 +596,14 @@ internal static partial class Pass_beam_block
                 {
                     throw Failure("function_clause");
                 }
+
                 return result7;
-            });
+            }
+            );
             object temp12 = Builtin("lists", "flatmap", new object[] { temp11, entry4 });
             _ = temp12;
-            object temp13 = ListOn(Empty, new object[] {  });
+            object temp13 = ListOn(Empty, new object[] { });
+
             return new object[] { "set", temp13, temp12, arg0 };
         }
         throw NoClause("beam_block", "collect_debug_line", new object[] { arg0 });
@@ -560,9 +612,10 @@ internal static partial class Pass_beam_block
     // beam_block:embed_lines/1
     internal static object Run_embed_lines_1(object arg0)
     {
-            object temp2 = Builtin("lists", "reverse", new object[] { arg0 });
-            object temp3 = ListOn(Empty, new object[] {  });
-            return Pass_beam_block.Run_embed_lines_2(temp2, temp3);
+        object temp2 = Builtin("lists", "reverse", new object[] { arg0 });
+        object temp3 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_block.Run_embed_lines_2(temp2, temp3);
     }
 
     // beam_block:embed_lines/2
@@ -572,46 +625,46 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "block" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "line" && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "block")
-        {
-            object temp8 = ListOn(Empty, new object[] {  });
-            object temp9 = ListOn(Empty, new object[] {  });
-            object temp10 = new object[] { "set", temp8, temp9, cons4.Head };
-            object temp11 = new Link(temp10, Empty);
-            object temp12 = Binary("\u002B\u002B", temp11, tuple3[1]);
-            object temp13 = Binary("\u002B\u002B", tuple7[1], temp12);
-            object temp14 = new object[] { "block", temp13 };
-            _ = temp14;
-            object temp15 = new Link(temp14, cons6.Tail);
-            next0 = temp15;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "block" && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "line")
-        {
-            object temp20 = ListOn(Empty, new object[] {  });
-            object temp21 = ListOn(Empty, new object[] {  });
-            object temp22 = new object[] { "set", temp20, temp21, cons18.Head };
-            object temp23 = new Link(temp22, tuple17[1]);
-            object temp24 = new object[] { "block", temp23 };
-            _ = temp24;
-            object temp25 = new Link(temp24, cons18.Tail);
-            next0 = temp25;
-            next1 = arg1;
-            continue;
-        }
-        if (arg0 is Link cons26)
-        {
-            object temp27 = new Link(cons26.Head, arg1);
-            next0 = cons26.Tail;
-            next1 = temp27;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return arg1;
-        }
-        throw NoClause("beam_block", "embed_lines", new object[] { arg0, arg1 });
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 2 } tuple3 && tuple3[0] is "block" && cons2.Tail is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "line" && cons4.Tail is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "block")
+            {
+                object temp8 = ListOn(Empty, new object[] { });
+                object temp9 = ListOn(Empty, new object[] { });
+                object temp10 = new object[] { "set", temp8, temp9, cons4.Head };
+                object temp11 = new Link(temp10, Empty);
+                object temp12 = Binary("\u002B\u002B", temp11, tuple3[1]);
+                object temp13 = Binary("\u002B\u002B", tuple7[1], temp12);
+                object temp14 = new object[] { "block", temp13 };
+                _ = temp14;
+                object temp15 = new Link(temp14, cons6.Tail);
+                next0 = temp15;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "block" && cons16.Tail is Link cons18 && cons18.Head is object[] { Length: 2 } tuple19 && tuple19[0] is "line")
+            {
+                object temp20 = ListOn(Empty, new object[] { });
+                object temp21 = ListOn(Empty, new object[] { });
+                object temp22 = new object[] { "set", temp20, temp21, cons18.Head };
+                object temp23 = new Link(temp22, tuple17[1]);
+                object temp24 = new object[] { "block", temp23 };
+                _ = temp24;
+                object temp25 = new Link(temp24, cons18.Tail);
+                next0 = temp25;
+                next1 = arg1;
+                continue;
+            }
+            if (arg0 is Link cons26)
+            {
+                object temp27 = new Link(cons26.Head, arg1);
+                next0 = cons26.Tail;
+                next1 = temp27;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return arg1;
+            }
+            throw NoClause("beam_block", "embed_lines", new object[] { arg0, arg1 });
         }
     }
 
@@ -626,41 +679,59 @@ internal static partial class Pass_beam_block
         if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "x" && ReferenceEquals(cons4.Tail, Empty) && tuple3[2] is Link cons6 && cons6.Head is object[] { Length: 2 } tuple7 && tuple7[0] is "y" && ReferenceEquals(cons6.Tail, Empty) && tuple3[3] is "move")
         {
             object temp8 = new Link(cons2.Head, Empty);
-            object temp9 = Pass_beam_block.Run_sort_moves_1_4(cons2.Tail, "x", "y", temp8);
+            object temp9 = Pass_beam_block.Run_sort_moves_1_4(
+                cons2.Tail,
+                "x",
+                "y",
+                temp8
+            );
             if (!(temp9 is object[] { Length: 2 } tuple10))
             {
                 throw Failure("badmatch", temp9);
             }
             _ = temp9;
             object temp11 = Pass_beam_block.Run_sort_moves_1(tuple10[1]);
+
             return Binary("\u002B\u002B", tuple10[0], temp11);
         }
         if (arg0 is Link cons12 && cons12.Head is object[] { Length: 4 } tuple13 && tuple13[0] is "set" && tuple13[1] is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && tuple15[0] is "y" && ReferenceEquals(cons14.Tail, Empty) && tuple13[2] is Link cons16 && cons16.Head is object[] { Length: 2 } tuple17 && tuple17[0] is "x" && ReferenceEquals(cons16.Tail, Empty) && tuple13[3] is "move")
         {
             object temp18 = new Link(cons12.Head, Empty);
-            object temp19 = Pass_beam_block.Run_sort_moves_1_4(cons12.Tail, "y", "x", temp18);
+            object temp19 = Pass_beam_block.Run_sort_moves_1_4(
+                cons12.Tail,
+                "y",
+                "x",
+                temp18
+            );
             if (!(temp19 is object[] { Length: 2 } tuple20))
             {
                 throw Failure("badmatch", temp19);
             }
             _ = temp19;
             object temp21 = Pass_beam_block.Run_sort_moves_1(tuple20[1]);
+
             return Binary("\u002B\u002B", tuple20[0], temp21);
         }
         if (arg0 is Link cons22)
         {
             object temp23 = cons22.Head;
+
             return TransferCons(temp23, () => Pass_beam_block.Step_Run_sort_moves_1(cons22.Tail));
         }
         if (ReferenceEquals(arg0, Empty))
         {
-            return ListOn(Empty, new object[] {  });
+            return ListOn(Empty, new object[] { });
         }
         throw NoClause("beam_block", "sort_moves", new object[] { arg0 });
     }
 
     // beam_block:sort_moves_1/4
-    internal static object Run_sort_moves_1_4(object next0, object next1, object next2, object next3)
+    internal static object Run_sort_moves_1_4(
+        object next0,
+        object next1,
+        object next2,
+        object next3
+    )
     {
         while (true)
         {
@@ -668,23 +739,25 @@ internal static partial class Pass_beam_block
             object arg1 = next1;
             object arg2 = next2;
             object arg3 = next3;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "x" && Same(tuple5[1], 0L) && ReferenceEquals(cons4.Tail, Empty) && tuple3[2] is Link cons6 && ReferenceEquals(cons6.Tail, Empty) && tuple3[3] is "move")
-        {
-            object temp7 = Pass_beam_block.Run_sort_on_yreg_1(arg3);
-            object temp8 = new Link(cons2.Head, Empty);
-            object temp9 = Binary("\u002B\u002B", temp7, temp8);
-            return new object[] { temp9, cons2.Tail };
-        }
-        if (arg0 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "set" && tuple11[1] is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && ReferenceEquals(cons12.Tail, Empty) && tuple11[2] is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && ReferenceEquals(cons14.Tail, Empty) && tuple11[3] is "move" && Same(arg1, tuple13[0]) && Same(arg2, tuple15[0]))
-        {
-            object temp16 = new Link(cons10.Head, arg3);
-            next0 = cons10.Tail;
-            next1 = tuple13[0];
-            next2 = tuple15[0];
-            next3 = temp16;
-            continue;
-        }
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Head is object[] { Length: 2 } tuple5 && tuple5[0] is "x" && Same(tuple5[1], 0L) && ReferenceEquals(cons4.Tail, Empty) && tuple3[2] is Link cons6 && ReferenceEquals(cons6.Tail, Empty) && tuple3[3] is "move")
+            {
+                object temp7 = Pass_beam_block.Run_sort_on_yreg_1(arg3);
+                object temp8 = new Link(cons2.Head, Empty);
+                object temp9 = Binary("\u002B\u002B", temp7, temp8);
+
+                return new object[] { temp9, cons2.Tail };
+            }
+            if (arg0 is Link cons10 && cons10.Head is object[] { Length: 4 } tuple11 && tuple11[0] is "set" && tuple11[1] is Link cons12 && cons12.Head is object[] { Length: 2 } tuple13 && ReferenceEquals(cons12.Tail, Empty) && tuple11[2] is Link cons14 && cons14.Head is object[] { Length: 2 } tuple15 && ReferenceEquals(cons14.Tail, Empty) && tuple11[3] is "move" && Same(arg1, tuple13[0]) && Same(arg2, tuple15[0]))
+            {
+                object temp16 = new Link(cons10.Head, arg3);
+                next0 = cons10.Tail;
+                next1 = tuple13[0];
+                next2 = tuple15[0];
+                next3 = temp16;
+                continue;
+            }
             object temp17 = Pass_beam_block.Run_sort_on_yreg_1(arg3);
+
             return new object[] { temp17, arg0 };
         }
     }
@@ -715,37 +788,37 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty) && tuple3[3] is "swap" && arg1 is Link cons6 && cons6.Head is object[] { Length: 4 } tuple7 && tuple7[0] is "set" && tuple7[1] is Link cons8 && ReferenceEquals(cons8.Tail, Empty))
-        {
-            object temp9 = tuple7[3];
-            if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "get_tuple_element")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "set" && tuple3[1] is Link cons4 && cons4.Tail is Link cons5 && ReferenceEquals(cons5.Tail, Empty) && tuple3[3] is "swap" && arg1 is Link cons6 && cons6.Head is object[] { Length: 4 } tuple7 && tuple7[0] is "set" && tuple7[1] is Link cons8 && ReferenceEquals(cons8.Tail, Empty))
             {
-                object temp12 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp12;
-                continue;
-            }
-            if (temp9 is object[] { Length: 3 } tuple13 && tuple13[0] is "alloc")
-            {
-                object temp14 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp14;
-                continue;
-            }
-            if (temp9 is "get_hd")
-            {
-                object temp15 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp15;
-                continue;
-            }
-            if (temp9 is "get_tl")
-            {
-                object temp16 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp16;
-                continue;
-            }
+                object temp9 = tuple7[3];
+                if (temp9 is object[] { Length: 2 } tuple11 && tuple11[0] is "get_tuple_element")
+                {
+                    object temp12 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp12;
+                    continue;
+                }
+                if (temp9 is object[] { Length: 3 } tuple13 && tuple13[0] is "alloc")
+                {
+                    object temp14 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp14;
+                    continue;
+                }
+                if (temp9 is "get_hd")
+                {
+                    object temp15 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp15;
+                    continue;
+                }
+                if (temp9 is "get_tl")
+                {
+                    object temp16 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp16;
+                    continue;
+                }
                 object temp17 = Pass_beam_block.Run_is_used_2(cons8.Head, tuple7[2]);
                 if (temp17 is "true")
                 {
@@ -780,30 +853,30 @@ internal static partial class Pass_beam_block
                         next1 = temp25;
                         continue;
                     }
-                        object temp26 = new Link(temp22, Empty);
-                        object temp27 = new object[] { "set", temp26, tuple7[2], tuple7[3] };
-                        object temp28 = new Link(cons8.Head, Empty);
-                        object temp29 = new Link(temp22, Empty);
-                        object temp30 = new object[] { "set", temp28, temp29, "move" };
-                        object temp31 = ListOn(cons6.Tail, new object[] { temp27, temp30 });
-                        next0 = cons2.Tail;
-                        next1 = temp31;
-                        continue;
+                    object temp26 = new Link(temp22, Empty);
+                    object temp27 = new object[] { "set", temp26, tuple7[2], tuple7[3] };
+                    object temp28 = new Link(cons8.Head, Empty);
+                    object temp29 = new Link(temp22, Empty);
+                    object temp30 = new object[] { "set", temp28, temp29, "move" };
+                    object temp31 = ListOn(cons6.Tail, new object[] { temp27, temp30 });
+                    next0 = cons2.Tail;
+                    next1 = temp31;
+                    continue;
                 }
                 throw Failure("case_clause", temp17);
-        }
-        if (arg0 is Link cons32)
-        {
-            object temp33 = new Link(cons32.Head, arg1);
-            next0 = cons32.Tail;
-            next1 = temp33;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_block", "swap_opt_block", new object[] { arg0, arg1 });
+            }
+            if (arg0 is Link cons32)
+            {
+                object temp33 = new Link(cons32.Head, arg1);
+                next0 = cons32.Tail;
+                next1 = temp33;
+                continue;
+            }
+            if (ReferenceEquals(arg0, Empty))
+            {
+                return Builtin("lists", "reverse", new object[] { arg1 });
+            }
+            throw NoClause("beam_block", "swap_opt_block", new object[] { arg0, arg1 });
         }
     }
 
@@ -814,33 +887,34 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && Same(cons2.Head, arg0))
-        {
-            return "true";
-        }
-        if (arg1 is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4 && tuple4[0] is "tr" && Same(tuple4[1], arg0))
-        {
-            return "true";
-        }
-        if (arg1 is Link cons5)
-        {
-            next0 = arg0;
-            next1 = cons5.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("beam_block", "is_used", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && Same(cons2.Head, arg0))
+            {
+                return "true";
+            }
+            if (arg1 is Link cons3 && cons3.Head is object[] { Length: 3 } tuple4 && tuple4[0] is "tr" && Same(tuple4[1], arg0))
+            {
+                return "true";
+            }
+            if (arg1 is Link cons5)
+            {
+                next0 = arg0;
+                next1 = cons5.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "false";
+            }
+            throw NoClause("beam_block", "is_used", new object[] { arg0, arg1 });
         }
     }
 
     // beam_block:opt_maps/1
     internal static object Run_opt_maps_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_block.Run_opt_maps_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_block.Run_opt_maps_2(arg0, temp2);
     }
 
     // beam_block:opt_maps/2
@@ -850,59 +924,69 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_map_elements")
-        {
-            object temp4 = Pass_beam_block.Run_simplify_get_map_elements_4(tuple3[1], tuple3[2], tuple3[3], arg1);
-            if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "ok")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_map_elements")
             {
-                next0 = cons2.Tail;
-                next1 = tuple6[1];
+                object temp4 = Pass_beam_block.Run_simplify_get_map_elements_4(
+                    tuple3[1],
+                    tuple3[2],
+                    tuple3[3],
+                    arg1
+                );
+                if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "ok")
+                {
+                    next0 = cons2.Tail;
+                    next1 = tuple6[1];
+                    continue;
+                }
+                if (temp4 is "error")
+                {
+                    object temp7 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp7;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
+            }
+            if (arg0 is Link cons8 && cons8.Head is object[] { Length: 4 } tuple9 && tuple9[0] is "test" && tuple9[1] is "has_map_fields")
+            {
+                object temp10 = Pass_beam_block.Run_simplify_has_map_fields_3(tuple9[2], tuple9[3], arg1);
+                if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "ok")
+                {
+                    next0 = cons8.Tail;
+                    next1 = tuple12[1];
+                    continue;
+                }
+                if (temp10 is "error")
+                {
+                    object temp13 = new Link(cons8.Head, arg1);
+                    next0 = cons8.Tail;
+                    next1 = temp13;
+                    continue;
+                }
+                throw Failure("case_clause", temp10);
+            }
+            if (arg0 is Link cons14)
+            {
+                object temp15 = new Link(cons14.Head, arg1);
+                next0 = cons14.Tail;
+                next1 = temp15;
                 continue;
             }
-            if (temp4 is "error")
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp7 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp7;
-                continue;
+                return Builtin("lists", "reverse", new object[] { arg1 });
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (arg0 is Link cons8 && cons8.Head is object[] { Length: 4 } tuple9 && tuple9[0] is "test" && tuple9[1] is "has_map_fields")
-        {
-            object temp10 = Pass_beam_block.Run_simplify_has_map_fields_3(tuple9[2], tuple9[3], arg1);
-            if (temp10 is object[] { Length: 2 } tuple12 && tuple12[0] is "ok")
-            {
-                next0 = cons8.Tail;
-                next1 = tuple12[1];
-                continue;
-            }
-            if (temp10 is "error")
-            {
-                object temp13 = new Link(cons8.Head, arg1);
-                next0 = cons8.Tail;
-                next1 = temp13;
-                continue;
-            }
-            throw Failure("case_clause", temp10);
-        }
-        if (arg0 is Link cons14)
-        {
-            object temp15 = new Link(cons14.Head, arg1);
-            next0 = cons14.Tail;
-            next1 = temp15;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_block", "opt_maps", new object[] { arg0, arg1 });
+            throw NoClause("beam_block", "opt_maps", new object[] { arg0, arg1 });
         }
     }
 
     // beam_block:simplify_get_map_elements/4
-    internal static object Run_simplify_get_map_elements_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_get_map_elements_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg2 is object[] { Length: 2 } tuple2 && tuple2[0] is "list" && tuple2[1] is Link cons3 && cons3.Tail is Link cons4 && ReferenceEquals(cons4.Tail, Empty) && arg3 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "get_map_elements" && Same(tuple6[1], arg0) && Same(tuple6[2], arg1) && tuple6[3] is object[] { Length: 2 } tuple7 && tuple7[0] is "list")
         {
@@ -911,9 +995,11 @@ internal static partial class Pass_beam_block
             object temp12 = (Truth(temp9) ? Evaluate(() =>
             {
                 object temp10 = Pass_beam_block.Run_are_keys_literals_1(tuple7[1]);
+
                 return (Truth(temp10) ? Evaluate(() =>
                 {
                     object temp11 = Unary("not", Pass_beam_block.Run_is_reg_overwritten_2(arg1, tuple7[1]));
+
                     return (Truth(temp11) ? Evaluate(() =>
                     {
                         return Unary("not", Pass_beam_block.Run_is_reg_overwritten_2(cons4.Head, tuple7[1]));
@@ -934,6 +1020,7 @@ internal static partial class Pass_beam_block
                     object temp17 = new object[] { "list", temp16 };
                     object temp18 = new object[] { "get_map_elements", arg0, arg1, temp17 };
                     object temp19 = new Link(temp18, cons5.Tail);
+
                     return new object[] { "ok", temp19 };
                 }
                 throw Failure("case_clause", temp14);
@@ -944,7 +1031,8 @@ internal static partial class Pass_beam_block
             }
             throw Failure("case_clause", temp12);
         }
-            return "error";
+
+        return "error";
     }
 
     // beam_block:simplify_has_map_fields/3
@@ -965,6 +1053,7 @@ internal static partial class Pass_beam_block
                 object temp11 = new Link(cons2.Head, temp10);
                 object temp12 = new object[] { "test", "has_map_fields", arg0, temp11 };
                 object temp13 = new Link(temp12, cons3.Tail);
+
                 return new object[] { "ok", temp13 };
             }
             if (temp7 is "false")
@@ -973,14 +1062,16 @@ internal static partial class Pass_beam_block
             }
             throw Failure("case_clause", temp7);
         }
-            return "error";
+
+        return "error";
     }
 
     // beam_block:opt_records/1
     internal static object Run_opt_records_1(object arg0)
     {
-            object temp2 = ListOn(Empty, new object[] {  });
-            return Pass_beam_block.Run_opt_records_2(arg0, temp2);
+        object temp2 = ListOn(Empty, new object[] { });
+
+        return Pass_beam_block.Run_opt_records_2(arg0, temp2);
     }
 
     // beam_block:opt_records/2
@@ -990,41 +1081,51 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_record_elements")
-        {
-            object temp4 = Pass_beam_block.Run_simplify_get_record_elements_4(tuple3[1], tuple3[2], tuple3[3], arg1);
-            if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "ok")
+            if (arg0 is Link cons2 && cons2.Head is object[] { Length: 4 } tuple3 && tuple3[0] is "get_record_elements")
             {
-                next0 = cons2.Tail;
-                next1 = tuple6[1];
+                object temp4 = Pass_beam_block.Run_simplify_get_record_elements_4(
+                    tuple3[1],
+                    tuple3[2],
+                    tuple3[3],
+                    arg1
+                );
+                if (temp4 is object[] { Length: 2 } tuple6 && tuple6[0] is "ok")
+                {
+                    next0 = cons2.Tail;
+                    next1 = tuple6[1];
+                    continue;
+                }
+                if (temp4 is "error")
+                {
+                    object temp7 = new Link(cons2.Head, arg1);
+                    next0 = cons2.Tail;
+                    next1 = temp7;
+                    continue;
+                }
+                throw Failure("case_clause", temp4);
+            }
+            if (arg0 is Link cons8)
+            {
+                object temp9 = new Link(cons8.Head, arg1);
+                next0 = cons8.Tail;
+                next1 = temp9;
                 continue;
             }
-            if (temp4 is "error")
+            if (ReferenceEquals(arg0, Empty))
             {
-                object temp7 = new Link(cons2.Head, arg1);
-                next0 = cons2.Tail;
-                next1 = temp7;
-                continue;
+                return Builtin("lists", "reverse", new object[] { arg1 });
             }
-            throw Failure("case_clause", temp4);
-        }
-        if (arg0 is Link cons8)
-        {
-            object temp9 = new Link(cons8.Head, arg1);
-            next0 = cons8.Tail;
-            next1 = temp9;
-            continue;
-        }
-        if (ReferenceEquals(arg0, Empty))
-        {
-            return Builtin("lists", "reverse", new object[] { arg1 });
-        }
-        throw NoClause("beam_block", "opt_records", new object[] { arg0, arg1 });
+            throw NoClause("beam_block", "opt_records", new object[] { arg0, arg1 });
         }
     }
 
     // beam_block:simplify_get_record_elements/4
-    internal static object Run_simplify_get_record_elements_4(object arg0, object arg1, object arg2, object arg3)
+    internal static object Run_simplify_get_record_elements_4(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3
+    )
     {
         if (arg2 is object[] { Length: 2 } tuple2 && tuple2[0] is "list" && tuple2[1] is Link cons3 && cons3.Tail is Link cons4 && ReferenceEquals(cons4.Tail, Empty) && arg3 is Link cons5 && cons5.Head is object[] { Length: 4 } tuple6 && tuple6[0] is "get_record_elements" && Same(tuple6[1], arg0) && Same(tuple6[2], arg1) && tuple6[3] is object[] { Length: 2 } tuple7 && tuple7[0] is "list")
         {
@@ -1047,6 +1148,7 @@ internal static partial class Pass_beam_block
                     object temp14 = new object[] { "list", temp13 };
                     object temp15 = new object[] { "get_record_elements", arg0, arg1, temp14 };
                     object temp16 = new Link(temp15, cons5.Tail);
+
                     return new object[] { "ok", temp16 };
                 }
                 throw Failure("case_clause", temp11);
@@ -1057,7 +1159,8 @@ internal static partial class Pass_beam_block
             }
             throw Failure("case_clause", temp9);
         }
-            return "error";
+
+        return "error";
     }
 
     // beam_block:are_keys_literals/1
@@ -1089,21 +1192,21 @@ internal static partial class Pass_beam_block
         {
             object arg0 = next0;
             object arg1 = next1;
-        if (arg1 is Link cons2 && cons2.Tail is Link cons3 && Same(cons3.Head, arg0))
-        {
-            return "true";
-        }
-        if (arg1 is Link cons4 && cons4.Tail is Link cons5)
-        {
-            next0 = arg0;
-            next1 = cons5.Tail;
-            continue;
-        }
-        if (ReferenceEquals(arg1, Empty))
-        {
-            return "false";
-        }
-        throw NoClause("beam_block", "is_reg_overwritten", new object[] { arg0, arg1 });
+            if (arg1 is Link cons2 && cons2.Tail is Link cons3 && Same(cons3.Head, arg0))
+            {
+                return "true";
+            }
+            if (arg1 is Link cons4 && cons4.Tail is Link cons5)
+            {
+                next0 = arg0;
+                next1 = cons5.Tail;
+                continue;
+            }
+            if (ReferenceEquals(arg1, Empty))
+            {
+                return "false";
+            }
+            throw NoClause("beam_block", "is_reg_overwritten", new object[] { arg0, arg1 });
         }
     }
 

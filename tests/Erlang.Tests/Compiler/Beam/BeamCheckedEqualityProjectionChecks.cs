@@ -25,7 +25,7 @@ internal static class BeamCheckedEqualityProjectionChecks
         await BeamPassProbe.Verify(
             "beam_checked_equality_projection",
             source,
-            "2910ea425d3d3adbbd4355b63a149d0505521106d967f8857ad7700d914bfb06"
+            "df845971e1b53c0588567498c1f30219a936a558dc2f6074dab9683b48570a68"
         );
     }
 }

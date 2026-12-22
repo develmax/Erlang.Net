@@ -26,7 +26,7 @@ internal static class BeamArityTagFrameChecks
         await BeamPassProbe.Verify(
             "beam_arity_tag_frame",
             source,
-            "d5030989b9d6932809255d2077596a7bad2397cb8faae0c821c3e1b6f60529b7"
+            "92735c7b9d7699534b754786021dd03ddd92fc5830722a3adb9c45703c76d052"
         );
     }
 }

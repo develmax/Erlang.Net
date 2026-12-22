@@ -78,7 +78,7 @@ internal static class BeamColdExactMatchFailureChecks
         await BeamPassProbe.Verify(
             "beam_cold_exact_match_failure",
             source,
-            "6355c7dae419371d1437c4409301f2c32f0a31821345873e15ee501244919109"
+            "ae84810a833e8ca8242ea379306d1af6630f369b21e3777ba88a87be0cee46a7"
         );
     }
 

@@ -1,5 +1,5 @@
 {
-  "Pin": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "NoNewCases": true,
   "FrameProjection": false,
   "ObserverRecompiled": false,
@@ -14,7 +14,7 @@
     },
     {
       "Module": "unicode_util",
-      "Sha256": "5CDC886E30216B5DE33B6F4BDC1DEA006EAA3392EC4A83EC90CD7B946B5759FF"
+      "Sha256": "76DE12FF7457847D5236C954254359B0F421469FC88AF1BF2817E4B2FAD76F13"
     },
     {
       "Module": "unicode",
@@ -28,7 +28,7 @@
   "Inputs": [
     {
       "Path": "tests/Erlang.Tests/Resources/RegexCaptures485/manifest.json",
-      "Sha256": "E3493B3F3C3934E21B99A4295359B09EDD37CBD353B4247C596E58EAE54E36DC"
+      "Sha256": "380E3FAE98FF6BC92CA0C6F6C934E3E8F907402A812913520B965125636504FE"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexCaptures485/original-values.etf",
@@ -36,7 +36,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexCaptures485/otp_capture485_matrix.beam",
-      "Sha256": "483F99CFA382C0E924EA3C3F1A400AC60E9D844B2A0A309C9F79B97083D3E6FD"
+      "Sha256": "D3EF7BEDFB905A1695BD21EE99D5BD49507D1A3010CBEF72EE80C11C29D3A05C"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexCaptures485/otp_capture485_matrix.erl",
@@ -88,7 +88,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/export-inputs.etf",
-      "Sha256": "D7DB82CA34645CCFE9060096DF9E35048D7FCB804B94177253C1028306070144"
+      "Sha256": "9FE9F4BCA6D90170203DC9095EFFE8F499FDD98845757693495C744FAB76A6FA"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/lists.beam",
@@ -96,7 +96,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/manifest.json",
-      "Sha256": "C71F5DCA61EB521BBC56763E65EE1B1329370BBE664C9386069501604176E122"
+      "Sha256": "0EA61B868A73ECB3048FC386C4C4F946A930B8274D7C060B6275869A46B3F27B"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/original-completion.json",
@@ -112,11 +112,11 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/re-three413-stacks.etf",
-      "Sha256": "C00C348D8C8EDE63CA736B1004502AAF82414C3DF0585FCB6CCCE4B6C3809A0A"
+      "Sha256": "D6C74C15ADEA51EDE85B167D0F6F41594E0778C4C48E87F6CEFF60ACF4F47AE7"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/re-three413-values.etf",
-      "Sha256": "3B13498D4D74C8B137F600662A6DFBD88BBC4CE89B533FB819D22BF6D1396255"
+      "Sha256": "51E4AFAEFC4B1F26BD6757638883BF67F3AAB06EB4B3B0995053D662E3DE4524"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/re.beam",
@@ -128,7 +128,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Resources/RegexThreeOriginal413/unicode_util.beam",
-      "Sha256": "5CDC886E30216B5DE33B6F4BDC1DEA006EAA3392EC4A83EC90CD7B946B5759FF"
+      "Sha256": "76DE12FF7457847D5236C954254359B0F421469FC88AF1BF2817E4B2FAD76F13"
     },
     {
       "Path": "tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/bounded_inventory.py",
@@ -140,11 +140,11 @@
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py",
-      "Sha256": "1BD8FBACD003F722A307DCA572CC1A5333A3608602F558C47C0FF55D01C92C8C"
+      "Sha256": "6377699FA25144AE3BF3E482D27F757071D7CB635213CE69994218E1E9444057"
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
-      "Sha256": "E0A9019CA029EB53D01247D68A87B1E017C448AF12ABAA3474B80BE8DB7C5DD1"
+      "Sha256": "77CB920F1AE75B22BB25E145403906D185CA1463C60A45C9F4098453F2297347"
     }
   ],
   "Modes": [

@@ -26,7 +26,7 @@ internal static class BeamRetiredRecordTailSlotChecks
         await BeamPassProbe.Verify(
             "beam_retired_record_tail_slot",
             source,
-            "9379f203caac9e2dfa92a5c90e994e17b1c0e2af5473d3e558e5a032a64057b1"
+            "e97d28e2d8391d74ff5478b8186119f7f03d21ea36edc0bb5bb98002ada719b3"
         );
     }
 }

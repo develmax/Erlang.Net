@@ -23,7 +23,7 @@ internal static class BeamRepeatedFallthroughFrameWriteChecks
         await BeamPassProbe.Verify(
             "beam_repeated_fallthrough_frame_write",
             source,
-            "76d7b917a57f2522e1d76dcc703611c046993f430b46398f9c84d5cf042ec332"
+            "5e2db5ebd531245da2958fe0afcc2a9bd638d7601eb96c0b5dcaebe0e303aa5d"
         );
     }
 }

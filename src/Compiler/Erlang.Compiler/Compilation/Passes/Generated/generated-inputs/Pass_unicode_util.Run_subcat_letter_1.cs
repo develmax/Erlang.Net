@@ -8,6 +8,7 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_unicode_util
 {
     // unicode_util:subcat_letter/1
@@ -5387,32 +5388,32 @@ internal static partial class Pass_unicode_util
         {
             return new object[] { "letter", "lowercase" };
         }
-            object temp2 = Pass_unicode_util.Run_case_table_1(arg0);
-            if (temp2 is object[] { Length: 2 } tuple4 && Same(tuple4[0], arg0) && Same(tuple4[1], arg0))
-            {
-                return new object[] { "letter", "other" };
-            }
-            if (temp2 is object[] { Length: 2 } tuple5 && Same(tuple5[0], arg0))
-            {
-                return new object[] { "letter", "uppercase" };
-            }
-            if (temp2 is object[] { Length: 2 } tuple6 && Same(tuple6[1], arg0))
-            {
-                return new object[] { "letter", "lowercase" };
-            }
-            if (temp2 is object[] { Length: 4 } tuple7 && Same(tuple7[2], arg0))
-            {
-                return new object[] { "letter", "titlecase" };
-            }
-            if (temp2 is object[] { Length: 4 } tuple8 && Same(tuple8[0], arg0))
-            {
-                return new object[] { "letter", "uppercase" };
-            }
-            if (temp2 is object[] { Length: 4 } tuple9 && Same(tuple9[1], arg0))
-            {
-                return new object[] { "letter", "lowercase" };
-            }
-            throw Failure("case_clause", temp2);
+        object temp2 = Pass_unicode_util.Run_case_table_1(arg0);
+        if (temp2 is object[] { Length: 2 } tuple4 && Same(tuple4[0], arg0) && Same(tuple4[1], arg0))
+        {
+            return new object[] { "letter", "other" };
+        }
+        if (temp2 is object[] { Length: 2 } tuple5 && Same(tuple5[0], arg0))
+        {
+            return new object[] { "letter", "uppercase" };
+        }
+        if (temp2 is object[] { Length: 2 } tuple6 && Same(tuple6[1], arg0))
+        {
+            return new object[] { "letter", "lowercase" };
+        }
+        if (temp2 is object[] { Length: 4 } tuple7 && Same(tuple7[2], arg0))
+        {
+            return new object[] { "letter", "titlecase" };
+        }
+        if (temp2 is object[] { Length: 4 } tuple8 && Same(tuple8[0], arg0))
+        {
+            return new object[] { "letter", "uppercase" };
+        }
+        if (temp2 is object[] { Length: 4 } tuple9 && Same(tuple9[1], arg0))
+        {
+            return new object[] { "letter", "lowercase" };
+        }
+        throw Failure("case_clause", temp2);
     }
 
 }

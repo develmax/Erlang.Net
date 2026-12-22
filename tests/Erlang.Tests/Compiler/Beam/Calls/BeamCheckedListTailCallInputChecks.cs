@@ -39,7 +39,7 @@ internal static class BeamCheckedListTailCallInputChecks
         await BeamPassProbe.Verify(
             "beam_checked_list_tail_call_input_bound",
             source,
-            "8105c9bafb7bb580cea056bada386f1ef0765137cebe8bd42c04af38cef4c902"
+            "87ea529a007f86e69b85dd2bbb8aa005d980dca5e7742c8c12ea5bc820e8b9a6"
         );
     }
 
@@ -76,7 +76,7 @@ internal static class BeamCheckedListTailCallInputChecks
         await BeamPassProbe.Verify(
             "beam_checked_list_tail_call_input",
             source,
-            "01262661244fb0264d962b37573f437cbc0e00ede340429e1f40dfce06d81dc3"
+            "83464e34e21dc7ecebc8a9abec9207ddddd00aa7a6efb29b7b26f7b4d0a25adb"
         );
     }
 }

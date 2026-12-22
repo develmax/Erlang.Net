@@ -30,7 +30,7 @@ internal static class BeamUnusedTryLandingCopiesChecks
         await BeamPassProbe.Verify(
             "beam_unused_try_landing_copies",
             source,
-            "d5a59ac9f82b98fb46059494f49c9fcea5257d7aa4bf1b6783d1728ba38eaff3"
+            "e809b38b62801ae6c272379a1ccb2d5eff3ee510e61654cc5dfb9d5659b60df0"
         );
 
         await CheckExecution();

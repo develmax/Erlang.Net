@@ -37,3405 +37,10366 @@ using Erlang;
 using System.Numerics;
 using static Erlang.Compiler.Passes.PassPrimitives;
 namespace Erlang.Compiler.Passes;
+
 internal static partial class Pass_erl_parse
 {
     // erl_parse:yeccpars2_480/7
-    internal static object Run_yeccpars2_480_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_480_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_480_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_480_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_480_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_480_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "/")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 485L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                485L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_480__1(arg3);
-            _ = temp2;
-            object temp3 = new Link(480L, arg2);
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_484_7(arg0, arg1, temp3, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_480__1(arg3);
+        _ = temp2;
+        object temp3 = new Link(480L, arg2);
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_484_7(
+            arg0,
+            arg1,
+            temp3,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_482/7
-    internal static object Run_yeccpars2_482_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_482_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_482_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_482_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_482_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_482_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_482__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_size_expr_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_482__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_size_expr_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_483/7
-    internal static object Run_yeccpars2_483_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_483_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_483_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_483_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_483_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_483_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_483__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_opt_bit_size_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_483__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_opt_bit_size_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_484/7
-    internal static object Run_yeccpars2_484_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_484_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_484_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_484_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_484_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_484_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_484__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bin_element_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_484__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bin_element_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_485/7
-    internal static object Run_yeccpars2_485_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_485_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_485_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_485_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_485_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_485_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 488L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                488L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_486/7
-    internal static object Run_yeccpars2_486_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_486_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_486_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_486_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_486_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_486_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_486__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_opt_bit_type_list_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_486__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_opt_bit_type_list_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_487/7
-    internal static object Run_yeccpars2_487_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_487_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_487_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_487_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_487_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_487_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 491L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                491L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_487__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_list_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_487__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_list_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_488/7
-    internal static object Run_yeccpars2_488_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_488_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_488_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_488_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_488_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_488_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 489L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                489L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_488__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_488__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_489/7
-    internal static object Run_yeccpars2_489_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_489_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_489_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_489_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_489_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_489_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "integer")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 490L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                490L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_490/7
-    internal static object Run_yeccpars2_490_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_490_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_490_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_490_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_490_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_490_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_490__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_490__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_492/7
-    internal static object Run_yeccpars2_492_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_492_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_492_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_492_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_492_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_492_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_492__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_list_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_492__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_type_list_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_494/7
-    internal static object Run_yeccpars2_494_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_494_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_494_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_494_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_494_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_494_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u003E\u003E")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 495L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                495L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_495/7
-    internal static object Run_yeccpars2_495_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_495_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_495_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_495_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_495_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_495_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_495__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_binary_comprehension_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_495__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_binary_comprehension_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_496/7
-    internal static object Run_yeccpars2_496_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_496_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_496_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_496_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_496_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_496_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_496__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_496__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_bit_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_497/7
-    internal static object Run_yeccpars2_497_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_497_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_497_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_497_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_497_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_497_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "!")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 95L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                95L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 96L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                96L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 498L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                498L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 104L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                104L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 106L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                106L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "andalso")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 114L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                114L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "orelse")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 122L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                122L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_498/7
-    internal static object Run_yeccpars2_498_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_498_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_498_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_498_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_498_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_498_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_498__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_expr_max_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_498__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_expr_max_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_499/7
-    internal static object Run_yeccpars2_499_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_499_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_499_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_499_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_499_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_499_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_499__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_499__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_500/7
-    internal static object Run_yeccpars2_500_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_500_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_500_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_500_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_500_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_500_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 505L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                505L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_510_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_510_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_501/7
-    internal static object Run_yeccpars2_501_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_501_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_501_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_501_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_501_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_501_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 512L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                512L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_502/7
-    internal static object Run_yeccpars2_502_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_502_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_502_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_502_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_502_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_502_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ",")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 510L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                510L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_502__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_fields_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_502__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_fields_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_503/7
-    internal static object Run_yeccpars2_503_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_503_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_503_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_503_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_503_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_503_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 508L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                508L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_504/7
-    internal static object Run_yeccpars2_504_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_504_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_504_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_504_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_504_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_504_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 506L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                506L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_505/7
-    internal static object Run_yeccpars2_505_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_505_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_505_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_505_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_505_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_505_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_505__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_tuple_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_505__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_tuple_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_507/7
-    internal static object Run_yeccpars2_507_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_507_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_507_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_507_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_507_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_507_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "!")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 95L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                95L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 96L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                96L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "*")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 97L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                97L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 98L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                98L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 99L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                99L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 100L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                100L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "--")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 101L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                101L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "/")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 102L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                102L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "/=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 103L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                103L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 104L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                104L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003C")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 105L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                105L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 106L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                106L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=/=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 107L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                107L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=:=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 108L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                108L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=\u003C")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 109L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                109L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "==")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 110L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                110L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003E")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 111L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                111L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003E=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 112L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                112L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "and")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 113L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                113L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "andalso")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 114L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                114L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "band")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 115L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                115L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 116L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                116L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsl")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 117L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                117L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsr")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 118L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                118L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bxor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 119L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                119L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "div")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 120L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                120L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "or")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 121L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                121L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "orelse")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 122L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                122L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "rem")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 123L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                123L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "xor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 125L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                125L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_507__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_field_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_507__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_field_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_509/7
-    internal static object Run_yeccpars2_509_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_509_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_509_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_509_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_509_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_509_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "!")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 95L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                95L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 96L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                96L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "*")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 97L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                97L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 98L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                98L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 99L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                99L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 100L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                100L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "--")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 101L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                101L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "/")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 102L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                102L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "/=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 103L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                103L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 104L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                104L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003C")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 105L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                105L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 106L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                106L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=/=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 107L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                107L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=:=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 108L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                108L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=\u003C")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 109L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                109L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "==")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 110L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                110L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003E")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 111L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                111L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003E=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 112L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                112L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "and")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 113L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                113L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "andalso")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 114L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                114L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "band")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 115L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                115L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 116L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                116L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsl")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 117L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                117L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsr")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 118L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                118L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bxor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 119L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                119L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "div")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 120L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                120L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "or")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 121L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                121L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "orelse")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 122L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                122L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "rem")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 123L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                123L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "xor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 125L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                125L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_509__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_field_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_509__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_field_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_510/7
-    internal static object Run_yeccpars2_510_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_510_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_510_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_510_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_510_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_510_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 503L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                503L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 504L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                504L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_511/7
-    internal static object Run_yeccpars2_511_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_511_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_511_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_511_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_511_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_511_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_511__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_fields_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_511__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_fields_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_512/7
-    internal static object Run_yeccpars2_512_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_512_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_512_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_512_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_512_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_512_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_512__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_tuple_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_512__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_tuple_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_513/7
-    internal static object Run_yeccpars2_513_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_513_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_513_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_513_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_513_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_513_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_513__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_513__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_515/7
-    internal static object Run_yeccpars2_515_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_515_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_515_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_515_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_515_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_515_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_515__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_515__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_516/7
-    internal static object Run_yeccpars2_516_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_516_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_516_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_516_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_516_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_516_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_516__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_516__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_517/7
-    internal static object Run_yeccpars2_517_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_517_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_517_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_517_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_517_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_517_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_517__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_517__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_518/7
-    internal static object Run_yeccpars2_518_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_518_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_518_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_518_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_518_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_518_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_518__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_518__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_519/7
-    internal static object Run_yeccpars2_519_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_519_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_519_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_519_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_519_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_519_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 554L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                554L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 555L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                555L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_519__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_519__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_520/7
-    internal static object Run_yeccpars2_520_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_520_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_520_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_520_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_520_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_520_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_520__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_520__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_521/7
-    internal static object Run_yeccpars2_521_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_521_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_521_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_521_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_521_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_521_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_521__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_521__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_522/7
-    internal static object Run_yeccpars2_522_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_522_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_522_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_522_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_522_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_522_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_522__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_522__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_523/7
-    internal static object Run_yeccpars2_523_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_523_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_523_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_523_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_523_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_523_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_523__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_523__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_524/7
-    internal static object Run_yeccpars2_524_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_524_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_524_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_524_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_524_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_524_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_524__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_524__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_525/7
-    internal static object Run_yeccpars2_525_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_525_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_525_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_525_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_525_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_525_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_525__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_525__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_526/7
-    internal static object Run_yeccpars2_526_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_526_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_526_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_526_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_526_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_526_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_526__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_526__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_527/7
-    internal static object Run_yeccpars2_527_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_527_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_527_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_527_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_527_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_527_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_527__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_527__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_528/7
-    internal static object Run_yeccpars2_528_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_528_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_528_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_528_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_528_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_528_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_528__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_528__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_529/7
-    internal static object Run_yeccpars2_529_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_529_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_529_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_529_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_529_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_529_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_529__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_529__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_530/7
-    internal static object Run_yeccpars2_530_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_530_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_530_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_530_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_530_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_530_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_530__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_530__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_531/7
-    internal static object Run_yeccpars2_531_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_531_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_531_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_531_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_531_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_531_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_531__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_531__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_532/7
-    internal static object Run_yeccpars2_532_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_532_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_532_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_532_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_532_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_532_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_532__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_532__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_533/7
-    internal static object Run_yeccpars2_533_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_533_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_533_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_533_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_533_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_533_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_533__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_533__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_534/7
-    internal static object Run_yeccpars2_534_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_534_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_534_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_534_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_534_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_534_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_534__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_534__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_535/7
-    internal static object Run_yeccpars2_535_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_535_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_535_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_535_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_535_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_535_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_535__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_535__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_536/7
-    internal static object Run_yeccpars2_536_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_536_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_536_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_536_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_536_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_536_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_536__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_536__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_537/7
-    internal static object Run_yeccpars2_537_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_537_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_537_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_537_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_537_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_537_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_537__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_537__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_538/7
-    internal static object Run_yeccpars2_538_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_538_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_538_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_538_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_538_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_538_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_538__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_538__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_539/7
-    internal static object Run_yeccpars2_539_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_539_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_539_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_539_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_539_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_539_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_539__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_539__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_540/7
-    internal static object Run_yeccpars2_540_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_540_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_540_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_540_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_540_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_540_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_540__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_540__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_541/7
-    internal static object Run_yeccpars2_541_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_541_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_541_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_541_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_541_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_541_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_541__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_541__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_542/7
-    internal static object Run_yeccpars2_542_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_542_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_542_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_542_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_542_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_542_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_542__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_542__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_543/7
-    internal static object Run_yeccpars2_543_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_543_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_543_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_543_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_543_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_543_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_543__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_543__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_544/7
-    internal static object Run_yeccpars2_544_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_544_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_544_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_544_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_544_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_544_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_544__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_544__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_545/7
-    internal static object Run_yeccpars2_545_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_545_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_545_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_545_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_545_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_545_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_545__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_545__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_546/7
-    internal static object Run_yeccpars2_546_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_546_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_546_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_546_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_546_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_546_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_546__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_546__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_reserved_word_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_547/7
-    internal static object Run_yeccpars2_547_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_547_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_547_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_547_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_547_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_547_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "#")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 63L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                63L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "#_")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 64L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                64L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 65L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                65L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 31L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                31L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "catch")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 70L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                70L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "char")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 33L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                33L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "float")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 34L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                34L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "integer")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 35L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                35L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "sigil_prefix")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 37L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                37L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "string")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 38L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                38L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 40L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                40L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 550L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                550L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_29_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_29_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_548/7
-    internal static object Run_yeccpars2_548_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_548_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_548_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_548_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_548_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_548_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 553L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                553L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_549/7
-    internal static object Run_yeccpars2_549_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_549_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_549_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_549_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_549_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_549_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ",")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 551L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                551L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "||")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 464L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                464L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_549__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_fields_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_549__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_fields_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_550/7
-    internal static object Run_yeccpars2_550_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_550_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_550_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_550_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_550_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_550_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_550__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_tuple_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_550__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_tuple_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_552/7
-    internal static object Run_yeccpars2_552_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_552_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_552_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_552_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_552_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_552_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "||")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 471L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                471L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_552__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_fields_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_552__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_fields_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_553/7
-    internal static object Run_yeccpars2_553_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_553_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_553_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_553_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_553_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_553_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_553__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_tuple_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_553__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_tuple_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_554/7
-    internal static object Run_yeccpars2_554_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_554_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_554_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_554_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_554_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_554_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 559L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                559L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_555/7
-    internal static object Run_yeccpars2_555_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_555_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_555_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_555_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_555_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_555_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 557L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                557L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_23_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_23_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_557/7
-    internal static object Run_yeccpars2_557_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_557_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_557_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_557_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_557_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_557_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_557__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_557__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_558/7
-    internal static object Run_yeccpars2_558_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_558_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_558_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_558_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_558_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_558_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_558__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_558__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_559/7
-    internal static object Run_yeccpars2_559_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_559_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_559_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_559_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_559_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_559_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_559__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_559__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_560/7
-    internal static object Run_yeccpars2_560_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_560_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_560_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_560_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_560_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_560_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_560__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_560__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_562/7
-    internal static object Run_yeccpars2_562_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_562_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_562_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_562_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_562_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_562_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 569L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                569L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 570L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                570L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_23_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_23_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_563/7
-    internal static object Run_yeccpars2_563_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_563_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_563_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_563_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_563_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_563_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 565L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                565L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 500L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                500L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_564/7
-    internal static object Run_yeccpars2_564_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_564_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_564_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_564_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_564_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_564_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_564__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_564__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_565/7
-    internal static object Run_yeccpars2_565_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_565_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_565_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_565_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_565_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_565_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 566L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                566L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_566/7
-    internal static object Run_yeccpars2_566_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_566_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_566_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_566_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_566_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_566_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_566__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_566__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_567/7
-    internal static object Run_yeccpars2_567_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_567_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_567_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_567_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_567_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_567_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 577L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                577L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 500L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                500L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_568/7
-    internal static object Run_yeccpars2_568_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_568_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_568_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_568_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_568_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_568_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_568__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_568__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_569/7
-    internal static object Run_yeccpars2_569_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_569_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_569_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_569_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_569_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_569_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 571L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                571L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_569__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_569__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_572/7
-    internal static object Run_yeccpars2_572_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_572_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_572_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_572_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_572_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_572_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 574L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                574L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 500L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                500L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_573/7
-    internal static object Run_yeccpars2_573_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_573_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_573_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_573_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_573_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_573_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp8 = Pass_erl_parse.Run_yeccpars2_573__1(arg3);
-            _ = temp8;
-            object temp9 = Builtin("erlang", "hd", new object[] { cons7.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp9, arg1, cons7.Tail, temp8, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp8 = Pass_erl_parse.Run_yeccpars2_573__1(arg3);
+        _ = temp8;
+        object temp9 = Builtin("erlang", "hd", new object[] { cons7.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp9,
+            arg1,
+            cons7.Tail,
+            temp8,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_574/7
-    internal static object Run_yeccpars2_574_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_574_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_574_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_574_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_574_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_574_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 575L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                575L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_575/7
-    internal static object Run_yeccpars2_575_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_575_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_575_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_575_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_575_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_575_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && cons7.Tail is Link cons8))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp9 = Pass_erl_parse.Run_yeccpars2_575__1(arg3);
-            _ = temp9;
-            object temp10 = Builtin("erlang", "hd", new object[] { cons8.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp10, arg1, cons8.Tail, temp9, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7 && cons7.Tail is Link cons8))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp9 = Pass_erl_parse.Run_yeccpars2_575__1(arg3);
+        _ = temp9;
+        object temp10 = Builtin("erlang", "hd", new object[] { cons8.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp10,
+            arg1,
+            cons8.Tail,
+            temp9,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_576/7
-    internal static object Run_yeccpars2_576_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_576_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_576_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_576_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_576_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_576_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_576__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_576__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_577/7
-    internal static object Run_yeccpars2_577_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_577_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_577_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_577_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_577_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_577_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 578L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                578L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_578/7
-    internal static object Run_yeccpars2_578_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_578_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_578_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_578_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_578_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_578_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_578__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_578__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_579/7
-    internal static object Run_yeccpars2_579_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_579_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_579_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_579_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_579_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_579_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_579__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_tuple_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_579__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_tuple_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_580/7
-    internal static object Run_yeccpars2_580_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_580_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_580_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_580_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_580_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_580_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 570L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                570L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_581/7
-    internal static object Run_yeccpars2_581_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_581_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_581_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_581_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_581_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_581_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_581__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_581__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_expr_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_582/7
-    internal static object Run_yeccpars2_582_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_582_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_582_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_582_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_582_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_582_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 96L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                96L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 104L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                104L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_582__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_582__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_584/7
-    internal static object Run_yeccpars2_584_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_584_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_584_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_584_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_584_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_584_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 586L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                586L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 500L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                500L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_585/7
-    internal static object Run_yeccpars2_585_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_585_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_585_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_585_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_585_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_585_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_585__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_585__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_586/7
-    internal static object Run_yeccpars2_586_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_586_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_586_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_586_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_586_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_586_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 587L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                587L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_587/7
-    internal static object Run_yeccpars2_587_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_587_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_587_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_587_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_587_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_587_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_587__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_587__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_expr_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_588/7
-    internal static object Run_yeccpars2_588_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_588_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_588_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_588_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_588_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_588_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_588__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_strings_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_588__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_strings_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_589/7
-    internal static object Run_yeccpars2_589_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_589_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_589_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_589_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_589_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_589_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "sigil_suffix")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 590L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                590L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_590/7
-    internal static object Run_yeccpars2_590_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_590_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_590_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_590_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_590_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_590_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_590__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_sigil_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_590__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_sigil_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_591/7
-    internal static object Run_yeccpars2_591_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_591_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_591_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_591_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_591_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_591_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "!")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 95L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                95L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 96L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                96L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ",")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 592L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                592L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 104L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                104L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 106L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                106L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "]")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 408L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                408L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "andalso")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 114L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                114L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "orelse")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 122L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                122L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "|")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 409L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                409L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_594/7
-    internal static object Run_yeccpars2_594_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_594_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_594_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_594_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_594_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_594_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 595L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                595L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "=")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 318L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                318L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_344_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_595/7
-    internal static object Run_yeccpars2_595_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_595_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_595_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_595_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_595_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_595_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_595__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_expr_max_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_595__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_expr_max_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_596/7
-    internal static object Run_yeccpars2_596_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_596_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_596_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_596_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_596_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_596_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_596__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_596__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_598/7
-    internal static object Run_yeccpars2_598_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_598_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_598_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_598_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_598_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_598_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_598__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_pat_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_598__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_map_pat_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_599/7
-    internal static object Run_yeccpars2_599_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_599_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_599_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_599_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_599_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_599_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ".")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 600L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                600L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 601L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                601L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_599__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_599__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_name_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_600/7
-    internal static object Run_yeccpars2_600_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_600_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_600_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_600_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_600_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_600_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 604L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                604L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_603/7
-    internal static object Run_yeccpars2_603_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_603_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_603_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_603_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_603_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_603_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_603__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_603__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_604/7
-    internal static object Run_yeccpars2_604_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_604_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_604_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_604_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_604_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_604_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_604__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_604__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_605/7
-    internal static object Run_yeccpars2_605_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_605_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_605_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_605_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_605_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_605_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_605__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_605__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_record_pat_expr_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_607/7
-    internal static object Run_yeccpars2_607_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_607_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_607_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_607_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_607_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_607_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_607__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_exprs_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_607__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_exprs_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_608/7
-    internal static object Run_yeccpars2_608_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_608_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_608_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_608_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_608_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_608_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_608__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_argument_list_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_608__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_argument_list_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_609/7
-    internal static object Run_yeccpars2_609_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_609_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_609_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_609_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_609_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_609_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_609__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_expr_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_609__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_pat_expr_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_611/7
-    internal static object Run_yeccpars2_611_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_611_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_611_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_611_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_611_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_611_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_611__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_function_clause_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_611__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_function_clause_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_612/7
-    internal static object Run_yeccpars2_612_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_612_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_612_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_612_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_612_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_612_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "#")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 63L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                63L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "#_")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 64L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                64L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 791L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                791L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 31L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                31L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "catch")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 70L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                70L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "char")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 33L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                33L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "float")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 34L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                34L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "integer")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 35L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                35L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "sigil_prefix")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 37L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                37L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "string")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 38L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                38L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 40L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                40L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_29_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_29_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_613/7
-    internal static object Run_yeccpars2_613_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_613_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_613_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_613_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_613_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_613_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 618L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                618L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 619L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                619L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_614/7
-    internal static object Run_yeccpars2_614_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_614_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_614_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_614_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_614_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_614_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "#")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 756L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                756L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 757L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                757L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 758L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                758L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_616/7
-    internal static object Run_yeccpars2_616_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_616_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_616_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_616_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_616_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_616_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_616__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_attribute_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_616__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_attribute_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_617/7
-    internal static object Run_yeccpars2_617_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_617_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_617_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_617_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_617_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_617_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 626L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                626L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_618/7
-    internal static object Run_yeccpars2_618_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_618_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_618_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_618_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_618_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_618_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 619L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                619L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_619/7
-    internal static object Run_yeccpars2_619_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_619_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_619_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_619_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_619_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_619_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 620L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                620L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_619__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_spec_fun_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_619__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_spec_fun_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_620/7
-    internal static object Run_yeccpars2_620_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_620_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_620_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_620_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_620_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_620_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 621L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                621L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_621/7
-    internal static object Run_yeccpars2_621_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_621_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_621_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_621_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_621_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_621_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_621__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_spec_fun_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_621__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_spec_fun_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_623/7
-    internal static object Run_yeccpars2_623_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_623_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_623_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_623_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_623_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_623_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 751L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                751L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_624/7
-    internal static object Run_yeccpars2_624_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_624_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_624_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_624_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_624_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_624_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ";")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 749L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                749L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_624__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_sigs_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_624__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_sigs_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_625/7
-    internal static object Run_yeccpars2_625_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_625_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_625_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_625_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_625_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_625_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "when")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 737L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                737L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_625__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_sig_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_625__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_sig_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_626/7
-    internal static object Run_yeccpars2_626_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_626_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_626_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_626_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 634L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                634L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "...")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 635L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                635L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_cont_626/7
-    internal static object Run_yeccpars2_cont_626_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_cont_626_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_cont_626_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_cont_626_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "#")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 632L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                632L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 633L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                633L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u003C\u003C")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 636L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                636L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "[")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 637L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                637L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 638L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                638L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "char")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 639L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                639L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "fun")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 640L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                640L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "integer")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 641L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                641L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 643L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                643L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_627/7
-    internal static object Run_yeccpars2_627_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_627_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_627_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_627_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_627_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_627_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "*")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 97L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                97L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 98L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                98L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 100L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                100L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "..")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 681L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                681L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "/")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 102L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                102L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "and")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 113L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                113L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "band")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 115L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                115L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 116L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                116L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsl")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 117L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                117L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bsr")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 118L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                118L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bxor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 119L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                119L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "div")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 120L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                120L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "or")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 121L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                121L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "rem")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 123L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                123L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "xor")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 125L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                125L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "|")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 735L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                735L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_627__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_627__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_628/7
-    internal static object Run_yeccpars2_628_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_628_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_628_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_628_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_628_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_628_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 732L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                732L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_629/7
-    internal static object Run_yeccpars2_629_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_629_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_629_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_629_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_629_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_629_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ",")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 730L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                730L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_629__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_types_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_629__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_types_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_630/7
-    internal static object Run_yeccpars2_630_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_630_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_630_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_630_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_630_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_630_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 678L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                678L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_631/7
-    internal static object Run_yeccpars2_631_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_631_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_631_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_631_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_631_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_631_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_631__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_631__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_632/7
-    internal static object Run_yeccpars2_632_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_632_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_632_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_632_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_632_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_632_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 700L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                700L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "{")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 701L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                701L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_633/7
-    internal static object Run_yeccpars2_633_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_633_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_633_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_633_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_633_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_633_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_634/7
-    internal static object Run_yeccpars2_634_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_634_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_634_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_634_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_634_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_634_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "-\u003E")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 696L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                696L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_635/7
-    internal static object Run_yeccpars2_635_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_635_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_635_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_635_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_635_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_635_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 693L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                693L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_636/7
-    internal static object Run_yeccpars2_636_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_636_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_636_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_636_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_636_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_636_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u003E\u003E")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 671L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                671L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 672L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                672L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_637/7
-    internal static object Run_yeccpars2_637_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_637_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_637_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_637_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_637_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_637_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "]")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 664L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                664L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_638/7
-    internal static object Run_yeccpars2_638_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_638_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_638_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_638_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_638_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_638_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 653L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                653L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ":")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 654L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                654L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_638__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_638__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_639/7
-    internal static object Run_yeccpars2_639_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_639_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_639_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_639_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_639_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_639_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_639__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_639__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_640/7
-    internal static object Run_yeccpars2_640_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_640_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_640_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_640_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_640_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_640_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 649L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                649L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_641/7
-    internal static object Run_yeccpars2_641_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_641_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_641_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_641_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_641_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_641_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = Pass_erl_parse.Run_yeccpars2_641__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_641__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_642/7
-    internal static object Run_yeccpars2_642_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_642_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_642_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_642_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_642_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_642_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "::")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 647L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                647L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            object temp2 = Pass_erl_parse.Run_yeccpars2_642__1(arg3);
-            _ = temp2;
-            object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp3, arg1, arg2, temp2, arg4, arg5, arg6));
+        object temp2 = Pass_erl_parse.Run_yeccpars2_642__1(arg3);
+        _ = temp2;
+        object temp3 = Builtin("erlang", "hd", new object[] { arg2 });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp3,
+            arg1,
+            arg2,
+            temp2,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_643/7
-    internal static object Run_yeccpars2_643_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_643_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_643_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_643_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_643_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_643_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 645L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                645L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_644/7
-    internal static object Run_yeccpars2_644_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_644_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_644_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_644_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_644_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_644_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "}")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 646L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                646L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_645/7
-    internal static object Run_yeccpars2_645_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_645_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_645_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_645_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_645_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_645_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp4 = Pass_erl_parse.Run_yeccpars2_645__1(arg3);
-            _ = temp4;
-            object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp5, arg1, cons3.Tail, temp4, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp4 = Pass_erl_parse.Run_yeccpars2_645__1(arg3);
+        _ = temp4;
+        object temp5 = Builtin("erlang", "hd", new object[] { cons3.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp5,
+            arg1,
+            cons3.Tail,
+            temp4,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_646/7
-    internal static object Run_yeccpars2_646_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_646_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_646_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_646_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_646_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_646_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_646__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_646__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_648/7
-    internal static object Run_yeccpars2_648_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_648_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_648_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_648_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_648_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_648_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_648__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_type_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_648__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_top_type_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_649/7
-    internal static object Run_yeccpars2_649_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_649_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_649_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_649_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_649_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_649_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 626L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                626L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 651L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                651L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_650/7
-    internal static object Run_yeccpars2_650_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_650_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_650_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_650_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_650_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_650_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 652L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                652L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_651/7
-    internal static object Run_yeccpars2_651_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_651_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_651_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_651_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_651_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_651_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp5 = Pass_erl_parse.Run_yeccpars2_651__1(arg3);
-            _ = temp5;
-            object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp6, arg1, cons4.Tail, temp5, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp5 = Pass_erl_parse.Run_yeccpars2_651__1(arg3);
+        _ = temp5;
+        object temp6 = Builtin("erlang", "hd", new object[] { cons4.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp6,
+            arg1,
+            cons4.Tail,
+            temp5,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_652/7
-    internal static object Run_yeccpars2_652_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_652_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_652_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_652_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_652_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_652_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp6 = Pass_erl_parse.Run_yeccpars2_652__1(arg3);
-            _ = temp6;
-            object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp7, arg1, cons5.Tail, temp6, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp6 = Pass_erl_parse.Run_yeccpars2_652__1(arg3);
+        _ = temp6;
+        object temp7 = Builtin("erlang", "hd", new object[] { cons5.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp7,
+            arg1,
+            cons5.Tail,
+            temp6,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_653/7
-    internal static object Run_yeccpars2_653_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_653_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_653_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_653_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_653_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_653_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 661L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                661L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_654/7
-    internal static object Run_yeccpars2_654_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_654_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_654_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_654_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_654_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_654_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "atom")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 655L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                655L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_655/7
-    internal static object Run_yeccpars2_655_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_655_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_655_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_655_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_655_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_655_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is "(")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 656L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                656L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_656/7
-    internal static object Run_yeccpars2_656_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_656_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_656_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_656_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_656_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_656_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 658L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                658L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "\u002B")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 27L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                27L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "-")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 28L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                28L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "bnot")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 32L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                32L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "not")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 36L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                36L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
         if (arg1 is "var")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 642L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                642L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccpars2_cont_626_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_657/7
-    internal static object Run_yeccpars2_657_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_657_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_657_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_657_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_657_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_657_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 659L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                659L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
     // erl_parse:yeccpars2_658/7
-    internal static object Run_yeccpars2_658_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_658_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_658_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_658_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_658_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_658_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp7 = Pass_erl_parse.Run_yeccpars2_658__1(arg3);
-            _ = temp7;
-            object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp8, arg1, cons6.Tail, temp7, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp7 = Pass_erl_parse.Run_yeccpars2_658__1(arg3);
+        _ = temp7;
+        object temp8 = Builtin("erlang", "hd", new object[] { cons6.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp8,
+            arg1,
+            cons6.Tail,
+            temp7,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_659/7
-    internal static object Run_yeccpars2_659_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_659_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_659_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_659_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_659_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_659_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-            object temp2 = arg2;
-            if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7))
-            {
-                throw Failure("badmatch", temp2);
-            }
-            _ = temp2;
-            object temp8 = Pass_erl_parse.Run_yeccpars2_659__1(arg3);
-            _ = temp8;
-            object temp9 = Builtin("erlang", "hd", new object[] { cons7.Tail });
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(temp9, arg1, cons7.Tail, temp8, arg4, arg5, arg6));
+        object temp2 = arg2;
+        if (!(temp2 is Link cons3 && cons3.Tail is Link cons4 && cons4.Tail is Link cons5 && cons5.Tail is Link cons6 && cons6.Tail is Link cons7))
+        {
+            throw Failure("badmatch", temp2);
+        }
+        _ = temp2;
+        object temp8 = Pass_erl_parse.Run_yeccpars2_659__1(arg3);
+        _ = temp8;
+        object temp9 = Builtin("erlang", "hd", new object[] { cons7.Tail });
+
+        return Transfer(() => Pass_erl_parse.Step_Run_yeccgoto_type_7(
+            temp9,
+            arg1,
+            cons7.Tail,
+            temp8,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
     // erl_parse:yeccpars2_660/7
-    internal static object Run_yeccpars2_660_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Run_yeccpars2_660_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
-        return CompleteTransfers(Step_Run_yeccpars2_660_7(arg0, arg1, arg2, arg3, arg4, arg5, arg6));
+        return CompleteTransfers(Step_Run_yeccpars2_660_7(
+            arg0,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            arg5,
+            arg6
+        ));
     }
 
-    internal static object Step_Run_yeccpars2_660_7(object arg0, object arg1, object arg2, object arg3, object arg4, object arg5, object arg6)
+    internal static object Step_Run_yeccpars2_660_7(
+        object arg0,
+        object arg1,
+        object arg2,
+        object arg3,
+        object arg4,
+        object arg5,
+        object arg6
+    )
     {
         if (arg1 is ")")
         {
-            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(arg0, 662L, arg2, arg3, arg4, arg5, arg6));
+            return Transfer(() => Pass_erl_parse.Step_Run_yeccpars1_7(
+                arg0,
+                662L,
+                arg2,
+                arg3,
+                arg4,
+                arg5,
+                arg6
+            ));
         }
-            return Pass_erl_parse.Run_yeccerror_1(arg4);
+
+        return Pass_erl_parse.Run_yeccerror_1(arg4);
     }
 
 }
