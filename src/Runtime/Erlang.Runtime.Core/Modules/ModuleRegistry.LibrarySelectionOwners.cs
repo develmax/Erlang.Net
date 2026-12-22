@@ -24,13 +24,13 @@ public sealed partial class ModuleRegistry
             throw StartupOwnerFailure(module);
         if (!hasImage && !preloaded && !loaded && entries.Length == 0)
         {
-            if (choice.Backend != RuntimeModuleBackend.Beam)
+            if (choice.Backend == RuntimeModuleBackend.Managed)
                 throw StartupOwnerFailure(module);
 
             return null;
         }
         // init owns an empty bootstrap descriptor until the first real image is published.
-        if (module == InitializationNames.Module && choice.Backend == RuntimeModuleBackend.Beam
+        if (module == InitializationNames.Module && choice.Backend != RuntimeModuleBackend.Managed
             && hasImage && loaded && entries.Length == 0 && initializerDescriptor is not null
             && ReferenceEquals(image, initializerImage)
             && ReferenceEquals(codeDescriptors.GetValueOrDefault(module), initializerDescriptor))
@@ -46,7 +46,7 @@ public sealed partial class ModuleRegistry
                 || !managed && !IsNativeEntry(key.Module, key.Function, key.Arity))
                 throw StartupOwnerFailure(module);
         }
-        if (!managed && choice.Backend != RuntimeModuleBackend.Beam)
+        if (!managed && choice.Backend == RuntimeModuleBackend.Managed)
             throw StartupOwnerFailure(module);
 
         return image;

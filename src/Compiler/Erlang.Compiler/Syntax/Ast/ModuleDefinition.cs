@@ -102,7 +102,35 @@ public sealed partial record ModuleDefinition(
         });
     }
 
-    private void PublishExports(ModuleRegistry target, ModuleCodeImage image, ModuleCodeDescriptor descriptor)
+    public RuntimeModuleSelection SelectClr(IEnumerable<string>? dependencies = null)
+    {
+        if (OnLoadFunction is not null)
+            throw new InvalidOperationException(CodeGenerationDiagnostics.OnLoadRequiresAsyncRegistration);
+
+        return RuntimeModuleSelection.Clr(
+            Name,
+            dependencies ?? [],
+            this,
+            Exports,
+            (registry, primitives) =>
+            {
+                registry.PublishModule(Name);
+                PublishExports(
+                    registry,
+                    registry.CurrentCodeImage(Name)!,
+                    DescribeSource(),
+                    primitives
+                );
+            }
+        );
+    }
+
+    private void PublishExports(
+        ModuleRegistry target,
+        ModuleCodeImage image,
+        ModuleCodeDescriptor descriptor,
+        IReadOnlyDictionary<(string, int), ErlangFunction>? primitives = null
+    )
     {
         AtomNameRegistry.Observe(Name);
         foreach (string atom in ScannedAtomNames)
@@ -111,6 +139,18 @@ public sealed partial record ModuleDefinition(
             AtomNameRegistry.Observe(function.Name);
         target.PublishModule(Name);
         foreach (var export in Exports)
+        {
+            if (primitives != null && primitives.TryGetValue(export, out var body))
+            {
+                target.RegisterSource(
+                    Name,
+                    export.Name,
+                    export.Arity,
+                    body,
+                    this
+                );
+                continue;
+            }
             target.RegisterCanonicalSource507(
                 Name,
                 export.Name,
@@ -124,6 +164,7 @@ public sealed partial record ModuleDefinition(
                 ),
                 this
             );
+        }
         target.PublishModule(Name);
         target.PublishModuleCode(Name, descriptor);
     }

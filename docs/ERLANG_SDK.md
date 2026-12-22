@@ -2,6 +2,8 @@
 
 The local SDK builds pure Erlang projects with the repository compiler. The reference release is OTP 29.2.1. The toolchain stays in the SDK package. Published applications reference the runtime and the execution components selected at restore.
 
+For per-module Managed, Clr and Beam dependencies, see [OTP application packages](OTP_PACKAGES.md).
+
 ## Package the solution locally
 
 Run the two commands in order. The pack project consumes the existing configuration outputs. The default path is artifacts/erlang-feed. Pass -p:IncludeOriginalOtp=false on the second command to omit the original OTP application packages.

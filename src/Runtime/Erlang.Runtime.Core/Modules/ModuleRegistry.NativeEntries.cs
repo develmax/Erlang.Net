@@ -7,6 +7,10 @@ public sealed partial class ModuleRegistry
         lock (gate)
         {
             var signature = (module, function, arity);
+            if (codeImages.GetValueOrDefault(module)?.ClrPrimitives is { } primitives
+                && primitives.TryGetValue((function, arity), out var primitive)
+                && ReferenceEquals(functions.GetValueOrDefault(signature), primitive))
+                return true;
             if (sourceOwners.GetValueOrDefault(signature) is PreparedBeamImage prepared
                 && ReferenceEquals(codeImages.GetValueOrDefault(module), prepared.ExecutionIdentity.Image))
                 return prepared.ExecutionIdentity.NativePrimitives.ContainsKey((function, arity));

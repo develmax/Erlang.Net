@@ -112,12 +112,13 @@ public sealed partial class ModuleRegistry
             return;
         bool self = caller.Module == module;
         bool declared = self || caller.Dependencies.Contains(module, StringComparer.Ordinal);
-        bool chosen = plan.Request.Modules.Any(choice => choice.Module == module);
+        var selection = plan.Request.Modules.FirstOrDefault(choice => choice.Module == module);
+        bool chosen = selection is not null;
         if (caller.RegistryImports && !chosen && !declared)
             return;
         bool exists = selectedBeam
             ? target!.Code.Exports.Any(export => export.Name == function && export.Arity == import.Arity)
-            : functions.ContainsKey((module, function, import.Arity));
+            : selection?.ClrExports?.Contains((function, import.Arity)) ?? functions.ContainsKey((module, function, import.Arity));
         if (!declared || !chosen || !exists)
             throw new InvalidOperationException(LibrarySelectionNames.Dependency + LibrarySelectionNames.ContextSeparator + caller.Module
                 + LibrarySelectionNames.DependencyArrow + module + LibrarySelectionNames.FunctionSeparator + function
@@ -131,6 +132,23 @@ public sealed partial class ModuleRegistry
         lock (gate)
         {
             ValidateStartupPreparation802(plan);
+            foreach (var choice in plan.Request.Modules.Where(c => c.Backend == RuntimeModuleBackend.Clr))
+            {
+                string module = choice.Module;
+                var primitives = new Dictionary<(string, int), ErlangFunction>();
+                foreach (var (function, arity) in choice.ClrExports!)
+                {
+                    if (!IsNativeEntry(module, function, arity))
+                        continue;
+                    var key = (module, function, arity);
+                    primitives.Add((function, arity), functions[key]);
+                }
+                if (loadedModules.ContainsKey(module))
+                    DeleteModule(module);
+                choice.PublishClr!(this, primitives);
+                codeImages[module].ClrPrimitives = primitives;
+                plan.ClrImages.Add(module, codeImages[module]);
+            }
             PreparedBeamImage[] ordinary = plan.Images.Values.Where(image => !image.HasOnLoad)
                 .OrderBy(image => image.Name, StringComparer.Ordinal).ToArray();
             if (ordinary.Length == 0)
@@ -149,12 +167,12 @@ public sealed partial class ModuleRegistry
             foreach (RuntimeModuleSelection choice in plan.Request.Modules)
             {
                 bool beam = plan.Images.TryGetValue(choice.Module, out PreparedBeamImage? prepared);
-                ModuleCodeImage expected = beam ? prepared!.ExecutionIdentity.Image : plan.BootstrapImages[choice.Module];
+                ModuleCodeImage expected = beam ? prepared!.ExecutionIdentity.Image : plan.ClrImages.GetValueOrDefault(choice.Module) ?? plan.BootstrapImages[choice.Module];
                 var exports = functions.Where(pair => pair.Key.Module == choice.Module).ToArray();
                 if (oldCode.ContainsKey(choice.Module) || !ReferenceEquals(codeImages.GetValueOrDefault(choice.Module), expected)
                     || exports.Length == 0 || exports.Any(pair => beam
                         ? !ReferenceEquals(sourceOwners.GetValueOrDefault(pair.Key), prepared)
-                        : sourceOwners.ContainsKey(pair.Key)))
+                        : !ReferenceEquals(sourceOwners.GetValueOrDefault(pair.Key), choice.ClrOwner)))
                     throw new InvalidOperationException(LibrarySelectionNames.Owner + LibrarySelectionNames.ContextSeparator + choice.Module);
                 var primitiveBodies = beam ? prepared!.ExecutionIdentity.NativePrimitives.Values : Array.Empty<ErlangFunction>();
                 var assemblies = (beam ? primitiveBodies : exports.Select(pair => pair.Value))

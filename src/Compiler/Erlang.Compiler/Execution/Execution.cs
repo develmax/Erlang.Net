@@ -247,6 +247,9 @@ public static partial class Execution
                 }
             }
 
+            if (image?.ClrPrimitives is { } primitives && primitives.TryGetValue((function, arguments.Count), out var primitive))
+                return await primitive(context, arguments);
+
             var definition = module.Functions.FirstOrDefault(f => f.Name == function && f.Arity == arguments.Count) ?? throw new ErlangException(ErlangErrorReasons.UndefinedFunction);
             var selection = await Select(
                 definition.Clauses,

@@ -24,7 +24,11 @@ try
     if (args.FirstOrDefault() == "--")
         args = args[1..];
 
+#if ERLANG_OTP
+    await using var runtime = await Erlang.Otp.OtpApplication.StartAsync();
+#else
     await using var runtime = new ProcessRuntime();
+#endif
     var images = new List<PreparedBeamImage>();
     var modules = new Dictionary<string, (string Family, Action<ModuleRegistry>? Clr, Assembly? Beam, bool PreferBeam)>(StringComparer.Ordinal);
     try

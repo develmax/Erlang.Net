@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2650 - OTP application variants
+
+Extend cross-application execution tests to include native providers, explicit callback ordering and downstream package consumers. Run the full regression and required platform gates before release. Keep the earlier part 2649 full run associated with its own revision. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
 ## Part 2649 - Independent BEAM execution and structural format
 
 Check Linux and the remaining CI lanes for the new dependency graph. Keep engine delivery independent of the shared loader and exercise additional consumer environments before any public package release. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).

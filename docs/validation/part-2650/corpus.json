@@ -1,0 +1,44 @@
+{
+  "Reference": "OTP-29.2.1",
+  "Prepared": 1366,
+  "Generated": 1366,
+  "Compiled": 1366,
+  "Shipped": 1323,
+  "Initialized": 1323,
+  "Samples": [
+    {
+      "target": "lib/stdlib-8.1.3/ebin/gb_sets.beam",
+      "initialized": true,
+      "function": "is_element",
+      "value": "g3cEdHJ1ZQ==",
+      "error": null
+    },
+    {
+      "target": "lib/stdlib-8.1.3/ebin/queue.beam",
+      "initialized": true,
+      "function": "reverse",
+      "value": "g2gCbAAAAAJ3AWF3AWJqbAAAAAF3AWNq",
+      "error": null
+    },
+    {
+      "target": "lib/stdlib-8.1.3/ebin/gb_trees.beam",
+      "initialized": true,
+      "function": "lookup",
+      "value": "g2gCdwV2YWx1ZXcBYw==",
+      "error": null
+    },
+    {
+      "target": "lib/stdlib-8.1.3/ebin/ordsets.beam",
+      "initialized": true,
+      "function": "union",
+      "value": "g2wAAAADdwFhdwFidwFjag==",
+      "error": null
+    }
+  ],
+  "OracleETF": [
+    "g3cEdHJ1ZQ==",
+    "g2gCbAAAAAJ3AWF3AWJqbAAAAAF3AWNq",
+    "g2gCdwV2YWx1ZXcBYw==",
+    "g2wAAAADdwFhdwFidwFjag=="
+  ]
+}

@@ -5,7 +5,7 @@ namespace Erlang;
 
 internal static class BeamStructureReader
 {
-    public static BeamStructure Read(ReadOnlyMemory<byte> input, EtfDecodeOptions? decoding = null)
+    public static BeamStructure Read(ReadOnlyMemory<byte> input, EtfDecodeOptions? decoding = null, bool decodeLiterals = true)
     {
         byte[] owned = ObservedPayloadStorage.Code(input.ToArray());
         var outer = new BeamCursor(owned);
@@ -26,7 +26,7 @@ internal static class BeamStructureReader
         IReadOnlyList<BeamImport> imports = ReadImports(Required(selected, BeamWire.ImportsChunk), atoms.Count);
         IReadOnlyList<BeamExport> exports = ReadExports(Required(selected, BeamWire.ExportsChunk), atoms.Count);
 
-        IReadOnlyList<Term> literals = selected.TryGetValue(BeamLiteralWire.Chunk, out BeamChunk? literalChunk) && literalChunk.Payload.Length != 0
+        IReadOnlyList<Term> literals = decodeLiterals && selected.TryGetValue(BeamLiteralWire.Chunk, out BeamChunk? literalChunk) && literalChunk.Payload.Length != 0
             ? BeamLiteralReader.Read(literalChunk.Payload, decoding)
             : Array.Empty<Term>();
 

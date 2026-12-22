@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2650 - OTP application variants
+
+The resolver uses startup requirements and static import data. Dynamic calls may require explicit roots. Automatic on_load staging, external dependencies and whole-application behavior remain separate checks. The host backend switch does not override OTP selections. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
 ## Part 2649 - Independent BEAM execution and structural format
 
 BeamFile.Read returns structural declarations. A successful read does not establish that the loader can admit the instructions or that the module executes identically to ERTS. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).

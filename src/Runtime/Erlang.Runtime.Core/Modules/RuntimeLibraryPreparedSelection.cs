@@ -42,6 +42,8 @@ internal sealed class RuntimeLibraryPreparedSelection : IDisposable
     internal IReadOnlyList<string> OnLoadOrder { get; }
     internal IReadOnlyDictionary<(string Module, string Function, int Arity), ErlangFunction> BootstrapBindings802 { get; }
 
+    internal Dictionary<string, ModuleCodeImage> ClrImages { get; } = new(StringComparer.Ordinal);
+
     public void Dispose()
     {
         foreach (PreparedBeamImage image in Images.Values) image.Dispose();

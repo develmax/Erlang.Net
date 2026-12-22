@@ -9,8 +9,14 @@ public sealed record BeamFile(
 {
     // Structural inspection only. Loading and execution have separate admission checks.
     public static BeamFile Read(ReadOnlyMemory<byte> image)
+        => Describe(BeamStructureReader.Read(image));
+
+    // Import indexing never interprets ETF literals. This is not a loadability check.
+    public static BeamFile ReadMetadata(ReadOnlyMemory<byte> image)
+        => Describe(BeamStructureReader.Read(image, decodeLiterals: false));
+
+    private static BeamFile Describe(BeamStructure structure)
     {
-        BeamStructure structure = BeamStructureReader.Read(image);
 
         string Atom(int index) => index > 0 && index < structure.Atoms.Count && structure.Atoms[index] is string value
             ? value

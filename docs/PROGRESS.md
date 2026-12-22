@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2650 - OTP application variants
+
+The local feed now has 34 Beam, 34 Clr, four Managed and 34 family packages. The OTP SDK resolves module dependencies at restore and starts the selected implementations. All 18 installed-package checks and 146 focused runtime cases passed on Windows. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
 ## Part 2649 - Independent BEAM execution and structural format
 
 Windows Release builds the standalone BEAM reader and optional VM. The SDK matrix passes all 17 checks, including real OTP 29.2.1 execution and a format-only consumer. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).

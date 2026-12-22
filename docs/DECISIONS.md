@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2650 - OTP application variants
+
+Resolve module edges once in the host project before NuGet collection. Keep graph cycles out of package metadata. Use first-class CLR selections with image-local native bindings, startup ownership checks, old code purge and runtime snapshots. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
 ## Part 2649 - Independent BEAM execution and structural format
 
 The interpreter owns the register file, calls, binary operations and receive execution. Runtime.Core exposes a typed provider contract and discovers the optional engine once. The scheduler, process state, shared loader and execution admission stay in Core. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).

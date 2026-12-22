@@ -1,0 +1,20 @@
+<Project>
+  <Target Name="ResolveErlangOtp" BeforeTargets="CollectPackageReferences;PrepareForBuild" Condition="'@(ErlangOtp)' != ''">
+    <PropertyGroup>
+      <DefineConstants>$(DefineConstants);ERLANG_OTP</DefineConstants>
+      <_OtpDir>$(IntermediateOutputPath)otp/</_OtpDir>
+      <_OtpTool>$(MSBuildThisFileDirectory)../tools/Erlang.Otp.Sdk.dll</_OtpTool>
+    </PropertyGroup>
+    <MakeDir Directories="$(_OtpDir)" />
+    <WriteLinesToFile File="$(_OtpDir)requests.txt" Lines="default=$(ErlangOtpDefaultBackend);@(ErlangOtp->'%(Identity)=%(Backend)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Exec Command="dotnet &quot;$(_OtpTool)&quot; resolve &quot;$(_OtpDir)requests.txt&quot;" />
+    <ReadLinesFromFile File="$(_OtpDir)packages.txt">
+      <Output TaskParameter="Lines" ItemName="_OtpPackages" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_OtpPackages Remove="@(PackageReference)" />
+      <PackageReference Include="@(_OtpPackages)" Version="[0.1.0]" />
+      <Compile Include="$(_OtpDir)OtpApplication.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

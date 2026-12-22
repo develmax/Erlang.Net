@@ -21,17 +21,24 @@ internal static class ManagedCorpus
         try
         {
             string code = CodeGeneration.CompileModuleFile(source, library, buildProfile: profile);
+            bool package = Environment.GetEnvironmentVariable("ERLANG_CORPUS_OTP_PACKAGES") == "1";
+            if (package)
+            {
+                string portable = relative.Replace('\\', '/');
+                code = code.Replace(source.Replace("\\", "\\\\"), portable, StringComparison.Ordinal)
+                    .Replace(source, portable, StringComparison.Ordinal);
+            }
             string path = Path.Combine(report + ".sources", Path.ChangeExtension(target, ".g.cs"));
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(path, code);
             stage = "RoslynFailed";
             var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path);
             var compilation = CSharpCompilation.Create(
-                Path.GetFileNameWithoutExtension(source),
+                (package ? "Erlang.Otp.Generated." : "") + Path.GetFileNameWithoutExtension(source),
                 [tree],
                 References,
                 new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
-                    concurrentBuild: false)
+                    deterministic: package, concurrentBuild: false)
             );
             using var image = new MemoryStream();
             var result = compilation.Emit(image);

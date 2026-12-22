@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2650 - OTP application variants
+
+The build tool uses NuGet.Packaging and NuGet.Common supplied with the pinned SDK. Generated libraries depend on Erlang.Net.Runtime.Clr. The optional SDK has no application runtime assets. Preserve the shared Managed bootstrap and the OTP license material. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
 ## Part 2649 - Independent BEAM execution and structural format
 
 Erlang.Net.Beam.Format depends on Serialization and Terms. The core uses format services for loader operations. The optional VM depends on Core. No new third-party dependency was introduced. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
