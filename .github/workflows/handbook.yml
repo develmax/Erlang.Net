@@ -1,10 +1,10 @@
 name: Developer handbook
 on:
   pull_request:
-    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/handbook.py', '.github/workflows/handbook.yml']
+    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/Erlang.Handbook/**', '.github/workflows/handbook.yml']
   push:
     branches: [main]
-    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/handbook.py', '.github/workflows/handbook.yml']
+    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/Erlang.Handbook/**', '.github/workflows/handbook.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,11 +22,10 @@ jobs:
             docs/handbook
             docs/brand
             tools/Build
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-dotnet@v5
         with:
-          python-version: '3.13'
-      - run: python -m pip install Markdown==3.8.2
-      - run: python tools/Build/handbook.py
+          dotnet-version: '10.0.400'
+      - run: dotnet run --project tools/Build/Erlang.Handbook
       - uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/handbook/site

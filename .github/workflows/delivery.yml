@@ -13,6 +13,8 @@ on:
       package:
         description: 'Optional exact NuGet ID when component is nuget'
         type: string
+env:
+  MARKETPLACE_PUBLISHER: ${{ vars.MARKETPLACE_PUBLISHER }}
 permissions:
   contents: read
 concurrency:
@@ -54,9 +56,6 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.13'
       - name: Check inputs and locate the editor
         env:
           COMPONENT: ${{ inputs.component }}
@@ -67,8 +66,20 @@ jobs:
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           if (!$vs) { throw 'Visual Studio 2026 required' }
           "VS_ROOT=$vs" >> $env:GITHUB_ENV
-      - run: python tools/Build/test_delivery.py
-      - run: python tools/Build/delivery.py $env:VERSION_TAG --separate-examples
+      - run: dotnet run --project tools/Build/Erlang.Delivery -- test
+      - run: dotnet run --no-build --project tools/Build/Erlang.Delivery -- build $env:VERSION_TAG --separate-examples
+      - name: Rehearse publication without credentials
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          $selection = @()
+          if ($env:PACKAGE) { $selection += $env:PACKAGE }
+          $ids = dotnet run --no-build --project tools/Build/Erlang.Delivery -- verify $env:VERSION_TAG artifacts/delivery @selection
+          if ($LASTEXITCODE -or !$ids) { throw 'Invalid distribution' }
+          "## $env:VERSION_TAG publication plan" >> $env:GITHUB_STEP_SUMMARY
+          "NuGet packages in dependency order ($($ids.Count))" >> $env:GITHUB_STEP_SUMMARY
+          $ids | ForEach-Object { "- $_" >> $env:GITHUB_STEP_SUMMARY }
+          Get-ChildItem artifacts/delivery/*.vsix | ForEach-Object { "- $($_.Name)" >> $env:GITHUB_STEP_SUMMARY }
       - uses: actions/upload-artifact@v4
         with:
           name: distribution
@@ -81,12 +92,21 @@ jobs:
     environment: release
     permissions:
       contents: write
+      id-token: write
     env:
       COMPONENT: ${{ inputs.component || 'all' }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: |
+            docs/handbook
+            tools/Build
+      - name: Only publish commits reachable from main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE) { throw 'Select a tag on main' }
       - uses: actions/download-artifact@v5
         with:
           name: distribution
@@ -97,37 +117,80 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
-      - name: Publish NuGet packages and symbols
+      - uses: actions/setup-node@v5
+        if: env.COMPONENT == 'all' || env.COMPONENT == 'vscode'
+        with:
+          node-version: '22'
+      - name: Check publisher configuration before the first upload
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+          HAS_KEY: ${{ secrets.NUGET_API_KEY != '' }}
+          HAS_VS_TOKEN: ${{ secrets.VS_MARKETPLACE_PAT != '' }}
+          HAS_CODE_TOKEN: ${{ secrets.VSCE_PAT != '' }}
+        run: |
+          if ($env:COMPONENT -in 'all','nuget') {
+            if (!$env:NUGET_USER -and $env:HAS_KEY -ne 'true') { throw 'Set NUGET_USER or NUGET_API_KEY' }
+          }
+          if ($env:COMPONENT -in 'all','vscode','visualstudio') {
+            $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
+            if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Set repository variable MARKETPLACE_PUBLISHER before building' }
+          }
+          if ($env:COMPONENT -in 'all','visualstudio') {
+            $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
+            $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
+            if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
+            if ($env:HAS_VS_TOKEN -ne 'true') {
+              $help = & $tool publish -help 2>&1 | Out-String
+              if ($help -notmatch 'oidc') { throw 'Use a runner with VsixPublisher OIDC support or set VS_MARKETPLACE_PAT' }
+              $global:LASTEXITCODE = 0
+            }
+            "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
+            Copy-Item dist/marketplace.json tools/Build/marketplace.json
+          }
+          if ($env:COMPONENT -in 'all','vscode') {
+            $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.0.0' }
+            npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
+            if ($LASTEXITCODE) { throw 'Cannot install vsce' }
+            "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
+          }
+      - name: Exchange GitHub identity for a temporary NuGet key
+        if: (env.COMPONENT == 'all' || env.COMPONENT == 'nuget') && vars.NUGET_USER != ''
+        uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push NuGet packages with adjacent symbols
         if: env.COMPONENT == 'all' || env.COMPONENT == 'nuget'
         env:
-          KEY: ${{ secrets.NUGET_API_KEY }}
+          KEY: ${{ steps.nuget.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
           PACKAGE: ${{ inputs.package }}
         run: |
-          if (!$env:KEY) { throw 'Missing NuGet key' }
-          $suffix = '.' + $env:GITHUB_REF_NAME.Substring(1) + '.nupkg'
-          $files = Get-ChildItem dist/nuget/*.nupkg | Where-Object { !$env:PACKAGE -or $_.Name -eq ($env:PACKAGE + $suffix) }
-          if (!$files) { throw 'Unknown package ID' }
-          foreach ($file in $files) {
-            dotnet nuget push $file.FullName --api-key $env:KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
-            if ($LASTEXITCODE) { throw "Push failed for $file" }
+          if (!$env:KEY) { throw 'Missing NuGet credential' }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $ids = Get-Content dist/publish-order.txt | Where-Object { !$env:PACKAGE -or $_ -eq $env:PACKAGE }
+          if (!$ids) { throw 'Unknown package ID' }
+          foreach ($id in $ids) {
+            dotnet nuget push "dist/nuget/$id.$version.nupkg" --api-key $env:KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            if ($LASTEXITCODE) { throw "Push failed for $id" }
           }
       - name: Publish VS Code
         if: env.COMPONENT == 'all' || env.COMPONENT == 'vscode'
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
-          if (!$env:VSCE_PAT) { throw 'Missing VS Code token' }
           $file = (Get-Item dist/Erlang.Net.VSCode-*.vsix).FullName
-          npx --yes @vscode/vsce@3 publish --packagePath $file --skip-duplicate
+          $auth = @()
+          if (!$env:VSCE_PAT) { $auth += '--oidc' }
+          & $env:CODE_PUBLISHER publish --packagePath $file --skip-duplicate @auth
       - name: Publish Visual Studio
         if: env.COMPONENT == 'all' || env.COMPONENT == 'visualstudio'
         env:
           TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
         run: |
-          if (!$env:TOKEN) { throw 'Missing Visual Studio token' }
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           $file = (Get-Item dist/Erlang.Net.VisualStudio-*.vsix).FullName
-          & "$vs\VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe" publish -payload $file -publishManifest tools/Build/marketplace.json -personalAccessToken $env:TOKEN
+          $auth = @('-oidc')
+          if ($env:TOKEN) { $auth = @('-personalAccessToken', $env:TOKEN) }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest tools/Build/marketplace.json @auth
       - name: Attach archives and checksums
         if: env.COMPONENT == 'all' || env.COMPONENT == 'github'
         env:

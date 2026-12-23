@@ -1,0 +1,19 @@
+if (args is ["test"])
+{
+    DeliveryTests.Run();
+}
+else if (args is ["build", _] or ["build", _, "--separate-examples"])
+{
+    Distribution.Build(ReleasePlan.VersionOf(args[1]), args.Length == 2);
+}
+else if (args is ["verify", _, _] or ["verify", _, _, _])
+{
+    var version = ReleasePlan.VersionOf(args[1]);
+    var files = ReleasePlan.Verify(args[2], version);
+    foreach (string name in ReleasePlan.Select(files, args.ElementAtOrDefault(3)))
+        Console.WriteLine(name);
+}
+else
+{
+    throw new ArgumentException(DeliveryErrors.Usage);
+}

@@ -1,5 +1,7 @@
 # Project progress
 
+[Release setup](handbook/Releases.md) now covers automated tag publication with GitHub OIDC, separate component retries and a C# distribution verifier.
+
 [Developer handbook](handbook/Home.md) covers application builds, interop, editors and distribution. See [delivery evidence](validation/part-2680/README.md) for verification scope.
 
 ## Part 2676 - Domain names and BEAM reader compatibility

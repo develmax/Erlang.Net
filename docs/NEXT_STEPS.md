@@ -1,5 +1,7 @@
 # Next steps
 
+Before tagging, verify the publisher accounts, environment and policies in [release setup](handbook/Releases.md).
+
 Verify [tagged distribution](handbook/Releases.md) on a protected tag after the Windows build passes. Confirm package ownership and enable Pages and Wiki before deployment.
 
 ## Part 2676 - Domain names and BEAM reader compatibility

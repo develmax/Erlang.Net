@@ -2,16 +2,17 @@
 
 ## Build without publishing
 
-Use a clean disposable checkout on Windows x64 with Python 3.13, PowerShell 7, .NET SDK 10.0.400, Visual Studio 2026 and the .NET Framework 4.8 targeting pack. Set VS_ROOT to the Visual Studio installation directory if it is outside the default Community path. Run from the repository root.
+Use a clean disposable checkout on Windows x64 with PowerShell 7, .NET SDK 10.0.400, Visual Studio 2026 and the .NET Framework 4.8 targeting pack. Set VS_ROOT to the Visual Studio installation directory if it is outside the default Community path. Run from the repository root.
 
 ```powershell
 $env:DOTNET_DefaultStackSize = '2000000'
 $env:DOTNET_PROCESSOR_COUNT = '4'
-python tools/Build/test_delivery.py
-python tools/Build/delivery.py v1.2.3
+dotnet run --project tools/Build/Erlang.Delivery -- test
+dotnet run --project tools/Build/Erlang.Delivery -- build v1.2.3
+dotnet run --project tools/Build/Erlang.Delivery -- verify v1.2.3 artifacts/delivery Erlang.Net.Compiler
 ```
 
-The tag argument is a local input. These commands do not create a Git tag. Use three decimal components from 0 through 65534 with no leading zeros. This range works for assembly and editor versions. Development defaults stay at 0.1.0. During a build, the script temporarily stamps SDK dependencies, template references, OTP build tooling and both editor manifests. It restores their original bytes on exit. Avoid concurrent builds in that checkout. Use a new checkout after interruption.
+The tag argument is a local input. These commands do not create a Git tag. Use three decimal components from 0 through 65534 with no leading zeros. This range works for assembly and editor versions. Development defaults stay at 0.1.0. During a build, the C# tool temporarily stamps SDK dependencies, template references, OTP build tooling and both editor manifests. It restores their original bytes on exit. Avoid concurrent builds in that checkout. Use a new checkout after interruption.
 
 ## Inspect the output
 
@@ -21,14 +22,29 @@ The distribution directory is artifacts/delivery. The nuget folder contains pack
 grep -v '  nuget/' SHA256SUMS | sha256sum -c -
 ```
 
-The build checks versions, internal dependencies, server DLLs and templates. A clean package cache restores Orders and Pricing from this feed only. CLR and BEAM must both print 42. The interop runner also checks the six archived sketches. These checks complement the repository's existing validation and OTP comparisons. Review the other required checks on the chosen commit before tagging.
+The C# tool verifies exact package and symbol sets and writes publish-order.txt with dependencies first. The build checks versions, internal dependencies, server DLLs and templates. A clean package cache restores Orders and Pricing from this feed only. CLR and BEAM must both print 42. The interop runner also checks the six archived sketches. These checks complement the repository's existing validation and OTP comparisons. Review the other required checks on the chosen commit before tagging.
 
 ## Configure once
 
-1. Protect version tags and configure a GitHub environment named **release**. Restrict deployments to trusted version tags. Configure reviewers if release approval is required.
-2. Set **NUGET_API_KEY** for the owned package IDs, **VSCE_PAT** for the VS Code publisher and **VS_MARKETPLACE_PAT** for Visual Studio. Keep keys in that environment. GitHub Release creation uses the job token.
-3. Verify ownership of each ID in packages.json. The SDK and hybrid packages use distinct IDs. Do not assume ownership of an existing Erlang.Net listing.
-4. Confirm the VS Code publisher erlang-net and Visual Studio publisher Erlang.Net with internal name ErlangNet before first publication. Adjust both the VSIX identity and tools/Build/marketplace.json to match the actual listings. The Visual Studio runner needs VsixPublisher.exe from the extensibility workload.
+1. Merge the reviewed workflow to main. In [Actions settings](https://github.com/develmax/Erlang.Net/settings/actions) allow GitHub-owned actions and NuGet/login. Keep the default token read-only. The publish job requests contents write for GitHub Releases and id-token write for the short-lived registry credentials.
+2. In [Environments](https://github.com/develmax/Erlang.Net/settings/environments) create **release**, select **Selected branches and tags**, and add only a **Tag** rule for `v*`. Leave reviewers and wait timers disabled for unattended releases. Use [rulesets](https://github.com/develmax/Erlang.Net/settings/rules) to restrict creation, modification and deletion of version tags to release maintainers. The workflow also checks ancestry against main.
+3. Create or select the publisher in [Marketplace management](https://marketplace.visualstudio.com/manage). In [repository variables](https://github.com/develmax/Erlang.Net/settings/variables/actions) set **MARKETPLACE_PUBLISHER** to its exact ID. Use letters, numbers, underscores or hyphens. This must be a repository variable because both VSIX files are built before the release environment is entered. Development builds default to erlang-net. Publishing requires an explicit value. Check the two listings erlang-net (VS Code) and ErlangNet (Visual Studio) before tagging.
+4. Sign in to [NuGet.org](https://www.nuget.org/), open the account menu and select Trusted Publishing. Add a GitHub policy. Under the Marketplace publisher, open Trusted Publishing and create another policy. Use the same values below for both. For NuGet use your individual account with permission to publish the packages. Set **NUGET_USER** in GitHub repository variables to your NuGet profile name. Never store tokens in variables.
+5. Check ownership of every ID in publish-order.txt. The current catalog expects 52 packages and 50 matching symbol archives. Hybrid and Templates are the two content-only exceptions. Verify any required organization ownership or reserved prefixes with NuGet before a first release.
+6. Run Actions → Build and release Erlang.Net → Run workflow on main with **check**. Inspect the summary, distribution artifact, publish-order.txt and marketplace.json. Verify the version metadata, publisher and installation of both editor packages. A dry run neither authenticates nor reserves package IDs.
+
+| Policy field | Exact value |
+| --- | --- |
+| Owner | develmax |
+| Repository | Erlang.Net |
+| Workflow filename | delivery.yml |
+| Environment | release |
+
+The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher with OIDC](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). Check the activation window shown by each service when creating a new policy.
+
+### Optional fallback
+
+Use secrets in the **release** environment only. For NuGet, leave NUGET_USER unset and configure NUGET_API_KEY scoped to the intended packages with permission for new packages and versions. For Marketplace, create an Azure DevOps PAT for All accessible organizations with Marketplace (Manage). Set VSCE_PAT for Code or VS_MARKETPLACE_PAT for Visual Studio. Each editor uses its token when present. Revoke or rotate tokens before expiry. Remove the respective token when switching back to OIDC.
 
 ## Publish a full release
 

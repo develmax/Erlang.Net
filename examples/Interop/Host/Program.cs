@@ -11,7 +11,7 @@ if (args.Length > 1)
     var image = modules.PrepareBeam(await File.ReadAllBytesAsync(args[1]));
     if (modules.PublishPreparedBeam([image]).Status != BeamPublicationStatus.Published ||
         !ReferenceEquals(modules.SourceOwner("routing_policy", "route", 2), image))
-        throw new InvalidOperationException("Expected routing_policy:route/2 in the supplied BEAM");
+        throw new InvalidOperationException(HostDiagnostics.PolicyOwner);
 }
 else
 {
@@ -72,7 +72,7 @@ await Check(Ask(first, "ping"), I(2));
 runtime.Send(first.Pid, A(Protocol.Crash));
 var second = await children.Reader.ReadAsync().AsTask().WaitAsync(limit);
 if (first.Pid.Equals(second.Pid) || (await first.Completion).Equals(A(Protocol.Normal)))
-    throw new InvalidOperationException("Expected a fresh worker after an abnormal exit");
+    throw new InvalidOperationException(HostDiagnostics.Replacement);
 await Check(Ask(second, "ping"), I(1));
 stopping.Cancel();
 await Stop(second);
@@ -94,7 +94,7 @@ async Task Supervise()
         while (restarts.TryPeek(out var previous) && now - previous >= TimeSpan.FromSeconds(30))
             restarts.Dequeue();
         if (restarts.Count >= 3)
-            throw new InvalidOperationException("Restart intensity exceeded");
+            throw new InvalidOperationException(HostDiagnostics.Intensity);
         restarts.Enqueue(now);
     }
 }

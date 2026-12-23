@@ -30,4 +30,4 @@ Start with the [project guide](https://github.com/develmax/Erlang.Net/tree/main/
 
 ## Maintain these pages
 
-Edit [docs/handbook](https://github.com/develmax/Erlang.Net/tree/main/docs/handbook) in the main repository. Use relative Markdown filenames for other chapters and absolute GitHub URLs for sources. Run `python -m pip install Markdown==3.8.2` then `python tools/Build/handbook.py`. Open artifacts/handbook/site/index.html locally. The same run prepares a Wiki mirror. The generated Handbook-Index lists the mirrored chapters.
+Edit [docs/handbook](https://github.com/develmax/Erlang.Net/tree/main/docs/handbook) in the main repository. Use relative Markdown filenames for other chapters and absolute GitHub URLs for sources. Run `dotnet run --project tools/Build/Erlang.Handbook`. Open artifacts/handbook/site/index.html locally. The same run prepares a Wiki mirror. The generated Handbook-Index lists the mirrored chapters.
