@@ -7,6 +7,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Erlang.Runtime"><HintPath>$(ReviewedPackageRoot)/Erlang.Runtime.dll</HintPath></Reference>
+    <Reference Include="Erlang.Runtime.Beam"><HintPath>$(ReviewedPackageRoot)/Erlang.Runtime.Beam.dll</HintPath></Reference>
+    <Reference Include="Erlang.Beam.Format"><HintPath>$(ReviewedPackageRoot)/Erlang.Beam.Format.dll</HintPath></Reference>
     <Reference Include="Erlang.Terms"><HintPath>$(ReviewedPackageRoot)/Erlang.Terms.dll</HintPath></Reference>
     <Reference Include="Erlang.Serialization"><HintPath>$(ReviewedPackageRoot)/Erlang.Serialization.dll</HintPath></Reference>
     <Reference Include="Erlang.Otp.Stdlib"><HintPath>$(ReviewedPackageRoot)/Erlang.Otp.Stdlib.dll</HintPath></Reference>
@@ -21,5 +23,6 @@
   </ItemGroup>
   <Target Name="RequireReviewedInputs" BeforeTargets="ResolveReferences">
     <Error Condition="'$(ReviewedPackageRoot)'=='' Or !Exists('$(ReviewedPackageRoot)/erldrv-host-package.json') Or !Exists('$(ReviewedPackageRoot)/Erlang.Runtime.dll')" Text="Actual existing catalog-created DriverHost package required; no fallback runtime/bridge build." />
+    <Error Condition="!Exists('$(ReviewedPackageRoot)/Erlang.Runtime.Beam.dll') Or !Exists('$(ReviewedPackageRoot)/Erlang.Beam.Format.dll')" Text="The catalog DriverHost package must include the BEAM engine and format assemblies." />
   </Target>
 </Project>

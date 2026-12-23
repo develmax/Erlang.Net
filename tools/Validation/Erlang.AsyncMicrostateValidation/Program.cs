@@ -34,6 +34,8 @@ void Verify()
         typeof(ProcessRuntime).Assembly,
         typeof(Term).Assembly,
         typeof(ExternalTermFormat).Assembly,
+        Assembly.Load(AsyncObservationProgramNames.BeamAssemblyName),
+        Assembly.Load(AsyncObservationProgramNames.BeamFormatAssemblyName),
         Assembly.Load(AsyncObservationProgramNames.StdlibAssemblyName),
         Assembly.GetExecutingAssembly()
     })

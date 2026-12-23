@@ -7,6 +7,8 @@ internal static class AsyncObservationProgramNames
     internal const string ConfigurationProperty = "Configuration";
     internal const string ObserverAssemblyPathProperty = "ObserverAssemblyPath";
     internal const string ExecutablePathFailureMessage = "Executing observer is not the admitted actual built DLL";
+    internal const string BeamAssemblyName = "Erlang.Runtime.Beam";
+    internal const string BeamFormatAssemblyName = "Erlang.Beam.Format";
     internal const string StdlibAssemblyName = "Erlang.Otp.Stdlib";
     internal const string ConfigurationFailureMessage = "Actual runtime/package/tool configuration differs from requested profile";
     internal const string GuardsProperty = "Guards";
