@@ -251,7 +251,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $plan = 'tools/Native/Erlang.NifResource529Observations/source-plan.json'
           python -B tools/Native/Erlang.NifResource529Observations/verify-source-plan.py --plan-sha256 (Get-FileHash -LiteralPath $plan -Algorithm SHA256).Hash --output artifacts/nif-resource529/source-preflight.json
-          if ($LASTEXITCODE -ne 0) { throw 'Resource529 source admission failed before build; inspect every dependency diagnostic' }
+          if ($LASTEXITCODE -ne 0) { throw 'NIF resource source admission failed before build; inspect every dependency diagnostic' }
       - name: Check all eight native source-plan byte bindings before regression
         id: focused-source-admission
         continue-on-error: true
@@ -629,65 +629,65 @@ jobs:
         shell: pwsh
         run: |
           if (!(Test-Path tools/Native/Erlang.NifNativeBackend/bin/Debug/net10.0/Erlang.NifNativeBackend.dll) -or !(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
-            throw 'Native map501 requires successful host/provider preparation; dependent native execution was not started'
+            throw 'Native map requires successful host/provider preparation; dependent native execution was not started'
           }
           python -B tools/Native/Erlang.NifMapCreation501Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 DC5D3565A9BBC1B9D9C8954E7E28C3EA8C4F4E8A181D63494830D3A0E66B77C0 --output artifacts/native-map501/ci --runtime-version 10.0.11 --check-golden
-          if ($LASTEXITCODE -ne 0) { throw 'Native map501 original/ordinary/reviewed comparison failed; inspect all phase receipts' }
+          if ($LASTEXITCODE -ne 0) { throw 'Native map original/ordinary/reviewed comparison failed; inspect all phase receipts' }
       - name: Compare native map lookup with pinned OTP and both loaders
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
-          if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Map lookup503 preparation unavailable; dependent native execution was not started.' }
+          if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Map lookup preparation unavailable; dependent native execution was not started.' }
           python -B tools/Native/Erlang.NifMapValue503Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 253DEDD43AC4113C641157CFB25D1045B8710650062B5B9BB86FAD800109824F --output artifacts/native-map503/ci --check-golden
-          if ($LASTEXITCODE -ne 0) { throw 'Native map lookup503 comparison failed; independent route results are retained.' }
+          if ($LASTEXITCODE -ne 0) { throw 'Native map lookup comparison failed; independent route results are retained.' }
       - name: Compare the complete native map family with pinned OTP and both loaders
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
-            throw 'Map family504 requires successful host/provider preparation; dependent execution was not started'
+            throw 'Map family requires successful host/provider preparation; dependent execution was not started'
           }
           python -B tools/Native/Erlang.NifMapFamily504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB --output artifacts/native-map504/ci --check-golden --both-runtime-profiles516
-          if ($LASTEXITCODE -ne 0) { throw 'Native map family504 original/ordinary/reviewed comparison failed; all prepared independent route receipts are retained' }
-          $comparison516 = Get-Content 'artifacts/native-map504/ci/completion.json' -Raw | ConvertFrom-Json
-          if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
-          foreach ($route516 in @('ordinary','reviewed')) {
-            if ($comparison516.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $route516).OwnedTermsPilot506 -ne $false -or $comparison516.ManagedRuntimeProfileReceipts.('owned-runtime--' + $route516).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
+          if ($LASTEXITCODE -ne 0) { throw 'Native map family original/ordinary/reviewed comparison failed; all prepared independent route receipts are retained' }
+          $profileComparison = Get-Content 'artifacts/native-map504/ci/completion.json' -Raw | ConvertFrom-Json
+          if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
+          foreach ($profileRoute in @('ordinary','reviewed')) {
+            if ($profileComparison.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $false -or $profileComparison.ManagedRuntimeProfileReceipts.('owned-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
           }
       - name: Compare source-exact function collision protocol with pinned OTP
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
-          if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Collision504 provider preparation missing; dependent execution skipped' }
+          if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) { throw 'Map collision provider preparation missing; dependent execution skipped' }
           python -B tools/Native/Erlang.NifMapCollision504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 97ABB5C45A8EEF6E901DA67F9C4A96FC816DAF778CE1FCF38A943622CB010184 --output artifacts/native-map504/collision-ci --check-golden
-          if ($LASTEXITCODE -ne 0) { throw 'Source-exact collision504 original/ordinary/reviewed comparison failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Source-exact map collision original/ordinary/reviewed comparison failed' }
       - name: Compare materialized native maps after return with pinned OTP
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
-            throw 'Materialized505 host/provider preparation missing; dependent execution skipped'
+            throw 'Materialized map host/provider preparation missing; dependent execution skipped'
           }
           python -B tools/Native/Erlang.NifMapMaterialized505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 E30162A09B17A9314BCFF4616C7C1F720B81267166807C5D2DB5EBA89C5A9E12 --output artifacts/native-map505/ci --check-golden --both-runtime-profiles516
-          if ($LASTEXITCODE -ne 0) { throw 'Materialized505 independent original/ordinary/reviewed comparison failed; inspect retained full results' }
-          $comparison516 = Get-Content 'artifacts/native-map505/ci/completion.json' -Raw | ConvertFrom-Json
-          if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
-          foreach ($route516 in @('ordinary','reviewed')) {
-            if ($comparison516.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $route516).OwnedTermsPilot506 -ne $false -or $comparison516.ManagedRuntimeProfileReceipts.('owned-runtime--' + $route516).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
+          if ($LASTEXITCODE -ne 0) { throw 'Materialized map independent original/ordinary/reviewed comparison failed; inspect retained full results' }
+          $profileComparison = Get-Content 'artifacts/native-map505/ci/completion.json' -Raw | ConvertFrom-Json
+          if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
+          foreach ($profileRoute in @('ordinary','reviewed')) {
+            if ($profileComparison.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $false -or $profileComparison.ManagedRuntimeProfileReceipts.('owned-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
           }
       - name: Compare duplicate flat-map native reentry with pinned OTP
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
-            throw 'Reentry505 host/provider preparation missing; dependent execution skipped'
+            throw 'Map reentry host/provider preparation missing; dependent execution skipped'
           }
           python -B tools/Native/Erlang.NifMapReentry505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 E2A9B79B63268EDD574D5224A916DB5D5C9AAF677565ADEE796D6F0C26316E39 --output artifacts/native-map505/reentry-ci --check-golden --both-runtime-profiles516
-          if ($LASTEXITCODE -ne 0) { throw 'Reentry505 original/ordinary/reviewed comparison failed; independent routes and cleanup retained' }
-          $comparison516 = Get-Content 'artifacts/native-map505/reentry-ci/completion.json' -Raw | ConvertFrom-Json
-          if (!$comparison516.Passed -or !$comparison516.BothRuntimeProfiles516 -or $comparison516.ExpectedRawLoaderComparisons -ne 4 -or $comparison516.WholeRawLoaderComparisons -ne 4 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $comparison516.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
-          foreach ($route516 in @('ordinary','reviewed')) {
-            if ($comparison516.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $route516).OwnedTermsPilot506 -ne $false -or $comparison516.ManagedRuntimeProfileReceipts.('owned-runtime--' + $route516).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
+          if ($LASTEXITCODE -ne 0) { throw 'Map reentry original/ordinary/reviewed comparison failed; independent routes and cleanup retained' }
+          $profileComparison = Get-Content 'artifacts/native-map505/reentry-ci/completion.json' -Raw | ConvertFrom-Json
+          if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
+          foreach ($profileRoute in @('ordinary','reviewed')) {
+            if ($profileComparison.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $false -or $profileComparison.ManagedRuntimeProfileReceipts.('owned-runtime--' + $profileRoute).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
           }
       - name: Compare genuine variadic NIF calls with pinned Windows OTP
         id: variadic
@@ -699,9 +699,9 @@ jobs:
           $admissionSha = (Get-FileHash $admission -Algorithm SHA256).Hash
           $planSha = (Get-FileHash tools/Native/Erlang.NifVariadic526Observations/source-plan.json -Algorithm SHA256).Hash
           python -B tools/Native/Erlang.NifVariadic526Observations/collect.py --official-admission $admission --admission-sha256 $admissionSha --plan-sha256 $planSha --output artifacts/nif-variadic526/ci --execute-original --with-managed
-          if ($LASTEXITCODE -ne 0) { throw 'Variadic526 original or independent managed comparisons failed; all raw errors retained' }
+          if ($LASTEXITCODE -ne 0) { throw 'Variadic NIF original or independent managed comparisons failed; all raw errors retained' }
           $result = Get-Content artifacts/nif-variadic526/ci/completion.json -Raw | ConvertFrom-Json
-          if (!$result.Passed -or !$result.OriginalExecuted -or !$result.ManagedRequested -or $result.ExpectedManagedRoutes -ne 4 -or $result.MatchedManagedRoutes.Count -ne 4) { throw 'Variadic526 requires all four genuine original/managed comparisons and cleanup' }
+          if (!$result.Passed -or !$result.OriginalExecuted -or !$result.ManagedRequested -or $result.ExpectedManagedRoutes -ne 4 -or $result.MatchedManagedRoutes.Count -ne 4) { throw 'Variadic NIF requires all four genuine original/managed comparisons and cleanup' }
       - name: Compare live NIF private data with pinned Windows OTP
         id: private-data
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success' && steps.shared-original-provider.outcome == 'success')) }}
@@ -711,24 +711,24 @@ jobs:
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Path artifacts/nif-private-data557 -Force | Out-Null
           $actualHead = git rev-parse HEAD
-          if ($LASTEXITCODE -ne 0 -or $actualHead -ne $env:EXPECTED_HEAD) { throw 'Private557 exact source head differs' }
+          if ($LASTEXITCODE -ne 0 -or $actualHead -ne $env:EXPECTED_HEAD) { throw 'Private data exact source head differs' }
           $planSha = python -c "import hashlib,subprocess,sys; print(hashlib.sha256(subprocess.check_output(['git','show',sys.argv[1]+':tools/Native/Erlang.NifPrivateData557Observations/source-plan.json'])).hexdigest().upper())" $env:EXPECTED_HEAD
-          if ($LASTEXITCODE -ne 0) { throw 'Private557 committed source plan could not be read' }
+          if ($LASTEXITCODE -ne 0) { throw 'Private data committed source plan could not be read' }
           $admission = 'artifacts/library376-official-compiler/official-admission.json'
           $admissionSha = (Get-FileHash $admission -Algorithm SHA256).Hash
           python -B tools/Native/Erlang.NifPrivateData557Observations/collect.py --official-admission $admission --admission-sha256 $admissionSha --plan-sha256 $planSha --expected-head $env:EXPECTED_HEAD --output artifacts/nif-private-data557/ci --execute-original --with-managed *> artifacts/nif-private-data557/ci.log
-          if ($LASTEXITCODE -ne 0) { throw 'Private557 original or independent managed comparisons failed; complete raw evidence retained' }
+          if ($LASTEXITCODE -ne 0) { throw 'Private data original or independent managed comparisons failed; complete raw evidence retained' }
           $result = Get-Content artifacts/nif-private-data557/ci/completion.json -Raw | ConvertFrom-Json
-          if (!$result.Passed -or !$result.OriginalExecuted -or !$result.ManagedRequested -or $result.ExpectedManagedRoutes -ne 4 -or $result.MatchedManagedRoutes.Count -ne 4 -or $result.WholeContractsClosed -ne 0) { throw 'Private557 requires all four actual comparisons and physical cleanup' }
+          if (!$result.Passed -or !$result.OriginalExecuted -or !$result.ManagedRequested -or $result.ExpectedManagedRoutes -ne 4 -or $result.MatchedManagedRoutes.Count -ne 4 -or $result.WholeContractsClosed -ne 0) { throw 'Private data requires all four actual comparisons and physical cleanup' }
       - name: Verify logical death before physical dirty completion in pinned OTP
         if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success')) }}
         shell: pwsh
         run: |
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
-            throw 'Retirement502 requires successful original-provider preparation; dependent native execution was not started'
+            throw 'Resource retirement requires successful original-provider preparation; dependent native execution was not started'
           }
           python -B tools/Native/Erlang.ProcessRetirement502OriginalObservations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 1C2642D260456B94B106ED638B52BE966AF1181F04AFF5D8AB182696A2DE927F --output artifacts/process-retirement502/ci --check-golden
-          if ($LASTEXITCODE -ne 0) { throw 'Retirement502 controlled original protocol failed; inspect native markers and owned-process receipt' }
+          if ($LASTEXITCODE -ne 0) { throw 'Resource retirement controlled original protocol failed; inspect native markers and owned-process receipt' }
       - name: Capture dynamic loading contracts with the shared Windows OTP
         id: dynamic-original
         if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success')) }}
@@ -741,7 +741,7 @@ jobs:
           $planSha = (Get-FileHash tools/Runtime/Erlang.DynamicApply520Observations/source-plan.json -Algorithm SHA256).Hash
           $admissionSha = (Get-FileHash $admission -Algorithm SHA256).Hash
           python -B tools/Runtime/Erlang.DynamicApply520Observations/collect-original.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $planSha --official-admission $admission --admission-sha256 $admissionSha --output artifacts/dynamic520/original --execute-original *> artifacts/dynamic520/original.log
-          if ($LASTEXITCODE -ne 0) { throw 'Dynamic520 original acquisition failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Dynamic loading original acquisition failed' }
       - name: Compare both final-source dynamic loading profiles with Windows OTP
         id: dynamic-controls
         if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.dynamic-original.outcome == 'success')) }}
@@ -758,7 +758,7 @@ jobs:
             dotnet exec --fx-version 10.0.11 tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --dynamic-apply-boundary520-child $PWD.Path $completion $completionSha $owned $target *> "artifacts/dynamic520/managed-$owned.log"
             if ($LASTEXITCODE -ne 0) { $failures += $owned }
           }
-          if ($failures.Count -ne 0) { throw "Dynamic520 failed profiles: $failures" }
+          if ($failures.Count -ne 0) { throw "Dynamic loading failed profiles: $failures" }
       - name: Compare genuine compiled map worker in both managed profiles
         id: map-compiled-worker
         if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
@@ -811,7 +811,7 @@ jobs:
           $metadata = Join-Path $PWD.Path 'artifacts/dynamic520/original/completion.json'
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
           python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-float556.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/float556 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
-          if ($LASTEXITCODE -ne 0) { throw 'Float556 whole default/deterministic contracts failed; raw failures retained' }
+          if ($LASTEXITCODE -ne 0) { throw 'Float whole default/deterministic contracts failed; raw failures retained' }
 
       - name: Compare original boxed-integer worker in both runtime profiles
         id: integer-contracts
@@ -825,7 +825,7 @@ jobs:
           $metadata = Join-Path $PWD.Path 'artifacts/dynamic520/original/completion.json'
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
           python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-integer559.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/integer559 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
-          if ($LASTEXITCODE -ne 0) { throw 'Integer559 whole default/deterministic contracts failed; raw failures retained' }
+          if ($LASTEXITCODE -ne 0) { throw 'Integer whole default/deterministic contracts failed; raw failures retained' }
 
       - name: Compare ordinary references and loader-owned map keys with pinned OTP
         id: reference-contracts
@@ -854,17 +854,17 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $head529 = git rev-parse HEAD
-          if ($LASTEXITCODE -ne 0 -or $head529 -ne $env:EXPECTED_HEAD) { throw 'Resource529 checkout differs from expected head' }
-          $plan529 = 'tools/Native/Erlang.NifResource529Observations/source-plan.json'
-          $planHash529 = python -c "import hashlib,subprocess,sys; print(hashlib.sha256(subprocess.check_output(['git','show',sys.argv[1]+':'+sys.argv[2]])).hexdigest().upper())" $env:EXPECTED_HEAD $plan529
-          if ($LASTEXITCODE -ne 0) { throw 'Resource529 committed final plan unavailable' }
-          $provider529 = 'artifacts/library376-official-compiler/official-admission.json'
-          $providerHash529 = (Get-FileHash -LiteralPath $provider529 -Algorithm SHA256).Hash
-          python -B tools/Native/Erlang.NifResource529Observations/collect.py --provider-admission $provider529 --provider-sha256 $providerHash529 --plan-sha256 $planHash529 --output artifacts/nif-resource529/ci --jobs family527 --original-only --execute-resource529
-          if ($LASTEXITCODE -ne 0) { throw 'Resource529 original family failed; dependent managed execution blocked' }
-          $original529 = Get-Content artifacts/nif-resource529/ci/completion.json -Raw | ConvertFrom-Json
-          if (!$original529.AllSelectedPassed -or !$original529.OriginalExecuted -or $original529.SelectedOriginalCount -ne 1 -or $original529.SelectedManagedCount -ne 0 -or @($original529.SelectedProtocols).Count -ne 1 -or $original529.SelectedProtocols[0] -ne 'family527' -or !$original529.Originals.family527.Succeeded -or $original529.NormalizationPerformed -or $original529.WholeContractsClosed -ne 0) { throw 'Resource529 selected original receipt rejected' }
+          $resourceHead = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $resourceHead -ne $env:EXPECTED_HEAD) { throw 'NIF resource checkout differs from expected head' }
+          $resourcePlan = 'tools/Native/Erlang.NifResource529Observations/source-plan.json'
+          $resourcePlanHash = python -c "import hashlib,subprocess,sys; print(hashlib.sha256(subprocess.check_output(['git','show',sys.argv[1]+':'+sys.argv[2]])).hexdigest().upper())" $env:EXPECTED_HEAD $resourcePlan
+          if ($LASTEXITCODE -ne 0) { throw 'NIF resource committed final plan unavailable' }
+          $resourceProvider = 'artifacts/library376-official-compiler/official-admission.json'
+          $resourceProviderHash = (Get-FileHash -LiteralPath $resourceProvider -Algorithm SHA256).Hash
+          python -B tools/Native/Erlang.NifResource529Observations/collect.py --provider-admission $resourceProvider --provider-sha256 $resourceProviderHash --plan-sha256 $resourcePlanHash --output artifacts/nif-resource529/ci --jobs family527 --original-only --execute-resource529
+          if ($LASTEXITCODE -ne 0) { throw 'NIF resource original family failed; dependent managed execution blocked' }
+          $resourceOriginal = Get-Content artifacts/nif-resource529/ci/completion.json -Raw | ConvertFrom-Json
+          if (!$resourceOriginal.AllSelectedPassed -or !$resourceOriginal.OriginalExecuted -or $resourceOriginal.SelectedOriginalCount -ne 1 -or $resourceOriginal.SelectedManagedCount -ne 0 -or @($resourceOriginal.SelectedProtocols).Count -ne 1 -or $resourceOriginal.SelectedProtocols[0] -ne 'family527' -or !$resourceOriginal.Originals.family527.Succeeded -or $resourceOriginal.NormalizationPerformed -or $resourceOriginal.WholeContractsClosed -ne 0) { throw 'NIF resource selected original receipt rejected' }
 
       - name: Compare resource family through both private-owned loaders
         id: resource-managed
@@ -873,23 +873,23 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $backend529 = Join-Path $PWD 'tools/Native/Erlang.NifNativeBackend/bin/Debug/net10.0/Erlang.NifNativeBackend.dll'
-          $backendHash529 = (Get-FileHash -LiteralPath $backend529 -Algorithm SHA256).Hash
-          $originalRoot529 = Join-Path $PWD 'artifacts/nif-resource529/ci'
-          $completionHash529 = (Get-FileHash -LiteralPath (Join-Path $originalRoot529 'completion.json') -Algorithm SHA256).Hash
-          $errors529 = @()
-          foreach ($route529 in @('ordinary', 'reviewed')) {
+          $resourceBackend = Join-Path $PWD 'tools/Native/Erlang.NifNativeBackend/bin/Debug/net10.0/Erlang.NifNativeBackend.dll'
+          $resourceBackendHash = (Get-FileHash -LiteralPath $resourceBackend -Algorithm SHA256).Hash
+          $resourceOriginalRoot = Join-Path $PWD 'artifacts/nif-resource529/ci'
+          $resourceCompletionHash = (Get-FileHash -LiteralPath (Join-Path $resourceOriginalRoot 'completion.json') -Algorithm SHA256).Hash
+          $resourceErrors = @()
+          foreach ($resourceRoute in @('ordinary', 'reviewed')) {
             try {
-              $out529 = Join-Path $PWD ('artifacts/resource529/ci-' + $route529)
-              python -B tools/Native/Erlang.NifResource529Observations/replay-family.py --repository $PWD.Path --backend $backend529 --backend-sha256 $backendHash529 --original $originalRoot529 --approved-original-completion-sha256 $completionHash529 --route $route529 --output $out529 --execute-private-family533
-              if ($LASTEXITCODE -ne 0) { throw ('Resource529 actual child failed: ' + $route529) }
-              $receipt529 = Get-Content (Join-Path $out529 'managed/completion.json') -Raw | ConvertFrom-Json
-              if (!$receipt529.Captured -or !$receipt529.RawWholeEqual -or !$receipt529.DeterministicWholeEqual -or !$receipt529.PhysicalCleanupPassed -or !$receipt529.AllFiniteChecksPassed -or !$receipt529.OwnedProfile -or $receipt529.Route -ne $route529 -or $receipt529.Job -ne 'family527' -or $receipt529.NormalizationPerformed -or $receipt529.FullCompatibilityClaimed -or $receipt529.WholeContractsClosed -ne 0) { throw ('Resource529 whole-value or cleanup gate failed: ' + $route529) }
+              $resourceOut = Join-Path $PWD ('artifacts/resource529/ci-' + $resourceRoute)
+              python -B tools/Native/Erlang.NifResource529Observations/replay-family.py --repository $PWD.Path --backend $resourceBackend --backend-sha256 $resourceBackendHash --original $resourceOriginalRoot --approved-original-completion-sha256 $resourceCompletionHash --route $resourceRoute --output $resourceOut --execute-private-family533
+              if ($LASTEXITCODE -ne 0) { throw ('NIF resource actual child failed: ' + $resourceRoute) }
+              $resourceReceipt = Get-Content (Join-Path $resourceOut 'managed/completion.json') -Raw | ConvertFrom-Json
+              if (!$resourceReceipt.Captured -or !$resourceReceipt.RawWholeEqual -or !$resourceReceipt.DeterministicWholeEqual -or !$resourceReceipt.PhysicalCleanupPassed -or !$resourceReceipt.AllFiniteChecksPassed -or !$resourceReceipt.OwnedProfile -or $resourceReceipt.Route -ne $resourceRoute -or $resourceReceipt.Job -ne 'family527' -or $resourceReceipt.NormalizationPerformed -or $resourceReceipt.FullCompatibilityClaimed -or $resourceReceipt.WholeContractsClosed -ne 0) { throw ('NIF resource whole-value or cleanup gate failed: ' + $resourceRoute) }
             } catch {
-              $errors529 += $_.Exception.ToString()
+              $resourceErrors += $_.Exception.ToString()
             }
           }
-          if ($errors529.Count -ne 0) { throw ($errors529 -join "`n") }
+          if ($resourceErrors.Count -ne 0) { throw ($resourceErrors -join "`n") }
 
 
       - name: Capture original native queue with the existing native fixture
@@ -905,7 +905,7 @@ jobs:
           $retainedSha = (Get-FileHash -LiteralPath (Join-Path $retained 'completion.json') -Algorithm SHA256).Hash
           $planSha = (Get-FileHash -LiteralPath 'tools/Native/Erlang.NifResource529Observations/source-plan.json' -Algorithm SHA256).Hash
           python -B tools/Native/Erlang.NifResource529Observations/capture-queue593.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $planSha --provider-admission $provider --provider-sha256 $providerSha --retained-original $retained --retained-completion-sha256 $retainedSha --output artifacts/nif-resource529/queue593-ci --execute-queue593
-          if ($LASTEXITCODE -ne 0) { throw 'Original native queue593 observation or physical cleanup failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Original native queue observation or physical cleanup failed' }
       - name: Compare both native queue loader routes
         id: queue-managed
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.queue-original.outcome == 'success' && steps.native-host-ready.outcome == 'success')) }}
@@ -921,7 +921,7 @@ jobs:
           $backend = Join-Path $PWD.Path 'tools/Native/Erlang.NifNativeBackend/bin/Debug/net10.0/Erlang.NifNativeBackend.dll'
           $backendSha = (Get-FileHash -LiteralPath $backend -Algorithm SHA256).Hash
           python -B tools/Native/Erlang.NifResource529Observations/replay-queue593.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $planSha --provider-admission $provider --provider-sha256 $providerSha --original $original --approved-original-completion-sha256 $originalSha --backend $backend --backend-sha256 $backendSha --output artifacts/resource529/queue593-ci --execute-queue593
-          if ($LASTEXITCODE -ne 0) { throw 'At least one independently collected native queue593 loader route failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'At least one independently collected native queue loader route failed' }
 
       - name: Compare atomics and original counters with the admitted Windows provider
         id: atomics-contracts
@@ -1017,7 +1017,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           python -B tools/Runtime/Erlang.OwnedGuest506Observations/run-binary619-managed-ci.py --repository $PWD.Path --output artifacts/owned-guest/binary619-managed *> artifacts/owned-guest/binary619-managed.log
-          if ($LASTEXITCODE -ne 0) { throw 'Existing binary390 or its owned source window did not pass' }
+          if ($LASTEXITCODE -ne 0) { throw 'Existing binary or its owned source window did not pass' }
       - name: Require all 564 fresh whole binary contracts and actual cleanup
         id: binary-compare
         if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.binary-original.outcome == 'success' && steps.binary-managed.outcome == 'success')) }}
@@ -1095,9 +1095,9 @@ jobs:
         run: |
           if ($env:ADMISSION -ne 'success') { throw 'Owned guest source admission failed' }
           if ($env:VALIDATION_LANE -eq 'native') {
-            if ('${{ steps.resource-original.outcome }}' -ne 'success' -or '${{ steps.resource-managed.outcome }}' -ne 'success') { throw 'Both selected resource529 original and managed routes must pass' }
-            if ('${{ steps.queue-original.outcome }}' -ne 'success' -or '${{ steps.queue-managed.outcome }}' -ne 'success') { throw 'Native queue593 original and both final loader comparisons must pass' }
-            if ('${{ steps.private-data.outcome }}' -ne 'success') { throw 'Private557 required original acquisition and four independent managed routes did not pass' }
+            if ('${{ steps.resource-original.outcome }}' -ne 'success' -or '${{ steps.resource-managed.outcome }}' -ne 'success') { throw 'Both selected resource original and managed routes must pass' }
+            if ('${{ steps.queue-original.outcome }}' -ne 'success' -or '${{ steps.queue-managed.outcome }}' -ne 'success') { throw 'Native queue original and both final loader comparisons must pass' }
+            if ('${{ steps.private-data.outcome }}' -ne 'success') { throw 'Private data required original acquisition and four independent managed routes did not pass' }
           }
           if ($env:VALIDATION_LANE -eq 'owned') {
             if ($env:SPAWN_CONTRACTS -ne 'success') { throw 'Required spawn contract stage failed' }
@@ -1107,7 +1107,7 @@ jobs:
             if ('${{ steps.float-contracts.outcome }}' -ne 'success') { throw 'Required boxed-float original and both managed profiles did not pass' }
             if ('${{ steps.integer-contracts.outcome }}' -ne 'success') { throw 'Required boxed-integer original and both managed profiles did not pass' }
             if ($env:ADMISSION -ne 'success' -or $env:ORIGINAL -ne 'success' -or $env:MAP_COMPILED -ne 'success') { throw 'Owned guest required acquisition/compiled-map stages did not pass' }
-            if ('${{ steps.dynamic-original.outcome }}' -ne 'success' -or '${{ steps.dynamic-controls.outcome }}' -ne 'success') { throw 'Dynamic520 required original and managed stages did not pass' }
+            if ('${{ steps.dynamic-original.outcome }}' -ne 'success' -or '${{ steps.dynamic-controls.outcome }}' -ne 'success') { throw 'Dynamic loading required original and managed stages did not pass' }
           }
           if ($env:VALIDATION_LANE -eq 'observers') {
             if ('${{ steps.regex-original.outcome }}' -ne 'success' -or '${{ steps.regex-managed.outcome }}' -ne 'success' -or '${{ steps.regex-compare.outcome }}' -ne 'success') { throw 'Required regex original modes, current managed source window and all whole contracts did not pass' }

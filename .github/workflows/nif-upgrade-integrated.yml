@@ -586,7 +586,7 @@ jobs:
           import hashlib,json,os,subprocess
           from pathlib import Path
           out=Path('artifacts/nif-version651/ci');out.mkdir(parents=True,exist_ok=True)
-          errors=[];capture={};gc818={};mutex795={};stages={k:os.environ.get(k,'') for k in ['INPUTS_OUTCOME','SOURCE_OUTCOME','ORIGINAL_OUTCOME','NATIVE_OUTCOME','HOST_OUTCOME','READY_OUTCOME','CAPTURE_OUTCOME','ACCEPTANCE_OUTCOME','GC818_OUTCOME','MUTEX795_OUTCOME']}
+          errors=[];capture={};gc_binary={};mutex_results={};stages={k:os.environ.get(k,'') for k in ['INPUTS_OUTCOME','SOURCE_OUTCOME','ORIGINAL_OUTCOME','NATIVE_OUTCOME','HOST_OUTCOME','READY_OUTCOME','CAPTURE_OUTCOME','ACCEPTANCE_OUTCOME','GC818_OUTCOME','MUTEX795_OUTCOME']}
           try:
               assert all(v=='success' for k,v in stages.items() if k not in ['GC818_OUTCOME','MUTEX795_OUTCOME']),stages
               capture=json.loads(Path('artifacts/nif-version651/capture-linux/completion.json').read_bytes())
@@ -611,10 +611,10 @@ jobs:
           try:
               assert stages['GC818_OUTCOME']=='success',stages
               gcroot=Path('artifacts/gc-binary818/ci-linux01')
-              gc818=json.loads((gcroot/'summary.json').read_bytes())
-              assert gc818['Passed'] and gc818['ExpectedRows']==38 and not gc818['Errors'] and len(gc818['Profiles'])==2
-              assert {row['Profile'] for row in gc818['Profiles']}=={'ordinary','private-owned'}
-              for row in gc818['Profiles']:
+              gc_binary=json.loads((gcroot/'summary.json').read_bytes())
+              assert gc_binary['Passed'] and gc_binary['ExpectedRows']==38 and not gc_binary['Errors'] and len(gc_binary['Profiles'])==2
+              assert {row['Profile'] for row in gc_binary['Profiles']}=={'ordinary','private-owned'}
+              for row in gc_binary['Profiles']:
                   complete=row['Completion']
                   assert row['Passed'] and complete['Passed'] and complete['WholeRawAndDeterministicEqual'] and complete['RuntimeClosed'] and not complete['Errors']
                   assert complete['Profile']==row['Profile'] and complete['LibraryApiRegistryDelta']==0 and complete['FullCompatibilityClaimed'] is False
@@ -624,15 +624,15 @@ jobs:
                       assert (gcroot/'original'/original_name).read_bytes()==(actual/actual_name).read_bytes(),row['Profile']
               coverage=json.loads((gcroot/'original/coverage.json').read_bytes())
               assert set(coverage)=={'BodyFailZero','GuardFailNonzero','DestinationAliasesLeft','DestinationAliasesRight','LiveAtLeastThree','ArithmeticGcBifs'} and all(value is True for value in coverage.values())
-              assert gc818['ApiRegistryDelta']==0 and gc818['FullCompatibilityClaimed'] is False and gc818['FramesDropped'] is False and gc818['NormalizationPerformed'] is False
-          except Exception as e:errors.append('gc818: '+repr(e))
+              assert gc_binary['ApiRegistryDelta']==0 and gc_binary['FullCompatibilityClaimed'] is False and gc_binary['FramesDropped'] is False and gc_binary['NormalizationPerformed'] is False
+          except Exception as e:errors.append('GC binary: '+repr(e))
           try:
               assert stages['MUTEX795_OUTCOME']=='success',stages
               root=Path('artifacts/nif-version651/mutex795-linux')
-              mutex795=json.loads((root/'completion.json').read_bytes())
+              mutex_results=json.loads((root/'completion.json').read_bytes())
               expected={'ordinary-ordinary','ordinary-reviewed','private-owned-ordinary','private-owned-reviewed'}
-              assert mutex795['Passed'] and mutex795['Expected']==4 and set(mutex795['Completed'])==expected and not mutex795['Errors']
-              assert mutex795['FullCompatibilityClaimed'] is False and mutex795['FullTlsCompatibilityClaimed'] is False
+              assert mutex_results['Passed'] and mutex_results['Expected']==4 and set(mutex_results['Completed'])==expected and not mutex_results['Errors']
+              assert mutex_results['FullCompatibilityClaimed'] is False and mutex_results['FullTlsCompatibilityClaimed'] is False
               admission=root/'admission.json';admission_sha=hashlib.sha256(admission.read_bytes()).hexdigest().upper()
               for profile in ['ordinary','private-owned']:
                   for route in ['ordinary','reviewed']:
@@ -666,8 +666,8 @@ jobs:
               headers=bridge_proof['ProjectHeaderInputs']
               assert len(headers)==2 and {Path(row['Path']).name for row in headers}=={'nif_bridge_api.h','nif_snprintf791.h'}
               for row in headers:assert hashlib.sha256(Path(row['Path']).read_bytes()).hexdigest().upper()==row['Sha256']
-          except Exception as e:errors.append('mutex795: '+repr(e))
-          result=dict(Passed=not errors,FocusedN1Only=True,SubjectHead=os.environ['EXPECTED_HEAD'],Stages=stages,ExpectedOriginalCases=42,ExpectedComparisons=84,ExpectedModuleTextCases=4,ExpectedModuleTextComparisons=8,ExpectedGcBinary818Rows=38,ExpectedGcBinary818Profiles=2,GcBinary818=gc818,ExpectedMutex795Routes=4,Mutex795=mutex795,Errors=errors,AcceptancePlanSha256=os.environ['ACCEPTANCE_PLAN'],AcceptanceGates=['legacy68 callback comparisons','pthread bindings/create/join','ordinary-loader3 and cleanup'],PendingGates=[] if not errors else ['See failed N1/acceptance stages'],AllTlsFunctionsExecuted=False,CppTlsAndHiddenCallsVerified=False,WholeLoadNifCompatible=False,ApiDelta=0,FullContractDelta=0)
+          except Exception as e:errors.append('Linux mutex: '+repr(e))
+          result=dict(Passed=not errors,FocusedN1Only=True,SubjectHead=os.environ['EXPECTED_HEAD'],Stages=stages,ExpectedOriginalCases=42,ExpectedComparisons=84,ExpectedModuleTextCases=4,ExpectedModuleTextComparisons=8,ExpectedGcBinary818Rows=38,ExpectedGcBinary818Profiles=2,GcBinary818=gc_binary,ExpectedMutex795Routes=4,Mutex795=mutex_results,Errors=errors,AcceptancePlanSha256=os.environ['ACCEPTANCE_PLAN'],AcceptanceGates=['legacy68 callback comparisons','pthread bindings/create/join','ordinary-loader3 and cleanup'],PendingGates=[] if not errors else ['See failed N1/acceptance stages'],AllTlsFunctionsExecuted=False,CppTlsAndHiddenCallsVerified=False,WholeLoadNifCompatible=False,ApiDelta=0,FullContractDelta=0)
           (out/'completion.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result));raise SystemExit(0 if result['Passed'] else 1)
           PY
