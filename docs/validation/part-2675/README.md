@@ -8,3 +8,7 @@ Windows x64 with .NET 10.0.400 and the pinned OTP 29.2.1 installation.
 * The GC825 manifest includes both updated register test sources. Its pinned original manifest and 28 modes are unchanged.
 
 These checks do not claim a full remote run or native execution.
+
+## Windows checkout regression
+
+The Windows runner rejected the new Monitor645 snapshot even though local source checks passed. A checkout with core.autocrlf=true reproduced a different snapshot hash. Added a file-specific -text attribute and exported the Git index separately with core.autocrlf=true and false. In both exports all 489 digests matched (the snapshot and 488 source files).
