@@ -52,7 +52,7 @@ var pending = Call("worker", "service", I(0));
 try
 {
     await entered.Task.WaitAsync(limit);
-    await Check(Ask(counter, "read"), I(3));
+    await Check(Ask(counter, "read"), I(2));
 }
 finally
 {

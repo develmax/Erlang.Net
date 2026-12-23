@@ -1,5 +1,7 @@
 # Project progress
 
+[Developer handbook](handbook/Home.md) covers application builds, interop, editors and distribution. See [delivery evidence](validation/part-2680/README.md) for verification scope.
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 Removed work-part suffixes from the moved BEAM implementation, SDK integration points and original process monitor checks. Corrected cross-assembly BEAM readers. See [checks](validation/part-2676/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Verify [tagged distribution](handbook/Releases.md) on a protected tag after the Windows build passes. Confirm package ownership and enable Pages and Wiki before deployment.
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 Verify the Linux runtime metadata comparisons against the same Linux installation that produced the reference images. Check the PR workflows on the final revision.

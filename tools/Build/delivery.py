@@ -70,9 +70,26 @@ def verify_feed(version):
         if actual != version or path.name != f"{name}.{version}.nupkg" or name in packages:
             raise ValueError(f"Wrong or duplicate package {path}")
         packages[name] = dependencies
-    expected = {"Erlang.Net.Tool", "Erlang.Net.CSharp", "Erlang.Net.Sdk",
-                "Erlang.Net.Hybrid", "Erlang.Net.Templates", "Erlang.Net.Runtime",
-                "Erlang.Net.Runtime.Clr", "Erlang.Build.Tasks"}
+    expected = {
+        "Erlang.Analysis",
+        "Erlang.Build.Tasks",
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.CSharp",
+        "Erlang.Net.Compiler",
+        "Erlang.Net.Hybrid",
+        "Erlang.Net.Runtime",
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Net.Runtime.Clr",
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Net.Sdk",
+        "Erlang.Net.Serialization",
+        "Erlang.Net.Templates",
+        "Erlang.Net.Terms",
+        "Erlang.Net.Tool",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed",
+    }
     expected.update(p.stem for p in (ROOT / "src/Otp/Original").glob("*/*/*.csproj"))
     if missing := expected - packages.keys():
         raise ValueError(f"Missing packages {sorted(missing)}")
