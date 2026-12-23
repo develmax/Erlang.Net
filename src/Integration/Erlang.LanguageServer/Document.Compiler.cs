@@ -228,6 +228,16 @@ internal sealed partial class Document
             return;
         }
         if (node is not object[] term) return;
+        if (term is ["function", object[] moduleNode, object[] functionNode, object[] arityNode] &&
+            moduleNode is ["atom", _, string ownerName] && functionNode is ["atom", var site, string methodName] &&
+            arityNode is ["integer", _, var size])
+            expandedCalls.Add((new(ownerName, methodName, Number(size)), SourceOffset(site)));
+        if (term is ["call", var callPosition, object[] apply, var arguments] &&
+            (apply is ["atom", _, "apply"] || apply is ["remote", _, object[] erlang, object[] fn] &&
+                erlang is ["atom", _, "erlang"] && fn is ["atom", _, "apply"]) &&
+            Each(arguments).ToArray() is [object[] mod, object[] member, _] &&
+            mod is ["atom", _, string moduleAtom] && member is ["atom", _, string functionAtom])
+            expandedCalls.Add((new(moduleAtom, functionAtom, 0), SourceOffset(callPosition)));
         if (term is ["call", _, object[] target, var args])
         {
             string module = Module;

@@ -7,10 +7,10 @@ namespace Erlang.Analysis;
 /// <summary>Portable Erlang.Net type summaries. This is not the OTP PLT binary format.</summary>
 public sealed class PersistentLookupTable
 {
-    public const int CurrentFormat = 1;
-    public const string CurrentEngine = "1.0";
+    public const int CurrentFormat = 2;
+    public const string CurrentEngine = "2.0";
     public const string CurrentOtp = "29.2.1";
-    public const string FileName = "analysis.v1.json";
+    public const string FileName = "analysis.v2.json";
     private const int MaxBytes = 32 * 1024 * 1024;
     private const int MaxArity = 255;
     private const int MaxDepth = 32;
@@ -21,9 +21,12 @@ public sealed class PersistentLookupTable
         TypeSignature[] Inferred,
         TypeSignature[] Contracts
     );
+    public sealed record Alias(string Name, string[] Parameters, Shape Body);
+
     public sealed record Summary(string Name, Entry[] Functions)
     {
         public Dictionary<string, Shape> Aliases { get; init; } = [];
+        public Alias[] Templates { get; init; } = [];
         public Entry[] Callbacks { get; init; } = [];
         public string? Input { get; init; }
         public string[] Dependencies { get; init; } = [];
@@ -50,13 +53,21 @@ public sealed class PersistentLookupTable
             !root.TryGetProperty(nameof(Modules), out _))
             throw new InvalidDataException("Missing analysis table version or module index.");
         if (root.GetProperty(nameof(Format)).ValueKind != JsonValueKind.Number ||
-            !root.GetProperty(nameof(Format)).TryGetInt32(out int format) || format != CurrentFormat ||
+            !root.GetProperty(nameof(Format)).TryGetInt32(out int format) || format is not (1 or CurrentFormat) ||
             root.GetProperty(nameof(Engine)).ValueKind != JsonValueKind.String ||
-            root.GetProperty(nameof(Engine)).GetString() != CurrentEngine ||
+            root.GetProperty(nameof(Engine)).GetString() != (format == 1 ? "1.0" : CurrentEngine) ||
             root.GetProperty(nameof(Otp)).ValueKind != JsonValueKind.String ||
             root.GetProperty(nameof(Otp)).GetString() != CurrentOtp)
             throw new InvalidDataException("Incompatible analysis table version.");
         var table = root.Deserialize<PersistentLookupTable>()!;
+        // Only import v1 public shapes. Its local cache was produced by a
+        // different solver and cannot be reused even for matching input hashes.
+        if (format == 1)
+        {
+            if (table.Modules == null || table.Modules.Any(m => m == null || m.Input != null))
+                throw new InvalidDataException("Rebuild legacy analysis cache.");
+            table = new() { Modules = table.Modules };
+        }
         table.Validate();
 
         return table;
@@ -65,6 +76,7 @@ public sealed class PersistentLookupTable
     private static bool Valid(Shape? shape, int depth = 0) =>
         shape != null && depth <= MaxDepth && shape.Parts != null &&
         shape.Kind is "term" or "none" or "tuple" or "integer" or "float" or "number" or "boolean" or
+            "param" or "invoke" or "item" or "numeric" or "sequence" or
             "atom" or "list" or "map" or "field" or "binary" or "fun" or "reference" or "port" or "pid" or "union" &&
         shape.Parts.All(x => Valid(x, depth + 1));
 
@@ -79,6 +91,10 @@ public sealed class PersistentLookupTable
             if (module == null || string.IsNullOrEmpty(module.Name) || !names.Add(module.Name) ||
                 module.Functions == null || module.Dependencies == null || module.Dependencies.Any(string.IsNullOrEmpty))
                 throw new InvalidDataException("Invalid or duplicate analysis module.");
+            if (module.Templates == null || module.Templates.Any(t => t == null || string.IsNullOrEmpty(t.Name) ||
+                t.Parameters == null || t.Parameters.Length > MaxArity || t.Parameters.Any(string.IsNullOrEmpty) ||
+                t.Parameters.Distinct().Count() != t.Parameters.Length || !Valid(t.Body)))
+                throw new InvalidDataException("Invalid parameterized type alias.");
             if (module.Aliases == null || module.Aliases.Values.Any(x => !Valid(x)) || module.Callbacks == null)
                 throw new InvalidDataException("Invalid public type information.");
             foreach (var group in new[] { module.Functions, module.Callbacks })

@@ -20,6 +20,8 @@ internal static class AnalysisCommand
         ["impossible-guard"] = "ERL1010",
         ["unreachable-expression"] = "ERL1011",
         ["package-table"] = "ERL1012",
+        ["callback-argument"] = "ERL1013",
+        ["callback-result"] = "ERL1014",
         ["analysis"] = "ERL1099"
     };
 

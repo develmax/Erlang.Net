@@ -69,6 +69,30 @@ Both VSIX packages launch Erlang.LanguageServer on .NET 10 over standard input a
 
 The build derives a local catalog from [the OTP inventory](otp-inventory.json), retained OTP source specifications and available short descriptions. The two clients share the same data and bundled public headers. No external OTP installation or network lookup is required for these suggestions. OTP API presence is independent of execution support on either .NET engine. Parameters without a usable spec are numbered. BIF suggestions can include functions requiring explicit qualification.
 
+### Higher-order functions and polymorphic contracts
+
+The same analyzer runs for local source forms and restored public interfaces. It creates new bindings for each call and overload. An occurrence of a type variable in a result can refer to an ordinary argument, an element in a nested tuple or list, or the return value of a callback. The exported table retains those relationships.
+
+```erlang
+-type box(T) :: {box,T}.
+-export_type([box/1]).
+
+-spec unbox(box(T)) -> T.
+unbox({box,X}) -> X.
+
+-spec dispatch(fun((A) -> B), A) -> B.
+dispatch(F,X) -> F(X).
+
+-spec project(F, L) -> R when F :: fun((A) -> B), L :: [A], R :: [B].
+project(F,L) -> lists:map(F,L).
+```
+
+Given an integer-only function add/1, calling add(unbox({box,bad})) reports ERL1006. Two calls dispatch(fun(X) -> X end, 42) and dispatch(fun(X) -> X end, ok) retain distinct results. For a function such as forward(F,X) -> dispatch(F,X), an inferred summary can retain the symbolic application of F to X even without an explicit spec. The [producer and bridge fixture](../tools/validate-erlang-polymorphism.ps1) demonstrates the complete chain.
+
+The supported cases include anonymous and named funs, captured values, local and remote references, direct variable invocation, apply/2 and apply/3 with literal argument lists, and lists:map, flatmap, filter, partition, all, any, foreach, foldl, foldr, mapfoldl and mapfoldr. Short literal folds follow the accumulator through up to 32 elements in traversal order. Other folds use an element summary. Named lambdas use up to eight refinement passes, nested callback application has a depth limit of 16 and shape widening limits recursion.
+
+Dynamic module names and dynamically assembled argument lists may yield unknown results. Repeated variables may widen to unions. Correlations across arbitrary guards, recursive aliases and overloaded higher-order returns can lose precision. Callback checking uses disjoint types. It does not prove totality or equivalence to Dialyzer. See [validation](validation/part-2668/README.md).
+
 ### Persistent lookup tables
 
 The independent [Erlang.Analysis](../src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj) package targets .NET 10. It accepts Erlang abstract forms and has no compiler, language server or MSBuild dependency. The SDK and the two editor extensions supply the compiler adapter. Installing the package directly is optional for application developers.
@@ -93,13 +117,13 @@ If Test.Bridge depends on Test.Numeric, NuGet selects both versions. The analyze
 | Location | Contents |
 | --- | --- |
 | Intermediate erlang/project.plt.json | Private module and function summaries, input identities, dependency edges, external digests and clean snapshot metadata |
-| Intermediate erlang/analysis.v1.json | Public interface used for packaging |
-| Package erlang/net10.0/analysis.v1.json | Exported contracts or inferred signatures, public zero-argument aliases and required callbacks |
+| Intermediate erlang/analysis.v2.json | Public interface used for packaging |
+| Package erlang/net10.0/analysis.v2.json | Exported contracts or inferred signatures, public aliases including parameterized templates and required callbacks |
 | Intermediate erlang/analysis.sarif | Diagnostics and run properties including packages, reused, analyzed and cacheHit |
 
 Each library ships its own interface. Single, Unified, Split catalog and backend packages use the same format. Identical summaries for the same module are coalesced. Conflicting summaries are excluded with ERL1012. Local modules take precedence. Entries can include inferred literal values and types, so review the public projection when publishing sensitive applications. No private function index, local paths or source bodies are included. ErlangAnalysis=Off skips generation and packing.
 
-The table records Format 1, Engine 1.0 and Otp 29.2.1 separately from the NuGet version. Readers require all three to match. A missing legacy interface means unknown types. A malformed or incompatible advertised table yields ERL1012 and fails Error mode. Repack the dependency with a compatible SDK. Invalid local caches are regenerated. The format is specific to Erlang.Net and cannot be exchanged with OTP Dialyzer.
+New tables record Format 2, Engine 2.0 and Otp 29.2.1 separately from the NuGet version. Readers prefer v2 and accept public analysis.v1.json from engine 1.0 for OTP 29.2.1 when v2 is absent. Local v1 caches are rebuilt. Upgrade consumers before producers to retain analysis with old SDKs. A missing legacy interface means unknown types. A malformed or incompatible advertised table yields ERL1012 and fails Error mode. Repack the dependency with a compatible SDK. Invalid local caches are regenerated. The format is specific to Erlang.Net and cannot be exchanged with OTP Dialyzer.
 
 A clean hit skips the whole project. Otherwise the SDK reads sources and headers and compares module inputs and package interface digests. Invalidations follow reverse dependency edges through cycles, changes and removals. Unchanged modules reuse inference summaries. Parsing and diagnostic checks can still run, including re-emission of previous warnings. The properties analyzed and reused describe summary inference. Deleting the intermediate erlang directory forces a cold build.
 
@@ -159,6 +183,8 @@ Restore the SDK before standalone analysis. The first command also builds the ap
 | ERL1008 | Invalid arithmetic operands |
 | ERL1009 / ERL1010 / ERL1011 | Unreachable clause, contradictory guard or unreachable expression |
 | ERL1012 | Incompatible, missing advertised or conflicting package interface |
+| ERL1013 | Callback is incompatible with the supplied arguments or arity |
+| ERL1014 | Unexpected callback result for a list operation |
 | ERL1099 | Incomplete analysis or source error |
 
 For example, if leaf:fetch/0 returns {ok, bad}, middle:read/0 extracts the second element, and leaf:accept/1 guards on is_integer, the call below produces ERL1006 without any explicit specs.

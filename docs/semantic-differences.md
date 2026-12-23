@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2668 - Higher-order type analysis
+
+The analyzer specializes structural aliases, callback signatures, named and anonymous funs and selected list operations. Dynamic applications, arbitrary overload correlations and unbounded recursion remain conservative. Literal fold order is tracked for short lists. The reference OTP run covers the valid chain and does not certify warnings against Dialyzer. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 The new table stores bounded inferred shapes and explicit contracts, with a separate public projection for source-free NuGet consumption. Only public nullary type aliases and required callbacks are projected. Opaque definitions are withheld. A consumer cannot recompute upstream bodies when the effective versions of their dependencies change. Package summaries describe the build that produced them. No OTP PLT binary compatibility or full success-typing equivalence. [Evidence](validation/part-2667/README.md).

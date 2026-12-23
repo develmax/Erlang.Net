@@ -6,6 +6,12 @@ public partial class AnalysisModule
     {
         public override string ToString() => Kind switch
         {
+            "param" when Parts.Length == 1 => Parts[0].ToString(),
+            "fun" when Parts.Length > 0 => $"fun(({string.Join(", ", Parts.SkipLast(1))}) -> {Parts[^1]})",
+            "invoke" when Parts.Length > 0 => $"{Parts[0]}({string.Join(", ", Parts.Skip(1))})",
+            "item" when Parts.Length > 0 => $"element({Parts[0]})",
+            "numeric" => "number()",
+            "sequence" => $"lists:{Value}(...)",
             "map" when Value != null => "#{" + string.Join(", ", Parts.AsEnumerable()) + "}",
             "field" when Parts.Length > 0 => $"{Value} := {Parts[0]}",
             "tuple" when Value != null => "{" + string.Join(", ", Parts.AsEnumerable()) + "}",
@@ -51,7 +57,7 @@ public partial class AnalysisModule
             case ["ann_type", _, var annotations]:
                 return Resolve(Items(annotations).Last());
             case ["var", _, string variable]:
-                return environment.GetValueOrDefault(variable, Unknown);
+                return variable == "_" ? Unknown : environment.GetValueOrDefault(variable, new Shape("param", variable));
             case ["atom", _, string literal]:
                 return new("atom", literal);
             case ["op", _, "-", object[] negative] when negative is ["integer", _, var magnitude]:
@@ -65,8 +71,15 @@ public partial class AnalysisModule
                     Dependencies.Add(module);
                     var modules = typeWorkspace.Modules(module).Take(2).ToArray();
                     var args = Items(arguments).Select(Resolve).ToArray();
-                    if (modules.Length == 0 && args.Length == 0)
-                        return typeWorkspace.ReferencesFor(this).Modules.FirstOrDefault(m => m.Name == module)?.Aliases.GetValueOrDefault(remote) ?? Unknown;
+                    if (modules.Length == 0)
+                    {
+                        var summary = typeWorkspace.ReferencesFor(this).Modules.FirstOrDefault(m => m.Name == module);
+                        if (args.Length == 0) return summary?.Aliases.GetValueOrDefault(remote) ?? Unknown;
+                        var template = summary?.Templates.FirstOrDefault(t => t.Name == remote && t.Parameters.Length == args.Length);
+
+                        return template == null ? Unknown : Substitute(template.Body,
+                            template.Parameters.Zip(args).ToDictionary(x => x.First, x => x.Second));
+                    }
                     if (modules.Length != 1 || !modules[0].exportedTypes.Contains((remote, args.Length))) return Unknown;
                     if (!modules[0].aliasesByArity.TryGetValue((remote, args.Length), out var found) || found.Opaque) return Unknown;
 
@@ -91,6 +104,9 @@ public partial class AnalysisModule
                     external
                 );
             case ["type", _, string kind, var items]:
+                if (kind == "fun" && items is not string && Items(items).ToArray() is [object[] inputs, var output] &&
+                    inputs is ["type", _, "product", var argumentsOfFun])
+                    return new("fun", null, Items(argumentsOfFun).Select(Resolve).Append(Resolve(output)).ToArray());
                 if (kind is "none" or "no_return") return Bottom;
                 if (kind is "term" or "any" or "dynamic") return Unknown;
                 if (kind is "tuple" or "union" or "list" or "nonempty_list")
@@ -126,12 +142,15 @@ public partial class AnalysisModule
                     if (condition is ["type", _, "constraint", var pair] &&
                         Items(pair).ToArray() is [object[] op, var relation] && op is ["atom", _, "is_subtype"] &&
                         Items(relation).ToArray() is [object[] parameter, var type] && parameter is ["var", _, string name])
-                        constraints[name] = TypeOf(
+                    {
+                        var bound = TypeOf(
                             type,
                             constraints,
                             0,
                             external
                         );
+                        constraints[name] = bound.Kind is "list" or "tuple" or "fun" or "param" ? bound : new("param", name, bound);
+                    }
             }
             if (item is not ["type", _, "fun", var list]) continue;
             var parts = Items(list).ToArray();
@@ -153,6 +172,14 @@ public partial class AnalysisModule
     // Only flag disjoint shapes. Unknown, recursive and remote types are conservative.
     private static bool Disjoint(Shape a, Shape b)
     {
+        if (a.Kind == "param") return Disjoint(a.Parts.FirstOrDefault() ?? Unknown, b);
+        if (b.Kind == "param") return Disjoint(a, b.Parts.FirstOrDefault() ?? Unknown);
+        if (a.Kind is "invoke" or "item" or "sequence" || b.Kind is "invoke" or "item" or "sequence") return false;
+        if (a.Kind == "numeric") return Disjoint(new("number"), b);
+        if (b.Kind == "numeric") return Disjoint(a, new("number"));
+        if (a.Kind == "fun" && b.Kind == "fun")
+            return a.Parts.Length > 0 && b.Parts.Length > 0 &&
+                (a.Parts.Length != b.Parts.Length || a.Parts.Zip(b.Parts).Any(p => Disjoint(p.First, p.Second)));
         if (a.Kind == "none" || b.Kind == "none") return false;
         if (a.Kind == "term" || b.Kind == "term") return false;
         if (a.Kind == "union") return a.Parts.All(x => Disjoint(x, b));
@@ -275,7 +302,7 @@ public partial class AnalysisModule
                 if (op is "div" or "rem" or "band" or "bor" or "bxor" or "bsl" or "bsr") return new("integer");
                 if (op == "/") return new("float");
                 if (op is "+" or "-" or "*")
-                    return new(lhs.Kind == "integer" && rhs.Kind == "integer" ? "integer" : "number");
+                    return Arithmetic(lhs, rhs);
 
                 return Unknown;
             case ["cons", _, object[] head, object[] tail]:
@@ -328,7 +355,17 @@ public partial class AnalysisModule
 
                 return Bound(new("map", "", fieldsByName.Values.ToArray()));
             case ["map", _, ..]: return new("map");
-            case ["fun", _, _]: return new("fun");
+            case ["fun", _, object[] descriptor]:
+                if (descriptor is ["clauses", var clauses]) return Lambda(clauses, env);
+                if (descriptor is ["function", string localName, var arity])
+                    return Reference(new(Module, localName, Number(arity)));
+                if (descriptor is ["function", object[] m, object[] f, object[] n] &&
+                    m is ["atom", _, string mod] && f is ["atom", _, string member] && n is ["integer", _, var count])
+                    return Reference(new(mod, member, Number(count)));
+
+                return new("fun");
+            case ["named_fun", _, string self, var namedClauses]:
+                return Lambda(namedClauses, env, self);
             case ["var", var loc, string name]:
                 var value = env.GetValueOrDefault(name, Unknown);
                 if (checking) variableTypes[SourceOffset(loc)] = value;
@@ -358,10 +395,21 @@ public partial class AnalysisModule
                     module = nameOfModule;
                     target = remote;
                 }
-                if (target is not ["atom", _, string called]) break;
-                var actual = Items(args).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
+                var operands = Items(args).OfType<object[]>().ToArray();
+                if (target is not ["atom", _, string called])
+                    return Invoke(Infer(target, env), operands.Select(x => Infer(x, env)).ToArray(), pos);
+                if (called == "apply" && operands.Length is 2 or 3 &&
+                    (module == "erlang" || module == Module && !definitions.Contains(new(Module, called, operands.Length))))
+                    return Apply(operands, env, pos);
                 if (expr[2] is object[] { Length: 3 })
-                    module = Imports.GetValueOrDefault((called, actual.Length), Module);
+                    module = Imports.GetValueOrDefault((called, operands.Length), Module);
+                if (module == "lists" && FoldLiteral(
+                    called,
+                    operands,
+                    env,
+                    pos
+                ) is { } folded) return folded;
+                var actual = operands.Select(x => Infer(x, env)).ToArray();
 
                 if (module == "maps" && called == "get" && actual is [var mapKey, var map] && mapKey.Kind == "atom" && mapKey.Value != null)
                     return MapValue(map, mapKey.Value);

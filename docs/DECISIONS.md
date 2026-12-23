@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2668 - Higher-order type analysis
+
+Keep type variables in signatures and instantiate a fresh environment per candidate. Bind ordinary inputs before callbacks and resolve composed callbacks in dependency order. Represent unresolved higher-order outputs as portable bounded shapes. Keep source bodies out of public interfaces. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 Keep Erlang.Analysis free of compiler, IDE and MSBuild references. Use two projections of one versioned format. Keep private inference and invalidation metadata under obj. Package public signatures and summaries with their own library. Read the restored target graph instead of probing the entire NuGet cache. [Evidence](validation/part-2667/README.md).

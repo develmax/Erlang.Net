@@ -164,6 +164,15 @@ exports.run = async function () {
             assert.deepEqual(findings(), ['argument-type', 'impossible-call']);
             log('PASS VS Code source-free NuGet argument and inferred call diagnostics');
         }
+        if (process.env.ERLANG_POLY_PROJECT) {
+            const client = vscode.Uri.file(path.join(process.env.ERLANG_POLY_PROJECT, 'src', 'poly_client.erl'));
+            await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(client));
+            const codes = () => vscode.languages.getDiagnostics(client).sort((a,b) => a.range.start.line - b.range.start.line).map(d => d.code);
+            for (let i = 0; i < 150 && codes().length !== 11; i++)
+                await new Promise(resolve => setTimeout(resolve, 50));
+            assert.deepEqual(codes(), [...Array(7).fill('impossible-call'), 'argument-type', 'argument-type', 'callback-argument', 'callback-result']);
+            log('PASS VS Code eleven polymorphic diagnostics from two source-free packages');
+        }
     } catch (e) {
         log(e.stack);
         throw e;

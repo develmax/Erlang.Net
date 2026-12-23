@@ -87,19 +87,23 @@ public partial class AnalysisModule
         }
 
         var aliases = new Dictionary<string, Shape>();
+        var templates = new List<PersistentLookupTable.Alias>();
         if (exports)
         {
-            foreach (var key in exportedTypes.OrderBy(k => k.Item1, StringComparer.Ordinal))
+            foreach (var key in exportedTypes.OrderBy(k => k.Item1, StringComparer.Ordinal).ThenBy(k => k.Item2))
             {
-                if (key.Item2 != 0 || !aliasesByArity.TryGetValue(key, out var definition) || definition.Opaque) continue;
+                if (!aliasesByArity.TryGetValue(key, out var definition) || definition.Opaque) continue;
                 remainingTypes = EvaluationBudget;
-                aliases[key.Item1] = Bound(TypeOf(definition.Body, [], external: true));
+                var body = Bound(TypeOf(definition.Body, [], external: true));
+                if (key.Item2 == 0) aliases[key.Item1] = body;
+                else templates.Add(new(key.Item1, definition.Variables, body));
             }
         }
 
         return new(Module, entries.ToArray())
         {
             Aliases = aliases,
+            Templates = templates.ToArray(),
             Callbacks = exports ? contracts.Keys.Except(optional).OrderBy(k => k.Name, StringComparer.Ordinal).ThenBy(k => k.Arity)
                 .Select(k => new PersistentLookupTable.Entry(
                     k.Name,
@@ -167,6 +171,7 @@ public partial class AnalysisModule
     private Shape Call(Function key, Shape[] args, object position)
     {
         if (args.Any(x => x.Kind == "none")) return Bottom;
+        if (key.Module == "lists" && SequenceCall(key.Name, args, position) is { } sequence) return sequence;
         bool local = key.Module == Module;
         if (flow == null) return Unknown;
         if (!local && !flow.External.Contains(key) && (!flow.Modules.TryGetValue(key.Module, out var owner) || !owner.Exports.Contains(key)))
@@ -175,27 +180,24 @@ public partial class AnalysisModule
             ? signatures.GetValueOrDefault(key, [])
             : flow.Contracts.GetValueOrDefault(key, []);
 
-        bool Matches(TypeSignature choice) => !choice.Arguments.Zip(args).Any(p => Disjoint(p.First, p.Second));
-        if (contracts.Length > 0)
-        {
-            var matches = contracts.Where(Matches).ToArray();
-            if (matches.Length == 0)
-            {
-                Warn(position, "argument-type", $"Arguments do not match any spec for {key.Module}:{key.Label}.");
-
-                return Unknown;
-            }
-
-            return Join(matches.Select(x => x.Result));
-        }
+        if (contracts.Length > 0) return ApplySignatures(
+            key,
+            contracts,
+            args,
+            position,
+            true
+        );
         if (!flow.Results.TryGetValue(key, out var choices))
             return local && !definitions.Contains(key) ? Builtin(key, args, position) : Unknown;
         if (choices.Length == 0) return Bottom;
-        var viable = choices.Where(Matches).ToArray();
-        if (viable.Length == 0)
-            Warn(position, "impossible-call", $"No clause of {key.Module}:{key.Label} accepts ({string.Join(", ", args.AsEnumerable())}).");
 
-        return Join(viable.Select(x => x.Identity < 0 ? x.Result : Narrow(args[x.Identity], x.Result)));
+        return ApplySignatures(
+            key,
+            choices,
+            args,
+            position,
+            false
+        );
     }
 
     private Shape Builtin(Function key, Shape[] args, object position)
@@ -251,6 +253,7 @@ public partial class AnalysisModule
         foreach (var fn in functions)
         {
             remainingTypes = EvaluationBudget;
+            lambdaOrdinal = 0;
             var key = new Function(Module, (string)fn[2], Number(fn[3]));
             var declared = diagnostics ? signatures.GetValueOrDefault(key, []) : [];
             var inferred = new List<TypeSignature>();
@@ -258,7 +261,9 @@ public partial class AnalysisModule
             {
                 var env = new Dictionary<string, Shape>();
                 var patterns = Items(clause[2]).ToArray();
-                foreach (var pattern in patterns) BindPattern(pattern, Unknown, env);
+                if (diagnostics)
+                    foreach (var pattern in patterns) BindPattern(pattern, Unknown, env);
+                else SeedParameters(patterns, env, "P");
                 if (!Guards(clause[3], env))
                 {
                     Warn(clause[1], "impossible-guard", "Contradictory guards exclude this clause.");

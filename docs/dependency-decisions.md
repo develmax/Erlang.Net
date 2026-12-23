@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2668 - Higher-order type analysis
+
+Reviewed existing C# inference and PLT readers plus installed OTP 29.2.1 stdlib lists.erl specs for map, filter, flatmap, foldl and mapfoldl. Keep the analyzer independent with original Apache-2.0 C# and System.Text.Json. No new package, upstream code copy or runtime dependency. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 Reviewed the existing C# AnalysisCommand, Workspace, compiler forms adapter and SDK split packaging. Consulted the installed OTP 29.2.1 dialyzer_cplt implementation for version checks. Use an original Apache-2.0 implementation with .NET 10 collections, System.Text.Json, SHA-256 and same-directory temporary files. No new external dependency, OTP table reader, native runtime requirement or additional upstream code. [Evidence](validation/part-2667/README.md).

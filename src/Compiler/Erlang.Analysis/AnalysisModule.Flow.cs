@@ -4,7 +4,7 @@ public partial class AnalysisModule
 {
     private static readonly Shape Bottom = new("none");
     private const int UnionLimit = 12;
-    private const int ShapeDepth = 6;
+    private const int ShapeDepth = 10;
     private const int ShapeBudget = 256;
     private const int EvaluationBudget = 100000;
     private bool checking;
@@ -73,6 +73,8 @@ public partial class AnalysisModule
         if (a.Kind == "none" || b.Kind == "none" || Disjoint(a, b)) return Bottom;
         if (a.Kind == "term") return b;
         if (b.Kind == "term") return a;
+        if (a.Kind == "param" && b.Kind != "param") return b;
+        if (b.Kind == "param" && a.Kind != "param") return a;
         if (a.Kind == "union") return Join(a.Parts.Select(x => Narrow(x, b)));
         if (b.Kind == "union") return Join(b.Parts.Select(x => Narrow(a, x)));
         if (a.Kind == "tuple" && b.Kind == "tuple" && a.Value != null && b.Value != null)

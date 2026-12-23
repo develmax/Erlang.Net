@@ -1,0 +1,108 @@
+{
+  "Format": 2,
+  "Engine": "2.0",
+  "Otp": "29.2.1",
+  "Modules": [
+    {
+      "Name": "poly_bridge",
+      "Functions": [
+        {
+          "Name": "forward",
+          "Arity": 2,
+          "Inferred": [
+            {
+              "Arguments": [
+                {
+                  "Kind": "param",
+                  "Value": "P1",
+                  "Parts": []
+                },
+                {
+                  "Kind": "param",
+                  "Value": "P2",
+                  "Parts": []
+                }
+              ],
+              "Result": {
+                "Kind": "invoke",
+                "Value": null,
+                "Parts": [
+                  {
+                    "Kind": "param",
+                    "Value": "P1",
+                    "Parts": []
+                  },
+                  {
+                    "Kind": "param",
+                    "Value": "P2",
+                    "Parts": []
+                  }
+                ]
+              },
+              "Identity": -1
+            }
+          ],
+          "Contracts": []
+        },
+        {
+          "Name": "second",
+          "Arity": 1,
+          "Inferred": [],
+          "Contracts": [
+            {
+              "Arguments": [
+                {
+                  "Kind": "tuple",
+                  "Value": "",
+                  "Parts": [
+                    {
+                      "Kind": "param",
+                      "Value": "A",
+                      "Parts": [
+                        {
+                          "Kind": "term",
+                          "Value": null,
+                          "Parts": []
+                        }
+                      ]
+                    },
+                    {
+                      "Kind": "tuple",
+                      "Value": "",
+                      "Parts": [
+                        {
+                          "Kind": "atom",
+                          "Value": "box",
+                          "Parts": []
+                        },
+                        {
+                          "Kind": "param",
+                          "Value": "B",
+                          "Parts": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Result": {
+                "Kind": "param",
+                "Value": "B",
+                "Parts": []
+              },
+              "Identity": -1
+            }
+          ]
+        }
+      ],
+      "Aliases": {},
+      "Templates": [],
+      "Callbacks": [],
+      "Input": null,
+      "Dependencies": []
+    }
+  ],
+  "External": {},
+  "Snapshot": null,
+  "InterfaceHash": null
+}

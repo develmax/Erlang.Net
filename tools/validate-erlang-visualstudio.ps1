@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics, [string]$PackageProject)
+param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics, [string]$PackageProject, [string]$PolymorphicProject)
 $ErrorActionPreference = 'Stop'
 $Sample = (Resolve-Path $Sample).Path
 $file = Join-Path $Sample 'src/demo.erl'
@@ -146,11 +146,29 @@ if ($Semantics) {
     Write-Output 'PASS Visual Studio type diagnostic cleared after correction'
     if ($PackageProject) {
         $consumer = (Resolve-Path "$PackageProject/src/client.erl").Path
-        $dte.ItemOperations.OpenFile($consumer) | Out-Null
-        Wait-Editor { $dte.ActiveDocument.FullName -eq $consumer } 'NuGet consumer'
-        $dte.ExecuteCommand('View.ErrorList')
+        Wait-Editor {
+            if ($dte.ActiveDocument.FullName -ne $consumer) {
+                $dte.ItemOperations.OpenFile($consumer) | Out-Null
+                return $false
+            }
+            $dte.ExecuteCommand('View.ErrorList')
+            return $true
+        } 'NuGet consumer'
         Wait-Editor { (Test-EditorPopup 'No clause of numeric:accept/1') -and
             (Test-EditorPopup 'Arguments do not match any spec for numeric:typed/1') } 'package warnings'
         Write-Output 'PASS Visual Studio source-free NuGet argument and inferred call diagnostics'
+    }
+    if ($PolymorphicProject) {
+        $consumer = (Resolve-Path "$PolymorphicProject/src/poly_client.erl").Path
+        Wait-Editor {
+            if ($dte.ActiveDocument.FullName -ne $consumer) {
+                $dte.ItemOperations.OpenFile($consumer) | Out-Null
+                return $false
+            }
+            $dte.ExecuteCommand('View.ErrorList')
+            return $true
+        } 'polymorphic consumer'
+        Wait-Editor { Test-EditorPopup 'No clause of poly:add/1 accepts' } 'polymorphic return type'
+        Write-Output 'PASS Visual Studio polymorphic type propagation through NuGet'
     }
 }

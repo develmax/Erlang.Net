@@ -49,10 +49,10 @@ typed(X) -> X.
     $zip = [IO.Compression.ZipFile]::OpenRead("$Work/local/Test.Numeric.1.0.0.nupkg")
     try {
         if ($zip.Entries | Where-Object FullName -Match '\.(erl|hrl)$|project.plt|Erlang.Analysis.dll') { throw 'Non-public inputs leaked' }
-        $reader = [IO.StreamReader]::new($zip.GetEntry('erlang/net10.0/analysis.v1.json').Open())
+        $reader = [IO.StreamReader]::new($zip.GetEntry('erlang/net10.0/analysis.v2.json').Open())
         try { $raw = $reader.ReadToEnd() } finally { $reader.Dispose() }
         $table = $raw | ConvertFrom-Json
-        if ($table.Format -ne 1 -or $table.Otp -ne '29.2.1' -or $table.Modules[0].Functions.Count -ne 3 -or
+        if ($table.Format -ne 2 -or $table.Otp -ne '29.2.1' -or $table.Modules[0].Functions.Count -ne 3 -or
             $raw.Contains('private_value') -or $raw.Contains('numeric.erl')) { throw 'Unexpected public table' }
     } finally { $zip.Dispose() }
     'PASS library includes only exported signatures and inferred results'
@@ -90,9 +90,9 @@ typed(X) -> X.
     $run = Invoke-Check broken
     if ($run.properties.analyzed.Count -ne 3 -or $run.results.Count -ne 1) { throw 'Local table recovery failed' }
     'PASS corrupt local cache rebuilt'
-    $dep = 'packages/test.numeric/1.0.0/erlang/net10.0/analysis.v1.json'
+    $dep = 'packages/test.numeric/1.0.0/erlang/net10.0/analysis.v2.json'
     try {
-        $raw.Replace('"Format":1','"Format":99') | Set-Content $dep
+        $raw.Replace('"Format":2','"Format":99') | Set-Content $dep
         Invoke-Fixture version @('msbuild','app/app.erlproj','-t:AnalyzeErlang','-p:ErlangAnalysis=Error') $false
         if ('ERL1012' -notin (Read-Run).results.ruleId) { throw 'Version mismatch did not surface' }
     } finally { $raw | Set-Content $dep -NoNewline }
@@ -144,7 +144,7 @@ if (removed.Reused.Length != 0 || module.Findings.Count != 0) throw new Exceptio
         foreach ($item in $artifacts) {
             $zip = [IO.Compression.ZipFile]::OpenRead($item.FullName)
             try {
-                $reader = [IO.StreamReader]::new($zip.GetEntry('erlang/net10.0/analysis.v1.json').Open())
+                $reader = [IO.StreamReader]::new($zip.GetEntry('erlang/net10.0/analysis.v2.json').Open())
                 try { if ($reader.ReadToEnd() -ne $raw) { throw "Different table in $item" } } finally { $reader.Dispose() }
             } finally { $zip.Dispose() }
         }

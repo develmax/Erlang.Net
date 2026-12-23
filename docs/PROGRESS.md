@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2668 - Higher-order type analysis
+
+Erlang.Analysis specializes polymorphic contracts and callback applications across source and NuGet boundaries. PLT v2 preserves type variables, function shapes, deferred applications and public parameterized aliases. Legacy public v1 tables remain readable. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 Erlang.Analysis now owns abstract-form inference, contract checking, persistent tables and restored NuGet interface discovery. The shared editor service and SDK adapt compiler forms to that engine. Packages expose only public summaries. [Evidence](validation/part-2667/README.md).

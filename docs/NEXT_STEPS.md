@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2668 - Higher-order type analysis
+
+Extend dynamic apply, overload correlation, fold widening, higher-order library models and range reasoning. Compare more cases with reference OTP. Preserve v1 package coverage and v2 source-versus-consumer parity checks. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 Extend packaged aliases to parameterized types. Track dependency constraints inside previously compiled interfaces when downstream applications override a provider version. Add project-specific IDE selection for non-default assets paths, targets and custom restore layouts. [Evidence](validation/part-2667/README.md).

@@ -34,6 +34,7 @@ public static class NuGetAnalysis
                     .Where(x => x.StartsWith(prefix, StringComparison.Ordinal) && x.EndsWith(".json", StringComparison.Ordinal)).ToArray();
                 if (artifacts.Length == 0) continue;
                 var expected = $"erlang/{framework.Split('/')[0]}/{PersistentLookupTable.FileName}";
+                if (!artifacts.Contains(expected) && artifacts.Contains(prefix + "1.json")) expected = prefix + "1.json";
                 if (!artifacts.Contains(expected))
                 {
                     warnings.Add($"{package.Name} has no supported analysis format.");

@@ -448,6 +448,56 @@ run() ->
         assert codes(result) == ["return-type"], result
         call("textDocument/didClose", textDocument=dict(uri=target))
         print("PASS standalone src buffer resolves sibling module from nearest erlproj")
+    identity = "-spec id(T) -> T.\nid(X) -> X."
+    dispatch = "-spec dispatch(fun((A) -> B), A) -> B.\ndispatch(F,X) -> F(X)."
+    for expression, extra, expected in [
+        ("{id(bad), id(1)}", identity, []),
+        ("leaf:accept(id(bad))", identity, ["impossible-call"]),
+        ("leaf:accept(dispatch(fun(X) -> X end, bad))", dispatch, ["impossible-call"]),
+        ("leaf:accept(dispatch(fun(_) -> 3 end, bad))", dispatch, []),
+        ("dispatch(fun leaf:accept/1, bad)", dispatch, ["argument-type"]),
+        ("dispatch(fun(_,_) -> ok end, bad)", dispatch, ["argument-type"]),
+        ("leaf:accept(hd(lists:map(fun(X) -> X end, [bad])))", "", ["impossible-call"]),
+        ("lists:map(fun leaf:accept/1, [bad])", "", ["callback-argument"]),
+        ("lists:filter(fun(_) -> bad end, [1])", "", ["callback-result"]),
+        ("lists:filter(fun(_) -> bad end, [])", "", []),
+        ("lists:filter(fun erlang:is_integer/1, [1,bad])", "", []),
+        ("leaf:accept(lists:foldl(fun(_,Acc) -> Acc end, bad, [1,2]))", "", ["impossible-call"]),
+        ("lists:foldr(fun(X,Acc) -> X+Acc end, 0, [1,2])", "", []),
+        ("lists:flatmap(fun(_) -> bad end, [42])", "", ["callback-result"]),
+        ("F = fun leaf:accept/1, F(bad)", "", ["callback-argument"]),
+        ("F = fun(X) -> X end, F(1,2)", "", ["callback-argument"]),
+        ("F = fun(X) -> X end, leaf:accept(apply(F,[bad]))", "", ["impossible-call"]),
+        ("apply(leaf,accept,[bad])", "", ["impossible-call"]),
+        ("erlang:apply(leaf,accept,[1])", "", []),
+        ("A = bad, F = fun(_) -> A end, leaf:accept(F(ok))", "", ["impossible-call"]),
+        ("leaf:accept(wrap(fun(X) -> X end, bad))", "wrap(F,X) -> F(X).", ["impossible-call"]),
+        ("leaf:accept(unwrap({ok,bad}))", "-type box(T) :: {ok,T}.\n-spec unwrap(box(A)) -> A.\nunwrap({ok,X}) -> X.", ["impossible-call"]),
+        ("leaf:accept(hd(project([bad])))", "-spec project([A]) -> [A].\nproject(X) -> X.", ["impossible-call"]),
+        ("leaf:accept(same(ok))", "-spec same(T) -> T when T :: atom().\nsame(X) -> X.", ["impossible-call"]),
+        ("F = maker(bad), leaf:accept(F(0))", "-spec maker(A) -> fun((integer()) -> A).\nmaker(X) -> fun(_) -> X end.", ["impossible-call"]),
+        ("F = fun Loop(0) -> ok; Loop(N) -> Loop(N-1) end, F(2)", "", []),
+        ("leaf:accept(lists:foldl(fun(X,_) -> X end, 0, [1,bad]))", "", ["impossible-call"]),
+        ("leaf:accept(lists:foldr(fun(X,_) -> X end, 0, [1,bad]))", "", []),
+        ("lists:foldl(fun(_,A) -> A+1 end, bad, [1])", "", ["callback-argument"]),
+        ("lists:mapfoldl(fun(_,_) -> bad end, 0, [1])", "", ["callback-result"]),
+        ("leaf:accept(element(2,lists:mapfoldl(fun(X,_) -> {ok,X} end,0,[bad])))", "", ["impossible-call"]),
+        ("F = fun(X) -> fun(Y) -> {X,Y} end end, G = F(bad), leaf:accept(element(1,G(1)))", "", ["impossible-call"]),
+        ("F = fun(X) -> fun(Y) -> {X,Y} end end, G = F(bad), leaf:accept(element(2,G(1)))", "", []),
+        ("F = fun Loop(0) -> bad; Loop(N) -> Loop(N-1) end, leaf:accept(F(2))", "", ["impossible-call"]),
+        ("leaf:accept(hd(transform(fun(X) -> X end, [bad])))", "transform(F,L) -> lists:map(F,L).", ["impossible-call"]),
+        ("leaf:accept(transform(fun(X) -> X end, bad))", "transform(F,X) -> apply(F,[X]).", ["impossible-call"]),
+        ("leaf:accept(f(a, bad))", "-spec f(a, T) -> T; (b, T) -> {T}.\nf(a,X) -> X;\nf(b,X) -> {X}.", ["impossible-call"]),
+        ("leaf:accept(f(b, 1))", "-spec f(a, T) -> T; (b, T) -> {T}.\nf(a,X) -> X;\nf(b,X) -> {X}.", ["impossible-call"]),
+        ("maker()", "-spec maker() -> fun((integer()) -> integer()).\nmaker() -> fun(_) -> bad end.", ["return-type"]),
+        ("leaf:accept((fun id/1)(bad))", identity, ["impossible-call"]),
+        ("leaf:accept(comp(fun(X) -> X end, fun(_) -> bad end, 1))", "-spec comp(fun((B) -> C),fun((A) -> B),A) -> C.\ncomp(F,G,X) -> F(G(X)).", ["impossible-call"]),
+        ("(opaque:get())(1)", "", []),
+    ]:
+        text = base + "run() -> " + expression + ".\n" + extra + "\n"
+        result = codes(change(dict(text=text)))
+        assert result == expected, (expression, result, expected)
+    print("PASS polymorphic calls, list callbacks, named and anonymous funs, closures, apply and parameterized aliases")
     if options.package_project:
         app = options.package_project.resolve()
         assert (app / "obj/project.assets.json").exists()

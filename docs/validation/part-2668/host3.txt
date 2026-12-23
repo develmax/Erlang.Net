@@ -1,0 +1,13 @@
+PASS Visual Studio 2026 CLR toolbar, breakpoint in demo.erl line 6 and Args=[]
+PASS Visual Studio 2026 CLR step into steps.hrl line 9 and N=20000
+PASS Visual Studio 2026 CLR continue and return to design mode
+PASS Visual Studio 2026 BEAM toolbar, breakpoint in demo.erl line 6 and Args=[]
+PASS Visual Studio 2026 BEAM step into steps.hrl line 9 and N=20000
+PASS Visual Studio 2026 BEAM continue and return to design mode
+PASS Visual Studio 2026 OTP signature help and documentation
+PASS Visual Studio 2026 lists module completion
+PASS Visual Studio Error List callback and inferred remote return warnings
+PASS Visual Studio applied callback action and preserved independent type warning
+PASS Visual Studio type diagnostic cleared after correction
+PASS Visual Studio source-free NuGet argument and inferred call diagnostics
+PASS Visual Studio polymorphic type propagation through NuGet

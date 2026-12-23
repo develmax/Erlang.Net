@@ -35431,6 +35431,7 @@
       "Status": "Partially compatible",
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2668 adds polymorphic source and NuGet analysis. Runtime registrations unchanged.",
         "Part 2667 separates analysis and adds reusable package summaries. Runtime registrations unchanged.",
         "Part 2666 adds source analysis to both editors and SDK builds. No runtime export changes.",
         "Part 2665 shares compiler EPP and lint with the language server. No runtime export changes.",

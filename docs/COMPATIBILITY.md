@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2668 - Higher-order type analysis
+
+Format 2 requires engine 2.0 and OTP 29.2.1. Public v1 from engine 1.0 is also supported with its original information limits. Local v1 caches rebuild. There is no change to runtime exports or execution semantics. [Evidence](validation/part-2668/README.md).
+
 ## Part 2667 - Persistent analysis tables
 
 Erlang.Net table format 1 requires engine 1.0 and OTP 29.2.1. It is independent of OTP Dialyzer PLT files. A restored dependency without an interface remains unknown. A malformed or incompatible advertised table produces ERL1012. Registered runtime MFAs are unchanged. [Evidence](validation/part-2667/README.md).

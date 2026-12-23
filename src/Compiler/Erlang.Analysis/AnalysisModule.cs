@@ -68,6 +68,10 @@ public partial class AnalysisModule
     {
         if (node is object[] tuple && tuple is ["remote", _, object[] owner, _] && owner is ["atom", _, string name])
             Dependencies.Add(name);
+        if (node is object[] form && form is ["function", object[] moduleNode, _, _] &&
+            moduleNode is ["atom", _, string moduleName]) Dependencies.Add(moduleName);
+        if (node is object[] call && call is ["call", _, _, var args] &&
+            Items(args).ToArray() is [object[] mod, _, _] && mod is ["atom", _, string atom]) Dependencies.Add(atom);
         if (node is IEnumerable<object> terms)
             foreach (var child in terms) Visit(child);
     }
