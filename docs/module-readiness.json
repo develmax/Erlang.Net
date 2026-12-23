@@ -35431,6 +35431,7 @@
       "Status": "Partially compatible",
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2679 checks nested Linux NIF fixture inputs before execution. Runtime registrations unchanged.",
         "Part 2678 binds the Windows async observer to the packaged BEAM engine and format. Runtime registrations unchanged.",
         "Part 2677 updates GitHub Actions names and source checks. Runtime registrations unchanged.",
         "Part 2676 uses domain names for BEAM internals and restores the structure reader signature. Runtime registrations unchanged.",

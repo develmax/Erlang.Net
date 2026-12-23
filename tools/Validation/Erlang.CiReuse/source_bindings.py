@@ -51,6 +51,19 @@ def qualified_inputs(repository, owner, rows):
             raise ValueError("Qualified source bytes differ: " + row["Path"])
 
 
+def verify_fixture_inputs(repository, manifest):
+    fixture = json.loads(manifest.read_bytes())
+    for base, rows in ((manifest.parent, fixture["Files"]),
+                       (repository, fixture["Dependencies"] + [fixture["Workflow"]])):
+        for row in rows:
+            path = (base / row["Path"]).resolve()
+            if not path.is_relative_to(base) or not path.is_file():
+                raise ValueError("Fixture input unavailable: " + row["Path"])
+            data = path.read_bytes()
+            if ("Bytes" in row and len(data) != row["Bytes"]) or hashlib.sha256(data).hexdigest().upper() != row["Sha256"]:
+                raise ValueError(f"{manifest.parent.name} fixture input differs: {row['Path']}")
+
+
 def verify(repository, workflow_text=None):
     root = Path(repository).resolve()
     powershell_pin(root)
@@ -89,8 +102,10 @@ def verify(repository, workflow_text=None):
             if dependency["OriginalPlanSha256"] != plan["PlanPins"]["ORIGINAL_PLAN"]["Sha256"]:
                 raise ValueError("Original producer plan differs: " + key)
             for name, digest in dependency["FixtureManifests"].items():
-                if source_sha("tools/Native/" + name + "/manifest.json") != digest:
+                relative = "tools/Native/" + name + "/manifest.json"
+                if source_sha(relative) != digest:
                     raise ValueError("Fixture producer manifest differs: " + name)
+                verify_fixture_inputs(root, root / relative)
         if key in ("N2_ORIGINAL_PLAN", "N2_MANAGED_PLAN"):
             expected = {
                 "Windows": source_sha("tools/Native/Erlang.NifVersion651Observations/build-inputs.json"),
