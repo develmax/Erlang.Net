@@ -7,10 +7,10 @@ namespace Erlang.Analysis;
 /// <summary>Portable Erlang.Net type summaries. This is not the OTP PLT binary format.</summary>
 public sealed class PersistentLookupTable
 {
-    public const int CurrentFormat = 2;
-    public const string CurrentEngine = "2.0";
+    public const int CurrentFormat = 3;
+    public const string CurrentEngine = "3.0";
     public const string CurrentOtp = "29.2.1";
-    public const string FileName = "analysis.v2.json";
+    public const string FileName = "analysis.v3.json";
     private const int MaxBytes = 32 * 1024 * 1024;
     private const int MaxArity = 255;
     private const int MaxDepth = 32;
@@ -53,16 +53,16 @@ public sealed class PersistentLookupTable
             !root.TryGetProperty(nameof(Modules), out _))
             throw new InvalidDataException("Missing analysis table version or module index.");
         if (root.GetProperty(nameof(Format)).ValueKind != JsonValueKind.Number ||
-            !root.GetProperty(nameof(Format)).TryGetInt32(out int format) || format is not (1 or CurrentFormat) ||
+            !root.GetProperty(nameof(Format)).TryGetInt32(out int format) || format is not (1 or 2 or CurrentFormat) ||
             root.GetProperty(nameof(Engine)).ValueKind != JsonValueKind.String ||
-            root.GetProperty(nameof(Engine)).GetString() != (format == 1 ? "1.0" : CurrentEngine) ||
+            root.GetProperty(nameof(Engine)).GetString() != ($"{format}.0") ||
             root.GetProperty(nameof(Otp)).ValueKind != JsonValueKind.String ||
             root.GetProperty(nameof(Otp)).GetString() != CurrentOtp)
             throw new InvalidDataException("Incompatible analysis table version.");
         var table = root.Deserialize<PersistentLookupTable>()!;
-        // Only import v1 public shapes. Its local cache was produced by a
+        // Only import legacy public shapes. Local caches were produced by a
         // different solver and cannot be reused even for matching input hashes.
-        if (format == 1)
+        if (format != CurrentFormat)
         {
             if (table.Modules == null || table.Modules.Any(m => m == null || m.Input != null))
                 throw new InvalidDataException("Rebuild legacy analysis cache.");
@@ -77,7 +77,7 @@ public sealed class PersistentLookupTable
         shape != null && depth <= MaxDepth && shape.Parts != null &&
         shape.Kind is "term" or "none" or "tuple" or "integer" or "float" or "number" or "boolean" or
             "param" or "invoke" or "item" or "numeric" or "sequence" or
-            "atom" or "list" or "map" or "field" or "binary" or "fun" or "reference" or "port" or "pid" or "union" &&
+            "atom" or "list" or "map" or "optional" or "field" or "binary" or "fun" or "reference" or "port" or "pid" or "union" &&
         shape.Parts.All(x => Valid(x, depth + 1));
 
     private void Validate()
@@ -111,6 +111,8 @@ public sealed class PersistentLookupTable
                 !keys.Add((entry.Name, entry.Arity)) || entry.Inferred == null || entry.Contracts == null ||
                 entry.Inferred.Concat(entry.Contracts).Any(t => t?.Arguments == null ||
                     t.Arguments.Length != entry.Arity || t.Identity < -1 || t.Identity >= entry.Arity ||
+                    t.Relations == null || t.Relations.Any(r => r == null || r.Left < 0 || r.Right < 0 ||
+                        r.Left >= entry.Arity || r.Right >= entry.Arity || r.Operator is not ("=:=" or "=/=" or "<" or ">" or "=<" or ">=")) ||
                     !Valid(t.Result) || t.Arguments.Any(x => !Valid(x))))
                 throw new InvalidDataException("Invalid or duplicate analysis entry.");
         }

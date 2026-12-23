@@ -292,7 +292,7 @@ public partial class AnalysisModule
                 int identity = -1;
                 if (Items(clause[4]).Last() is object[] last && last is ["var", _, string name])
                     identity = Array.FindIndex(patterns, p => p is object[] v && v is ["var", _, string arg] && arg == name);
-                inferred.Add(new(patterns.Select(p => Bound(Pattern(p, env))).ToArray(), result, identity));
+                inferred.Add(new(patterns.Select(p => Bound(Pattern(p, env))).ToArray(), result, identity) { Relations = Relations(patterns, clause[3]) });
             }
             if (diagnostics)
             {
@@ -303,7 +303,7 @@ public partial class AnalysisModule
                 continue;
             }
             var old = graph.Results[key];
-            if (old.Length == inferred.Count && old.Zip(inferred).All(p => p.First.Identity == p.Second.Identity && Same(p.First.Result, p.Second.Result) &&
+            if (old.Length == inferred.Count && old.Zip(inferred).All(p => p.First.Identity == p.Second.Identity && p.First.Relations.SequenceEqual(p.Second.Relations) && Same(p.First.Result, p.Second.Result) &&
                 p.First.Arguments.Zip(p.Second.Arguments).All(a => Same(a.First, a.Second)))) continue;
             graph.Results[key] = inferred.ToArray();
             changed = true;

@@ -22,6 +22,9 @@ internal static class AnalysisCommand
         ["package-table"] = "ERL1012",
         ["callback-argument"] = "ERL1013",
         ["callback-result"] = "ERL1014",
+        ["missing-key"] = "ERL1015",
+        ["bad-record"] = "ERL1016",
+        ["bad-segment"] = "ERL1017",
         ["analysis"] = "ERL1099"
     };
 

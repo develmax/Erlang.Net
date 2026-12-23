@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2669 - Value constraints and successful paths
+
+Extend correlated branch environments beyond simple guard complements. Cover dynamic map keys, floating-point bounds, recursive record declarations and binary comprehensions with additional OTP differential fixtures. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 Extend dynamic apply, overload correlation, fold widening, higher-order library models and range reasoning. Compare more cases with reference OTP. Preserve v1 package coverage and v2 source-versus-consumer parity checks. [Evidence](validation/part-2668/README.md).

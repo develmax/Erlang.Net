@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2669 - Value constraints and successful paths
+
+Analysis is bounded. Unknown term ordering does not establish numeric types. Integer and size constraints can widen. Optional fields and computed keys may lose precision. The OTP execution oracle checks valid results only. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 The analyzer specializes structural aliases, callback signatures, named and anonymous funs and selected list operations. Dynamic applications, arbitrary overload correlations and unbounded recursion remain conservative. Literal fold order is tracked for short lists. The reference OTP run covers the valid chain and does not certify warnings against Dialyzer. [Evidence](validation/part-2668/README.md).

@@ -30,6 +30,9 @@ public partial class AnalysisModule
         {
             switch (form)
             {
+                case ["attribute", _, "record", object[] layout]:
+                    DefineRecord(layout);
+                    break;
                 case ["attribute", _, "export", var exports]:
                     foreach (var fn in Items(exports).OfType<object[]>())
                         Exports.Add(new(Module, (string)fn[0], Number(fn[1])));

@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2669 - Value constraints and successful paths
+
+Represent records as Erlang tuples, binary sizes as arithmetic progressions and integer intervals using arbitrary precision. Export relations only for mandatory comparisons in a single guard sequence. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 Keep type variables in signatures and instantiate a fresh environment per candidate. Bind ordinary inputs before callbacks and resolve composed callbacks in dependency order. Represent unresolved higher-order outputs as portable bounded shapes. Keep source bodies out of public interfaces. [Evidence](validation/part-2668/README.md).

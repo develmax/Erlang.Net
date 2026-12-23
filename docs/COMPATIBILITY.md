@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2669 - Value constraints and successful paths
+
+PLT format 3 uses engine 3.0 and OTP 29.2.1. Import v1 and v2 public summaries and discard earlier private caches. Upgrade consumers before producing v3-only packages. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 Format 2 requires engine 2.0 and OTP 29.2.1. Public v1 from engine 1.0 is also supported with its original information limits. Local v1 caches rebuild. There is no change to runtime exports or execution semantics. [Evidence](validation/part-2668/README.md).

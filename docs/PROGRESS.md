@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2669 - Value constraints and successful paths
+
+Erlang.Analysis infers integer intervals, segment lengths, atom-key map fields and tagged record tuples. Successful calls constrain callers. PLT v3 retains direct argument comparisons. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 Erlang.Analysis specializes polymorphic contracts and callback applications across source and NuGet boundaries. PLT v2 preserves type variables, function shapes, deferred applications and public parameterized aliases. Legacy public v1 tables remain readable. [Evidence](validation/part-2668/README.md).

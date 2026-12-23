@@ -79,7 +79,8 @@ public partial class AnalysisModule
         int index = 0;
         var seed = new Dictionary<string, Shape>();
         foreach (var parameter in parameters) BindPattern(parameter, Unknown, seed);
-        foreach (var name in seed.Keys) env[name] = new("param", prefix + ++index);
+        foreach (var (name, shape) in seed)
+            env[name] = shape.Kind == "term" ? new("param", prefix + ++index) : shape;
     }
 
     private Shape Reference(Function key)

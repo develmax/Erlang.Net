@@ -79,7 +79,15 @@ public partial class AnalysisModule
         if (b.Kind == "union") return Join(b.Parts.Select(x => Narrow(a, x)));
         if (a.Kind == "tuple" && b.Kind == "tuple" && a.Value != null && b.Value != null)
             return new("tuple", "", a.Parts.Zip(b.Parts, Narrow).ToArray());
-        if (a.Kind == "map" && b.Kind == "map" && b.Value != null) return b;
+        if (a.Kind == "map" && b.Kind == "map") return MergeMaps(a, b);
+        if (a.Kind == "integer" && b.Kind == "integer") return Limits(a).Intersect(Limits(b)).ToShape();
+        if (a.Kind == "binary" && b.Kind == "binary")
+        {
+            var (x, u) = Size(a);
+            var (y, v) = Size(b);
+
+            return u == 0 || v != 0 && u % v == 0 && x >= y ? a : b;
+        }
         if (a.Kind == "number" || a.Value == null && b.Value != null || b.Kind == "boolean" && a.Value == null) return b;
 
         return a;
@@ -91,7 +99,10 @@ public partial class AnalysisModule
         object[] t when t is ["atom", _, string atom] => new("atom", atom),
         object[] t when t is ["integer", _, var n] => new("integer", n.ToString()),
         object[] t when t is ["tuple", _, var items] => new("tuple", "", Items(items).Select(x => Pattern(x, env)).ToArray()),
-        object[] t when t is ["map", _, ..] => new("map"),
+        object[] t when t is ["map", _, var entries] => MapShape(entries, x => Pattern(x, env), new("map")),
+        object[] t when t is ["bin", _, var elements] => BinaryShape(elements, env, true),
+        object[] t when t is ["record", _, string tag, var fields] => RecordShape(tag, Items(fields), x => Pattern(x, env)),
+        object[] t when t is ["op", _, "-", object[] n] && n is ["integer", _, var v] => new("integer", "-" + v),
         object[] t when t is ["nil", _] => new("list", "[]"),
         object[] t when t is ["string", _, _] => new("list"),
         _ => Unknown
@@ -99,10 +110,30 @@ public partial class AnalysisModule
 
     private bool Refine(object[] test, Dictionary<string, Shape> env)
     {
+        if (test is ["op", _, "not", object[] inner]) return Reject(inner, env);
+        if (test is ["op", _, "orelse", object[] lhs, object[] rhs])
+        {
+            var other = new Dictionary<string, Shape>(env);
+            bool yes = Refine(lhs, env);
+            bool no = Reject(lhs, other) && Refine(rhs, other);
+            if (no) foreach (var (key, value) in other) env[key] = yes ? Join([env.GetValueOrDefault(key, Unknown), value]) : value;
+
+            return yes || no;
+        }
+        if (test is ["op", _, "<" or ">" or "=<" or ">=", object[] x, object[] y])
+            return Compare(
+                x,
+                y,
+                (string)test[2],
+                env
+            );
+        if (test is ["op", _, "=/=", object[] p, object[] q]) return Exclude(p, q, env);
         if (test is ["op", _, "andalso", object[] left, object[] right])
             return Refine(left, env) && Refine(right, env);
         if (test is ["op", _, "=:=", object[] a, object[] b])
         {
+            if (SizeTest(a, b, env) is { } sizeResult) return sizeResult;
+            if (SizeTest(b, a, env) is { } reversed) return reversed;
             var overlap = Narrow(Pattern(a, env), Pattern(b, env));
             if (a is ["var", _, string first]) env[first] = overlap;
             if (b is ["var", _, string second]) env[second] = overlap;
@@ -112,6 +143,22 @@ public partial class AnalysisModule
         if (test is ["atom", _, "false"]) return false;
         if (test is not ["call", _, object[] target, var args]) return true;
         if (target is ["remote", _, object[] owner, object[] remote] && owner is ["atom", _, "erlang"]) target = remote;
+        if (target is ["atom", _, "is_map_key"] && Items(args).ToArray() is [object[] keyTerm, object[] map] &&
+            keyTerm is ["atom", _, string label])
+        {
+            var required = Narrow(Pattern(map, env), new("map", "", new Shape("field", label, Unknown)));
+            if (map is ["var", _, string mapName]) env[mapName] = required;
+
+            return required.Kind != "none";
+        }
+        if (target is ["atom", _, "is_record"] && Items(args).ToArray() is [object[] subject, object[] record] &&
+            record is ["atom", _, string tag])
+        {
+            var expected = Narrow(Pattern(subject, env), RecordShape(tag, [], _ => Unknown));
+            if (subject is ["var", _, string recordName]) env[recordName] = expected;
+
+            return expected.Kind != "none";
+        }
         if (target is not ["atom", _, string guard] || Items(args).ToArray() is not [object[] arg]) return true;
         var kind = guard switch
         {
@@ -120,7 +167,7 @@ public partial class AnalysisModule
             "is_function" => "fun",
             _ => "term"
         };
-        var type = Narrow(Pattern(arg, env), new(kind));
+        var type = Narrow(Pattern(arg, env), guard == "is_bitstring" ? Bits(0, 1) : new(kind));
         if (arg is ["var", _, string name]) env[name] = type;
 
         return type.Kind != "none";
@@ -134,7 +181,10 @@ public partial class AnalysisModule
         foreach (var sequence in alternatives)
         {
             var trial = new Dictionary<string, Shape>(env);
-            if (Items(sequence).OfType<object[]>().All(test => Refine(test, trial))) possible.Add(trial);
+            var tests = Items(sequence).OfType<object[]>().ToArray();
+            // Revisit comparisons after later type guards have supplied their domains.
+            if (tests.All(test => Refine(test, trial)) && tests.Where(test => test is ["op", _, "<" or ">" or "=<" or ">=", _, _])
+                .All(test => Refine(test, trial))) possible.Add(trial);
         }
         if (possible.Count == 0) return false;
         foreach (var name in env.Keys.ToArray()) env[name] = Join(possible.Select(x => x[name]));
@@ -168,13 +218,21 @@ public partial class AnalysisModule
         if (input?.Kind == "none") return Bottom;
         var options = new List<Shape>();
         var exits = new List<Dictionary<string, Shape>>();
+        var remaining = new Dictionary<string, Shape>(environment);
+        bool reachable = true;
         foreach (var clause in Items(alternatives).OfType<object[]>())
         {
-            var local = new Dictionary<string, Shape>(environment);
+            var local = new Dictionary<string, Shape>(remaining);
+            if (!reachable)
+            {
+                Warn(clause[1], "unreachable-clause", "Earlier conditions cover all remaining values.");
+                continue;
+            }
             var pattern = Items(clause[2]).FirstOrDefault();
             if (input != null && pattern != null)
             {
-                var matched = Narrow(input, Pattern(pattern, local));
+                var residual = source is ["var", _, string sourceName] ? remaining.GetValueOrDefault(sourceName, input) : input;
+                var matched = Narrow(residual, Pattern(pattern, local));
                 if (matched.Kind == "none")
                 {
                     Warn(clause[1], "unreachable-clause", $"Pattern cannot match {input}.");
@@ -183,6 +241,23 @@ public partial class AnalysisModule
                 BindPattern(pattern, matched, local);
                 if (source is ["var", _, string variable]) local[variable] = matched;
             }
+            if (source != null && pattern is object[] label && !Items(clause[3]).Any())
+            {
+                if (label is ["atom", _, "true" or "false"] && source[0] is "call" or "op")
+                {
+                    bool positive = label[2] is "true";
+                    if (!(positive ? Refine(source, local) : Reject(source, local)))
+                    {
+                        Warn(clause[1], "unreachable-clause", "Condition cannot match this branch.");
+                        continue;
+                    }
+                    reachable = positive ? Reject(source, remaining) : Refine(source, remaining);
+                }
+                else if (source[0] is "var" && label[0] is "atom" or "integer")
+                    reachable = Exclude(source, label, remaining);
+            }
+            if (input == null && pattern == null && Items(clause[3]).ToArray() is [var guardList] &&
+                Items(guardList).ToArray() is [object[] single]) reachable = Reject(single, remaining);
             if (!Guards(clause[3], local))
             {
                 Warn(clause[1], "impossible-guard", "Guard cannot succeed for these bindings.");

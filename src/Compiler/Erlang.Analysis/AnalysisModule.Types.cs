@@ -13,6 +13,8 @@ public partial class AnalysisModule
             "numeric" => "number()",
             "sequence" => $"lists:{Value}(...)",
             "map" when Value != null => "#{" + string.Join(", ", Parts.AsEnumerable()) + "}",
+            "optional" when Parts.Length > 0 => $"{Value} => {Parts[0]}",
+            "binary" when Value != null => $"<<_:{Size(this).Base}, _:_*{Size(this).Unit}>>",
             "field" when Parts.Length > 0 => $"{Value} := {Parts[0]}",
             "tuple" when Value != null => "{" + string.Join(", ", Parts.AsEnumerable()) + "}",
             "union" => string.Join(" | ", Parts.AsEnumerable()),
@@ -21,7 +23,11 @@ public partial class AnalysisModule
         };
     }
 
-    public sealed record TypeSignature(Shape[] Arguments, Shape Result, int Identity = -1);
+    public sealed record Relation(int Left, string Operator, int Right);
+    public sealed record TypeSignature(Shape[] Arguments, Shape Result, int Identity = -1)
+    {
+        public Relation[] Relations { get; init; } = [];
+    }
     private static readonly Shape Unknown = new("term");
     private readonly Dictionary<(string, int), (object Body, string[] Variables, bool Opaque)> aliasesByArity = [];
     private readonly Dictionary<Function, TypeSignature[]> signatures = [];
@@ -116,10 +122,36 @@ public partial class AnalysisModule
 
                     return new(kind == "nonempty_list" ? "list" : kind, kind == "tuple" ? "" : null, parts);
                 }
-                if (kind == "binary" && items is not string && Items(items).Any()) return Unknown;
+                if (kind == "range" && Items(items).ToArray() is [var from, var to])
+                    return new Interval(Limits(Resolve(from)).Low, Limits(Resolve(to)).High).ToShape();
+                if (kind == "record" && Items(items).FirstOrDefault() is object[] tag && tag is ["atom", _, string recordName])
+                    return RecordShape(
+                        recordName,
+                        Items(items).Skip(1).ToList(),
+                        x => Resolve(x),
+                        contract: true
+                    );
+                if (kind == "map" && items is not string) return MapShape(
+                    items,
+                    x => Resolve(x),
+                    new("map", Items(items).Any() ? "" : "closed"),
+                    true
+                );
+                if (kind == "bitstring") return Bits(0, 1);
+                if (kind == "binary" && items is not string && Items(items).ToArray() is [var baseSize, var unit] &&
+                    long.TryParse(Resolve(baseSize).Value, out var length) && long.TryParse(Resolve(unit).Value, out var stride))
+                    return Bits(length, stride);
                 if (kind is "integer" or "atom" or "number" or "float" or "binary" or "boolean" or "map" or "pid" or "reference" or "port" or "fun")
                     return new(kind);
-                if (kind is "pos_integer" or "neg_integer" or "non_neg_integer" or "byte" or "char") return new("integer");
+                if (kind is "pos_integer" or "neg_integer" or "non_neg_integer" or "byte" or "char")
+                    return new("integer", kind switch
+                    {
+                        "pos_integer" => "1..",
+                        "neg_integer" => "..-1",
+                        "byte" => "0..255",
+                        "char" => "0..1114111",
+                        _ => "0.."
+                    });
                 if (kind is "string" or "nonempty_string" or "nil") return new("list");
                 break;
         }
@@ -170,6 +202,8 @@ public partial class AnalysisModule
     }
 
     // Only flag disjoint shapes. Unknown, recursive and remote types are conservative.
+    private static bool ContainsParameter(Shape value) => value.Kind == "param" || value.Parts.Any(ContainsParameter);
+
     private static bool Disjoint(Shape a, Shape b)
     {
         if (a.Kind == "param") return Disjoint(a.Parts.FirstOrDefault() ?? Unknown, b);
@@ -191,7 +225,9 @@ public partial class AnalysisModule
         if (a.Kind == "list" && a.Parts.Length == 1 && b.Parts.Length == 1 && (a.Value == "+" || b.Value == "+"))
             return Disjoint(a.Parts[0], b.Parts[0]);
         if (a.Kind == "list") return a.Value == "[]" && b.Value == "+" || b.Value == "[]" && a.Value == "+";
-        if (a.Kind == "map") return false;
+        if (a.Kind == "map") return ConflictingFields(a, b) || ConflictingFields(b, a);
+        if (a.Kind == "integer") return Limits(a).Intersect(Limits(b)).ToShape().Kind == "none";
+        if (a.Kind == "binary") return DifferentSizes(a, b);
         if (a.Kind == "tuple" && a.Value != null && b.Value != null)
             return a.Parts.Length != b.Parts.Length || a.Parts.Zip(b.Parts).Any(x => Disjoint(x.First, x.Second));
 
@@ -247,6 +283,19 @@ public partial class AnalysisModule
             BindPattern(head, shape.Parts.FirstOrDefault() ?? Unknown, env);
             BindPattern(tail, new("list", null, shape.Parts), env);
         }
+        if (term is ["bin", _, var segments]) BinaryShape(
+            segments,
+            env,
+            true,
+            true
+        );
+        if (term is ["record", _, string tag, var assignments])
+            foreach (var f in Items(assignments).OfType<object[]>())
+                if (f is ["record_field", _, object[] keyNode, var target] && keyNode is ["atom", _, string label])
+                {
+                    var slot = FieldIndex(tag, label);
+                    BindPattern(target, shape.Kind == "tuple" && slot > 0 && slot < shape.Parts.Length ? shape.Parts[slot] : Unknown, env);
+                }
         if (term is ["map", _, var entries])
         {
             foreach (var entry in Items(entries).OfType<object[]>())
@@ -279,6 +328,7 @@ public partial class AnalysisModule
                 if (op is "andalso" or "orelse")
                 {
                     var branch = new Dictionary<string, Shape>(env);
+                    if (op == "orelse" && !Reject(a, branch)) return new("atom", "true");
                     if (op == "andalso" && !Refine(a, branch)) return new("atom", "false");
                     if (lhs.Kind == "atom" && lhs.Value == (op == "orelse" ? "true" : "false")) return lhs;
 
@@ -296,8 +346,16 @@ public partial class AnalysisModule
 
                         return Bottom;
                     }
+                    if (op is "/" or "div" or "rem" && rhs is { Kind: "integer", Value: "0" })
+                    {
+                        Warn(expr[1], "bad-arithmetic", $"Operator {op} has a zero divisor.");
+
+                        return Bottom;
+                    }
                     BindPattern(a, required, env);
                     BindPattern(b, required, env);
+                    if (op is "div" or "rem" && b[0] is "var") Exclude(b, ["integer", expr[1], 0], env);
+                    if (IntegerMath(op, lhs, rhs) is { } math) return math;
                 }
                 if (op is "div" or "rem" or "band" or "bor" or "bxor" or "bsl" or "bsr") return new("integer");
                 if (op == "/") return new("float");
@@ -318,8 +376,7 @@ public partial class AnalysisModule
 
                 return Bound(new("list", "+", Join(elementsInList)));
             case ["bin", _, var elements]:
-                return Items(elements).OfType<object[]>().All(e => e.Length == 5 && e[3] is "default" && e[4] is "default")
-                    ? new("binary") : Unknown;
+                return BinaryShape(elements, env, false);
             case ["case", _, object[] input, var cases]:
                 return BranchType(
                     cases,
@@ -346,15 +403,54 @@ public partial class AnalysisModule
             case ["nil", _]: return new("list", "[]");
             case ["string", _, _] or ["lc", _, _, _]: return new("list");
             case ["map", _, var entries]:
-                var fieldsByName = new Dictionary<string, Shape>();
-                foreach (var entry in Items(entries).OfType<object[]>())
+                return MapShape(entries, x => Infer(x, env), new("map", "closed"));
+            case ["map", _, object[] origin, var changes]:
+                var initial = Infer(origin, env);
+                if (Disjoint(initial, new("map")))
                 {
-                    if (entry is not [_, _, object[] field, object[] item] || field is not ["atom", _, string label]) return new("map");
-                    fieldsByName[label] = new("field", label, Infer(item, env));
-                }
+                    Warn(expr[1], "impossible-match", $"Cannot update non-map {initial}.");
 
-                return Bound(new("map", "", fieldsByName.Values.ToArray()));
-            case ["map", _, ..]: return new("map");
+                    return Bottom;
+                }
+                BindPattern(origin, new("map"), env);
+
+                return MapShape(
+                    changes,
+                    x => Infer(x, env),
+                    initial,
+                    update: true
+                );
+            case ["record", _, string tag, var init]:
+                return RecordShape(
+                    tag,
+                    Items(init),
+                    x => Infer(x, env),
+                    constructing: true
+                );
+            case ["record", _, object[] previous, string recordName, var updates]:
+                var basis = RecordAccess(
+                    recordName,
+                    previous,
+                    env,
+                    expr[1]
+                );
+
+                return basis.Kind == "none" ? Bottom : RecordShape(
+                    recordName,
+                    Items(updates),
+                    x => Infer(x, env),
+                    basis
+                );
+            case ["record_field", _, object[] targetRecord, string recordTag, object[] fieldNode] when fieldNode is ["atom", _, string fieldName]:
+                var record = RecordAccess(
+                    recordTag,
+                    targetRecord,
+                    env,
+                    expr[1]
+                );
+                int slot = FieldIndex(recordTag, fieldName);
+
+                return record.Kind == "none" ? Bottom : slot > 0 && slot < record.Parts.Length ? record.Parts[slot] : Unknown;
             case ["fun", _, object[] descriptor]:
                 if (descriptor is ["clauses", var clauses]) return Lambda(clauses, env);
                 if (descriptor is ["function", string localName, var arity])
@@ -411,11 +507,50 @@ public partial class AnalysisModule
                 ) is { } folded) return folded;
                 var actual = operands.Select(x => Infer(x, env)).ToArray();
 
-                if (module == "maps" && called == "get" && actual is [var mapKey, var map] && mapKey.Kind == "atom" && mapKey.Value != null)
-                    return MapValue(map, mapKey.Value);
+                bool bif = module == "erlang" || module == Module && !definitions.Contains(new(Module, called, actual.Length));
+                if ((module == "maps" && called == "get" || bif && called == "map_get") &&
+                    actual is [{ Kind: "atom", Value: { } keyName }, var map, ..])
+                {
+                    var answer = Lookup(
+                        map,
+                        keyName,
+                        pos,
+                        actual.ElementAtOrDefault(2)
+                    );
+                    if (actual.Length == 2)
+                        BindPattern(operands[1], new("map", "", new Shape("field", keyName, answer)), env);
+
+                    return answer;
+                }
+                if (bif && called is "byte_size" or "bit_size" && actual is [var binary])
+                {
+                    if (Disjoint(binary, Bits(0, 1)))
+                    {
+                        Warn(pos, "bad-segment", $"{called}/1 requires a bitstring.");
+
+                        return Bottom;
+                    }
+                    BindPattern(operands[0], Bits(0, 1), env);
+                    if (binary.Kind == "binary" && Size(binary) is (var size, 0))
+                        return new("integer", (called == "bit_size" ? size : size / 8 + (size % 8 == 0 ? 0 : 1)).ToString());
+
+                    return new("integer", "0..");
+                }
                 if (module == "lists" && called == "reverse" && actual is [var list] && list.Kind == "list") return list;
 
-                return Call(new Function(module, called, actual.Length), actual, pos);
+                var key = new Function(module, called, actual.Length);
+                var answerType = Call(key, actual, pos);
+                if (answerType.Kind != "none" && flow != null && flow.Results.TryGetValue(key, out var candidates))
+                {
+                    var success = candidates.Where(c => c.Result.Kind != "none" &&
+                        !c.Arguments.Zip(actual).Any(pair => Disjoint(pair.First, pair.Second))).ToArray();
+                    if (success.Length > 0)
+                        for (int i = 0; i < operands.Length; i++)
+                            if (operands[i][0] is "var" && success.All(c => !ContainsParameter(c.Arguments[i])))
+                                BindPattern(operands[i], Join(success.Select(c => c.Arguments[i])), env);
+                }
+
+                return answerType;
         }
 
         return Unknown;

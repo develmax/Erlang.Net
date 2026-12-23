@@ -71,7 +71,7 @@
   </Target>
   <Target Name="PackErlangAnalysis" DependsOnTargets="AnalyzeErlang" Condition="'$(OutputType)' == 'Library' And '$(ErlangAnalysis)' != 'Off'">
     <ItemGroup>
-      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/analysis.v2.json" Condition="Exists('$(IntermediateOutputPath)erlang/analysis.v2.json')" PackagePath="erlang/$(TargetFramework)/analysis.v2.json" />
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/analysis.v3.json" Condition="Exists('$(IntermediateOutputPath)erlang/analysis.v3.json')" PackagePath="erlang/$(TargetFramework)/analysis.v3.json" />
     </ItemGroup>
   </Target>
   <Target Name="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">

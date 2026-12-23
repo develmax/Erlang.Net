@@ -498,6 +498,58 @@ run() ->
         result = codes(change(dict(text=text)))
         assert result == expected, (expression, result, expected)
     print("PASS polymorphic calls, list callbacks, named and anonymous funs, closures, apply and parameterized aliases")
+    for expression, extra, expected in [
+        ("256 = read8(<<1>>)", "read8(<<X:8>>) -> X.", ["impossible-match"]),
+        ("127 = read8(<<1>>)", "read8(<<X:8/signed>>) -> X.", []),
+        ("128 = read8(<<1>>)", "read8(<<X:8/signed>>) -> X.", ["impossible-match"]),
+        ("bits(<<1:7>>)", "bits(X) when bit_size(X) =:= 8 -> X.", ["impossible-call"]),
+        ("bytes(<<1:7>>)", "bytes(X) when byte_size(X) =:= 1 -> X.", []),
+        ("bytes(<<1,2>>)", "bytes(X) when byte_size(X) =:= 1 -> X.", ["impossible-call"]),
+        ("has(#{})", "has(X) when is_map_key(id,X) -> ok.", ["impossible-call"]),
+        ("has(#{id=>42})", "has(X) when is_map_key(id,X) -> ok.", []),
+        ("ratio(0)", "ratio(X) -> 5 div X.", ["impossible-call"]),
+        ("ratio(-1)", "ratio(X) -> 5 div X.", []),
+        ("ordered(3,2)", "ordered(X,Y) when X < Y -> ok.", ["impossible-call"]),
+        ("ordered(2,3)", "ordered(X,Y) when X < Y -> ok.", []),
+        ("ordered(2,2)", "ordered(X,Y) when X < Y; X =:= Y -> ok.", []),
+        ("small(4)", "-spec small(-2..3) -> integer().\nsmall(X) -> X.", ["argument-type"]),
+        ("small(-2)", "-spec small(-2..3) -> integer().\nsmall(X) -> X.", []),
+        ("small(3+5)", "small(X) when is_integer(X), X >= 1, X < 8 -> X.", ["impossible-call"]),
+        ("small(7)", "small(X) when is_integer(X), X >= 1, X < 8 -> X.", []),
+        ("4 div (2-2)", "", ["bad-arithmetic"]),
+        ("f(2)", "f(X) when is_integer(X), X > 3, X < 4 -> X.", ["impossible-guard"]),
+        ("f(2)", "f(X) when is_integer(X) -> if X < 2 -> ok; X < 1 -> bad; true -> ok end.", ["impossible-guard"]),
+        ("f(2)", "f(X) when is_integer(X) -> case X >= 0 of true -> ok; false -> positive(X) end.\npositive(X) when is_integer(X), X > 0 -> X.", ["impossible-call"]),
+        ("f(2)", "f(X) when is_integer(X) -> case X >= 0 of true -> ok; false -> X end.", []),
+        ("f(bad)", "f(X) when X > 0 -> X.", []),
+        ("port(0)", "port(X) -> check(X), ok.\ncheck(X) when is_integer(X), X>0 -> X.", ["impossible-call"]),
+        ("port(1)", "port(X) -> check(X), ok.\ncheck(X) when is_integer(X), X>0 -> X.", []),
+        ("maps:get(b,#{a=>1})", "", ["missing-key"]),
+        ("maps:get(b,#{a=>1},ok)", "", []),
+        ("M=#{a=>1}, M#{b:=2}", "", ["missing-key"]),
+        ("M=#{a=>1}, maps:get(b,M#{b=>ok})", "", []),
+        ("getx(#{})", "getx(#{x:=X}) -> X.", ["impossible-call"]),
+        ("leaf:accept(getx(#{x=>bad}))", "getx(#{x:=X}) -> X.", ["impossible-call"]),
+        ("getx(#{})", "-spec getx(#{x:=integer(),y=>atom()}) -> integer().\ngetx(M) -> maps:get(x,M).", ["argument-type"]),
+        ("getx(#{x=>1})", "-spec getx(#{x:=integer(),y=>atom()}) -> integer().\ngetx(M) -> maps:get(x,M).", []),
+        ("getx(#{x=>1,y=>3})", "-spec getx(#{x:=integer(),y=>atom()}) -> integer().\ngetx(M) -> maps:get(x,M).", ["argument-type"]),
+        ("read8(<<1,2>>)", "read8(<<X:8>>) -> X.", ["impossible-call"]),
+        ("read8(<<1>>)", "read8(<<X:8>>) -> X.", []),
+        ("read8(<<1:7>>)", "-spec read8(<<_:8>>) -> integer().\nread8(<<X:8>>) -> X.", ["argument-type"]),
+        ("<<bad:8>>", "", ["bad-segment"]),
+        ("1 = byte_size(<<1:7>>)", "", []),
+        ("8 = bit_size(<<1:7>>)", "", ["impossible-match"]),
+        ("read8(<<1>>)", "read8(<<X:8>>) -> small(X).\nsmall(X) when is_integer(X),X>255 -> X.", ["impossible-call"]),
+        ("R=#user{}, leaf:accept(R#user.id)", "-record(user,{id=bad}).", ["impossible-call"]),
+        ("R=#user{}, S=R#user{id=2}, leaf:accept(S#user.id)", "-record(user,{id=bad}).", []),
+        ("R={other,1}, R#user.id", "-record(user,{id}).", ["bad-record"]),
+        ("read({other,1})", "-record(user,{id}).\nread(#user{id=X}) -> X.", ["impossible-call"]),
+        ("read({user,bad})", "-record(user,{id :: integer()}).\n-spec read(#user{}) -> integer().\nread(#user{id=X}) -> X.", ["argument-type"]),
+    ]:
+        text = base + extra + "\nrun() -> " + expression + ".\n"
+        result = codes(change(dict(text=text)))
+        assert result == expected, (expression, result, expected)
+    print("PASS ranges, success domains, guard paths, map fields, record layouts and binary sizes")
     if options.package_project:
         app = options.package_project.resolve()
         assert (app / "obj/project.assets.json").exists()

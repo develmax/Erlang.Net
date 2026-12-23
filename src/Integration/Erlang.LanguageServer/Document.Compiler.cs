@@ -160,6 +160,9 @@ internal sealed partial class Document
                         foreach (var fn in Each(imported).OfType<object[]>())
                             Imports[((string)fn[0], Number(fn[1]))] = owner;
                         break;
+                    case ["attribute", _, "record", object[] layout]:
+                        DefineRecord(layout);
+                        break;
                     case ["attribute", _, "export", var exports]:
                         foreach (var fn in Each(exports).OfType<object[]>())
                             Exports.Add(new(Module, (string)fn[0], Number(fn[1])));

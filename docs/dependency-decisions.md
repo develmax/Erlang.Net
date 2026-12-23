@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2669 - Value constraints and successful paths
+
+Reviewed existing abstract forms, public table validation and SDK packing. Original Apache-2.0 C# uses System.Numerics.BigInteger from the framework. No additional library, runtime component or third-party source. [Evidence](validation/part-2669/README.md).
+
 ## Part 2668 - Higher-order type analysis
 
 Reviewed existing C# inference and PLT readers plus installed OTP 29.2.1 stdlib lists.erl specs for map, filter, flatmap, foldl and mapfoldl. Keep the analyzer independent with original Apache-2.0 C# and System.Text.Json. No new package, upstream code copy or runtime dependency. [Evidence](validation/part-2668/README.md).

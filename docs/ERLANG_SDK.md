@@ -93,6 +93,26 @@ The supported cases include anonymous and named funs, captured values, local and
 
 Dynamic module names and dynamically assembled argument lists may yield unknown results. Repeated variables may widen to unions. Correlations across arbitrary guards, recursive aliases and overloaded higher-order returns can lose precision. Callback checking uses disjoint types. It does not prove totality or equivalence to Dialyzer. See [validation](validation/part-2668/README.md).
 
+### Value constraints and successful paths
+
+An inferred signature describes inputs that may return normally. For example, checked/1 inherits the integer bounds required by its call to bounded/1 even though the function returns only ok.
+
+```erlang
+bounded(X) when is_integer(X), X >= -2, X < 5 -> X.
+checked(X) -> bounded(X), ok.
+ordered(A,B) when is_integer(A), is_integer(B), A < B -> A.
+byte(<<X:8>>) -> X.
+field(#{id:=X}) -> X.
+```
+
+Consumers can diagnose checked(7), ordered(5,3), field(#{}) and the impossible match 256 = byte(<<1>>) from the public table alone. See the [source and restored package checks](../tools/validate-erlang-polymorphism.ps1).
+
+* Integer limits are inclusive and may be unbounded. Literal arithmetic and bounded addition, subtraction and multiplication refine values. Integer division and remainder exclude zero on success. Ordering by itself does not imply integer type in Erlang.
+* Guard sequences narrow branch environments. Simple complementary comparisons constrain later alternatives in if and boolean case expressions. A single mandatory conjunction can export direct argument comparisons. Disjunctive guards widen independently.
+* Binary sizes use a base and step in bits. Fixed integer segments infer signed or unsigned ranges through 256 bits. byte_size rounds up and bit_size counts individual bits.
+* Literal atom keys distinguish known maps from open patterns. Required and optional fields, exact updates, maps:get and map_get retain available value information. Records use tagged tuples, field defaults, updates and declared types in record contracts.
+* Dynamic keys, computed sizes, floating-point intervals, nested boolean formulas and arbitrary correlations after joins can lose precision. Explicit contracts remain the public interface for specified functions. A successful check does not prove a function cannot fail.
+
 ### Persistent lookup tables
 
 The independent [Erlang.Analysis](../src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj) package targets .NET 10. It accepts Erlang abstract forms and has no compiler, language server or MSBuild dependency. The SDK and the two editor extensions supply the compiler adapter. Installing the package directly is optional for application developers.
@@ -117,13 +137,13 @@ If Test.Bridge depends on Test.Numeric, NuGet selects both versions. The analyze
 | Location | Contents |
 | --- | --- |
 | Intermediate erlang/project.plt.json | Private module and function summaries, input identities, dependency edges, external digests and clean snapshot metadata |
-| Intermediate erlang/analysis.v2.json | Public interface used for packaging |
-| Package erlang/net10.0/analysis.v2.json | Exported contracts or inferred signatures, public aliases including parameterized templates and required callbacks |
+| Intermediate erlang/analysis.v3.json | Public interface used for packaging |
+| Package erlang/net10.0/analysis.v3.json | Exported contracts or inferred signatures, public aliases including parameterized templates and required callbacks |
 | Intermediate erlang/analysis.sarif | Diagnostics and run properties including packages, reused, analyzed and cacheHit |
 
 Each library ships its own interface. Single, Unified, Split catalog and backend packages use the same format. Identical summaries for the same module are coalesced. Conflicting summaries are excluded with ERL1012. Local modules take precedence. Entries can include inferred literal values and types, so review the public projection when publishing sensitive applications. No private function index, local paths or source bodies are included. ErlangAnalysis=Off skips generation and packing.
 
-New tables record Format 2, Engine 2.0 and Otp 29.2.1 separately from the NuGet version. Readers prefer v2 and accept public analysis.v1.json from engine 1.0 for OTP 29.2.1 when v2 is absent. Local v1 caches are rebuilt. Upgrade consumers before producers to retain analysis with old SDKs. A missing legacy interface means unknown types. A malformed or incompatible advertised table yields ERL1012 and fails Error mode. Repack the dependency with a compatible SDK. Invalid local caches are regenerated. The format is specific to Erlang.Net and cannot be exchanged with OTP Dialyzer.
+New tables record Format 3, Engine 3.0 and Otp 29.2.1 separately from the NuGet version. Readers prefer v3 and fall back to public v2 then v1 tables for OTP 29.2.1 when newer files are absent. Local v1 and v2 caches are rebuilt. Upgrade consumers before producers to retain analysis with old SDKs. A missing legacy interface means unknown types. A malformed or incompatible advertised table yields ERL1012 and fails Error mode. Repack the dependency with a compatible SDK. Invalid local caches are regenerated. The format is specific to Erlang.Net and cannot be exchanged with OTP Dialyzer.
 
 A clean hit skips the whole project. Otherwise the SDK reads sources and headers and compares module inputs and package interface digests. Invalidations follow reverse dependency edges through cycles, changes and removals. Unchanged modules reuse inference summaries. Parsing and diagnostic checks can still run, including re-emission of previous warnings. The properties analyzed and reused describe summary inference. Deleting the intermediate erlang directory forces a cold build.
 
@@ -185,6 +205,9 @@ Restore the SDK before standalone analysis. The first command also builds the ap
 | ERL1012 | Incompatible, missing advertised or conflicting package interface |
 | ERL1013 | Callback is incompatible with the supplied arguments or arity |
 | ERL1014 | Unexpected callback result for a list operation |
+| ERL1015 | Missing map key for lookup or exact update |
+| ERL1016 | Incompatible record access or update |
+| ERL1017 | Invalid segment value or bitstring size argument |
 | ERL1099 | Incomplete analysis or source error |
 
 For example, if leaf:fetch/0 returns {ok, bad}, middle:read/0 extracts the second element, and leaf:accept/1 guards on is_integer, the call below produces ERL1006 without any explicit specs.

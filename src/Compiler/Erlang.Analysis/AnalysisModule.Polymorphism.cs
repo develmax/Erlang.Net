@@ -39,6 +39,9 @@ public partial class AnalysisModule
 
             return true;
         }
+        if (expected.Kind == "map" && actual.Kind == "map")
+            foreach (var field in expected.Parts)
+                if (field.Value is { } key && field.Parts.Length == 1 && !Collect(field.Parts[0], MapValue(actual, key), bindings)) return false;
         if (expected.Kind == actual.Kind && expected.Kind is "tuple" or "list")
             foreach (var (formal, given) in expected.Parts.Zip(actual.Parts))
                 if (!Collect(formal, given, bindings)) return false;
@@ -54,7 +57,7 @@ public partial class AnalysisModule
     )
     {
         result = Unknown;
-        if (signature.Arguments.Length != args.Length) return false;
+        if (signature.Arguments.Length != args.Length || !signature.Relations.All(r => Allows(r, args))) return false;
         var bindings = new Dictionary<string, Shape>();
         foreach (var (formal, actual) in signature.Arguments.Zip(args))
             if (!Collect(formal, actual, bindings)) return false;
