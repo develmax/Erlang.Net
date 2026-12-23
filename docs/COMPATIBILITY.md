@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2670 - Debugger visualization
+
+Rebuild with the matching SDK to include optional record field metadata. Unavailable or conflicting layouts retain positional tuple access. Normal execution and publication remain separate from the debug adapter. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 PLT format 3 uses engine 3.0 and OTP 29.2.1. Import v1 and v2 public summaries and discard earlier private caches. Upgrade consumers before producing v3-only packages. [Evidence](validation/part-2669/README.md).

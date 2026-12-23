@@ -259,6 +259,50 @@ Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/
 
 Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000.
 
+## Debugger previews and colors
+
+Build the app and its debug libraries with the matching SDK. The editor draws short previews beside the paused statement without inserting source text. On resume the editor removes the labels. Locals and Watch still use the adapter when inline previews are off. Hover over a bound variable to inspect it. The adapter accepts an exact bound name and never runs a user function to compute a preview.
+
+### Visual Studio 2026 settings
+
+Open **Colors and values…** on the Erlang editor toolbar. Toggle **Inline values**, **Highlight changes**, **DataTips** and **Code colors** separately. Choose current, new and changed preview colors with #RRGGBB. The settings persist per user under HKCU\Software\Erlang.Net\Editor. The code switch controls the extension classifier. Configure standard syntax categories in **Tools → Options → Fonts and Colors**. Other language services and theme settings can still supply color.
+
+Hover over a variable or click its inline label. Expand a node to request children. The custom tree shows up to 32 children per level through 12 levels. Use Locals for more. At most six local previews are shown on the paused line. The extension reads the selected frame after a 120 ms delay.
+
+### VS Code settings
+
+In Settings search for Erlang.Net. The following is an example for settings.json.
+
+```json
+{
+  "erlangNet.highlighting.enabled": true,
+  "erlangNet.debug.inlineValues": true,
+  "erlangNet.debug.highlightChanges": true,
+  "erlangNet.debug.dataTips": true,
+  "erlangNet.debug.maxValues": 5,
+  "workbench.colorCustomizations": {
+    "erlangNet.currentValue": "#B0B8C4",
+    "erlangNet.newValue": "#89D185",
+    "erlangNet.changedValue": "#FFD166"
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "rules": {
+      "variable:erlang": "#89C8FF",
+      "function:erlang": "#DDCB87"
+    }
+  }
+}
+```
+
+The extension requests one batch of up to 64 bindings after a 70 ms delay. The inline limit is 1–12. Use the built-in debugger hover or **Erlang.Net: Inspect Paused Variables** to browse nested values. Disabling DataTips affects this extension. Native IDE windows and static language information remain available. The semantic switch controls Erlang.Net tokens independently of other extensions.
+
+### Interpretation and limits
+
+* Colors compare displayed previews by variable name within a process, function and stack depth across consecutive stops. A new invocation or branch may rebind the same name. A changed preview does not imply mutation in Erlang. Changes outside truncated prefixes may be invisible.
+* The SDK bounds nesting to five levels and shares a 48-node preview budget. The preview visits at most 12 entries per collection. Ellipses indicate omitted data. Expansion reads at most 128 children per request. A list tail continues the list. For non-paging clients large indexed values expose a continuation. Suspension-local handles are capped at 8192 and cleared on resume.
+* Tuple positions are one-based. Record labels use the tag and arity when the loaded layouts agree. An ordinary tuple with the same tag can match a record. Binaries use zero-based indices. A partial final byte includes its width. Large integers over 1024 bits use a placeholder. Opaque values can display their runtime type.
+* Current values can include secrets. Disable inline labels and DataTips before sharing your screen. Debugger windows can still display values.
+
 ## Compiler debug maps and conditions
 
 Debug compilation now instruments Erlang forms after EPP, before backend lowering. There are no rewritten source copies. The file annotations and include resolver map function locations back to source paths, lines and columns. The generated DebugMap associates probe IDs with visible variable names. The two backends supply live values. Inactive forms are absent. Macros use the effective form location and have no separate expansion stack.

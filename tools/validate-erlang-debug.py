@@ -117,8 +117,23 @@ def run(engine):
         assert frames[0]['name']=='demo:main/1 ['+local+']',frames
         values=locals_of(frames[0])
         assert values['Base']['value']=='40' and 'Total' not in values,values
+        repeated = send('stackTrace',threadId=tid,levels=1)['stackFrames'][0]
+        assert repeated['id'] == frames[0]['id']
+        watch = send('evaluate',frameId=repeated['id'],expression='Order',context='hover')
+        assert watch['indexedVariables']==3 and watch['variablesReference']==values['Order']['variablesReference']
+        page = send('variables',variablesReference=watch['variablesReference'],start=1,count=1)['variables']
+        assert len(page)==1 and page[0]['name'] in ('[2]', '[2] base') and page[0]['value']=='40'
+        print('PASS',engine,'stable frames, hover and tuple paging')
         order=variables(values['Order']['variablesReference'])
-        assert variables(order['[3]']['variablesReference'])['[1]']['value']=='2'
+        if 'Packet' in values:
+            assert order['[2] base']['value']=='40', order
+            packet = variables(values['Packet']['variablesReference'])
+            payload = packet['payload']
+            assert payload['value']=='<<255,5:3>>', payload
+            parts = variables(payload['variablesReference'])
+            assert parts['[0]']['value']=='255' and parts['[1]:3']['value']=='5'
+            print('PASS',engine,'record fields and nested map, binary and partial byte')
+        assert variables(order.get('[3] fees',order.get('[3]'))['variablesReference'])['[1]']['value']=='2'
         print('PASS',engine,'verified breakpoint, arguments, tuple and list children')
         send('stepIn',threadId=tid)
         tid,frames=stack(5)

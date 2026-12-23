@@ -70,7 +70,9 @@ module.exports = function connect(context, output, selector) {
             send('textDocument/didOpen', { textDocument: { ...file(doc), languageId: 'erlang', text: doc.getText() } });
     }
     const semantic = new vscode.EventEmitter();
-    context.subscriptions.push(semantic);
+    context.subscriptions.push(semantic, vscode.workspace.onDidChangeConfiguration(e => {
+        if (e.affectsConfiguration('erlangNet.highlighting.enabled')) semantic.fire();
+    }));
     const ready = request('initialize', {
         processId: process.pid, capabilities: { textDocument: { publishDiagnostics: {} } },
         workspaceFolders: vscode.workspace.workspaceFolders?.map(f => ({ name: f.name, uri: f.uri.toString() }))
@@ -115,6 +117,8 @@ module.exports = function connect(context, output, selector) {
                 i.containerName, new vscode.Location(vscode.Uri.parse(i.location.uri), range(i.location.range))));
         },
         async provideDocumentSemanticTokens(doc) {
+            if (!vscode.workspace.getConfiguration('erlangNet.highlighting', doc.uri).get('enabled', true))
+                return new vscode.SemanticTokens(new Uint32Array());
             const result = await query('semanticTokens/full', doc);
             return new vscode.SemanticTokens(Uint32Array.from(result.data));
         },
@@ -176,6 +180,7 @@ module.exports = function connect(context, output, selector) {
             });
         },
         provideEvaluatableExpression(document, position) {
+            if (!vscode.workspace.getConfiguration('erlangNet.debug').get('dataTips', true)) return;
             const selected = document.getWordRangeAtPosition(position, /[A-Z_][\w@]*/);
             return selected && new vscode.EvaluatableExpression(selected);
         }

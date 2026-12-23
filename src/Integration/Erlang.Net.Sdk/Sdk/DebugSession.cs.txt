@@ -10,9 +10,9 @@ using Erlang;
 
 namespace Erlang.Generated;
 
-internal sealed class DebugSession : IDisposable
+internal sealed partial class DebugSession : IDisposable
 {
-    private sealed record Point(string Module, string Function, string Path, int Line, int Column, int Id, string[] Names);
+    private sealed record Point(string Module, string Function, string Path, int Line, int Column, int Id, string[] Names, Dictionary<string, string[]>? Records = null);
     private sealed record Frame(Point Site, Term[] Values);
 
     private sealed class ThreadState(int id, Pid pid)
@@ -36,8 +36,9 @@ internal sealed class DebugSession : IDisposable
     private readonly Dictionary<string, Dictionary<int, DebugCondition>> breaks = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
     private readonly Dictionary<Pid, ThreadState> processes = [];
     private readonly TaskCompletionSource<string[]> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Dictionary<Frame, int> frameIds = new(ReferenceEqualityComparer.Instance);
     private readonly Dictionary<int, Frame> frames = [];
-    private readonly Dictionary<int, Func<IEnumerable<(string Name, Term Value)>>> handles = [];
+    private readonly Dictionary<int, Func<int, IEnumerable<(string Name, Term Value)>>> handles = [];
     private readonly object gate = new();
     private TaskCompletionSource? paused;
     private int nextId;
@@ -74,7 +75,12 @@ internal sealed class DebugSession : IDisposable
     private void Load(string json)
     {
         foreach (var site in JsonSerializer.Deserialize<Point[]>(json)!)
+        {
             sites[(site.Module, site.Id)] = site;
+            if (site.Records != null)
+                foreach (var (name, fields) in site.Records)
+                    LearnRecord(name, fields);
+        }
     }
 
     internal void Select(string name, string engine) => engines[name] = engine;
@@ -300,24 +306,24 @@ internal sealed class DebugSession : IDisposable
                     totalFrames = stack.Count,
                     stackFrames = stack.Skip(Number("startFrame")).Take(Number("levels") > 0 ? Number("levels") : int.MaxValue).Select(frame =>
                     {
-                        frames[++nextId] = frame;
+                        if (!frameIds.TryGetValue(frame, out int frameId))
+                        {
+                            frameIds[frame] = frameId = ++nextId;
+                            frames[frameId] = frame;
+                        }
                         Point p = frame.Site;
 
-                        return new { id = nextId, name = $"{p.Module}:{p.Function} [{engines[p.Module]}]", source = Source(p.Path), line = p.Line, column = p.Column };
+                        return new { id = frameId, name = $"{p.Module}:{p.Function} [{engines[p.Module]}]", source = Source(p.Path), line = p.Line, column = p.Column };
                     }).ToArray()
                 });
                 break;
             case "scopes":
                 Frame current = frames[Number("frameId")];
                 Reply(new { scopes = new[] { new { name = "Erlang", presentationHint = "locals", expensive = false,
-                    variablesReference = HandleFor(() => current.Site.Names.Zip(current.Values)) } } });
+                    variablesReference = HandleFor(start => current.Site.Names.Zip(current.Values).Skip(start)) } } });
                 break;
             case "variables":
-                Reply(new { variables = handles[Number("variablesReference")]().Skip(Number("start"))
-                    .Take(Number("count") > 0 ? Number("count") : 500).Select(v => new
-                    {
-                        name = v.Name, value = Display(v.Value), type = v.Value.GetType().Name, variablesReference = Children(v.Value)
-                    }).ToArray() });
+                Reply(new { variables = Page(Number("variablesReference"), Math.Max(0, Number("start")), Number("count")) });
                 break;
             case "evaluate":
                 var frame = frames[Number("frameId")];
@@ -325,7 +331,7 @@ internal sealed class DebugSession : IDisposable
                 if (index < 0)
                     throw new InvalidOperationException("Expected a bound Erlang variable.");
                 Term term = frame.Values[index];
-                Reply(new { result = Display(term), variablesReference = Children(term) });
+                Reply(new { result = Display(term), type = term.GetType().Name, variablesReference = Children(term), indexedVariables = Count(term) });
                 break;
             case "pause":
                 stop = true;
@@ -345,7 +351,10 @@ internal sealed class DebugSession : IDisposable
                 exceptionId = description = null;
                 paused = null;
                 frames.Clear();
+                frameIds.Clear();
                 handles.Clear();
+                children.Clear();
+                pages.Clear();
                 Reply(new { allThreadsContinued = true });
                 resume.SetResult();
                 break;
@@ -367,40 +376,6 @@ internal sealed class DebugSession : IDisposable
     }
 
     private static object Source(string path) => new { path, name = Path.GetFileName(path) };
-
-    private int HandleFor(Func<IEnumerable<(string, Term)>> items)
-    {
-        handles[++nextId] = items;
-
-        return nextId;
-    }
-
-    private int Children(Term term) => term switch
-    {
-        TupleTerm tuple => HandleFor(() => tuple.Items.Select((item, i) => ($"[{i + 1}]", item))),
-        MapTerm map => HandleFor(() => map.Entries.Select(pair => (Display(pair.Key), pair.Value))),
-        Cons list => HandleFor(() => ListItems(list)),
-        _ => 0
-    };
-
-    private static IEnumerable<(string, Term)> ListItems(Term term)
-    {
-        int i = 0;
-        while (term is Cons cell)
-        {
-            yield return ($"[{++i}]", cell.Head);
-            term = cell.Tail;
-        }
-        if (term is not Nil)
-            yield return ("tail", term);
-    }
-
-    private static string Display(Term term)
-    {
-        string value = term.ToString() ?? "";
-
-        return value.Length <= 2048 ? value : value[..2048] + "…";
-    }
 
     public void Dispose()
     {

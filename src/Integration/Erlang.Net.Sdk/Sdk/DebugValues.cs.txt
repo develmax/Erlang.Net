@@ -1,0 +1,194 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal sealed partial class DebugSession
+{
+    // Never hash a term structurally. Deep and shared terms can be arbitrarily expensive.
+    private readonly Dictionary<Term, int> children = new(ReferenceEqualityComparer.Instance);
+
+    private readonly Dictionary<int, (int Reference, int Offset)> pages = new();
+
+    private int HandleFor(Func<int, IEnumerable<(string, Term)>> items)
+    {
+        if (handles.Count >= 8192) return 0;
+        handles[++nextId] = items;
+        return nextId;
+    }
+
+    private static int? Count(Term term) => term switch
+    {
+        TupleTerm t => t.Items.Count,
+        MapTerm m => m.Entries.Count,
+        BitString bits => (int)((bits.BitLength + 7L) / 8),
+        _ => null
+    };
+
+    private object[] Page(int reference, int start, int count)
+    {
+        if (pages.TryGetValue(reference, out var page))
+        {
+            reference = page.Reference;
+            start = (int)Math.Min(int.MaxValue, (long)start + page.Offset);
+        }
+        var read = handles[reference];
+        var rows = new List<object>();
+        int limit = count > 0 ? Math.Min(count, 128) : 128;
+        foreach (var (name, item) in read(start).Take(limit + (count > 0 ? 0 : 1)))
+        {
+            if (rows.Count == limit)
+            {
+                // A client without indexed paging can follow an explicit continuation.
+                int offset = (int)Math.Min(int.MaxValue, (long)start + limit);
+                int more = HandleFor(read);
+                if (more != 0) pages[more] = (reference, offset);
+                rows.Add(new { name = "…", value = "More items", variablesReference = more });
+                break;
+            }
+            rows.Add(new { name, value = Display(item), type = item.GetType().Name,
+                variablesReference = Children(item), indexedVariables = Count(item) });
+        }
+        return rows.ToArray();
+    }
+
+    private int Children(Term term)
+    {
+        if (term is not (TupleTerm or MapTerm or Cons or BitString) || Count(term) == 0) return 0;
+        if (children.TryGetValue(term, out int id)) return id;
+        id = HandleFor(start => Items(term, start));
+        if (id != 0) children[term] = id;
+        return id;
+    }
+
+    // Record tuples carry no type metadata at runtime. Only annotate an unambiguous layout.
+    private readonly Dictionary<(string, int), string[]?> records = new();
+    private void LearnRecord(string name, string[] fields)
+    {
+        var key = (name, fields.Length + 1);
+        if (!records.TryGetValue(key, out var existing)) records[key] = fields;
+        else if (existing != null && !fields.SequenceEqual(existing)) records[key] = null;
+    }
+
+    private IEnumerable<(string, Term)> Items(Term value, int start)
+    {
+        int i = start;
+        switch (value)
+        {
+            case TupleTerm tuple:
+                var fields = tuple.Items.Count > 0 && tuple.Items[0] is Atom tag
+                    ? records.GetValueOrDefault((tag.Name, tuple.Items.Count)) : null;
+                for (; i < tuple.Items.Count; i++)
+                {
+                    string key = fields != null && i > 0 ? $"[{i + 1}] {fields[i - 1]}" : $"[{i + 1}]";
+                    yield return (key, tuple.Items[i]);
+                }
+                break;
+            case MapTerm map:
+                for (; i < map.Entries.Count; i++)
+                {
+                    var entry = map.Entries[i];
+                    yield return (Display(entry.Key), entry.Value);
+                }
+                break;
+            case BitString bits:
+                for (; i < Count(bits); i++)
+                {
+                    int width = Math.Min(8, bits.BitLength - i * 8);
+                    int part = bits.SliceBits(i * 8, width).ToArray()[0] >> (8 - width);
+                    yield return (width == 8 ? $"[{i}]" : $"[{i}]:{width}", Term.I(part));
+                }
+                break;
+            case Cons:
+                // Sequential lists have no constant-time seek. Provide a tail handle.
+                if (start > 4096) yield break;
+                for (int j = 0; j < start && value is Cons skip; j++) value = skip.Tail;
+                while (value is Cons cell && i - start < 127)
+                {
+                    yield return ($"[{++i}]", cell.Head);
+                    value = cell.Tail;
+                }
+                if (value is not Nil) yield return ("tail", value);
+                break;
+        }
+    }
+
+    internal static string Display(Term term)
+    {
+        try
+        {
+            int remaining = 48;
+            var text = new System.Text.StringBuilder(128);
+            void Append(Term item, int depth)
+            {
+                if (--remaining < 0 || depth >= 5 || text.Length >= 480)
+                {
+                    text.Append('…');
+                    return;
+                }
+                switch (item)
+                {
+                    case Cons:
+                        text.Append('[');
+                        int n = 0;
+                        while (item is Cons cell && n < 12 && remaining > 0 && text.Length < 480)
+                        {
+                            if (n++ > 0) text.Append(',');
+                            Append(cell.Head, depth + 1);
+                            item = cell.Tail;
+                        }
+                        if (item is Cons) text.Append(",…");
+                        else if (item is not Nil)
+                        {
+                            text.Append('|');
+                            Append(item, depth + 1);
+                        }
+                        text.Append(']');
+                        break;
+                    case TupleTerm or MapTerm or BitString:
+                        text.Append(item is MapTerm ? "#{" : item is BitString ? "<<" : "{");
+                        int index = 0;
+                        int length = Count(item) ?? 0;
+                        while (index < Math.Min(length, 12) && remaining > 0 && text.Length < 480)
+                        {
+                            if (index > 0) text.Append(',');
+                            if (item is MapTerm map)
+                            {
+                                var pair = map.Entries[index];
+                                Append(pair.Key, depth + 1);
+                                text.Append("=>");
+                                Append(pair.Value, depth + 1);
+                            }
+                            else if (item is TupleTerm tuple) Append(tuple.Items[index], depth + 1);
+                            else if (item is BitString bits)
+                            {
+                                int width = Math.Min(8, bits.BitLength - index * 8);
+                                text.Append(bits.SliceBits(index * 8, width).ToArray()[0] >> (8 - width));
+                                if (width < 8) text.Append(':').Append(width);
+                            }
+                            index++;
+                        }
+                        if (index < length) text.Append(",…");
+                        text.Append(item is BitString ? ">>" : "}");
+                        break;
+                    case Integer integer when integer.Value.GetBitLength() > 1024:
+                        text.Append("<large integer…>");
+                        break;
+                    case Atom or Integer or FloatTerm or Pid or Nil:
+                        text.Append(item.ToString());
+                        break;
+                    default:
+                        text.Append('<').Append(item.GetType().Name).Append('>');
+                        break;
+                }
+            }
+            Append(term, 0);
+            return (text.Length > 512 ? text.ToString(0, 511) + "…" : text.ToString())
+                .Replace("\r", "\\r").Replace("\n", "\\n").Replace("\t", "\\t");
+        }
+        catch (Exception) { return "<unavailable>"; }
+    }
+}

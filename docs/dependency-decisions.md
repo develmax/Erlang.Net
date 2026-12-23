@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2670 - Debugger visualization
+
+Reviewed Erlang.Terms, the compiler debug map, DAP adapter and existing editor hosts. Reused framework reference identity, VS editor services and VS Code APIs. No additional package or third-party implementation. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 Reviewed existing abstract forms, public table validation and SDK packing. Original Apache-2.0 C# uses System.Numerics.BigInteger from the framework. No additional library, runtime component or third-party source. [Evidence](validation/part-2669/README.md).

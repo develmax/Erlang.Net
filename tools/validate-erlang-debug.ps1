@@ -25,6 +25,11 @@ try {
     '<Project />' | Set-Content Directory.Build.targets
     Copy-Item "$example/DebugDemo.erlproj" .
     Copy-Item "$example/src" . -Recurse
+    $source = Get-Content src/demo.erl
+    if ($source[2].Trim() -or $source[5] -notmatch 'Order =') { throw 'Unexpected debug fixture' }
+    $source[2] = '-record(order,{base,fees}).'
+    $source[5] = '    Packet = #{payload => <<255,5:3>>}, Order = #order{base=Base,fees=[2,3]},'
+    $source | Set-Content src/demo.erl
     Run-Debugger
     foreach ($verb in 'pack','publish') {
         $result = dotnet $verb DebugDemo.erlproj -c Debug -p:ErlangDebug=true -p:IsPackable=true -v:q 2>&1 | Out-String

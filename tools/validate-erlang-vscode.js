@@ -45,6 +45,13 @@ exports.run = async function () {
         };
         const tokens = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', file);
         assert(tokens?.data.length > 10);
+        const highlighting = vscode.workspace.getConfiguration('erlangNet.highlighting');
+        try {
+            await highlighting.update('enabled', false, vscode.ConfigurationTarget.Workspace);
+            const empty = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', file);
+            assert(!empty?.data.length);
+        } finally { await highlighting.update('enabled', undefined, vscode.ConfigurationTarget.Workspace); }
+        log('PASS VS Code semantic highlighting disabled and restored');
         log('PASS VS Code semantic tokens');
         const rename = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file, select, 'calculate');
         assert(rename.entries().length === 2);
@@ -127,6 +134,22 @@ exports.run = async function () {
                                 });
                                 assert(vars.variables.some(v => v.name === 'Base' && v.value === '40'));
                                 log('PASS VS Code ' + backend + ' breakpoint, stack and Base=40');
+                                const where = document.positionAt(document.getText().indexOf('Base') + 1);
+                                let shown = false;
+                                for (let i = 0; i < 30 && !shown; i++) {
+                                    await new Promise(done => setTimeout(done, 100));
+                                    const tips = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, where);
+                                    shown = tips.some(t => t.contents.some(md => md.value?.includes('Base = 40')));
+                                }
+                                assert(shown, 'Missing paused Base DataTip');
+                                log('PASS VS Code ' + backend + ' paused DataTip Base = 40');
+                                const settings = vscode.workspace.getConfiguration('erlangNet.debug');
+                                try {
+                                    await settings.update('dataTips', false, vscode.ConfigurationTarget.Workspace);
+                                    const tips = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, where);
+                                    assert(!tips.some(t => t.contents.some(md => md.value?.includes('Base = 40'))));
+                                } finally { await settings.update('dataTips', undefined, vscode.ConfigurationTarget.Workspace); }
+                                log('PASS VS Code ' + backend + ' DataTips disabled and restored');
                                 passed = true;
                                 await session.customRequest('continue', { threadId });
                             } catch (e) { reject(e); }

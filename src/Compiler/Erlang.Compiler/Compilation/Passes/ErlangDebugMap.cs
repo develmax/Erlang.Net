@@ -13,7 +13,8 @@ public sealed class ErlangDebugMap
         int Line,
         int Column,
         int Id,
-        string[] Names
+        string[] Names,
+        Dictionary<string, string[]>? Records
     );
 
     private readonly Dictionary<(string, int), Site> points = [];
@@ -25,6 +26,20 @@ public sealed class ErlangDebugMap
         string module = Path.GetFileNameWithoutExtension(path);
         string file = path;
         int id = 0;
+        var records = new Dictionary<string, string[]>();
+        foreach (var form in Each(forms).OfType<object[]>())
+        {
+            if (form is not ["attribute", _, "record", object[] definition] ||
+                definition is not [string tag, var fields]) continue;
+            var namesOfFields = new List<string>();
+            foreach (var item in Each(fields).OfType<object[]>())
+            {
+                var field = item is ["typed_record_field", object[] raw, _] ? raw : item;
+                if (field is ["record_field", _, object[] key, ..] && key is ["atom", _, string label])
+                    namesOfFields.Add(label);
+            }
+            records[tag] = namesOfFields.ToArray();
+        }
         int serial = 0;
         string function = "";
         var names = new HashSet<string>();
@@ -124,7 +139,8 @@ public sealed class ErlangDebugMap
                     line,
                     column,
                     current,
-                    visible.ToArray()
+                    visible.ToArray(),
+                    current == 1 && records.Count > 0 ? records : null
                 );
                 object values = new object[] { "tuple", pos, From(visible.Select(v => new object[] { "var", pos, v })) };
                 result.Add(Probe(

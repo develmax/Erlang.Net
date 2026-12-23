@@ -49,6 +49,11 @@
       {
         "command": "erlangNet.debugBeam",
         "title": "Erlang.Net: Debug on Beam"
+      },
+      {
+        "command": "erlangNet.inspect",
+        "title": "Erlang.Net: Inspect Paused Variables",
+        "enablement": "debugType == erlang-net && debugState == stopped"
       }
     ],
     "debuggers": [
@@ -101,6 +106,67 @@
             "backend": "Beam"
           }
         ]
+      }
+    ],
+    "configuration": {
+      "title": "Erlang.Net",
+      "properties": {
+        "erlangNet.highlighting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Erlang semantic highlighting. Customize token colors with editor.semanticTokenColorCustomizations."
+        },
+        "erlangNet.debug.inlineValues": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show bound values beside the paused statement."
+        },
+        "erlangNet.debug.highlightChanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compare visible previews with the previous stop in this process and frame."
+        },
+        "erlangNet.debug.dataTips": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show current values on hover and enable the variable inspector."
+        },
+        "erlangNet.debug.maxValues": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 5,
+          "description": "Maximum inline previews at the current stop."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "erlangNet.currentValue",
+        "description": "Unchanged Erlang preview",
+        "defaults": {
+          "dark": "#B0B8C4",
+          "light": "#575E69",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.newValue",
+        "description": "New Erlang binding",
+        "defaults": {
+          "dark": "#89D185",
+          "light": "#15723C",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.changedValue",
+        "description": "Changed Erlang preview",
+        "defaults": {
+          "dark": "#FFD166",
+          "light": "#925600",
+          "highContrast": "editor.foreground"
+        }
       }
     ]
   }

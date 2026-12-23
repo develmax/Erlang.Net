@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2670 - Debugger visualization
+
+Visual Studio and VS Code show bounded variable previews at the paused statement. The SDK supports stable frame handles, tuple and record fields, map entries, lists and byte or bitstring inspection. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 Erlang.Analysis infers integer intervals, segment lengths, atom-key map fields and tagged record tuples. Successful calls constrain callers. PLT v3 retains direct argument comparisons. [Evidence](validation/part-2669/README.md).

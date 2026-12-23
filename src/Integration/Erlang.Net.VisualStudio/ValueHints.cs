@@ -1,0 +1,405 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Threading;
+using EnvDTE;
+using Expression = EnvDTE.Expression;
+using Microsoft.VisualStudio.Utilities;
+using Window = System.Windows.Window;
+using Microsoft.VisualStudio.Text;
+using Microsoft.VisualStudio.Text.Editor;
+using Microsoft.Win32;
+
+namespace Erlang.Net.VisualStudio;
+
+internal sealed class ValueHints : IDisposable
+{
+    [Export(typeof(AdornmentLayerDefinition))]
+    [Name("Erlang.Net.Values")]
+    [Order(After = PredefinedAdornmentLayers.Text)]
+    [TextViewRole(PredefinedTextViewRoles.Document)]
+    internal static readonly AdornmentLayerDefinition Layer = null;
+
+    private const string Key = @"Software\Erlang.Net\Editor";
+    private static readonly string[] Labels = { "Current", "New", "Changed" };
+    private static readonly string[] Defaults = { "#8096A8", "#48A868", "#D39028" };
+    private readonly IWpfTextView view;
+    private readonly FrameworkElement accessible;
+    private readonly ITextDocument document;
+    private readonly DispatcherTimer dismiss = new() { Interval = TimeSpan.FromMilliseconds(600) };
+    private readonly DispatcherTimer delay = new() { Interval = TimeSpan.FromMilliseconds(120) };
+    private readonly Dictionary<string, string> previous = new();
+    private readonly List<(Expression Expression, string Name, string Value)> values = new();
+    private readonly DTE dte;
+    private DebuggerEvents events;
+    private IAdornmentLayer layer;
+    private string context, last;
+    private int line = -1, attempts;
+    private bool disposed;
+    private Popup popup;
+    private Brush[] palette;
+    private bool highlight, tips, inline;
+    private StackPanel preview;
+    private static event Action Updated;
+
+    internal ValueHints(
+        IWpfTextView view,
+        ITextDocument document,
+        IServiceProvider services,
+        FrameworkElement accessible
+    )
+    {
+        this.view = view;
+        this.accessible = accessible;
+        this.document = document;
+        delay.Tick += Read;
+        dismiss.Tick += Dismiss;
+        view.LayoutChanged += Layout;
+        view.MouseHover += Hover;
+        view.VisualElement.MouseMove += PointerMoved;
+        Updated += Schedule;
+        try
+        {
+            dte = (DTE)services.GetService(typeof(DTE));
+            events = dte.Events.DebuggerEvents;
+            events.OnEnterBreakMode += Break;
+            events.OnEnterRunMode += Run;
+            events.OnEnterDesignMode += End;
+            events.OnContextChanged += Context;
+            Schedule();
+        }
+        catch (Exception) { }
+    }
+
+    internal static bool Enabled(string name) => Registry.GetValue(@"HKEY_CURRENT_USER\" + Key, name, 1) is not 0;
+
+    private static string ColorText(int i) => Registry.GetValue(@"HKEY_CURRENT_USER\" + Key, Labels[i], Defaults[i]) as string ?? Defaults[i];
+
+    private static Brush Paint(int i)
+    {
+        try
+        {
+            return new SolidColorBrush((Color)ColorConverter.ConvertFromString(ColorText(i)));
+        }
+        catch (Exception)
+        {
+            return SystemColors.ControlTextBrush;
+        }
+    }
+
+    internal void Settings()
+    {
+        var panel = new StackPanel { Margin = new Thickness(12) };
+        var window = new Window
+        {
+            Title = "Erlang.Net editor",
+            Content = panel,
+            SizeToContent = SizeToContent.WidthAndHeight,
+            WindowStartupLocation = WindowStartupLocation.CenterScreen
+        };
+        var checks = new Dictionary<string, CheckBox>();
+        foreach (var name in new[] { "Inline values", "Highlight changes", "DataTips", "Code colors" })
+        {
+            var box = new CheckBox { Content = name, IsChecked = Enabled(name), Margin = new Thickness(4) };
+            panel.Children.Add(box);
+            checks[name] = box;
+        }
+        var inputs = new List<TextBox>();
+        for (int i = 0; i < Labels.Length; i++)
+        {
+            panel.Children.Add(new TextBlock { Text = Labels[i] + " (#RRGGBB)" });
+            var input = new TextBox { Text = ColorText(i), MinWidth = 240 };
+            inputs.Add(input);
+            panel.Children.Add(input);
+        }
+        var apply = new Button { Content = "Apply", IsDefault = true, Margin = new Thickness(4) };
+        apply.Click += (_, _) =>
+        {
+            try
+            {
+                foreach (var input in inputs) ColorConverter.ConvertFromString(input.Text);
+                using var key = Registry.CurrentUser.CreateSubKey(Key);
+                foreach (var pair in checks) key.SetValue(pair.Key, pair.Value.IsChecked == true ? 1 : 0);
+                for (int i = 0; i < inputs.Count; i++) key.SetValue(Labels[i], inputs[i].Text);
+                window.Close();
+                ErlangColors.Refresh();
+                Updated?.Invoke();
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(window, error.Message);
+            }
+        };
+        panel.Children.Add(apply);
+        window.ShowDialog();
+    }
+
+    internal void Start()
+    {
+        previous.Clear();
+        last = null;
+    }
+
+    private void Break(dbgEventReason reason, ref dbgExecutionAction action) => Schedule();
+
+    private void Context(
+        Process process,
+        Program program,
+        Thread thread,
+        StackFrame frame
+    ) => Schedule();
+
+    private void End(dbgEventReason reason)
+    {
+        Clear();
+        Start();
+    }
+
+    private void Run(dbgEventReason reason)
+    {
+        if (values.Count > 0)
+        {
+            previous.Clear();
+            foreach (var v in values) previous[v.Name] = v.Value;
+            last = context;
+        }
+        else Start();
+        Clear();
+    }
+
+    private void Dismiss(object sender, EventArgs args)
+    {
+        if (popup?.Child?.IsMouseOver == true) return;
+        dismiss.Stop();
+        if (popup != null) popup.IsOpen = false;
+    }
+
+    private void Clear()
+    {
+        dismiss.Stop();
+        delay.Stop();
+        AutomationProperties.SetHelpText(accessible, string.Empty);
+        values.Clear();
+        preview = null;
+        line = -1;
+        if (popup != null) popup.IsOpen = false;
+        popup = null;
+        if (!view.IsClosed) layer?.RemoveAllAdornments();
+    }
+
+    private void Schedule()
+    {
+        if (disposed) return;
+        Clear();
+        attempts = 0;
+        delay.Start();
+    }
+
+    private void Read(object sender, EventArgs args)
+    {
+        delay.Stop();
+        try
+        {
+            inline = Enabled("Inline values");
+            tips = Enabled("DataTips");
+            if (disposed || !view.VisualElement.IsVisible || document.IsDirty || !(inline || tips) ||
+                dte?.Debugger.CurrentMode != dbgDebugMode.dbgBreakMode || !string.Equals(dte.ActiveDocument?.FullName,
+                    document.FilePath, StringComparison.OrdinalIgnoreCase)) return;
+            highlight = Enabled("Highlight changes");
+            palette = new[] { Paint(0), Paint(1), Paint(2) };
+            var debugger = dte.Debugger;
+            var frame = debugger.CurrentStackFrame;
+            var name = frame.FunctionName;
+            if (!name.EndsWith("[CLR]", StringComparison.OrdinalIgnoreCase) && !name.EndsWith("[BEAM]", StringComparison.OrdinalIgnoreCase)) return;
+            context = debugger.CurrentThread.ID + "/" + name + "/" + debugger.CurrentThread.StackFrames.Count;
+            line = view.Caret.Position.BufferPosition.GetContainingLine().LineNumber;
+            var locals = frame.Locals;
+            int count = Math.Min(6, locals.Count);
+            values.Clear();
+            for (int i = 1; i <= count; i++)
+            {
+                var item = locals.Item(i);
+                values.Add((item, item.Name, item.Value));
+            }
+            if (count == 0 && ++attempts < 3) delay.Start();
+            Draw();
+        }
+        catch (Exception)
+        {
+            if (!disposed && ++attempts < 3) delay.Start();
+        }
+    }
+
+    private void Layout(object sender, TextViewLayoutChangedEventArgs args)
+    {
+        if (line < 0) return;
+        if (args.OldSnapshot != args.NewSnapshot) Clear();
+        else Draw();
+    }
+
+    private void Draw()
+    {
+        try
+        {
+            if (!inline || view.IsClosed || line < 0 || values.Count == 0 || line >= view.TextSnapshot.LineCount) return;
+            layer ??= view.GetAdornmentLayer("Erlang.Net.Values");
+            layer.RemoveAllAdornments();
+            AutomationProperties.SetHelpText(accessible, string.Empty);
+            var source = view.TextSnapshot.GetLineFromLineNumber(line);
+            var row = view.TextViewLines.GetTextViewLineContainingBufferPosition(source.End);
+            if (row == null) return;
+            var panel = preview ?? new StackPanel { Orientation = Orientation.Horizontal, Height = row.Height };
+            var colors = palette;
+            if (preview == null)
+            {
+                foreach (var item in values)
+                {
+                    var old = last == context && previous.TryGetValue(item.Name, out var prior) ? prior : null;
+                    int color = !highlight ? 0 : old == null ? 1 : old == item.Value ? 0 : 2;
+                    string value = item.Value.Length > 55 ? item.Value.Substring(0, 54) + "…" : item.Value;
+                    var text = new TextBlock
+                    {
+                        Text = item.Name + " = " + value,
+                        Foreground = colors[color],
+                        Margin = new Thickness(
+                            10,
+                            0,
+                            0,
+                            0
+                        ),
+                        FontSize = Math.Max(9, row.Height * 0.65)
+                    };
+                    if (tips)
+                    {
+                        text.ToolTip = item.Value + (color == 2 ? "\nPrevious preview: " + old : "") + "\nClick to inspect";
+                        text.MouseLeftButtonDown += (_, e) =>
+     {
+         e.Handled = true;
+         Inspect(text, item.Expression);
+     };
+                    }
+                    panel.Children.Add(text);
+                }
+            }
+            preview = panel;
+            Canvas.SetLeft(panel, row.TextRight);
+            Canvas.SetTop(panel, row.Top);
+            if (layer.AddAdornment(
+                AdornmentPositioningBehavior.TextRelative,
+                source.Extent,
+                null,
+                panel,
+                null
+            ))
+                AutomationProperties.SetHelpText(accessible, "Erlang inline: " + string.Join(", ", panel.Children.OfType<TextBlock>().Select(x => x.Text)));
+        }
+        catch (Exception) { }
+    }
+
+    private void PointerMoved(object sender, System.Windows.Input.MouseEventArgs args)
+    {
+        if (popup?.IsOpen == true && popup.StaysOpen && !dismiss.IsEnabled) dismiss.Start();
+    }
+
+    private void Hover(object sender, MouseHoverEventArgs args)
+    {
+        if (!tips || line < 0 || values.Count == 0 || popup?.IsOpen == true) return;
+        try
+        {
+            var snapshot = view.TextSnapshot;
+            int first = args.Position, end = first;
+
+            bool Word(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '@';
+            while (first > 0 && end - first < 128 && Word(snapshot[first - 1])) first--;
+            while (end < snapshot.Length && end - first < 128 && Word(snapshot[end])) end++;
+            if (first == end) return;
+            string name = snapshot.GetText(first, end - first);
+            foreach (var item in values)
+                if (item.Name == name)
+                {
+                    Inspect(view.VisualElement, item.Expression);
+                    break;
+                }
+        }
+        catch (Exception) { }
+    }
+
+    private void Inspect(FrameworkElement target, Expression expression)
+    {
+        try
+        {
+            if (popup != null) popup.IsOpen = false;
+            var tree = new TreeView { MinWidth = 260, MaxWidth = 640, MaxHeight = 320 };
+            tree.Items.Add(Node(expression, 0));
+            tree.PreviewKeyDown += (_, e) =>
+ {
+     if (e.Key == System.Windows.Input.Key.Escape && popup != null) popup.IsOpen = false;
+ };
+            bool hover = target == view.VisualElement;
+            dismiss.Stop();
+            if (hover) tree.MouseLeave += (_, _) => dismiss.Start();
+            popup = new Popup
+            {
+                PlacementTarget = target,
+                Placement = hover ? PlacementMode.Mouse : PlacementMode.Bottom,
+                StaysOpen = hover,
+                Child = tree,
+                IsOpen = true
+            };
+        }
+        catch (Exception) { }
+    }
+
+    private TreeViewItem Node(Expression expression, int depth)
+    {
+        var node = new TreeViewItem { Header = expression.Name + " = " + expression.Value };
+        if (depth >= 12) return node;
+        node.Items.Add("Expand to inspect");
+        node.Expanded += (_, e) =>
+        {
+            if (!ReferenceEquals(e.OriginalSource, node) || node.Tag != null || line < 0) return;
+            node.Tag = true;
+            node.Items.Clear();
+            try
+            {
+                var items = expression.DataMembers;
+                int count = items.Count;
+                for (int i = 1; i <= Math.Min(32, count); i++) node.Items.Add(Node(items.Item(i), depth + 1));
+                if (count > 32) node.Items.Add("More in Locals…");
+            }
+            catch (Exception)
+            {
+                node.Items.Add("Unavailable");
+            }
+        };
+
+        return node;
+    }
+
+    public void Dispose()
+    {
+        disposed = true;
+        Updated -= Schedule;
+        delay.Tick -= Read;
+        dismiss.Tick -= Dismiss;
+        view.LayoutChanged -= Layout;
+        view.MouseHover -= Hover;
+        view.VisualElement.MouseMove -= PointerMoved;
+        Clear();
+        if (events == null) return;
+        try
+        {
+            events.OnEnterBreakMode -= Break;
+            events.OnEnterRunMode -= Run;
+            events.OnEnterDesignMode -= End;
+            events.OnContextChanged -= Context;
+        }
+        catch (Exception) { }
+    }
+}

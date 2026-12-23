@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2670 - Debugger visualization
+
+A changed preview can indicate a new binding at the same function depth. Two truncated previews can match despite differences outside the visible prefix. Record labels are hints based on tag and arity. Values are read only on suspended frames. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 Analysis is bounded. Unknown term ordering does not establish numeric types. Integer and size constraints can widen. Optional fields and computed keys may lose precision. The OTP execution oracle checks valid results only. [Evidence](validation/part-2669/README.md).

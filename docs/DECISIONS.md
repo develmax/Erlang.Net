@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2670 - Debugger visualization
+
+Compare short previews in the editor. Never compare entire terms or evaluate arbitrary expressions for highlighting. Cap preview work, invalidate references on resume and page children only when requested. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 Represent records as Erlang tuples, binary sizes as arithmetic progressions and integer intervals using arbitrary precision. Export relations only for mandatory comparisons in a single guard sequence. [Evidence](validation/part-2669/README.md).

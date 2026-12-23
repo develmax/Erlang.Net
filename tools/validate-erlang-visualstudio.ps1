@@ -43,10 +43,21 @@ function Wait-Editor([scriptblock]$Check, [string]$Expected) {
             if (& $Check) { return }
         } catch [System.Runtime.InteropServices.COMException] {
             # The IDE can temporarily reject automation during a mode change.
+        } catch {
+            # Selection, CurrentStackFrame and debugger expressions are transient during a step.
+            if ($_.FullyQualifiedErrorId -notlike 'InvokeMethodOnNull*') { throw }
         }
         Start-Sleep -Milliseconds 200
     }
     throw "Timed out waiting for $Expected"
+}
+function Test-EditorPopup([string]$Pattern) {
+    foreach ($window in $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId))) {
+        foreach ($element in $window.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+            if ($element.Current.Name -match $Pattern -or ($element.Current.HelpText -like 'Erlang inline:*' -and $element.Current.HelpText.Substring(15) -match $Pattern)) { return $true }
+        }
+    }
+    return $false
 }
 if ($dte.Debugger.CurrentMode -ne 1 -or $dte.Debugger.Breakpoints.Count -ne 0 -or
     $dte.ActiveDocument.FullName -ne $file -or !$dte.ActiveDocument.Saved) {
@@ -64,11 +75,15 @@ try {
         Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:main/1 [$backend]" -and
             $dte.Debugger.GetExpression('Args').Value -eq '[]' } 'entry frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend toolbar, breakpoint in demo.erl line 6 and Args=[]"
+        Wait-Editor { Test-EditorPopup '^Args = \[\]$' } 'inline Args'
+        Write-Output "PASS Visual Studio $backend inline Args"
         $dte.Debugger.StepInto($false)
         Wait-Editor { $dte.ActiveDocument.FullName -eq $header -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 9 } 'included source'
         Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:loop/2 [$backend]" -and
             $dte.Debugger.GetExpression('N').Value -eq '20000' } 'loop frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend step into steps.hrl line 9 and N=20000"
+        Wait-Editor { Test-EditorPopup 'N = 20000' } 'inline header N'
+        Write-Output "PASS Visual Studio $backend inline N from header"
         $dte.Debugger.Go($false)
         Wait-Editor { $dte.Debugger.CurrentMode -eq 1 } 'session exit'
         Write-Output "PASS Visual Studio 2026 $backend continue and return to design mode"
@@ -87,17 +102,12 @@ if ($IntelliSense) {
         throw 'Use the editor fixture documented in ERLANG_SDK.md'
     }
     $dte.ItemOperations.OpenFile($source) | Out-Null
-    Wait-Editor { $dte.ActiveDocument.FullName -eq $source } 'language fixture'
-    function Test-EditorPopup([string]$Pattern) {
-        foreach ($window in $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId))) {
-            foreach ($element in $window.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
-                if ($element.Current.Name -match $Pattern) { return $true }
-            }
-        }
-        return $false
-    }
-    $dte.ActiveDocument.Selection.MoveToLineAndOffset(3, 38)
-    $dte.ExecuteCommand('Edit.ParameterInfo')
+    Wait-Editor {
+        if ($dte.ActiveDocument.FullName -ne $source -or !$dte.ActiveDocument.Selection) { return $false }
+        $dte.ActiveDocument.Selection.MoveToLineAndOffset(3, 38)
+        $dte.ExecuteCommand('Edit.ParameterInfo')
+        return $true
+    } 'language fixture selection'
     Wait-Editor { Test-EditorPopup 'OTP-29\.2\.1 .*lists:map/2' } 'OTP documentation'
     Write-Output 'PASS Visual Studio 2026 OTP signature help and documentation'
     $dte.ActiveDocument.Selection.MoveToLineAndOffset(3, 17)
@@ -125,15 +135,29 @@ if ($Semantics) {
     Wait-Editor { (Test-EditorPopup 'gen_server callback handle_cast/2 is missing') -and
         (Test-EditorPopup 'run/0 returns bad, expected integer') } 'callback and type warnings'
     Write-Output 'PASS Visual Studio Error List callback and inferred remote return warnings'
-    $doc.Activate()
-    $doc.Selection.MoveToLineAndOffset(2, 3)
-    $dte.ExecuteCommand('View.QuickActions')
-    Wait-Editor { Test-EditorPopup 'Implement gen_server callbacks' } 'callback action'
-    $window = $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId)) |
-        Where-Object { $_.Current.Name -like '*semantic.erl*Visual Studio*' } | Select-Object -First 1
-    $action = $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'LightBulbMenuItem')) |
-        Where-Object { $_.Current.Name -like 'Implement gen_server callbacks*' } | Select-Object -First 1
-    $action.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Wait-Editor {
+        if (Test-EditorPopup 'Implement gen_server callbacks') { return $true }
+        $active = $dte.Documents.Item($fixture)
+        if (!$active) { return $false }
+        $active.Activate()
+        if (!$active.Selection) { return $false }
+        $active.Selection.MoveToLineAndOffset(2, 3)
+        $dte.ExecuteCommand('View.QuickActions')
+        return $false
+    } 'callback action'
+    $doc = $dte.Documents.Item($fixture)
+    Wait-Editor {
+        foreach ($window in $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId))) {
+            foreach ($item in $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'LightBulbMenuItem'))) {
+                if ($item.Current.Name -notlike 'Implement gen_server callbacks*') { continue }
+                $invoke = $item.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+                if (!$invoke) { continue }
+                $invoke.Invoke()
+                return $true
+            }
+        }
+        return $false
+    } 'callback action ready'
     Wait-Editor { $doc.Saved -eq $false -and !(Test-EditorPopup 'gen_server callback handle_cast/2 is missing') } 'callback edit'
     if (!(Test-EditorPopup 'run/0 returns bad, expected integer')) { throw 'Type warning must remain' }
     Write-Output 'PASS Visual Studio applied callback action and preserved independent type warning'

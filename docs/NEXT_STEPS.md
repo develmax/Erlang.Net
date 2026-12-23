@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2670 - Debugger visualization
+
+Measure editor latency on large live multi-process applications. Improve branch-specific binding identity and add automated native popup expansion and palette checks under multiple themes. [Evidence](validation/part-2670/README.md).
+
 ## Part 2669 - Value constraints and successful paths
 
 Extend correlated branch environments beyond simple guard complements. Cover dynamic map keys, floating-point bounds, recursive record declarations and binary comprehensions with additional OTP differential fixtures. [Evidence](validation/part-2669/README.md).

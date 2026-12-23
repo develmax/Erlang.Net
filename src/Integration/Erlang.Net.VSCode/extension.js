@@ -60,6 +60,7 @@ function activate(context) {
         }));
     }
     const selector = { scheme: 'file', pattern: '**/*.{erl,hrl}' };
+    require('./values')(context, selector);
     return require('./navigation')(context, output, selector);
 }
 

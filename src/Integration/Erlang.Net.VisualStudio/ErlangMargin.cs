@@ -19,6 +19,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
     private readonly IServiceProvider services;
     private readonly ComboBox symbols = new() { MinWidth = 160, ToolTip = "Erlang functions" };
     private string project;
+    private readonly ValueHints hints;
 
     internal ErlangMargin(IWpfTextView view, ITextDocument document, IServiceProvider services)
     {
@@ -38,6 +39,13 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
         bar.Children.Add(symbols);
         symbols.DropDownOpened += Refresh;
         symbols.SelectionChanged += Navigate;
+        hints = new ValueHints(
+            view,
+            document,
+            services,
+            symbols
+        );
+        Button("Colors and values…", (_, _) => hints.Settings());
         Button("Project…", (_, _) => Choose());
         Button("Debug CLR", (_, _) => Launch("Clr"));
         Button("Debug BEAM", (_, _) => Launch("Beam"));
@@ -107,6 +115,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
             if (document.IsDirty)
                 document.Save();
             string profile = await LaunchProfile.Build(project, backend);
+            hints.Start();
             dte.ExecuteCommand("DebugAdapterHost.Launch", $"/LaunchJson:\"{profile}\" /EngineGuid:2833D225-C477-4388-9353-544D168F6030");
         }
         catch (Exception error)
@@ -126,6 +135,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
 
     public void Dispose()
     {
+        hints.Dispose();
         symbols.DropDownOpened -= Refresh;
         symbols.SelectionChanged -= Navigate;
     }
