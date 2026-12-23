@@ -62,7 +62,7 @@ def frozen_sources(repo):
             continue
         path = repo / name
         if path.suffix in {".cs", ".csproj", ".props", ".targets", ".sln", ".slnx"} or name in {
-            "global.json", ".gitattributes", ".github/workflows/native-gc825.yml"
+            "global.json", ".gitattributes", ".github/workflows/native-gc-roots.yml"
         } or name.startswith((TOOL + "/", PROJECT + "/Resources/", "tests/Erlang.Tests/Fixtures/InternalProcessOriginal425/")):
             require(path.is_file() and not path.is_symlink(), "Invalid tracked source " + name)
             rows.append(dict(Path=name, Bytes=path.stat().st_size, Sha256=sha(path)))

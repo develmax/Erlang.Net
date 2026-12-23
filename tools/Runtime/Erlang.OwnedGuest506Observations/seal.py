@@ -8,7 +8,7 @@ import tempfile
 
 PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
 TOOL = 'tools/Runtime/Erlang.OwnedGuest506Observations'
-WORKFLOWS = ['.github/workflows/owned-guest506-original.yml', '.github/workflows/validate.yml']
+WORKFLOWS = ['.github/workflows/owned-guest-original.yml', '.github/workflows/validate.yml']
 DEPENDENCIES = [
     'src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs',
     'src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.OwnedRoots.cs',

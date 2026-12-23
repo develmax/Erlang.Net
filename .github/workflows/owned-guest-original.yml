@@ -1,4 +1,4 @@
-name: Owned guest506 pinned original batch and final controls
+name: Owned guest processes and OTP reference checks
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         type: string
         required: true
       source_plan_sha256:
-        description: Reviewed raw SHA256 of tracked owned guest506 source-plan.json
+        description: Reviewed raw SHA256 of tracked owned guest source-plan.json
         type: string
         required: true
 permissions:
@@ -38,11 +38,11 @@ jobs:
           set -euo pipefail
           test "$GITHUB_SHA" = "$EXPECTED_HEAD"
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          mkdir -p artifacts/owned-guest506-ci
+          mkdir -p artifacts/owned-guest-ci
           python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" \
-            --plan-sha256 "$SOURCE_PLAN_SHA256" --output "$GITHUB_WORKSPACE/artifacts/owned-guest506-ci/prepare" \
-            > artifacts/owned-guest506-ci/source-admission.log 2>&1
+            --plan-sha256 "$SOURCE_PLAN_SHA256" --output "$GITHUB_WORKSPACE/artifacts/owned-guest-ci/prepare" \
+            > artifacts/owned-guest-ci/source-admission.log 2>&1
       - name: Prepare existing admitted official Windows provider
         if: runner.os == 'Windows'
         shell: pwsh
@@ -53,15 +53,15 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git \
-            artifacts/owned-guest506-otp-source > artifacts/owned-guest506-ci/clone.log 2>&1
-          test "$(git -C artifacts/owned-guest506-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
+            artifacts/owned-guest-otp-source > artifacts/owned-guest-ci/clone.log 2>&1
+          test "$(git -C artifacts/owned-guest-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           manifest_sha=$(sha256sum tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/manifest.json | cut -d ' ' -f 1)
           python -B tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py \
             --repository "$GITHUB_WORKSPACE" --manifest-sha256 "$manifest_sha" --expected-head "$EXPECTED_HEAD" \
-            --otp-source "$GITHUB_WORKSPACE/artifacts/owned-guest506-otp-source" \
-            --prefix "$GITHUB_WORKSPACE/artifacts/owned-guest506-otp" \
-            --output "$GITHUB_WORKSPACE/artifacts/owned-guest506-ci/runtime-build" \
-            > artifacts/owned-guest506-ci/runtime-build.log 2>&1
+            --otp-source "$GITHUB_WORKSPACE/artifacts/owned-guest-otp-source" \
+            --prefix "$GITHUB_WORKSPACE/artifacts/owned-guest-otp" \
+            --output "$GITHUB_WORKSPACE/artifacts/owned-guest-ci/runtime-build" \
+            > artifacts/owned-guest-ci/runtime-build.log 2>&1
       - name: Collect all original jobs and retain independent failures
         id: original
         continue-on-error: true
@@ -72,15 +72,15 @@ jobs:
             admission="$GITHUB_WORKSPACE/artifacts/library376-official-compiler/official-admission.json"
             provider=(--official-admission "$admission")
           else
-            admission="$GITHUB_WORKSPACE/artifacts/owned-guest506-ci/runtime-build/build-receipt.json"
-            provider=(--build-receipt "$admission" --otp-source "$GITHUB_WORKSPACE/artifacts/owned-guest506-otp-source")
+            admission="$GITHUB_WORKSPACE/artifacts/owned-guest-ci/runtime-build/build-receipt.json"
+            provider=(--build-receipt "$admission" --otp-source "$GITHUB_WORKSPACE/artifacts/owned-guest-otp-source")
           fi
           admission_sha=$(sha256sum "$admission" | cut -d ' ' -f 1)
           python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" \
-            --plan-sha256 "$SOURCE_PLAN_SHA256" --output "$GITHUB_WORKSPACE/artifacts/owned-guest506-ci/capture" \
+            --plan-sha256 "$SOURCE_PLAN_SHA256" --output "$GITHUB_WORKSPACE/artifacts/owned-guest-ci/capture" \
             --execute-original --check-paired-golden --admission-sha256 "$admission_sha" "${provider[@]}" \
-            > artifacts/owned-guest506-ci/capture.log 2>&1
+            > artifacts/owned-guest-ci/capture.log 2>&1
       - name: Run final-source original observer and ownership controls independently
         id: controls
         if: ${{ !cancelled() && steps.admit.outcome == 'success' }}
@@ -92,8 +92,8 @@ jobs:
             --case runtime/owned-guest506/original-compiled-worker-whole-values-and-stacks \
             --case runtime/owned-guest506/source-message-survives-sender-physical-retirement \
             --case runtime/owned-guest506/nested-foreign-invocation-refuses-enclosing-vm-shutdown \
-            --report artifacts/owned-guest506-ci/final-controls.json \
-            > artifacts/owned-guest506-ci/final-controls.log 2>&1
+            --report artifacts/owned-guest-ci/final-controls.json \
+            > artifacts/owned-guest-ci/final-controls.log 2>&1
       - name: Require original and final controls to both pass
         if: always()
         shell: bash
@@ -106,6 +106,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: owned-guest506-${{ matrix.os }}
-          path: artifacts/owned-guest506-ci/**
+          name: owned-guest-${{ matrix.os }}
+          path: artifacts/owned-guest-ci/**
           if-no-files-found: warn

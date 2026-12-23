@@ -12,7 +12,7 @@ concurrency:
   group: validate-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  original-resource-controls504:
+  original-resource-controls:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -39,14 +39,14 @@ jobs:
           prefixes = ('src/Runtime/Erlang.Runtime.Core/Storage/RuntimeAtomics', 'src/Runtime/Erlang.Runtime.Core/Processes/ProcessRuntime.cs', 'src/Runtime/Erlang.Runtime.Core/Storage/Atomics', 'src/Runtime/Erlang.Runtime.Core/Services/RuntimeReferenceResources', 'src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Atomics', 'src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.Atomics', 'src/Runtime/Erlang.Runtime.Core/Primitives/References/ResourceReferenceTerm.cs', 'tests/Erlang.Tests/Runtime/Storage/Atomics/', 'tests/Erlang.Tests/Runtime/Memory/OriginalAtomics', 'tools/Runtime/Erlang.DynamicApply520Observations/', 'tests/Erlang.Tests/Compiler/Beam/Calls/DynamicApply', 'tools/Runtime/Erlang.OwnedGuest506Observations/', 'tests/Erlang.Tests/Runtime/Memory/Owned', 'src/Runtime/Erlang.Runtime.Core/Processes/Memory/', 'src/Runtime/Erlang.Runtime.Core/Execution/Beam/', 'tools/Runtime/Erlang.ResourceControls504Observations/', 'tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/', 'src/Runtime/Erlang.Runtime.Core/Scheduling/', 'src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Statistics', 'src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.SchedulerStatistics', 'src/Runtime/Erlang.Runtime.Core/Diagnostics/Tracing/SequenceTraceRegistrations')
           selected = [name for name in changed if name.startswith(prefixes) or 'SystemFlag504' in name or 'Owned' in name or name == '.github/workflows/validate.yml']
           required = not present or bool(selected)
-          folder = pathlib.Path('artifacts/resource-controls504-original')
+          folder = pathlib.Path('artifacts/resource-controls-original')
           folder.mkdir(parents=True)
           (folder / 'scope.json').write_text(json.dumps(dict(Required=required, BaseAvailable=present, Base=base, SelectedPaths=selected, OriginalExecutionClaimed=False), indent=2) + '\n')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('required=' + str(required).lower() + '\n')
           PY
-      - name: Admit reviewed committed owned506 plan at the exact source head
-        id: owned506-admit
+      - name: Admit reviewed committed owned guest plan at the exact source head
+        id: owned-guest-admit
         if: steps.resource-scope.outputs.required == 'true'
         continue-on-error: true
         shell: bash
@@ -56,70 +56,70 @@ jobs:
           plan_sha=$(git show "$EXPECTED_HEAD:tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json" | sha256sum | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --plan-sha256 "$plan_sha" \
-            --output "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/owned506-prepare" \
-            > artifacts/resource-controls504-original/owned506-source-admission.log 2>&1
-          echo "OWNED506_PLAN_SHA=$plan_sha" >> "$GITHUB_ENV"
+            --output "$GITHUB_WORKSPACE/artifacts/resource-controls-original/owned-guest-prepare" \
+            > artifacts/resource-controls-original/owned-guest-source-admission.log 2>&1
+          echo "OWNED_GUEST_PLAN_SHA=$plan_sha" >> "$GITHUB_ENV"
       - name: Prepare one pinned original runtime for the whole resource batch
         id: shared-original-build
         if: steps.resource-scope.outputs.required == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifacts/resource-controls504-original
-          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/resource-controls504-otp-source > artifacts/resource-controls504-original/clone.log 2>&1
-          test "$(git -C artifacts/resource-controls504-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
+          mkdir -p artifacts/resource-controls-original
+          git clone --depth 1 --single-branch --branch OTP-29.2.1 https://github.com/erlang/otp.git artifacts/resource-controls-otp-source > artifacts/resource-controls-original/clone.log 2>&1
+          test "$(git -C artifacts/resource-controls-otp-source rev-parse HEAD)" = 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
           python3 -B tools/Runtime/Erlang.SchedulerAffinityOriginalObservations/build-original.py \
             --repository "$GITHUB_WORKSPACE" --manifest-sha256 A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646 \
-            --expected-head "$EXPECTED_HEAD" --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
-            --prefix "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp" \
-            --output "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build" \
-            > artifacts/resource-controls504-original/runtime-build.log 2>&1
+            --expected-head "$EXPECTED_HEAD" --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls-otp-source" \
+            --prefix "$GITHUB_WORKSPACE/artifacts/resource-controls-otp" \
+            --output "$GITHUB_WORKSPACE/artifacts/resource-controls-original/runtime-build" \
+            > artifacts/resource-controls-original/runtime-build.log 2>&1
       - name: Capture all independent original queue and flag cases
         if: steps.resource-scope.outputs.required == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build/build-receipt.json"
+          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls-original/runtime-build/build-receipt.json"
           receipt_sha=$(sha256sum "$receipt" | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.ResourceControls504Observations/collect.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" \
             --plan-sha256 86391D4F36E4ABF5EA0C5C5D76C31643D108B4B34904B275EBF21FC42B847766 \
-            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
-            --otp-install "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp/lib/erlang" \
+            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls-otp-source" \
+            --otp-install "$GITHUB_WORKSPACE/artifacts/resource-controls-otp/lib/erlang" \
             --build-receipt "$receipt" --build-receipt-sha256 "$receipt_sha" \
-            --output "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/capture" \
-            > artifacts/resource-controls504-original/capture.log 2>&1
-      - name: Reuse the same original Linux installation for all six owned506 jobs
-        id: owned506-original
-        if: ${{ !cancelled() && steps.resource-scope.outputs.required == 'true' && steps.shared-original-build.outcome == 'success' && steps.owned506-admit.outcome == 'success' }}
+            --output "$GITHUB_WORKSPACE/artifacts/resource-controls-original/capture" \
+            > artifacts/resource-controls-original/capture.log 2>&1
+      - name: Reuse the same original Linux installation for all six owned guest jobs
+        id: owned-guest-original
+        if: ${{ !cancelled() && steps.resource-scope.outputs.required == 'true' && steps.shared-original-build.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build/build-receipt.json"
+          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls-original/runtime-build/build-receipt.json"
           receipt_sha=$(sha256sum "$receipt" | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py \
-            --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --plan-sha256 "$OWNED506_PLAN_SHA" \
+            --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --plan-sha256 "$OWNED_GUEST_PLAN_SHA" \
             --build-receipt "$receipt" --admission-sha256 "$receipt_sha" \
-            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
-            --output "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/owned506-capture" \
+            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls-otp-source" \
+            --output "$GITHUB_WORKSPACE/artifacts/resource-controls-original/owned-guest-capture" \
             --execute-original --check-paired-golden \
-            > artifacts/resource-controls504-original/owned506-capture.log 2>&1
+            > artifacts/resource-controls-original/owned-guest-capture.log 2>&1
       - uses: actions/setup-dotnet@v6
-        id: owned506-sdk
-        if: ${{ !cancelled() && steps.owned506-admit.outcome == 'success' }}
+        id: owned-guest-sdk
+        if: ${{ !cancelled() && steps.owned-guest-admit.outcome == 'success' }}
         with:
           global-json-file: global.json
       - name: Build the shared managed Linux test host once
         id: managed-linux-build
-        if: ${{ !cancelled() && steps.owned506-sdk.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.owned-guest-sdk.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          dotnet build tests/Erlang.Tests/Erlang.Tests.csproj -c Release -m:1 > artifacts/resource-controls504-original/shared-managed-build.log 2>&1
-      - name: Verify final-source owned506 observer and sender controls on Linux
-        id: owned506-controls
+          dotnet build tests/Erlang.Tests/Erlang.Tests.csproj -c Release -m:1 > artifacts/resource-controls-original/shared-managed-build.log 2>&1
+      - name: Verify final-source owned guest observer and sender controls on Linux
+        id: owned-guest-controls
         if: ${{ !cancelled() && steps.managed-linux-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -136,72 +136,72 @@ jobs:
             --case runtime/boxed-integer559/adoption-marker-and-root-only-custody \
             --case runtime/boxed-integer559/foreign-rejection-and-held-retirement \
             --case runtime/boxed-integer559/nested-immediates-import-and-adoption \
-            --report artifacts/resource-controls504-original/owned506-final-controls.json \
-            > artifacts/resource-controls504-original/owned506-final-controls.log 2>&1
-      - name: Capture fresh dynamic520 whole contracts using the shared Linux OTP
-        id: dynamic520-original
+            --report artifacts/resource-controls-original/owned-guest-final-controls.json \
+            > artifacts/resource-controls-original/owned-guest-final-controls.log 2>&1
+      - name: Capture fresh dynamic loading whole contracts using the shared Linux OTP
+        id: dynamic-original
         if: ${{ !cancelled() && steps.shared-original-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build/build-receipt.json"
+          receipt="$GITHUB_WORKSPACE/artifacts/resource-controls-original/runtime-build/build-receipt.json"
           plan_sha=$(sha256sum tools/Runtime/Erlang.DynamicApply520Observations/source-plan.json | cut -d ' ' -f 1)
           receipt_sha=$(sha256sum "$receipt" | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.DynamicApply520Observations/collect-original.py \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --plan-sha256 "$plan_sha" \
             --build-receipt "$receipt" --admission-sha256 "$receipt_sha" \
-            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
-            --output artifacts/resource-controls504-original/dynamic520-original --execute-original \
-            > artifacts/resource-controls504-original/dynamic520-original.log 2>&1
-      - name: Compare both final-source dynamic520 profiles with Linux OTP
-        id: dynamic520-controls
-        if: ${{ !cancelled() && steps.dynamic520-original.outcome == 'success' && steps.managed-linux-build.outcome == 'success' }}
+            --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls-otp-source" \
+            --output artifacts/resource-controls-original/dynamic520-original --execute-original \
+            > artifacts/resource-controls-original/dynamic520-original.log 2>&1
+      - name: Compare both final-source dynamic loading profiles with Linux OTP
+        id: dynamic-controls
+        if: ${{ !cancelled() && steps.dynamic-original.outcome == 'success' && steps.managed-linux-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          completion="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/dynamic520-original/completion.json"
+          completion="$GITHUB_WORKSPACE/artifacts/resource-controls-original/dynamic520-original/completion.json"
           completion_sha=$(sha256sum "$completion" | cut -d ' ' -f 1)
           status=0
           for owned in false true; do
             if ! dotnet exec --fx-version 10.0.11 tests/Erlang.Tests/bin/Release/net10.0/Erlang.Tests.dll --dynamic-apply-boundary520-child \
               "$GITHUB_WORKSPACE" "$completion" "$completion_sha" "$owned" \
-              "$GITHUB_WORKSPACE/artifacts/resource-controls504-original/dynamic520-managed-$owned" \
-              > "artifacts/resource-controls504-original/dynamic520-managed-$owned.log" 2>&1; then status=1; fi
+              "$GITHUB_WORKSPACE/artifacts/resource-controls-original/dynamic520-managed-$owned" \
+              > "artifacts/resource-controls-original/dynamic520-managed-$owned.log" 2>&1; then status=1; fi
           done
           exit "$status"
       - name: Compare atomics and original counters with the shared Linux OTP
-        id: atomics592-contracts
-        if: ${{ !cancelled() && steps.resource-scope.outputs.required == 'true' && steps.shared-original-build.outcome == 'success' && steps.managed-linux-build.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success' }}
+        id: atomics-contracts
+        if: ${{ !cancelled() && steps.resource-scope.outputs.required == 'true' && steps.shared-original-build.outcome == 'success' && steps.managed-linux-build.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          provider="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/runtime-build/build-receipt.json"
+          provider="$GITHUB_WORKSPACE/artifacts/resource-controls-original/runtime-build/build-receipt.json"
           provider_sha=$(sha256sum "$provider" | cut -d ' ' -f 1)
-          metadata="$GITHUB_WORKSPACE/artifacts/resource-controls504-original/dynamic520-original/completion.json"
+          metadata="$GITHUB_WORKSPACE/artifacts/resource-controls-original/dynamic520-original/completion.json"
           metadata_sha=$(sha256sum "$metadata" | cut -d ' ' -f 1)
           host="$GITHUB_WORKSPACE/tests/Erlang.Tests/bin/Release/net10.0/Erlang.Tests.dll"
           host_sha=$(sha256sum "$host" | cut -d ' ' -f 1)
           python3 -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-atomics588.py \
-            --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --source-plan-sha256 "$OWNED506_PLAN_SHA" \
-            --build-receipt "$provider" --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls504-otp-source" \
-            --admission-sha256 "$provider_sha" --output artifacts/resource-controls504-original/atomics592 \
+            --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" --source-plan-sha256 "$OWNED_GUEST_PLAN_SHA" \
+            --build-receipt "$provider" --otp-source "$GITHUB_WORKSPACE/artifacts/resource-controls-otp-source" \
+            --admission-sha256 "$provider_sha" --output artifacts/resource-controls-original/atomics592 \
             --managed-host "$host" --managed-host-sha256 "$host_sha" --metadata-completion "$metadata" \
             --metadata-completion-sha256 "$metadata_sha" --own-reference-protocol \
-            > artifacts/resource-controls504-original/atomics592.log 2>&1
-      - name: Require every owned506 original and final-control stage
+            > artifacts/resource-controls-original/atomics592.log 2>&1
+      - name: Require every owned guest original and final-control stage
         if: ${{ !cancelled() && steps.resource-scope.outputs.required == 'true' }}
         shell: bash
         env:
-          ADMISSION: ${{ steps.owned506-admit.outcome }}
-          ORIGINAL: ${{ steps.owned506-original.outcome }}
+          ADMISSION: ${{ steps.owned-guest-admit.outcome }}
+          ORIGINAL: ${{ steps.owned-guest-original.outcome }}
           BUILD: ${{ steps.managed-linux-build.outcome }}
-          CONTROLS: ${{ steps.owned506-controls.outcome }}
-          DYNAMIC_ORIGINAL: ${{ steps.dynamic520-original.outcome }}
-          DYNAMIC_CONTROLS: ${{ steps.dynamic520-controls.outcome }}
-          ATOMICS_CONTRACTS: ${{ steps.atomics592-contracts.outcome }}
+          CONTROLS: ${{ steps.owned-guest-controls.outcome }}
+          DYNAMIC_ORIGINAL: ${{ steps.dynamic-original.outcome }}
+          DYNAMIC_CONTROLS: ${{ steps.dynamic-controls.outcome }}
+          ATOMICS_CONTRACTS: ${{ steps.atomics-contracts.outcome }}
         run: |
           test "$ADMISSION" = success
           test "$ORIGINAL" = success
@@ -213,8 +213,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: original-resource-controls504
-          path: artifacts/resource-controls504-original/**
+          name: original-resource-controls
+          path: artifacts/resource-controls-original/**
   relocated-tooling:
     runs-on: ubuntu-latest
     steps:
@@ -243,8 +243,8 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Verify Resource529 source admission before any build
-        id: resource529-source-admission
+      - name: Verify NIF resource source admission before any build
+        id: resource-source-admission
         continue-on-error: true
         shell: pwsh
         run: |
@@ -395,7 +395,7 @@ jobs:
               root = args.repository.resolve()
               output = args.output.resolve() if args.output.is_absolute() else root / args.output
               require(output.resolve().is_relative_to(root / "artifacts") and not output.exists(), "Fresh artifact output required")
-              owned = module(root / OWNED / "collect.py", "preflight_owned506")
+              owned = module(root / OWNED / "collect.py", "preflight_owned_guest")
               workflow = (root / ".github/workflows/validate.yml").read_text(encoding="utf-8-sig")
               checks = [(name, lambda name=name: native(root, name, workflow)) for name in LEGACY]
               for relative in [OWNED, NATIVE + "Erlang.NifVariadic526Observations"]:
@@ -444,7 +444,7 @@ jobs:
         if: ${{ !cancelled() }}
         shell: pwsh
         env:
-          RESOURCE_SOURCE_OUTCOME: ${{ steps.resource529-source-admission.outcome }}
+          RESOURCE_SOURCE_OUTCOME: ${{ steps.resource-source-admission.outcome }}
           FOCUSED_SOURCE_OUTCOME: ${{ steps.focused-source-admission.outcome }}
           MFA_SOURCE_OUTCOME: ${{ steps.mfa-source-admission.outcome }}
         run: |
@@ -459,20 +459,20 @@ jobs:
           New-Item -ItemType Directory -Path $directory -Force | Out-Null
           @{ Passed = ($failed.Count -eq 0); Stages = $stages; BuildOrVmExecuted = $false } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$directory/independent-admissions.json" -Encoding utf8
           if ($failed.Count -ne 0) { throw ('Independent passive source admissions failed: ' + (($failed | ForEach-Object { $_.Name + '=' + $_.Outcome }) -join '; ')) }
-      - name: Admit reviewed committed owned506 plan at the exact source head
-        id: owned506-admit
+      - name: Admit reviewed committed owned guest plan at the exact source head
+        id: owned-guest-admit
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          New-Item -ItemType Directory -Path artifacts/owned506 -Force | Out-Null
+          New-Item -ItemType Directory -Path artifacts/owned-guest -Force | Out-Null
           $actualHead = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0 -or $actualHead -ne $env:EXPECTED_HEAD) { throw 'Exact source head differs' }
           $planSha = python -c "import hashlib,subprocess,sys; print(hashlib.sha256(subprocess.check_output(['git','show',sys.argv[1]+':tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json'])).hexdigest().upper())" $env:EXPECTED_HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Committed source plan could not be read' }
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $planSha --output artifacts/owned506/prepare *> artifacts/owned506/source-admission.log
-          if ($LASTEXITCODE -ne 0) { throw 'Owned506 sealed source admission failed' }
-          "OWNED506_PLAN_SHA=$planSha" | Add-Content $env:GITHUB_ENV
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $planSha --output artifacts/owned-guest/prepare *> artifacts/owned-guest/source-admission.log
+          if ($LASTEXITCODE -ne 0) { throw 'Owned guest sealed source admission failed' }
+          "OWNED_GUEST_PLAN_SHA=$planSha" | Add-Content $env:GITHUB_ENV
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
@@ -484,17 +484,17 @@ jobs:
           New-Item -ItemType Directory -Path artifacts -Force | Out-Null
           $runtimes | Set-Content artifacts/runtime-profile.log
           ./tools/prepare-regex-provider.ps1 -Repository $PWD.Path
-      - name: Reuse admitted Windows provider for all six owned506 jobs
-        id: owned506-original
-        if: ${{ (matrix.lane == 'owned') && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success') }}
+      - name: Reuse admitted Windows provider for all six owned guest jobs
+        id: owned-guest-original
+        if: ${{ (matrix.lane == 'owned') && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success') }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $admission = 'artifacts/library376-official-compiler/official-admission.json'
           $admissionSha = (Get-FileHash -LiteralPath $admission -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned506/capture --execute-original --check-paired-golden *> artifacts/owned506/capture.log
-          if ($LASTEXITCODE -ne 0) { throw 'Owned506 independent original jobs failed; all raw receipts retained' }
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/collect.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/capture --execute-original --check-paired-golden *> artifacts/owned-guest/capture.log
+          if ($LASTEXITCODE -ne 0) { throw 'Owned guest independent original jobs failed; all raw receipts retained' }
       - shell: pwsh
         if: ${{ startsWith(matrix.lane, 'runtime-') }}
         run: |
@@ -690,7 +690,7 @@ jobs:
             if ($comparison516.ManagedRuntimeProfileReceipts.('ordinary-runtime--' + $route516).OwnedTermsPilot506 -ne $false -or $comparison516.ManagedRuntimeProfileReceipts.('owned-runtime--' + $route516).OwnedTermsPilot506 -ne $true) { throw 'Actual native runtime-profile receipt missing or wrong' }
           }
       - name: Compare genuine variadic NIF calls with pinned Windows OTP
-        id: variadic526
+        id: variadic
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success')) }}
         shell: pwsh
         run: |
@@ -703,7 +703,7 @@ jobs:
           $result = Get-Content artifacts/nif-variadic526/ci/completion.json -Raw | ConvertFrom-Json
           if (!$result.Passed -or !$result.OriginalExecuted -or !$result.ManagedRequested -or $result.ExpectedManagedRoutes -ne 4 -or $result.MatchedManagedRoutes.Count -ne 4) { throw 'Variadic526 requires all four genuine original/managed comparisons and cleanup' }
       - name: Compare live NIF private data with pinned Windows OTP
-        id: private557
+        id: private-data
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success' && steps.shared-original-provider.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
@@ -729,8 +729,8 @@ jobs:
           }
           python -B tools/Native/Erlang.ProcessRetirement502OriginalObservations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 1C2642D260456B94B106ED638B52BE966AF1181F04AFF5D8AB182696A2DE927F --output artifacts/process-retirement502/ci --check-golden
           if ($LASTEXITCODE -ne 0) { throw 'Retirement502 controlled original protocol failed; inspect native markers and owned-process receipt' }
-      - name: Capture dynamic520 contracts with the shared Windows OTP
-        id: dynamic520-original
+      - name: Capture dynamic loading contracts with the shared Windows OTP
+        id: dynamic-original
         if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
@@ -742,9 +742,9 @@ jobs:
           $admissionSha = (Get-FileHash $admission -Algorithm SHA256).Hash
           python -B tools/Runtime/Erlang.DynamicApply520Observations/collect-original.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $planSha --official-admission $admission --admission-sha256 $admissionSha --output artifacts/dynamic520/original --execute-original *> artifacts/dynamic520/original.log
           if ($LASTEXITCODE -ne 0) { throw 'Dynamic520 original acquisition failed' }
-      - name: Compare both final-source dynamic520 profiles with Windows OTP
-        id: dynamic520-controls
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.dynamic520-original.outcome == 'success')) }}
+      - name: Compare both final-source dynamic loading profiles with Windows OTP
+        id: dynamic-controls
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -760,8 +760,8 @@ jobs:
           }
           if ($failures.Count -ne 0) { throw "Dynamic520 failed profiles: $failures" }
       - name: Compare genuine compiled map worker in both managed profiles
-        id: map519-compiled-worker
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        id: map-compiled-worker
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -773,21 +773,21 @@ jobs:
           $admissionSha = (Get-FileHash -LiteralPath $admission -Algorithm SHA256).Hash
           $tool = 'tools/Runtime/Erlang.OwnedGuest506Observations'
           $plan = "$tool/source-plan.json"
-          $out = 'artifacts/owned506/map519-compiled-worker'
-          python -B "$tool/collect.py" --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output $out --execute-original --compiled-worker --job map-routing517 *> artifacts/owned506/map519-compiled-worker-original.log
+          $out = 'artifacts/owned-guest/map519-compiled-worker'
+          python -B "$tool/collect.py" --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output $out --execute-original --compiled-worker --job map-routing517 *> artifacts/owned-guest/map519-compiled-worker-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Compiled map original failed; adoption/managed execution skipped' }
           $completion = "$out/completion.json"
           $completionSha = (Get-FileHash -LiteralPath $completion -Algorithm SHA256).Hash
-          $adopted = Join-Path $PWD 'artifacts/owned506/map519-admission.json'
-          python -B "$tool/adopt-original.py" --repository $PWD.Path --completion $completion --completion-sha256 $completionSha --source-plan $plan --source-plan-sha256 $env:OWNED506_PLAN_SHA --output $adopted *> artifacts/owned506/map519-adoption.log
+          $adopted = Join-Path $PWD 'artifacts/owned-guest/map519-admission.json'
+          python -B "$tool/adopt-original.py" --repository $PWD.Path --completion $completion --completion-sha256 $completionSha --source-plan $plan --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --output $adopted *> artifacts/owned-guest/map519-adoption.log
           if ($LASTEXITCODE -ne 0) { throw 'Compiled map adoption failed; managed execution skipped' }
           $adoptedSha = (Get-FileHash -LiteralPath $adopted -Algorithm SHA256).Hash
-          dotnet exec --fx-version 10.0.11 $testDll --original-map523-child $adopted $adoptedSha *> artifacts/owned506/map519-compiled-worker-managed.log
+          dotnet exec --fx-version 10.0.11 $testDll --original-map523-child $adopted $adoptedSha *> artifacts/owned-guest/map519-compiled-worker-managed.log
           if ($LASTEXITCODE -ne 0) { throw 'Whole compiled map comparison failed' }
 
       - name: Acquire complete spawn option references and compare malformed contracts
-        id: spawn541-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: spawn-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -796,12 +796,12 @@ jobs:
           $admissionSha = (Get-FileHash -LiteralPath $admission -Algorithm SHA256).Hash
           $metadata = Join-Path $PWD.Path 'artifacts/dynamic520/original/completion.json'
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-spawn541.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned506/spawn541 --proc-lib-backend542 original-proc-lib --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-spawn541.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/spawn541 --proc-lib-backend542 original-proc-lib --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
           if ($LASTEXITCODE -ne 0) { throw 'Spawn original/whole managed contract failed; raw failures retained' }
 
       - name: Compare original boxed-float worker in both runtime profiles
-        id: float556-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: float-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -810,12 +810,12 @@ jobs:
           $admissionSha = (Get-FileHash -LiteralPath $admission -Algorithm SHA256).Hash
           $metadata = Join-Path $PWD.Path 'artifacts/dynamic520/original/completion.json'
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-float556.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned506/float556 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-float556.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/float556 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
           if ($LASTEXITCODE -ne 0) { throw 'Float556 whole default/deterministic contracts failed; raw failures retained' }
 
       - name: Compare original boxed-integer worker in both runtime profiles
-        id: integer559-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: integer-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -824,12 +824,12 @@ jobs:
           $admissionSha = (Get-FileHash -LiteralPath $admission -Algorithm SHA256).Hash
           $metadata = Join-Path $PWD.Path 'artifacts/dynamic520/original/completion.json'
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-integer559.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned506/integer559 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-integer559.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --output artifacts/owned-guest/integer559 --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
           if ($LASTEXITCODE -ne 0) { throw 'Integer559 whole default/deterministic contracts failed; raw failures retained' }
 
       - name: Compare ordinary references and loader-owned map keys with pinned OTP
-        id: reference528-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: reference-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -840,15 +840,15 @@ jobs:
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
           $failures = @()
           foreach ($job in @('ordinary-reference563', 'loader-map-keys565')) {
-            python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-reference563.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --job $job --output "artifacts/owned506/reference528-$job" --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
+            python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-reference563.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $admission --admission-sha256 $admissionSha --job $job --output "artifacts/owned-guest/reference528-$job" --managed-host tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll --metadata-completion $metadata --metadata-completion-sha256 $metadataSha
             if ($LASTEXITCODE -ne 0) { $failures += $job }
           }
           if ($failures.Count -ne 0) { throw "Required reference/map whole comparisons failed: $($failures -join ', ')" }
 
       # Integrate into the existing Windows local-regressions job. Reuse its
       # admitted provider and final native backend; no extra OTP install/job.
-      - name: Acquire selected original resource family527
-        id: resource529-original
+      - name: Acquire selected original resource family
+        id: resource-original
         if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.native-host-ready.outcome == 'success' && steps.shared-original-provider.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
@@ -866,9 +866,9 @@ jobs:
           $original529 = Get-Content artifacts/nif-resource529/ci/completion.json -Raw | ConvertFrom-Json
           if (!$original529.AllSelectedPassed -or !$original529.OriginalExecuted -or $original529.SelectedOriginalCount -ne 1 -or $original529.SelectedManagedCount -ne 0 -or @($original529.SelectedProtocols).Count -ne 1 -or $original529.SelectedProtocols[0] -ne 'family527' -or !$original529.Originals.family527.Succeeded -or $original529.NormalizationPerformed -or $original529.WholeContractsClosed -ne 0) { throw 'Resource529 selected original receipt rejected' }
 
-      - name: Compare resource family527 through both private-owned loaders
-        id: resource529-managed
-        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.resource529-original.outcome == 'success' && steps.native-host-ready.outcome == 'success')) }}
+      - name: Compare resource family through both private-owned loaders
+        id: resource-managed
+        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.resource-original.outcome == 'success' && steps.native-host-ready.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -892,9 +892,9 @@ jobs:
           if ($errors529.Count -ne 0) { throw ($errors529 -join "`n") }
 
 
-      - name: Capture original native queue593 with the existing native fixture
-        id: queue593-original
-        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.resource529-original.outcome == 'success')) }}
+      - name: Capture original native queue with the existing native fixture
+        id: queue-original
+        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.resource-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -906,9 +906,9 @@ jobs:
           $planSha = (Get-FileHash -LiteralPath 'tools/Native/Erlang.NifResource529Observations/source-plan.json' -Algorithm SHA256).Hash
           python -B tools/Native/Erlang.NifResource529Observations/capture-queue593.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $planSha --provider-admission $provider --provider-sha256 $providerSha --retained-original $retained --retained-completion-sha256 $retainedSha --output artifacts/nif-resource529/queue593-ci --execute-queue593
           if ($LASTEXITCODE -ne 0) { throw 'Original native queue593 observation or physical cleanup failed' }
-      - name: Compare both native queue593 loader routes
-        id: queue593-managed
-        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.queue593-original.outcome == 'success' && steps.native-host-ready.outcome == 'success')) }}
+      - name: Compare both native queue loader routes
+        id: queue-managed
+        if: ${{ (matrix.lane == 'native') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.queue-original.outcome == 'success' && steps.native-host-ready.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -924,8 +924,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'At least one independently collected native queue593 loader route failed' }
 
       - name: Compare atomics and original counters with the admitted Windows provider
-        id: atomics592-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: atomics-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -936,22 +936,22 @@ jobs:
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
           $hostPath = Join-Path $PWD.Path 'tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll'
           $hostSha = (Get-FileHash -LiteralPath $hostPath -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-atomics588.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/atomics592 --managed-host $hostPath --managed-host-sha256 $hostSha --metadata-completion $metadata --metadata-completion-sha256 $metadataSha --own-reference-protocol *> artifacts/owned506/atomics592.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-atomics588.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/atomics592 --managed-host $hostPath --managed-host-sha256 $hostSha --metadata-completion $metadata --metadata-completion-sha256 $metadataSha --own-reference-protocol *> artifacts/owned-guest/atomics592.log
           if ($LASTEXITCODE -ne 0) { throw 'Atomics original and two independently collected final-source profiles did not pass' }
       - name: Build matching OPT runtime for original counters native-family comparison
-        id: counters610-release
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success' && steps.dynamic520-original.outcome == 'success')) }}
+        id: counters-release
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success' && steps.dynamic-original.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $env:DOTNET_PROCESSOR_COUNT = '1'
           $env:DOTNET_GCConserveMemory = '9'
-          dotnet build tests/Erlang.Tests/Erlang.Tests.csproj -c Release -m:1 --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false --verbosity quiet *> artifacts/owned506/counters610-release-build.log
+          dotnet build tests/Erlang.Tests/Erlang.Tests.csproj -c Release -m:1 --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false --verbosity quiet *> artifacts/owned-guest/counters610-release-build.log
           if ($LASTEXITCODE -ne 0) { throw 'Matching OPT managed runtime preparation failed; counters replay must not run' }
       - name: Compare complete counters native family and physical cleanup in both profiles
-        id: counters610-contracts
-        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.counters610-release.outcome == 'success')) }}
+        id: counters-contracts
+        if: ${{ (matrix.lane == 'owned') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.counters-release.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -963,11 +963,11 @@ jobs:
           $metadataSha = (Get-FileHash -LiteralPath $metadata -Algorithm SHA256).Hash
           $hostPath = Join-Path $PWD.Path 'tests/Erlang.Tests/bin/Release/net10.0/Erlang.Tests.dll'
           $hostSha = (Get-FileHash -LiteralPath $hostPath -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-counters610.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED506_PLAN_SHA --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/counters610 --managed-host $hostPath --managed-host-sha256 $hostSha --metadata-completion $metadata --metadata-completion-sha256 $metadataSha *> artifacts/owned506/counters610.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-counters610.py --repository $PWD.Path --expected-head $env:EXPECTED_HEAD --source-plan-sha256 $env:OWNED_GUEST_PLAN_SHA --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/counters610 --managed-host $hostPath --managed-host-sha256 $hostSha --metadata-completion $metadata --metadata-completion-sha256 $metadataSha *> artifacts/owned-guest/counters610.log
           if ($LASTEXITCODE -ne 0) { throw 'Counters native-family original and independent ordinary/private comparisons or cleanup failed' }
       - name: Capture five unchanged regex observer modes with the admitted Windows OTP
-        id: regex613-original
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        id: regex-original
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -975,31 +975,31 @@ jobs:
           $env:DOTNET_PROCESSOR_COUNT = '2'
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 636EE9A724D808EAB4CF2E6918705591D83631F2D73E9055FE83EDD18014BBB4 --output artifacts/owned506/regex613-original *> artifacts/owned506/regex613-original.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-regex613-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/regex613-reuse-plan.json --plan-sha256 636EE9A724D808EAB4CF2E6918705591D83631F2D73E9055FE83EDD18014BBB4 --output artifacts/owned-guest/regex613-original *> artifacts/owned-guest/regex613-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh regex original modes failed; all independent receipts are retained' }
       - name: Capture the three existing managed regex groups in one owned source window
-        id: regex613-managed
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.owned506-admit.outcome == 'success')) }}
+        id: regex-managed
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/run-regex613-managed-ci.py --repository $PWD.Path --output artifacts/owned506/regex613-managed *> artifacts/owned506/regex613-managed.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/run-regex613-managed-ci.py --repository $PWD.Path --output artifacts/owned-guest/regex613-managed *> artifacts/owned-guest/regex613-managed.log
           if ($LASTEXITCODE -ne 0) { throw 'Existing regex groups or their owned current-source window did not pass' }
       - name: Require all 524 fresh whole regex contracts and physical cleanup
-        id: regex613-compare
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.regex613-original.outcome == 'success' && steps.regex613-managed.outcome == 'success')) }}
+        id: regex-compare
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.regex-original.outcome == 'success' && steps.regex-managed.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $runtime = Join-Path $PWD.Path 'tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Runtime.dll'
           $runtimeSha = (Get-FileHash -LiteralPath $runtime -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/compare-regex613-existing.py --repository $PWD.Path --original artifacts/owned506/regex613-original --managed-frame artifacts/owned506/regex613-managed/frame.json --runtime-sha256 $runtimeSha --output artifacts/owned506/regex613-comparison
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/compare-regex613-existing.py --repository $PWD.Path --original artifacts/owned-guest/regex613-original --managed-frame artifacts/owned-guest/regex613-managed/frame.json --runtime-sha256 $runtimeSha --output artifacts/owned-guest/regex613-comparison
           if ($LASTEXITCODE -ne 0) { throw 'Fresh whole regex values/stacks, source-window or actual cleanup comparison failed' }
-      - name: Capture both unchanged binary390 observer modes with admitted Windows OTP
-        id: binary619-original
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+      - name: Capture both unchanged binary observer modes with admitted Windows OTP
+        id: binary-original
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -1007,61 +1007,61 @@ jobs:
           $env:DOTNET_PROCESSOR_COUNT = '2'
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-binary619-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/binary619-reuse-plan.json --plan-sha256 BECF45636FED9BD4BB510FC1269849896545DC198B7D75D3E60A966C1CC9DC2B --output artifacts/owned506/binary619-original *> artifacts/owned506/binary619-original.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/capture-binary619-original.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --plan tools/Runtime/Erlang.OwnedGuest506Observations/binary619-reuse-plan.json --plan-sha256 BECF45636FED9BD4BB510FC1269849896545DC198B7D75D3E60A966C1CC9DC2B --output artifacts/owned-guest/binary619-original *> artifacts/owned-guest/binary619-original.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh binary original modes failed; independent receipts are retained' }
-      - name: Capture existing managed binary390 in one owned current-source window
-        id: binary619-managed
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.owned506-admit.outcome == 'success')) }}
+      - name: Capture existing managed binary in one owned current-source window
+        id: binary-managed
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/run-binary619-managed-ci.py --repository $PWD.Path --output artifacts/owned506/binary619-managed *> artifacts/owned506/binary619-managed.log
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/run-binary619-managed-ci.py --repository $PWD.Path --output artifacts/owned-guest/binary619-managed *> artifacts/owned-guest/binary619-managed.log
           if ($LASTEXITCODE -ne 0) { throw 'Existing binary390 or its owned source window did not pass' }
       - name: Require all 564 fresh whole binary contracts and actual cleanup
-        id: binary619-compare
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.binary619-original.outcome == 'success' && steps.binary619-managed.outcome == 'success')) }}
+        id: binary-compare
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.binary-original.outcome == 'success' && steps.binary-managed.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $runtime = Join-Path $PWD.Path 'tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Runtime.dll'
           $runtimeSha = (Get-FileHash -LiteralPath $runtime -Algorithm SHA256).Hash
-          python -B tools/Runtime/Erlang.OwnedGuest506Observations/compare-binary619-existing.py --repository $PWD.Path --original artifacts/owned506/binary619-original --managed-frame artifacts/owned506/binary619-managed/frame.json --runtime-sha256 $runtimeSha --output artifacts/owned506/binary619-comparison
+          python -B tools/Runtime/Erlang.OwnedGuest506Observations/compare-binary619-existing.py --repository $PWD.Path --original artifacts/owned-guest/binary619-original --managed-frame artifacts/owned-guest/binary619-managed/frame.json --runtime-sha256 $runtimeSha --output artifacts/owned-guest/binary619-comparison
           if ($LASTEXITCODE -ne 0) { throw 'Whole binary values/stacks, source-window or actual cleanup comparison failed' }
-      - name: Compare fresh compiled original dictionary605 with exact managed observer
-        id: dictionary537-contracts
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+      - name: Compare fresh compiled original dictionary with exact managed observer
+        id: dictionary-contracts
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $provider).Hash
-          python -B tools/Runtime/Erlang.Dictionary537Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/dictionary537 *> artifacts/owned506/dictionary537.log
+          python -B tools/Runtime/Erlang.Dictionary537Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/dictionary537 *> artifacts/owned-guest/dictionary537.log
           if ($LASTEXITCODE -ne 0) { throw 'Dictionary original compile/replay/whole Outcome comparison failed; all route receipts retained' }
       - name: Compare fresh original saved match constants with internal native component
-        id: match634-contracts
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        id: match-contracts
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $provider).Hash
-          python -B tools/Runtime/Erlang.MatchSaved634Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/match634 *> artifacts/owned506/match634.log
+          python -B tools/Runtime/Erlang.MatchSaved634Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/match634 *> artifacts/owned-guest/match634.log
           if ($LASTEXITCODE -ne 0) { throw 'Saved match constant original/internal comparison failed; independent route receipts retained' }
       - name: Compare fresh original compiled ETS Run and cursor streams
-        id: ets540-contracts
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        id: ets-contracts
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $provider).Hash
-          python -B tools/Runtime/Erlang.EtsDispatch540Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/ets540 *> artifacts/owned506/ets540.log
+          python -B tools/Runtime/Erlang.EtsDispatch540Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/ets540 *> artifacts/owned-guest/ets540.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh ETS Run/cursor whole value/stack comparison failed; independent receipts retained' }
       - name: Compare fresh original public monitor roles and current managed whole outcomes
         id: monitor-roles-contracts
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
@@ -1071,52 +1071,52 @@ jobs:
           $freeze = Join-Path $PWD.Path ([string]$monitorInputs.SourceFreezePath)
           $freezeSha = [string]$monitorInputs.SourceFreezeSha256
           if ($freezeSha -notmatch '^[0-9A-Fa-f]{64}$' -or (Get-FileHash -Algorithm SHA256 -LiteralPath $freeze).Hash -ne $freezeSha) { throw 'Sealed monitor source freeze differs; no comparison executed' }
-          python -B tools/Runtime/Erlang.MonitorOriginalObservations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --source-freeze $freeze --source-freeze-sha256 $freezeSha --output artifacts/owned506/monitor-roles *> artifacts/owned506/monitor-roles.log
+          python -B tools/Runtime/Erlang.MonitorOriginalObservations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --source-freeze $freeze --source-freeze-sha256 $freezeSha --output artifacts/owned-guest/monitor-roles *> artifacts/owned-guest/monitor-roles.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh monitor original/managed whole-outcome comparison failed; independent receipts retained' }
       - name: Compare fresh original BEAM function admission and complete stacks
-        id: beam542-contracts
-        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned506-admit.outcome == 'success')) }}
+        id: beam-contracts
+        if: ${{ (matrix.lane == 'observers') && (steps.ci-reuse.outputs.reuse != 'true' && (!cancelled() && steps.shared-original-provider.outcome == 'success' && steps.owned-guest-admit.outcome == 'success')) }}
         continue-on-error: true
         shell: pwsh
         run: |
           $provider = Join-Path $PWD.Path 'artifacts/library376-official-compiler/official-admission.json'
           $providerSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $provider).Hash
-          python -B tools/Runtime/Erlang.BeamFunction542Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned506/beam542 *> artifacts/owned506/beam542.log
+          python -B tools/Runtime/Erlang.BeamFunction542Observations/run.py --repository $PWD.Path --official-admission $provider --admission-sha256 $providerSha --output artifacts/owned-guest/beam542 *> artifacts/owned-guest/beam542.log
           if ($LASTEXITCODE -ne 0) { throw 'Fresh BEAM function whole outcome/stack comparison failed; independent receipts retained' }
       - name: Require every assigned source and comparison stage
         if: ${{ steps.ci-reuse.outputs.reuse != 'true' && (!cancelled()) }}
         shell: pwsh
         env:
           VALIDATION_LANE: ${{ matrix.lane }}
-          ADMISSION: ${{ steps.owned506-admit.outcome }}
-          MAP_COMPILED: ${{ steps.map519-compiled-worker.outcome }}
-          ORIGINAL: ${{ steps.owned506-original.outcome }}
-          SPAWN_CONTRACTS: ${{ steps.spawn541-contracts.outcome }}
+          ADMISSION: ${{ steps.owned-guest-admit.outcome }}
+          MAP_COMPILED: ${{ steps.map-compiled-worker.outcome }}
+          ORIGINAL: ${{ steps.owned-guest-original.outcome }}
+          SPAWN_CONTRACTS: ${{ steps.spawn-contracts.outcome }}
         run: |
-          if ($env:ADMISSION -ne 'success') { throw 'Owned506 source admission failed' }
+          if ($env:ADMISSION -ne 'success') { throw 'Owned guest source admission failed' }
           if ($env:VALIDATION_LANE -eq 'native') {
-            if ('${{ steps.resource529-original.outcome }}' -ne 'success' -or '${{ steps.resource529-managed.outcome }}' -ne 'success') { throw 'Both selected resource529 original and managed routes must pass' }
-            if ('${{ steps.queue593-original.outcome }}' -ne 'success' -or '${{ steps.queue593-managed.outcome }}' -ne 'success') { throw 'Native queue593 original and both final loader comparisons must pass' }
-            if ('${{ steps.private557.outcome }}' -ne 'success') { throw 'Private557 required original acquisition and four independent managed routes did not pass' }
+            if ('${{ steps.resource-original.outcome }}' -ne 'success' -or '${{ steps.resource-managed.outcome }}' -ne 'success') { throw 'Both selected resource529 original and managed routes must pass' }
+            if ('${{ steps.queue-original.outcome }}' -ne 'success' -or '${{ steps.queue-managed.outcome }}' -ne 'success') { throw 'Native queue593 original and both final loader comparisons must pass' }
+            if ('${{ steps.private-data.outcome }}' -ne 'success') { throw 'Private557 required original acquisition and four independent managed routes did not pass' }
           }
           if ($env:VALIDATION_LANE -eq 'owned') {
             if ($env:SPAWN_CONTRACTS -ne 'success') { throw 'Required spawn contract stage failed' }
-            if ('${{ steps.atomics592-contracts.outcome }}' -ne 'success') { throw 'Required atomics original/protocol/closure stages did not pass' }
-            if ('${{ steps.counters610-release.outcome }}' -ne 'success' -or '${{ steps.counters610-contracts.outcome }}' -ne 'success') { throw 'Required matching OPT counters preparation and both complete original-backed profiles did not pass' }
-            if ('${{ steps.reference528-contracts.outcome }}' -ne 'success') { throw 'Required ordinary-reference/loader-map original and both profiles did not pass' }
-            if ('${{ steps.float556-contracts.outcome }}' -ne 'success') { throw 'Required boxed-float original and both managed profiles did not pass' }
-            if ('${{ steps.integer559-contracts.outcome }}' -ne 'success') { throw 'Required boxed-integer original and both managed profiles did not pass' }
-            if ($env:ADMISSION -ne 'success' -or $env:ORIGINAL -ne 'success' -or $env:MAP_COMPILED -ne 'success') { throw 'Owned506 required acquisition/compiled-map stages did not pass' }
-            if ('${{ steps.dynamic520-original.outcome }}' -ne 'success' -or '${{ steps.dynamic520-controls.outcome }}' -ne 'success') { throw 'Dynamic520 required original and managed stages did not pass' }
+            if ('${{ steps.atomics-contracts.outcome }}' -ne 'success') { throw 'Required atomics original/protocol/closure stages did not pass' }
+            if ('${{ steps.counters-release.outcome }}' -ne 'success' -or '${{ steps.counters-contracts.outcome }}' -ne 'success') { throw 'Required matching OPT counters preparation and both complete original-backed profiles did not pass' }
+            if ('${{ steps.reference-contracts.outcome }}' -ne 'success') { throw 'Required ordinary-reference/loader-map original and both profiles did not pass' }
+            if ('${{ steps.float-contracts.outcome }}' -ne 'success') { throw 'Required boxed-float original and both managed profiles did not pass' }
+            if ('${{ steps.integer-contracts.outcome }}' -ne 'success') { throw 'Required boxed-integer original and both managed profiles did not pass' }
+            if ($env:ADMISSION -ne 'success' -or $env:ORIGINAL -ne 'success' -or $env:MAP_COMPILED -ne 'success') { throw 'Owned guest required acquisition/compiled-map stages did not pass' }
+            if ('${{ steps.dynamic-original.outcome }}' -ne 'success' -or '${{ steps.dynamic-controls.outcome }}' -ne 'success') { throw 'Dynamic520 required original and managed stages did not pass' }
           }
           if ($env:VALIDATION_LANE -eq 'observers') {
-            if ('${{ steps.regex613-original.outcome }}' -ne 'success' -or '${{ steps.regex613-managed.outcome }}' -ne 'success' -or '${{ steps.regex613-compare.outcome }}' -ne 'success') { throw 'Required regex original modes, current managed source window and all whole contracts did not pass' }
-            if ('${{ steps.binary619-original.outcome }}' -ne 'success' -or '${{ steps.binary619-managed.outcome }}' -ne 'success' -or '${{ steps.binary619-compare.outcome }}' -ne 'success') { throw 'Required binary original modes, current managed source window and all whole contracts did not pass' }
-            if ('${{ steps.dictionary537-contracts.outcome }}' -ne 'success') { throw 'Required fresh dictionary comparison did not pass' }
-            if ('${{ steps.match634-contracts.outcome }}' -ne 'success') { throw 'Required internal native saved-match constant comparison did not pass' }
-            if ('${{ steps.ets540-contracts.outcome }}' -ne 'success') { throw 'Required fresh ETS Run/cursor comparisons did not pass' }
+            if ('${{ steps.regex-original.outcome }}' -ne 'success' -or '${{ steps.regex-managed.outcome }}' -ne 'success' -or '${{ steps.regex-compare.outcome }}' -ne 'success') { throw 'Required regex original modes, current managed source window and all whole contracts did not pass' }
+            if ('${{ steps.binary-original.outcome }}' -ne 'success' -or '${{ steps.binary-managed.outcome }}' -ne 'success' -or '${{ steps.binary-compare.outcome }}' -ne 'success') { throw 'Required binary original modes, current managed source window and all whole contracts did not pass' }
+            if ('${{ steps.dictionary-contracts.outcome }}' -ne 'success') { throw 'Required fresh dictionary comparison did not pass' }
+            if ('${{ steps.match-contracts.outcome }}' -ne 'success') { throw 'Required internal native saved-match constant comparison did not pass' }
+            if ('${{ steps.ets-contracts.outcome }}' -ne 'success') { throw 'Required fresh ETS Run/cursor comparisons did not pass' }
             if ('${{ steps.monitor-roles-contracts.outcome }}' -ne 'success') { throw 'Required fresh monitor original and current managed comparisons did not pass' }
-            if ('${{ steps.beam542-contracts.outcome }}' -ne 'success') { throw 'Required fresh BEAM function original/managed outcome and stack comparisons did not pass' }
+            if ('${{ steps.beam-contracts.outcome }}' -ne 'success') { throw 'Required fresh BEAM function original/managed outcome and stack comparisons did not pass' }
           }
       - name: Record reused exact-input success without creating review approval
         if: steps.ci-reuse.outputs.reuse == 'true'
@@ -1142,7 +1142,7 @@ jobs:
             artifacts/nif-resource529/ci/
             artifacts/nif-resource529/queue593-ci/
             artifacts/resource529/
-            artifacts/owned506/**
+            artifacts/owned-guest/**
             artifacts/dynamic520/**
             artifacts/map-routing517/**
             artifacts/nif-variadic526/**

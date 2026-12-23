@@ -1,9 +1,9 @@
-name: Focused Linux NIF version651 contracts
+name: Focused Linux NIF version contracts
 on:
   pull_request:
     paths:
       - '.gitattributes'
-      - '.github/workflows/nif-version651-linux.yml'
+      - '.github/workflows/nif-version-linux.yml'
       - 'tools/Native/Erlang.NifVersion651Observations/**'
       - 'tools/Native/Erlang.NifLinuxMutex795Observations/**'
       - 'tools/Native/Erlang.NifNativeBackend/NifLinuxMutex795*.cs'
@@ -38,7 +38,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nif-version651-${{ github.event.pull_request.number || github.ref }}
+  group: nif-version-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   n1-linux:
@@ -48,9 +48,9 @@ jobs:
       EXPECTED_HEAD: ${{ inputs.expected_head || github.event.pull_request.head.sha || github.sha }}
       OTP_PIN: 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       ORIGINAL_PLAN: A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646
-      NATIVE_PLAN: 9A82ADBE5D2EAC9881A3C2205C924596C8ABD4B88410A4311707A775434A5B12
-      CAPTURE_PLAN: 3B5C4CD22325200307EBE99F22965E6ADDC3D40E058528C2AFD8672C75E999CB
-      ACCEPTANCE_PLAN: 0C228827CA1886095924871903D903234F25AFD3964BF162D688FF5093FBF62C
+      NATIVE_PLAN: 3B701787CDB11C74A449B2B1A9EF3EA23B7D61CDCAB8A2C5BE4727CFDACDDF7C
+      CAPTURE_PLAN: 61CD11F443BC789DB92F0936C4BB92F74AAE03C1DA59E091B46178FDF7E9EBEF
+      ACCEPTANCE_PLAN: 67A323E4AD059C0B2EF2F931C8271461BF3EAE080DD683AC7121F0C17D19BD8D
       ERLC_USE_SERVER: 'false'
       PYTHONDONTWRITEBYTECODE: '1'
       DOTNET_PROCESSOR_COUNT: '2'
@@ -186,7 +186,7 @@ jobs:
           PY
           dotnet build tools/Native/Erlang.NifNativeBackend/Erlang.NifNativeBackend.csproj -c Release --no-incremental -m:1 > artifacts/nif-version651/ci/managed-build.log 2>&1
       - name: Compare compiled gc_bif2 binary_part full contracts with pinned original
-        id: gc818
+        id: gc-binary
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -233,7 +233,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready='+str(ready).lower()+'\n')
           if not ready:raise SystemExit(1)
           PY
-      - name: Compare original42 plus Module690 four cases through both full-outcome routes
+      - name: Compare 42 reference cases and four module text cases through both full-outcome routes
         id: capture
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.native-ready.outputs.ready == 'true' }}
         continue-on-error: true
@@ -253,8 +253,8 @@ jobs:
             --plan-sha256 "$CAPTURE_PLAN" --framework-version "${N1_FRAMEWORK_VERSION:-10.0.11}" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-version651/capture-linux" \
             > artifacts/nif-version651/ci/capture.log 2>&1
-      - name: Compare Linux mutex795 namespaces and native worker cleanup on the current bridge
-        id: mutex795
+      - name: Compare Linux mutex namespaces and native worker cleanup on the current bridge
+        id: mutex
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.native-ready.outputs.ready == 'true' }}
         continue-on-error: true
         shell: bash
@@ -275,7 +275,7 @@ jobs:
             --runtime-version "$N1_FRAMEWORK_VERSION" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-version651/mutex795-linux" --execute \
             > artifacts/nif-version651/ci/mutex795.log 2>&1
-      - name: Reuse current bridge for legacy68 pthread and ordinary3 acceptance
+      - name: Reuse current bridge for 68 legacy pthread and three ordinary acceptance
         id: acceptance
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
         continue-on-error: true
@@ -304,8 +304,8 @@ jobs:
           READY_OUTCOME: ${{ steps.native-ready.outcome }}
           CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
           ACCEPTANCE_OUTCOME: ${{ steps.acceptance.outcome }}
-          GC818_OUTCOME: ${{ steps.gc818.outcome }}
-          MUTEX795_OUTCOME: ${{ steps.mutex795.outcome }}
+          GC818_OUTCOME: ${{ steps.gc-binary.outcome }}
+          MUTEX795_OUTCOME: ${{ steps.mutex.outcome }}
         run: |
           python3 -B - <<'PY'
           import hashlib,json,os,subprocess
@@ -399,7 +399,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: nif-version651-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          name: nif-version-linux-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             artifacts/nif-version651/ci/**
             artifacts/nif-version651/original-build/**
