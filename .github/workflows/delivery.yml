@@ -95,7 +95,7 @@ jobs:
         include:
           - { rid: win-x64, runner: windows-2025 }
           - { rid: linux-x64, runner: ubuntu-24.04 }
-          - { rid: osx-arm64, runner: macos-15 }
+          - { rid: osx-arm64, runner: macos-latest }
           - { rid: osx-x64, runner: macos-15-intel }
     env:
       DOTNET_PROCESSOR_COUNT: '4'
