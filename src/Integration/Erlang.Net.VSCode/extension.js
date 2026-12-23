@@ -59,7 +59,7 @@ function activate(context) {
             return vscode.debug.startDebugging(folder, { name: 'Erlang ' + backend, type, request: 'launch', backend });
         }));
     }
-    const selector = { scheme: 'file', pattern: '**/*.erl' };
+    const selector = { scheme: 'file', pattern: '**/*.{erl,hrl}' };
     const navigation = require('./navigation');
     add(vscode.languages.registerDocumentSymbolProvider(selector, navigation),
         vscode.languages.registerDefinitionProvider(selector, navigation),

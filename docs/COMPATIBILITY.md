@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Windows x64 testing covers Visual Studio Community 18.11 and VS Code, both engines, a local library and an included function. Direct DAP checks cover conditional breakpoints, closure bindings, caught try handlers and unhandled entry errors. Runtime exports are unchanged. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
 ## Part 2661 - Erlang source debugging in VS Code
 
 Windows x64 and VS Code 1.133.0 exercised both local .NET engines. This covers an opt-in application profile and static navigation, with no change to registered OTP APIs. No original ERTS debugging or attach support. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)

@@ -25,6 +25,32 @@ dotnet run --project Demo/Demo.erlproj
 dotnet pack Maths/Maths.erlproj -c Release -o packages
 ```
 
+## Visual Studio 2026
+
+Build the Windows x64 VSIX using the installed Visual Studio 2026 editor assemblies and .NET Framework 4.8 targeting pack. The default installation path is Community. For another installation pass `-p:VsRoot="C:\path\to\Visual Studio\18\Professional"`.
+
+```powershell
+dotnet msbuild src/Integration/Erlang.Net.VisualStudio/Pack.proj
+```
+
+Install artifacts/vs2026/Erlang.Net.VS2026.vsix, restart the IDE and check that **Erlang.Net for Visual Studio 2026** is enabled. The extension and the VS Code VSIX are separate packages. Both require the updated SDK on the configured NuGet feed. Use a fresh package cache when reusing a local version.
+
+Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/demo.erl) in the text editor. The top margin provides a function list, **Project…**, **Debug CLR** and **Debug BEAM**. If a folder has a single .erlproj the extension finds it by walking up from the source file. Select the executable project explicitly when starting from a library. Save other files before launching. The extension saves the active file and invokes dotnet build on the chosen project. Only launch projects you trust.
+
+Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000. The editor integration works with files and folders. This VSIX does not register a Solution Explorer project system or provide a full Erlang language service.
+
+## Compiler debug maps and conditions
+
+Debug compilation now instruments Erlang forms after EPP, before backend lowering. There are no rewritten source copies. The file annotations and include resolver map function locations back to source paths, lines and columns. The generated DebugMap associates probe IDs with visible variable names. The two backends supply live values. Inactive forms are absent. Macros use the effective form location and have no separate expansion stack.
+
+The [compiler debugger sample](../examples/SdkCompilerDebug) exercises the same workflow in VS Code and Visual Studio. Set a conditional breakpoint on line 10 of steps.hrl with `Next =:= 1 andalso Acc > 100`. It fires after 19,998 recursive calls. Only the current loop and main remain in the displayed stack. On line 9 of demo.erl, `Sum == 20001` selects the closure containing Inc and the captured Total.
+
+Conditions accept bound variable names, signed integer literals and simple atoms. Operators are `=:=`, `=/=`, `==`, `/=`, `<`, `=<`, `>` and `>=`. Combine comparisons with whitespace-separated andalso and orelse. Invalid expressions or names unavailable at every location on that line produce an unverified breakpoint. No function calls, arithmetic, side effects or arbitrary evaluation are allowed. Regular breakpoint matching works without conditions.
+
+Clients supporting DAP exception filters can select **caught** to stop on entry into a matching try/catch handler and **uncaught** to stop when an Erlang exception leaves the entry call. Inspect handler bindings or request exceptionInfo. The sample catches error:trapped and finishes with 20001 without arguments. Pass one argument to produce error:unhandled and a failure exit code. These stops do not intercept every first-chance throw, old-style catch expression, exit signal or failure in an independent spawned process. The native Visual Studio UI checks cover ordinary breakpoints and stepping. Filters and comparison conditions are exercised directly over DAP.
+
+The compiler keeps direct tail calls in final position and replaces the corresponding debugger frame. The sample's BEAM loop uses call_last. Stepping follows executable body expressions in function clauses, branches, ordinary anonymous functions, try handlers and included functions. Guards, comprehensions, named fun recursion, variables introduced inside arbitrary nested expressions and generated parse-transform code can have incomplete scope or location information. Debugging retains additional values and can change scheduling. See [compiler and editor validation](validation/part-2662/README.md).
+
 ## Debug Erlang applications in VS Code
 
 Use a trusted workspace, .NET 10 on PATH and the local SDK feed described above. Use a fresh NUGET_PACKAGES directory when reusing version 0.1.0. Build and install the extension from the repository root.
@@ -69,11 +95,11 @@ Copy [SdkDebug](../examples/SdkDebug) into the workspace and open the copied pro
 
 A debug adapter client can build with `dotnet build DebugDemo.erlproj -c Debug -p:ErlangDebug=true` and launch `dotnet bin/erlang-debug/Debug/net10.0/DebugDemo.dll` with the project directory as its working directory. The application speaks DAP over standard streams and waits for initialize, launch and configurationDone. Use 1-based line and column numbers and absolute local paths. No listening port or debugger service is needed. The adapter supports source breakpoints, breakpointLocations, loadedSources, threads, stackTrace, scopes, variables, variable-name evaluate, pause, continue, next, stepIn, stepOut, terminate and disconnect.
 
-The opt-in profile rewrites temporary copies with a source map and probes. Both .NET engines execute the probes through the same host module. ProjectReference projects also receive the build flag. A normal precompiled package has no probes. The default debug paths are bin/erlang-debug and obj/erlang-debug. Pack and publish reject the debug profile. Omit ErlangDebug to rebuild for delivery. Keep the reserved erl_net_debug module name free.
+The opt-in profile consumes expanded compiler forms with a source map and probes. Both .NET engines execute the probes through the same host module. ProjectReference projects also receive the build flag. A normal precompiled package has no probes. The default debug paths are bin/erlang-debug and obj/erlang-debug. Pack and publish reject the debug profile. Omit ErlangDebug to rebuild for delivery. Keep the reserved erl_net_debug module name free.
 
-**Boundaries.** Stops are before expressions in function clause bodies, with additional instrumentation for direct case, if, receive and begin bodies. Each stop exposes the arguments and simple visible bindings collected at that position. Matching lines must have an executable probe. Multiple expressions on a line can stop more than once. Guards, arbitrary subexpressions, macro-generated code and closures have incomplete coverage. The lexer runs before preprocessing, so conditional branches may include non-executing locations. Complex patterns and preprocessor directives may require an ordinary build. Temporary source paths can affect file macros and diagnostics.
+**Boundaries.** Stops occur before expressions and a line with multiple probes can stop more than once. See [compiler debug maps and conditions](#compiler-debug-maps-and-conditions) for scope rules and limitations.
 
-Suspension is cooperative at probes. A process blocked in receive or native code may remain there until it reaches another probe. Each thread represents an active instrumented Erlang call chain. The stack omits uninstrumented calls. Instrumentation uses try/after for frame cleanup and can change tail recursion, memory consumption and timing. Use this profile for diagnosis only. Watch accepts bound names, without arbitrary expression execution. Tuple, map and list children are expandable. The default page is capped at 500 items and previews at 2048 characters. This profile covers local .NET applications. Attaching to running programs, original ERTS, test-host debugging, conditional breakpoints, full Visual Studio and remote debugging remain separate work.
+Suspension is cooperative at probes. A process blocked in receive or native code may remain there until it reaches another probe. Each thread represents an active instrumented Erlang call chain. The stack omits uninstrumented calls. Instrumentation can change memory consumption and timing. Use this profile for diagnosis only. Watch accepts bound names, without arbitrary expression execution. Tuple, map and list children are expandable. The default page is capped at 500 items and previews at 2048 characters. This profile covers local .NET applications. Attaching to running programs, original ERTS, test-host debugging and remote debugging remain separate work.
 
 See the [IDE and DAP checks](validation/part-2661/README.md).
 

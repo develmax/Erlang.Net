@@ -22,6 +22,8 @@ internal sealed class PassSourceFiles(
     private readonly Dictionary<string, string> roots = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> executablePaths = new(StringComparer.Ordinal);
 
+    internal Dictionary<string, string> DebugFiles { get; } = new(StringComparer.Ordinal);
+
     internal string Argument => resolver?.SourceArgument ?? BeamReleaseMetadataWriter.SourceName(profile);
 
     internal IReadOnlyDictionary<string, string> ExecutablePaths => executablePaths;
@@ -146,6 +148,8 @@ internal sealed class PassSourceFiles(
             executablePaths[recorded] = executable;
         }
 
+        if (resolver?.DebugMap != null)
+            DebugFiles[recorded] = Path.GetFullPath(resolved.PhysicalPath);
         var child = new Input(
             resolved.PhysicalPath,
             recorded,

@@ -608,6 +608,7 @@
       ],
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2662 moves debugger locations to expanded compiler forms and adds a Visual Studio 2026 editor integration. No runtime MFA changes.",
         "Part 2661 adds opt-in source debugging for .erlproj on both .NET engines without new registered OTP exports.",
         "Part 2660 adds SDK test discovery, EUnit execution and optional original OTP comparison without changing managed MFA coverage.",
         "native Erlang blocks and .erl generation",

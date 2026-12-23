@@ -30,6 +30,42 @@ public static partial class CodeGeneration
             null
         );
 
+    public static (string? Clr, byte[]? Beam, IReadOnlyList<(string Name, int Arity)> Exports) CompileDebugFile(
+        string path,
+        ErlangDebugMap map,
+        bool clr,
+        bool beam,
+        string? libraries,
+        IReadOnlyList<string> includes
+    )
+    {
+        path = Path.GetFullPath(path);
+        var resolver = IncludeResolver(
+            path,
+            libraries,
+            includes,
+            null
+        );
+        resolver.DebugMap = map;
+        string? source = null;
+        IReadOnlyList<(string Name, int Arity)> exports = [];
+        if (clr)
+        {
+            var module = Passes.BeamPassCompiler.ReadManagedModule(path, resolver, null) with { SourceFilePath = path };
+            if (Path.GetFileNameWithoutExtension(path) != module.Name)
+                throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
+            exports = module.Exports;
+            source = ModuleCode(module, path);
+        }
+
+        return (source, beam ? Passes.BeamPassCompiler.Compile(
+            path,
+            null,
+            resolver,
+            null
+        ) : null, exports);
+    }
+
     public static byte[] CompileBeamFile(
         string sourcePath,
         string? otpLibraryDirectory = null,

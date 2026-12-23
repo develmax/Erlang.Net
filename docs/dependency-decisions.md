@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2662 - Compiler debugging and Visual Studio 2026
+
+Use the existing EPP forms and Erlang term comparisons. The Windows VSIX references the installed Visual Studio 18 editor and shell contracts, WPF and .NET Framework 4.8 at build time. The existing Visual Studio Debug Adapter Host launches the same .NET debug host. No IDE or third-party binaries are redistributed. Original extension code is Apache-2.0.
+
 ## Part 2661 - Source debugging
 
 Inspected the installed OTP 29.2.1 debugger int.erl interface, existing compiler lexer, .NET process context, registry and VS Code debug adapter launcher. Reuse the repository lexer, .NET streams and System.Text.Json. The adapter runs in the selected .NET host. The VS Code bridge uses the editor API and Node built-ins. No third-party debugger binaries, external services or new package dependencies.

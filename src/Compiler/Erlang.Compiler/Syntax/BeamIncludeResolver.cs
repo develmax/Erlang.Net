@@ -30,6 +30,8 @@ internal sealed class BeamIncludeResolver(
             .ToArray();
     }
 
+    internal ErlangDebugMap? DebugMap { get; set; }
+
     internal string? SourceArgument => pathMap?.SourceArgument;
 
     internal Action<string, ReadOnlyMemory<byte>>? VerifyInput { get; init; }

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Compiler maps use expanded Erlang forms. Both .NET engines passed the recursive header, closure and exception scenarios. Visual Studio 2026 and VS Code ran the sample via separate extensions. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
 ## Part 2661 - Erlang source debugging in VS Code
 
 The local VSIX builds and launches pure Erlang applications using the SDK debug profile. Verified editor navigation, breakpoints, stack and variables on CLR and BEAM in VS Code. Direct protocol checks also exercise stepping and local library frames. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Compiler probes use effective EPP positions. The debugger does not recreate a macro expansion stack or guarantee every nested binding. Catch filters stop at a selected handler. Uncaught covers the top-level entry call. Scheduling, retained values and execution cost can differ from a normal build. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
 ## Part 2661 - Erlang source debugging in VS Code
 
 Debugger probes can alter timing, memory retention and tail calls. Suspension is cooperative and the stack is limited to instrumented functions. Parsing before preprocessing limits scope precision and source locations. Watch reads bound variables only. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)

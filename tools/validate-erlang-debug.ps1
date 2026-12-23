@@ -42,10 +42,19 @@ try {
     $reference = '<ItemGroup><ErlangSource Remove="src/price.erl"/><ProjectReference Include="library/Costs.erlproj"/></ItemGroup>'
     (Get-Content "$example/DebugDemo.erlproj" -Raw).Replace('</Project>', "$reference</Project>") | Set-Content DebugDemo.erlproj
     Run-Debugger
-    Check (Test-Path library/obj/erlang-debug/Debug/net10.0/erlang/debug-src/price.erl) 'step through local ProjectReference'
+    Check ((Select-String -Path library/obj/erlang-debug/Debug/net10.0/erlang/Project.g.cs -Pattern 'DebugMap.*price.erl' -Quiet) -and !(Test-Path library/obj/erlang-debug/Debug/net10.0/erlang/debug-src)) 'step through local ProjectReference'
     $mixed = $reference.Replace('</ItemGroup>', '<ErlangModuleOverride Include="price" Backend="Beam"/></ItemGroup>')
     (Get-Content "$example/DebugDemo.erlproj" -Raw).Replace('</Project>', "$mixed</Project>") | Set-Content DebugDemo.erlproj
     Run-Debugger @('Mixed')
+    $expanded = "$PSScriptRoot/../examples/SdkCompilerDebug"
+    New-Item -ItemType Directory expanded | Out-Null
+    Copy-Item "$expanded/DebugDemo.erlproj","$expanded/src","$expanded/include" expanded -Recurse
+    Push-Location expanded
+    try {
+        Run-Debugger
+    } finally {
+        Pop-Location
+    }
 } finally {
     Pop-Location
     $env:NUGET_PACKAGES = $previous

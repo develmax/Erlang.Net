@@ -1,0 +1,25 @@
+<Project DefaultTargets="Pack">
+  <UsingTask TaskName="Microsoft.CodeAnalysis.BuildTasks.Csc" AssemblyFile="$(MSBuildToolsPath)/Roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll" />
+  <PropertyGroup>
+    <VsRoot Condition="'$(VsRoot)' == ''">$(ProgramW6432)\Microsoft Visual Studio\18\Community</VsRoot>
+    <Ide>$(VsRoot)\Common7\IDE</Ide>
+    <Framework>$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8</Framework>
+    <Destination Condition="'$(Destination)' == ''">$(MSBuildThisFileDirectory)..\..\..\artifacts\vs2026</Destination>
+    <Stage>$(Destination)\package</Stage>
+  </PropertyGroup>
+  <Target Name="Pack">
+    <Error Condition="!Exists('$(Ide)\devenv.exe')" Text="Set VsRoot to the Visual Studio 2026 installation directory." />
+    <MakeDir Directories="$(Stage)" />
+    <ItemGroup>
+      <FrameworkDll Include="mscorlib;System;System.Core;System.ComponentModel.Composition;System.Web.Extensions;PresentationCore;PresentationFramework;WindowsBase;System.Xaml;Facades\netstandard" />
+      <EditorDll Include="CoreUtility;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
+      <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
+      <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />
+      <Source Include="*.cs" />
+    </ItemGroup>
+    <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"
+         TargetType="Library" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
+    <Copy SourceFiles="extension.vsixmanifest;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)\Erlang.Net.VS2026.vsix" Overwrite="true" />
+  </Target>
+</Project>

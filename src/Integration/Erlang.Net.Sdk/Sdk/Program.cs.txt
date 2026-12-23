@@ -133,6 +133,16 @@ try
             Console.Error.WriteLine(error.Message);
             throw;
         }
+#elif ERLANG_DEBUG
+        try
+        {
+            result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+        }
+        catch (ErlangException exception)
+        {
+            await debugger.Unhandled(context.Self, exception);
+            throw;
+        }
 #else
         result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
 #endif

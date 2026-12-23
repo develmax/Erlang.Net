@@ -12,7 +12,7 @@ namespace Erlang.Generated;
 
 internal sealed class DebugSession : IDisposable
 {
-    private sealed record Point(string Module, string Function, string Path, int Line, int Id, string[] Names);
+    private sealed record Point(string Module, string Function, string Path, int Line, int Column, int Id, string[] Names);
     private sealed record Frame(Point Site, Term[] Values);
 
     private sealed class ThreadState(int id, Pid pid)
@@ -20,12 +20,20 @@ internal sealed class DebugSession : IDisposable
         internal readonly int Id = id;
         internal readonly string Name = pid.ToString();
         internal readonly List<Frame?> Stack = [];
+        internal bool Tail;
+
+        internal void Restore(int depth)
+        {
+            Tail = false;
+            if (Stack.Count > depth)
+                Stack.RemoveRange(depth, Stack.Count - depth);
+        }
     }
 
     private readonly DebugWire wire = new();
     private readonly Dictionary<(string Module, int Id), Point> sites = [];
     private readonly Dictionary<string, string> engines = [];
-    private readonly Dictionary<string, HashSet<int>> breaks = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+    private readonly Dictionary<string, Dictionary<int, DebugCondition>> breaks = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
     private readonly Dictionary<Pid, ThreadState> processes = [];
     private readonly TaskCompletionSource<string[]> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly Dictionary<int, Frame> frames = [];
@@ -38,6 +46,10 @@ internal sealed class DebugSession : IDisposable
     private string[] arguments = [];
     private bool stop;
     private bool entry;
+    private bool uncaught;
+    private bool caught;
+    private string? exceptionId;
+    private string? description;
     private readonly System.Threading.ManualResetEventSlim disconnected = new();
     private volatile bool exiting;
 
@@ -75,28 +87,65 @@ internal sealed class DebugSession : IDisposable
             {
                 if (!processes.TryGetValue(context.Self, out var thread))
                     processes.Add(context.Self, thread = new ThreadState(++nextId, context.Self));
-                thread.Stack.Add(null);
-            }
+                if (thread.Tail)
+                {
+                    thread.Tail = false;
+                    thread.Stack[^1] = null;
+                }
+                else
+                    thread.Stack.Add(null);
 
-            return ValueTask.FromResult<Term>(Term.A("ok"));
+                return ValueTask.FromResult<Term>(Term.I(thread.Stack.Count));
+            }
         });
-        registry.Register("erl_net_debug", "leave", 0, (context, _) =>
+        registry.Register("erl_net_debug", "finish", 2, (context, args) =>
         {
             lock (gate)
             {
-                var stack = processes[context.Self].Stack;
-                stack.RemoveAt(stack.Count - 1);
-                if (stack.Count == 0)
+                var thread = processes[context.Self];
+                thread.Restore((int)((Integer)args[0]).Value - 1);
+                if (thread.Stack.Count == 0)
                     processes.Remove(context.Self);
+            }
+
+            return ValueTask.FromResult(args[1]);
+        });
+        registry.Register("erl_net_debug", "tail", 1, (context, args) =>
+        {
+            lock (gate)
+            {
+                var thread = processes[context.Self];
+                thread.Restore((int)((Integer)args[0]).Value);
+                thread.Tail = true;
             }
 
             return ValueTask.FromResult<Term>(Term.A("ok"));
         });
-        registry.Register("erl_net_debug", "at", 3, (context, args) =>
-            Visit(context.Self, sites[(((Atom)args[0]).Name, (int)((Integer)args[1]).Value)], ((TupleTerm)args[2]).Items.ToArray()));
+        foreach (string method in new[] { "at", "caught" })
+        {
+            registry.Register("erl_net_debug", method, 4, (context, args) =>
+                Visit(context.Self, (int)((Integer)args[0]).Value, sites[(((Atom)args[1]).Name, (int)((Integer)args[2]).Value)],
+                    ((TupleTerm)args[3]).Items.ToArray(), method == "caught"));
+        }
     }
 
-    private async ValueTask<Term> Visit(Pid pid, Point site, Term[] locals)
+    internal async Task Unhandled(Pid pid, ErlangException error)
+    {
+        Task wait;
+        lock (gate)
+        {
+            if (!uncaught || !processes.TryGetValue(pid, out var thread) || paused != null)
+                return;
+            exceptionId = error.ExceptionClass;
+            description = Display(error.Reason);
+            paused = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            wait = paused.Task;
+            wire.Event("stopped", new { reason = "exception", threadId = thread.Id, description, allThreadsStopped = false });
+        }
+        await wait;
+    }
+
+    private async ValueTask<Term> Visit(Pid pid, int depth, Point site, Term[] locals, bool handler)
     {
         while (true)
         {
@@ -105,14 +154,22 @@ internal sealed class DebugSession : IDisposable
             lock (gate)
             {
                 var thread = processes[pid];
+                thread.Restore(depth);
                 thread.Stack[^1] = new Frame(site, locals);
                 if (paused == null)
                 {
-                    bool hit = breaks.TryGetValue(site.Path, out var lines) && lines.Contains(site.Line);
+                    bool hit = breaks.TryGetValue(site.Path, out var lines) && lines.TryGetValue(site.Line, out var condition)
+                        && condition.Matches(site.Names, locals);
+                    bool exception = handler && caught;
                     bool step = thread.Id == stepThread && thread.Stack.Count <= depthLimit;
-                    if (!entry && !hit && !step && !stop)
+                    if (!entry && !hit && !step && !stop && !exception)
                         return Term.A("ok");
-                    string reason = entry ? "entry" : hit ? "breakpoint" : step ? "step" : "pause";
+                    if (exception)
+                    {
+                        exceptionId = "caught";
+                        description = "Erlang catch clause";
+                    }
+                    string reason = exception ? "exception" : entry ? "entry" : hit ? "breakpoint" : step ? "step" : "pause";
                     stepThread = 0;
                     entry = stop = false;
                     paused = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -165,7 +222,13 @@ internal sealed class DebugSession : IDisposable
         switch (command)
         {
             case "initialize":
-                Reply(new { supportsConfigurationDoneRequest = true, supportsEvaluateForHovers = true,
+                Reply(new { supportsConfigurationDoneRequest = true, supportsConditionalBreakpoints = true,
+                    supportsExceptionInfoRequest = true,
+                    exceptionBreakpointFilters = new[]
+                    {
+                        new { filter = "uncaught", label = "Uncaught Erlang exceptions in the entry process" },
+                        new { filter = "caught", label = "Erlang try/catch handlers" }
+                    }, supportsEvaluateForHovers = true,
                     supportsLoadedSourcesRequest = true, supportsTerminateRequest = true, supportsBreakpointLocationsRequest = true });
                 break;
             case "launch":
@@ -181,7 +244,15 @@ internal sealed class DebugSession : IDisposable
                 ready.TrySetResult(arguments);
                 break;
             case "setExceptionBreakpoints":
+                var filters = args.GetProperty("filters").EnumerateArray().Select(f => f.GetString()).ToArray();
+                uncaught = filters.Contains("uncaught");
+                caught = filters.Contains("caught");
                 Reply();
+                break;
+            case "exceptionInfo":
+                if (exceptionId == null)
+                    throw new InvalidOperationException("No exception at this stop.");
+                Reply(new { exceptionId, description, breakMode = exceptionId == "caught" ? "always" : "unhandled" });
                 break;
             case "loadedSources":
                 Reply(new { sources = sites.Values.Select(p => p.Path).Distinct().Select(Source) });
@@ -202,10 +273,19 @@ internal sealed class DebugSession : IDisposable
                     foreach (var bp in requests.EnumerateArray())
                     {
                         int line = bp.GetProperty("line").GetInt32();
-                        bool verified = lines.Contains(line) && !bp.TryGetProperty("condition", out _);
-                        if (verified)
-                            selected.Add(line);
-                        confirmed.Add(new { line, verified, message = verified ? null : "Choose an executable expression without a condition." });
+                        try
+                        {
+                            var condition = DebugCondition.Parse(bp.TryGetProperty("condition", out var text) ? text.GetString() : null);
+                            bool verified = lines.Contains(line) && sites.Values.Any(p => breaks.Comparer.Equals(path, p.Path)
+                                && p.Line == line && condition.Names.All(n => p.Names.Contains(n)));
+                            if (verified)
+                                selected[line] = condition;
+                            confirmed.Add(new { line, verified, message = verified ? null : "No executable location with these bindings." });
+                        }
+                        catch (FormatException error)
+                        {
+                            confirmed.Add(new { line, verified = false, message = error.Message });
+                        }
                     }
                 }
                 Reply(new { breakpoints = confirmed });
@@ -223,7 +303,7 @@ internal sealed class DebugSession : IDisposable
                         frames[++nextId] = frame;
                         Point p = frame.Site;
 
-                        return new { id = nextId, name = $"{p.Module}:{p.Function} [{engines[p.Module]}]", source = Source(p.Path), line = p.Line, column = 1 };
+                        return new { id = nextId, name = $"{p.Module}:{p.Function} [{engines[p.Module]}]", source = Source(p.Path), line = p.Line, column = p.Column };
                     }).ToArray()
                 });
                 break;
@@ -262,6 +342,7 @@ internal sealed class DebugSession : IDisposable
                     stepThread = thread.Id;
                     depthLimit = command == "stepIn" ? int.MaxValue : thread.Stack.Count - (command == "stepOut" ? 1 : 0);
                 }
+                exceptionId = description = null;
                 paused = null;
                 frames.Clear();
                 handles.Clear();

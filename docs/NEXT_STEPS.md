@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Extend lexical coverage to named fun recursion and comprehensions, test independent process failure stops and add project-system support in Visual Studio. Exercise non-Windows DAP clients. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
 ## Part 2661 - Erlang source debugging in VS Code
 
 Move debug probes into the compiler after preprocessing, preserve tail calls, extend scopes to closures and add exception stops. Exercise Unix editors and additional IDE clients. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)

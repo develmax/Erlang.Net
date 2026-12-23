@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Generate probes on the shared expanded forms. Evaluate tail-call arguments before a frame replacement and leave the call last. Use a read-only guard subset and existing term ordering. Reuse the installed Visual Studio Debug Adapter Host through a classic editor MEF extension. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
 ## Part 2661 - Erlang source debugging in VS Code
 
 Use one DAP implementation over the generated host standard streams. Both compilers consume instrumented source copies. The generated map records original files, lines and names. Module registration selects the actual engine. Keep normal builds and deployment separate. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)

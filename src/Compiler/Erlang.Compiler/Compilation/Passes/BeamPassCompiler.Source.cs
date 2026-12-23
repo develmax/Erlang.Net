@@ -88,6 +88,8 @@ internal sealed partial class BeamPassCompiler
             }
         }
 
+        if (resolver?.DebugMap is { } debug)
+            forms = debug.Instrument(forms, path, files.DebugFiles);
         object directives = Pass_compile.Run_compile_options_1(forms);
         object effective = Append(options, directives);
         if (!Truth(Pass_compile.Run_with_columns_1(effective)))

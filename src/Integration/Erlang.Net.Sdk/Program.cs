@@ -21,7 +21,7 @@ string[] settings = rows.Single(row => row[0] == "Output");
 bool executable = settings[1] == "Exe";
 bool publishOtp = settings[4] is "Otp" or "Both";
 var tests = TestCatalog.Create(rows);
-var debug = rows.Any(r => r[0] == "Debug") ? new DebugSources() : null;
+var debug = rows.Any(r => r[0] == "Debug") ? new ErlangDebugMap() : null;
 var otp = publishOtp || tests?.Compare == true ? new OtpExport(output) : null;
 string entry = settings[2];
 var candidates = new SortedSet<string>(StringComparer.Ordinal);
@@ -66,14 +66,22 @@ try
         inventory.Add($"{name}:{mode}:{preferred}");
         string register = "null";
         string[] includes = [Path.GetFullPath("include")];
-        string input = debug?.Rewrite(path, output) ?? path;
-        if (debug != null)
-            includes = [Path.GetDirectoryName(path)!, .. includes];
+        if (debug != null && name == "erl_net_debug")
+            throw new InvalidDataException("The debugger reserves module erl_net_debug.");
+        var instrumented = debug == null ? default : CodeGeneration.CompileDebugFile(
+            path,
+            debug,
+            mode != "Beam",
+            mode != "Clr",
+            librariesPath,
+            includes
+        );
         if (mode != "Beam")
         {
-            string source = CodeGeneration.CompileModuleFile(
-                input,
-                out var exports,
+            IReadOnlyList<(string Name, int Arity)> exports = instrumented.Exports ?? [];
+            string source = instrumented.Clr ?? CodeGeneration.CompileModuleFile(
+                path,
+                out exports,
                 otpLibraryDirectory: librariesPath,
                 includeDirectories: includes
             );
@@ -85,7 +93,7 @@ try
         }
         if (mode != "Clr")
         {
-            byte[] image = CodeGeneration.CompileBeamFile(input, otpLibraryDirectory: librariesPath, includeDirectories: includes);
+            byte[] image = instrumented.Beam ?? CodeGeneration.CompileBeamFile(path, otpLibraryDirectory: librariesPath, includeDirectories: includes);
             if (discover || tests != null)
             {
                 var exports = Erlang.BeamFile.Read(image).Exports.Select(e => (e.Name, e.Arity));

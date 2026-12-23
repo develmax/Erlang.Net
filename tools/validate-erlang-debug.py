@@ -9,7 +9,7 @@ def run(engine):
     local = 'Clr' if engine == 'Mixed' else engine
     library = 'Beam' if engine == 'Mixed' else engine
     p=subprocess.Popen(['dotnet','bin/erlang-debug/Debug/net10.0/DebugDemo.dll'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
-    timer=threading.Timer(35,p.kill)
+    timer=threading.Timer(90,p.kill)
     timer.start()
     seq=0
     events=[]
@@ -54,8 +54,53 @@ def run(engine):
     def locals_of(frame):
         scope=send('scopes',frameId=frame['id'])['scopes'][0]
         return variables(scope['variablesReference'])
+    def expanded():
+        send('launch', backend=local, args=['fail'])
+        event('initialized')
+        source = dict(path=str(root/'include/steps.hrl'))
+        demo = dict(path=str(root/'src/demo.erl'))
+        send('setExceptionBreakpoints', filters=['caught', 'uncaught'])
+        assert len(send('loadedSources')['sources']) == 2
+        checks = [dict(line=3), dict(line=9, condition='Missing =:= 2'),
+                  dict(line=10, condition='Next =:= 1 andalso Acc > 100')]
+        entries = send('setBreakpoints', source=source, breakpoints=checks)['breakpoints']
+        assert [point['verified'] for point in entries] == [False, False, True], entries
+        points = send('setBreakpoints', source=demo, breakpoints=[
+            dict(line=8, condition='os:cmd(bad)'), dict(line=9, condition='Sum == 20001')])['breakpoints']
+        assert [point['verified'] for point in points] == [False, True], points
+        send('configurationDone')
+        tid, frames = stack(10)
+        assert len(frames) == 2 and Path(frames[0]['source']['path']) == root/'include/steps.hrl', frames
+        scope = locals_of(frames[0])
+        assert scope['Acc']['value'] == '19998' and scope['Next']['value'] == '1', scope
+        print('PASS', engine, 'expanded header, inactive form omitted, conditional stop after 19998 tail calls, depth 2')
+        send('continue', threadId=tid)
+        tid, frames = stack(9)
+        scope = locals_of(frames[0])
+        assert scope['Total']['value'] == '20000' and scope['Inc']['value'] == '1'
+        print('PASS', engine, 'closure scope, captured variable and macro result')
+        send('continue', threadId=tid)
+        tid, frames = stack(14)
+        assert send('exceptionInfo', threadId=tid)['exceptionId'] == 'caught'
+        assert locals_of(frames[0])['Why']['value'] == 'trapped'
+        print('PASS', engine, 'caught exception and reason')
+        send('continue', threadId=tid)
+        tid, frames = stack(18)
+        error = send('exceptionInfo', threadId=tid)
+        assert error['exceptionId'] == 'error' and error['description'] == 'unhandled', error
+        assert 'Why' not in locals_of(frames[0])
+        send('continue', threadId=tid)
+        assert event('exited')['exitCode'] == 1
+        event('terminated')
+        send('disconnect')
+        assert p.wait(timeout=5) == 1
+        print('PASS', engine, 'unhandled exception, scope exit and failure status')
+
     try:
-        send('initialize',adapterID='erlang-net')
+        features = send('initialize',adapterID='erlang-net')
+        assert features['supportsConditionalBreakpoints'] and features['supportsExceptionInfoRequest']
+        if (root/'include/steps.hrl').is_file():
+            return expanded()
         send('launch', backend=local, args=['ёж'], stopOnEntry=True)
         event('initialized')
         source=dict(path=str(root/'src/demo.erl'))

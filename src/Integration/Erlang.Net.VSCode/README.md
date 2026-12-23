@@ -4,4 +4,4 @@ Open a trusted folder containing an executable Erlang.Net.Sdk project. Configure
 
 A launch.json configuration can specify type erlang-net, request launch, project, backend, args and stopOnEntry. F12 navigates static calls by module, name and arity. Shift+F12 finds references. Ctrl+Shift+O lists functions.
 
-This profile rebuilds local .erlproj sources with probes. It targets the .NET host. Original ERTS debugging, conditional breakpoints, expression evaluation and arbitrary nested expression stops are outside this profile. Debugging can change process timing and tail-call behavior. Rebuild normally before publishing.
+This profile rebuilds local .erlproj sources with probes. It targets the .NET host. Source maps use expanded compiler forms, including header functions. Conditions support comparisons such as Count =:= 3 andalso Limit > Count. Use the exception filters to stop in try/catch handlers or on unhandled entry errors. Original ERTS debugging, arbitrary evaluation and arbitrary nested expression stops are outside this profile. Debugging can change process timing. Rebuild normally before publishing.
