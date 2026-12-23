@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2658 - Local OTP application lifecycle
+
+The language SDK supports manual application startup and automatic startup before main or in a service without main. CLR and BEAM callbacks share the local controller and can run together. Normal host completion stops remaining applications in reverse start order. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
 ## Part 2657 - OTP application resources in .erlproj
 
 The language SDK builds an application tree from one descriptor or an explicit application name per project. Project and package references carry resources, application dependencies and headers. A two-project example runs on CLR, BEAM on .NET and installed ERTS. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)

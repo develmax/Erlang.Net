@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2658 - Local OTP application lifecycle
+
+Reused the Apache-2.0 managed ApplicationModule, SourceApplicationController, runtime process groups and existing SDK delivery of Erlang.Otp.Kernel.Managed. The local concurrent path reuses application graph traversal and uses Task.WhenAny for local request completion. The ordinary controller protocol remains available. No third-party package was added. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
 ## Part 2657 - OTP application resources in .erlproj
 
 The compiler parses literal application terms at build time. The generated host decodes ETF through the runtime. The task assembly maps the resulting manifest into MSBuild items. No new package or installed OTP dependency is required to build. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)

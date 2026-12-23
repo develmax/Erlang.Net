@@ -10,7 +10,7 @@ namespace Erlang.Generated;
 
 internal static class SdkApplicationResources
 {
-    internal static async ValueTask Install(ProcessRuntime runtime, ProcessContext context, string data)
+    internal static async ValueTask Install(ProcessRuntime runtime, ProcessContext context, string data, LocalApplicationHost? host)
     {
         var registry = runtime.Modules;
         var apps = new Dictionary<Term, (string Path, Dictionary<Term, Term> Properties, Dictionary<Term, Term> Environment)>();
@@ -26,7 +26,7 @@ internal static class SdkApplicationResources
             apps.Add(spec[1], (Path.GetFullPath(Term.Text(row[0]), AppContext.BaseDirectory), props, settings));
             if (registry.HasExport("application_controller", "load_application", 1))
             {
-                var result = await registry.Call(context, "application_controller", "load_application", [row[1]]);
+                var result = host?.Install(row[1]) ?? await registry.Call(context, "application_controller", "load_application", [row[1]]);
                 if (!result.Equals(ok))
                     throw new InvalidDataException("Could not load " + spec[1] + ": " + result);
             }

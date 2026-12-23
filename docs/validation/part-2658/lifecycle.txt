@@ -1,0 +1,35 @@
+PASS normal/clr -> 42
+PASS normal/beam -> 42
+PASS ERTS normal/main -> 42
+PASS parallel/clr -> 42
+PASS parallel/beam -> 42
+PASS ERTS normal/parallel -> 42
+PASS auto/clr -> 42
+PASS auto/beam -> 42
+PASS Clr/clr -> 42
+PASS Beam/beam -> 42
+PASS mixed/clr -> 42
+PASS rollback/clr -> 42
+PASS rollback/beam -> 42
+PASS ERTS rollback/rollback -> 42
+PASS service/clr without main
+PASS service/beam without main
+PASS parallel/clr exit 0
+PASS reverse/clr exit 0
+PASS temporary/clr exit 0
+PASS transient/clr exit 0
+PASS permanent/clr exit 1
+PASS crash/clr exit 1
+PASS parallel/beam exit 0
+PASS reverse/beam exit 0
+PASS temporary/beam exit 0
+PASS transient/beam exit 0
+PASS permanent/beam exit 1
+PASS crash/beam exit 1
+PASS ERTS parallel rendezvous
+PASS included/clr -> 42
+PASS included/beam -> 42
+PASS ERTS included/main -> 42
+PASS failures/clr -> 42
+PASS failures/beam -> 42
+PASS ERTS failures/main -> 42

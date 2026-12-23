@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2658 - Local OTP application lifecycle
+
+Complete the original OTP release workflow with boot scripts, versioned application paths and reproducible release manifests. Extend lifecycle comparisons to included application phase coordination, supervisor trees and controller shutdown under load. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
 ## Part 2657 - OTP application resources in .erlproj
 
 Exercise application start, stop, restart and included application ownership against the OTP controller. Keep boot scripts, ERTS release packaging and test and IDE integration as separate work. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)

@@ -2,7 +2,7 @@ namespace Erlang;
 
 // Local, in-memory application specifications for source hosts without an
 // installed OTP controller. The normal application API still owns dispatch.
-internal sealed class SourceApplicationController
+internal sealed partial class SourceApplicationController
 {
     private sealed record Specification(
         string? Module,
@@ -14,6 +14,9 @@ internal sealed class SourceApplicationController
         internal ProcessHandle? Master;
         internal Task<Term>? Startup;
         internal bool Stopping;
+        internal volatile Pid? Root;
+        internal Dictionary<Term, Term> Keys = new();
+        internal long Sequence;
 
         internal bool Running => !Stopping && Master is { Completion.IsCompleted: false } && Started;
 
@@ -32,7 +35,8 @@ internal sealed class SourceApplicationController
             foreach (var export in ApplicationModule.Exports)
             {
                 if (export.Name is ApplicationApi.Load or ApplicationApi.Start or ApplicationApi.EnsureStarted
-                    or ApplicationApi.Stop or ApplicationApi.Unload && export.Arity == 1)
+                    or ApplicationApi.Stop or ApplicationApi.Unload && export.Arity == 1
+                    && !registry.HasExport(ApplicationModule.Name, export.Name, export.Arity))
                     registry.Register(
                         ApplicationModule.Name,
                         export.Name,
@@ -43,7 +47,7 @@ internal sealed class SourceApplicationController
         }
         if (registry.HasExport(ApplicationProtocol.Controller, ApplicationProtocol.LoadApplication, 1))
             return;
-        var controller = new SourceApplicationController();
+        var controller = Instances.GetValue(registry, _ => new());
         foreach (int arity in new[] { 2, 3 })
         {
             if (!registry.HasExport(ApplicationProtocol.Controller, ApplicationApi.GetEnv, arity))
@@ -83,6 +87,7 @@ internal sealed class SourceApplicationController
 
     private static bool Parse(Term properties, out Specification spec)
     {
+        var keys = new Dictionary<Term, Term>();
         string? module = null;
         Term arguments = Nil.Value;
         var environment = new Dictionary<Term, Term>();
@@ -90,6 +95,7 @@ internal sealed class SourceApplicationController
         spec = null!;
         while (properties is Cons { Head: TupleTerm { Items: [Atom key, var value] } } pair)
         {
+            keys[key] = value;
             properties = pair.Tail;
             switch (key.Name)
             {
@@ -125,6 +131,11 @@ internal sealed class SourceApplicationController
             environment
         );
 
+        spec.Keys = keys;
+        keys.TryAdd(Term.A(ApplicationProtocol.Mod), Nil.Value);
+        keys.TryAdd(Term.A(ApplicationProtocol.Applications), Nil.Value);
+        keys.TryAdd(Term.A(ApplicationProtocol.OptionalApplications), Nil.Value);
+
         return properties is Nil;
     }
 
@@ -133,8 +144,18 @@ internal sealed class SourceApplicationController
         lock (loaded)
         {
             if (input is Atom existing)
-                return loaded.ContainsKey(existing.Name) ? Error(ApplicationProtocol.AlreadyLoaded, input)
-                    : Error(ApplicationProtocol.NotLoaded, input);
+            {
+                if (loaded.ContainsKey(existing.Name))
+                    return Error(ApplicationProtocol.AlreadyLoaded, input);
+                if (!hosted)
+                    return Error(ApplicationProtocol.NotLoaded, input);
+                if (!catalog.TryGetValue(existing.Name, out var descriptor))
+                    return Term.Tuple(
+                        Term.A(ApplicationProtocol.Error),
+                        Term.Tuple(Term.String(ApplicationProtocol.MissingFile), Term.String(existing.Name + ".app"))
+                    );
+                input = descriptor;
+            }
             if (input is not TupleTerm { Items: [Atom { Name: ApplicationModule.Name }, Atom name, var properties] }
                 || !Parse(properties, out var spec))
                 return Error(ApplicationProtocol.BadApplication, input);
@@ -161,7 +182,9 @@ internal sealed class SourceApplicationController
 
     private async ValueTask<Term> Start(ProcessContext caller, Term input, Term restart)
     {
-        if (restart is not Atom { Name: ApplicationProtocol.Temporary }) return Error(ApplicationProtocol.InvalidRestartType, restart);
+        if (restart is not Atom { Name: ApplicationProtocol.Temporary }
+            && (!hosted || restart is not Atom { Name: "transient" or "permanent" }))
+            return Error(ApplicationProtocol.InvalidRestartType, restart);
         Task<Term> startup;
         lock (loaded)
         {
@@ -178,13 +201,25 @@ internal sealed class SourceApplicationController
                 foreach (string dependency in spec.Dependencies)
                 {
                     if (dependency is not (ApplicationProtocol.Kernel or ApplicationProtocol.Stdlib) &&
+                        (!hosted || !Cons.Items(spec.Keys[Term.A(ApplicationProtocol.OptionalApplications)]).Contains(Term.A(dependency))) &&
                         (!loaded.TryGetValue(dependency, out var required) || !required.Running))
                         return Error(ApplicationProtocol.NotStarted, Term.A(dependency));
                 }
                 var ready = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
                 spec.Stopping = false;
+                spec.Root = null;
+                if (hosted)
+                    spec.Sequence = ++sequence;
                 spec.Master = caller.Runtime.Spawn(context => Run(context, spec, ready), caller);
                 startup = spec.Startup = AwaitStartup(ready.Task, spec.Master.Completion);
+                if (hosted)
+                    _ = Observe(
+                        name,
+                        spec,
+                        spec.Master,
+                        startup,
+                        restart
+                    );
             }
         }
 
@@ -283,9 +318,19 @@ internal sealed class SourceApplicationController
 
                 return Ok;
             }
-            root = pid;
+            root = spec.Root = pid;
             runtime.Link(context, pid);
             if (tuple.Items.Count == 3) state = tuple.Items[2];
+            if (spec.Sequence != 0 && spec.Keys.TryGetValue(Term.A("start_phases"), out var phases) && phases is Cons)
+            {
+                var outcome = await StartPhases(context, module, phases);
+                if (!outcome.Equals(Ok))
+                {
+                    ready.TrySetResult(outcome);
+
+                    return Ok;
+                }
+            }
         }
         ready.SetResult(Ok);
 

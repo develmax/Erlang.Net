@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using Erlang;
 using Erlang.Generated;
 
@@ -74,17 +75,78 @@ try
     }
 
     string[] entry = SdkModuleCatalog.Entry.Split(':', '/');
-    Term[] parameters = entry[2] == "0" ? [] : [Cons.From(args.Select(Term.String))];
+    var host = SdkModuleCatalog.ApplicationData.Length == 0 ? null : LocalApplicationHost.Attach(runtime);
+    bool service = SdkModuleCatalog.Entry.Length == 0;
+    var interrupt = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+    void Cancel(object? sender, ConsoleCancelEventArgs e)
+    {
+        e.Cancel = true;
+        interrupt.TrySetResult(true);
+    }
+    if (host != null)
+        Console.CancelKeyPress += Cancel;
+    Term[] parameters = service || entry[2] == "0" ? [] : [Cons.From(args.Select(Term.String))];
     Term? result = null;
     var worker = runtime.Spawn(async context =>
     {
         if (SdkModuleCatalog.ApplicationData.Length != 0)
-            await SdkApplicationResources.Install(runtime, context, SdkModuleCatalog.ApplicationData);
-        result = await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+            await SdkApplicationResources.Install(runtime, context, SdkModuleCatalog.ApplicationData, host);
+        if (SdkModuleCatalog.AutoStart.Length != 0)
+        {
+            var started = await runtime.Modules.Call(context, "application", "ensure_all_started", Term.A(SdkModuleCatalog.AutoStart));
+            if (started is not TupleTerm { Items: [Atom { Name: "ok" }, _] })
+            {
+                result = started;
+
+                return Nil.Value;
+            }
+        }
+        result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
 
         return Nil.Value;
     });
-    Term reason = await worker.Completion;
+    Term reason;
+    try
+    {
+        if (host != null)
+        {
+            var finished = await Task.WhenAny(worker.Completion, interrupt.Task, host.Shutdown);
+            if (finished == worker.Completion && service && result?.Equals(Term.A("ok")) == true)
+            {
+                var serviceExit = host.Completion(SdkModuleCatalog.AutoStart);
+                finished = await Task.WhenAny(interrupt.Task, host.Shutdown, serviceExit);
+                if (finished == serviceExit && await serviceExit is not Atom { Name: "normal" })
+                {
+                    Console.Error.WriteLine(await serviceExit);
+
+                    return 1;
+                }
+            }
+            if (host.Shutdown.IsCompleted)
+            {
+                Console.Error.WriteLine(await host.Shutdown);
+
+                return 1;
+            }
+            if (finished == interrupt.Task)
+                return 0;
+        }
+        reason = await worker.Completion;
+    }
+    finally
+    {
+        if (host != null)
+        {
+            Console.CancelKeyPress -= Cancel;
+            await host.StopAsync();
+        }
+    }
+    if (host?.Shutdown.IsCompleted == true)
+    {
+        Console.Error.WriteLine(await host.Shutdown);
+
+        return 1;
+    }
     if (!reason.Equals(Term.A("normal")) || result is null)
     {
         Console.Error.WriteLine(reason);

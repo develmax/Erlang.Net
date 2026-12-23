@@ -75,6 +75,9 @@ internal sealed class Applications
             );
         else if (Rows("Dependency").Any() || sources.Length > 0)
             throw Invalid("set ErlangApplicationName or provide src/<name>.app.src");
+        if (executable && settings[6] != "" && bool.Parse(settings[6]))
+            AutoStart = name != "" ? name : throw Invalid("ErlangStartApplication requires an application name");
+
         Finish();
     }
 
@@ -281,6 +284,8 @@ internal sealed class Applications
 
         static bool Flag(string value) => value.Length != 0 && bool.Parse(value);
     }
+
+    internal string AutoStart { get; private set; } = "";
 
     internal string StartupData { get; private set; } = "";
 

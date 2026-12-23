@@ -995,6 +995,7 @@
       ],
       "Id": "C# kernel",
       "Implemented": [
+        "Part 2658 provides opt-in local application lifecycle, dependency rollback, callback phases and shutdown for SDK hosts. No default runtime export delta.",
         "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
         "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."

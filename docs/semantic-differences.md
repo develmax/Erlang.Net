@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2658 - Local OTP application lifecycle
+
+Local controller scope covers delivered applications. Kernel and stdlib satisfy bootstrap requirements. Application lists reflect local specifications. External dependencies need an installed provider. No distributed placement, coordinated application_starter phases across included applications, hot upgrade or full OTP boot protocol is claimed. Shutdown waits for the linked root, so a root trapping exits must cooperate. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
 ## Part 2657 - OTP application resources in .erlproj
 
 The SDK accepts a literal descriptor and literal configuration lists. It rebuilds the module list and validates dependency versions. The .NET host reads a build-time configuration snapshot for delivered applications. It supplies a limited set of missing lookups without starting callbacks. ERTS reads the exported files and handles its own application lifecycle. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)

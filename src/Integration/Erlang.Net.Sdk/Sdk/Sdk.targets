@@ -37,7 +37,7 @@
     </PropertyGroup>
     <MakeDir Directories="$(_ErlangDir)" />
     <ItemGroup>
-      <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)" />
+      <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)|$(ErlangStartApplication)" />
       <_Plan Include="@(ErlangAppSource->'Descriptor|%(FullPath)')" />
       <_Plan Include="@(ErlangApplicationDependency->'Dependency|%(Identity)|%(Version)|%(External)|%(Optional)')" />
       <_Plan Include="@(_AppProjects->'Local|%(FullPath)')" />

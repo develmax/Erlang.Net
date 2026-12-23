@@ -88,6 +88,59 @@ Each *.config contains one literal list such as `[{pricing,[{mode,customer}]}].`
 
 The .NET host installs a build-time snapshot of local application metadata and merged settings before main. Rebuild for changes. It uses available controller or environment exports, supplying missing application:get_env/2,3, application:get_key/2, code:lib_dir/1 and code:priv_dir/1 lookups. Configuration for external applications travels in sys.config for OTP. Loading metadata does not start callbacks or supervision trees. There is no general rebar preprocessing, config script execution or bundled ERTS release.
 
+## Application lifecycle
+
+Set `ErlangStartApplication` on an executable to start the project application and its required dependencies before entering Erlang code. The application name comes from the .app.src file or ErlangApplicationName. Use a current matching SDK and Erlang.Otp.Kernel.Managed build in the feed.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangBackend>Both</ErlangBackend>
+    <ErlangStartApplication>true</ErlangStartApplication>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SdkApplications/price/price.erlproj" />
+  </ItemGroup>
+</Project>
+```
+
+Copy [SdkLifecycle](../examples/SdkLifecycle) and [SdkApplications/price](../examples/SdkApplications/price) into the same relative locations in the feed workspace. The [descriptor](../examples/SdkLifecycle/src/orders.app.src) defines the callback, its arguments, one phase and an environment setting. The [callback](../examples/SdkLifecycle/src/orders.erl) starts a linked process and uses it to answer a request from main.
+
+```powershell
+dotnet publish SdkLifecycle/lifecycle.erlproj -c Release -p:ErlangHost=Both -o out
+dotnet out/lifecycle.dll --erlang-backend=clr
+dotnet out/lifecycle.dll --erlang-backend=beam
+erl -noshell -pa out/otp/lib/pricing-1.2.3/ebin out/otp/lib/orders-1.0.0/ebin -eval 'logger:set_primary_config(level,emergency),{ok,[pricing,orders]}=application:ensure_all_started(orders),42=orders:main(),ok=application:stop(orders),ok=application:stop(pricing),io:format("42~n"),halt().'
+```
+
+All three print orders ready, orders stopped and 42. The last command runs on installed OTP. ErlangStartApplication controls the generated .NET host. ERTS uses its own application controller.
+
+| Host mode | Behavior |
+|---|---|
+| Default console | Install application data and call the entry point. The program chooses when to start applications. |
+| Automatic with main | Ensure the project application with temporary restart policy. Enter main only on success. On completion stop remaining local applications in reverse start order. |
+| Automatic without main | Wait for the project application master. A normal exit succeeds. An abnormal exit fails the service. Ctrl+C requests orderly shutdown in the local host. |
+
+For manual control leave the setting unset and use the ordinary functions.
+
+```erlang
+main() ->
+    {ok, Started} = application:ensure_all_started(orders),
+    {ok, Root} = application:get_supervisor(orders),
+    ok = application:stop(orders),
+    {Started, Root}.
+```
+
+* `application:start/1,2` requires already running dependencies and reports repeated starts. `ensure_started/1,2` accepts an already running application.
+* `ensure_all_started/1,2,3` starts dependencies first and returns newly started names. The third argument selects serial or concurrent execution. Concurrent startup releases a dependent once its prerequisites finish. A failed attempt drains outstanding starts and rolls back its own successful starts. Already running dependencies survive.
+* Optional missing applications are skipped. Included applications have their specifications loaded and do not automatically receive a separate master. The local bootstrap satisfies kernel and stdlib. Loaded and running lists describe locally supplied applications.
+* A callback receives `start(normal, Args)` and returns `{ok, Pid}`, `{ok, Pid, State}` or `{error, Reason}`. The controller links the root, runs declared local `start_phase/3` calls and preserves callback state. Without a state value it uses `[]`. A code-only application needs no callback.
+* `stop/1` stops the named application. Optional `prep_stop/1` can replace the state. The controller sends shutdown to the root, waits for termination and invokes `stop/1`. A process trapping exits must handle shutdown. Unloaded project specifications can be loaded again by name.
+* Temporary applications may exit independently. An unexpected permanent application exit or abnormal transient application exit signals a nonzero .NET host exit. An explicit stop is orderly. These policies control host termination, not child restart strategies.
+
+The local controller reuses the managed kernel with CLR, BEAM or mixed callback modules. Existing external controllers retain their own protocol. Distributed placement, release upgrades, coordinated phases through application_starter and full OTP boot are outside this local host contract.
+
 ## Validate a private feed
 
 From the repository root with the SDK pinned in global.json, run
@@ -122,7 +175,7 @@ An executable can leave ErlangEntryPoint unset. The console template does so. Fo
 </Project>
 ```
 
-The SDK checks the effective exports of the application's own sources. Clr generation returns the preprocessed module exports. Beam generation exposes the image export table. The same candidate in both formats counts once. The SDK picks a unique main/1, falling back to a unique main/0 only when no main/1 exists. Private functions, comments and referenced libraries do not participate. Missing or ambiguous candidates produce ERLSDK001. Set ErlangEntryPoint to an explicit exported function such as orders:start/1 to override discovery. Libraries need no entry point.
+The SDK checks the effective exports of the application's own sources. Clr generation returns the preprocessed module exports. Beam generation exposes the image export table. The same candidate in both formats counts once. The SDK picks a unique main/1, falling back to a unique main/0 only when no main/1 exists. Private functions, comments and referenced libraries do not participate. Ambiguous candidates produce ERLSDK001. A missing entry is allowed only in automatic application mode. Set ErlangEntryPoint to an explicit exported function such as orders:start/1 to override discovery. Libraries need no entry point.
 
 ## Project settings
 
@@ -143,6 +196,7 @@ The SDK checks the effective exports of the application's own sources. Clr gener
 | Setting | Effect |
 | --- | --- |
 | OutputType | Library by default. Exe generates a .NET entry point. |
+| ErlangStartApplication | Set true to ensure the OTP application before main or run it as a service without main. Default false. |
 | ErlangEntryPoint | Optional module:function/0 or module:function/1. Explicit settings take precedence. |
 | ErlangBackend | Clr by default. Beam embeds module images. Both generates both implementations. |
 | ErlangSource | Automatically includes src/**/*.erl. Set Backend or DefaultBackend on individual items with Update. |
@@ -302,6 +356,6 @@ See [before](validation/part-2655/both.md), [after](validation/part-2655/optimiz
 
 ## Boundaries
 
-Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. The SDK host does not start an OTP supervision tree, stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output includes participating BEAM images and declared application resources. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
+Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. An application callback owns its process tree. The SDK does not stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output includes participating BEAM images and declared application resources. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
 
 The compiler and CLR assembly share the existing Erlang.Compiler namespace. Recompile consumers that referenced moved types directly in an earlier Erlang.Compiler.dll. Source definitions, local functions and module fingerprints retain the canonical representation. The parser, compiler passes, CLI and Roslyn stay outside ordinary SDK application output.

@@ -96,6 +96,7 @@ try
             preferred = candidates.ToArray();
         entry = preferred.Length switch
         {
+            0 when applications.AutoStart != "" => "",
             0 => throw new InvalidDataException(SdkDiagnostics.NoMain),
             1 => preferred[0],
             _ => throw new InvalidDataException(SdkDiagnostics.AmbiguousMain + string.Join(", ", preferred))
@@ -121,6 +122,7 @@ try
             .Distinct(StringComparer.Ordinal)
             .Order(StringComparer.Ordinal);
         code.AppendLine($"    internal static readonly string ApplicationData = {JsonSerializer.Serialize(applications.StartupData)};");
+        code.AppendLine($"    internal static readonly string AutoStart = {JsonSerializer.Serialize(applications.AutoStart)};");
         code.AppendLine($"    internal const string Entry = {JsonSerializer.Serialize(entry)};");
         code.AppendLine($"    internal static readonly string[] Libraries = {JsonSerializer.Serialize(libraries)};");
     }
