@@ -44,8 +44,14 @@
     <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <ItemGroup>
+    <ProjectCapability Include="ErlangNet" />
+    <ProjectCapability Include="TestContainer" Condition="'$(IsTestProject)' == 'true'" />
+    <PropertyPageSchema Include="$(MSBuildThisFileDirectory)Erlang.xaml" Context="Project" />
+    <AvailableItemName Include="ErlangSource" />
+  </ItemGroup>
   <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
-  <Target Name="CompileErlangProject" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
+  <Target Name="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
     <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />
     <Error Condition="'$(ErlangHost)' != 'DotNet' And '$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="Expected DotNet, Otp or Both." />
     <PropertyGroup>

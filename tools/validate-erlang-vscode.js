@@ -22,6 +22,31 @@ exports.run = async function () {
         const refs = await vscode.commands.executeCommand('vscode.executeReferenceProvider', file, select);
         assert(refs.length >= 2);
         log('PASS VS Code document symbols and references');
+        const hover = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, select);
+        assert(hover.some(h => h.contents.some(c => c.value?.replaceAll('\\', '').includes('price:add/1'))), JSON.stringify(hover));
+        const list = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider', file, new vscode.Position(6, 18));
+        assert(list.items.some(i => i.label === 'add/1'));
+        log('PASS VS Code server hover and remote completion');
+        // Verify unsaved edits and clearing diagnostics without changing the sample on disk.
+        const original = document.getText();
+        const replace = async text => {
+            const edit = new vscode.WorkspaceEdit();
+            edit.replace(file, new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length)), text);
+            assert(await vscode.workspace.applyEdit(edit));
+            await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', file);
+        };
+        const errors = () => vscode.languages.getDiagnostics(file).filter(d => d.source === 'Erlang.Net');
+        const expectErrors = async count => {
+            for (let i = 0; i < 100 && errors().length !== count; i++)
+                await new Promise(resolve => setTimeout(resolve, 50));
+            assert.equal(errors().length, count);
+        };
+        await replace(original + '\nbad() -> "unterminated');
+        await expectErrors(1);
+        await replace(original);
+        await expectErrors(0);
+        await document.save();
+        log('PASS VS Code unsaved diagnostics and recovery');
         const bp = new vscode.SourceBreakpoint(new vscode.Location(file, new vscode.Position(6, 0)));
         vscode.debug.addBreakpoints([bp]);
         for (const backend of ['Clr', 'Beam']) {

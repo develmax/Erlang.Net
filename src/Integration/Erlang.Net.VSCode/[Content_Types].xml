@@ -4,5 +4,6 @@
   <Default Extension="js" ContentType="application/javascript" />
   <Default Extension="md" ContentType="text/markdown" />
   <Default Extension="vsixmanifest" ContentType="text/xml" />
+  <Default Extension="dll" ContentType="application/octet-stream" />
   <Override PartName="/extension/LICENSE" ContentType="text/plain" />
 </Types>

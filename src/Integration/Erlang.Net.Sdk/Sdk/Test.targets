@@ -7,7 +7,7 @@
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
     <Compile Include="$(MSBuildThisFileDirectory)EUnit.cs.txt" />
   </ItemGroup>
-  <Target Name="CopyErlangTests" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(IsTestProject)' == 'true'">
+  <Target Name="CopyErlangTests" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(DesignTimeBuild)' != 'true' And '$(IsTestProject)' == 'true'">
     <Copy SourceFiles="$(IntermediateOutputPath)erlang/tests.json" DestinationFiles="$(TargetPath).erltests.json">
       <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
     </Copy>

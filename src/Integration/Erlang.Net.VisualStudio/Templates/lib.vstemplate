@@ -1,0 +1,19 @@
+<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+  <TemplateData>
+    <Name>Erlang Library</Name>
+    <Description>Reusable Erlang module library using Erlang.Net.Sdk.</Description>
+    <ProjectType>Erlang</ProjectType>
+    <DefaultName>ErlangLibrary</DefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <CreateNewFolder>true</CreateNewFolder>
+    <LanguageTag>Erlang</LanguageTag>
+    <PlatformTag>Windows</PlatformTag>
+    <ProjectTypeTag>lib</ProjectTypeTag>
+    <TemplateID>Erlang.Net.lib</TemplateID>
+  </TemplateData>
+  <TemplateContent>
+    <Project File="ErlangProject.erlproj" TargetFileName="$safeprojectname$.erlproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="src\arithmetic.erl" OpenInEditor="true">arithmetic.erl</ProjectItem>
+    </Project>
+  </TemplateContent>
+</VSTemplate>

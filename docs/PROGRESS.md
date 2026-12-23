@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Visual Studio 2026 loaded three .erlproj projects with dependencies, built the solution and ran both EUnit rows. The new console wizard produced a runnable hello_world project. Both editors launched the shared language server and navigated across files. [Evidence](validation/part-2663/README.md).
+
 ## Part 2662 - Compiler debug maps and Visual Studio 2026
 
 Compiler maps use expanded Erlang forms. Both .NET engines passed the recursive header, closure and exception scenarios. Visual Studio 2026 and VS Code ran the sample via separate extensions. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)

@@ -1,0 +1,21 @@
+PASS reference TRX total=9 failed=0 exit=0
+PASS export discovery, arity, comments and source locations
+PASS VSTest list-tests
+PASS filtered TRX total=1 failed=0 exit=0
+PASS skew TRX total=3 failed=2 exit=1
+PASS skew diagnostic OTP result
+PASS Clr TRX total=3 failed=0 exit=0
+PASS Beam TRX total=3 failed=0 exit=0
+PASS both TRX total=6 failed=0 exit=0
+PASS mixed TRX total=6 failed=0 exit=0
+PASS per-module engines and ProjectReference
+PASS library excludes test adapter and test SDK
+PASS assertion TRX total=3 failed=3 exit=1
+PASS assertion diagnostic assert
+PASS failure location math_tests.group_test_.Clr
+PASS failure location math_tests.group_test_.Otp
+PASS failure location math_tests.group_test_.Beam
+PASS absent TRX total=2 failed=2 exit=1
+PASS absent diagnostic OTP failed
+PASS deadline TRX total=2 failed=2 exit=1
+PASS deadline diagnostic timed out

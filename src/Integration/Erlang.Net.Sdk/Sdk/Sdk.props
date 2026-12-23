@@ -7,7 +7,7 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-  <Import Project="$(MSBuildSDKsPath)/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.CSharp.props"
+  <Import Project="../targets/Microsoft.NET.Sdk.CSharp.props" Sdk="Microsoft.NET.Sdk"
           Condition="'$(MSBuildProjectExtension)' != '.csproj'" />
   <ItemGroup>
     <ErlangSource Include="src/**/*.erl" />

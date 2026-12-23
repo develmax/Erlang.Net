@@ -1,0 +1,20 @@
+[$RootKey$\Projects\{89329EB4-1664-4E2D-BFC1-5881F97F1D01}]
+@="ProjectFactory"
+"ProjectFactoryPackage"="{3347bee8-d7a1-4082-95e4-38a439553cc2}"
+"Package"="{860a27c0-b665-47f3-bc12-637e16a1050a}"
+"DisplayName"="Erlang.Net"
+"DisplayProjectFileExtensions"="Erlang projects (*.erlproj);*.erlproj"
+"DefaultProjectExtension"="erlproj"
+"PossibleProjectExtensions"="erlproj"
+"Capabilities"="ErlangNet;AppDesigner;HandlesOwnReload;OpenProjectFile;PreserveFormatting;ProjectConfigurationsDeclaredDimensions;.NET;Managed;UseProjectEvaluationCache"
+"Language(VsTemplate)"="Erlang"
+"NewProjectRequiresNewFolder(VsTemplate)"=dword:00000001
+"SupportsSolutionChangeWithoutReload"=dword:00000001
+"DisableAsynchronousProjectTreeLoad"=dword:00000001
+"PrefetchFactory"="{3998970a-aee1-4216-a54f-0a99d20a1fab}"
+"ProjectTemplatesDir"="$PackageFolder$\ProjectTemplates"
+
+[$RootKey$\NewProjectTemplates\TemplateDirs\{89329EB4-1664-4E2D-BFC1-5881F97F1D01}\/1]
+@="Erlang"
+"SortPriority"=dword:00000100
+"TemplatesDir"="$PackageFolder$\ProjectTemplates"

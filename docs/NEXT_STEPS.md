@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Exercise UI package mutations and property round trips in disposable profiles. Add incremental indexing and preprocessing-aware symbol resolution. Extend debug scopes to named recursive funs and comprehensions. [Evidence](validation/part-2663/README.md).
+
 ## Part 2662 - Compiler debug maps and Visual Studio 2026
 
 Extend lexical coverage to named fun recursion and comprehensions, test independent process failure stops and add project-system support in Visual Studio. Exercise non-Windows DAP clients. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)

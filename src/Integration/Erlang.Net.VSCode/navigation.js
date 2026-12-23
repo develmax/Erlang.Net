@@ -1,70 +1,124 @@
 'use strict';
 
 const vscode = require('vscode');
-const path = require('node:path');
+const { spawn } = require('node:child_process');
 
-// Preserve offsets while skipping comments and literals. Resolve calls by module, name and arity.
-function tokens(document) {
-    const text = document.getText();
-    const regex = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[a-zA-Z_][\w@]*|<<|>>|->|[^\s]/g;
-    const result = [];
-    for (const match of text.matchAll(regex)) {
-        if (!match[0].startsWith('%')) result.push({ word: match[0], offset: match.index });
+module.exports = function connect(context, output, selector) {
+    const diagnostics = vscode.languages.createDiagnosticCollection('Erlang.Net');
+    const server = spawn('dotnet', [context.asAbsolutePath('server/Erlang.LanguageServer.dll')],
+        { cwd: context.extensionPath, windowsHide: true });
+    const pending = new Map();
+    let sequence = 0, buffer = Buffer.alloc(0), stopped = false;
+    function stop(error) {
+        if (stopped) return;
+        stopped = true;
+        if (error) output.appendLine(String(error));
+        for (const item of pending.values()) item.reject(error || new Error('Server stopped'));
+        pending.clear();
+        server.kill();
     }
-    return result;
-}
-
-function arity(list, i) {
-    let level = 0;
-    let count = list[i + 1]?.word === ')' ? 0 : 1;
-    for (let j = i; j < list.length; j++) {
-        const word = list[j].word;
-        if (['(', '[', '{', '<<', 'begin', 'case', 'if', 'try', 'receive'].includes(word) ||
-            (word === 'fun' && list[j + 1]?.word === '(')) level++;
-        if ([')', ']', '}', '>>', 'end'].includes(word) && --level === 0) return count;
-        if (word === ',' && level === 1) count++;
+    context.subscriptions.push(diagnostics, { dispose: () => stop() });
+    server.on('error', stop);
+    server.stdin.on('error', stop);
+    server.on('exit', code => stop(new Error('Language server exited with code ' + code)));
+    server.stderr.on('data', chunk => output.append(chunk.toString()));
+    function send(method, params, id) {
+        if (stopped) return;
+        const bytes = Buffer.from(JSON.stringify({ jsonrpc: '2.0', method, params, id }));
+        server.stdin.write('Content-Length: ' + bytes.length + '\r\n\r\n');
+        server.stdin.write(bytes);
     }
-    return -1;
-}
-
-function functions(document) {
-    const list = tokens(document);
-    const local = path.basename(document.fileName, '.erl');
-    const result = [];
-    for (let i = 0; i < list.length; i++) {
-        const { word, offset } = list[i];
-        if (!/^[a-z']/.test(word) || list[i + 1]?.word !== '(' || list[i - 1]?.word === '-') continue;
-        const module = list[i - 1]?.word === ':' ? list[i - 2]?.word : local;
-        const definition = i === 0 || ['.', ';'].includes(list[i - 1]?.word);
-        const range = new vscode.Range(document.positionAt(offset), document.positionAt(offset + word.length));
-        result.push({ module, name: word, arity: arity(list, i + 1), definition, range });
+    function request(method, params) {
+        return new Promise((resolve, reject) => {
+            if (stopped) return reject(new Error('Language server unavailable'));
+            pending.set(++sequence, { resolve, reject });
+            send(method, params, sequence);
+        });
     }
-    return result;
-}
-
-async function locations(document, position, definitionsOnly, includeDeclaration, token) {
-    const selected = functions(document).find(f => f.range.contains(position));
-    if (!selected || !/^[a-z][\w@]*$/.test(selected.module)) return [];
-    const pattern = definitionsOnly ? '**/' + selected.module + '.erl' : '**/*.erl';
-    const files = await vscode.workspace.findFiles(pattern, '**/{bin,obj,.git,node_modules,_build}/**', undefined, token);
-    const results = [];
-    for (const uri of files) {
-        if (token.isCancellationRequested) break;
-        const doc = await vscode.workspace.openTextDocument(uri);
-        for (const item of functions(doc)) {
-            if (item.module !== selected.module || item.name !== selected.name || item.arity !== selected.arity) continue;
-            if (item.definition ? includeDeclaration : !definitionsOnly)
-                results.push(new vscode.Location(uri, item.range));
+    const range = r => new vscode.Range(r.start.line, r.start.character, r.end.line, r.end.character);
+    function receive(message) {
+        if (message.method === 'textDocument/publishDiagnostics') {
+            const p = message.params;
+            diagnostics.set(vscode.Uri.parse(p.uri), p.diagnostics.map(d => {
+                const item = new vscode.Diagnostic(range(d.range), d.message, vscode.DiagnosticSeverity.Error);
+                item.source = d.source;
+                item.code = d.code;
+                return item;
+            }));
         }
+        const item = pending.get(message.id);
+        if (!item) return;
+        pending.delete(message.id);
+        if (message.error) item.reject(new Error(message.error.message));
+        else item.resolve(message.result);
     }
-    return results;
-}
-
-exports.provideDefinition = (doc, pos, token) => locations(doc, pos, true, true, token);
-exports.provideReferences = (doc, pos, ctx, token) => locations(doc, pos, false, ctx.includeDeclaration, token);
-exports.provideDocumentSymbols = doc => functions(doc).filter(f => f.definition).map(f =>
-    new vscode.DocumentSymbol(f.name + '/' + f.arity, f.module, vscode.SymbolKind.Function, f.range, f.range));
-exports.provideEvaluatableExpression = (document, position) => {
-    const range = document.getWordRangeAtPosition(position, /[A-Z_][\w@]*/);
-    return range && new vscode.EvaluatableExpression(range);
+    server.stdout.on('data', chunk => {
+        buffer = Buffer.concat([buffer, chunk]);
+        for (;;) {
+            const split = buffer.indexOf('\r\n\r\n');
+            if (split < 0) return;
+            const size = Number(buffer.toString('ascii', 0, split).split(':')[1]);
+            const end = split + 4 + size;
+            if (buffer.length < end) return;
+            receive(JSON.parse(buffer.toString('utf8', split + 4, end)));
+            buffer = buffer.subarray(end);
+        }
+    });
+    const file = doc => ({ uri: doc.uri.toString(), version: doc.version });
+    function open(doc) {
+        if (vscode.languages.match(selector, doc))
+            send('textDocument/didOpen', { textDocument: { ...file(doc), languageId: 'erlang', text: doc.getText() } });
+    }
+    const ready = request('initialize', {
+        processId: process.pid, capabilities: {},
+        workspaceFolders: vscode.workspace.workspaceFolders?.map(f => ({ name: f.name, uri: f.uri.toString() }))
+    }).then(() => {
+        send('initialized', {});
+        vscode.workspace.textDocuments.forEach(open);
+        context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(open),
+            vscode.workspace.onDidChangeTextDocument(({ document: doc, contentChanges }) => {
+                if (contentChanges.length && vscode.languages.match(selector, doc))
+                    send('textDocument/didChange', { textDocument: file(doc), contentChanges: [{ text: doc.getText() }] });
+            }),
+            vscode.workspace.onDidCloseTextDocument(doc => {
+                if (vscode.languages.match(selector, doc)) send('textDocument/didClose', { textDocument: file(doc) });
+            }));
+    });
+    const query = async (method, doc, position, context) => {
+        await ready;
+        return request('textDocument/' + method, { textDocument: file(doc), position: position && { line: position.line, character: position.character }, context });
+    };
+    const locations = items => (items || []).map(i => new vscode.Location(vscode.Uri.parse(i.uri), range(i.range)));
+    const provider = {
+        provideDefinition: (d, p) => query('definition', d, p).then(locations),
+        provideReferences: (d, p, c) => query('references', d, p, c).then(locations),
+        async provideDocumentSymbols(d) {
+            return (await query('documentSymbol', d)).map(i => new vscode.DocumentSymbol(
+                i.name, i.detail, vscode.SymbolKind.Function, range(i.range), range(i.selectionRange)));
+        },
+        async provideHover(d, p) {
+            const item = await query('hover', d, p);
+            if (!item) return;
+            const text = new vscode.MarkdownString().appendText(item.contents.value);
+            return new vscode.Hover(text, range(item.range));
+        },
+        async provideCompletionItems(d, p) {
+            return (await query('completion', d, p)).map(i => {
+                const item = new vscode.CompletionItem(i.label, vscode.CompletionItemKind.Function);
+                item.insertText = i.insertText;
+                item.detail = i.detail;
+                return item;
+            });
+        },
+        provideEvaluatableExpression(document, position) {
+            const selected = document.getWordRangeAtPosition(position, /[A-Z_][\w@]*/);
+            return selected && new vscode.EvaluatableExpression(selected);
+        }
+    };
+    const api = vscode.languages;
+    context.subscriptions.push(api.registerDocumentSymbolProvider(selector, provider),
+        api.registerDefinitionProvider(selector, provider), api.registerReferenceProvider(selector, provider),
+        api.registerHoverProvider(selector, provider), api.registerCompletionItemProvider(selector, provider, ':'),
+        api.registerEvaluatableExpressionProvider(selector, provider));
+    return ready;
 };

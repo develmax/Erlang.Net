@@ -1,0 +1,19 @@
+<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+  <TemplateData>
+    <Name>Erlang EUnit Tests</Name>
+    <Description>EUnit tests for CLR and BEAM using Erlang.Net.Sdk.</Description>
+    <ProjectType>Erlang</ProjectType>
+    <DefaultName>ErlangEUnitTests</DefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <CreateNewFolder>true</CreateNewFolder>
+    <LanguageTag>Erlang</LanguageTag>
+    <PlatformTag>Windows</PlatformTag>
+    <ProjectTypeTag>test</ProjectTypeTag>
+    <TemplateID>Erlang.Net.test</TemplateID>
+  </TemplateData>
+  <TemplateContent>
+    <Project File="ErlangProject.erlproj" TargetFileName="$safeprojectname$.erlproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="test\example_tests.erl" OpenInEditor="true">example_tests.erl</ProjectItem>
+    </Project>
+  </TemplateContent>
+</VSTemplate>

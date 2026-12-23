@@ -1,0 +1,19 @@
+<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+  <TemplateData>
+    <Name>Erlang Console</Name>
+    <Description>Console application running on .NET using Erlang.Net.Sdk.</Description>
+    <ProjectType>Erlang</ProjectType>
+    <DefaultName>ErlangConsole</DefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <CreateNewFolder>true</CreateNewFolder>
+    <LanguageTag>Erlang</LanguageTag>
+    <PlatformTag>Windows</PlatformTag>
+    <ProjectTypeTag>console</ProjectTypeTag>
+    <TemplateID>Erlang.Net.console</TemplateID>
+  </TemplateData>
+  <TemplateContent>
+    <Project File="ErlangProject.erlproj" TargetFileName="$safeprojectname$.erlproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="src\hello.erl" OpenInEditor="true">hello.erl</ProjectItem>
+    </Project>
+  </TemplateContent>
+</VSTemplate>

@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Register .erlproj through the installed Common Project System and expose an MSBuild property rule. Reuse the NuGet and Test Explorer hosts. Package the same compiler-backed stdio language server beside both editor clients. Keep editor dependencies outside application publish output. [Evidence](validation/part-2663/README.md).
+
 ## Part 2662 - Compiler debug maps and Visual Studio 2026
 
 Generate probes on the shared expanded forms. Evaluate tail-call arguments before a frame replacement and leave the call last. Use a read-only guard subset and existing term ordering. Reuse the installed Visual Studio Debug Adapter Host through a classic editor MEF extension. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)

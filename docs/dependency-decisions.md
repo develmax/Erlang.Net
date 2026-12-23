@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2663 - Erlang project and language services
+
+Use the installed Visual Studio Common Project System, managed project capabilities, NuGet, Test Explorer and language client contracts. The existing compiler and .NET JSON APIs provide the shared language service. No Visual Studio binaries are distributed. Build against the installed Visual Studio 2026 SDK.
+
 ## Part 2662 - Compiler debugging and Visual Studio 2026
 
 Use the existing EPP forms and Erlang term comparisons. The Windows VSIX references the installed Visual Studio 18 editor and shell contracts, WPF and .NET Framework 4.8 at build time. The existing Visual Studio Debug Adapter Host launches the same .NET debug host. No IDE or third-party binaries are redistributed. Original extension code is Apache-2.0.

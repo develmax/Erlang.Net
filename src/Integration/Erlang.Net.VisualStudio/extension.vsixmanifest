@@ -3,7 +3,7 @@
   <Metadata>
     <Identity Id="Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361" Version="0.1.0" Language="en-US" Publisher="Erlang.Net" />
     <DisplayName>Erlang.Net for Visual Studio 2026</DisplayName>
-    <Description xml:space="preserve">Navigate Erlang files and debug .erlproj applications on CLR or BEAM.</Description>
+    <Description xml:space="preserve">Create, build and test Erlang projects, navigate source and debug on CLR or BEAM.</Description>
     <License>LICENSE</License>
   </Metadata>
   <Installation>
@@ -16,6 +16,8 @@
     <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,19.0)" DisplayName="Visual Studio core editor" />
   </Prerequisites>
   <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Erlang.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.ProjectTemplate" Path="ProjectTemplates" />
     <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Erlang.Net.VisualStudio.dll" />
   </Assets>
 </PackageManifest>

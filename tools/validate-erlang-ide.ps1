@@ -36,7 +36,7 @@ try {
     }
     $lines = @(Get-Content $env:ERLANG_IDE_REPORT | Where-Object { $_.StartsWith('PASS ') })
     $lines
-    if ($process.ExitCode -ne 0 -or $lines.Count -ne 5) { throw "VS Code checks failed in $Work" }
+    if ($process.ExitCode -ne 0 -or $lines.Count -ne 7) { throw "VS Code checks failed in $Work" }
 } finally {
     $env:NUGET_PACKAGES = $previousCache
     $env:ERLANG_IDE_REPORT = $previousReport

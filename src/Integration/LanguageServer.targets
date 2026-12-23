@@ -1,0 +1,12 @@
+<Project>
+  <Target Name="PackageLanguageServer" BeforeTargets="Pack">
+    <PropertyGroup>
+      <ServerBin>$(MSBuildThisFileDirectory)Erlang.LanguageServer/bin/Release/net10.0</ServerBin>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(ServerBin)/Erlang.LanguageServer.dll')" Text="Build Erlang.LanguageServer in Release before packing." />
+    <ItemGroup>
+      <ServerFile Include="$(ServerBin)/*.dll;$(ServerBin)/Erlang.LanguageServer.*json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ServerFile)" DestinationFolder="$(ServerStage)/server" />
+  </Target>
+</Project>

@@ -30,14 +30,42 @@ dotnet pack Maths/Maths.erlproj -c Release -o packages
 Build the Windows x64 VSIX using the installed Visual Studio 2026 editor assemblies and .NET Framework 4.8 targeting pack. The default installation path is Community. For another installation pass `-p:VsRoot="C:\path\to\Visual Studio\18\Professional"`.
 
 ```powershell
+dotnet build src/Integration/Erlang.LanguageServer -c Release
 dotnet msbuild src/Integration/Erlang.Net.VisualStudio/Pack.proj
 ```
 
 Install artifacts/vs2026/Erlang.Net.VS2026.vsix, restart the IDE and check that **Erlang.Net for Visual Studio 2026** is enabled. The extension and the VS Code VSIX are separate packages. Both require the updated SDK on the configured NuGet feed. Use a fresh package cache when reusing a local version.
 
+### Projects in Solution Explorer
+
+Use a trusted folder with a NuGet.Config pointing at a feed containing Erlang.Net.Sdk 0.1.0 and its matching runtime, compiler and test packages. Install the .NET desktop build tools, NuGet and Test Explorer. Visual Studio Community 18.11 x64 was exercised with desktop MSBuild 18.11 and .NET 10. The SDK uses the .NET task host for compiler tasks. Older Visual Studio and MSBuild versions are unverified.
+
+1. Choose **Create a new project**, search for Erlang and select **Erlang Console**, **Erlang Library** or **Erlang EUnit Tests**. To reuse an existing project, open its .erlproj or use **Add > Existing Project**. Save the solution to preserve the project type.
+2. Expand src or test and Dependencies. Use **Manage NuGet Packages** on the project for PackageReference packages. Configure SDK resolution through NuGet.Config before opening the project. Keep the SDK version in the Project Sdk attribute. ProjectReference entries such as `<ProjectReference Include="../Calc/Calc.erlproj" />` belong in an ItemGroup.
+3. In **Properties > Erlang**, select Clr, Beam or Both, then set the default engine for Both. Optional settings include the entry point, OTP application, comparison flag, OTP root and test timeout. Edit module overrides in the project XML.
+4. Build the solution to generate test catalogs. Open **Test Explorer** and run the discovered cases. A test project with both backends can show two rows for a single EUnit function. Rebuild after changing test sources. Use the editor margin below to launch the Erlang debugger.
+
+For tools writing .slnx directly, use the type saved by Visual Studio.
+
+```xml
+<Solution>
+  <Project Path="Demo/Demo.erlproj" Type="89329eb4-1664-4e2d-bfc1-5881f97f1d01" />
+</Solution>
+```
+
+Run `pwsh -File tools/validate-erlang-vs2026.ps1 -Feed $Feed` to check the VSIX template files, desktop MSBuild and EUnit in a new folder. This script does not install an extension. See the [IDE validation record](validation/part-2663/README.md) for interactive checks.
+
+### Shared language service
+
+Both VSIX packages launch the same bundled Erlang.LanguageServer over standard input and output. It requires dotnet on PATH. Opening a file does not build the project or execute Erlang code. The compiler lexer indexes literal calls and function clauses in the current buffers. F12, references, document symbols, hover and completion after a literal module prefix use this index. Syntax diagnostics refresh on edits. Headers and sources with macros or preprocessing directives have limited diagnostics. Compiler builds remain the authority for expanded forms.
+
+The server reads local .erl files under the supplied workspace roots on demand, falling back to the document directory when no root is supplied. It skips hidden paths, links and build outputs, limits disk input to 2 MiB per file and bounds each query to 4096 directories and files combined. Very large workspaces may return partial results. Dynamic calls, imported aliases, macro-generated functions, variable modules and semantic refactoring are outside this index.
+
+### Debugging in Visual Studio
+
 Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/demo.erl) in the text editor. The top margin provides a function list, **Project…**, **Debug CLR** and **Debug BEAM**. If a folder has a single .erlproj the extension finds it by walking up from the source file. Select the executable project explicitly when starting from a library. Save other files before launching. The extension saves the active file and invokes dotnet build on the chosen project. Only launch projects you trust.
 
-Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000. The editor integration works with files and folders. This VSIX does not register a Solution Explorer project system or provide a full Erlang language service.
+Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000.
 
 ## Compiler debug maps and conditions
 
@@ -56,6 +84,7 @@ The compiler keeps direct tail calls in final position and replaces the correspo
 Use a trusted workspace, .NET 10 on PATH and the local SDK feed described above. Use a fresh NUGET_PACKAGES directory when reusing version 0.1.0. Build and install the extension from the repository root.
 
 ```powershell
+dotnet build src/Integration/Erlang.LanguageServer -c Release
 dotnet msbuild src/Integration/Erlang.Net.VSCode/Pack.proj
 code --install-extension artifacts/vscode/erlang-net-0.1.0.vsix
 ```

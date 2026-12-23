@@ -6,8 +6,27 @@
     <Framework>$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8</Framework>
     <Destination Condition="'$(Destination)' == ''">$(MSBuildThisFileDirectory)..\..\..\artifacts\vs2026</Destination>
     <Stage>$(Destination)\package</Stage>
+    <ServerStage>$(Stage)</ServerStage>
   </PropertyGroup>
-  <Target Name="Pack">
+  <Import Project="../LanguageServer.targets" />
+  <ItemGroup>
+    <Template Include="console;lib;test" />
+  </ItemGroup>
+  <Target Name="Templates" Inputs="%(Template.Identity)" Outputs="$(Destination)/template-inputs/%(Template.Identity)/unused">
+    <PropertyGroup>
+      <Kind>%(Template.Identity)</Kind>
+      <Content>../Erlang.Net.Templates/content/$(Kind)</Content>
+      <Folder>$(Destination)/template-inputs/$(Kind)</Folder>
+    </PropertyGroup>
+    <ItemGroup>
+      <TemplateFile Include="$(Content)/src/**/*.erl;$(Content)/test/**/*.erl" />
+    </ItemGroup>
+    <Copy SourceFiles="$(Content)/ErlangProject.erlproj;Templates/$(Kind).vstemplate" DestinationFolder="$(Folder)" />
+    <Copy SourceFiles="@(TemplateFile)" DestinationFolder="$(Folder)" />
+    <MakeDir Directories="$(Stage)/ProjectTemplates/Erlang" />
+    <ZipDirectory SourceDirectory="$(Folder)" DestinationFile="$(Stage)/ProjectTemplates/Erlang/$(Kind).zip" Overwrite="true" />
+  </Target>
+  <Target Name="Pack" DependsOnTargets="Templates">
     <Error Condition="!Exists('$(Ide)\devenv.exe')" Text="Set VsRoot to the Visual Studio 2026 installation directory." />
     <MakeDir Directories="$(Stage)" />
     <ItemGroup>
@@ -15,11 +34,12 @@
       <EditorDll Include="CoreUtility;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
       <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
       <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />
+      <Dependencies Include="$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll;$(Ide)\CommonExtensions\Microsoft\LanguageServer\Microsoft.VisualStudio.LanguageServer.Client.dll" />
       <Source Include="*.cs" />
     </ItemGroup>
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"
          TargetType="Library" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
-    <Copy SourceFiles="extension.vsixmanifest;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
     <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)\Erlang.Net.VS2026.vsix" Overwrite="true" />
   </Target>
 </Project>

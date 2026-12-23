@@ -61,13 +61,13 @@ try {
         $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, "Debug $backend"))
         $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Wait-Editor { $dte.Debugger.CurrentMode -eq 2 -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 6 } 'entry breakpoint'
-        if ($dte.Debugger.CurrentStackFrame.FunctionName -ne "demo:main/1 [$backend]" -or
-            $dte.Debugger.GetExpression('Args').Value -ne '[]') { throw 'Wrong entry frame' }
+        Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:main/1 [$backend]" -and
+            $dte.Debugger.GetExpression('Args').Value -eq '[]' } 'entry frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend toolbar, breakpoint in demo.erl line 6 and Args=[]"
         $dte.Debugger.StepInto($false)
         Wait-Editor { $dte.ActiveDocument.FullName -eq $header -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 9 } 'included source'
-        if ($dte.Debugger.CurrentStackFrame.FunctionName -ne "demo:loop/2 [$backend]" -or
-            $dte.Debugger.GetExpression('N').Value -ne '20000') { throw 'Wrong loop frame' }
+        Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:loop/2 [$backend]" -and
+            $dte.Debugger.GetExpression('N').Value -eq '20000' } 'loop frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend step into steps.hrl line 9 and N=20000"
         $dte.Debugger.Go($false)
         Wait-Editor { $dte.Debugger.CurrentMode -eq 1 } 'session exit'

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+The editor indexes literal Erlang calls before expansion. Diagnostics are limited for preprocessed files. A workspace query has a bounded file scan and may omit results. Design-time builds skip code generation, so test discovery relies on an actual build. [Evidence](validation/part-2663/README.md).
+
 ## Part 2662 - Compiler debug maps and Visual Studio 2026
 
 Compiler probes use effective EPP positions. The debugger does not recreate a macro expansion stack or guarantee every nested binding. Catch filters stop at a selected handler. Uncaught covers the top-level entry call. Scheduling, retained values and execution cost can differ from a normal build. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)

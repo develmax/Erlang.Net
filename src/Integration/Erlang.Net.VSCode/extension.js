@@ -60,11 +60,7 @@ function activate(context) {
         }));
     }
     const selector = { scheme: 'file', pattern: '**/*.{erl,hrl}' };
-    const navigation = require('./navigation');
-    add(vscode.languages.registerDocumentSymbolProvider(selector, navigation),
-        vscode.languages.registerDefinitionProvider(selector, navigation),
-        vscode.languages.registerReferenceProvider(selector, navigation),
-        vscode.languages.registerEvaluatableExpressionProvider(selector, navigation));
+    return require('./navigation')(context, output, selector);
 }
 
 module.exports = { activate };

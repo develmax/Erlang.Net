@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Verified Visual Studio Community 18.11 x64 and desktop MSBuild 18.11 on Windows, plus VS Code in isolated profiles. The .NET task host runs Erlang build tasks. Other VS releases and architectures remain unverified. Existing BEAM and OTP runtime evidence is unchanged. [Evidence](validation/part-2663/README.md).
+
 ## Part 2662 - Compiler debug maps and Visual Studio 2026
 
 Windows x64 testing covers Visual Studio Community 18.11 and VS Code, both engines, a local library and an included function. Direct DAP checks cover conditional breakpoints, closure bindings, caught try handlers and unhandled entry errors. Runtime exports are unchanged. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
