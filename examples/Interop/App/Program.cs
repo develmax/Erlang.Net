@@ -9,6 +9,11 @@ var process = runtime.Spawn(async context =>
         throw new InvalidOperationException(result.ToString());
     Console.WriteLine(result);
 
+    var early = await runtime.Modules.Call(context, "main", "close_early");
+    if (!early.Equals(Term.Tuple(Term.A("locked"), Term.I(1))))
+        throw new InvalidOperationException(early.ToString());
+    Console.WriteLine(early);
+
     return Nil.Value;
 });
 

@@ -1,9 +1,16 @@
 -module(main).
--export([run/0, gate/2]).
+-export([run/0, close_early/0, gate/2]).
 
 run() ->
     self() ! unlock,
     self() ! pass,
+    self() ! pass,
+    gate(locked, 0).
+
+close_early() ->
+    self() ! unlock,
+    self() ! pass,
+    self() ! lock,
     self() ! pass,
     gate(locked, 0).
 

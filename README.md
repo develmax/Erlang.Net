@@ -1,3 +1,5 @@
+<img src="docs/brand/erlang-net.png" alt="Erlang.Net" width="96" />
+
 # Erlang.Net
 
 Erlang.Net is an Erlang compiler and runtime for .NET 10, written in C#. Compile Erlang to BEAM or C# and run supported modules on .NET.
@@ -11,6 +13,10 @@ The runtime includes Erlang terms, local processes and selective receive. See [C
 | Build generated `.g.cs` into a .NET application | [C# generation and registration](docs/project-guide.md#erlang-to-c) |
 
 **Compatibility target** — [Erlang/OTP 29.2.1](reference-baseline.json). In the [Windows release comparison](docs/validation/part-2641/README.md#repeated-image-checks), the target compiler passes matched **1,201/1,366 BEAM files** byte for byte. Reproducing the prebuild with a separate compiler profile and regenerated schemas matched **1,366/1,366**. See [runtime and C# validation](docs/validation/part-2643/README.md) for coverage and limitations.
+
+## Developer handbook
+
+[Start here](docs/handbook/Home.md) · [Components](docs/handbook/Components.md) · [Six executable sketches](docs/handbook/Cookbook.md) · [Release engineering](docs/handbook/Releases.md) · [Wiki](https://github.com/develmax/Erlang.Net/wiki) · [Pages](https://develmax.github.io/Erlang.Net/)
 
 ## Pure Erlang projects
 
