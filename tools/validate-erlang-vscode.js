@@ -21,7 +21,9 @@ exports.run = async function () {
         assert(symbols.some(s => s.name === 'main/1'));
         const refs = await vscode.commands.executeCommand('vscode.executeReferenceProvider', file, select);
         assert(refs.length >= 2);
-        log('PASS VS Code document symbols and references');
+        const workspace = await vscode.commands.executeCommand('vscode.executeWorkspaceSymbolProvider', 'price:add');
+        assert(workspace.some(item => item.name === 'add/1' && item.containerName === 'price'));
+        log('PASS VS Code document and workspace symbols and references');
         const hover = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, select);
         assert(hover.some(h => h.contents.some(c => c.value?.replaceAll('\\', '').includes('price:add/1'))), JSON.stringify(hover));
         const list = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider', file, new vscode.Position(6, 18));
@@ -41,6 +43,27 @@ exports.run = async function () {
                 await new Promise(resolve => setTimeout(resolve, 50));
             assert.equal(errors().length, count);
         };
+        const tokens = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', file);
+        assert(tokens?.data.length > 10);
+        log('PASS VS Code semantic tokens');
+        const rename = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file, select, 'calculate');
+        assert(rename.entries().length === 2);
+        assert(rename.entries().reduce((sum, [, items]) => sum + items.length, 0) === 3);
+        log('PASS VS Code cross-file rename including export');
+        await replace('-module(demo).\nrun(X) -> lists:map(fun(A) -> A end, X).\n');
+        const line = document.lineAt(1).text;
+        const options = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider', file,
+            new vscode.Position(1, line.indexOf('map')));
+        const map = options.items.find(i => i.label === 'map/2');
+        assert(map && map.detail.includes('Fun, List1'));
+        const help = await vscode.commands.executeCommand('vscode.executeSignatureHelpProvider', file,
+            new vscode.Position(1, line.lastIndexOf('X')));
+        assert(help?.activeParameter === 1 && help.signatures.some(s => s.label.includes('map(Fun, List1)')));
+        log('PASS VS Code OTP completion and signature help');
+        const actions = await vscode.commands.executeCommand('vscode.executeCodeActionProvider', file,
+            new vscode.Range(1, 0, 1, 3), 'refactor.rewrite');
+        assert(actions.some(a => a.title === 'Export run/1'));
+        log('PASS VS Code export refactoring');
         await replace(original + '\nbad() -> "unterminated');
         await expectErrors(1);
         await replace(original);

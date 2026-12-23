@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample)
+param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense)
 $ErrorActionPreference = 'Stop'
 $Sample = (Resolve-Path $Sample).Path
 $file = Join-Path $Sample 'src/demo.erl'
@@ -78,4 +78,35 @@ try {
         $bp = $dte.Debugger.Breakpoints.Item(1)
         if ($bp.File -eq $file -and $bp.FileLine -eq 6) { $bp.Delete() }
     }
+}
+
+if ($IntelliSense) {
+    # Use the separate language fixture after debugging. The debug project is unchanged.
+    $source = (Resolve-Path "$Sample/insight.erl").Path
+    if ((Get-Content $source)[2] -ne 'run(X) -> lists:map(fun(A) -> A end, X).') {
+        throw 'Use the editor fixture documented in ERLANG_SDK.md'
+    }
+    $dte.ItemOperations.OpenFile($source) | Out-Null
+    Wait-Editor { $dte.ActiveDocument.FullName -eq $source } 'language fixture'
+    function Test-EditorPopup([string]$Pattern) {
+        foreach ($window in $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId))) {
+            foreach ($element in $window.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+                if ($element.Current.Name -match $Pattern) { return $true }
+            }
+        }
+        return $false
+    }
+    $dte.ActiveDocument.Selection.MoveToLineAndOffset(3, 38)
+    $dte.ExecuteCommand('Edit.ParameterInfo')
+    Wait-Editor { Test-EditorPopup 'OTP-29\.2\.1 .*lists:map/2' } 'OTP documentation'
+    Write-Output 'PASS Visual Studio 2026 OTP signature help and documentation'
+    $dte.ActiveDocument.Selection.MoveToLineAndOffset(3, 17)
+    try {
+        $dte.ExecuteCommand('Edit.ListMembers')
+    } catch [System.Runtime.InteropServices.COMException] {
+        # When completion is already visible the command can return E_FAIL.
+        if ($_.Exception.HResult -ne -2147467259) { throw }
+    }
+    Wait-Editor { Test-EditorPopup '^mapfoldl/3' } 'module completion'
+    Write-Output 'PASS Visual Studio 2026 lists module completion'
 }

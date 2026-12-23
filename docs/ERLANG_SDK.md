@@ -57,9 +57,29 @@ Run `pwsh -File tools/validate-erlang-vs2026.ps1 -Feed $Feed` to check the VSIX 
 
 ### Shared language service
 
-Both VSIX packages launch the same bundled Erlang.LanguageServer over standard input and output. It requires dotnet on PATH. Opening a file does not build the project or execute Erlang code. The compiler lexer indexes literal calls and function clauses in the current buffers. F12, references, document symbols, hover and completion after a literal module prefix use this index. Syntax diagnostics refresh on edits. Headers and sources with macros or preprocessing directives have limited diagnostics. Compiler builds remain the authority for expanded forms.
+Both VSIX packages launch Erlang.LanguageServer on .NET 10 over standard input and output. Keep dotnet on PATH. Opening a source file never builds a project or runs Erlang code. See the [validation record](validation/part-2664/README.md) for the tested commands and boundaries.
 
-The server reads local .erl files under the supplied workspace roots on demand, falling back to the document directory when no root is supplied. It skips hidden paths, links and build outputs, limits disk input to 2 MiB per file and bounds each query to 4096 directories and files combined. Very large workspaces may return partial results. Dynamic calls, imported aliases, macro-generated functions, variable modules and semantic refactoring are outside this index.
+| Task | Example |
+| --- | --- |
+| Complete a call | Type `lists:` and choose `map/2`. The inserted text is the function name. Use `(` and `,` to request the signature and active parameter. |
+| Inspect code | Hover over `map`, a macro or a record. Use F12 for workspace declarations and Shift+F12 for references. Search workspace symbols by a substring of `module:name/arity`. |
+| Use header definitions | Include a header, then type `?`, `#`, `#user{` or `U#user.`. File buffers take precedence over saved files. |
+| Refactor | Rename a static function or variable with the editor rename command. Review edits before applying. Use code actions on a local function to export it or on an undefined export to create a stub raising `not_implemented`. |
+| Highlight | Use an editor theme with semantic highlighting enabled. The server supplies full and range tokens for functions, variables, modules, macros, records, fields, literals, keywords, operators, comments and inactive forms. Rendering and shortcuts depend on the IDE. |
+
+The build derives a local catalog from [the OTP inventory](otp-inventory.json), retained OTP source specifications and available short descriptions. The two clients share the same data and bundled public headers. No external OTP installation or network lookup is required for these suggestions. OTP API presence is independent of execution support on either .NET engine. Parameters without a usable spec are numbered. BIF suggestions can include functions requiring explicit qualification.
+
+The editor evaluates local includes, include_lib paths, simple module aliases and conditional forms such as `-ifdef`, `-ifndef`, `-if(defined(NAME))`, `-elif(?OTP_RELEASE >= 29)`, `-else`, `-endif` and `-undef`. This is a source index. Build for full EPP expansion, parse transforms, configured include paths and compiler diagnostics. Dynamic calls and generated forms may be absent from references. Variable renames distinguish simple anonymous fun parameters from captures. Complex branches, macro-dependent bindings and comprehensions are rejected for variable rename. Function edits cover statically resolved names, arity references, specs, imports and exports in the indexed workspace. Quoted function names and ambiguous definitions require manual review.
+
+The server applies UTF-16 edits in sequence, relexes the changed document and invalidates dependents of changed headers. It watches the workspace roots supplied at initialization, falling back to the first document directory. Reopen the workspace after changing roots. A first global query can populate the index lazily. Discovery excludes typical build directories, links and hidden entries. Disk files above 2 MiB and very large workspaces (8192 discovery budget) may produce partial results. Workspace symbol queries return up to 512 matches.
+
+To reproduce the Visual Studio IntelliSense smoke check, copy the following into `insight.erl` next to the isolated sample project, outside src. Use consistent line endings. Run the existing Visual Studio validation script with `-IntelliSense` as described in the validation record.
+
+```erlang
+-module(insight).
+-export([run/1]).
+run(X) -> lists:map(fun(A) -> A end, X).
+```
 
 ### Debugging in Visual Studio
 
@@ -118,7 +138,7 @@ Copy [SdkDebug](../examples/SdkDebug) into the workspace and open the copied pro
 1. On line 7 inspect Base and expand Order. The value of Base is 40. Total is still unbound.
 2. Press F11 to enter price:add/1. The stack shows the actual engine for each frame. Inspect Fee and Rest, or select the caller to inspect Order.
 3. Press F10 and watch Result become 42. Step into the case branch to see Amount and Items bound by its pattern. Shift+F11 returns to demo with Total bound. F5 continues execution.
-4. In the editor use F12 on add, Shift+F12 for references and Ctrl+Shift+O for functions. Static navigation matches Erlang filenames, literal module names, function names and arity. It does not expand macros, resolve dynamic apply, imports or infer variable-based remote modules.
+4. In the editor use F12 on add, Shift+F12 for references and Ctrl+Shift+O for functions. See the [shared language service](#shared-language-service) for OTP completion, navigation and refactoring limits.
 
 ### Debug build and execution
 

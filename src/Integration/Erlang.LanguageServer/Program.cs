@@ -2,10 +2,16 @@ using System.Text;
 using System.Text.Json;
 using Erlang.LanguageServer;
 
+if (args is ["--catalog", var repository])
+{
+    Catalog.Generate(repository);
+
+    return 0;
+}
+
 var input = new BufferedStream(Console.OpenStandardInput());
 var output = Console.OpenStandardOutput();
-var open = new Dictionary<string, Document>();
-var roots = new HashSet<string>();
+using var workspace = new Workspace();
 bool shutdown = false;
 
 while (Read() is { } request)
@@ -39,12 +45,17 @@ object? Dispatch(string? method, JsonElement p)
         {
             capabilities = new
             {
-                textDocumentSync = 1,
+                textDocumentSync = 2,
                 definitionProvider = true,
+                workspaceSymbolProvider = true,
                 referencesProvider = true,
                 documentSymbolProvider = true,
                 hoverProvider = true,
-                completionProvider = new { triggerCharacters = new[] { ":" } }
+                renameProvider = new { prepareProvider = true },
+                codeActionProvider = true,
+                semanticTokensProvider = new { legend = new { tokenTypes = Document.Legend, tokenModifiers = Array.Empty<string>() }, full = true, range = true },
+                signatureHelpProvider = new { triggerCharacters = new[] { "(", "," } },
+                completionProvider = new { triggerCharacters = new[] { ":", "?", "#", "{", "." } }
             }
         };
     }
@@ -54,29 +65,47 @@ object? Dispatch(string? method, JsonElement p)
 
         return null;
     }
+    if (method == "erlang/indexStatus") return new { workspace.Parsed, workspace.Partial };
+    if (method == "workspace/symbol")
+    {
+        workspace.Refresh();
+        string query = p.GetProperty("query").GetString() ?? "";
+
+        return (from source in workspace.Documents()
+                from symbol in source.Symbols.Where(s => s.Definition).DistinctBy(s => s.Key)
+                where $"{symbol.Key.Module}:{symbol.Key.Label}".Contains(query, StringComparison.OrdinalIgnoreCase)
+                select new
+                {
+                    name = symbol.Key.Label,
+                    kind = 12,
+                    containerName = source.Module,
+                    location = new { uri = new Uri(source.FilePath).AbsoluteUri, range = source.Range(symbol.Start, symbol.End) }
+                }).Take(512);
+    }
     if (method is null || !method.StartsWith("textDocument/")) throw new NotSupportedException(method);
+    workspace.Refresh();
     var file = p.GetProperty("textDocument");
     var uri = new Uri(file.GetProperty("uri").GetString()!);
     if (!uri.IsFile || uri.IsUnc) return null;
     var path = LocalPath(uri);
     if (method is "textDocument/didOpen" or "textDocument/didChange" or "textDocument/didClose")
     {
-        open.Remove(path);
-        if (method != "textDocument/didClose")
+        string? text = method switch
         {
-            var change = method.EndsWith("Open") ? file : p.GetProperty("contentChanges").EnumerateArray().Last();
-            open[path] = new Document(path, change.GetProperty("text").GetString()!, true);
-        }
-        Send(new
-        {
-            jsonrpc = "2.0",
-            method = "textDocument/publishDiagnostics",
-            @params = new { uri, diagnostics = open.GetValueOrDefault(path)?.Diagnostics ?? [] }
-        });
+            "textDocument/didOpen" => file.GetProperty("text").GetString(),
+            "textDocument/didChange" => workspace.Apply(path, p.GetProperty("contentChanges")),
+            _ => null
+        };
+        workspace.Change(path, text);
+        var diagnostics = text == null ? [] : workspace.Get(path)!.Diagnostics;
+        Send(new { jsonrpc = "2.0", method = "textDocument/publishDiagnostics", @params = new { uri, diagnostics } });
 
         return null;
     }
-    if (!open.TryGetValue(path, out var doc)) return null;
+    var doc = workspace.Get(path);
+    if (doc == null) return null;
+
+    int Offset(JsonElement pos) => doc.Offset(pos.GetProperty("line").GetInt32(), pos.GetProperty("character").GetInt32());
     if (method == "textDocument/documentSymbol")
         return doc.Symbols.Where(x => x.Definition).DistinctBy(x => x.Key).Select(x =>
         {
@@ -84,43 +113,31 @@ object? Dispatch(string? method, JsonElement p)
 
             return new { name = x.Key.Label, detail = x.Key.Module, kind = 12, range, selectionRange = range };
         });
-    var pos = p.GetProperty("position");
-    int offset = doc.Offset(pos.GetProperty("line").GetInt32(), pos.GetProperty("character").GetInt32());
-    if (method == "textDocument/completion")
+    if (method == "textDocument/semanticTokens/full") return doc.Semantic(0, int.MaxValue);
+    if (method is "textDocument/semanticTokens/range" or "textDocument/codeAction")
     {
-        int end = offset;
-        while (end > 0 && Identifier(doc.Text[end - 1])) end--;
-        string module = doc.Module;
-        if (end > 0 && doc.Text[end - 1] == ':')
-        {
-            int start = --end;
-            while (start > 0 && Identifier(doc.Text[start - 1])) start--;
-            module = doc.Text[start..end];
-        }
+        var range = p.GetProperty("range");
+        var start = range.GetProperty("start");
+        var end = range.GetProperty("end");
+        if (method.EndsWith("codeAction")) return doc.Fixes(Offset(start), Offset(end));
 
-        return Documents(path).SelectMany(pair => pair.Value.Symbols)
-            .Where(x => x.Definition && x.Key.Module == module).Select(x => x.Key).Distinct()
-            .Select(x => new { label = x.Label, kind = 3, insertText = x.Name, detail = x.Module });
+        return doc.Semantic(start.GetProperty("line").GetInt32(), end.GetProperty("line").GetInt32());
     }
-    var item = doc.Symbols.FirstOrDefault(x => x.Start <= offset && offset <= x.End);
-    if (item == null) return null;
-    if (method == "textDocument/hover")
-        return new
-        {
-            contents = new { kind = "plaintext", value = $"{item.Key.Module}:{item.Key.Label}" },
-            range = doc.Range(item.Start, item.End)
-        };
-    if (method is not ("textDocument/definition" or "textDocument/references")) throw new NotSupportedException(method);
-    bool references = method.EndsWith("references");
-    bool include = !references || p.GetProperty("context").GetProperty("includeDeclaration").GetBoolean();
+    int offset = Offset(p.GetProperty("position"));
+    if (method == "textDocument/completion") return doc.Complete(workspace, offset);
+    if (method == "textDocument/signatureHelp") return doc.Signature(workspace, offset);
+    if (method is not ("textDocument/definition" or "textDocument/references" or "textDocument/hover" or
+        "textDocument/rename" or "textDocument/prepareRename")) throw new NotSupportedException(method);
+    bool include = method != "textDocument/references" || p.GetProperty("context").GetProperty("includeDeclaration").GetBoolean();
 
-    return from pair in Documents(path)
-           from symbol in pair.Value.Symbols
-           where symbol.Key == item.Key && (symbol.Definition ? include : references)
-           select new { uri = new Uri(pair.Key).AbsoluteUri, range = pair.Value.Range(symbol.Start, symbol.End) };
+    return doc.Lookup(
+        workspace,
+        method,
+        offset,
+        method == "textDocument/rename" ? p.GetProperty("newName").GetString()! : null,
+        include
+    );
 }
-
-static bool Identifier(char c) => char.IsLetterOrDigit(c) || c is '_' or '@';
 
 // VS Code percent-encodes the drive separator (file:///c%3A/...).
 static string LocalPath(Uri uri)
@@ -135,51 +152,7 @@ static string LocalPath(Uri uri)
 void AddRoot(string? value)
 {
     if (Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.IsFile && !uri.IsUnc)
-        roots.Add(LocalPath(uri));
-}
-
-IEnumerable<KeyValuePair<string, Document>> Documents(string path)
-{
-    foreach (var pair in open) yield return pair;
-    var seen = new HashSet<string>(open.Keys, OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-    var pending = new Queue<string>(roots);
-    if (pending.Count == 0) pending.Enqueue(Path.GetDirectoryName(path)!);
-    var options = new EnumerationOptions { AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden };
-    int budget = 4096;
-    while (pending.TryDequeue(out var dir) && --budget > 0)
-    {
-        string[] entries;
-        try
-        {
-            entries = Directory.GetFileSystemEntries(dir, "*", options);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            continue;
-        }
-        foreach (var entry in entries)
-        {
-            if (Directory.Exists(entry))
-            {
-                if (Path.GetFileName(entry) is not ("obj" or "bin" or "node_modules" or "_build" or "artifacts"))
-                    pending.Enqueue(entry);
-                continue;
-            }
-            if (!entry.EndsWith(".erl") || !seen.Add(entry)) continue;
-            if (--budget <= 0) yield break;
-            Document doc;
-            try
-            {
-                if (new FileInfo(entry).Length > 2097152) continue;
-                doc = new Document(entry, File.ReadAllText(entry), false);
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                continue;
-            }
-            yield return new(entry, doc);
-        }
-    }
+        workspace.Add(LocalPath(uri));
 }
 
 JsonElement? Read()

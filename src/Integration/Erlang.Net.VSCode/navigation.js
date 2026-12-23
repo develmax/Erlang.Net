@@ -69,16 +69,25 @@ module.exports = function connect(context, output, selector) {
         if (vscode.languages.match(selector, doc))
             send('textDocument/didOpen', { textDocument: { ...file(doc), languageId: 'erlang', text: doc.getText() } });
     }
+    const semantic = new vscode.EventEmitter();
+    context.subscriptions.push(semantic);
     const ready = request('initialize', {
         processId: process.pid, capabilities: {},
         workspaceFolders: vscode.workspace.workspaceFolders?.map(f => ({ name: f.name, uri: f.uri.toString() }))
-    }).then(() => {
+    }).then(response => {
+        const legend = response.capabilities.semanticTokensProvider.legend;
+        context.subscriptions.push(vscode.languages.registerDocumentSemanticTokensProvider(selector, provider,
+            new vscode.SemanticTokensLegend(legend.tokenTypes, legend.tokenModifiers)));
         send('initialized', {});
         vscode.workspace.textDocuments.forEach(open);
         context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(open),
             vscode.workspace.onDidChangeTextDocument(({ document: doc, contentChanges }) => {
                 if (contentChanges.length && vscode.languages.match(selector, doc))
-                    send('textDocument/didChange', { textDocument: file(doc), contentChanges: [{ text: doc.getText() }] });
+                    send('textDocument/didChange', { textDocument: file(doc), contentChanges: contentChanges.map(({ range, text }) => ({
+                        range: { start: { line: range.start.line, character: range.start.character },
+                            end: { line: range.end.line, character: range.end.character } }, text
+                    })) });
+                if (contentChanges.length && doc.fileName.endsWith('.hrl')) semantic.fire();
             }),
             vscode.workspace.onDidCloseTextDocument(doc => {
                 if (vscode.languages.match(selector, doc)) send('textDocument/didClose', { textDocument: file(doc) });
@@ -89,7 +98,60 @@ module.exports = function connect(context, output, selector) {
         return request('textDocument/' + method, { textDocument: file(doc), position: position && { line: position.line, character: position.character }, context });
     };
     const locations = items => (items || []).map(i => new vscode.Location(vscode.Uri.parse(i.uri), range(i.range)));
+    function workspaceEdit(result) {
+        if (!result) return undefined;
+        const edit = new vscode.WorkspaceEdit();
+        for (const [uri, changes] of Object.entries(result.changes)) {
+            for (const change of changes) edit.replace(vscode.Uri.parse(uri), range(change.range), change.newText);
+        }
+        return edit;
+    }
     const provider = {
+        onDidChangeSemanticTokens: semantic.event,
+        async provideWorkspaceSymbols(query) {
+            await ready;
+            const items = await request('workspace/symbol', { query });
+            return items.map(i => new vscode.SymbolInformation(i.name, vscode.SymbolKind.Function,
+                i.containerName, new vscode.Location(vscode.Uri.parse(i.location.uri), range(i.location.range))));
+        },
+        async provideDocumentSemanticTokens(doc) {
+            const result = await query('semanticTokens/full', doc);
+            return new vscode.SemanticTokens(Uint32Array.from(result.data));
+        },
+        async provideSignatureHelp(doc, pos) {
+            const result = await query('signatureHelp', doc, pos);
+            if (!result) return;
+            const help = new vscode.SignatureHelp();
+            help.activeSignature = result.activeSignature;
+            help.activeParameter = result.activeParameter;
+            help.signatures = result.signatures.map(s => {
+                const signature = new vscode.SignatureInformation(s.label, s.documentation);
+                signature.parameters = s.parameters.map(p => new vscode.ParameterInformation(p.label));
+                return signature;
+            });
+            return help;
+        },
+        async prepareRename(doc, pos) {
+            const target = await query('prepareRename', doc, pos);
+            if (!target) throw new Error('Select an Erlang function or variable.');
+            return { range: range(target.range), placeholder: target.placeholder };
+        },
+        async provideRenameEdits(doc, pos, newName) {
+            await ready;
+            return workspaceEdit(await request('textDocument/rename', { textDocument: file(doc),
+                position: { line: pos.line, character: pos.character }, newName }));
+        },
+        async provideCodeActions(doc, selection) {
+            await ready;
+            const point = p => ({ line: p.line, character: p.character });
+            const actions = await request('textDocument/codeAction', { textDocument: file(doc),
+                range: { start: point(selection.start), end: point(selection.end) }, context: { diagnostics: [] } });
+            return actions.map(item => {
+                const action = new vscode.CodeAction(item.title, item.kind === "quickfix" ? vscode.CodeActionKind.QuickFix : vscode.CodeActionKind.RefactorRewrite);
+                action.edit = workspaceEdit(item.edit);
+                return action;
+            });
+        },
         provideDefinition: (d, p) => query('definition', d, p).then(locations),
         provideReferences: (d, p, c) => query('references', d, p, c).then(locations),
         async provideDocumentSymbols(d) {
@@ -104,7 +166,10 @@ module.exports = function connect(context, output, selector) {
         },
         async provideCompletionItems(d, p) {
             return (await query('completion', d, p)).map(i => {
-                const item = new vscode.CompletionItem(i.label, vscode.CompletionItemKind.Function);
+                const kinds = vscode.CompletionItemKind;
+                const kind = { 5: kinds.Field, 6: kinds.Variable, 9: kinds.Module, 21: kinds.Constant, 22: kinds.Struct };
+                const item = new vscode.CompletionItem(i.label, kind[i.kind] ?? kinds.Function);
+                item.documentation = i.documentation;
                 item.insertText = i.insertText;
                 item.detail = i.detail;
                 return item;
@@ -116,9 +181,11 @@ module.exports = function connect(context, output, selector) {
         }
     };
     const api = vscode.languages;
-    context.subscriptions.push(api.registerDocumentSymbolProvider(selector, provider),
+    context.subscriptions.push(api.registerWorkspaceSymbolProvider(provider), api.registerDocumentSymbolProvider(selector, provider),
         api.registerDefinitionProvider(selector, provider), api.registerReferenceProvider(selector, provider),
-        api.registerHoverProvider(selector, provider), api.registerCompletionItemProvider(selector, provider, ':'),
+        api.registerHoverProvider(selector, provider), api.registerCompletionItemProvider(selector, provider, ':', '?', '#', '{', '.'),
+        api.registerSignatureHelpProvider(selector, provider, '(', ','),
+        api.registerRenameProvider(selector, provider), api.registerCodeActionsProvider(selector, provider),
         api.registerEvaluatableExpressionProvider(selector, provider));
     return ready;
 };

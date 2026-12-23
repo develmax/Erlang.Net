@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2664 - Bundled OTP editor metadata
+
+Generate a local catalog from the pinned OTP 29.2.1 sources, ship the retained include files and OTP license in both extensions. No new library or service dependency. Keep the editor payload out of the application runtime.
+
 ## Part 2663 - Erlang project and language services
 
 Use the installed Visual Studio Common Project System, managed project capabilities, NuGet, Test Explorer and language client contracts. The existing compiler and .NET JSON APIs provide the shared language service. No Visual Studio binaries are distributed. Build against the installed Visual Studio 2026 SDK.

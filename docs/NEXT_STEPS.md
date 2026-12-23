@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2664 - Shared Erlang IntelliSense
+
+Extend editor mappings to full compiler EPP output, add clause flow for case and receive and measure latency on very large OTP workspaces. Continue the property and package mutation checks from part 2663. [Evidence](validation/part-2664/README.md).
+
 ## Part 2663 - Visual Studio projects and shared Erlang language service
 
 Exercise UI package mutations and property round trips in disposable profiles. Add incremental indexing and preprocessing-aware symbol resolution. Extend debug scopes to named recursive funs and comprehensions. [Evidence](validation/part-2663/README.md).

@@ -5,5 +5,7 @@
   <Default Extension="dll" ContentType="application/octet-stream" />
   <Default Extension="vsixmanifest" ContentType="text/xml" />
   <Default Extension="json" ContentType="application/json" />
+  <Default Extension="txt" ContentType="text/plain" />
+  <Default Extension="hrl" ContentType="text/plain" />
   <Override PartName="/LICENSE" ContentType="text/plain" />
 </Types>

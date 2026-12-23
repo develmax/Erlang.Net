@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2664 - Shared Erlang IntelliSense
+
+The catalog describes OTP 29.2.1 declarations. It confers no runtime compatibility or MFA registration. No changes to runtime engines, compiler output or the SDK package. [Evidence](validation/part-2664/README.md).
+
 ## Part 2663 - Visual Studio projects and shared Erlang language service
 
 Verified Visual Studio Community 18.11 x64 and desktop MSBuild 18.11 on Windows, plus VS Code in isolated profiles. The .NET task host runs Erlang build tasks. Other VS releases and architectures remain unverified. Existing BEAM and OTP runtime evidence is unchanged. [Evidence](validation/part-2663/README.md).

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2664 - Shared Erlang IntelliSense
+
+Both IDEs use the same local OTP catalog and incremental language index. Added semantic classification, signatures, workspace search, header completion, static rename and export actions. [Evidence](validation/part-2664/README.md).
+
 ## Part 2663 - Visual Studio projects and shared Erlang language service
 
 Visual Studio 2026 loaded three .erlproj projects with dependencies, built the solution and ran both EUnit rows. The new console wizard produced a runnable hello_world project. Both editors launched the shared language server and navigated across files. [Evidence](validation/part-2663/README.md).

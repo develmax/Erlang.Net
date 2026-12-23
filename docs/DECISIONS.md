@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2664 - Shared Erlang IntelliSense
+
+Generate completion metadata from the pinned inventory and Erlang source specifications at build time. Keep application execution and language-server analysis separate. Use the compiler lexer, cache documents and invalidate dependent modules on header edits. [Evidence](validation/part-2664/README.md).
+
 ## Part 2663 - Visual Studio projects and shared Erlang language service
 
 Register .erlproj through the installed Common Project System and expose an MSBuild property rule. Reuse the NuGet and Test Explorer hosts. Package the same compiler-backed stdio language server beside both editor clients. Keep editor dependencies outside application publish output. [Evidence](validation/part-2663/README.md).

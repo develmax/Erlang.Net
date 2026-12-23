@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2664 - Shared Erlang IntelliSense
+
+The editor processes a subset of EPP conditionals, includes and simple aliases. Runtime-dependent dispatch and generated identifiers can evade static rename. The full compiler remains authoritative for build diagnostics. [Evidence](validation/part-2664/README.md).
+
 ## Part 2663 - Visual Studio projects and shared Erlang language service
 
 The editor indexes literal Erlang calls before expansion. Diagnostics are limited for preprocessed files. A workspace query has a bounded file scan and may omit results. Design-time builds skip code generation, so test discovery relies on an actual build. [Evidence](validation/part-2663/README.md).

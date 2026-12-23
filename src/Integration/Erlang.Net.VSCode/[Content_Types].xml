@@ -5,5 +5,7 @@
   <Default Extension="md" ContentType="text/markdown" />
   <Default Extension="vsixmanifest" ContentType="text/xml" />
   <Default Extension="dll" ContentType="application/octet-stream" />
+  <Default Extension="txt" ContentType="text/plain" />
+  <Default Extension="hrl" ContentType="text/plain" />
   <Override PartName="/extension/LICENSE" ContentType="text/plain" />
 </Types>
