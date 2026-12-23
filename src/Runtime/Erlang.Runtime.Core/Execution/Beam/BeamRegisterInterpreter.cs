@@ -68,7 +68,7 @@ internal static partial class BeamRegisterInterpreter
         BeamExecutionIdentity execution,
         long? diagnosticInstructionBudget = null
     )
-        => Dispatch432(
+        => DispatchBeam(
             context,
             code,
             function,
@@ -88,9 +88,9 @@ internal static partial class BeamRegisterInterpreter
         BeamExecutionIdentity execution,
         long? diagnosticInstructionBudget = null,
         LocalFunctionInvocation? invocation = null,
-        SourceCodeLease? admittedLease647 = null
+        SourceCodeLease? admittedLease = null
     )
-        => Dispatch432(
+        => DispatchBeam(
             context,
             code,
             function,
@@ -100,6 +100,6 @@ internal static partial class BeamRegisterInterpreter
             SourceCodeAdmissionKind.Function,
             diagnosticInstructionBudget,
             invocation,
-            admittedLease647
+            admittedLease
         );
 }

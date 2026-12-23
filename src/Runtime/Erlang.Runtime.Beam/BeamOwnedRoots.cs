@@ -6,23 +6,23 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 {
     private readonly ProcessContext context;
     private readonly ProcessTermFrame frame;
-    private readonly BeamRootFrame holder553;
+    private readonly BeamRootFrame rootHolder;
     private readonly int[] first;
     private readonly int[] second;
     private readonly bool[] alternate;
     private readonly bool[] published;
-    private readonly bool[] reserved507;
-    private readonly BeamRootFrame.Interest?[] borrowed553;
-    private readonly bool[] pending553;
-    private readonly bool[] prepared553;
-    private readonly bool[] constructed553;
-    private readonly int[] pendingSlot553;
-    private readonly long[] generation553;
-    private readonly Term?[] pendingValue553;
-    private readonly Exception?[] cleanupFailures553;
-    private long nextGeneration553;
-    private int preparingIndex553 = -1;
-    private bool disposed553;
+    private readonly bool[] reservedSlots;
+    private readonly BeamRootFrame.Interest?[] borrowedRoots;
+    private readonly bool[] pendingSlots;
+    private readonly bool[] preparedSlots;
+    private readonly bool[] constructedSlots;
+    private readonly int[] pendingIndices;
+    private readonly long[] slotGenerations;
+    private readonly Term?[] pendingValues;
+    private readonly Exception?[] cleanupFailures;
+    private long nextGeneration;
+    private int preparingIndex = -1;
+    private bool disposed;
 
     internal BeamOwnedRoots(ProcessContext context, int count)
     {
@@ -30,21 +30,21 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         frame = context.TermHeap506.Enter();
         try
         {
-            holder553 = new(context.TermHeap506, frame);
+            rootHolder = new(context.TermHeap506, frame);
             ArgumentOutOfRangeException.ThrowIfNegative(count);
             first = new int[count];
             second = new int[count];
             alternate = new bool[count];
             published = new bool[count];
-            reserved507 = new bool[count];
-            borrowed553 = new BeamRootFrame.Interest?[count];
-            pending553 = new bool[count];
-            prepared553 = new bool[count];
-            constructed553 = new bool[count];
-            pendingSlot553 = new int[count];
-            generation553 = new long[count];
-            pendingValue553 = new Term?[count];
-            cleanupFailures553 = new Exception?[checked(count + 1)];
+            reservedSlots = new bool[count];
+            borrowedRoots = new BeamRootFrame.Interest?[count];
+            pendingSlots = new bool[count];
+            preparedSlots = new bool[count];
+            constructedSlots = new bool[count];
+            pendingIndices = new int[count];
+            slotGenerations = new long[count];
+            pendingValues = new Term?[count];
+            cleanupFailures = new Exception?[checked(count + 1)];
         }
         catch
         {
@@ -53,28 +53,28 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         }
     }
 
-    private void RequireOpen553()
+    private void RequireOpen()
     {
-        ObjectDisposedException.ThrowIf(disposed553, this);
-        holder553.RequireOpen();
+        ObjectDisposedException.ThrowIf(disposed, this);
+        rootHolder.RequireOpen();
     }
 
-    private void EnsureSlots507(int index)
+    private void EnsureSlots(int index)
     {
-        RequireOpen553();
-        if (reserved507[index]) return;
-        var pair = holder553.ReservePair();
+        RequireOpen();
+        if (reservedSlots[index]) return;
+        var pair = rootHolder.ReservePair();
         first[index] = pair.First;
         second[index] = pair.Second;
-        reserved507[index] = true;
+        reservedSlots[index] = true;
     }
 
     // Querying the bank never creates a pending/constructed operation stamp.
     private int Candidate(int index)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            EnsureSlots507(index);
+            EnsureSlots(index);
 
             return alternate[index] ? first[index] : second[index];
         }
@@ -82,42 +82,42 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 
     private int Current(int index) => alternate[index] ? second[index] : first[index];
 
-    private void ForgetPreparation553(int index)
+    private void ForgetPreparation(int index)
     {
-        if (preparingIndex553 == index) preparingIndex553 = -1;
-        pending553[index] = false;
-        prepared553[index] = false;
-        constructed553[index] = false;
-        generation553[index] = 0;
-        pendingValue553[index] = null;
+        if (preparingIndex == index) preparingIndex = -1;
+        pendingSlots[index] = false;
+        preparedSlots[index] = false;
+        constructedSlots[index] = false;
+        slotGenerations[index] = 0;
+        pendingValues[index] = null;
     }
 
-    private (int Slot, long Generation) CandidateForWrite553(int index)
+    private (int Slot, long Generation) CandidateForWrite(int index)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (preparingIndex553 >= 0)
-                throw new InvalidOperationException(BeamOwnedRootsNames.PendingPreparation553);
+            RequireOpen();
+            if (preparingIndex >= 0)
+                throw new InvalidOperationException(BeamOwnedRootsNames.PendingPreparation);
             int selected = Candidate(index);
-            if (!holder553.CanWrite(selected))
+            if (!rootHolder.CanWrite(selected))
             {
-                selected = holder553.Reserve();
+                selected = rootHolder.Reserve();
                 if (alternate[index]) first[index] = selected;
                 else second[index] = selected;
             }
-            long generation = checked(nextGeneration553 + 1);
-            nextGeneration553 = generation;
-            pending553[index] = true;
-            preparingIndex553 = index;
-            pendingSlot553[index] = selected;
-            generation553[index] = generation;
+            long generation = checked(nextGeneration + 1);
+            nextGeneration = generation;
+            pendingSlots[index] = true;
+            preparingIndex = index;
+            pendingIndices[index] = selected;
+            slotGenerations[index] = generation;
 
             return (selected, generation);
         }
     }
 
-    private void MarkPrepared553(
+    private void MarkPrepared(
         int index,
         int slot,
         long generation,
@@ -125,21 +125,21 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         bool constructed
     )
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (!pending553[index] || generation <= 0 || generation553[index] != generation
-                || pendingSlot553[index] != slot || !ReferenceEquals(frame.Read(slot), value))
+            RequireOpen();
+            if (!pendingSlots[index] || generation <= 0 || slotGenerations[index] != generation
+                || pendingIndices[index] != slot || !ReferenceEquals(frame.Read(slot), value))
                 throw new InvalidDataException(BeamConstructedCommitNames.CandidateMismatch);
-            pendingValue553[index] = value;
-            prepared553[index] = true;
-            constructed553[index] = constructed;
+            pendingValues[index] = value;
+            preparedSlots[index] = true;
+            constructedSlots[index] = constructed;
         }
     }
 
     internal BeamRegisterSlot Prepare(int index, BeamRegisterSlot value, bool adopt)
     {
-        var candidate = CandidateForWrite553(index);
+        var candidate = CandidateForWrite(index);
         int slot = candidate.Slot;
         try
         {
@@ -148,7 +148,7 @@ internal sealed partial class BeamOwnedRoots : IDisposable
                 Term prepared = adopt
                     ? frame.AdoptGuestInto507(slot, value.ReadTerm())
                     : frame.SetLocalGraph507(slot, value.ReadTerm());
-                MarkPrepared553(
+                MarkPrepared(
                     index,
                     slot,
                     candidate.Generation,
@@ -158,8 +158,8 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 
                 return BeamRegisterSlot.FromTerm(prepared);
             }
-            frame.SetLocalGraph507(slot, value.RootGraph507());
-            MarkPrepared553(
+            frame.SetLocalGraph507(slot, value.RootGraph());
+            MarkPrepared(
                 index,
                 slot,
                 candidate.Generation,
@@ -185,10 +185,10 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 
     internal Term Tuple(int index, IReadOnlyList<Term> children)
     {
-        var candidate = CandidateForWrite553(index);
+        var candidate = CandidateForWrite(index);
         int slot = candidate.Slot;
         Term value = frame.CreateTupleInto507(slot, children);
-        MarkPrepared553(
+        MarkPrepared(
             index,
             slot,
             candidate.Generation,
@@ -201,10 +201,10 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 
     internal Term Cons(int index, Term head, Term tail)
     {
-        var candidate = CandidateForWrite553(index);
+        var candidate = CandidateForWrite(index);
         int slot = candidate.Slot;
         Term value = frame.CreateConsInto507(slot, head, tail);
-        MarkPrepared553(
+        MarkPrepared(
             index,
             slot,
             candidate.Generation,
@@ -215,57 +215,57 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         return value;
     }
 
-    internal void RequireConstructedCandidate548(int index, Term value)
+    internal void RequireConstructedCandidate(int index, Term value)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (!pending553[index]) throw new KeyNotFoundException();
-            if (!prepared553[index] || !constructed553[index]
-                || generation553[index] <= 0 || pendingSlot553[index] != Candidate(index)
-                || !ReferenceEquals(pendingValue553[index], value)
-                || !ReferenceEquals(frame.Read(pendingSlot553[index]), value))
+            RequireOpen();
+            if (!pendingSlots[index]) throw new KeyNotFoundException();
+            if (!preparedSlots[index] || !constructedSlots[index]
+                || slotGenerations[index] <= 0 || pendingIndices[index] != Candidate(index)
+                || !ReferenceEquals(pendingValues[index], value)
+                || !ReferenceEquals(frame.Read(pendingIndices[index]), value))
                 throw new InvalidDataException(BeamConstructedCommitNames.CandidateMismatch);
         }
     }
 
-    internal bool HoldsPublishedTerm550(int index, Term value)
+    internal bool HoldsPublishedTerm(int index, Term value)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
+            RequireOpen();
 
-            return published[index] && (borrowed553[index] is { } interest
+            return published[index] && (borrowedRoots[index] is { } interest
                 ? interest.Matches(value) : ReferenceEquals(frame.Read(Current(index)), value));
         }
     }
 
     // Existing authenticated custody only; this never admits a new root.
-    internal bool KeepsPublishedTerm550(int index, Term value)
+    internal bool KeepsPublishedTerm(int index, Term value)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (!published[index] || preparingIndex553 >= 0 || pending553[index]) return false;
+            RequireOpen();
+            if (!published[index] || preparingIndex >= 0 || pendingSlots[index]) return false;
 
-            return borrowed553[index] is { } interest
-                ? interest.KeepsLiveRoot550(value)
-                : frame.KeepsLiveRoot550(Current(index), value);
+            return borrowedRoots[index] is { } interest
+                ? interest.KeepsLiveRoot(value)
+                : frame.KeepsLiveRoot(Current(index), value);
         }
     }
 
-    internal bool TryShareCurrent553(int index, Term value, BeamOwnedRoots destination)
+    internal bool TryShareCurrent(int index, Term value, BeamOwnedRoots destination)
     {
         if (!ReferenceEquals(context, destination.context)) return false;
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            destination.RequireOpen553();
-            if (destination.published[index] || destination.pending553[index]
-                || !HoldsPublishedTerm550(index, value)) return false;
-            BeamRootFrame.Interest next = borrowed553[index] is { } existing
-                ? existing.Duplicate() : holder553.BorrowOwned(Current(index), value);
-            destination.borrowed553[index] = next;
+            RequireOpen();
+            destination.RequireOpen();
+            if (destination.published[index] || destination.pendingSlots[index]
+                || !HoldsPublishedTerm(index, value)) return false;
+            BeamRootFrame.Interest next = borrowedRoots[index] is { } existing
+                ? existing.Duplicate() : rootHolder.BorrowOwned(Current(index), value);
+            destination.borrowedRoots[index] = next;
             destination.published[index] = true;
 
             return true;
@@ -274,65 +274,65 @@ internal sealed partial class BeamOwnedRoots : IDisposable
 
     internal void Commit(int index)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (!pending553[index] || !prepared553[index] || generation553[index] <= 0
-                || pendingSlot553[index] != Candidate(index)
-                || !ReferenceEquals(frame.Read(pendingSlot553[index]), pendingValue553[index]))
+            RequireOpen();
+            if (!pendingSlots[index] || !preparedSlots[index] || slotGenerations[index] <= 0
+                || pendingIndices[index] != Candidate(index)
+                || !ReferenceEquals(frame.Read(pendingIndices[index]), pendingValues[index]))
                 throw new InvalidDataException(BeamConstructedCommitNames.CandidateMismatch);
             bool previousPublished = published[index];
             int previousSlot = Current(index);
-            BeamRootFrame.Interest? previousBorrowed = borrowed553[index];
-            borrowed553[index] = null;
+            BeamRootFrame.Interest? previousBorrowed = borrowedRoots[index];
+            borrowedRoots[index] = null;
             alternate[index] = !alternate[index];
             published[index] = true;
             // A later cleanup error cannot let outer Rollback clear the new
             // CURRENT or treat an old loan as another prepared operation.
-            ForgetPreparation553(index);
+            ForgetPreparation(index);
             if (previousBorrowed is not null) previousBorrowed.Dispose();
-            else if (previousPublished) holder553.ReleaseOwned(previousSlot);
+            else if (previousPublished) rootHolder.ReleaseOwned(previousSlot);
         }
     }
 
     internal void Rollback(int index)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            if (!pending553[index])
+            RequireOpen();
+            if (!pendingSlots[index])
             {
                 frame.RequireLive507();
 
                 return;
             }
-            int slot = pendingSlot553[index];
-            ForgetPreparation553(index);
-            holder553.ReleaseOwned(slot);
+            int slot = pendingIndices[index];
+            ForgetPreparation(index);
+            rootHolder.ReleaseOwned(slot);
         }
     }
 
     internal void Clear(int index)
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            RequireOpen553();
-            ClearCore553(index);
+            RequireOpen();
+            ClearCore(index);
         }
     }
 
-    private void ClearCore553(int index)
+    private void ClearCore(int index)
     {
-        BeamRootFrame.Interest? borrowed = borrowed553[index];
-        borrowed553[index] = null;
+        BeamRootFrame.Interest? borrowed = borrowedRoots[index];
+        borrowedRoots[index] = null;
         published[index] = false;
         alternate[index] = false;
-        ForgetPreparation553(index);
+        ForgetPreparation(index);
         Exception? firstFailure = null, secondFailure = null, borrowedFailure = null;
-        if (reserved507[index])
+        if (reservedSlots[index])
         {
-            firstFailure = ReleaseOwnedSlot553(holder553, first[index]);
-            secondFailure = ReleaseOwnedSlot553(holder553, second[index]);
+            firstFailure = ReleaseOwnedSlot(rootHolder, first[index]);
+            secondFailure = ReleaseOwnedSlot(rootHolder, second[index]);
         }
         try
         {
@@ -346,7 +346,7 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         BeamRootFrame.ThrowCleanup(firstFailure, secondFailure, borrowedFailure);
     }
 
-    private static Exception? ReleaseOwnedSlot553(BeamRootFrame holder, int slot)
+    private static Exception? ReleaseOwnedSlot(BeamRootFrame holder, int slot)
     {
         try
         {
@@ -360,11 +360,11 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         }
     }
 
-    private ProcessTermFrame ExportFrame553(Term value)
+    private ProcessTermFrame ExportFrame(Term value)
     {
-        RequireOpen553();
-        for (int index = 0; index < borrowed553.Length; index++)
-            if (published[index] && borrowed553[index] is { } current && current.RefersTo(value))
+        RequireOpen();
+        for (int index = 0; index < borrowedRoots.Length; index++)
+            if (published[index] && borrowedRoots[index] is { } current && current.RefersTo(value))
                 return current.Frame(value);
 
         // Mixed/derived exports retain the existing full borrow/publication
@@ -372,9 +372,9 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         return frame;
     }
 
-    internal Term CompleteGuestReturn507(Term value)
+    internal Term CompleteGuestReturn(Term value)
     {
-        RequireOpen553();
+        RequireOpen();
         var invocation = context.CurrentOwned506;
         if (invocation is { IsDisposed: false, CanBorrow507: true }
             && invocation.BindingKind507 != OwnedBindingKind.Opaque
@@ -385,60 +385,60 @@ internal sealed partial class BeamOwnedRoots : IDisposable
         return Export(value);
     }
 
-    internal Term Export(Term value) => context.TermHeap506.Export(ExportFrame553(value), value);
+    internal Term Export(Term value) => context.TermHeap506.Export(ExportFrame(value), value);
 
     internal Term[] ExportArguments(IReadOnlyList<Term> values)
         => ((TupleTerm)Export(Term.Tuple(values.ToArray()))).Items.ToArray();
 
     internal IDisposable Protect(Term value)
     {
-        RequireOpen553();
+        RequireOpen();
 
         return new BeamOwnedTemporary(context, value);
     }
 
-    internal ValueTask ReceiveCheckpoint507(string phase) => BeamOwnedCheckpoint.Reach(context, phase);
+    internal ValueTask ReceiveCheckpoint(string phase) => BeamOwnedCheckpoint.Reach(context, phase);
 
     public void Dispose()
     {
-        lock (holder553.Gate)
+        lock (rootHolder.Gate)
         {
-            if (disposed553) return;
-            disposed553 = true;
+            if (disposed) return;
+            disposed = true;
             int failureCount = 0;
             try
             {
                 for (int index = 0; index < published.Length; index++)
                     try
                     {
-                        ClearCore553(index);
+                        ClearCore(index);
                     }
                     catch (Exception error)
                     {
-                        cleanupFailures553[failureCount++] = error;
+                        cleanupFailures[failureCount++] = error;
                     }
             }
             finally
             {
                 try
                 {
-                    holder553.Close();
+                    rootHolder.Close();
                 }
                 catch (Exception error)
                 {
-                    cleanupFailures553[failureCount++] = error;
+                    cleanupFailures[failureCount++] = error;
                 }
             }
             try
             {
                 if (failureCount == 1)
-                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(cleanupFailures553[0]!).Throw();
+                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(cleanupFailures[0]!).Throw();
                 if (failureCount > 1)
-                    throw new AggregateException(cleanupFailures553.Take(failureCount).Select(error => error!));
+                    throw new AggregateException(cleanupFailures.Take(failureCount).Select(error => error!));
             }
             finally
             {
-                Array.Clear(cleanupFailures553);
+                Array.Clear(cleanupFailures);
             }
         }
     }

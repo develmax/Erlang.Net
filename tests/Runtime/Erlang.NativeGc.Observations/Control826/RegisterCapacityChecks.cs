@@ -105,7 +105,7 @@ internal static class RegisterCapacityChecks
                         0
                     ) == Full);
                     CheckUntrustedFootprintFallbacks(code);
-                    if (image.Name == Observer) CheckRoleAwareSizing475(code, entry);
+                    if (image.Name == Observer) CheckRoleAwareSizing(code, entry);
                     Require(Bound(
                         code,
                         entry,
@@ -161,14 +161,14 @@ internal static class RegisterCapacityChecks
         }
     }
 
-    private static void CheckRoleAwareSizing475(object source, object actualEntry)
+    private static void CheckRoleAwareSizing(object source, object actualEntry)
     {
         // These are calculator inputs ONLY: raw unsealed code/structure clones
         // are never published, validated, admitted or executed as images.
-        Assembly assembly = typeof(ProcessRuntime).Assembly;
-        Type operandType = assembly.GetType(RoleOperandType475, true)!;
-        object exemplar = ((IEnumerable)Get(source, RoleInstructions475)).Cast<object>().First();
-        Type definitionType = Get(exemplar, RoleDefinition475).GetType();
+        Assembly assembly = typeof(BeamFile).Assembly;
+        Type operandType = assembly.GetType(RoleOperandType, true)!;
+        object exemplar = ((IEnumerable)Get(source, RoleInstructions)).Cast<object>().First();
+        Type definitionType = Get(exemplar, RoleDefinition).GetType();
 
         object Operand(string kind, int value) => Activator.CreateInstance(
             operandType,
@@ -186,7 +186,7 @@ internal static class RegisterCapacityChecks
             return result;
         }
 
-        object Clone(object value) => value.GetType().GetMethod(RoleClone475, Members)!.Invoke(value, null)!;
+        object Clone(object value) => value.GetType().GetMethod(RoleClone, Members)!.Invoke(value, null)!;
 
         void Set(object value, string name, object data) => value.GetType().GetProperty(name, Members)!.SetValue(value, data);
 
@@ -198,7 +198,7 @@ internal static class RegisterCapacityChecks
         )
         {
             object code = Clone(source);
-            int definitionArity = opcode is RoleBsMatch475 or RoleSelect475 ? RolePrefix475 : operands.Length;
+            int definitionArity = opcode is RoleBsMatch or RoleSelect ? RolePrefix : operands.Length;
             object definition = Activator.CreateInstance(
                 definitionType,
                 Members,
@@ -213,8 +213,8 @@ internal static class RegisterCapacityChecks
                 [0, definition, Typed(operandType, operands)],
                 null
             )!;
-            Set(code, RoleInstructions475, Typed(exemplar.GetType(), [instruction]));
-            foreach (string name in new[] { RoleFunctions475, RoleLambdas475 })
+            Set(code, RoleInstructions, Typed(exemplar.GetType(), [instruction]));
+            foreach (string name in new[] { RoleFunctions, RoleLambdas })
             {
                 Type element = source.GetType().GetProperty(name, Members)!.PropertyType.GetGenericArguments().Single();
                 Set(code, name, Array.CreateInstance(element, 0));
@@ -222,14 +222,14 @@ internal static class RegisterCapacityChecks
             if (functionArity is { } arity)
             {
                 object function = Clone(actualEntry);
-                Set(function, RoleArity475, arity);
-                Set(code, RoleFunctions475, Typed(function.GetType(), [function]));
+                Set(function, RoleArity, arity);
+                Set(code, RoleFunctions, Typed(function.GetType(), [function]));
             }
             if (atoms is not null)
             {
-                object structure = Clone(Get(source, RoleStructure475));
-                Set(structure, RoleAtoms475, atoms);
-                Set(code, RoleStructure475, structure);
+                object structure = Clone(Get(source, RoleStructure));
+                Set(structure, RoleAtoms, atoms);
+                Set(code, RoleStructure, structure);
             }
 
             return code;
@@ -238,7 +238,7 @@ internal static class RegisterCapacityChecks
 
         void Check(string name, object code, int expected)
         {
-            int actual = (int)Capacity.GetMethod(RoleConservative475, StaticMembers)!.Invoke(null, [code])!;
+            int actual = (int)Capacity.GetMethod(RoleConservative, StaticMembers)!.Invoke(null, [code])!;
             if (actual != expected)
                 throw new InvalidOperationException(JsonSerializer.Serialize(new { Name = name, Actual = actual, Expected = expected }));
             // A successful private calculator probe never grants raw IR a
@@ -252,71 +252,71 @@ internal static class RegisterCapacityChecks
             observations.Add(new { Name = name, Actual = actual, Expected = expected });
         }
 
-        object U(int value) => Operand(RoleUnsigned475, value);
+        object U(int value) => Operand(RoleUnsigned, value);
 
-        object X(int value) => Operand(RoleX475, value);
+        object X(int value) => Operand(RoleX, value);
 
-        object L(int value) => Operand(RoleLabel475, value);
+        object L(int value) => Operand(RoleLabel, value);
 
-        object C(int value) => Operand(RoleCount475, value);
-        Check(RoleUnknownUnsigned475, Raw(RoleUnknown475, [U(RoleLarge475)]), Full);
-        Check(RoleUnknownCount475, Raw(RoleUnknown475, [C(RoleLarge475)]), Full);
-        Check(RoleUnknownSmallUnsigned475, Raw(RoleUnknown475, [U(Small)]), Small + RoleExtra475);
-        Check(RoleUnknownSmallCount475, Raw(RoleUnknown475, [C(Small)]), Small + RoleExtra475);
-        foreach (string opcode in new[] { RoleLabelOpcode475, RoleLine475, RoleDeallocate475 })
-            Check(opcode, Raw(opcode, [U(RoleLarge475)]), RoleMinimum475);
-        Check(RoleAllocate475, Raw(RoleAllocate475, [U(RoleLarge475), U(0)]), RoleMinimum475);
-        Check(RoleAllocateLive475, Raw(RoleAllocate475, [U(RoleLarge475), U(Small)]), Small + RoleExtra475);
-        Check(RoleAllocateHeap475, Raw(RoleAllocateHeap475, [U(RoleLarge475), U(RoleLarge475), U(0)]), RoleMinimum475);
-        Check(RoleAllocateHeapLive475, Raw(RoleAllocateHeap475, [U(RoleLarge475), U(RoleLarge475), U(Small)]), Small + RoleExtra475);
-        Check(RoleTestHeap475, Raw(RoleTestHeap475, [U(RoleLarge475), U(0)]), RoleMinimum475);
-        Check(RoleTestHeapLive475, Raw(RoleTestHeap475, [U(RoleLarge475), U(Small)]), Small + RoleExtra475);
-        Check(RoleTrim475, Raw(RoleTrim475, [U(RoleLarge475), U(RoleLarge475)]), RoleMinimum475);
-        Check(RoleY475, Raw(RoleMove475, [Operand(RoleY475, RoleLarge475), X(0)]), RoleMinimum475);
-        Check(RoleHighX475, Raw(RoleMove475, [X(Full / 2), X(0)]), Full / 2 + 1);
-        Check(RoleCallLast475, Raw(RoleCallLast475, [U(Small), L(1), U(RoleLarge475)]), Small + RoleExtra475);
-        Check(RoleCallExtLast475, Raw(RoleCallExtLast475, [U(Small), U(0), U(RoleLarge475)]), Small + RoleExtra475);
-        Check(RoleApply475, Raw(RoleApply475, [U(Small)]), Small + RoleExtra475);
-        Check(RoleArity475, Raw(RoleReturn475, [], Small), Small);
-        Check(RoleBadLayout475, Raw(RoleAllocate475, [U(RoleLarge475)]), Full);
-        Check(RoleNegativeRole475, Raw(RoleLabelOpcode475, [U(-1)]), Full);
+        object C(int value) => Operand(RoleCount, value);
+        Check(RoleUnknownUnsigned, Raw(RoleUnknown, [U(RoleLarge)]), Full);
+        Check(RoleUnknownCount, Raw(RoleUnknown, [C(RoleLarge)]), Full);
+        Check(RoleUnknownSmallUnsigned, Raw(RoleUnknown, [U(Small)]), Small + RoleExtra);
+        Check(RoleUnknownSmallCount, Raw(RoleUnknown, [C(Small)]), Small + RoleExtra);
+        foreach (string opcode in new[] { RoleLabelOpcode, RoleLine, RoleDeallocate })
+            Check(opcode, Raw(opcode, [U(RoleLarge)]), RoleMinimum);
+        Check(RoleAllocate, Raw(RoleAllocate, [U(RoleLarge), U(0)]), RoleMinimum);
+        Check(RoleAllocateLive, Raw(RoleAllocate, [U(RoleLarge), U(Small)]), Small + RoleExtra);
+        Check(RoleAllocateHeap, Raw(RoleAllocateHeap, [U(RoleLarge), U(RoleLarge), U(0)]), RoleMinimum);
+        Check(RoleAllocateHeapLive, Raw(RoleAllocateHeap, [U(RoleLarge), U(RoleLarge), U(Small)]), Small + RoleExtra);
+        Check(RoleTestHeap, Raw(RoleTestHeap, [U(RoleLarge), U(0)]), RoleMinimum);
+        Check(RoleTestHeapLive, Raw(RoleTestHeap, [U(RoleLarge), U(Small)]), Small + RoleExtra);
+        Check(RoleTrim, Raw(RoleTrim, [U(RoleLarge), U(RoleLarge)]), RoleMinimum);
+        Check(RoleY, Raw(RoleMove, [Operand(RoleY, RoleLarge), X(0)]), RoleMinimum);
+        Check(RoleHighX, Raw(RoleMove, [X(Full / 2), X(0)]), Full / 2 + 1);
+        Check(RoleCallLast, Raw(RoleCallLast, [U(Small), L(1), U(RoleLarge)]), Small + RoleExtra);
+        Check(RoleCallExtLast, Raw(RoleCallExtLast, [U(Small), U(0), U(RoleLarge)]), Small + RoleExtra);
+        Check(RoleApply, Raw(RoleApply, [U(Small)]), Small + RoleExtra);
+        Check(RoleArity, Raw(RoleReturn, [], Small), Small);
+        Check(RoleBadLayout, Raw(RoleAllocate, [U(RoleLarge)]), Full);
+        Check(RoleNegativeRole, Raw(RoleLabelOpcode, [U(-1)]), Full);
 
-        string?[] atoms = [null, RoleEnsureAtLeast475, RoleEnsureExactly475, RoleSkip475, RoleEqual475, RoleBinary475, RoleTail475, RoleUnknown475];
+        string?[] atoms = [null, RoleEnsureAtLeast, RoleEnsureExactly, RoleSkip, RoleEqual, RoleBinary, RoleTail, RoleUnknown];
 
-        object Bs(object[] commands, int sourceX = 0) => Raw(RoleBsMatch475,
+        object Bs(object[] commands, int sourceX = 0) => Raw(RoleBsMatch,
             new[] { L(1), X(sourceX), C(commands.Length) }.Concat(commands).ToArray(), atoms: atoms);
-        Check(RoleEnsureAtLeast475, Bs([Operand(RoleAtom475, 1), U(RoleLarge475), U(RoleUnit475)]), RoleMinimum475);
-        Check(RoleEnsureExactly475, Bs([Operand(RoleAtom475, 2), U(RoleLarge475)]), RoleMinimum475);
-        Check(RoleSkip475, Bs([Operand(RoleAtom475, 3), U(RoleLarge475)]), RoleMinimum475);
-        Check(RoleEqual475, Bs([Operand(RoleAtom475, 4), Operand(RoleNil475, 0), U(RolePatternBits475), U(RolePattern475)]), RoleMinimum475);
+        Check(RoleEnsureAtLeast, Bs([Operand(RoleAtom, 1), U(RoleLarge), U(RoleUnit)]), RoleMinimum);
+        Check(RoleEnsureExactly, Bs([Operand(RoleAtom, 2), U(RoleLarge)]), RoleMinimum);
+        Check(RoleSkip, Bs([Operand(RoleAtom, 3), U(RoleLarge)]), RoleMinimum);
+        Check(RoleEqual, Bs([Operand(RoleAtom, 4), Operand(RoleNil, 0), U(RolePatternBits), U(RolePattern)]), RoleMinimum);
         Check(
-            RoleBinary475,
-            Bs([Operand(RoleAtom475, 5), U(3), Operand(RoleNil475, 0), U(RoleBinarySize475), U(RoleUnit475), X(2)]),
-            RoleMinimum475 + 1
+            RoleBinary,
+            Bs([Operand(RoleAtom, 5), U(3), Operand(RoleNil, 0), U(RoleBinarySize), U(RoleUnit), X(2)]),
+            RoleMinimum + 1
         );
         Check(
-            RoleBsLive475,
-            Bs([Operand(RoleAtom475, 5), U(Small), Operand(RoleNil475, 0), U(RoleBinarySize475), U(RoleUnit475), X(2)]),
-            Small + RoleExtra475
+            RoleBsLive,
+            Bs([Operand(RoleAtom, 5), U(Small), Operand(RoleNil, 0), U(RoleBinarySize), U(RoleUnit), X(2)]),
+            Small + RoleExtra
         );
-        Check(RoleBsDestination475, Bs([Operand(RoleAtom475, 6), U(0), U(1), X(Full / 2)]), Full / 2 + 1);
-        Check(RoleBsSource475, Bs([Operand(RoleAtom475, 2), U(RoleLarge475)], Full / 2), Full / 2 + 1);
-        Check(RoleBsUnknown475, Bs([Operand(RoleAtom475, 7), U(0)]), Full);
-        Check(RoleBsMalformed475, Bs([Operand(RoleAtom475, 5), U(0)]), Full);
-        Check(RoleBsInvalidLive475, Bs([Operand(RoleAtom475, 6), U(Full + 1), U(1), X(0)]), Full);
-        Check(RoleBsBadCount475, Raw(RoleBsMatch475,
-            [L(1), X(0), C(1), Operand(RoleAtom475, 2), U(RoleLarge475)], atoms: atoms), Full);
-        object[] table = Enumerable.Range(0, RoleTableCount475 / 2)
-            .SelectMany(index => new[] { Operand(RoleInteger475, index), L(1) }).ToArray();
-        Check(RoleSelect475, Raw(RoleSelect475, new[] { X(0), L(1), C(table.Length) }.Concat(table).ToArray()), RoleMinimum475);
-        Check(RoleSelectHigh475, Raw(RoleSelect475, new[] { X(Full / 2), L(1), C(table.Length) }.Concat(table).ToArray()), Full / 2 + 1);
-        Check(RoleSelectBad475, Raw(RoleSelect475, new[] { X(0), L(1), C(table.Length - 1) }.Concat(table).ToArray()), Full);
+        Check(RoleBsDestination, Bs([Operand(RoleAtom, 6), U(0), U(1), X(Full / 2)]), Full / 2 + 1);
+        Check(RoleBsSource, Bs([Operand(RoleAtom, 2), U(RoleLarge)], Full / 2), Full / 2 + 1);
+        Check(RoleBsUnknown, Bs([Operand(RoleAtom, 7), U(0)]), Full);
+        Check(RoleBsMalformed, Bs([Operand(RoleAtom, 5), U(0)]), Full);
+        Check(RoleBsInvalidLive, Bs([Operand(RoleAtom, 6), U(Full + 1), U(1), X(0)]), Full);
+        Check(RoleBsBadCount, Raw(RoleBsMatch,
+            [L(1), X(0), C(1), Operand(RoleAtom, 2), U(RoleLarge)], atoms: atoms), Full);
+        object[] table = Enumerable.Range(0, RoleTableCount / 2)
+            .SelectMany(index => new[] { Operand(RoleInteger, index), L(1) }).ToArray();
+        Check(RoleSelect, Raw(RoleSelect, new[] { X(0), L(1), C(table.Length) }.Concat(table).ToArray()), RoleMinimum);
+        Check(RoleSelectHigh, Raw(RoleSelect, new[] { X(Full / 2), L(1), C(table.Length) }.Concat(table).ToArray()), Full / 2 + 1);
+        Check(RoleSelectBad, Raw(RoleSelect, new[] { X(0), L(1), C(table.Length - 1) }.Concat(table).ToArray()), Full);
         object[] duplicateTable = (object[])table.Clone();
-        duplicateTable[2] = Operand(RoleInteger475, 0);
-        Check(RoleSelectDuplicate475, Raw(RoleSelect475, new[] { X(0), L(1), C(table.Length) }.Concat(duplicateTable).ToArray()), Full);
+        duplicateTable[2] = Operand(RoleInteger, 0);
+        Check(RoleSelectDuplicate, Raw(RoleSelect, new[] { X(0), L(1), C(table.Length) }.Concat(duplicateTable).ToArray()), Full);
         object[] malformedTable = (object[])table.Clone();
         malformedTable[1] = U(1);
-        Check(RoleSelectTarget475, Raw(RoleSelect475, new[] { X(0), L(1), C(table.Length) }.Concat(malformedTable).ToArray()), Full);
+        Check(RoleSelectTarget, Raw(RoleSelect, new[] { X(0), L(1), C(table.Length) }.Concat(malformedTable).ToArray()), Full);
         Require(Bound(
             source,
             actualEntry,
@@ -349,9 +349,9 @@ internal static class RegisterCapacityChecks
         using (var state = New(context, Small))
         {
             Require(Values(state).Length == Small);
-            object? roots = State.GetField("roots507", Members)!.GetValue(state);
+            object? roots = State.GetField("ownedRoots", Members)!.GetValue(state);
             if (roots is not null)
-                foreach (string name in new[] { "first", "second", "alternate", "published", "reserved507" })
+                foreach (string name in new[] { "first", "second", "alternate", "published", "reservedSlots" })
                     Require(((Array)roots.GetType().GetField(name, Members)!.GetValue(roots)!).Length == Small);
             for (int index = 0; index < Small; index++) Write(state, index, Term.Tuple(Term.I(index), Term.List(Term.I(index))));
             Method(state, "CheckLive", typeof(int)).Invoke(state, [Small]);

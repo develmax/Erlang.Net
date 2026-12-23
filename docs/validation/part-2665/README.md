@@ -36,7 +36,7 @@ pwsh -NoProfile -File tools/validate-erlang-ide.ps1 -Feed $Feed -Work $EditorWor
 pwsh -NoProfile -File tools/validate-erlang-vs2026.ps1 -Feed $Feed -Work $TemplateWork
 ```
 
-Follow the [previous host setup](../part-2664/README.md) with the new VSIX in the dedicated ErlangNet2662 experimental instance. Use a new isolated Sample directory with insight.erl and no semantic.erl. The script creates and edits its own file there.
+Follow the [previous host setup](../part-2664/README.md) with the new VSIX in the dedicated ErlangNetValidation experimental instance. Use a new isolated Sample directory with insight.erl and no semantic.erl. The script creates and edits its own file there.
 
 ```powershell
 pwsh -NoProfile -File tools/validate-erlang-visualstudio.ps1 -ProcessId $TestId -Sample $Sample -IntelliSense -Semantics

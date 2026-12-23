@@ -12,7 +12,7 @@ internal static class DebugCodeNative
     {
         body = null!;
         if (runtime is null || module != DebugCodeNames.Module || !DebugCodeNames.Signatures.Contains((function, arity))) return false;
-        DebugCodeProfile? profile = BeamRegisterInterpreter.ManagedDebugCodeProfile427;
+        DebugCodeProfile? profile = BeamRegisterInterpreter.ManagedDebugCodeProfile;
         if (profile is null) return false;
         body = (context, arguments) => ValueTask.FromResult(runtime.ReadDebugCode427(
             context,

@@ -157,38 +157,38 @@ public sealed partial class Mailbox
         save.InPriority = true;
     }
 
-    internal ValueTask<T?> ReceiveBeamAdmitted593<T>(
+    internal ValueTask<T?> ReceiveBeamAdmitted<T>(
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         CancellationToken cancellation,
-        MailboxSelectionAdmission? admission593 = null
-    ) where T : class => ReceiveBeamSelectionAdmitted593(
+        MailboxSelectionAdmission? receiveAdmission = null
+    ) where T : class => ReceiveBeamSelectionAdmitted(
         select,
         timeout,
         cancellation,
         rescanRemovedCandidate: false,
-        admission593
+        receiveAdmission
     );
 
-    internal ValueTask<T?> ReceiveBeamGuardAdmitted593<T>(
+    internal ValueTask<T?> ReceiveBeamGuardAdmitted<T>(
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         CancellationToken cancellation,
-        MailboxSelectionAdmission? admission593 = null
-    ) where T : class => ReceiveBeamSelectionAdmitted593(
+        MailboxSelectionAdmission? receiveAdmission = null
+    ) where T : class => ReceiveBeamSelectionAdmitted(
         select,
         timeout,
         cancellation,
         rescanRemovedCandidate: true,
-        admission593
+        receiveAdmission
     );
 
-    private async ValueTask<T?> ReceiveBeamSelectionAdmitted593<T>(
+    private async ValueTask<T?> ReceiveBeamSelectionAdmitted<T>(
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         CancellationToken cancellation,
         bool rescanRemovedCandidate = false,
-        MailboxSelectionAdmission? admission593 = null
+        MailboxSelectionAdmission? receiveAdmission = null
     ) where T : class
     {
         lock (gate)
@@ -203,7 +203,7 @@ public sealed partial class Mailbox
                 cancellation,
                 () => ReceiveTimeoutValue.Parse(timeout),
                 rescanRemovedCandidate,
-                admission593
+                receiveAdmission
             );
         }
         finally
@@ -218,7 +218,7 @@ public sealed partial class Mailbox
         CancellationToken cancellation,
         Func<TimeSpan?>? resolveTimeout,
         bool rescanRemovedCandidate,
-        MailboxSelectionAdmission? admission593
+        MailboxSelectionAdmission? receiveAdmission
     ) where T : class
     {
         if (timeout < TimeSpan.Zero)
@@ -262,15 +262,15 @@ public sealed partial class Mailbox
                 MailboxGuestCandidate? guest593 = null;
                 IDisposable? consumedOperation593 = null;
                 Exception? primary593 = null;
-                bool transferred504 = false;
+                bool transferredRegisters = false;
                 try
                 {
                     long suspended = SuspensionTime?.Invoke() ?? 0;
-                    if (admission593 is not null)
-                        await admission593.ResumeExecution();
-                    guest593 = admission593?.Prepare(candidate.Value, candidate.Custody593?.Graph);
+                    if (receiveAdmission is not null)
+                        await receiveAdmission.ResumeExecution();
+                    guest593 = receiveAdmission?.Prepare(candidate.Value, candidate.Custody593?.Graph);
                     Term candidateValue593 = guest593?.Value ?? OpaqueCandidateWithCustody292(candidate.Value, candidate.Custody593, operation593);
-                    if (admission593 is null)
+                    if (receiveAdmission is null)
                     {
                         operation593?.Dispose();
                         operation593 = null;
@@ -329,7 +329,7 @@ public sealed partial class Mailbox
                         }
                         TraceReceived?.Invoke(consumed.Value, traceToken, preserve);
 
-                        transferred504 = true;
+                        transferredRegisters = true;
 
                         return result;
                     }
@@ -342,7 +342,7 @@ public sealed partial class Mailbox
                 finally
                 {
                     MailboxReceiveCleanup.Dispose(
-                        !transferred504 ? result as IGuestMailboxSelection : null,
+                        !transferredRegisters ? result as IGuestMailboxSelection : null,
                         guest593,
                         operation593,
                         primary593,

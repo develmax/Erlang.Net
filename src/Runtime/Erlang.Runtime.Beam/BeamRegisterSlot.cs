@@ -6,9 +6,9 @@ internal readonly struct BeamRegisterSlot
 
     private BeamRegisterSlot(object value) => this.value = value;
 
-    internal object? StoredValue504 => value;
+    internal object? StoredValue => value;
 
-    internal Term RootGraph507() => Kind switch
+    internal Term RootGraph() => Kind switch
     {
         BeamRegisterSlotKind.Term => ReadTerm(),
         BeamRegisterSlotKind.SavedTrace => Term.Tuple(ReadSavedTrace().Reason, ReadSavedTrace().StackTraceTerm),
@@ -19,7 +19,7 @@ internal readonly struct BeamRegisterSlot
         _ => Nil.Value
     };
 
-    internal static BeamRegisterSlot FromStoredValue504(object? value) => value is null ? default : new(value);
+    internal static BeamRegisterSlot FromStoredValue(object? value) => value is null ? default : new(value);
 
     internal BeamRegisterSlotKind Kind => value switch
     {

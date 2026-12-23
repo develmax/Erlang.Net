@@ -16,8 +16,8 @@ public sealed partial class Mailbox
                 debugTraffic = new Queue<string>(32);
                 MessageAdmitted += (message, from) => DebugEvent("send", message, from);
                 // Keep the existing fallback to MessageAdmitted when no snapshot subscriber exists.
-                if (MessageAdmittedSnapshot593 != null)
-                    MessageAdmittedSnapshot593 += (message, from, _) => DebugEvent("send", message, from);
+                if (MessageAdmittedSnapshot != null)
+                    MessageAdmittedSnapshot += (message, from, _) => DebugEvent("send", message, from);
                 TraceReceived += (message, _, _) => DebugEvent("receive", message, null);
             }
             lock (debugTraffic) return debugTraffic.ToArray();

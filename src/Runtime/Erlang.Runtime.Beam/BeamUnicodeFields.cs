@@ -105,7 +105,7 @@ internal static class BeamUnicodeFields
 
     // Bounded value reads only. Mutable/resource-origin/unknown families keep
     // the original per-bit route; no pointer or span survives this method.
-    private static bool TryStableWord492(
+    private static bool TryStableWord(
         BitString source,
         int position,
         int bytes,
@@ -161,15 +161,15 @@ internal static class BeamUnicodeFields
         bool little
     )
     {
-        int start492 = match.Position + byteOffset * BeamBinaryNames.BitsPerByte;
-        if (TryStableWord492(
+        int wordStart = match.Position + byteOffset * BeamBinaryNames.BitsPerByte;
+        if (TryStableWord(
             match.Source,
-            start492,
+            wordStart,
             bytes,
             little,
-            out uint stable492
+            out uint stableWord
         ))
-            return stable492;
+            return stableWord;
         uint value = 0;
         for (int index = 0; index < bytes; index++)
         {

@@ -6,13 +6,13 @@ internal sealed class BeamReceiveSelection : IGuestMailboxSelection
 {
     private BeamRegisterState? registers;
     private IDisposable? metadata;
-    private ProcessTermFrame? mailboxCandidate593;
+    private ProcessTermFrame? mailboxCandidate;
 
-    public void AttachMailboxCandidate593(ProcessTermFrame candidate)
+    public void AttachMailboxCandidate(ProcessTermFrame candidate)
     {
-        if (mailboxCandidate593 is not null)
+        if (mailboxCandidate is not null)
             throw new InvalidOperationException(MailboxCustodyNames.DuplicateReceiveCandidate);
-        mailboxCandidate593 = candidate;
+        mailboxCandidate = candidate;
     }
 
     internal BeamReceiveSelection(
@@ -24,14 +24,14 @@ internal sealed class BeamReceiveSelection : IGuestMailboxSelection
         NextInstructionIndex = nextInstructionIndex;
         ClearMarkers = clearMarkers;
         // The producer retains register ownership if publication throws.
-        metadata = registers.Protect507(clearMarkers.ToArray());
+        metadata = registers.ProtectRoots(clearMarkers.ToArray());
         this.registers = registers;
     }
 
     internal int NextInstructionIndex { get; }
     internal IReadOnlyList<Term> ClearMarkers { get; }
 
-    internal BeamRegisterState TakeRegisters507()
+    internal BeamRegisterState TakeRegisters()
     {
         BeamRegisterState result = registers
             ?? throw new ObjectDisposedException(nameof(BeamReceiveSelection));
@@ -46,8 +46,8 @@ internal sealed class BeamReceiveSelection : IGuestMailboxSelection
         registers = null;
         IDisposable? capturedMetadata = metadata;
         metadata = null;
-        ProcessTermFrame? capturedCandidate = mailboxCandidate593;
-        mailboxCandidate593 = null;
+        ProcessTermFrame? capturedCandidate = mailboxCandidate;
+        mailboxCandidate = null;
         MailboxReceiveCleanup.Dispose(
             captured,
             capturedMetadata,

@@ -12,7 +12,7 @@ internal static class DebugDispatchNative
     {
         body = null!;
         if (runtime is null || IntPtr.Size != sizeof(ulong) || module != DebugDispatchNames.Module || !DebugDispatchNames.Signatures.Contains((function, arity))
-            || BeamRegisterInterpreter.ManagedDebugCodeProfile427 is null) return false;
+            || BeamRegisterInterpreter.ManagedDebugCodeProfile is null) return false;
         body = (context, arguments) => Invoke(
             runtime,
             context,
@@ -34,7 +34,7 @@ internal static class DebugDispatchNative
     {
         runtime.RequireDebugDispatch432(context);
         if (arguments.Count != arity) throw new ArgumentException(DebugDispatchNames.Arity);
-        if (function == DebugDispatchNames.Instructions) return BeamRegisterInterpreter.ActiveInstructions432();
+        if (function == DebugDispatchNames.Instructions) return BeamRegisterInterpreter.ActiveInstructions();
         try
         {
             if (arguments[1] is not Atom flag || flag.Name is not (ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))

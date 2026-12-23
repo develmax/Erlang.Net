@@ -26,7 +26,7 @@ internal static class BeamReceiveMatcher
 
     // Pure matching stays synchronous. The separate actual clone context
     // grants no guest callback/checkpoint execution in the pure matcher.
-    internal static BeamReceiveSelection? SelectForReceive553(
+    internal static BeamReceiveSelection? SelectForReceive(
         BeamLinkedCode code,
         BeamReceivePlan plan,
         BeamRegisterState before,
@@ -73,18 +73,18 @@ internal static class BeamReceiveMatcher
         Term message,
         Pid self,
         ProcessContext? context,
-        ProcessContext? cloneContext553 = null
+        ProcessContext? cloneContext = null
     )
     {
-        using var wordOperation504 = before.EnterWordOperation504();
-        BeamRegisterState registers = before.CloneForReceive553(cloneContext553 ?? context);
-        bool transferred504 = false;
-        var markerRoots507 = new List<IDisposable>();
+        using var wordOperation = before.EnterWordOperation();
+        BeamRegisterState registers = before.CloneForReceive(cloneContext ?? context);
+        bool transferredRegisters = false;
+        var markerRoots = new List<IDisposable>();
         try
         {
             registers.Write(plan.MessageRegister, message);
             if (context is not null)
-                await registers.ReceiveCheckpoint507(BeamOwnedReceiveNames.GuardEntered);
+                await registers.ReceiveCheckpoint(BeamOwnedReceiveNames.GuardEntered);
             var clearMarkers = new List<Term>();
             int pc = plan.ScanInstructionIndex + 1;
             while (plan.MatcherInstructions.Contains(pc))
@@ -181,7 +181,7 @@ internal static class BeamReceiveMatcher
                                     binary.Function,
                                     first,
                                     second,
-                                    context ?? cloneContext553
+                                    context ?? cloneContext
                                 )
                             );
                         }
@@ -213,12 +213,12 @@ internal static class BeamReceiveMatcher
                         break;
                     case BeamGeneralOpcodeNames.GetList:
                         Cons list = (Cons)Read(code, registers, operands[0]);
-                        Term head507 = list.Head;
-                        Term tail507 = list.Tail;
-                        using (registers.Protect507(head507, tail507))
+                        Term listHead = list.Head;
+                        Term listTail = list.Tail;
+                        using (registers.ProtectRoots(listHead, listTail))
                         {
-                            registers.Write(operands[1], head507);
-                            registers.Write(operands[2], tail507);
+                            registers.Write(operands[1], listHead);
+                            registers.Write(operands[2], listTail);
                         }
                         break;
                     case BeamGeneralOpcodeNames.GetHead:
@@ -258,7 +258,7 @@ internal static class BeamReceiveMatcher
                         if (missingElement)
                             pc = code.Labels[(int)operands[0].Value];
                         else
-                            using (registers.Protect507(extracted.Select(item => item.Value).ToArray()))
+                            using (registers.ProtectRoots(extracted.Select(item => item.Value).ToArray()))
                                 foreach (var element in extracted)
                                     registers.Write(element.Destination, element.Value);
                         break;
@@ -279,14 +279,14 @@ internal static class BeamReceiveMatcher
                         registers.CheckLive((int)operands[1].Value);
                         break;
                     case BeamReceiveMarkerNames.Clear:
-                        Term marker507 = Read(code, registers, operands[0]);
-                        if (registers.Protect507(marker507) is { } markerRoot507)
-                            markerRoots507.Add(markerRoot507);
-                        clearMarkers.Add(marker507);
+                        Term marker = Read(code, registers, operands[0]);
+                        if (registers.ProtectRoots(marker) is { } markerRoot)
+                            markerRoots.Add(markerRoot);
+                        clearMarkers.Add(marker);
                         break;
                     case BeamLinkNames.RemoveMessage:
                         var selection = new BeamReceiveSelection(pc, registers, clearMarkers.ToArray());
-                        transferred504 = true;
+                        transferredRegisters = true;
 
                         return selection;
                     case BeamLinkNames.LoopReceiveEnd:
@@ -302,13 +302,13 @@ internal static class BeamReceiveMatcher
         {
             try
             {
-                if (!transferred504)
+                if (!transferredRegisters)
                     registers.Dispose();
             }
             finally
             {
-                foreach (IDisposable markerRoot507 in markerRoots507)
-                    markerRoot507.Dispose();
+                foreach (IDisposable markerRoot in markerRoots)
+                    markerRoot.Dispose();
             }
         }
     }

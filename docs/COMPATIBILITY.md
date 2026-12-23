@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+BEAM metadata inspection has a separate entry point. The two-argument structure reader used by existing reflection clients is preserved. The process monitor scenario now uses runtime/monitor-roles/original-public-role-whole-outcomes.
+
 ## Part 2675 - PR 165 source verification and review
 
 MSBuild task names, public namespaces, analysis codes, messages, locations and severities are preserved. Updated source bindings cover the current modular SDK.

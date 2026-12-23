@@ -3,13 +3,13 @@ namespace Erlang;
 internal sealed partial class BeamLocalFrame : IDisposable
 {
     private readonly BeamRegisterSlot[]? values;
-    private readonly ProcessOwnedWordLease? storage504;
-    private readonly ProcessWordExecution? words504;
+    private readonly ProcessOwnedWordLease? frameStorage;
+    private readonly ProcessWordExecution? wordStorage;
     private readonly int slots;
     private BeamFrameIdentity? identity;
     private int handlerCount;
-    private readonly ProcessContext? context507;
-    private readonly BeamOwnedRoots? roots507;
+    private readonly ProcessContext? owningContext;
+    private readonly BeamOwnedRoots? ownedRoots;
 
     internal BeamLocalFrame(int slots) : this(
         slots,
@@ -45,23 +45,23 @@ internal sealed partial class BeamLocalFrame : IDisposable
     )
     {
         this.slots = slots;
-        words504 = words;
+        wordStorage = words;
         if (words is null)
             values = new BeamRegisterSlot[slots];
         else
-            storage504 = words.Allocate(slots);
+            frameStorage = words.Allocate(slots);
         this.identity = identity;
         this.handlerCount = handlerCount;
-        context507 = context;
+        owningContext = context;
         try
         {
             if (context is not null && context.OwnedExecutionEnabled683)
-                roots507 = new(context, slots);
+                ownedRoots = new(context, slots);
         }
         catch
         {
-            if (storage504 is not null)
-                words504!.Release(storage504);
+            if (frameStorage is not null)
+                wordStorage!.Release(frameStorage);
             throw;
         }
     }
@@ -72,44 +72,44 @@ internal sealed partial class BeamLocalFrame : IDisposable
 
     internal Term Read(int index) => ReadSlot(index).ReadTerm();
 
-    internal void Write(int index, Term value) => WriteSlotCore507(index, BeamRegisterSlot.FromTerm(value), true);
+    internal void Write(int index, Term value) => WriteSlotCore(index, BeamRegisterSlot.FromTerm(value), true);
 
     internal void InitializeBlank(int index) => Write(index, Nil.Value);
 
-    internal BeamRegisterSlot ReadSlot(int index) => storage504 is null
-        ? values![index] : BeamRegisterSlot.FromStoredValue504(storage504.Read(index));
+    internal BeamRegisterSlot ReadSlot(int index) => frameStorage is null
+        ? values![index] : BeamRegisterSlot.FromStoredValue(frameStorage.Read(index));
 
-    private void WriteRaw504(int index, BeamRegisterSlot value, bool adopt = false)
+    private void WriteRawSlot(int index, BeamRegisterSlot value, bool adopt = false)
     {
         if (!adopt && value.Kind == BeamRegisterSlotKind.Term && ReadSlot(index).Kind == BeamRegisterSlotKind.Term
             && ReferenceEquals(ReadSlot(index).ReadTerm(), value.ReadTerm())
-            && roots507?.KeepsPublishedTerm550(index, value.ReadTerm()) == true)
+            && ownedRoots?.KeepsPublishedTerm(index, value.ReadTerm()) == true)
             return;
-        BeamRegisterSlot prepared = roots507?.Prepare(index, value, adopt) ?? value;
+        BeamRegisterSlot prepared = ownedRoots?.Prepare(index, value, adopt) ?? value;
         try
         {
-            if (storage504 is null)
+            if (frameStorage is null)
                 values![index] = prepared;
             else
-                storage504.Write(index, prepared.StoredValue504);
-            roots507?.Commit(index);
+                frameStorage.Write(index, prepared.StoredValue);
+            ownedRoots?.Commit(index);
         }
         catch
         {
-            roots507?.Rollback(index);
+            ownedRoots?.Rollback(index);
             throw;
         }
     }
 
     internal void WriteSlot(int index, BeamRegisterSlot value)
-        => WriteSlotCore507(index, value, false);
+        => WriteSlotCore(index, value, false);
 
-    private void WriteSlotCore507(int index, BeamRegisterSlot value, bool adopt)
+    private void WriteSlotCore(int index, BeamRegisterSlot value, bool adopt)
     {
         value.RequireMovable();
         if (ReadSlot(index).Kind == BeamRegisterSlotKind.Handler)
             throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
-        WriteRaw504(index, value, adopt);
+        WriteRawSlot(index, value, adopt);
     }
 
     internal BeamHandlerTag InstallHandler(int index, BeamHandlerCheckpoint checkpoint)
@@ -117,7 +117,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
         if (ReadSlot(index).Kind == BeamRegisterSlotKind.Handler)
             throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
         var tag = new BeamHandlerTag(identity ??= new BeamFrameIdentity(), checkpoint);
-        WriteRaw504(index, BeamRegisterSlot.FromHandler(tag));
+        WriteRawSlot(index, BeamRegisterSlot.FromHandler(tag));
         handlerCount++;
 
         return tag;
@@ -147,7 +147,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
     {
         if (!ReferenceEquals(ReadHandler(index), expected))
             throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
-        WriteRaw504(index, BeamRegisterSlot.FromTerm(Nil.Value));
+        WriteRawSlot(index, BeamRegisterSlot.FromTerm(Nil.Value));
         handlerCount--;
     }
 
@@ -161,15 +161,15 @@ internal sealed partial class BeamLocalFrame : IDisposable
                     throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
         var trimmed = new BeamLocalFrame(
             remaining,
-            words504,
+            wordStorage,
             identity,
             handlerCount,
-            context507
+            owningContext
         );
         try
         {
             for (int index = 0; index < remaining; index++)
-                trimmed.WriteRaw504(index, ReadSlot(index + removed));
+                trimmed.WriteRawSlot(index, ReadSlot(index + removed));
 
             return trimmed;
         }
@@ -184,15 +184,15 @@ internal sealed partial class BeamLocalFrame : IDisposable
     {
         var copy = new BeamLocalFrame(
             Slots,
-            words504,
+            wordStorage,
             identity,
             handlerCount,
-            context507
+            owningContext
         );
         try
         {
             for (int index = 0; index < Slots; index++)
-                copy.WriteRaw504(index, ReadSlot(index));
+                copy.WriteRawSlot(index, ReadSlot(index));
 
             return copy;
         }
@@ -203,16 +203,16 @@ internal sealed partial class BeamLocalFrame : IDisposable
         }
     }
 
-    internal BeamLocalFrame CloneForReceive553(ProcessContext context)
+    internal BeamLocalFrame CloneForReceive(ProcessContext context)
     {
-        if (!ReferenceEquals(context507, context) || roots507 is null)
+        if (!ReferenceEquals(owningContext, context) || ownedRoots is null)
             return Clone();
         var copy = new BeamLocalFrame(
             Slots,
-            words504,
+            wordStorage,
             identity,
             handlerCount,
-            context507
+            owningContext
         );
         try
         {
@@ -223,13 +223,13 @@ internal sealed partial class BeamLocalFrame : IDisposable
                 // blank slot has no Term graph or mirror custody to publish.
                 if (value.Kind == BeamRegisterSlotKind.Uninitialized) continue;
                 if (value.Kind == BeamRegisterSlotKind.Term
-                    && roots507.TryShareCurrent553(index, value.ReadTerm(), copy.roots507!))
+                    && ownedRoots.TryShareCurrent(index, value.ReadTerm(), copy.ownedRoots!))
                 {
-                    if (copy.storage504 is null) copy.values![index] = value;
-                    else copy.storage504.Write(index, value.StoredValue504);
+                    if (copy.frameStorage is null) copy.values![index] = value;
+                    else copy.frameStorage.Write(index, value.StoredValue);
                 }
                 else
-                    copy.WriteRaw504(index, value);
+                    copy.WriteRawSlot(index, value);
             }
 
             return copy;
@@ -253,8 +253,8 @@ internal sealed partial class BeamLocalFrame : IDisposable
         Exception? storeFailure = null, rootFailure = null;
         try
         {
-            if (storage504 is not null)
-                words504!.Release(storage504);
+            if (frameStorage is not null)
+                wordStorage!.Release(frameStorage);
             else
                 Array.Clear(values!);
         }
@@ -264,7 +264,7 @@ internal sealed partial class BeamLocalFrame : IDisposable
         }
         try
         {
-            roots507?.Dispose();
+            ownedRoots?.Dispose();
         }
         catch (Exception failure)
         {

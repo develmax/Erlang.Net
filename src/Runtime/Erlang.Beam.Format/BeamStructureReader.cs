@@ -5,7 +5,13 @@ namespace Erlang;
 
 internal static class BeamStructureReader
 {
-    public static BeamStructure Read(ReadOnlyMemory<byte> input, EtfDecodeOptions? decoding = null, bool decodeLiterals = true)
+    public static BeamStructure Read(ReadOnlyMemory<byte> input, EtfDecodeOptions? decoding = null)
+        => ReadCore(input, decoding, decodeLiterals: true);
+
+    internal static BeamStructure ReadMetadata(ReadOnlyMemory<byte> input)
+        => ReadCore(input, null, decodeLiterals: false);
+
+    private static BeamStructure ReadCore(ReadOnlyMemory<byte> input, EtfDecodeOptions? decoding, bool decodeLiterals)
     {
         byte[] owned = ObservedPayloadStorage.Code(input.ToArray());
         var outer = new BeamCursor(owned);

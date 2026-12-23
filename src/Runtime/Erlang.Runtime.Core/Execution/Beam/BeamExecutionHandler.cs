@@ -1,6 +1,6 @@
 namespace Erlang;
 
-internal delegate ValueTask<Term> BeamExecutionHandler432(
+internal delegate ValueTask<Term> BeamExecutionHandler(
     ProcessContext context,
     BeamLinkedCode code,
     BeamLinkedFunction function,
@@ -10,5 +10,5 @@ internal delegate ValueTask<Term> BeamExecutionHandler432(
     SourceCodeAdmissionKind admission,
     long? budget,
     LocalFunctionInvocation? invocation,
-    SourceCodeLease? admittedLease647
+    SourceCodeLease? admittedLease
 );

@@ -26,6 +26,6 @@ internal static class ProcessOwnedWordTestNames
     internal const string RootedWords = "RootedWords";
     internal const string ActiveLeases = "ActiveLeases";
     internal const string Closing = "Closing";
-    internal const string Failure = "Actual process-owned word storage504 ownership contract failed.";
+    internal const string Failure = "Process-owned word storage ownership contract failed.";
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(10);
 }

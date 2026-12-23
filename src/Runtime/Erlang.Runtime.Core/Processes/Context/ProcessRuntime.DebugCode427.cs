@@ -14,7 +14,7 @@ public sealed partial class ProcessRuntime
             if (!ReferenceEquals(context.Runtime, this)) throw new ArgumentException(DebugCodeNames.Foreign);
             RequireEtsFoundationActor(context);
             context.Cancellation.ThrowIfCancellationRequested();
-            if (!ReferenceEquals(profile, BeamRegisterInterpreter.ManagedDebugCodeProfile427))
+            if (!ReferenceEquals(profile, BeamRegisterInterpreter.ManagedDebugCodeProfile))
                 throw new InvalidOperationException(DebugCodeNames.Profile);
             if (arguments.Count != (function == DebugCodeNames.Disassemble ? 1 : 0)) throw new ArgumentException(DebugCodeNames.Arity);
 

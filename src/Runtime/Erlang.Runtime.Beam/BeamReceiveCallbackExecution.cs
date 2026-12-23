@@ -12,8 +12,8 @@ internal static class BeamReceiveCallbackExecution
         Term message
     )
     {
-        using var wordOperation504 = before.EnterWordOperation504();
-        await before.ReceiveCheckpoint507(BeamOwnedReceiveNames.CallbackEntered);
+        using var wordOperation = before.EnterWordOperation();
+        await before.ReceiveCheckpoint(BeamOwnedReceiveNames.CallbackEntered);
         Term callee = BeamRegisterAccess.Read(code, before, callback.Callee);
         if (callee is not FunctionTerm callable || callable.Arity != 1)
         {
@@ -32,7 +32,7 @@ internal static class BeamReceiveCallbackExecution
         scope.ClearContinuation();
         if (result is Atom { Name: BeamReceiveCallbackNames.NoMatch })
             return null;
-        BeamRegisterState registers = before.CloneForReceive553(context);
+        BeamRegisterState registers = before.CloneForReceive(context);
         try
         {
             registers.ClearXExcept();
@@ -42,7 +42,7 @@ internal static class BeamReceiveCallbackExecution
             var selection = new BeamReceiveSelection(callback.SuccessInstructionIndex, registers, []);
             try
             {
-                await before.ReceiveCheckpoint507(BeamOwnedReceiveNames.CallbackSelected);
+                await before.ReceiveCheckpoint(BeamOwnedReceiveNames.CallbackSelected);
 
                 return selection;
             }

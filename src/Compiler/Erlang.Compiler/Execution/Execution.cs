@@ -6,7 +6,7 @@ public static partial class Execution
     {
         private ProcessTermFrame? receiveCandidate593;
 
-        public void AttachMailboxCandidate593(ProcessTermFrame candidate)
+        public void AttachMailboxCandidate(ProcessTermFrame candidate)
         {
             if (receiveCandidate593 is not null)
                 throw new InvalidOperationException(MailboxCustodyNames.DuplicateReceiveCandidate);
@@ -1015,7 +1015,7 @@ public static partial class Execution
                     using var sourceLocation = ctx.EnterSourceLocation(SourceCallLocations.For(module, x.SourceLine));
                     if (x.Operator == ErlangOperators.Send)
                     {
-                        await ErlangOperatorValues.TrySendCompiler593Async(ctx, left, right);
+                        await ErlangOperatorValues.TrySendCompilerAsync(ctx, left, right);
 
                         return right;
                     }

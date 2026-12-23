@@ -1,0 +1,40 @@
+using System.Text;
+
+namespace Erlang.Tests.MonitorOriginal;
+
+internal static class MonitorOriginalNames
+{
+    internal const string Case = "runtime/monitor-roles/original-public-role-whole-outcomes";
+    internal const string Schema = "monitor641/public-role-observer-v1";
+    internal const string OriginalPin = "6c3c93a67d57d665c2fe204fcf587cb22eaf328f";
+    internal const string ObserverSha256 = "5E044142BDFCA0C58E7CFE85783E73D83FB1382E8D2C69740D74CB33CA52343D";
+    internal const string Module = "monitor_original";
+    internal const string SourceFile = "monitor_original.erl";
+    internal const string Observe = "observe";
+    internal const string Stored = "stored";
+    internal const string Down = "down";
+    internal const string Cancel = "cancel";
+    internal const string Value = "value";
+    internal const string NativeFamily = "native";
+    internal const string AtomicsFamily = "atomics";
+    internal const string CountersFamily = "counters";
+    internal const string RegexFamily = "regex";
+    internal const string BinaryFamily = "binary";
+    internal const string OrdinaryFamily = "ordinary_reference_control";
+    internal const string NativeMakeReference = "MakeNativeResource524";
+    internal const string NativeRetired = "Retired524";
+    internal const string DictionaryData = "data";
+    internal const string Output = "artifacts/monitor-roles-managed";
+    internal const string GuidFormat = "N";
+    internal const string OutcomePrefix = "outcome-";
+    internal const string EtfSuffix = ".etf";
+    internal const string JsonSuffix = ".json";
+    internal const int ExpectedRows = 10;
+    internal const int Families = 5;
+    internal const int Modes = 2;
+    internal const string Receipt = "receipt.json";
+    internal const string Failure = "Process monitor observation or cleanup failed.";
+    internal const string ObserverBase64 = "LW1vZHVsZShtb25pdG9yX29yaWdpbmFsKS4KLWV4cG9ydChbb2JzZXJ2ZS8xLGNhcHR1cmUvMV0pLgpvYnNlcnZlKE1vZGUpIC0+CiAgRXhwZWN0ZWQ9Z2V0KHN0b3JlZCksCiAgdHJ5IGFybSgpLGNhc2UgTW9kZSBvZiBkb3duIC0+IHRha2UoRXhwZWN0ZWQpOyBjYW5jZWwgLT4gY2FuY2VsKCkgZW5kIG9mCiAgICBWIC0+IHt2YWx1ZSxWfQogIGNhdGNoIEM6UjpTIC0+IHtleGNlcHRpb24sQyxSLFN9CiAgZW5kLgphcm0oKSAtPgogIENoaWxkPXNwYXduKGZ1bigpIC0+IHJlY2VpdmUgZ28gLT4gUj1lcnRzX2ludGVybmFsOmNvdW50ZXJzX25ldygxKSxleGl0KHtyZWFzb24sUn0pIGVuZCBlbmQpLAogIFRhZz17cGF5bG9hZCxbI3tyZXNvdXJjZT0+Z2V0KHN0b3JlZCl9XX0sCiAgUmVmPWVybGFuZzptb25pdG9yKHByb2Nlc3MsQ2hpbGQsW3t0YWcsVGFnfV0pLAogIHB1dChtb25pdG9yZWRfY2hpbGQsQ2hpbGQpLHB1dChtb25pdG9yX3JlZixSZWYpLGVyYXNlKHN0b3JlZCksZXJsYW5nOmdhcmJhZ2VfY29sbGVjdCgpLFJlZi4KdGFrZShFeHBlY3RlZCkgLT4KICBnZXQobW9uaXRvcmVkX2NoaWxkKSFnbywKICByZWNlaXZlCiAgICB7e3BheWxvYWQsWyN7cmVzb3VyY2U6PVB9XX0sUmVmLHByb2Nlc3MsQ2hpbGQse3JlYXNvbixSfX0gLT4KICAgICAgUmVmPWVyYXNlKG1vbml0b3JfcmVmKSxDaGlsZD1lcmFzZShtb25pdG9yZWRfY2hpbGQpLAogICAgICB0cnVlPWlzX3JlZmVyZW5jZShQKSx0cnVlPWlzX3JlZmVyZW5jZShSKSx0cnVlPShQPTo9RXhwZWN0ZWQpLHRydWU9KFI9Lz1FeHBlY3RlZCksMz1lcnRzX2RlYnVnOmZsYXRfc2l6ZShSKSx0cnVlCiAgYWZ0ZXIgNTAwMCAtPiBlcmxhbmc6ZXJyb3IobWlzc2luZ19kb3duKQogIGVuZC4KY2FuY2VsKCkgLT4KICBSZWY9ZXJhc2UobW9uaXRvcl9yZWYpLENoaWxkPWVyYXNlKG1vbml0b3JlZF9jaGlsZCksdHJ1ZT1lcmxhbmc6ZGVtb25pdG9yKFJlZixbZmx1c2hdKSwKICBKb2luZWQ9ZXJsYW5nOm1vbml0b3IocHJvY2VzcyxDaGlsZCksZXhpdChDaGlsZCxraWxsKSwKICByZWNlaXZlCiAgICB7J0RPV04nLEpvaW5lZCxwcm9jZXNzLENoaWxkLGtpbGxlZH0gLT4gdHJ1ZTsKICAgIHsnRE9XTicsSm9pbmVkLHByb2Nlc3MsQ2hpbGQsbm9wcm9jfSAtPiB0cnVlCiAgYWZ0ZXIgNTAwMCAtPiBlcmxhbmc6ZXJyb3IoY2hpbGRfY2xlYW51cCkKICBlbmQuCm1ha2VfdGFnKGF0b21pY3MpIC0+IGF0b21pY3M6bmV3KDEsW10pOwptYWtlX3RhZyhjb3VudGVycykgLT4gZXJ0c19pbnRlcm5hbDpjb3VudGVyc19uZXcoMSk7Cm1ha2VfdGFnKHJlZ2V4KSAtPiB7b2ssUGF0dGVybn09cmU6Y29tcGlsZSgieCIpLGVsZW1lbnQoNSxQYXR0ZXJuKTsKbWFrZV90YWcoYmluYXJ5KSAtPiBlbGVtZW50KDIsYmluYXJ5OmNvbXBpbGVfcGF0dGVybig8PCJ4Ij4+KSk7Cm1ha2VfdGFnKG9yZGluYXJ5X3JlZmVyZW5jZV9jb250cm9sKSAtPiBtYWtlX3JlZigpLgpvcmlnaW5hbF9jYXNlKEZhbWlseSxNb2RlKSAtPgogIFBhcmVudD1zZWxmKCksCiAge1BpZCxSZWZ9PXNwYXduX21vbml0b3IoZnVuKCkgLT4gcHV0KHN0b3JlZCxtYWtlX3RhZyhGYW1pbHkpKSxQYXJlbnQhe3NlbGYoKSxvYnNlcnZlKE1vZGUpfSBlbmQpLAogIHJlY2VpdmUKICAgIHtQaWQsVmFsdWV9IC0+IHJlY2VpdmUgeydET1dOJyxSZWYscHJvY2VzcyxQaWQsbm9ybWFsfSAtPiBWYWx1ZSBlbmQ7CiAgICB7J0RPV04nLFJlZixwcm9jZXNzLFBpZCxSZWFzb259IC0+IHt3b3JrZXJfZXhpdCxSZWFzb259CiAgYWZ0ZXIgMTUwMDAgLT4gZXhpdChQaWQsa2lsbCkscmVjZWl2ZSB7J0RPV04nLFJlZixwcm9jZXNzLFBpZCxffS0+b2sgZW5kLHt3b3JrZXJfdGltZW91dCxGYW1pbHksTW9kZX0KICBlbmQuCmNhcHR1cmUoRGlyZWN0b3J5KSAtPgogIFJvd3M9W3tGLE0sb3JpZ2luYWxfY2FzZShGLE0pfSB8fCBGIDwtIFthdG9taWNzLGNvdW50ZXJzLHJlZ2V4LGJpbmFyeSxvcmRpbmFyeV9yZWZlcmVuY2VfY29udHJvbF0sTSA8LSBbZG93bixjYW5jZWxdXSwKICBsaXN0czpmb3JlYWNoKGZ1bih7SSxSb3d9KS0+b2s9ZmlsZTp3cml0ZV9maWxlKGZpbGVuYW1lOmpvaW4oRGlyZWN0b3J5LCJvdXRjb21lLSIrK2ludGVnZXJfdG9fbGlzdChJKSsrIi5ldGYiKSx0ZXJtX3RvX2JpbmFyeShSb3csW3ttaW5vcl92ZXJzaW9uLDJ9XSkpIGVuZCxsaXN0czp6aXAobGlzdHM6c2VxKDAsOSksUm93cykpLAogIG9rPWZpbGU6d3JpdGVfZmlsZShmaWxlbmFtZTpqb2luKERpcmVjdG9yeSwiYWxsLW91dGNvbWVzLmV0ZiIpLHRlcm1fdG9fYmluYXJ5KFJvd3MsW3ttaW5vcl92ZXJzaW9uLDJ9XSkpLAogIGNhc2UgbGlzdHM6YWxsKGZ1bih7XyxfLHt2YWx1ZSx0cnVlfX0pLT50cnVlOyhfKS0+ZmFsc2UgZW5kLFJvd3MpIG9mIHRydWUtPm9rO2ZhbHNlLT5lcmxhbmc6ZXJyb3Iob2JzZXJ2ZXJfb3V0Y29tZSkgZW5kLgo=";
+    internal static string Source => Encoding.UTF8.GetString(Convert.FromBase64String(ObserverBase64));
+    internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(20);
+}

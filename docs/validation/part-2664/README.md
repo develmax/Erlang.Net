@@ -16,7 +16,7 @@ pwsh -NoProfile -File tools/validate-erlang-ide.ps1 -Feed $Feed -Work $EditorWor
 pwsh -NoProfile -File tools/validate-erlang-vs2026.ps1 -Feed $Feed -Work $Work
 ```
 
-For the Visual Studio host test, deploy the unpacked VSIX to the dedicated experimental profile and run devenv /RootSuffix ErlangNet2662 /UpdateConfiguration. Copy examples/SdkCompilerDebug into a disposable Sample directory. Use a NuGet.Config pointing at Feed and empty Directory.Build.props and Directory.Build.targets projects. Add [insight.erl](../../ERLANG_SDK.md#shared-language-service) at the sample root. Start that instance with the absolute Sample/src/demo.erl path. Wait for the document to open and use its process ID as TestId.
+For the Visual Studio host test, deploy the unpacked VSIX to the dedicated experimental profile and run devenv /RootSuffix ErlangNetValidation /UpdateConfiguration. Copy examples/SdkCompilerDebug into a disposable Sample directory. Use a NuGet.Config pointing at Feed and empty Directory.Build.props and Directory.Build.targets projects. Add [insight.erl](../../ERLANG_SDK.md#shared-language-service) at the sample root. Start that instance with the absolute Sample/src/demo.erl path. Wait for the document to open and use its process ID as TestId.
 
 ```powershell
 pwsh -NoProfile -File tools/validate-erlang-visualstudio.ps1 -ProcessId $TestId -Sample $Sample -IntelliSense

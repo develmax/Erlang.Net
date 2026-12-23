@@ -5,9 +5,9 @@ using System.Text.Json;
 using Erlang.Differential;
 using Erlang.Tests;
 using static Erlang.Tests.NativeResourceLifetimeAccess;
-using static Erlang.Tests.MonitorOriginal645.MonitorOriginalNames;
+using static Erlang.Tests.MonitorOriginal.MonitorOriginalNames;
 
-namespace Erlang.Tests.MonitorOriginal645;
+namespace Erlang.Tests.MonitorOriginal;
 
 internal static class MonitorOriginalChecks
 {

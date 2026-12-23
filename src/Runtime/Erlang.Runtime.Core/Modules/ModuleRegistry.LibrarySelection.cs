@@ -19,7 +19,7 @@ public sealed partial class ModuleRegistry
     {
         var images = new Dictionary<string, PreparedBeamImage>(StringComparer.Ordinal);
         var bootstrap = new Dictionary<string, ModuleCodeImage>(StringComparer.Ordinal);
-        var bindings802 = CaptureStartupPreparation802(request, bootstrap);
+        var libraryBindings = CaptureStartupPreparation802(request, bootstrap);
         try
         {
             foreach (RuntimeModuleSelection choice in request.Modules)
@@ -40,7 +40,7 @@ public sealed partial class ModuleRegistry
                         throw new InvalidDataException(LibrarySelectionNames.MissingExport);
                     lock (gate)
                     {
-                        foreach (var signature in bindings802.Keys.Where(key => key.Module == choice.Module))
+                        foreach (var signature in libraryBindings.Keys.Where(key => key.Module == choice.Module))
                             if (!prepared.Code.Exports.Any(export => export.Name == signature.Function && export.Arity == signature.Arity))
                                 throw new InvalidDataException(LibrarySelectionNames.MissingExport + LibrarySelectionNames.ContextSeparator
                                     + choice.Module + LibrarySelectionNames.FunctionSeparator + signature.Function
@@ -69,7 +69,7 @@ public sealed partial class ModuleRegistry
                 images,
                 bootstrap,
                 onLoadOrder ?? Array.Empty<string>(),
-                bindings802
+                libraryBindings
             );
             lock (gate)
             {

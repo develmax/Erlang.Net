@@ -23,7 +23,7 @@ The original Visual Studio test profile had a stale component catalog. Rebuilt t
 
 ## Reproduction
 
-Use a fresh local feed and work folder. Set $otp to the reference installation. Set $legacy and $poly to restored consumer directories from the PLT and polymorphism fixtures. For the final script start the dedicated ErlangNet2662 experimental instance with a fresh compiler debug sample and insight.erl as described in the [SDK guide](../../ERLANG_SDK.md#debugger-previews-and-colors).
+Use a fresh local feed and work folder. Set $otp to the reference installation. Set $legacy and $poly to restored consumer directories from the PLT and polymorphism fixtures. For the final script start the dedicated ErlangNetValidation experimental instance with a fresh compiler debug sample and insight.erl as described in the [SDK guide](../../ERLANG_SDK.md#debugger-previews-and-colors).
 
 ```powershell
 dotnet msbuild src/Integration/Erlang.Net.VisualStudio/Pack.proj

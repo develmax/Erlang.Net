@@ -39,7 +39,7 @@ internal static class DebugDispatchChecks
         var control = new RuntimeNodeFoundationHostActor(runtime);
         Term instructions = await control.InvokeAsync(async context => await runtime.Modules.Call(context, DebugDispatchTestNames.Debug, DebugDispatchTestNames.Instructions));
         Type interpreter = typeof(ProcessRuntime).Assembly.GetType("Erlang.BeamRegisterInterpreter", true)!;
-        var handler = (Delegate)interpreter.GetField("executionHandler432", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+        var handler = (Delegate)interpreter.GetField("executionHandler", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
         Require(instructions.Equals(Cons.From(new[] { Term.String(handler.Method.Name) })));
         Require((await control.InvokeAsync(async context => await Toggle(context, true))).Equals(Term.I(1)));
         var target = new RuntimeNodeFoundationHostActor(runtime);

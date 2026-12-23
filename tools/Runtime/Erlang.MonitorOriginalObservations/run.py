@@ -1,9 +1,9 @@
-"""Source-bound fresh original monitor645 compile/execute + exact managed ten-row replay."""
+"""Source-bound fresh original monitor-roles compile/execute + exact managed ten-row replay."""
 import argparse, base64, hashlib, importlib.util, json, os, re, shutil, sys, time
 from pathlib import Path
 sys.dont_write_bytecode = True
 PIN = '6c3c93a67d57d665c2fe204fcf587cb22eaf328f'
-CASE = 'runtime/monitor645/original-public-role-whole-outcomes'
+CASE = 'runtime/monitor-roles/original-public-role-whole-outcomes'
 SCHEMA = 'monitor641/public-role-observer-v1'
 COUNT = 10
 
@@ -19,7 +19,7 @@ def guard(a, repo, tool):
     plan=json.loads((tool/'inputs.json').read_bytes());need(plan['Pin']==PIN and plan['Count']==COUNT,'Wrong protocol')
     need(sha(tool/'run.py')==plan['RunnerSha256'],'Runner changed')
     for row in plan['Inputs']: need(sha(repo/row['Path'])==row['Sha256'],'Reviewed source/helper changed: '+row['Path'])
-    fixture=tool/'fixtures/monitor_original645.erl';need(sha(fixture)==plan['ObserverSha256'],'Observer changed')
+    fixture=tool/'fixtures/monitor_original.erl';need(sha(fixture)==plan['ObserverSha256'],'Observer changed')
     names=(repo/plan['Names']).read_text();match=re.search(r'const string ObserverBase64 = "([^"]+)"',names)
     need(match is not None and base64.b64decode(match.group(1))==fixture.read_bytes(),'Managed source differs')
     need(sha(a.source_freeze)==a.source_freeze_sha256.upper(),'Final source-freeze changed')
@@ -30,9 +30,9 @@ def guard(a, repo, tool):
 def original(a,repo,tool,out,owned):
     d=out/'original';d.mkdir();errors=[];before=None;after=None;passed=False
     try:
-        collect=load('monitor645_provider',repo/'tools/Runtime/Erlang.OwnedGuest506Observations/collect.py');a.build_receipt=None;a.otp_source=None
+        collect=load('monitor_provider',repo/'tools/Runtime/Erlang.OwnedGuest506Observations/collect.py');a.build_receipt=None;a.otp_source=None
         installed,erl,before,after=collect.provider(a,repo);save(d/'provider-before.json',before)
-        source=tool/'fixtures/monitor_original645.erl';shutil.copyfile(source,d/source.name)
+        source=tool/'fixtures/monitor_original.erl';shutil.copyfile(source,d/source.name)
         env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',ERL_CRASH_DUMP=str(d/'erl_crash.dump'))
         for key in ['ERL_FLAGS','ERL_AFLAGS','ERL_ZFLAGS','ERL_LIBS','ERL_COMPILER_OPTIONS','ERLC_EMULATOR','ERLC_USE_SERVER','ERLC_SERVER_ID','ERLC_CONFIGURATION','ERL_ROOTDIR']:env.pop(key,None)
         env['ERL_FLAGS']='+S 1:1 +A 1';erlc=installed/'bin/erlc.exe';need(erlc.is_file(),'Original compiler absent')
@@ -41,9 +41,9 @@ def original(a,repo,tool,out,owned):
             'Root=filename:absname('+estr(installed)+'),Root=filename:absname(code:root_dir()),'
             '8=erlang:system_info(wordsize),1=erlang:system_info(schedulers_online),'
             'W("profile.etf",{erlang:system_info(wordsize),erlang:system_info(schedulers),erlang:system_info(schedulers_online),erlang:system_info(debug_compiled),erlang:system_info(otp_release)}),'
-            'monitor_original645:module_info(),P=filename:absname("monitor_original645.beam"),P=filename:absname(code:which(monitor_original645)),{ok,{monitor_original645,D}}=beam_lib:md5(P),D=monitor_original645:module_info(md5),'
-            'W("observer-owner.etf",{P,D,monitor_original645:module_info(compile)}),'
-            'ok=monitor_original645:capture('+estr(d)+'),halt(0).')
+            'monitor_original:module_info(),P=filename:absname("monitor_original.beam"),P=filename:absname(code:which(monitor_original)),{ok,{monitor_original,D}}=beam_lib:md5(P),D=monitor_original:module_info(md5),'
+            'W("observer-owner.etf",{P,D,monitor_original:module_info(compile)}),'
+            'ok=monitor_original:capture('+estr(d)+'),halt(0).')
         (d/'invocation.eval').write_text(expr,encoding='utf-8')
         owned.owned([str(erl),'+S','1:1','+A','1','-noshell','-noinput','-boot','no_dot_erlang','-pa',str(d),'-eval',expr],d,'original',180,env,str(d))
         passed=True
@@ -53,13 +53,13 @@ def original(a,repo,tool,out,owned):
             try:
                 current=after();save(d/'provider-after.json',dict(Inventory=current,ProviderEqual=current==before['Inventory']));need(current==before['Inventory'],'Provider changed')
             except Exception as error:errors.append('postflight: '+repr(error))
-        source=tool/'fixtures/monitor_original645.erl'
+        source=tool/'fixtures/monitor_original.erl'
         if (d/source.name).exists() and sha(d/source.name)!=sha(source):errors.append('Copied observer changed')
     result=dict(Passed=passed and not errors,Errors=errors,FreshOriginalCompilation=(json.loads((d/'compile.exit.json').read_bytes()).get('ExitCode')==0) if (d/'compile.exit.json').exists() else False,OriginalCompilationAttempted=(d/'compile.live.json').exists(),FreshOriginalExecution=(d/'original.live.json').exists(),RawRowsComplete=all((d/f'outcome-{i}.etf').is_file() for i in range(COUNT)),OriginalPhysicalProof=False)
     save(d/'completion.json',result);return result
 
 def managed(a,repo,out,owned):
-    d=out/'managed';d.mkdir();errors=[];host=repo/'tests/Erlang.Tests/bin'/a.configuration/'net10.0/Erlang.Tests.dll';binary=host.parent;base=repo/'artifacts/monitor645-managed';before=set(base.iterdir()) if base.exists() else set();started=time.time_ns();inventory={};fresh=None
+    d=out/'managed';d.mkdir();errors=[];host=repo/'tests/Erlang.Tests/bin'/a.configuration/'net10.0/Erlang.Tests.dll';binary=host.parent;base=repo/'artifacts/monitor-roles-managed';before=set(base.iterdir()) if base.exists() else set();started=time.time_ns();inventory={};fresh=None
     def dlls():return {q.name:sha(q) for q in sorted(binary.iterdir()) if q.is_file() and (q.suffix.lower()=='.dll' or q.name.endswith('.deps.json') or q.name.endswith('.runtimeconfig.json'))}
     try:
         need(host.is_file(),'Managed host absent');inventory=dlls()
@@ -88,7 +88,7 @@ def managed(a,repo,out,owned):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--repository',type=Path,required=True);p.add_argument('--official-admission',type=Path,required=True);p.add_argument('--admission-sha256',required=True);p.add_argument('--source-freeze',type=Path,required=True);p.add_argument('--source-freeze-sha256',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--configuration',choices=['Debug','Release'],default='Debug');p.add_argument('--framework-version',default='10.0.11');a=p.parse_args();repo=a.repository.resolve();tool=Path(__file__).resolve().parent;out=a.output.resolve()
     need(os.name=='nt' and out.is_relative_to(repo/'artifacts') and not out.exists(),'Fresh confined output required');guard(a,repo,tool);out.mkdir(parents=True)
-    owned=load('monitor645_owned',repo/'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py')
+    owned=load('monitor_owned',repo/'tools/Native/Erlang.DdllFormatterOriginalObservations/scripts/owned.py')
     o=original(a,repo,tool,out,owned);m=managed(a,repo,out,owned);errors=[];equal={}
     if o['RawRowsComplete'] and m['RawRowsComplete']:
         for i in range(COUNT):

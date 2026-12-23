@@ -2,48 +2,48 @@ namespace Erlang;
 
 internal sealed partial class BeamRegisterState
 {
-    public bool HasOwnedRoots507 => roots507 is not null;
+    public bool HasOwnedRoots => ownedRoots is not null;
 
-    internal ValueTask ReceiveCheckpoint507(string phase)
-        => roots507?.ReceiveCheckpoint507(phase) ?? ValueTask.CompletedTask;
+    internal ValueTask ReceiveCheckpoint(string phase)
+        => ownedRoots?.ReceiveCheckpoint(phase) ?? ValueTask.CompletedTask;
 
-    private void WriteXSlot507(int index, BeamRegisterSlot value, bool adopt)
+    private void WriteXSlot(int index, BeamRegisterSlot value, bool adopt)
     {
         if (!adopt && value.Kind == BeamRegisterSlotKind.Term && values[index].Kind == BeamRegisterSlotKind.Term
             && ReferenceEquals(values[index].ReadTerm(), value.ReadTerm())
-            && roots507?.KeepsPublishedTerm550(index, value.ReadTerm()) == true)
+            && ownedRoots?.KeepsPublishedTerm(index, value.ReadTerm()) == true)
             return;
-        BeamRegisterSlot prepared = roots507?.Prepare(index, value, adopt) ?? value;
+        BeamRegisterSlot prepared = ownedRoots?.Prepare(index, value, adopt) ?? value;
         try
         {
             values[index] = prepared;
-            roots507?.Commit(index);
+            ownedRoots?.Commit(index);
         }
         catch
         {
-            roots507?.Rollback(index);
+            ownedRoots?.Rollback(index);
             throw;
         }
     }
 
-    // Called only immediately after roots507.Tuple/Cons publishes Candidate.
+    // Called only immediately after ownedRoots.Tuple/Cons publishes Candidate.
     // The producer's outer catch performs the same rollback as ordinary writes.
-    private void CommitConstructedX548(int index, Term value)
+    private void CommitConstructedX(int index, Term value)
     {
         try
         {
-            roots507!.RequireConstructedCandidate548(index, value);
+            ownedRoots!.RequireConstructedCandidate(index, value);
             values[index] = BeamRegisterSlot.FromTerm(value);
-            roots507.Commit(index);
+            ownedRoots.Commit(index);
         }
         catch
         {
-            roots507?.Rollback(index);
+            ownedRoots?.Rollback(index);
             throw;
         }
     }
 
-    internal void ApplyLiveHint507(int count)
+    internal void ApplyLiveHint(int count)
     {
         CheckLive(count);
         // Portable terms also own observable magic-reference resources. Dead X
@@ -51,32 +51,32 @@ internal sealed partial class BeamRegisterState
         ClearXExcept(Enumerable.Range(0, count).ToArray());
     }
 
-    internal Term CompleteGuestReturn507(Term value) => roots507?.CompleteGuestReturn507(value) ?? value;
+    internal Term CompleteGuestReturn(Term value) => ownedRoots?.CompleteGuestReturn(value) ?? value;
 
-    public Term Export507(Term value) => roots507?.Export(value) ?? value;
+    public Term ExportTerm(Term value) => ownedRoots?.Export(value) ?? value;
 
-    internal Term[] ExportArguments507(Term[] arguments) => roots507?.ExportArguments(arguments) ?? arguments;
+    internal Term[] ExportArguments(Term[] arguments) => ownedRoots?.ExportArguments(arguments) ?? arguments;
 
-    internal ErlangException ExportException507(ErlangException error)
-        => roots507 is null ? error : OwnedExceptionTransfer.Transfer(context507!.Runtime, error, roots507.Export);
+    internal ErlangException ExportException(ErlangException error)
+        => ownedRoots is null ? error : OwnedExceptionTransfer.Transfer(owningContext!.Runtime, error, ownedRoots.Export);
 
-    internal IDisposable? Protect507(params Term[] values)
-        => roots507?.Protect(Term.Tuple(values));
+    internal IDisposable? ProtectRoots(params Term[] values)
+        => ownedRoots?.Protect(Term.Tuple(values));
 
-    internal bool CanReuseListSource550(BeamOperand source, BeamOperand firstDestination, Term cell)
+    internal bool CanReuseListSource(BeamOperand source, BeamOperand firstDestination, Term cell)
     {
         if (source.Kind == firstDestination.Kind && source.Value == firstDestination.Value)
             return false;
         // TypeIndex annotates a register; it does not identify a separate slot.
         if (source.Kind == BeamOperandParameters.X)
-            return roots507?.HoldsPublishedTerm550((int)source.Value, cell) == true;
+            return ownedRoots?.HoldsPublishedTerm((int)source.Value, cell) == true;
         if (source.Kind == BeamOperandParameters.Y && frames.TryPeek(out BeamLocalFrame? local))
-            return local.HoldsPublishedTerm550((int)source.Value, cell);
+            return local.HoldsPublishedTerm((int)source.Value, cell);
 
         return false;
     }
 
-    internal void WriteListParts550(
+    internal void WriteListParts(
         string opcode,
         BeamOperand source,
         BeamOperand firstDestination,
@@ -87,8 +87,8 @@ internal sealed partial class BeamRegisterState
         bool pair = opcode == BeamGeneralOpcodeNames.GetList;
         if (pair && secondDestination is null)
             throw new InvalidDataException(BeamRegisterNames.Unsupported);
-        bool sourceKeepsCustody = pair && CanReuseListSource550(source, firstDestination, cell);
-        using var temporary = HasOwnedRoots507 && !sourceKeepsCustody ? Protect507(cell) : null;
+        bool sourceKeepsCustody = pair && CanReuseListSource(source, firstDestination, cell);
+        using var temporary = HasOwnedRoots && !sourceKeepsCustody ? ProtectRoots(cell) : null;
         Term head = cell.Head;
         Term tail = cell.Tail;
         Write(firstDestination, opcode == BeamGeneralOpcodeNames.GetTail ? tail : head);
@@ -96,81 +96,81 @@ internal sealed partial class BeamRegisterState
             Write(secondDestination!, tail);
     }
 
-    internal void WriteTuple507(BeamOperand destination, IReadOnlyList<Term> children)
+    internal void WriteTuple(BeamOperand destination, IReadOnlyList<Term> children)
     {
-        if (roots507 is null)
+        if (ownedRoots is null)
         {
             Write(destination, new TupleTerm(children));
 
             return;
         }
-        using var builder = Protect507(children.ToArray());
+        using var builder = ProtectRoots(children.ToArray());
         if (destination.Kind == BeamOperandParameters.Y)
         {
-            frames.Peek().WriteTuple507((int)destination.Value, children);
+            frames.Peek().WriteTuple((int)destination.Value, children);
 
             return;
         }
         int index = (int)destination.Value;
         try
         {
-            Term value = roots507?.Tuple(index, children) ?? new TupleTerm(children);
-            CommitConstructedX548(index, value);
+            Term value = ownedRoots?.Tuple(index, children) ?? new TupleTerm(children);
+            CommitConstructedX(index, value);
         }
         catch
         {
-            roots507?.Rollback(index);
+            ownedRoots?.Rollback(index);
             throw;
         }
     }
 
-    private bool HoldsPublishedInput537(BeamOperand operand, Term value)
+    private bool HoldsPublishedInput(BeamOperand operand, Term value)
     {
-        if (roots507 is null || operand.Value < 0 || operand.Value > int.MaxValue)
+        if (ownedRoots is null || operand.Value < 0 || operand.Value > int.MaxValue)
             return false;
         int index = (int)operand.Value;
         if (operand.Kind == BeamOperandParameters.X)
             return index < values.Length && values[index].Kind == BeamRegisterSlotKind.Term
                 && ReferenceEquals(values[index].ReadTerm(), value)
-                && roots507.HoldsPublishedTerm550(index, value);
+                && ownedRoots.HoldsPublishedTerm(index, value);
         if (operand.Kind == BeamOperandParameters.Y && frames.TryPeek(out BeamLocalFrame? local))
             return index < local.Slots && local.ReadSlot(index).Kind == BeamRegisterSlotKind.Term
                 && ReferenceEquals(local.Read(index), value)
-                && local.HoldsPublishedTerm550(index, value);
+                && local.HoldsPublishedTerm(index, value);
 
         return false;
     }
 
-    internal void WriteConsFromOperands537(
+    internal void WriteConsFromOperands(
         BeamOperand destination,
         BeamOperand headSource,
         BeamOperand tailSource,
         Term head,
         Term tail
-    ) => WriteConsCore537(
+    ) => WriteConsCore(
         destination,
         head,
         tail,
-        HoldsPublishedInput537(headSource, head) && HoldsPublishedInput537(tailSource, tail)
+        HoldsPublishedInput(headSource, head) && HoldsPublishedInput(tailSource, tail)
     );
 
     // Existing unproven/raw callers retain the original protection path.
-    internal void WriteCons507(BeamOperand destination, Term head, Term tail)
-        => WriteConsCore537(
+    internal void WriteCons(BeamOperand destination, Term head, Term tail)
+        => WriteConsCore(
             destination,
             head,
             tail,
             false
         );
 
-    private void WriteConsCore537(
+    private void WriteConsCore(
         BeamOperand destination,
         Term head,
         Term tail,
         bool inputsPublished
     )
     {
-        if (roots507 is null)
+        if (ownedRoots is null)
         {
             Write(destination, new Cons(head, tail));
 
@@ -178,22 +178,22 @@ internal sealed partial class BeamRegisterState
         }
         // CURRENT source slots remain registered until the alternate candidate
         // owns the new Cons, including when destination aliases an input.
-        using var builder = inputsPublished ? null : Protect507(head, tail);
+        using var builder = inputsPublished ? null : ProtectRoots(head, tail);
         if (destination.Kind == BeamOperandParameters.Y)
         {
-            frames.Peek().WriteCons507((int)destination.Value, head, tail);
+            frames.Peek().WriteCons((int)destination.Value, head, tail);
 
             return;
         }
         int index = (int)destination.Value;
         try
         {
-            Term value = roots507?.Cons(index, head, tail) ?? new Cons(head, tail);
-            CommitConstructedX548(index, value);
+            Term value = ownedRoots?.Cons(index, head, tail) ?? new Cons(head, tail);
+            CommitConstructedX(index, value);
         }
         catch
         {
-            roots507?.Rollback(index);
+            ownedRoots?.Rollback(index);
             throw;
         }
     }

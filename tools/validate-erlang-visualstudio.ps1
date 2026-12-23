@@ -5,8 +5,8 @@ $file = Join-Path $Sample 'src/demo.erl'
 $header = Join-Path $Sample 'include/steps.hrl'
 $procId = $ProcessId
 $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$procId"
-if ($proc.Name -ne 'devenv.exe' -or $proc.CommandLine -notmatch '/RootSuffix ErlangNet2662\s' -or !$proc.CommandLine.Contains('demo.erl')) {
-    throw 'Start the dedicated ErlangNet2662 experimental instance with the compiler debug sample.'
+if ($proc.Name -ne 'devenv.exe' -or $proc.CommandLine -notmatch '/RootSuffix ErlangNetValidation\s' -or !$proc.CommandLine.Contains('demo.erl')) {
+    throw 'Start the dedicated ErlangNetValidation experimental instance with the compiler debug sample.'
 }
 Add-Type @'
 using System;

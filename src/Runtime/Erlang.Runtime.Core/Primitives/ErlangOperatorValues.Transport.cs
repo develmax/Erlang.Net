@@ -2,7 +2,7 @@ namespace Erlang;
 
 public static partial class ErlangOperatorValues
 {
-    internal static async ValueTask<bool> TrySendCompiler593Async(ProcessContext context, Term target, Term message)
+    internal static async ValueTask<bool> TrySendCompilerAsync(ProcessContext context, Term target, Term message)
     {
         if (await context.Runtime.TrySendSelfOnHeapMailboxAsync(context, target, message).ConfigureAwait(false))
             return true;
@@ -13,17 +13,17 @@ public static partial class ErlangOperatorValues
             || !context.Runtime.CanBeginMessageSnapshot593(context, target))
             return await TrySendAsync(context, target, message);
 
-        PreparedSendArguments outgoing = PrepareInternalSend593(
+        PreparedSendArguments outgoing = PrepareInternalSend(
             context,
             source.Frame,
             target,
             message
         );
 
-        return await TrySendPrepared593Async(context, outgoing).ConfigureAwait(false);
+        return await TrySendPreparedAsync(context, outgoing).ConfigureAwait(false);
     }
 
-    internal static async ValueTask<bool> TrySendBeam593Async(
+    internal static async ValueTask<bool> TrySendBeamAsync(
         ProcessContext context,
         IMessageSendSource registers,
         Term target,
@@ -32,29 +32,29 @@ public static partial class ErlangOperatorValues
     {
         if (await context.Runtime.TrySendSelfOnHeapMailboxAsync(context, target, message).ConfigureAwait(false))
             return true;
-        if (!registers.HasOwnedRoots507 || !RuntimeActorExecutionTurn.IsOwnedBy(context)
+        if (!registers.HasOwnedRoots || !RuntimeActorExecutionTurn.IsOwnedBy(context)
             || !context.Runtime.CanBeginMessageSnapshot593(context, target))
-            return await TrySendLegacyBeam593Async(
+            return await TrySendLegacyBeamAsync(
                 context,
                 registers,
                 target,
                 message
             );
 
-        PreparedSendArguments outgoing = registers.PrepareSend593(target, message);
+        PreparedSendArguments outgoing = registers.PrepareSend(target, message);
 
-        return await TrySendPreparedCore593Async(context, outgoing, registers).ConfigureAwait(false);
+        return await TrySendPreparedCoreAsync(context, outgoing, registers).ConfigureAwait(false);
     }
 
-    private static ValueTask<bool> TrySendLegacyBeam593Async(
+    private static ValueTask<bool> TrySendLegacyBeamAsync(
         ProcessContext context,
         IMessageSendSource registers,
         Term target,
         Term message
     )
-        => TrySendAsync(context, registers.Export507(target), registers.Export507(message));
+        => TrySendAsync(context, registers.ExportTerm(target), registers.ExportTerm(message));
 
-    internal static PreparedSendArguments PrepareInternalSend593(
+    internal static PreparedSendArguments PrepareInternalSend(
         ProcessContext context,
         ProcessTermFrame caller,
         Term target,
@@ -86,10 +86,10 @@ public static partial class ErlangOperatorValues
         }
     }
 
-    internal static ValueTask<bool> TrySendPrepared593Async(ProcessContext context, PreparedSendArguments outgoing)
-        => TrySendPreparedCore593Async(context, outgoing, null);
+    internal static ValueTask<bool> TrySendPreparedAsync(ProcessContext context, PreparedSendArguments outgoing)
+        => TrySendPreparedCoreAsync(context, outgoing, null);
 
-    private static async ValueTask<bool> TrySendPreparedCore593Async(ProcessContext context, PreparedSendArguments outgoing, IMessageSendSource? legacyBeam)
+    private static async ValueTask<bool> TrySendPreparedCoreAsync(ProcessContext context, PreparedSendArguments outgoing, IMessageSendSource? legacyBeam)
     {
         bool sent;
         Exception? primary = null;
@@ -127,7 +127,7 @@ public static partial class ErlangOperatorValues
 
         return legacyBeam is null
             ? await TrySendAsync(context, outgoing.OriginalTarget593, outgoing.OriginalMessage593).ConfigureAwait(false)
-            : await TrySendLegacyBeam593Async(
+            : await TrySendLegacyBeamAsync(
                 context,
                 legacyBeam,
                 outgoing.OriginalTarget593,

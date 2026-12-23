@@ -29,7 +29,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
             ExecutionBlocked = () => SuspensionRequested,
             MessageReceived = SavedCalls.Received,
             MessageAdmitted = (message, from) => Runtime.ProcessTracing.Admitted(this, message, from),
-            MessageAdmittedSnapshot593 = (message, from, publication) => Runtime.ProcessTracing.AdmittedSnapshot593(
+            MessageAdmittedSnapshot = (message, from, publication) => Runtime.ProcessTracing.AdmittedSnapshot593(
                 this,
                 message,
                 from,
@@ -602,8 +602,8 @@ public sealed partial class ProcessContext : ITermExecutionContext
             }
             catch
             {
-                if (result is IGuestMailboxSelection abandoned507)
-                    abandoned507.Dispose();
+                if (result is IGuestMailboxSelection abandonedSelection)
+                    abandonedSelection.Dispose();
                 throw;
             }
         }

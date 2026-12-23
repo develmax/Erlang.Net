@@ -344,9 +344,9 @@ public sealed partial class ModuleRegistry
                         signature.Module,
                         signature.Name,
                         signature.Arity,
-                        out ErlangFunction debugCode427
+                        out ErlangFunction debugCodeProfile
                     ))
-                    primitives.Add((function.Name, function.Arity), debugCode427);
+                    primitives.Add((function.Name, function.Arity), debugCodeProfile);
                 else if (!functions.ContainsKey(signature) && !sourceOwners.ContainsKey(signature)
                     && DebugSharingNative.TryCapture(
                         owningRuntime,

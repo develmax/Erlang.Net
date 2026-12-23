@@ -54,11 +54,11 @@ internal static class BeamRegisterCapacity
         // +2 covers implicit apply module/function slots and overbounds call_fun.
         foreach (BeamInstruction instruction in code.Instructions)
         {
-            bool parsedMatch475 = instruction.Definition.Name == BeamBinaryNames.Match;
-            if (parsedMatch475 && !TryMatchCapacity475(code, instruction, ref capacity))
+            bool parsedMatch = instruction.Definition.Name == BeamBinaryNames.Match;
+            if (parsedMatch && !TryMatchCapacity(code, instruction, ref capacity))
                 return BeamOperandParameters.MaximumRegister;
-            bool selection475 = instruction.Definition.Name == BeamGeneralOpcodeNames.SelectValue;
-            if (selection475 && !IsSelectionTable475(code, instruction))
+            bool selectionTable = instruction.Definition.Name == BeamGeneralOpcodeNames.SelectValue;
+            if (selectionTable && !IsSelectionTable(code, instruction))
                 return BeamOperandParameters.MaximumRegister;
             for (int operandIndex = 0; operandIndex < instruction.Operands.Count; operandIndex++)
             {
@@ -74,8 +74,8 @@ internal static class BeamRegisterCapacity
                     case BeamOperandParameters.Count:
                         if (operand.Value < 0)
                             return BeamOperandParameters.MaximumRegister;
-                        if (parsedMatch475 || selection475 && operandIndex == 2 && operand.Kind == BeamOperandParameters.Count
-                            || operand.Kind == BeamOperandParameters.Unsigned && IsNonXUnsignedRole473(instruction, operandIndex))
+                        if (parsedMatch || selectionTable && operandIndex == 2 && operand.Kind == BeamOperandParameters.Count
+                            || operand.Kind == BeamOperandParameters.Unsigned && IsNonXUnsignedRole(instruction, operandIndex))
                             break;
                         if (operand.Value >= BeamOperandParameters.MaximumRegister - BeamApplyNames.ExtraRegisters)
                             return BeamOperandParameters.MaximumRegister;
@@ -106,7 +106,7 @@ internal static class BeamRegisterCapacity
     // Conservative also remains fail-closed for direct structural inspection:
     // only these exact operand positions/layouts omit an unsigned scalar.
     // Explicit X and unknown layouts retain the original bound.
-    private static bool IsNonXUnsignedRole473(BeamInstruction instruction, int index)
+    private static bool IsNonXUnsignedRole(BeamInstruction instruction, int index)
         => instruction.Definition.Name switch
         {
             BeamLinkNames.Label or BeamLinkNames.Line => instruction.Operands.Count == 1 && index == 0,
@@ -118,7 +118,7 @@ internal static class BeamRegisterCapacity
             _ => false
         };
 
-    private static bool TryMatchCapacity475(BeamLinkedCode code, BeamInstruction instruction, ref int capacity)
+    private static bool TryMatchCapacity(BeamLinkedCode code, BeamInstruction instruction, ref int capacity)
     {
         IReadOnlyList<BeamBinaryCommand> commands;
         try
@@ -145,7 +145,7 @@ internal static class BeamRegisterCapacity
         return true;
     }
 
-    private static bool IsSelectionTable475(BeamLinkedCode code, BeamInstruction instruction)
+    private static bool IsSelectionTable(BeamLinkedCode code, BeamInstruction instruction)
     {
         IReadOnlyList<BeamOperand> operands = instruction.Operands;
         if (operands.Count < 3 || operands[0].Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y

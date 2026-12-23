@@ -4,10 +4,10 @@ internal static partial class BeamExecutionEngine
 {
     // This adapter is created only in the opt-in owned lane. The helper checks
     // the original delegate's provenance, not the adapter or a module name.
-    private static ErlangFunction OwnedPrimitive507(BeamExecutionIdentity execution, ErlangFunction primitive)
+    private static ErlangFunction WrapOwnedPrimitive(BeamExecutionIdentity execution, ErlangFunction primitive)
         => (context, arguments) => context.InvokeNativePrimitive507(execution, primitive, arguments);
 
-    private static void DisposeOwnedFrames507(
+    private static void DisposeOwnedFrames(
         BeamRegisterState registers,
         BeamFunctionScope? current,
         Stack<BeamFunctionScope> suspended

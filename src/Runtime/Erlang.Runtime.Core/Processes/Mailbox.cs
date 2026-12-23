@@ -24,7 +24,7 @@ public sealed partial class Mailbox
     internal Func<bool>? ExecutionBlocked { get; init; }
     internal Action? MessageReceived { get; init; }
     internal Action<Term, Term?>? MessageAdmitted { get; set; }
-    internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot593 { get; set; }
+    internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot { get; set; }
     internal Action<int>? QueueLengthChanged { get; init; }
     internal Action<Term, SequenceTraceToken?, bool>? TraceReceived { get; set; }
     internal Action? ReceiveTimedOut { get; init; }
@@ -191,7 +191,7 @@ public sealed partial class Mailbox
         }
         if (traceAdmission)
         {
-            if (publication593 is not null && MessageAdmittedSnapshot593 is { } traced593)
+            if (publication593 is not null && MessageAdmittedSnapshot is { } traced593)
                 traced593(message, from, publication593);
             else
                 MessageAdmitted?.Invoke(message, from);
@@ -687,7 +687,7 @@ public sealed partial class Mailbox
         CancellationToken cancellation,
         Func<TimeSpan?>? resolveTimeout,
         ReceiveMarkerState? markerSelection,
-        MailboxSelectionAdmission? admission593
+        MailboxSelectionAdmission? receiveAdmission
     ) where T : class
     {
         if (timeout < TimeSpan.Zero)
@@ -764,15 +764,15 @@ public sealed partial class Mailbox
                 T? match = null;
                 MailboxGuestCandidate? guest593 = null;
                 Exception? primary593 = null;
-                bool transferred504 = false;
+                bool transferredRegisters = false;
                 try
                 {
                     long suspensionBefore = SuspensionTime?.Invoke() ?? 0;
-                    if (admission593 is not null)
-                        await admission593.ResumeExecution();
-                    guest593 = admission593?.Prepare(candidate.Value, candidate.Custody593?.Graph);
+                    if (receiveAdmission is not null)
+                        await receiveAdmission.ResumeExecution();
+                    guest593 = receiveAdmission?.Prepare(candidate.Value, candidate.Custody593?.Graph);
                     Term candidateValue593 = guest593?.Value ?? OpaqueCandidateWithCustody292(candidate.Value, candidate.Custody593, operation593);
-                    if (admission593 is null)
+                    if (receiveAdmission is null)
                     {
                         // Host admission is complete; do not make a public
                         // callback's VM-close depend on its own Guest borrow.
@@ -803,7 +803,7 @@ public sealed partial class Mailbox
                             RemoveNode(node);
                             receivedOperation593 = operation593;
                             operation593 = null;
-                            transferred504 = true;
+                            transferredRegisters = true;
                             break;
                         }
                         if (ReferenceEquals(node, capturedTail))
@@ -826,7 +826,7 @@ public sealed partial class Mailbox
                 finally
                 {
                     MailboxReceiveCleanup.Dispose(
-                        !transferred504 ? match as IGuestMailboxSelection : null,
+                        !transferredRegisters ? match as IGuestMailboxSelection : null,
                         guest593,
                         operation593,
                         primary593

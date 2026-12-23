@@ -1,12 +1,12 @@
 {
-  "Scope": "Monitor645 after the runtime split and debugger changes",
+  "Scope": "Source identities for original and managed process monitor comparisons",
   "PinnedOtpCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "ParentPath": "docs/validation/part-2675/monitor-current-source.json",
   "ParentSha256": "4B07654AC2D818D69CF166ED8742DB111212A3E3D0BEF2BB73F029E6CBF7DA21",
   "Rows": [
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-      "Sha256": "E445E51A61CA1C4D212FA9DA51F3D98CC97BA1D8D12C7C4977815EC584052A9D"
+      "Sha256": "E241DD17498D493439AF9974D704AA70ED29D683AF0D3B6D7503CC5026D74D4E"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs",
@@ -54,31 +54,31 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamClosureFactory.cs",
-      "Sha256": "70C024CE53E8E91790729E7617C7F92F829291A41E69C867C4F9F79E462DD701"
+      "Sha256": "8D789D63B22E960F7CC224CD6137563C75E29E430182BA45E786B54F3F8E7BF6"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExecutionHandler432.cs",
-      "Sha256": "5B166365E3601BDC701123455B2F79039F07225703496FB95CE2DFA1E193C994"
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExecutionHandler.cs",
+      "Sha256": "C2B23A63BE10246F7D91EB67E31DAEA75FEF7DA415D4AF323B28620129D1328A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamFunctionScope.cs",
-      "Sha256": "ED6584DC95458DFC6E2E67DDC1C385DC767E77CB31293B30BCF944949944E4AB"
+      "Sha256": "E61C67669BB4EC0A23A7CA16641E374CA36EF4078CB57EDB1DE05F4B59DD0B01"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamLocalFrame.cs",
-      "Sha256": "EB8FD9B02611CF04AE7975B1953549FED1A2F5BAD566028D26719DA941533A68"
+      "Sha256": "4AFA15FFAE8ADCD14D8E15FAD26B94803CFE9F0EF68A34A6EDAC590E79BC0403"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch432.cs",
-      "Sha256": "028628C704277EA7446F19E90BBB699E741E7069BC0282A23278A10AA7A61556"
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch.cs",
+      "Sha256": "06644D726FC1190E587D73327C67B067D2138690B215EE2C544A80ED7AC4525E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
-      "Sha256": "7F03B3F0A01A219D44B10A04A9DE846DA67B845D0D91B444A740A4F8ED850233"
+      "Sha256": "6B472105323E4A05F717CC9865BCDBA93A166491816F05021E6160318E3C8B99"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.cs",
-      "Sha256": "CA986AB9CBBF88DF6E002DB1E8B5B5BBD293BBED73C81B6A19B64D8853D6AE7A"
+      "Sha256": "0E8673E78582D9AD0FD3BA8FAF874A1A5E2F9D15F31AE43E002D8749CC9AFA7F"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Patterns/Pattern.Owned507.cs",
@@ -86,7 +86,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
-      "Sha256": "4321CEB8FAD4F9E32EA351456AB62ED4599D571089953DB4D06BA6C9911AC434"
+      "Sha256": "13CAE23584BB2B30D39DC94A194EAD9E277F7961A680DDB26017B8C12437B27E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OwnedBindings507.cs",
@@ -197,8 +197,8 @@
       "Sha256": "95C64CBE118BCA45938213DF20D03D0D1069F47AD5982A841D72B3881C296094"
     },
     {
-      "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangOperatorValues.Transport593.cs",
-      "Sha256": "6BF77A73BDB746278E570FE89434C96A029232E492581BDC20C3E6386C885E09"
+      "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangOperatorValues.Transport.cs",
+      "Sha256": "DB8C1238AADEC35F8A9367E2A9A2A18306B7ECA254CCCA2F59F8CA2F23CE0D5A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangOperatorValues.cs",
@@ -334,7 +334,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.DeferredPreparation.cs",
-      "Sha256": "575D6A7A3E50411CECA10E00965C654C76584F3602787E6CA1560B7F6AAB09F3"
+      "Sha256": "DBDF6B964E1C8D524A0DF251553259EE272D2F3A0AA705DD78A4484E8A42D3CF"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox/DeferredMailboxAdmission.cs",
@@ -450,7 +450,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "FEDA4B9E81D4A2FEC1F791C896F65D4018D3E80C336DC0589F68B5F8E527F712"
+      "Sha256": "48BC1570D50114BC1E7F361C26CD6D850C353E0B27EAE53CF70B4B5131995F98"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Bootstrap/ManagedCollectorPrestartChecks.cs",
@@ -489,12 +489,12 @@
       "Sha256": "78B1D3A1D7728AF1088717E28A83ACC056F3D044F55EBAC5C0BB0FA54AF780CF"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalChecks.cs",
-      "Sha256": "E7A022032145E7F5EF9132B763B2FDC3366CB61D4F756260AEC516F3B3210776"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal/MonitorOriginalChecks.cs",
+      "Sha256": "1F01DE6514D89DF355F2F7B5B82061860BB48D326720BBA14CEE2FC1F721E04B"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
-      "Sha256": "ED99C58537B80CEF1988A189C81E89CC0432F8F33238E27763B9B18EDA91A24C"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal/MonitorOriginalNames.cs",
+      "Sha256": "0852C453D9AA1F8ABE6D718F74F4D7A67BB0151512B1B4149F9A257197A7AEF0"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorPayloadChecks.cs",
@@ -726,7 +726,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamNativeRecordAccess.cs",
-      "Sha256": "7FC3B6F4798CEDE64A0E344D2A8A02E836A9D387D526FD9E9F717812437914AE"
+      "Sha256": "0EFBF5321F3EDA60E4168F8A852CE74A645D41C2A851DDB485181CD0104824EB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamNativeRecordAccessNames.cs",
@@ -1354,11 +1354,11 @@
     },
     {
       "Path": "tools/Native/Erlang.NifNativeBackend/UnchangedRegister550CaseNames.cs",
-      "Sha256": "1FB29715DAD13E64D6787E027A7E71B456F18D7C12771956A43D4E50B7B3AB29"
+      "Sha256": "B607379001BB9D2F305B55276A41BBB8FEF026841A9C688419B120F39D740513"
     },
     {
       "Path": "tools/Native/Erlang.NifNativeBackend/UnchangedRegister550Checks.cs",
-      "Sha256": "5FDE218107BE09D2DB395A621E62D505896CBC7CE9F92EB080AC40D02EBC3883"
+      "Sha256": "9C43E886E38751AE6475F628E199DE5E812C8CC40432127F4DD7F021E578496B"
     },
     {
       "Path": "tools/Native/Erlang.NifUpgradeObservations/driver/Names.cs",
@@ -1554,7 +1554,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.cs",
-      "Sha256": "3F8696B16BA10CCEEB80F601A16DD5DDF6A48198960DD77B6439CA1AAC2B46E0"
+      "Sha256": "0E6ECFBC1E2B161DA57A402ED159018F0410C20CBFD762C32CA00B387A89BAE5"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.MicrostateSourceTail1149.cs",

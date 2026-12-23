@@ -26,21 +26,21 @@ internal sealed class RuntimeLibraryPreparedSelection : IDisposable
         IDictionary<string, PreparedBeamImage> images,
         IDictionary<string, ModuleCodeImage> bootstrapImages,
         IReadOnlyList<string> onLoadOrder,
-        IReadOnlyDictionary<(string Module, string Function, int Arity), ErlangFunction> bootstrapBindings802
+        IReadOnlyDictionary<(string Module, string Function, int Arity), ErlangFunction> bootstrapBindings
     )
     {
         Request = request;
         Images = images.ToFrozenDictionary(StringComparer.Ordinal);
         BootstrapImages = bootstrapImages.ToFrozenDictionary(StringComparer.Ordinal);
         OnLoadOrder = Array.AsReadOnly(onLoadOrder.ToArray());
-        BootstrapBindings802 = bootstrapBindings802.ToFrozenDictionary();
+        BootstrapBindings = bootstrapBindings.ToFrozenDictionary();
     }
 
     internal RuntimeLibrarySelection Request { get; }
     internal IReadOnlyDictionary<string, PreparedBeamImage> Images { get; }
     internal IReadOnlyDictionary<string, ModuleCodeImage> BootstrapImages { get; }
     internal IReadOnlyList<string> OnLoadOrder { get; }
-    internal IReadOnlyDictionary<(string Module, string Function, int Arity), ErlangFunction> BootstrapBindings802 { get; }
+    internal IReadOnlyDictionary<(string Module, string Function, int Arity), ErlangFunction> BootstrapBindings { get; }
 
     internal Dictionary<string, ModuleCodeImage> ClrImages { get; } = new(StringComparer.Ordinal);
 

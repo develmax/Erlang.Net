@@ -1,17 +1,17 @@
 {
   "Pin": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
   "Count": 10,
-  "Names": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
-  "ObserverSha256": "A5204669630446B4451BA726EA6A86F186469D9F748EEDDB35922B53061C6745",
-  "RunnerSha256": "120337745E616DE266ED30FAF4204C2A253C8B951B74F1B3EBCA6625DF8A68F1",
+  "Names": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal/MonitorOriginalNames.cs",
+  "ObserverSha256": "5E044142BDFCA0C58E7CFE85783E73D83FB1382E8D2C69740D74CB33CA52343D",
+  "RunnerSha256": "9C3B10E967FBDC7E2B1077730024DEADF571247DD2EEE03D2D21F0603D7E67F9",
   "Inputs": [
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalNames.cs",
-      "Sha256": "ED99C58537B80CEF1988A189C81E89CC0432F8F33238E27763B9B18EDA91A24C"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal/MonitorOriginalNames.cs",
+      "Sha256": "0852C453D9AA1F8ABE6D718F74F4D7A67BB0151512B1B4149F9A257197A7AEF0"
     },
     {
-      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal645/MonitorOriginalChecks.cs",
-      "Sha256": "E7A022032145E7F5EF9132B763B2FDC3366CB61D4F756260AEC516F3B3210776"
+      "Path": "tests/Erlang.Tests/Runtime/Processes/Signals/MonitorOriginal/MonitorOriginalChecks.cs",
+      "Sha256": "1F01DE6514D89DF355F2F7B5B82061860BB48D326720BBA14CEE2FC1F721E04B"
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/collect.py",
@@ -59,6 +59,6 @@
     }
   ],
   "SourceFreezePath": "docs/validation/part-2675/monitor-current-source.json",
-  "SourceFreezeSha256": "A0491FADAA3FDFDB94C4DA31C3AEF509C4954D5E9006154FD7C82B2818F541F0",
+  "SourceFreezeSha256": "5704D67FEFA39CC4A7C68D48BEAA322CCD64AEF214AB3734A1707D391DAAD921",
   "SourceFreezeRows": 488
 }

@@ -148,7 +148,7 @@ public sealed partial class ModuleRegistry
             arguments,
             Array.Empty<Term>(),
             image.ExecutionIdentity,
-            admittedLease647: admission.Lease
+            admittedLease: admission.Lease
         );
         // A runtime helper does not enroll an opaque C# Host stack in physical
         // guest collection. Existing guest contexts retain their real roots.

@@ -4,7 +4,7 @@ Windows x64, .NET SDK 10.0.400, Visual Studio Community 2026 18.11, desktop MSBu
 
 ## Visual Studio project checks
 
-These observations are separate from the counted script checks. Build the VSIX, deploy its unpacked content to a private experimental extension directory and run devenv /RootSuffix ErlangNet2662 /UpdateConfiguration. Launch only that instance. Use a local NuGet.Config and a new solution under the cache-isolated test root. The [guide](../../ERLANG_SDK.md#visual-studio-2026) supplies the solution type. The project UI was exercised with DTE and UI Automation.
+These observations are separate from the counted script checks. Build the VSIX, deploy its unpacked content to a private experimental extension directory and run devenv /RootSuffix ErlangNetValidation /UpdateConfiguration. Launch only that instance. Use a local NuGet.Config and a new solution under the cache-isolated test root. The [guide](../../ERLANG_SDK.md#visual-studio-2026) supplies the solution type. The project UI was exercised with DTE and UI Automation.
 
 * Open a solution with Calc, Demo and Unit. Both consumers reference Calc by relative ProjectReference. Calc exports arithmetic:add/2. Demo calls arithmetic:add(20, 22) and Unit asserts the result is 42 using EUnit. All three loaded. Source files, project and NuGet dependencies were visible. Build Solution returned LastBuildInfo 0.
 * Run All Tests showed two passed rows for the addition case. In Demo properties, the Erlang page displayed the compile target combo box. Manage NuGet Packages showed Browse, Installed, the package source selector and installed version 0.1.0. No interactive package edits or property save round trips claimed.

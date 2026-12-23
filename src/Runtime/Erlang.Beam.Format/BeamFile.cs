@@ -13,7 +13,7 @@ public sealed record BeamFile(
 
     // Import indexing never interprets ETF literals. This is not a loadability check.
     public static BeamFile ReadMetadata(ReadOnlyMemory<byte> image)
-        => Describe(BeamStructureReader.Read(image, decodeLiterals: false));
+        => Describe(BeamStructureReader.ReadMetadata(image));
 
     private static BeamFile Describe(BeamStructure structure)
     {

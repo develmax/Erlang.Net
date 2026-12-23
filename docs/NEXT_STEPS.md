@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Verify the Linux runtime metadata comparisons against the same Linux installation that produced the reference images. Check the PR workflows on the final revision.
+
 ## Part 2675 - PR 165 source verification and review
 
 Check the remote workflow results for the current PR #165 revision. Local passive checks only establish source consistency.

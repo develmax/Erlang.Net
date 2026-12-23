@@ -2,9 +2,9 @@ namespace Erlang;
 
 internal interface IMessageSendSource
 {
-    bool HasOwnedRoots507 { get; }
+    bool HasOwnedRoots { get; }
 
-    Term Export507(Term value);
+    Term ExportTerm(Term value);
 
-    PreparedSendArguments PrepareSend593(Term target, Term message);
+    PreparedSendArguments PrepareSend(Term target, Term message);
 }

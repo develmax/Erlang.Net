@@ -31,12 +31,12 @@ internal static partial class BeamExecutionEngine
         SourceCodeAdmissionKind admission,
         long? diagnosticInstructionBudget,
         LocalFunctionInvocation? invocation = null,
-        SourceCodeLease? admittedLease647 = null
+        SourceCodeLease? admittedLease = null
     )
     {
         context.Cancellation.ThrowIfCancellationRequested();
-        using var debugExecution432 = new DebugBreakpointExecution();
-        using var lease = admittedLease647 ?? await context.Runtime.Modules.AcquireSourceEntry(
+        using var debugExecution = new DebugBreakpointExecution();
+        using var lease = admittedLease ?? await context.Runtime.Modules.AcquireSourceEntry(
             context,
             execution.Image,
             admission,
@@ -45,9 +45,9 @@ internal static partial class BeamExecutionEngine
         using var flow = lease.Attach(execution.Owner);
         BeamRegisterValidation.Validate(code, function);
         context.Runtime.RegisterLoaderMapKeys565(code);
-        await using var wordExecution504 = new ProcessWordExecution(context.OwnedWords504);
+        await using var wordExecution = new ProcessWordExecution(context.OwnedWords504);
         var registers = new BeamRegisterState(
-            wordExecution504,
+            wordExecution,
             context,
             BeamRegisterCapacity.ForEntry(
                 code,
@@ -58,7 +58,7 @@ internal static partial class BeamExecutionEngine
         );
         // Admission/import can fail before the ordinary interpreter try/finally.
         // This guard covers imports before the interpreter try/finally.
-        using var ownedSetup507 = registers.HasOwnedRoots507 ? registers : null;
+        using var ownedSetup = registers.HasOwnedRoots ? registers : null;
         IReadOnlyList<Term> instructionLocations = BeamInstructionLocations.Read(code);
         for (int index = 0; index < arguments.Count; index++)
         {
@@ -146,7 +146,7 @@ internal static partial class BeamExecutionEngine
                                     0,
                                     await RuntimeExceptionCapture.InvokeNative(
                                         context,
-                                        registers.HasOwnedRoots507 ? OwnedPrimitive507(execution, primitive) : primitive,
+                                        registers.HasOwnedRoots ? WrapOwnedPrimitive(execution, primitive) : primitive,
                                         function.Module,
                                         function.Name,
                                         primitiveArguments
@@ -155,7 +155,7 @@ internal static partial class BeamExecutionEngine
                             primitiveArguments = Array.Empty<Term>();
                             entering = false;
                             if (!ReturnToCaller())
-                                return registers.CompleteGuestReturn507(registers.Read(0));
+                                return registers.CompleteGuestReturn(registers.Read(0));
                             continue;
                         }
                         functionFrame = new BeamFunctionScope(context, function, Enumerable.Range(0, function.Arity).Select(registers.CaptureArgument).ToArray());
@@ -173,7 +173,7 @@ internal static partial class BeamExecutionEngine
                                 execution.Image,
                                 function,
                                 Enumerable.Range(0, function.Arity).Select(registers.Read).ToArray(),
-                                debugExecution432
+                                debugExecution
                             );
                         entering = false;
                         if (NifImageBindingStore.TryGetValue(execution.Image, out var bindings))
@@ -182,16 +182,16 @@ internal static partial class BeamExecutionEngine
                             if (native is not null)
                             {
                                 Term[] nativeArguments = Enumerable.Range(0, function.Arity).Select(registers.Read).ToArray();
-                                if (registers.HasOwnedRoots507 && native.GuestNative535)
+                                if (registers.HasOwnedRoots && native.GuestNative535)
                                     registers.Write(0, await context.InvokeImageNif535(native, nativeArguments));
                                 else
                                 {
-                                    nativeArguments = registers.ExportArguments507(nativeArguments);
+                                    nativeArguments = registers.ExportArguments(nativeArguments);
                                     registers.Write(0, await native.InvokeAsync(context, nativeArguments));
                                 }
                                 nativeArguments = Array.Empty<Term>();
                                 if (!ReturnToCaller())
-                                    return registers.CompleteGuestReturn507(registers.Read(0));
+                                    return registers.CompleteGuestReturn(registers.Read(0));
                                 continue;
                             }
                         }
@@ -327,7 +327,7 @@ internal static partial class BeamExecutionEngine
                             {
                                 if (Read(code, registers, operands[0]) is not Cons cell)
                                     throw new InvalidDataException(BeamRegisterNames.Unsupported);
-                                registers.WriteListParts550(
+                                registers.WriteListParts(
                                     instruction.Definition.Name,
                                     operands[0],
                                     operands[1],
@@ -395,7 +395,7 @@ internal static partial class BeamExecutionEngine
                             {
                                 if (Read(code, registers, operands[1]) is not MapTerm elementMap)
                                     throw new InvalidDataException(BeamLinkDiagnostics.OperandRole);
-                                using var extractedRoots507 = registers.HasOwnedRoots507 ? registers.Protect507(elementMap) : null;
+                                using var extractedRoots = registers.HasOwnedRoots ? registers.ProtectRoots(elementMap) : null;
                                 var extracted = new List<(BeamOperand Destination, Term Value)>();
                                 bool missingElement = false;
                                 for (int pair = 3; pair < operands.Count; pair += 2)
@@ -628,7 +628,7 @@ internal static partial class BeamExecutionEngine
                                     ErlangExceptionClasses.Exit => Term.Tuple(Term.A(BeamCatchNames.Exit), catchReason),
                                     _ => Term.Tuple(Term.A(BeamCatchNames.Exit), Term.Tuple(catchReason, catchTrace.StackTraceTerm))
                                 };
-                                using var catchRoots507 = registers.HasOwnedRoots507 ? registers.Protect507(catchResult) : null;
+                                using var catchRoots = registers.HasOwnedRoots ? registers.ProtectRoots(catchResult) : null;
                                 registers.ClearXExcept();
                                 registers.Write(0, catchResult);
                                 pendingHandler = null;
@@ -889,7 +889,7 @@ internal static partial class BeamExecutionEngine
                             );
                             registers.Write(0, appliedLast);
                             if (!ReturnToCaller())
-                                return registers.CompleteGuestReturn507(appliedLast);
+                                return registers.CompleteGuestReturn(appliedLast);
                             break;
                         case BeamLinkNames.ExternalCall:
                         case BeamOnLoadNames.ExternalLast:
@@ -970,7 +970,7 @@ internal static partial class BeamExecutionEngine
                             if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast)
                             {
                                 if (!ReturnToCaller())
-                                    return registers.CompleteGuestReturn507(registers.Read(0));
+                                    return registers.CompleteGuestReturn(registers.Read(0));
                             }
                             break;
                         case BeamLinkNames.Label:
@@ -979,7 +979,7 @@ internal static partial class BeamExecutionEngine
                             break;
                         case BeamLinkNames.Allocate:
                         case BeamLinkNames.AllocateHeap:
-                            registers.ApplyLiveHint507((int)operands[instruction.Definition.Name == BeamLinkNames.AllocateHeap ? 2 : 1].Value);
+                            registers.ApplyLiveHint((int)operands[instruction.Definition.Name == BeamLinkNames.AllocateHeap ? 2 : 1].Value);
                             context.Runtime.CheckBeamHeap(context);
                             continuations.TryPeek(out BeamCallContinuation? savedContinuation);
                             callFrames.Push(new(
@@ -1037,7 +1037,7 @@ internal static partial class BeamExecutionEngine
                                     );
                                     throw ErlangFunctionCallErrors.Capture(context, reason, tailPosition);
                                 }
-                                using var funRoots507 = registers.HasOwnedRoots507 ? registers.Protect507(callee, Term.Tuple(funArguments)) : null;
+                                using var funRoots = registers.HasOwnedRoots ? registers.ProtectRoots(callee, Term.Tuple(funArguments)) : null;
                                 bool tailFun = tailPosition && callable.Arity == arity;
                                 if (tailFun)
                                 {
@@ -1067,7 +1067,7 @@ internal static partial class BeamExecutionEngine
                                 callable = null!;
                                 funResult = Nil.Value;
                                 if (tailFun && !ReturnToCaller())
-                                    return registers.CompleteGuestReturn507(registers.Read(0));
+                                    return registers.CompleteGuestReturn(registers.Read(0));
                                 break;
                             }
                         case BeamLinkNames.Bif:
@@ -1080,8 +1080,8 @@ internal static partial class BeamExecutionEngine
                                 Term sentMessage = registers.Read(1);
                                 try
                                 {
-                                    if (registers.HasOwnedRoots507)
-                                        await ErlangOperatorValues.TrySendBeam593Async(
+                                    if (registers.HasOwnedRoots)
+                                        await ErlangOperatorValues.TrySendBeamAsync(
                                             context,
                                             registers,
                                             recipient,
@@ -1096,7 +1096,7 @@ internal static partial class BeamExecutionEngine
                                         error,
                                         ErlangModuleNames.Module,
                                         ErlangBasicBifNames.Send,
-                                        [registers.Export507(recipient), registers.Export507(sentMessage)]
+                                        [registers.ExportTerm(recipient), registers.ExportTerm(sentMessage)]
                                     );
                                 }
                                 registers.Write(0, sentMessage);
@@ -1115,11 +1115,11 @@ internal static partial class BeamExecutionEngine
                                 // commits below, so it already owns the baseline real roots.
                                 // Guest callbacks and rootless/metadata states retain their
                                 // original snapshot/admission behavior (including later activation).
-                                using BeamRegisterState? ownedBaseline = plan.Callback is null && registers.HasOwnedRoots507
+                                using BeamRegisterState? ownedBaseline = plan.Callback is null && registers.HasOwnedRoots
                                     ? null : registers.Clone();
                                 BeamRegisterState before = ownedBaseline ?? registers;
                                 Func<Term, BeamReceiveSelection?> selectMessage = plan.HasMatcher
-                                    ? message => BeamReceiveMatcher.SelectForReceive553(
+                                    ? message => BeamReceiveMatcher.SelectForReceive(
                                         code,
                                         plan,
                                         before,
@@ -1128,13 +1128,13 @@ internal static partial class BeamExecutionEngine
                                         context
                                     )
                                     : _ => null;
-                                MailboxSelectionAdmission? admission593 = before.ReceiveAdmission593();
+                                MailboxSelectionAdmission? receiveAdmission = before.ReceiveAdmission();
                                 BeamReceiveSelection? selected;
                                 if (plan.Callback is { } callback)
                                 {
                                     Term callbackTimeout = plan.TimeoutOperand is { } timeoutOperand
                                         ? Read(code, before, timeoutOperand) : Term.A(BeamReceiveNames.Infinity);
-                                    selected = await context.ReceiveBeamAdmitted593(
+                                    selected = await context.ReceiveBeamAdmitted(
                                         message => BeamReceiveCallbackExecution.Select(
                                             context,
                                             code,
@@ -1145,11 +1145,11 @@ internal static partial class BeamExecutionEngine
                                             message
                                         ),
                                         callbackTimeout,
-                                        admission593
+                                        receiveAdmission
                                     );
                                 }
                                 else if (BeamReceivePureBifs.RequiresAsync(code, plan))
-                                    selected = await context.ReceiveBeamGuardAdmitted593(
+                                    selected = await context.ReceiveBeamGuardAdmitted(
                                         message => BeamReceiveMatcher.SelectAsync(
                                             code,
                                             plan,
@@ -1159,12 +1159,12 @@ internal static partial class BeamExecutionEngine
                                             context
                                         ),
                                         plan.TimeoutOperand is { } asyncTimeout ? Read(code, before, asyncTimeout) : Term.A(BeamReceiveNames.Infinity),
-                                        admission593
+                                        receiveAdmission
                                     );
                                 else
                                     selected = await context.ReceiveBeamPure593(selectMessage,
                                         plan.TimeoutOperand is { } receiveTimeout ? Read(code, before, receiveTimeout) : null,
-                                        admission593);
+                                        receiveAdmission);
                                 if (selected is null)
                                 {
                                     if (!plan.HasTimeout)
@@ -1179,7 +1179,7 @@ internal static partial class BeamExecutionEngine
                                         foreach (Term markerId in selected.ClearMarkers)
                                             context.Mailbox.ClearReceiveMarker(markerId);
                                         registers.Dispose();
-                                        registers = selected.TakeRegisters507();
+                                        registers = selected.TakeRegisters();
                                         pc = selected.NextInstructionIndex;
                                     }
                                 }
@@ -1194,7 +1194,7 @@ internal static partial class BeamExecutionEngine
                         case BeamLinkNames.Return:
                             Term result = registers.Read(0);
                             if (!ReturnToCaller())
-                                return registers.CompleteGuestReturn507(result);
+                                return registers.CompleteGuestReturn(result);
                             break;
                         case BeamRegisterNames.Call:
                         case BeamLinkNames.LocalCall:
@@ -1279,7 +1279,7 @@ internal static partial class BeamExecutionEngine
                             externalResult = Nil.Value;
                             tailArguments = Array.Empty<Term>();
                             if (!ReturnToCaller())
-                                return registers.CompleteGuestReturn507(registers.Read(0));
+                                return registers.CompleteGuestReturn(registers.Read(0));
                             break;
                         case BeamLinkNames.GuardBif:
                             registers.CheckLive((int)operands[1].Value);
@@ -1310,13 +1310,13 @@ internal static partial class BeamExecutionEngine
                             }
                             break;
                         case BeamLinkNames.HeapTest:
-                            registers.ApplyLiveHint507((int)operands[1].Value);
+                            registers.ApplyLiveHint((int)operands[1].Value);
                             context.Runtime.CheckBeamHeap(context);
                             break;
                         case BeamLinkNames.PutList:
                             Term head = Read(code, registers, operands[0]);
                             Term tail = Read(code, registers, operands[1]);
-                            registers.WriteConsFromOperands537(
+                            registers.WriteConsFromOperands(
                                 operands[2],
                                 operands[0],
                                 operands[1],
@@ -1326,12 +1326,12 @@ internal static partial class BeamExecutionEngine
                             break;
                         case BeamLinkNames.PutTuple:
                             Term[] items = operands.Skip(BeamLinkParameters.TupleListPrefixOperands).Select(operand => Read(code, registers, operand)).ToArray();
-                            registers.WriteTuple507(operands[0], items);
+                            registers.WriteTuple(operands[0], items);
                             break;
                         default:
                             throw new NotSupportedException(BeamRegisterNames.Unsupported);
                     }
-                    if (registers.HasOwnedRoots507)
+                    if (registers.HasOwnedRoots)
                         await BeamOwnedCheckpoint.Reach(context, instruction.Definition.Name);
                 }
                 catch (ErlangException error) when (handlers.Count != 0)
@@ -1342,7 +1342,7 @@ internal static partial class BeamExecutionEngine
                         error,
                         error.Reason is Atom { Name: ErlangErrorReasons.FunctionClause } ? functionFrame?.Arguments : null
                     );
-                    using var exceptionRoots507 = registers.HasOwnedRoots507 ? registers.Protect507(capturedError.Reason, capturedError.StackTraceTerm) : null;
+                    using var exceptionRoots = registers.HasOwnedRoots ? registers.ProtectRoots(capturedError.Reason, capturedError.StackTraceTerm) : null;
                     var savedTrace = new BeamSavedTrace(capturedError);
                     BeamHandlerTag target = handlers.Peek();
                     BeamHandlerCheckpoint checkpoint = target.Checkpoint;
@@ -1378,12 +1378,12 @@ internal static partial class BeamExecutionEngine
         }
         catch (ErlangException error)
         {
-            throw registers.ExportException507(context.CaptureSourceFailure(error, error.Reason is Atom { Name: ErlangErrorReasons.FunctionClause } ? functionFrame?.Arguments : null));
+            throw registers.ExportException(context.CaptureSourceFailure(error, error.Reason is Atom { Name: ErlangErrorReasons.FunctionClause } ? functionFrame?.Arguments : null));
         }
         finally
         {
-            if (registers.HasOwnedRoots507)
-                DisposeOwnedFrames507(registers, functionFrame, functionFrames);
+            if (registers.HasOwnedRoots)
+                DisposeOwnedFrames(registers, functionFrame, functionFrames);
             else
             {
                 registers.Dispose();

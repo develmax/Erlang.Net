@@ -7,7 +7,7 @@ internal static class GenServerBeamImports
     internal static string[] Read(ModuleRegistry registry, byte[] bytes)
     {
         const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-        Type reader = typeof(ProcessRuntime).Assembly.GetType(GenServerBeamReflectionNames.StructureReader, true)!;
+        Type reader = typeof(BeamFile).Assembly.GetType(GenServerBeamReflectionNames.StructureReader, true)!;
         object decoding = typeof(ModuleRegistry).GetMethod(GenServerBeamReflectionNames.PreparationDecodeOptions, members)!.Invoke(registry, null)!;
         object structure = reader.GetMethod(GenServerBeamReflectionNames.Read, members)!.Invoke(null, [(ReadOnlyMemory<byte>)bytes, decoding])!;
         var atoms = (IReadOnlyList<string?>)structure.GetType().GetProperty(GenServerBeamReflectionNames.Atoms, members)!.GetValue(structure)!;

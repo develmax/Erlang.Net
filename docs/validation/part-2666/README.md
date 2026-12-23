@@ -47,7 +47,7 @@ pwsh -NoProfile -File tools/validate-erlang-debug.ps1 -Feed $Feed -Python py
 pwsh -NoProfile -File tools/validate-erlang-vs2026.ps1 -Feed $Feed
 ```
 
-Follow the [desktop fixture setup](../part-2664/README.md) with a fresh copy of SdkCompilerDebug, insight.erl and the new server folder in the dedicated ErlangNet2662 profile. The test creates inferred.erl and semantic.erl.
+Follow the [desktop fixture setup](../part-2664/README.md) with a fresh copy of SdkCompilerDebug, insight.erl and the new server folder in the dedicated ErlangNetValidation profile. The test creates inferred.erl and semantic.erl.
 
 ```powershell
 pwsh -NoProfile -File tools/validate-erlang-visualstudio.ps1 -ProcessId $TestId -Sample $Sample -IntelliSense -Semantics

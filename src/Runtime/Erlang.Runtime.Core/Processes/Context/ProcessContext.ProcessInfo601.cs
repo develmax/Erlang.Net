@@ -67,7 +67,7 @@ public sealed partial class ProcessContext
             attached = true;
         }
 
-        public void AttachMailboxCandidate593(ProcessTermFrame candidate)
+        public void AttachMailboxCandidate(ProcessTermFrame candidate)
             => throw new InvalidOperationException(MailboxSnapshotNames.InvalidAdmission);
 
         public void Dispose()

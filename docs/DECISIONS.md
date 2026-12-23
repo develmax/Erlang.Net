@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Use domain terms for new symbols, filenames, test namespaces and helper scripts. Keep externally consumed observation keys, version numbers and historical evidence stable.
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Use the same theme-aware swatch, RGB editor and editable hex field for code and debugger colors. Preview sample values locally with no debug session calls. Keep the existing Apply boundary.

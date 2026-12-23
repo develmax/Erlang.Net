@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal static class BeamOwnedReceiveNames
 {
-    internal const string CallbackEntered = "receive507/callback-entered";
-    internal const string CallbackSelected = "receive507/callback-selected";
-    internal const string GuardEntered = "receive507/guard-entered";
+    internal const string CallbackEntered = "owned-receive/callback-entered";
+    internal const string CallbackSelected = "owned-receive/callback-selected";
+    internal const string GuardEntered = "owned-receive/guard-entered";
 }

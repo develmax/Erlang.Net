@@ -30,7 +30,7 @@ public static class UnchangedRegister550Checks
         var state = new BeamRegisterState(null, context);
         try
         {
-            Require(state.HasOwnedRoots507);
+            Require(state.HasOwnedRoots);
             var x = new BeamOperand(BeamOperandParameters.X, 0);
             var y = new BeamOperand(BeamOperandParameters.Y, 0);
             state.Write(0, Term.Tuple(Term.I(1)));
@@ -126,8 +126,8 @@ public static class UnchangedRegister550Checks
         Term value = parent.Read(0);
         parent.Allocate(1);
         parent.WriteY(0, value);
-        using var child = parent.CloneForReceive553(context);
-        using var grandchild = child.CloneForReceive553(context);
+        using var child = parent.CloneForReceive(context);
+        using var grandchild = child.CloneForReceive(context);
         parent.Dispose();
         _ = context.CollectOwnedGeneration508(true);
         CopyWithoutRetain(child);
@@ -145,7 +145,7 @@ public static class UnchangedRegister550Checks
             {
                 grandchild.CopyRegister(x, x);
             }
-            catch (InvalidOperationException error) when (error.Message == BeamOwnedRootsNames.PendingPreparation553)
+            catch (InvalidOperationException error) when (error.Message == BeamOwnedRootsNames.PendingPreparation)
             {
                 rejected = true;
             }

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Removed work-part suffixes from the moved BEAM implementation, SDK integration points and original process monitor checks. Corrected cross-assembly BEAM readers. See [checks](validation/part-2676/README.md).
+
 ## Part 2675 - PR 165 source verification and review
 
 PR #165 source checks now follow the split runtime and current build inputs. Split the SDK and debugger types by file and centralized analysis diagnostics. See [checks](validation/part-2675/README.md).

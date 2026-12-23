@@ -7,9 +7,9 @@ internal static partial class BeamRegisterInterpreter
     // range. CLR JIT machine code is a different resource and is not measured.
     // A future native-threaded implementation must provide its own profile;
     // NativeAOT/unknown method bodies are refused, not relabeled as this one.
-    private static readonly Lazy<DebugCodeProfile?> debugCode427 = new(() =>
-        executionHandler432 is null ? null : DebugCodeProfile.CaptureManagedRegisterOwner(
-            executionHandler432.Method.DeclaringType!, executionHandler432.Method.Name, engine!.RegisterType));
+    private static readonly Lazy<DebugCodeProfile?> debugCodeProfile = new(() =>
+        executionHandler is null ? null : DebugCodeProfile.CaptureManagedRegisterOwner(
+            executionHandler.Method.DeclaringType!, executionHandler.Method.Name, engine!.RegisterType));
 
-    internal static DebugCodeProfile? ManagedDebugCodeProfile427 => debugCode427.Value;
+    internal static DebugCodeProfile? ManagedDebugCodeProfile => debugCodeProfile.Value;
 }

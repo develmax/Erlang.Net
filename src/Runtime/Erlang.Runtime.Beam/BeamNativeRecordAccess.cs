@@ -9,7 +9,7 @@ internal static class BeamNativeRecordAccess
         // A destination can overwrite the source register. Preserve the actual
         // record graph until all reads/writes complete, including partial writes
         // before a missing field, as in pinned erl_get_record_elements.
-        using var roots = registers.HasOwnedRoots507 ? registers.Protect507(record) : null;
+        using var roots = registers.HasOwnedRoots ? registers.ProtectRoots(record) : null;
         for (int field = BeamNativeRecordAccessNames.FirstField; field < operands.Count; field += BeamNativeRecordAccessNames.FieldWidth)
         {
             string name = code.Structure.Atoms[(int)operands[field].Value]!;

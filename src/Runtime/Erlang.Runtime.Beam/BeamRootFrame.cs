@@ -70,12 +70,12 @@ internal sealed class BeamRootFrame(ProcessTermHeap heap, ProcessTermFrame frame
             RequireOpen();
             if (!issued.Contains(slot) || tombstones.Contains(slot)
                 || !ReferenceEquals(frame.Read(slot), value))
-                throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent553);
+                throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent);
             bool fresh = !slots.TryGetValue(slot, out Slot? current);
             if (fresh)
                 current = new(this, slot, value);
             else if (current!.OwnerReleased || current.Retired || !ReferenceEquals(current.Value, value))
-                throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent553);
+                throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent);
             int nextSlot = checked(current!.Interests + 1), nextTotal = checked(interests + 1);
             var result = new Interest(current);
             if (fresh)
@@ -154,7 +154,7 @@ internal sealed class BeamRootFrame(ProcessTermHeap heap, ProcessTermFrame frame
             try
             {
                 if (!ReferenceEquals(frame.Read(slot.Id), slot.Value))
-                    throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent553);
+                    throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent);
             }
             catch (Exception error)
             {
@@ -312,14 +312,14 @@ internal sealed class BeamRootFrame(ProcessTermHeap heap, ProcessTermFrame frame
             }
         }
 
-        internal bool KeepsLiveRoot550(Term value)
+        internal bool KeepsLiveRoot(Term value)
         {
             Slot current = Volatile.Read(ref slot) ?? throw new ObjectDisposedException(nameof(Interest));
             lock (current.Owner.Gate)
             {
                 current.Owner.RequireSlot(current);
 
-                return current.Owner.RegisteredFrame.KeepsLiveRoot550(current.Id, value);
+                return current.Owner.RegisteredFrame.KeepsLiveRoot(current.Id, value);
             }
         }
 
@@ -340,7 +340,7 @@ internal sealed class BeamRootFrame(ProcessTermHeap heap, ProcessTermFrame frame
             {
                 current.Owner.RequireSlot(current);
                 if (!ReferenceEquals(current.Value, value))
-                    throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent553);
+                    throw new InvalidOperationException(BeamOwnedRootsNames.InvalidCurrent);
 
                 return current.Owner.RegisteredFrame;
             }

@@ -8,8 +8,8 @@ internal static class BeamLocationNames
     internal const string FileA = "source_location146_a.erl";
     internal const string FileB = "source_location146_b.erl";
     internal const string Reason = "source_location146_reason";
-    internal const string FrameField = "locationRoots146";
-    internal const string SlotsField = "locationSlots146";
+    internal const string FrameField = "locationRoots";
+    internal const string SlotsField = "locationSlots";
     internal const string Failure = "The actual owned BEAM source-location cache protocol failed.";
     internal const string HeapProperty = "TermHeap506";
     internal const string EnterMethod = "Enter";

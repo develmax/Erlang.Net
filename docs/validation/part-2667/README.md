@@ -43,7 +43,7 @@ pwsh -NoProfile -File tools/validate-erlang-debug.ps1 -Feed $Feed -Python py
 pwsh -NoProfile -File tools/validate-erlang-vs2026.ps1 -Feed $Feed
 ```
 
-Follow the [desktop host setup](../part-2664/README.md) with a fresh SdkCompilerDebug sample and the staged server in the dedicated ErlangNet2662 profile. The desktop and protocol checks opened the prior successful isolated consumer fixture with the same format and library sources. The final SDK fixture was recreated independently, including the additional layout assertions.
+Follow the [desktop host setup](../part-2664/README.md) with a fresh SdkCompilerDebug sample and the staged server in the dedicated ErlangNetValidation profile. The desktop and protocol checks opened the prior successful isolated consumer fixture with the same format and library sources. The final SDK fixture was recreated independently, including the additional layout assertions.
 
 ```powershell
 pwsh -NoProfile -File tools/validate-erlang-visualstudio.ps1 -ProcessId $TestId -Sample $Sample -IntelliSense -Semantics -PackageProject $App

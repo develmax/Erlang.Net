@@ -5,10 +5,10 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
     private readonly BeamRegisterSlot[] values;
     private readonly Stack<BeamLocalFrame> frames = new();
     private double?[]? floating;
-    private readonly ProcessWordExecution? words504;
-    private readonly ProcessContext? context507;
-    private readonly BeamOwnedRoots? roots507;
-    private Exception?[]? disposeFailures558;
+    private readonly ProcessWordExecution? wordStorage;
+    private readonly ProcessContext? owningContext;
+    private readonly BeamOwnedRoots? ownedRoots;
+    private Exception?[]? disposeFailures;
 
     internal BeamRegisterState() : this(null, null) { }
 
@@ -20,17 +20,17 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         if (capacity < BeamRegisterCapacity.MinimumCapacity || capacity > BeamOperandParameters.MaximumRegister)
             throw new ArgumentOutOfRangeException(nameof(capacity));
         values = new BeamRegisterSlot[capacity];
-        words504 = words;
-        context507 = context;
+        wordStorage = words;
+        owningContext = context;
         if (context is not null && context.OwnedExecutionEnabled683)
         {
             // Reserve error storage before acquiring the owned X root frame.
-            disposeFailures558 = new Exception?[1];
-            roots507 = new(context, values.Length);
+            disposeFailures = new Exception?[1];
+            ownedRoots = new(context, values.Length);
         }
     }
 
-    internal IDisposable? EnterWordOperation504() => words504?.Enter();
+    internal IDisposable? EnterWordOperation() => wordStorage?.Enter();
 
     internal double ReadFloat(BeamOperand operand)
     {
@@ -58,20 +58,20 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
     internal int FrameDepth => frames.Count;
 
-    internal void Allocate(int slots) => PushFrame507(new(slots, words504, context507));
+    internal void Allocate(int slots) => PushOwnedFrame(new(slots, wordStorage, owningContext));
 
-    private void PushFrame507(BeamLocalFrame frame)
+    private void PushOwnedFrame(BeamLocalFrame frame)
     {
         try
         {
-            if (roots507 is not null)
+            if (ownedRoots is not null)
             {
                 int required = checked(frames.Count + 2); // Incoming Y plus X cleanup.
-                if (disposeFailures558!.Length < required)
+                if (disposeFailures!.Length < required)
                 {
-                    int capacity = disposeFailures558.Length;
+                    int capacity = disposeFailures.Length;
                     int expanded = capacity <= int.MaxValue / 2 ? capacity * 2 : required;
-                    disposeFailures558 = new Exception?[Math.Max(required, expanded)];
+                    disposeFailures = new Exception?[Math.Max(required, expanded)];
                 }
             }
             frames.Push(frame);
@@ -113,7 +113,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         try
         {
             frames.Pop().Dispose();
-            PushFrame507(trimmed);
+            PushOwnedFrame(trimmed);
         }
         catch
         {
@@ -132,7 +132,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
     public Term Read(int index) => values[index].ReadTerm();
 
-    public void Write(int index, Term value) => WriteXSlot507(index, BeamRegisterSlot.FromTerm(value), true);
+    public void Write(int index, Term value) => WriteXSlot(index, BeamRegisterSlot.FromTerm(value), true);
 
     internal BeamRegisterSlot ReadSlot(BeamOperand operand) => operand.Kind switch
     {
@@ -147,7 +147,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         if (operand.Kind == BeamOperandParameters.Y)
             frames.Peek().WriteSlot((int)operand.Value, value);
         else if (operand.Kind == BeamOperandParameters.X)
-            WriteXSlot507((int)operand.Value, value, false);
+            WriteXSlot((int)operand.Value, value, false);
         else
             throw new InvalidDataException(BeamRegisterProtocolNames.TypedValue);
     }
@@ -192,17 +192,17 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         BeamRegisterSlot beforeSecond = ReadSlot(second);
         beforeFirst.RequireMovable();
         beforeSecond.RequireMovable();
-        using var swapRoots507 = roots507?.Protect(Term.Tuple(beforeFirst.RootGraph507(), beforeSecond.RootGraph507()));
+        using var swapRoots = ownedRoots?.Protect(Term.Tuple(beforeFirst.RootGraph(), beforeSecond.RootGraph()));
         WriteSlot(first, beforeSecond);
         WriteSlot(second, beforeFirst);
     }
 
-    internal void WriteSavedTrace(int index, BeamSavedTrace trace) => WriteXSlot507(index, BeamRegisterSlot.FromSavedTrace(trace), false);
+    internal void WriteSavedTrace(int index, BeamSavedTrace trace) => WriteXSlot(index, BeamRegisterSlot.FromSavedTrace(trace), false);
 
     internal BeamSavedTrace ReadSavedTrace(int index) => values[index].ReadSavedTrace();
 
     internal void WriteExceptionMarkerX(int index, BeamHandlerTag tag)
-        => WriteXSlot507(index, BeamRegisterSlot.FromHandler(tag), false);
+        => WriteXSlot(index, BeamRegisterSlot.FromHandler(tag), false);
 
     internal void RequireExceptionMarker(int index, BeamHandlerTag expected)
     {
@@ -214,13 +214,13 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
     {
         if (live.Any(index => index < 0 || index >= values.Length))
             throw new InvalidDataException(BeamRegisterNames.Unsupported);
-        if (roots507 is not null)
+        if (ownedRoots is not null)
         {
             for (int index = 0; index < values.Length; index++)
                 if (!live.Contains(index))
                 {
                     values[index] = default;
-                    roots507.Clear(index);
+                    ownedRoots.Clear(index);
                 }
 
             return;
@@ -273,18 +273,18 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
     public BeamRegisterState Clone()
     {
-        var clone = new BeamRegisterState(words504, context507, values.Length);
+        var clone = new BeamRegisterState(wordStorage, owningContext, values.Length);
         try
         {
-            if (roots507 is null)
+            if (ownedRoots is null)
                 Array.Copy(values, clone.values, values.Length);
             else
                 for (int index = 0; index < values.Length; index++)
                     if (values[index].Kind != BeamRegisterSlotKind.Uninitialized)
-                        clone.WriteXSlot507(index, values[index], false);
+                        clone.WriteXSlot(index, values[index], false);
             if (floating is not null) clone.floating = (double?[])floating.Clone();
             foreach (BeamLocalFrame frame in frames.Reverse())
-                clone.PushFrame507(frame.Clone());
+                clone.PushOwnedFrame(frame.Clone());
 
             return clone;
         }
@@ -297,11 +297,11 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
     // Receive-only word snapshot. Legacy Clone above retains eager graph
     // validation for all other callers and unsupported/raw source states.
-    internal BeamRegisterState CloneForReceive553(ProcessContext? context)
+    internal BeamRegisterState CloneForReceive(ProcessContext? context)
     {
-        if (context is null || !ReferenceEquals(context507, context) || roots507 is null)
+        if (context is null || !ReferenceEquals(owningContext, context) || ownedRoots is null)
             return Clone();
-        var clone = new BeamRegisterState(words504, context507, values.Length);
+        var clone = new BeamRegisterState(wordStorage, owningContext, values.Length);
         try
         {
             for (int index = 0; index < values.Length; index++)
@@ -309,14 +309,14 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
                 BeamRegisterSlot value = values[index];
                 if (value.Kind == BeamRegisterSlotKind.Uninitialized) continue;
                 if (value.Kind == BeamRegisterSlotKind.Term
-                    && roots507.TryShareCurrent553(index, value.ReadTerm(), clone.roots507!))
+                    && ownedRoots.TryShareCurrent(index, value.ReadTerm(), clone.ownedRoots!))
                     clone.values[index] = value;
                 else
-                    clone.WriteXSlot507(index, value, false);
+                    clone.WriteXSlot(index, value, false);
             }
             if (floating is not null) clone.floating = (double?[])floating.Clone();
             foreach (BeamLocalFrame frame in frames.Reverse())
-                clone.PushFrame507(frame.CloneForReceive553(context));
+                clone.PushOwnedFrame(frame.CloneForReceive(context));
 
             return clone;
         }
@@ -342,7 +342,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
     public void Dispose()
     {
-        if (roots507 is null)
+        if (ownedRoots is null)
         {
             while (frames.TryPop(out BeamLocalFrame? ordinary))
                 ordinary.Dispose();
@@ -351,7 +351,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
 
             return;
         }
-        // PushFrame507 reserved one error slot per acquired Y frame plus X.
+        // PushOwnedFrame reserved one error slot per acquired Y frame plus X.
         // No allocation in these catches can starve a later independent loan.
         int failureCount = 0;
         try
@@ -363,7 +363,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
                 }
                 catch (Exception failure)
                 {
-                    disposeFailures558![failureCount++] = failure;
+                    disposeFailures![failureCount++] = failure;
                 }
         }
         finally
@@ -372,21 +372,21 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
             ClearFloats();
             try
             {
-                roots507.Dispose();
+                ownedRoots.Dispose();
             }
             catch (Exception failure)
             {
-                disposeFailures558![failureCount++] = failure;
+                disposeFailures![failureCount++] = failure;
             }
         }
         try
         {
             if (failureCount != 0)
-                throw new AggregateException(disposeFailures558!.Take(failureCount).Select(error => error!));
+                throw new AggregateException(disposeFailures!.Take(failureCount).Select(error => error!));
         }
         finally
         {
-            Array.Clear(disposeFailures558!);
+            Array.Clear(disposeFailures!);
         }
     }
 }

@@ -250,25 +250,25 @@ internal static class BeamListCurrentRootChecks
                             Term head = ReadOperand(state, headSource), tail = ReadOperand(state, tailSource);
                             Check((bool)Call(
                                 state,
-                                PublishedInput537,
+                                HoldsPublishedInput,
                                 headSource,
                                 head
                             )!);
                             Check((bool)Call(
                                 state,
-                                PublishedInput537,
+                                HoldsPublishedInput,
                                 tailSource,
                                 tail
                             )!);
                             Check(!(bool)Call(
                                 state,
-                                PublishedInput537,
+                                HoldsPublishedInput,
                                 headSource,
                                 tail
                             )!);
                             Check(!(bool)Call(
                                 state,
-                                PublishedInput537,
+                                HoldsPublishedInput,
                                 Operand(false, 2),
                                 Nil.Value
                             )!);
@@ -276,7 +276,7 @@ internal static class BeamListCurrentRootChecks
                             object before = Property(registry, LinearConstructionNames.Traversal);
                             Call(
                                 state,
-                                PutList537,
+                                WriteConsFromOperands,
                                 destination,
                                 headSource,
                                 tailSource,
