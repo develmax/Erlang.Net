@@ -5,6 +5,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Erlang.Compiler;
 
+if (args is ["release", var releaseRequest])
+    return OtpRelease.Run(releaseRequest);
+
 if (args is ["publish-report", var request])
     return PublishReport.Run(request);
 
@@ -20,7 +23,8 @@ bool publishOtp = settings[4] is "Otp" or "Both";
 var otp = publishOtp ? new OtpExport(output) : null;
 string entry = settings[2];
 var candidates = new SortedSet<string>(StringComparer.Ordinal);
-bool discover = executable && entry.Length == 0;
+bool discover = executable && entry.Length == 0
+    && !(settings[4] == "Otp" && string.Equals(settings[7], "true", StringComparison.OrdinalIgnoreCase));
 var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 var inventory = new List<string>();
 var code = new StringBuilder();
@@ -41,7 +45,7 @@ try
 {
     if (settings[1] is not ("Exe" or "Library") || settings[3] is not ("Clr" or "Beam"))
         throw new InvalidDataException(SdkDiagnostics.Settings);
-    if (executable && !discover && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
+    if (executable && entry.Length != 0 && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
         throw new InvalidDataException(SdkDiagnostics.Entry);
     var applications = new Applications(rows, output, executable);
     foreach (string[] row in rows.Where(row => row[0] == "Source"))

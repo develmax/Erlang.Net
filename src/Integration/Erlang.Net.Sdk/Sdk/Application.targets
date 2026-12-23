@@ -31,7 +31,18 @@
   <Target Name="PackErlangApplication" DependsOnTargets="ReadErlangApplicationFiles" Condition="'$(ErlangPackageLayout)' != 'Split'">
     <ItemGroup Condition="'@(_AppOwn)' != ''">
       <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/application.v1.json" PackagePath="erlang/$(TargetFramework)/application.v1.json" />
-      <TfmSpecificPackageFile Include="@(_AppOwn)" PackagePath="erlang/$(TargetFramework)/%(_AppOwn.RelativePath)" />
+      <!-- NuGet interprets an extensionless PackagePath as a directory.
+           Stage the logical name, including any rename, and pass its parent. -->
+      <_AppExtensionless Include="@(_AppOwn)" Condition="!$([System.IO.Path]::HasExtension('%(_AppOwn.RelativePath)'))" />
+      <TfmSpecificPackageFile Include="@(_AppOwn)" Condition="$([System.IO.Path]::HasExtension('%(_AppOwn.RelativePath)'))"
+                              PackagePath="erlang/$(TargetFramework)/%(_AppOwn.RelativePath)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppExtensionless)" DestinationFiles="@(_AppExtensionless->'$(IntermediateOutputPath)erlang/pack/%(RelativePath)')">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+    <ItemGroup Condition="'@(_AppExtensionless)' != ''">
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/pack/%(_AppExtensionless.RelativePath)"
+                              PackagePath="erlang/$(TargetFramework)/$([System.IO.Path]::GetDirectoryName('%(_AppExtensionless.RelativePath)'))/" />
     </ItemGroup>
   </Target>
 

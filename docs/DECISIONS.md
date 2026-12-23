@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+Keep a plain BEAM export available without an OTP build dependency. Opt in to the release toolchain with ErlangOtpRelease. Resolve installed application directories explicitly, use original systools to generate boot instructions and make the tarball an optional copy of the runnable tree. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 Keep the SDK opt-in. ErlangStartApplication=true ensures the project application before main, or waits for its master when main is absent. A console can manage the application API directly. Use one controller per registry with local metadata, group leadership and linked root ownership. Map terminal restart policies to host termination. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

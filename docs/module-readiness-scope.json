@@ -607,6 +607,7 @@
         "Application/controller startup and config application are separate runtime work; current resource orchestration timeout has no actual original full-orchestration witness. Exact inherited377/378 obligations remain in docs/open-obligations-377-378.json."
       ],
       "Implemented": [
+        "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
         "native Erlang blocks and .erl generation",
         "incremental/clean/disabled-preprocessing/package consumer",
         "platform_demo.erl uses supervision, gen_server, records, timers and collections; compiled into hybrid and real PackageReference consumer",

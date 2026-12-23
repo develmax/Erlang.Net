@@ -86,7 +86,85 @@ The build and .NET publish directories contain lib, a dependency-ordered applica
 
 Each *.config contains one literal list such as `[{pricing,[{mode,customer}]}].`. Files apply in dependency order and then by case-insensitive relative path within each application. Later keys override earlier values. The example keeps limit 8 from the library and replaces mode with customer. The original files ship too. Keep secrets outside these inputs.
 
-The .NET host installs a build-time snapshot of local application metadata and merged settings before main. Rebuild for changes. It uses available controller or environment exports, supplying missing application:get_env/2,3, application:get_key/2, code:lib_dir/1 and code:priv_dir/1 lookups. Configuration for external applications travels in sys.config for OTP. Loading metadata does not start callbacks or supervision trees. There is no general rebar preprocessing, config script execution or bundled ERTS release.
+The .NET host installs a build-time snapshot of local application metadata and merged settings before main. Rebuild for changes. It uses available controller or environment exports, supplying missing application:get_env/2,3, application:get_key/2, code:lib_dir/1 and code:priv_dir/1 lookups. Configuration for external applications travels in sys.config for OTP. Loading metadata does not start callbacks or supervision trees. There is no general rebar preprocessing or config script execution. Bundling ERTS requires release mode.
+
+## Standalone OTP release
+
+Use this profile for an OTP application with a descriptor or ErlangApplicationName. The default Otp export still produces application resources and BEAM images without requiring installed OTP. Setting ErlangOtpRelease selects a release built with the original OTP 29.2.1 tools. Use a trusted full installation with sasl. Set ErlangOtpRoot to the installation directory containing bin, releases, lib and erts-* or make erl available on PATH. This is a build dependency. A bundled release runs without dotnet or an Erlang installation.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangOtpRelease>true</ErlangOtpRelease>
+    <ErlangIncludeErts>true</ErlangIncludeErts>
+    <ErlangReleaseArchive>true</ErlangReleaseArchive>
+    <ErlangReleaseName>orders</ErlangReleaseName>
+    <ErlangReleaseVersion>1.0.0</ErlangReleaseVersion>
+  </PropertyGroup>
+</Project>
+```
+
+An OTP release starts application callbacks declared in the .app files. A console main is not required or called automatically. A server should provide a mod callback that starts its root process. For a combined publication, the .NET host still uses its normal entry point or ErlangStartApplication setting.
+
+| Setting | Behavior |
+|---|---|
+| ErlangOtpRelease | Default false. Set true to select Otp when ErlangHost is omitted and Beam when ErlangBackend is omitted. |
+| ErlangHost | Otp publishes the release at the output root. Both adds it under otp alongside the .NET application. DotNet alone conflicts with release mode. |
+| ErlangReleaseName | Defaults to the project application atom. Use a lowercase initial followed by letters, digits or underscores. |
+| ErlangReleaseVersion | Defaults to the application version. Release and application versions can differ. |
+| ErlangIncludeErts | Default true. False requires a matching erl on PATH at startup. The boot script uses the shipped libraries via RELEASE_LIB. |
+| ErlangVmArgsFile | Path relative to the project or absolute. Defaults to vm.args in the project root. If absent, the SDK writes an empty argument file with a comment. |
+| ErlangReleaseArchive | Default false. True adds a portable directory archive named &lt;name&gt;-&lt;version&gt;.tar.gz. |
+| ErlangOtpRoot | Full OTP 29.2.1 installation used by the publisher. The SDK validates releases/29/OTP_VERSION. |
+
+### Build and run the example
+
+Copy [SdkRelease](../examples/SdkRelease), [SdkLifecycle](../examples/SdkLifecycle) and [SdkApplications/price](../examples/SdkApplications/price) with the same relative paths to a workspace configured with the local feed. The release project reuses the orders callback and the pricing library. The example vm.args sets +S 2.
+
+```powershell
+dotnet publish SdkRelease/orders.erlproj -c Release -o out
+mkdir installed
+tar -xzf out/orders-1.0.0.tar.gz -C installed
+.\installed\bin\orders.cmd -eval '42=orders:main(),2=erlang:system_info(schedulers),erlang:display(init:script_id()),erlang:display(orders:main()),halt().'
+```
+
+On Windows, run `out\bin\orders.cmd` without arguments to keep the server running. Unix targets use `./out/bin/orders`. Build on the intended platform. Only Windows x64 was validated here. No cross-target runtime download or conversion is performed. Preserve executable file modes. Native dependencies of the selected OTP build and NIFs must be available on the target system.
+
+Use fresh output paths for each profile. These alternatives create a release using installed ERTS, or deliver both .NET engines and the bundled OTP release.
+
+```powershell
+dotnet publish SdkRelease/orders.erlproj -c Release -o external -p:ErlangIncludeErts=false
+dotnet publish SdkRelease/orders.erlproj -c Release -o dual -p:ErlangHost=Both -p:ErlangBackend=Both -p:ErlangStartApplication=true
+```
+
+### Release files and configuration
+
+```text
+bin/orders.cmd
+bin/erl.exe
+erts-17.1.4/bin/
+lib/{kernel-*,stdlib-*,sasl-*,pricing-1.2.3,orders-1.0.0}/
+releases/RELEASES
+releases/start_erl.data
+releases/1.0.0/orders.rel
+releases/1.0.0/orders.script
+releases/1.0.0/orders.boot
+releases/1.0.0/sys.config
+releases/1.0.0/vm.args
+licenses/OTP-LICENSE.txt
+```
+
+The launcher reads sys.config and vm.args from the versioned release directory on each start. The root sys.config, when present, is the original SDK export. Edit the versioned files for deployment. Keep secrets out of published inputs and archives. For example, use a project vm.args file with these lines.
+
+```text
++S 2
++P 262144
+```
+
+The SDK resolves required applications from project and package references, then from installed OTP. It includes kernel, stdlib and sasl, uses load for included applications and skips absent optional applications. External=true permits an installed provider during release assembly. Declare additional OTP libraries explicitly, for example `<ErlangApplicationDependency Include="crypto" External="true" />`. Dynamic module calls are not scanned for undeclared dependencies. Supply a BEAM implementation for every user module. Raw standalone BEAM libraries without an application descriptor remain under ebin and use on-demand code loading. Other releases run in embedded mode.
+
+OTP systools generates the boot instructions, and release_handler writes the local RELEASES index. The launcher resolves paths from its location. The archive contains the runnable tree, excluding the archive itself. It is intended for extraction and startup. Hot upgrades, relup generation, service installation, signing and automatic NIF dependency discovery are separate concerns.
 
 ## Application lifecycle
 
@@ -356,6 +434,6 @@ See [before](validation/part-2655/both.md), [after](validation/part-2655/optimiz
 
 ## Boundaries
 
-Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. An application callback owns its process tree. The SDK does not stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output includes participating BEAM images and declared application resources. External OTP applications and native dependencies must be supplied by that installation. The exported files alone are not a self-contained ERTS release. No trimming, NativeAOT or single-file guarantee is made.
+Erlang.Runtime.Beam.dll owns instruction execution, registers, stack frames, matching and receive execution. The core binds a typed provider once through the .NET assembly resolver. An absent engine raises NotSupportedException on attempted execution. Loading an engine after the first binding attempt is unsupported. The common runtime retains linking, validation, module lifecycle, shared primitives and the dispatch bridge. Its BEAM format dependency supports these host services in CLR-only applications. The core has no assembly reference to the interpreter. The deployment contract does not include arbitrary engine replacement. Both variants include the managed bootstrap. An application callback owns its process tree. The SDK does not stage on_load callbacks, run native releases or implement arbitrary rebar3 builds. OTP output includes participating BEAM images and declared application resources. Plain exports require an OTP installation. See [standalone OTP release](#standalone-otp-release) for bundled ERTS and application delivery. No trimming, NativeAOT or single-file guarantee is made.
 
 The compiler and CLR assembly share the existing Erlang.Compiler namespace. Recompile consumers that referenced moved types directly in an earlier Erlang.Compiler.dll. Source definitions, local functions and module fingerprints retain the canonical representation. The parser, compiler passes, CLI and Roslyn stay outside ordinary SDK application output.

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+ErlangOtpRelease generates a versioned tree with original OTP boot artifacts, launchers and configuration. The orders example starts on the bundled ERTS after archive extraction, with no installation on PATH. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 The language SDK supports manual application startup and automatic startup before main or in a service without main. CLR and BEAM callbacks share the local controller and can run together. Normal host completion stops remaining applications in reverse start order. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

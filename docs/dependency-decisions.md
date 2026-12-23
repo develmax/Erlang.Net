@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+Use the installed OTP 29.2.1 erl, systools and release_handler for native release metadata. The SDK supplies the repository OTP license text. The existing compiler reads application data and System.Formats.Tar plus System.IO.Compression handle archives. No new NuGet dependency. OTP tools are required only for this publication mode. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 Reused the Apache-2.0 managed ApplicationModule, SourceApplicationController, runtime process groups and existing SDK delivery of Erlang.Otp.Kernel.Managed. The local concurrent path reuses application graph traversal and uses Task.WhenAny for local request completion. The ordinary controller protocol remains available. No third-party package was added. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

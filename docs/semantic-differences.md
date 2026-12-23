@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+The launcher starts OTP applications declared by the boot script. It does not invoke a console main. Standalone BEAM modules outside any application use on-demand loading. External runtime mode still delivers the library tree. Use a matching runtime and satisfy native OS dependencies. No automatic discovery of dynamically called applications, cross-compilation, hot upgrade or service installation. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 Local controller scope covers delivered applications. Kernel and stdlib satisfy bootstrap requirements. Application lists reflect local specifications. External dependencies need an installed provider. No distributed placement, coordinated application_starter phases across included applications, hot upgrade or full OTP boot protocol is claimed. Shutdown waits for the linked root, so a root trapping exits must cooperate. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

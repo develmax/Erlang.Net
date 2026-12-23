@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+Integrate Erlang test discovery and execution with dotnet test. Extend release validation to Unix, native library closure and service shutdown. Treat relup and upgrades separately. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 Complete the original OTP release workflow with boot scripts, versioned application paths and reproducible release manifests. Extend lifecycle comparisons to included application phase coordination, supervisor trees and controller shutdown under load. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

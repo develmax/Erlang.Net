@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2659 - Standalone OTP release from .erlproj
+
+Partially compatible on Windows x64 with OTP 29.2.1 and ERTS 17.1.4. Verified original release startup, application resources, system configuration and external ERTS. No change to managed runtime export counts. Cross-platform portability and upgrade compatibility remain unverified. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
 ## Part 2658 - Local OTP application lifecycle
 
 Partially compatible with OTP 29.2.1. Local lifecycle checks cover dependency startup, phase ordering, callback state, shutdown, reload, rollback and concurrent requests. Managed controller tests on CLR and BEAM use the same kernel service. Original ERTS runs separately. No global registry count change. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)

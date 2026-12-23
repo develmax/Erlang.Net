@@ -1,0 +1,15 @@
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangOtpRelease>true</ErlangOtpRelease>
+    <ErlangIncludeErts>true</ErlangIncludeErts>
+    <ErlangReleaseArchive>true</ErlangReleaseArchive>
+    <ErlangReleaseName>orders</ErlangReleaseName>
+    <ErlangReleaseVersion>1.0.0</ErlangReleaseVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ErlangSource Include="../SdkLifecycle/src/orders.erl" />
+    <ErlangAppSource Include="../SdkLifecycle/src/orders.app.src" />
+    <ProjectReference Include="../SdkApplications/price/price.erlproj" />
+  </ItemGroup>
+</Project>

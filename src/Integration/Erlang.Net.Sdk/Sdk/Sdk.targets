@@ -1,6 +1,9 @@
 <Project>
   <PropertyGroup>
+    <ErlangBackend Condition="'$(ErlangBackend)' == '' And '$(ErlangOtpRelease)' == 'true'">Beam</ErlangBackend>
+    <ErlangBackend Condition="'$(ErlangBackend)' == ''">Clr</ErlangBackend>
     <ErlangDefaultBackend Condition="'$(ErlangDefaultBackend)' == ''">Clr</ErlangDefaultBackend>
+    <ErlangHost Condition="'$(ErlangHost)' == '' And '$(ErlangOtpRelease)' == 'true'">Otp</ErlangHost>
     <ErlangHost Condition="'$(ErlangHost)' == ''">DotNet</ErlangHost>
   </PropertyGroup>
   <!-- Restore passes global properties to referenced projects as well. -->
@@ -47,7 +50,7 @@
       <_Plan Include="@(ErlangHeader->'Asset|%(FullPath)|include|%(LogicalPath)')" />
       <_Plan Include="@(ErlangConfig->'Asset|%(FullPath)|config|%(LogicalPath)')" />
       <_Plan Include="@(ErlangEbin->'Asset|%(FullPath)|ebin|%(LogicalPath)')" />
-      <_Plan Include="Output|$(OutputType)|$(ErlangEntryPoint)|$(ErlangDefaultBackend)|$(ErlangHost)|$(ErlangFamily)|$(PackageVersion)" />
+      <_Plan Include="Output|$(OutputType)|$(ErlangEntryPoint)|$(ErlangDefaultBackend)|$(ErlangHost)|$(ErlangFamily)|$(PackageVersion)|$(ErlangOtpRelease)" />
       <_Plan Include="@(ErlangSource->'Source|%(FullPath)|%(Backend)|%(DefaultBackend)')" />
       <_Plan Include="@(ErlangModuleOverride->'Override|%(Identity)|%(Backend)')" />
       <_Plan Include="@(ReferenceCopyLocalPaths->'Reference|%(FullPath)')" />
@@ -67,5 +70,6 @@
     </ItemGroup>
   </Target>
   <Import Project="Application.targets" />
+  <Import Project="Release.targets" />
   <Import Project="Split.targets" />
 </Project>
