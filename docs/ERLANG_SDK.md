@@ -259,6 +259,18 @@ Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/
 
 Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000.
 
+## Erlang Observer
+
+Use the matching SDK, Runtime.Core and IDE extension and rebuild the local debug target. In Visual Studio 2026 click **Observer** on the Erlang toolbar. In VS Code expand **Run and Debug → Erlang Observer**. Select **Sample** or the refresh icon for a single observation. **Live · 2 s** in VS and **Start or Pause Observer Sampling** in VS Code enable periodic collection while the view is visible. The default is manual. The adapter keeps the most recent 60 samples per session. Horizontal spacing represents samples, so manual observations can have irregular time intervals.
+
+* **Managed heap** estimates current managed allocation. **Working set** includes resident pages outside the managed heap. **Live after full GC** uses the most recent completed full collection and excludes reported heap fragmentation. The observer does not request a collection. These metrics describe the .NET process, including the adapter.
+* **Busy schedulers** shows the fraction of online managed scheduler lanes executing work at the instant sampled. **Scheduler queue** counts pending normal, cleanup and auxiliary entries. The observer leaves scheduler wall-time flags unchanged. Native dirty pools, interval utilization and CPU percentages are outside these metrics.
+* **Processes** and **Mailbox messages** count local processes and admitted messages. Find the largest queue in the footer and search for its PID in Erlang Processes. A separate read is needed to inspect messages.
+* **ETS objects** counts entries across up to 4096 tables. **ETS array payload** measures bytes tracked by the array accounting subsystem. The eight largest inspected tables show name, owner and count. No table contents are copied. A host must already provide ETS to use ETS functions.
+* Three successive observed full-GC intervals with at least 1 MiB additional live memory trigger a retention warning. Five consecutive increases in process count, mailbox volume, ETS object count or ETS payload trigger separate warnings. Investigate the owners and repeat under stable load. Growth alone cannot establish a leak.
+
+A sample reads process and table metadata under short runtime locks. A busy snapshot can be skipped. Sampling has a cost that depends on population. Use a normal build for throughput benchmarks. See the [local validation](validation/part-2673/README.md).
+
 ## Erlang Processes
 
 Rebuild with the matching SDK and use Debug CLR or Debug BEAM. In **Visual Studio 2026**, click **Processes** above the Erlang editor to open the dockable **Erlang Processes** window. In **VS Code**, open **Run and Debug → Erlang Processes**. If the view is hidden, use **View: Open View**. Both views are read-only.
@@ -799,7 +811,7 @@ NuGet resolves the catalog graph first. The SDK adds exact child versions for ea
 
 Use the updated SDK for catalog references. Explicit child references such as Example.Pricing.Clr work independently. Existing single packages and local project outputs retain their compiled contents. Selection operates on whole package variants, including transitive catalog references. It does not trim methods or remove explicit dependencies. Run `pwsh -File tools/validate-erlang-variants.ps1 -Feed <feed>` to reproduce the table.
 
-For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid projects Erlang.Net brings in Erlang.Net.CSharp. The existing explicit OTP compiler admission workflow for ErlangBeamSource remains separate.
+For dynamic compilation reference Erlang.Net.Compiler explicitly. For hybrid projects use `dotnet add package Erlang.Net.Hybrid --version 0.1.0`. This metapackage depends on Erlang.Net.CSharp. Replace earlier references to the bare Erlang.Net identifier. The project folder, namespaces, runtime packages and Erlang.Otp.* packages retain their existing names. The existing explicit OTP compiler admission workflow for ErlangBeamSource remains separate.
 
 ## Shared build tasks
 

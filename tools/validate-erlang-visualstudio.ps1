@@ -93,7 +93,8 @@ try {
         } 'source activation after debug mode change'
         $window = $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId)) |
             Where-Object { $_.Current.Name -like '*demo.erl*Visual Studio*' } | Select-Object -First 1
-        $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, "Debug $backend"))
+        $button = $window.FindAll($scope::Descendants, $cond::new($ae::NameProperty, "Debug $backend")) |
+            Where-Object { $_.Current.ClassName -eq 'Button' } | Select-Object -First 1
         $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Wait-Editor { $dte.Debugger.CurrentMode -eq 2 -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 6 } 'entry breakpoint'
         Wait-Editor { Test-FrameLocal "demo:main/1 [$backend]" 'Args' '[]' } 'entry frame and variables'
@@ -101,7 +102,8 @@ try {
         if ($InlineValues) {
             Wait-Editor { Test-EditorPopup '^Args = \[\]$' } 'inline Args'
         } elseif (Test-EditorPopup '^Args = \[\]$') { throw 'Unexpected inline values' }
-        $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, 'Processes'))
+        $button = $window.FindAll($scope::Descendants, $cond::new($ae::NameProperty, 'Processes')) |
+            Where-Object { $_.Current.ClassName -eq 'Button' } | Select-Object -First 1
         $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Wait-Editor {
             foreach ($node in $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'TreeViewItem'))) {
@@ -125,6 +127,16 @@ try {
             $null -ne $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, 'Empty'))
         } 'empty queue'
         Write-Output "PASS Visual Studio $backend Erlang Processes paused main and mailbox"
+        $button = $window.FindAll($scope::Descendants, $cond::new($ae::NameProperty, 'Observer')) |
+            Where-Object { $_.Current.ClassName -eq 'Button' } | Select-Object -First 1
+        $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        Wait-Editor {
+            foreach ($label in 'Managed heap','Busy schedulers','Mailbox messages','ETS objects') {
+                if (!$window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, $label))) { return $false }
+            }
+            return $true
+        } 'observer charts'
+        Write-Output "PASS Visual Studio $backend Observer memory, schedulers, queues and ETS"
         $dte.ExecuteCommand('Debug.Autos')
         Wait-Editor { Test-DebugRow 'Autos' 'Args' } 'Autos Args'
         Write-Output "PASS Visual Studio $backend Autos Args (inline=$InlineValues)"

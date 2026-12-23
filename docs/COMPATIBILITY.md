@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Use matching Runtime.Core and SDK packages and rebuild debug targets. Change only the old Erlang.Net metapackage reference to Erlang.Net.Hybrid. Existing Erlang.Net.CSharp and Erlang.Otp.* references remain valid. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 Local CLR and BEAM-on-.NET debuggers expose the same process data. Rebuild with the new SDK to use the views. Runtime.Core is unchanged. The VS toolbar uses a per-launch Windows pipe, VS Code uses a DAP extension. [Evidence](validation/part-2672/README.md).

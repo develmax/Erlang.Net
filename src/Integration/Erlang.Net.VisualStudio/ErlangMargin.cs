@@ -55,6 +55,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
             symbols
         );
         Button("Colors and values…", (_, _) => hints.Settings());
+        Button("Observer", (_, _) => ErlangDebugPackage.ShowProcesses(services, true));
         Button("Processes", (_, _) => ErlangDebugPackage.ShowProcesses(services));
         Button("Project…", (_, _) => Choose());
         Button("Debug CLR", (_, _) => Launch("Clr"));

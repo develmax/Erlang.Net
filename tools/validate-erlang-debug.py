@@ -78,6 +78,14 @@ def run(engine):
             return [x['value'] for x in variables(info['variablesReference']).values()]
         pid=send('evaluate',frameId=frames[0]['id'],expression='$pid')['result']
         assert inspect(target,'mailbox')==['queued']
+        for _ in range(62):
+            observer=send('erlang/observer')
+        charts={s['title']:s['values'] for s in observer['charts']}
+        assert len(charts)==9 and all(len(v)==60 for v in charts.values())
+        assert charts['Processes'][-1]>=total+2 and charts['Mailbox messages'][-1]>=1
+        assert charts['Managed heap'][-1]>0 and 0<=charts['Busy schedulers'][-1]<=100
+        assert observer['tables']==[] and charts['ETS objects'][-1]==0
+        print('PASS',engine,'observer memory, scheduler, processes, queues, empty ETS and 60-sample cap')
         sample=send('erlang/overview')
         assert sample['total']>=total+2
         worker=next(r for r in sample['rows'] if r['name']=='debug_worker')

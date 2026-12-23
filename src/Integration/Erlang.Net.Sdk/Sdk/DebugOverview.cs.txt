@@ -109,7 +109,7 @@ internal sealed partial class DebugSession
                         size += count;
                         if (buffer[size - 1] != 10) continue;
                         var selected = System.Text.Encoding.UTF8.GetString(buffer, 0, size - 1);
-                        var bytes = JsonSerializer.SerializeToUtf8Bytes(Overview(selected));
+                        var bytes = JsonSerializer.SerializeToUtf8Bytes(selected == "@observer" ? Observe() : Overview(selected));
                         await pipe.WriteAsync(BitConverter.GetBytes(bytes.Length), deadline.Token);
                         await pipe.WriteAsync(bytes, deadline.Token);
                         await pipe.FlushAsync(deadline.Token);

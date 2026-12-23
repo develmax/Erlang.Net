@@ -82,6 +82,16 @@
       {
         "command": "erlangNet.chooseScheme",
         "title": "Erlang.Net: Choose Color Scheme"
+      },
+      {
+        "command": "erlangNet.observer.refresh",
+        "title": "Erlang.Net: Refresh Observer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "erlangNet.observer.toggle",
+        "title": "Erlang.Net: Start or Pause Observer Sampling",
+        "icon": "$(pulse)"
       }
     ],
     "debuggers": [
@@ -272,6 +282,12 @@
           "id": "erlangNet.processes",
           "name": "Erlang Processes",
           "visibility": "collapsed"
+        },
+        {
+          "type": "webview",
+          "id": "erlangNet.observer",
+          "name": "Erlang Observer",
+          "visibility": "collapsed"
         }
       ]
     },
@@ -296,6 +312,16 @@
           "command": "erlangNet.processes.tree",
           "when": "view == erlangNet.processes",
           "group": "navigation@3"
+        },
+        {
+          "command": "erlangNet.observer.refresh",
+          "when": "view == erlangNet.observer",
+          "group": "navigation"
+        },
+        {
+          "command": "erlangNet.observer.toggle",
+          "when": "view == erlangNet.observer",
+          "group": "navigation"
         }
       ]
     }

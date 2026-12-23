@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Use a bounded 60-sample window shared by both IDE transports. Observe occupancy without enabling wall-time tracking or requesting GC. Treat trends as diagnostic hints. Name the developer metapackage Erlang.Net.Hybrid to describe mixed-language usage. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 Compare on-demand samples, with no periodic debugger timer or new per-message runtime callback. A visible process view coalesces stop updates. Only mailbox expansion reads message previews. Limit parent traversal to 64 links and flatten filtered results. [Evidence](validation/part-2672/README.md).

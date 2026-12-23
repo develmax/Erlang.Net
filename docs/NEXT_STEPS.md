@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Measure observer overhead on sustained runnable and ETS workloads. Investigate retained-object attribution and scheduler interval measurements without changing guest flags. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 Measure process view latency on workloads dominated by runnable processes, refine diagnostics for repeated selective receive and test high contrast and large fonts with additional user themes. [Evidence](validation/part-2672/README.md).

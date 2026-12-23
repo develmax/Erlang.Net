@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Erlang Observer samples runtime and host memory, scheduler occupancy, mailboxes and ETS metadata from local CLR and BEAM sessions. The hybrid C# and Erlang metapackage is now Erlang.Net.Hybrid. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 Visual Studio and VS Code have dedicated process views, bounded read-only mailbox queries, OTP parent trees and snapshot comparisons. Added theme-aware controls, three palettes and named personal palettes. [Evidence](validation/part-2672/README.md).

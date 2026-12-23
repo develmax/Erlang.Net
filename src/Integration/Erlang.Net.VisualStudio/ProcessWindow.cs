@@ -145,7 +145,22 @@ internal sealed class ProcessPanel : DockPanel
         };
     }
 
-    private static async Task<Packet> Request(string session, string pid)
+    private static readonly System.Threading.SemaphoreSlim Connection = new(1, 1);
+
+    internal static async Task<T> Query<T>(string session, string pid)
+    {
+        if (!await Connection.WaitAsync(1200).ConfigureAwait(false)) throw new TimeoutException();
+        try
+        {
+            return await Request<T>(session, pid).ConfigureAwait(false);
+        }
+        finally
+        {
+            Connection.Release();
+        }
+    }
+
+    private static async Task<T> Request<T>(string session, string pid)
     {
         using var pipe = new NamedPipeClientStream(
             ".",
@@ -181,7 +196,7 @@ internal sealed class ProcessPanel : DockPanel
         byte[] reply = await Read(length).ConfigureAwait(false);
         await pipe.WriteAsync(new byte[1], 0, 1).ConfigureAwait(false);
 
-        return new JavaScriptSerializer { MaxJsonLength = 16777216 }.Deserialize<Packet>(Encoding.UTF8.GetString(reply));
+        return new JavaScriptSerializer { MaxJsonLength = 16777216 }.Deserialize<T>(Encoding.UTF8.GetString(reply));
     }
 
     internal async void Refresh()
@@ -202,7 +217,7 @@ internal sealed class ProcessPanel : DockPanel
         status.Text = "Reading processes…";
         try
         {
-            var packet = await Request(source, "");
+            var packet = await Query<Packet>(source, "");
             if (id != generation) return;
             if (Session != source)
             {
@@ -326,7 +341,7 @@ internal sealed class ProcessPanel : DockPanel
         try
         {
             if (source != Session) throw new IOException();
-            var packet = await Request(source, pid);
+            var packet = await Query<Packet>(source, pid);
             if (generation != id || source != Session) return;
             queue.Items.Clear();
             foreach (string message in packet.messages) queue.Items.Add(message);

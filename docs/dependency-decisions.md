@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+The developer metapackage changes only its PackageId. Erlang.Net.Hybrid still references Erlang.Net.CSharp. Erlang.Otp.* identifies OTP library packages resolved by the OTP SDK. No new runtime or UI package dependency. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 Use framework named pipes restricted to the current Windows user for the VS DebugAdapterHost inspector, native WPF shell resources and the existing VS Code TreeView API. No new external runtime dependencies. [Evidence](validation/part-2672/README.md).

@@ -153,6 +153,8 @@ exports.run = async function () {
                                 log('PASS VS Code ' + backend + ' breakpoint, stack and Base=40');
                                 assert(await vscode.commands.executeCommand('erlangNet.processes.refresh') > 0);
                                 log('PASS VS Code ' + backend + ' process view snapshot');
+                                assert.equal(await vscode.commands.executeCommand('erlangNet.observer.refresh'), 9);
+                                log('PASS VS Code ' + backend + ' observer sample');
                                 const where = document.positionAt(document.getText().indexOf('Base') + 1);
                                 let shown = false;
                                 for (let i = 0; i < 30 && !shown; i++) {

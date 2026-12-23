@@ -197,6 +197,11 @@ internal sealed partial class DebugSession : IDisposable
                 var request = wire.Read();
                 try
                 {
+                    if (request.GetProperty("command").GetString() == "erlang/observer")
+                    {
+                        wire.Reply(request, Observe());
+                        continue;
+                    }
                     if (request.GetProperty("command").GetString() == "erlang/overview")
                     {
                         string? pid = request.TryGetProperty("arguments", out var options) && options.ValueKind == JsonValueKind.Object &&

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Busy schedulers measures simultaneous normal managed lane occupancy at sample time. It does not measure CPU utilization. Runtime tables report object counts and tracked payload bytes. Working set and GC metrics cover the host. Heap growth may be legitimate retention. [Evidence](validation/part-2673/README.md).
+
 ## Part 2672 - Erlang Processes and editor schemes
 
 The supervision tree reflects declared OTP ancestors and can omit or misidentify relationships. A queued message can legitimately be waiting for a matching receive. A stationary probe can indicate normal work outside instrumented code. Neither heuristic proves deadlock. [Evidence](validation/part-2672/README.md).

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../RuntimePackages.props" />
   <PropertyGroup>
+    <PackageId>Erlang.Net.Hybrid</PackageId>
     <Description>Build hybrid C# and Erlang projects with the Erlang.Net runtime and MSBuild integration.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
   </PropertyGroup>
