@@ -80,6 +80,12 @@ exports.run = async function () {
         const inferred = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, new vscode.Position(5, 4));
         assert(inferred.some(h => h.contents.some(c => c.value?.replaceAll('\\', '').replace(/&nbsp;|\s/g, ' ').includes('X :: atom()'))), JSON.stringify(inferred.map(h => h.contents.map(c => c.value))));
         log('PASS VS Code macro result type and inferred variable hover');
+        await replace('-module(demo).\n-export([run/0]).\nrun() -> ok.\n');
+        await expectErrors(0);
+        await replace('-module(demo).\n-export([run/0]).\nrun() -> price:add(bad).\n');
+        await expectErrors(1);
+        assert.equal(errors()[0].code, 'impossible-call');
+        log('PASS VS Code inferred remote tuple argument without a spec');
         await replace('-module(demo).\n-export([run/1]).\nrun(X) -> case X of {ok,Y} -> Y; {error,Y} -> Y end.\n');
         await expectErrors(0);
         const branch = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file,

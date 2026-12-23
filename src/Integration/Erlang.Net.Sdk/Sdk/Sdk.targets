@@ -51,6 +51,23 @@
     <AvailableItemName Include="ErlangSource" />
   </ItemGroup>
   <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
+  <PropertyGroup>
+    <ErlangAnalysis Condition="'$(ErlangAnalysis)' == ''">Warning</ErlangAnalysis>
+  </PropertyGroup>
+  <Target Name="AnalyzeErlang" BeforeTargets="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_AnalysisDir>$(IntermediateOutputPath)erlang/</_AnalysisDir>
+      <ErlangAnalysisReport Condition="'$(ErlangAnalysisReport)' == ''">$(_AnalysisDir)analysis.sarif</ErlangAnalysisReport>
+    </PropertyGroup>
+    <Error Condition="'$(ErlangAnalysis)' != 'Off' And '$(ErlangAnalysis)' != 'Warning' And '$(ErlangAnalysis)' != 'Error'" Text="Expected ErlangAnalysis Off, Warning or Error." />
+    <MakeDir Directories="$(_AnalysisDir)" />
+    <ItemGroup>
+      <_ErlangSourceHeader Include="src/**/*.hrl" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_AnalysisDir)analysis.txt" Lines="@(ErlangSource->'%(FullPath)');@(ErlangHeader->'%(FullPath)');@(_ErlangSourceHeader->'%(FullPath)');@(ErlangAnalysisInput->'%(FullPath)')" Overwrite="true" Condition="'$(ErlangAnalysis)' != 'Off'" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.LanguageServer.dll"
+      Arguments="--analyze;$(ErlangAnalysis);$(ErlangAnalysisReport);$(_AnalysisDir)analysis.txt" Condition="'$(ErlangAnalysis)' != 'Off'" />
+  </Target>
   <Target Name="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
     <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />
     <Error Condition="'$(ErlangHost)' != 'DotNet' And '$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="Expected DotNet, Otp or Both." />

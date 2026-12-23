@@ -27,7 +27,7 @@ internal sealed partial class Document
 
         try
         {
-            if (path.EndsWith(".erl") && (validate || text.Contains("-export_type") || text.Contains("-spec") || text.Contains("-behaviour") || text.Contains("-behavior") || text.Contains("-callback") || text.Contains('?') || text.Contains("-if") || text.Contains("-include")))
+            if (path.EndsWith(".erl") && (validate || workspace.Batch || text.Contains("-export_type") || text.Contains("-spec") || text.Contains("-behaviour") || text.Contains("-behavior") || text.Contains("-callback") || text.Contains('?') || text.Contains("-if") || text.Contains("-include")))
                 Expand(workspace);
             var tokens = Process(
                 workspace,

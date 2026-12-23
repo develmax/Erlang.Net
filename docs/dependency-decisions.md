@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2666 - Intermodule source analysis
+
+Inspected Erlang.Net Document.Types, Workspace and BeamPassCompiler.AnalyzeSource (Apache-2.0), the installed OTP 29.2.1 dialyzer_succ_typings module (upstream Apache-2.0) and the .NET SDK ToolTask pipeline. Use original C# transfer functions and BCL collections, JSON and SHA-256. The existing compiler supplies EPP and lint. Dialyzer remains a validation oracle only. No new NuGet dependency or OTP source copy. The SDK includes the existing OTP license for bundled headers. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed semantic services
 
 The editor reuses the existing internal compiler passes through friend assembly access. Its virtual source snapshot handles includes. Code generation and parse transforms stay outside the editor analysis boundary. No new runtime or package dependency.

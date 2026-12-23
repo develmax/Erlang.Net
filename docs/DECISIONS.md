@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2666 - Intermodule source analysis
+
+Use the existing C# language server in batch mode for build diagnostics, including the same compiler and header tree. Keep analysis in the SDK tool directory. Default to Warning and opt into Error in CI. Memoize document summaries and only cache clean build inputs by content. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed editor analysis
 
 Share compiler parsing with the language server. Use an in-memory include resolver, keep parse transforms out of editor analysis, and recheck proposed renames with the compiler. Report disjoint inferred types as warnings. [Evidence](validation/part-2665/README.md).

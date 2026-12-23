@@ -1,0 +1,168 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Erlang.Net",
+          "rules": [
+            {
+              "id": "ERL1001",
+              "name": "return-type"
+            },
+            {
+              "id": "ERL1002",
+              "name": "argument-type"
+            },
+            {
+              "id": "ERL1003",
+              "name": "contract-domain"
+            },
+            {
+              "id": "ERL1004",
+              "name": "callback-type"
+            },
+            {
+              "id": "ERL1005",
+              "name": "missing-callback"
+            },
+            {
+              "id": "ERL1006",
+              "name": "impossible-call"
+            },
+            {
+              "id": "ERL1007",
+              "name": "impossible-match"
+            },
+            {
+              "id": "ERL1008",
+              "name": "bad-arithmetic"
+            },
+            {
+              "id": "ERL1009",
+              "name": "unreachable-clause"
+            },
+            {
+              "id": "ERL1010",
+              "name": "impossible-guard"
+            },
+            {
+              "id": "ERL1011",
+              "name": "unreachable-expression"
+            },
+            {
+              "id": "ERL1099",
+              "name": "analysis"
+            }
+          ]
+        }
+      },
+      "columnKind": "utf16CodeUnits",
+      "properties": {
+        "cacheHit": false
+      },
+      "results": [
+        {
+          "ruleId": "ERL1006",
+          "level": "warning",
+          "message": {
+            "text": "No clause of leaf:accept/1 accepts (bad)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/client.erl"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ERL1001",
+          "level": "warning",
+          "message": {
+            "text": "contract/0 returns bad, expected integer()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/client.erl"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ERL1009",
+          "level": "warning",
+          "message": {
+            "text": "Pattern cannot match bad."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/client.erl"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ERL1008",
+          "level": "warning",
+          "message": {
+            "text": "Operator + cannot accept bad and 1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/client.erl"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ERL1001",
+          "level": "warning",
+          "message": {
+            "text": "recur/0 returns bad, expected integer()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/client.erl"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

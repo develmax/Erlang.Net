@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2666 - Intermodule source analysis
+
+The SDK and both IDEs now analyze a graph of compiler forms with bounded iteration, clause domains, flow-sensitive guards, inferred returns and contract checks. MSBuild supports warnings, CI errors, SARIF and reuse of clean input sets. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed editor analysis
 
 Both editor clients use compiler EPP, erl_lint, bounded type analysis, callback contract checks and compiler-checked rename edits. OTP behaviour_info matched 210 required callbacks in 57 modules. [Evidence](validation/part-2665/README.md).

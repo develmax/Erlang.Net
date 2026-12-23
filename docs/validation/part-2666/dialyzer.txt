@@ -1,0 +1,28 @@
+  Proceeding with analysis...
+client.erl:3:1: Function run/0 has no local return
+client.erl:3:22: The call leaf:accept
+         ('bad') will never return since it differs in the 1st argument from the success typing arguments:
+         (integer())
+client.erl:4:2: Invalid type specification for function client:contract/0.
+ The success typing is client:contract
+          () -> 'bad'
+ But the spec is client:contract
+          () -> integer()
+ The return types do not overlap
+client.erl:6:35: The pattern
+          1 can never match the type
+          'bad'
+client.erl:7:1: Function arithmetic/0 has no local return
+client.erl:7:17: The call erlang:'+'
+         ('bad',
+          1) will never return since it differs in the 1st argument from the success typing arguments:
+         (number(),
+          number())
+client.erl:8:2: Invalid type specification for function client:recur/0.
+ The success typing is client:recur
+          () -> 'bad'
+ But the spec is client:recur
+          () -> integer()
+ The return types do not overlap
+ done in 0m0.14s
+done (warnings were emitted)

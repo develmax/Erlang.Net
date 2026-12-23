@@ -1,0 +1,249 @@
+using static Erlang.Compiler.Passes.PassPrimitives;
+
+namespace Erlang.LanguageServer;
+
+internal sealed partial class Document
+{
+    private sealed class FlowGraph
+    {
+        private const int IterationLimit = 32;
+        internal readonly Dictionary<string, Document> Modules = [];
+        internal readonly Dictionary<Function, TypeSignature[]> Results = [];
+        internal readonly Dictionary<Function, TypeSignature[]> Contracts = [];
+
+        internal void Solve()
+        {
+            // Seed known functions at no normal return. Unknown external calls
+            // start at top instead. Only reschedule callers on summary changes.
+            var callers = new Dictionary<string, HashSet<Document>>();
+            foreach (var doc in Modules.Values)
+            {
+                foreach (var fn in doc.functions)
+                {
+                    var key = new Function(doc.Module, (string)fn[2], Number(fn[3]));
+                    Results[key] = doc.summaries?.GetValueOrDefault(key) ?? [];
+                }
+                foreach (var name in doc.Dependencies.Append(doc.Module))
+                {
+                    if (!callers.TryGetValue(name, out var set)) callers[name] = set = [];
+                    set.Add(doc);
+                }
+                foreach (var (key, spec) in doc.specs)
+                    Contracts[key] = doc.ReadSignatures(spec, true).ToArray();
+            }
+            var queue = new Queue<Document>(Modules.Values.Reverse());
+            var scheduled = queue.ToHashSet();
+            var visits = new Dictionary<Document, int>();
+            while (queue.TryDequeue(out var doc))
+            {
+                scheduled.Remove(doc);
+                if (doc.summaries != null) continue;
+                int count = visits[doc] = visits.GetValueOrDefault(doc) + 1;
+                if (count > IterationLimit + 1) continue;
+                if (!doc.RunFlow(this, false, count > IterationLimit)) continue;
+                foreach (var caller in callers[doc.Module])
+                    if (scheduled.Add(caller)) queue.Enqueue(caller);
+            }
+            foreach (var doc in Modules.Values)
+                doc.summaries ??= doc.functions.Select(f => new Function(doc.Module, (string)f[2], Number(f[3])))
+                    .Distinct().ToDictionary(k => k, k => Results[k]);
+        }
+    }
+
+    private readonly Dictionary<Function, TypeSignature[]> inferredTypes = [];
+    // A document lives exactly as long as its source and transitive inputs.
+    private Dictionary<Function, TypeSignature[]>? summaries;
+    private FlowGraph? batch;
+
+    private FlowGraph ResolveGraph(Workspace workspace)
+    {
+        var graph = new FlowGraph();
+        var pending = new Queue<Document>();
+        if (workspace.Batch)
+        {
+            foreach (var doc in workspace.Documents().Where(x => x.FilePath.EndsWith(".erl")))
+            {
+                graph.Modules.Add(doc.Module, doc);
+                doc.batch = graph;
+                pending.Enqueue(doc);
+            }
+        }
+        else
+        {
+            pending.Enqueue(this);
+            graph.Modules[Module] = this;
+        }
+        while (pending.TryDequeue(out var doc))
+        {
+            doc.typeWorkspace = workspace;
+            if (!doc.parsed && !doc.incomplete && doc.Tokens.Count != 0)
+            {
+                doc.Expand(workspace);
+                if (doc.parsed) doc.IndexForms();
+            }
+            if (doc.incomplete || !doc.parsed) continue;
+            foreach (var (key, spec) in doc.specs) doc.signatures[key] = doc.ReadSignatures(spec).ToArray();
+            foreach (var name in doc.expandedCalls.Select(x => x.Function.Module).Concat(doc.Imports.Values).Distinct())
+            {
+                if (name == doc.Module) continue;
+                doc.Dependencies.Add(name);
+                if (graph.Modules.ContainsKey(name)) continue;
+                var candidates = workspace.Modules(name).Take(2).ToArray();
+                if (candidates.Length != 1) continue;
+                graph.Modules[name] = candidates[0];
+                pending.Enqueue(candidates[0]);
+            }
+        }
+
+        return graph;
+    }
+
+    private Shape Call(Function key, Shape[] args, object position)
+    {
+        if (args.Any(x => x.Kind == "none")) return Bottom;
+        bool local = key.Module == Module;
+        if (flow == null) return Unknown;
+        if (!local && (!flow.Modules.TryGetValue(key.Module, out var owner) || !owner.Exports.Contains(key)))
+            return key.Module == "erlang" ? Builtin(key, args, position) : Unknown;
+        var contracts = local && specs.ContainsKey(key)
+            ? signatures.GetValueOrDefault(key, [])
+            : flow.Contracts.GetValueOrDefault(key, []);
+
+        bool Matches(TypeSignature choice) => !choice.Arguments.Zip(args).Any(p => Disjoint(p.First, p.Second));
+        if (contracts.Length > 0)
+        {
+            var matches = contracts.Where(Matches).ToArray();
+            if (matches.Length == 0)
+            {
+                Warn(position, "argument-type", $"Arguments do not match any spec for {key.Module}:{key.Label}.");
+
+                return Unknown;
+            }
+
+            return Join(matches.Select(x => x.Result));
+        }
+        if (!flow.Results.TryGetValue(key, out var choices))
+            return local && !definitions.Contains(key) ? Builtin(key, args, position) : Unknown;
+        if (choices.Length == 0) return Bottom;
+        var viable = choices.Where(Matches).ToArray();
+        if (viable.Length == 0)
+            Warn(position, "impossible-call", $"No clause of {key.Module}:{key.Label} accepts ({string.Join(", ", args.AsEnumerable())}).");
+
+        return Join(viable.Select(x => x.Identity < 0 ? x.Result : Narrow(args[x.Identity], x.Result)));
+    }
+
+    private Shape Builtin(Function key, Shape[] args, object position)
+    {
+        if (args.Length == 1)
+        {
+            var required = key.Name switch
+            {
+                "hd" or "tl" or "length" or "list_to_tuple" => "list",
+                "tuple_size" or "tuple_to_list" => "tuple",
+                "map_size" => "map",
+                "atom_to_list" => "atom",
+                "integer_to_list" => "integer",
+                "trunc" or "round" => "number",
+                _ => "term"
+            };
+            if (Disjoint(args[0], new(required)) || key.Name is "hd" or "tl" && args[0].Kind == "list" && args[0].Value == "[]")
+            {
+                Warn(position, "impossible-call", $"erlang:{key.Label} cannot accept {args[0]}.");
+
+                return Bottom;
+            }
+            if (key.Name == "hd" && args[0].Parts.Length == 1 && args[0].Kind == "list") return args[0].Parts[0];
+        }
+        if (key.Name == "element" && args is [var index, var tuple] && index.Kind == "integer" &&
+            int.TryParse(index.Value, out int n) && tuple.Kind == "tuple" && tuple.Value != null)
+        {
+            if (n > 0 && n <= tuple.Parts.Length) return tuple.Parts[n - 1];
+            Warn(position, "impossible-call", $"Tuple of arity {tuple.Parts.Length} has no element {n}.");
+
+            return Bottom;
+        }
+
+        return BuiltinResult(key);
+    }
+
+    private static Shape BuiltinResult(Function key) => (key.Name, key.Arity) switch
+    {
+        ("throw" or "exit" or "error", 1) or ("error", 2 or 3) => Bottom,
+        ("length" or "byte_size" or "bit_size" or "tuple_size" or "map_size" or "trunc" or "round", 1) => new("integer"),
+        ("self", 0) => new("pid"),
+        ("make_ref", 0) => new("reference"),
+        ("atom_to_list" or "integer_to_list" or "tuple_to_list", 1) => new("list"),
+        ("list_to_binary" or "term_to_binary", 1) => new("binary"),
+        _ => Unknown
+    };
+
+    private bool RunFlow(FlowGraph graph, bool diagnostics, bool widen = false)
+    {
+        flow = graph;
+        checking = diagnostics;
+        bool changed = false;
+        foreach (var fn in functions)
+        {
+            remainingTypes = EvaluationBudget;
+            var key = new Function(Module, (string)fn[2], Number(fn[3]));
+            var declared = diagnostics ? signatures.GetValueOrDefault(key, []) : [];
+            var inferred = new List<TypeSignature>();
+            foreach (var clause in Each(fn[4]).OfType<object[]>())
+            {
+                var env = new Dictionary<string, Shape>();
+                var patterns = Each(clause[2]).ToArray();
+                foreach (var pattern in patterns) BindPattern(pattern, Unknown, env);
+                if (!Guards(clause[3], env))
+                {
+                    Warn(clause[1], "impossible-guard", "Contradictory guards exclude this clause.");
+                    continue;
+                }
+                var domain = patterns.Select(p => Pattern(p, env)).ToArray();
+                var contracts = declared.Where(s => !s.Arguments.Zip(domain).Any(p => Disjoint(p.First, p.Second))).ToArray();
+                if (diagnostics && contracts.Length > 0)
+                {
+                    for (int i = 0; i < patterns.Length; i++)
+                        BindPattern(patterns[i], Join(contracts.Select(s => s.Arguments[i])), env);
+                }
+                var result = Bound(Sequence(clause[4], env));
+                if (diagnostics && contracts.Length > 0 && contracts.All(x => x.Result.Kind == "none" ? result.Kind is not ("none" or "term") : Disjoint(x.Result, result)))
+                    Warn(
+                        ((object[])Each(clause[4]).Last())[1],
+                        "return-type",
+                        $"{key.Label} returns {result}, expected {string.Join(" | ", contracts.Select(s => s.Result))}."
+                    );
+                if (widen || incomplete || remainingTypes <= 0)
+                {
+                    inferred.Clear();
+                    inferred.Add(new(Enumerable.Repeat(Unknown, key.Arity).ToArray(), Unknown));
+                    break;
+                }
+                int identity = -1;
+                if (Each(clause[4]).Last() is object[] last && last is ["var", _, string name])
+                    identity = Array.FindIndex(patterns, p => p is object[] v && v is ["var", _, string arg] && arg == name);
+                inferred.Add(new(patterns.Select(p => Bound(Pattern(p, env))).ToArray(), result, identity));
+            }
+            if (diagnostics)
+            {
+                if (remainingTypes <= 0) Warn(fn[1], "analysis", $"Analysis budget exhausted for {key.Label}.");
+                foreach (var spec in declared)
+                    if (inferred.Count > 0 && inferred.All(i => i.Arguments.Zip(spec.Arguments).Any(p => Disjoint(p.First, p.Second))))
+                        Warn(fn[1], "contract-domain", $"No clause of {key.Label} accepts the declared arguments.");
+                continue;
+            }
+            var old = graph.Results[key];
+            if (old.Length == inferred.Count && old.Zip(inferred).All(p => p.First.Identity == p.Second.Identity && Same(p.First.Result, p.Second.Result) &&
+                p.First.Arguments.Zip(p.Second.Arguments).All(a => Same(a.First, a.Second)))) continue;
+            graph.Results[key] = inferred.ToArray();
+            changed = true;
+        }
+        if (diagnostics)
+            foreach (var (key, types) in graph.Results)
+                if (key.Module == Module || Dependencies.Contains(key.Module) && graph.Modules[key.Module].Exports.Contains(key))
+                    inferredTypes[key] = graph.Contracts.GetValueOrDefault(key, types);
+        flow = null;
+        checking = false;
+
+        return changed;
+    }
+}

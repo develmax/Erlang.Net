@@ -29,6 +29,14 @@ internal sealed class Workspace : IDisposable
     private readonly Dictionary<string, FileSystemWatcher> watchers = new(Paths);
     private readonly ConcurrentQueue<string> updates = new();
 
+    public bool Batch { get; private set; }
+
+    public void Load(IEnumerable<string> inputs)
+    {
+        Batch = true;
+        files.UnionWith(inputs);
+    }
+
     public bool BlocksRename(Function key) => cache.Values.Any(x => x.BlocksRename(key));
 
     public IEnumerable<string> PendingBuffers => buffers.Keys.Where(path => !cache.ContainsKey(path));
@@ -189,7 +197,24 @@ internal sealed class Workspace : IDisposable
 
     public void Change(string path, string? text)
     {
-        if (watchers.Count == 0) Add(Path.GetDirectoryName(path)!);
+        if (text != null && !buffers.ContainsKey(path))
+        {
+            // A standalone editor window may not advertise a workspace root.
+            // Prefer the nearest Erlang project so siblings of src/ are visible.
+            var folder = new DirectoryInfo(Path.GetDirectoryName(path)!);
+            var project = folder;
+            try
+            {
+                while (project?.Parent != null && !project.EnumerateFiles("*.erlproj").Any())
+                    project = project.Parent;
+                if (project?.Parent != null) Add(project.FullName);
+                else if (watchers.Count == 0) Add(folder.FullName);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Partial = true;
+            }
+        }
         if (text == null)
         {
             buffers.Remove(path);
@@ -202,17 +227,22 @@ internal sealed class Workspace : IDisposable
 
     private void Invalidate(string path)
     {
-        Drop(path);
-        if (!path.EndsWith(".hrl"))
+        var pending = new Queue<string>();
+        pending.Enqueue(path);
+        while (pending.TryDequeue(out var changed))
         {
-            string name = Path.GetFileNameWithoutExtension(path);
+            Drop(changed);
+            string module = Path.GetFileNameWithoutExtension(changed);
             foreach (var pair in cache.ToArray())
-                if (pair.Value.Dependencies.Contains(name)) Drop(pair.Key);
-
-            return;
+            {
+                bool affected = changed.EndsWith(".hrl")
+                    ? pair.Value.Headers.Contains(changed, Paths) || pair.Value.MissingHeader
+                    : pair.Value.Dependencies.Contains(module);
+                if (!affected) continue;
+                Drop(pair.Key);
+                pending.Enqueue(pair.Key);
+            }
         }
-        foreach (var pair in cache.ToArray())
-            if (pair.Value.Headers.Contains(path, Paths) || pair.Value.MissingHeader) Drop(pair.Key);
     }
 
     private string? Read(string path)

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2666 - Intermodule source analysis
+
+Inference operates on EPP forms, before project parse transforms. It widens bounded recursive shapes and skips uncertain dynamic calls. Explicit specs can hide erroneous results at call sites even when the implementation is diagnosed. Only the selected five fixture findings were compared with OTP Dialyzer. Warning locations and additional no-local-return messages differ. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed editor analysis
 
 Editor analysis uses default compiler options and current workspace snapshots. It does not execute parse transforms or project build scripts. Unknown types, opaque boundaries and complex value flows can hide errors. Generated stubs raise not_implemented. [Evidence](validation/part-2665/README.md).

@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2666 - Intermodule source analysis
+
+Source analysis covers a conservative subset of OTP success typing. The three-module fixture agrees with OTP 29.2.1 Dialyzer on five selected problems. This is not diagnostic parity or a PLT reader. No new runtime exports. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed editor analysis
 
 Editor analysis shares the translated OTP 29.2.1 EPP boundary. Behaviour validation compares required name/arity sets. Neither the callback catalog nor type inference changes runtime export coverage. [Evidence](validation/part-2665/README.md).

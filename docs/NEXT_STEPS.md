@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2666 - Intermodule source analysis
+
+Extend success typing to higher-order calls, range and binary constraints, correlated overloaded type variables and project dependency metadata. Compare larger OTP applications and measure missed findings and false positives. Preserve conservative handling of dynamic calls. [Evidence](validation/part-2666/README.md).
+
 ## Part 2665 - Compiler-backed editor analysis
 
 Map project-specific definitions and include search paths into editor EPP. Extend guarded overloads, record and map field inference, remote type constraints and safe rename support for generated forms. [Evidence](validation/part-2665/README.md).

@@ -50,6 +50,13 @@ loop(N) -> N + loop(N-1).
 show(X) -> lists:map(fun(A) -> {A,A} end, X).
 check(X) -> ?assertEqual(X,X).
 """
+    api = root / "api.erl"
+    api.write_text("-module(api).\n-export([load/1]).\n-spec load(integer()) -> atom().\nload(_) -> ok.\n")
+    schema = root / "schema.erl"
+    schema.write_text("-module(schema).\n-export_type([value/0,secret/0]).\n-type value() :: integer().\n-opaque secret() :: atom().\n")
+    contract = root / "contract.erl"
+    contract.write_text("-module(contract).\n-callback get(integer()) -> atom().\n"
+                        "-callback reset() -> ok.\n-optional_callbacks([reset/0]).\n")
     main.write_text(text)
     call("initialize", rootUri=root.as_uri(), capabilities={})
     doc = dict(uri=main.as_uri())
@@ -267,9 +274,6 @@ broken() -> does_not_exist().
     assert "handle_call/3" in symbols() and "terminate/2" not in symbols()
     print("PASS gen_server required and optional callbacks, create, export and relint")
 
-    contract = root / "contract.erl"
-    contract.write_text("-module(contract).\n-callback get(integer()) -> atom().\n"
-                        "-callback reset() -> ok.\n-optional_callbacks([reset/0]).\n")
     text = """-module(sample).
 -behaviour(contract).
 -spec get(integer()) -> integer().
@@ -297,8 +301,6 @@ run() -> accept(bad).
     assert "undefined_type" in codes(change(dict(text=text.replace("accept(id())", "accept(absent())"))))
     print("PASS opaque type, bad argument, valid argument and undefined type")
 
-    api = root / "api.erl"
-    api.write_text("-module(api).\n-export([load/1]).\n-spec load(integer()) -> atom().\nload(_) -> ok.\n")
     text = "-module(sample).\n-export([start/0]).\nstart() -> api:load(bad).\n"
     assert "argument-type" in codes(change(dict(text=text)))
     print("PASS remote spec analysis from another workspace module")
@@ -323,8 +325,6 @@ run() -> accept(bad).
     except ValueError:
         pass
     print("PASS macro-generated reference prevents partial function rename")
-    schema = root / "schema.erl"
-    schema.write_text("-module(schema).\n-export_type([value/0,secret/0]).\n-type value() :: integer().\n-opaque secret() :: atom().\n")
     text = "-module(sample).\n-export([f/0]).\n-spec f() -> schema:value().\nf() -> bad.\n"
     assert "return-type" in codes(change(dict(text=text)))
     assert "return-type" not in codes(change(dict(text=text.replace("value()", "secret()").replace("bad.", "42."))))
@@ -399,6 +399,55 @@ run() ->
         compile_with_otp(edited(text, edits), True)
         print("PASS OTP erlc -Werror accepts branch rename")
 
+    base = "-module(sample).\n-export([run/0]).\n"
+    leaf = root / "leaf.erl"
+    mid = root / "middle.erl"
+    original = "-module(leaf).\n-export([fetch/0, accept/1]).\nfetch() -> {ok,bad}.\naccept(X) when is_integer(X) -> X+1.\n"
+    call("textDocument/didOpen", textDocument=dict(uri=leaf.as_uri(), text=original))
+    call("textDocument/didOpen", textDocument=dict(uri=mid.as_uri(), text="-module(middle).\n-export([read/0]).\nread() -> {ok,X} = leaf:fetch(), X.\n"))
+    text = base + "run() -> leaf:accept(middle:read()).\n"
+    assert codes(change(dict(text=text))) == ["impossible-call"]
+    text = base + "-spec run() -> integer().\nrun() -> middle:read().\n"
+    assert codes(change(dict(text=text))) == ["return-type"]
+    call("textDocument/didChange", textDocument=dict(uri=leaf.as_uri()), contentChanges=[dict(text=original.replace("bad", "1"))])
+    assert codes(change(dict(text=text))) == []
+    print("PASS transitive unsaved result and guard domain without specs, edit clears diagnostic")
+    for body, expected in [
+        ("run() -> {ok,X} = {error,1}, X.", ["impossible-match", "unreachable-expression"]),
+        ("run() -> case middle:read() of X when is_atom(X) -> a; _ -> b end.", ["impossible-guard"]),
+        ("run() -> case middle:read() of bad -> a; _ -> b end.", ["unreachable-clause"]),
+        ("run() -> case external:get() of bad -> a; _ -> b end.", []),
+        ("run() -> f(bad).\nf(X) when is_integer(X); is_atom(X) -> X.", []),
+        ("run() -> f(1).\n-spec f(integer()) -> atom().\nf(X) when is_atom(X) -> X.", ["contract-domain"]),
+        ("run() -> f(bad).\n-spec f(T) -> T when T :: integer().\nf(X) -> X.", ["argument-type"]),
+        ("run() -> f(bad).\n-spec f(integer()) -> integer(); (atom()) -> atom().\nf(X) -> X.", []),
+        ("run() -> X = external:get(), case X of {ok,V} -> V; _ -> 1 end.", []),
+        ("run() -> hd([]).", ["impossible-call"]),
+        ("run() -> element(3, {a,b}).", ["impossible-call"]),
+        ("run() -> leaf:accept(hd([bad,wrong])).", ["impossible-call"]),
+        ("run() -> leaf:accept(maps:get(key, #{key => bad})).", ["impossible-call"]),
+        ("run() -> #{key := X} = #{key => bad}, leaf:accept(X).", ["impossible-call"]),
+        ("run() -> leaf:accept(id(bad)).\nid(X) -> X.", ["impossible-call"]),
+        ("run() -> f(bad).\nf(X) when X =:= ok -> X.", ["impossible-call"]),
+        ("run() -> false andalso error(bad), ok.", []),
+        ("run() -> try middle:read() of N -> leaf:accept(N) catch _:_ -> error end.", []),
+        ("-spec run() -> no_return().\nrun() -> 1.", ["return-type"]),
+        ("run() -> foo(1).\nfoo(0) -> 1;\nfoo(N) -> {ok,foo(N-1)}.", []),
+    ]:
+        result = codes(change(dict(text=base + body + "\n")))
+        assert result == expected, (body, result)
+    print("PASS impossible matches, dead code, guard alternatives, contracts, dynamic fallback and bounded recursion")
+    with tempfile.TemporaryDirectory(prefix="Erlang loose ") as loose:
+        project = Path(loose)
+        (project / "src").mkdir()
+        (project / "loose.erlproj").write_text("<Project/>")
+        (project / "inferred.erl").write_text("-module(inferred).\n-export([value/0]).\nvalue() -> bad.\n")
+        target = (project / "src/consumer.erl").as_uri()
+        result = call("textDocument/didOpen", textDocument=dict(uri=target,
+            text="-module(consumer).\n-export([run/0]).\n-spec run() -> integer().\nrun() -> inferred:value().\n"))
+        assert codes(result) == ["return-type"], result
+        call("textDocument/didClose", textDocument=dict(uri=target))
+        print("PASS standalone src buffer resolves sibling module from nearest erlproj")
     call("shutdown")
     call("exit")
     assert proc.wait(timeout=5) == 0
@@ -406,7 +455,9 @@ run() ->
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--erlc", help="Also compile the edited fixtures with this OTP erlc")
+parser.add_argument("--server", type=Path, default=server, help="Test a packaged language server")
 options = parser.parse_args()
+server = options.server.resolve()
 
 with tempfile.TemporaryDirectory(prefix="Erlang language ") as folder:
     with subprocess.Popen(["dotnet", str(server)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:

@@ -1,0 +1,39 @@
+PASS Clr verified breakpoint, arguments, tuple and list children
+PASS Clr step in, nested stack and caller scope
+PASS Clr step over and watch Result=42
+PASS Clr case branch pattern and local bindings
+PASS Clr step out, continue, output and exit
+PASS Beam verified breakpoint, arguments, tuple and list children
+PASS Beam step in, nested stack and caller scope
+PASS Beam step over and watch Result=42
+PASS Beam case branch pattern and local bindings
+PASS Beam step out, continue, output and exit
+PASS blocked pack of instrumented code
+PASS blocked publish of instrumented code
+PASS normal publish has a separate intermediate tree
+PASS normal clr execution after debug build
+PASS normal beam execution after debug build
+PASS Clr verified breakpoint, arguments, tuple and list children
+PASS Clr step in, nested stack and caller scope
+PASS Clr step over and watch Result=42
+PASS Clr case branch pattern and local bindings
+PASS Clr step out, continue, output and exit
+PASS Beam verified breakpoint, arguments, tuple and list children
+PASS Beam step in, nested stack and caller scope
+PASS Beam step over and watch Result=42
+PASS Beam case branch pattern and local bindings
+PASS Beam step out, continue, output and exit
+PASS step through local ProjectReference
+PASS Mixed verified breakpoint, arguments, tuple and list children
+PASS Mixed step in, nested stack and caller scope
+PASS Mixed step over and watch Result=42
+PASS Mixed case branch pattern and local bindings
+PASS Mixed step out, continue, output and exit
+PASS Clr expanded header, inactive form omitted, conditional stop after 19998 tail calls, depth 2
+PASS Clr closure scope, captured variable and macro result
+PASS Clr caught exception and reason
+PASS Clr unhandled exception, scope exit and failure status
+PASS Beam expanded header, inactive form omitted, conditional stop after 19998 tail calls, depth 2
+PASS Beam closure scope, captured variable and macro result
+PASS Beam caught exception and reason
+PASS Beam unhandled exception, scope exit and failure status

@@ -8,6 +8,7 @@
     <Description>Build Erlang modules as CLR code and embedded BEAM images.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Erlang.LanguageServer/Erlang.LanguageServer.csproj" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" />
     <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" PrivateAssets="all" />
     <ProjectReference Include="../../../tools/Build/Erlang.Build.Tasks/Erlang.Build.Tasks.csproj" PrivateAssets="all" />
     <None Include="../../../tools/Build/Erlang.Build.Tasks/*.targets" Pack="true" PackagePath="Sdk/" />
@@ -20,7 +21,10 @@
   </ItemGroup>
   <Target Name="CollectSdkTools" BeforeTargets="_GetPackageFiles">
     <ItemGroup>
-      <None Include="$(TargetDir)*.dll;$(TargetDir)*.json" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/Erlang.LanguageServer.*" Exclude="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/*.exe;../Erlang.LanguageServer/bin/$(Configuration)/net10.0/*.pdb" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/otp.behaviours.json" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/headers/**/*.hrl" Pack="true" PackagePath="tools/net10.0/headers/" />
+      <None Include="$(TargetDir)*.dll;$(TargetDir)*.json" Exclude="$(TargetDir)Erlang.LanguageServer.*" Pack="true" PackagePath="tools/net10.0/" />
     </ItemGroup>
   </Target>
 </Project>

@@ -69,6 +69,51 @@ Both VSIX packages launch Erlang.LanguageServer on .NET 10 over standard input a
 
 The build derives a local catalog from [the OTP inventory](otp-inventory.json), retained OTP source specifications and available short descriptions. The two clients share the same data and bundled public headers. No external OTP installation or network lookup is required for these suggestions. OTP API presence is independent of execution support on either .NET engine. Parameters without a usable spec are numbered. BIF suggestions can include functions requiring explicit qualification.
 
+### Static analysis in the SDK and CI
+
+Both extensions and the SDK use the same Erlang.LanguageServer assembly. It reads compiler EPP forms without running application code. For ordinary builds the default is Warning. Use Error to fail CI on findings or Off to skip the analysis step. Design-time MSBuild skips this step because the editor analyzes open buffers. These properties control the build, not the editor.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <ErlangAnalysis Condition="'$(ContinuousIntegrationBuild)' == 'true'">Error</ErlangAnalysis>
+  </PropertyGroup>
+  <ItemGroup>
+    <ErlangAnalysisInput Include="../shared/src/**/*.erl;../shared/include/**/*.hrl" />
+  </ItemGroup>
+</Project>
+```
+
+Inputs contain ErlangSource, ErlangHeader and headers under src. ErlangAnalysisInput adds source or header files to the analysis graph only. Findings in those files count. Avoid duplicate module names. A referenced project builds with its own graph. Include source explicitly for cross-project inference. Binary-only NuGet dependencies do not supply source summaries.
+
+```powershell
+dotnet build example.erlproj -p:ErlangAnalysis=Error -p:ErlangAnalysisReport=reports/analysis.sarif
+dotnet msbuild example.erlproj -t:AnalyzeErlang -p:ErlangAnalysis=Error
+```
+
+Restore the SDK before standalone analysis. The first command also builds the application. Keep the exit status and archive the SARIF 2.1.0 report on failure. The default file is analysis.sarif in the intermediate erlang directory. Use distinct paths per project and configuration. Off skips report generation, so do not consume an older report after a disabled build. The SDK ships the analyzer as a build tool. No OTP installation or PLT is needed.
+
+| Code | Meaning |
+| --- | --- |
+| ERL1001 / ERL1002 | Disjoint return or call arguments |
+| ERL1003 | No inferred clause accepts the declared domain |
+| ERL1004 / ERL1005 | Callback type conflict or missing callback |
+| ERL1006 / ERL1007 | Impossible call or match |
+| ERL1008 | Invalid arithmetic operands |
+| ERL1009 / ERL1010 / ERL1011 | Unreachable clause, contradictory guard or unreachable expression |
+| ERL1099 | Incomplete analysis or source error |
+
+For example, if leaf:fetch/0 returns {ok, bad}, middle:read/0 extracts the second element, and leaf:accept/1 guards on is_integer, the call below produces ERL1006 without any explicit specs.
+
+```erlang
+run() -> leaf:accept(middle:read()).
+```
+
+The work queue revisits callers when inferred clause domains or returns change. IDE summaries are invalidated transitively after edits. Batch mode reuses only clean input sets by digest of source, headers, analyzer assemblies and callback catalog. The SARIF run properties include cacheHit. Any input change reruns the project analysis. No warning result is cached.
+
+Inference covers literal and structural types, selected BIFs, list elements, atom-keyed literal maps, tuple destructuring, guarded alternatives, branch joins, simple aliases, bounded type variables and recursion. It widens large unions, deep results and nonconverging cycles to unknown. Dynamic calls, external libraries, higher-order functions, dependent overloads, integer ranges, arbitrary bitstrings and transforms can lose precision. This is a bounded source analysis. The [comparison with OTP Dialyzer](validation/part-2666/README.md) covers a specific fixture.
+
 ### Semantic analysis and safe edits
 
 The language server uses the same translated EPP parse pass as the compiler, followed by erl_lint. Analysis uses the current text of open buffers, local includes and bundled OTP headers. Nested and parameterized macros, conditional expressions, include guards and file annotations reach the compiler before type and binding analysis. Source-oriented completion still uses the lexer and a lightweight directive index for incomplete text. Build with the SDK to apply project-specific definitions, additional search paths and parse transforms. The editor does not execute project transforms.

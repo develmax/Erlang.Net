@@ -8,6 +8,8 @@ internal sealed partial class Document
     {
         public override string ToString() => Kind switch
         {
+            "map" when Value != null => "#{" + string.Join(", ", Parts.AsEnumerable()) + "}",
+            "field" when Parts.Length > 0 => $"{Value} := {Parts[0]}",
             "tuple" when Value != null => "{" + string.Join(", ", Parts.AsEnumerable()) + "}",
             "union" => string.Join(" | ", Parts.AsEnumerable()),
             "list" when Parts.Length > 0 => $"[{Parts[0]}]",
@@ -15,7 +17,7 @@ internal sealed partial class Document
         };
     }
 
-    private sealed record TypeSignature(Shape[] Arguments, Shape Result);
+    private sealed record TypeSignature(Shape[] Arguments, Shape Result, int Identity = -1);
     private static readonly Shape Unknown = new("term");
     private readonly Dictionary<(string, int), (object Body, string[] Variables, bool Opaque)> aliasesByArity = [];
     private readonly Dictionary<Function, TypeSignature[]> signatures = [];
@@ -54,6 +56,8 @@ internal sealed partial class Document
                 return environment.GetValueOrDefault(variable, Unknown);
             case ["atom", _, string literal]:
                 return new("atom", literal);
+            case ["op", _, "-", object[] negative] when negative is ["integer", _, var magnitude]:
+                return new("integer", "-" + magnitude);
             case ["integer", _, var integer]:
                 return new("integer", integer.ToString());
             case ["remote_type", _, var reference]:
@@ -87,7 +91,8 @@ internal sealed partial class Document
                     external
                 );
             case ["type", _, string kind, var items]:
-                if (kind is "term" or "any" or "dynamic" or "none" or "no_return") return Unknown;
+                if (kind is "none" or "no_return") return Bottom;
+                if (kind is "term" or "any" or "dynamic") return Unknown;
                 if (kind is "tuple" or "union" or "list" or "nonempty_list")
                 {
                     if (items is "any") return new(kind);
@@ -112,19 +117,33 @@ internal sealed partial class Document
         foreach (var form in Each(clauses).OfType<object[]>())
         {
             var item = form;
-            if (item is ["type", _, "bounded_fun", var bounds])
-                item = (object[])Each(bounds).First();
+            var constraints = new Dictionary<string, Shape>();
+            if (item is ["type", _, "bounded_fun", var bounds] &&
+                Each(bounds).ToArray() is [object[] function, var conditions])
+            {
+                item = function;
+                foreach (var condition in Each(conditions).OfType<object[]>())
+                    if (condition is ["type", _, "constraint", var pair] &&
+                        Each(pair).ToArray() is [object[] op, var relation] && op is ["atom", _, "is_subtype"] &&
+                        Each(relation).ToArray() is [object[] parameter, var type] && parameter is ["var", _, string name])
+                        constraints[name] = TypeOf(
+                            type,
+                            constraints,
+                            0,
+                            external
+                        );
+            }
             if (item is not ["type", _, "fun", var list]) continue;
             var parts = Each(list).ToArray();
             if (parts.Length != 2 || parts[0] is not object[] product || product is not ["type", _, "product", var args]) continue;
             yield return new(Each(args).Select(x => TypeOf(
                 x,
-                [],
+                constraints,
                 0,
                 external
             )).ToArray(), TypeOf(
                 parts[1],
-                [],
+                constraints,
                 0,
                 external
             ));
@@ -134,6 +153,7 @@ internal sealed partial class Document
     // Only flag disjoint shapes. Unknown, recursive and remote types are conservative.
     private static bool Disjoint(Shape a, Shape b)
     {
+        if (a.Kind == "none" || b.Kind == "none") return false;
         if (a.Kind == "term" || b.Kind == "term") return false;
         if (a.Kind == "union") return a.Parts.All(x => Disjoint(x, b));
         if (b.Kind == "union") return b.Parts.All(x => Disjoint(a, x));
@@ -143,7 +163,8 @@ internal sealed partial class Document
         if (a.Kind != b.Kind) return true;
         if (a.Kind == "list" && a.Parts.Length == 1 && b.Parts.Length == 1 && (a.Value == "+" || b.Value == "+"))
             return Disjoint(a.Parts[0], b.Parts[0]);
-        if (a.Kind == "list") return false;
+        if (a.Kind == "list") return a.Value == "[]" && b.Value == "+" || b.Value == "[]" && a.Value == "+";
+        if (a.Kind == "map") return false;
         if (a.Kind == "tuple" && a.Value != null && b.Value != null)
             return a.Parts.Length != b.Parts.Length || a.Parts.Zip(b.Parts).Any(x => Disjoint(x.First, x.Second));
 
@@ -173,40 +194,13 @@ internal sealed partial class Document
 
     private void CheckTypes(Workspace workspace)
     {
-        typeWorkspace = workspace;
-        foreach (var (key, clauses) in specs) signatures[key] = ReadSignatures(clauses).ToArray();
-        foreach (var key in expandedCalls.Select(x => x.Function).Where(x => x.Module != Module).Distinct())
+        var graph = batch;
+        if (graph == null)
         {
-            Dependencies.Add(key.Module);
-            var owners = workspace.Modules(key.Module).Take(2).ToArray();
-            if (owners.Length != 1 || !owners[0].Exports.Contains(key) || !owners[0].specs.TryGetValue(key, out var clauses)) continue;
-            signatures[key] = owners[0].ReadSignatures(clauses, true).ToArray();
+            graph = ResolveGraph(workspace);
+            graph.Solve();
         }
-        remainingTypes = 10000;
-        foreach (var fn in functions)
-        {
-            var key = new Function(Module, (string)fn[2], Number(fn[3]));
-            var declared = signatures.GetValueOrDefault(key, []);
-            foreach (var clause in Each(fn[4]).OfType<object[]>())
-            {
-                var env = new Dictionary<string, Shape>();
-                if (declared.Length == 1)
-                    foreach (var pair in Each(clause[2]).Zip(declared[0].Arguments))
-                        BindPattern(pair.First, pair.Second, env);
-                var body = Each(clause[4]).OfType<object[]>().ToArray();
-                foreach (var expr in body)
-                {
-                    var shape = Infer(expr, env);
-                    if (expr == body.Last() && declared.Length > 0 && declared.All(x => Disjoint(x.Result, shape)))
-                        Report(
-                            SourceOffset(expr[1]),
-                            "return-type",
-                            $"{key.Label} returns {shape}, expected {string.Join(" | ", declared.Select(s => s.Result))}.",
-                            2
-                        );
-                }
-            }
-        }
+        RunFlow(graph, true);
     }
 
     private void BindPattern(object node, Shape shape, Dictionary<string, Shape> env)
@@ -214,11 +208,29 @@ internal sealed partial class Document
         if (node is not object[] term) return;
         if (term is ["var", var loc, string name] && name != "_")
         {
-            env[name] = shape;
-            variableTypes[SourceOffset(loc)] = shape;
+            env[name] = shape = Narrow(env.GetValueOrDefault(name, Unknown), shape);
+            if (checking) variableTypes[SourceOffset(loc)] = shape;
         }
-        if (term is ["tuple", _, var fields] && shape.Kind == "tuple")
-            foreach (var pair in Each(fields).Zip(shape.Parts)) BindPattern(pair.First, pair.Second, env);
+        if (term is ["cons", _, var head, var tail] && shape.Kind == "list")
+        {
+            BindPattern(head, shape.Parts.FirstOrDefault() ?? Unknown, env);
+            BindPattern(tail, new("list", null, shape.Parts), env);
+        }
+        if (term is ["map", _, var entries])
+        {
+            foreach (var entry in Each(entries).OfType<object[]>())
+                if (entry is ["map_field_exact", _, object[] key, var value] && key is ["atom", _, string field])
+                    BindPattern(value, MapValue(shape, field), env);
+        }
+        if (term is ["tuple", _, var fields])
+        {
+            int index = 0;
+            foreach (var field in Each(fields))
+            {
+                BindPattern(field, shape.Kind == "tuple" && index < shape.Parts.Length ? shape.Parts[index] : Unknown, env);
+                index++;
+            }
+        }
     }
 
     private Shape Infer(object[] expr, Dictionary<string, Shape> env)
@@ -229,10 +241,33 @@ internal sealed partial class Document
             case ["atom" or "integer", _, _]:
                 return TypeOf(expr, env);
             case ["float", _, _]: return new("float");
+            case ["op", _, "-", object[] negative] when negative is ["integer", _, var magnitude]:
+                return new("integer", "-" + magnitude);
             case ["op", _, string op, object[] a, object[] b]:
                 var lhs = Infer(a, env);
+                if (op is "andalso" or "orelse")
+                {
+                    var branch = new Dictionary<string, Shape>(env);
+                    if (op == "andalso" && !Refine(a, branch)) return new("atom", "false");
+                    if (lhs.Kind == "atom" && lhs.Value == (op == "orelse" ? "true" : "false")) return lhs;
+
+                    return Join([new Shape("atom", op == "orelse" ? "true" : "false"), Infer(b, branch)]);
+                }
                 var rhs = Infer(b, env);
+                if (lhs.Kind == "none" || rhs.Kind == "none") return Bottom;
                 if (op is "==" or "=:=" or "/=" or "=/=" or "<" or "=<" or ">" or ">=") return new("boolean");
+                if (op is "+" or "-" or "*" or "/" or "div" or "rem")
+                {
+                    var required = new Shape(op is "div" or "rem" ? "integer" : "number");
+                    if (Disjoint(lhs, required) || Disjoint(rhs, required))
+                    {
+                        Warn(expr[1], "bad-arithmetic", $"Operator {op} cannot accept {lhs} and {rhs}.");
+
+                        return Bottom;
+                    }
+                    BindPattern(a, required, env);
+                    BindPattern(b, required, env);
+                }
                 if (op is "div" or "rem" or "band" or "bor" or "bxor" or "bsl" or "bsr") return new("integer");
                 if (op == "/") return new("float");
                 if (op is "+" or "-" or "*")
@@ -240,28 +275,75 @@ internal sealed partial class Document
 
                 return Unknown;
             case ["cons", _, object[] head, object[] tail]:
-                var first = Infer(head, env);
-                if (tail[0] is "nil") return new("list", "+", first);
+                var elementsInList = new List<Shape> { Infer(head, env) };
+                while (tail is ["cons", _, object[] next, object[] rest])
+                {
+                    elementsInList.Add(Infer(next, env));
+                    tail = rest;
+                }
+                var end = Infer(tail, env);
+                if (end.Kind != "list") return Unknown;
+                if (end.Value != "[]") elementsInList.Add(end.Parts.FirstOrDefault() ?? Unknown);
 
-                return tail[0] is "cons" ? new("list") : Unknown;
+                return Bound(new("list", "+", Join(elementsInList)));
             case ["bin", _, var elements]:
                 return Each(elements).OfType<object[]>().All(e => e.Length == 5 && e[3] is "default" && e[4] is "default")
                     ? new("binary") : Unknown;
             case ["case", _, object[] input, var cases]:
-                Infer(input, env);
+                return BranchType(
+                    cases,
+                    env,
+                    Infer(input, env),
+                    input
+                );
+            case ["try", _, var expressions, var success, var failures, var after]:
+                var normal = new Dictionary<string, Shape>(env);
+                var valueOfTry = Sequence(expressions, normal);
+                if (Each(success).Any()) valueOfTry = BranchType(success, normal, valueOfTry);
+                var caught = BranchType(failures, new(env));
+                if (Sequence(after, new(env)).Kind == "none") return Bottom;
 
-                return BranchType(cases, env);
+                return Join([valueOfTry, caught]);
+            case ["receive", _, var messages, object[] timeout, var onTimeout]:
+                Infer(timeout, env);
+
+                return Join([BranchType(messages, new(env)), Sequence(onTimeout, new(env))]);
+            case ["block", _, var body]:
+                return Sequence(body, env);
             case ["if" or "receive", _, var alternatives]:
                 return BranchType(alternatives, env);
-            case ["nil", _] or ["string", _, _] or ["lc", _, _, _]: return new("list");
+            case ["nil", _]: return new("list", "[]");
+            case ["string", _, _] or ["lc", _, _, _]: return new("list");
+            case ["map", _, var entries]:
+                var fieldsByName = new Dictionary<string, Shape>();
+                foreach (var entry in Each(entries).OfType<object[]>())
+                {
+                    if (entry is not [_, _, object[] field, object[] item] || field is not ["atom", _, string label]) return new("map");
+                    fieldsByName[label] = new("field", label, Infer(item, env));
+                }
+
+                return Bound(new("map", "", fieldsByName.Values.ToArray()));
             case ["map", _, ..]: return new("map");
             case ["fun", _, _]: return new("fun");
             case ["var", var loc, string name]:
-                return variableTypes[SourceOffset(loc)] = env.GetValueOrDefault(name, Unknown);
+                var value = env.GetValueOrDefault(name, Unknown);
+                if (checking) variableTypes[SourceOffset(loc)] = value;
+
+                return value;
             case ["tuple", _, var fields]:
-                return new("tuple", "", Each(fields).OfType<object[]>().Select(x => Infer(x, env)).ToArray());
+                var values = Each(fields).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
+
+                return values.Any(x => x.Kind == "none") ? Bottom : Bound(new("tuple", "", values));
             case ["match", _, var pattern, object[] right]:
                 var shape = Infer(right, env);
+                if (shape.Kind == "none") return Bottom;
+                if (Disjoint(Pattern(pattern, env), shape))
+                {
+                    Warn(expr[1], "impossible-match", $"Pattern cannot match {shape}.");
+
+                    return Bottom;
+                }
+                shape = Narrow(Pattern(pattern, env), shape);
                 BindPattern(pattern, shape, env);
 
                 return shape;
@@ -274,42 +356,22 @@ internal sealed partial class Document
                 }
                 if (target is not ["atom", _, string called]) break;
                 var actual = Each(args).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
-                var key = new Function(module, called, actual.Length);
-                if (signatures.TryGetValue(key, out var choices) && choices.Length > 0)
-                {
-                    var matches = choices.Where(s => !s.Arguments.Zip(actual).Any(p => Disjoint(p.First, p.Second))).ToArray();
-                    if (matches.Length == 0)
-                        Report(
-                            SourceOffset(pos),
-                            "argument-type",
-                            $"Arguments do not match any spec for {key.Label}.",
-                            2
-                        );
-                    if (matches.Length == 1) return matches[0].Result;
-                }
-                break;
+                if (expr[2] is object[] { Length: 3 })
+                    module = Imports.GetValueOrDefault((called, actual.Length), Module);
+
+                if (module == "maps" && called == "get" && actual is [var mapKey, var map] && mapKey.Kind == "atom" && mapKey.Value != null)
+                    return MapValue(map, mapKey.Value);
+                if (module == "lists" && called == "reverse" && actual is [var list] && list.Kind == "list") return list;
+
+                return Call(new Function(module, called, actual.Length), actual, pos);
         }
 
         return Unknown;
     }
 
-    private Shape BranchType(object alternatives, Dictionary<string, Shape> environment)
-    {
-        var options = new List<Shape>();
-        foreach (var clause in Each(alternatives).OfType<object[]>())
-        {
-            var local = new Dictionary<string, Shape>(environment);
-            var result = Unknown;
-            foreach (var term in Each(clause[4]).OfType<object[]>()) result = Infer(term, local);
-            options.Add(result);
-        }
-
-        return options.Count == 0 ? Unknown : new("union", null, options.ToArray());
-    }
-
     private string DescribeTypes(Function key)
     {
-        if (!signatures.TryGetValue(key, out var choices)) return "";
+        if (!signatures.TryGetValue(key, out var choices) && !inferredTypes.TryGetValue(key, out choices)) return "";
 
         return string.Concat(choices.Select(s => $"\n{key.Name}({string.Join(", ", s.Arguments.AsEnumerable())}) -> {s.Result}"));
     }

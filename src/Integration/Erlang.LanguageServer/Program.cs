@@ -2,6 +2,9 @@ using System.Text;
 using System.Text.Json;
 using Erlang.LanguageServer;
 
+if (args is ["--analyze", var mode, var report, var manifest])
+    return AnalysisCommand.Run(mode, report, manifest);
+
 if (args is ["--catalog", var repository])
 {
     Catalog.Generate(repository);
@@ -100,10 +103,11 @@ object? Dispatch(string? method, JsonElement p)
             _ => null
         };
         workspace.Change(path, text);
+        var affectedPaths = related ? workspace.PendingBuffers.Where(other => other != path).ToArray() : [];
         var diagnostics = text == null ? [] : workspace.Get(path)!.Diagnostics;
         if (related)
         {
-            foreach (var affected in workspace.PendingBuffers.ToArray())
+            foreach (var affected in affectedPaths)
             {
                 var updated = workspace.Get(affected)!.Diagnostics;
                 Send(new

@@ -115,15 +115,16 @@ if ($Semantics) {
     if (!$IntelliSense) { throw 'Use -Semantics together with -IntelliSense.' }
     $fixture = Join-Path $Sample 'semantic.erl'
     if (Test-Path $fixture) { throw 'Run in a fresh disposable sample directory.' }
+    @('-module(inferred).', '-export([value/0]).', 'value() -> bad.') | Set-Content (Join-Path $Sample 'inferred.erl')
     @('-module(semantic).', '-behaviour(gen_server).', '-export([run/0]).',
-      '-spec run() -> integer().', 'run() -> bad.') | Set-Content $fixture
+      '-spec run() -> integer().', 'run() -> inferred:value().') | Set-Content $fixture
     $dte.ItemOperations.OpenFile($fixture) | Out-Null
     Wait-Editor { $dte.ActiveDocument.FullName -eq $fixture } 'semantic fixture'
     $doc = $dte.ActiveDocument
     $dte.ExecuteCommand('View.ErrorList')
     Wait-Editor { (Test-EditorPopup 'gen_server callback handle_cast/2 is missing') -and
         (Test-EditorPopup 'run/0 returns bad, expected integer') } 'callback and type warnings'
-    Write-Output 'PASS Visual Studio Error List callback and type warnings'
+    Write-Output 'PASS Visual Studio Error List callback and inferred remote return warnings'
     $doc.Activate()
     $doc.Selection.MoveToLineAndOffset(2, 3)
     $dte.ExecuteCommand('View.QuickActions')
@@ -137,8 +138,8 @@ if ($Semantics) {
     if (!(Test-EditorPopup 'run/0 returns bad, expected integer')) { throw 'Type warning must remain' }
     Write-Output 'PASS Visual Studio applied callback action and preserved independent type warning'
     $doc.Selection.MoveToLineAndOffset(6, 10)
-    $doc.Selection.MoveToLineAndOffset(6, 13, $true)
-    if ($doc.FullName -ne $fixture -or $doc.Selection.Text -ne 'bad') { throw 'Unexpected editor state' }
+    $doc.Selection.MoveToLineAndOffset(6, 26, $true)
+    if ($doc.FullName -ne $fixture -or $doc.Selection.Text -ne 'inferred:value()') { throw 'Unexpected editor state' }
     $doc.Selection.Text = '42'
     $doc.Save() | Out-Null
     Wait-Editor { !(Test-EditorPopup 'run/0 returns bad, expected integer') } 'type recovery'
