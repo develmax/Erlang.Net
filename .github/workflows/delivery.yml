@@ -8,12 +8,13 @@ on:
       component:
         description: 'Use a version tag to publish. Choose check for a dry run.'
         type: choice
-        options: [check, all, nuget, vscode, visualstudio, github]
+        options: [check, all, nuget, packages, vscode, visualstudio, github]
         default: check
       package:
-        description: 'Optional exact NuGet ID when component is nuget'
+        description: 'Optional exact NuGet ID for nuget or packages'
         type: string
 env:
+  VERSION_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.1' }}
   MARKETPLACE_PUBLISHER: ${{ vars.MARKETPLACE_PUBLISHER }}
 permissions:
   contents: read
@@ -48,7 +49,6 @@ jobs:
     env:
       DOTNET_PROCESSOR_COUNT: '4'
       DOTNET_DefaultStackSize: '2000000'
-      VERSION_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.1' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -62,7 +62,7 @@ jobs:
           PACKAGE: ${{ inputs.package }}
         run: |
           if ($env:COMPONENT -and $env:COMPONENT -ne 'check' -and $env:GITHUB_REF_TYPE -ne 'tag') { throw 'Select a version tag' }
-          if ($env:PACKAGE -and $env:COMPONENT -ne 'nuget') { throw 'Package selection requires nuget' }
+          if ($env:PACKAGE -and $env:COMPONENT -notin 'nuget','packages') { throw 'Package selection requires nuget or packages' }
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           if (!$vs) { throw 'Visual Studio 2026 required' }
           "VS_ROOT=$vs" >> $env:GITHUB_ENV
@@ -85,28 +85,103 @@ jobs:
           name: distribution
           path: artifacts/delivery/
           if-no-files-found: error
-  publish:
-    needs: [build, examples]
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component != 'check')
-    runs-on: windows-2025-vs2026
-    environment: release
-    permissions:
-      contents: write
-      id-token: write
+  standalone:
+    name: Compiler (${{ matrix.rid }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, runner: windows-2025 }
+          - { rid: linux-x64, runner: ubuntu-24.04 }
+          - { rid: osx-arm64, runner: macos-15 }
+          - { rid: osx-x64, runner: macos-15-intel }
     env:
-      COMPONENT: ${{ inputs.component || 'all' }}
+      DOTNET_PROCESSOR_COUNT: '4'
+      DOTNET_DefaultStackSize: '2000000'
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 0
           sparse-checkout: |
-            docs/handbook
+            src
             tools/Build
+            licenses
+            docs/handbook
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
+      - name: Publish self-contained compiler and test extracted archive
+        shell: pwsh
+        run: dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-${{ matrix.rid }}
+          path: artifacts/standalone/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+  collect:
+    needs: [build, examples, standalone]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tools/Build
+            licenses
+            docs/handbook
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
       - name: Only publish commits reachable from main
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git merge-base --is-ancestor HEAD origin/main
-          if ($LASTEXITCODE) { throw 'Select a tag on main' }
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .merge_base_commit.sha)
+          test "$base" = "$GITHUB_SHA" || { echo 'Select a tag on main'; exit 1; }
+      - uses: actions/download-artifact@v5
+        with:
+          name: distribution
+          path: artifacts/delivery
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: standalone-*
+          merge-multiple: true
+          path: artifacts/standalone
+      - name: Verify and combine existing outputs
+        run: |
+          dotnet run --project tools/Build/Erlang.Delivery -- collect "$VERSION_TAG"
+          cd artifacts/release
+          sha256sum -c SHA256SUMS
+          unzip -q "Erlang.Net-${VERSION_TAG#v}.zip" -d ../expanded
+          (cd ../expanded && sha256sum -c SHA256SUMS)
+          unzip -q "Erlang.Net-NuGet-${VERSION_TAG#v}.zip" -d ../feed
+          unzip -q "Erlang.Net-Symbols-${VERSION_TAG#v}.zip" -d ../feed
+          diff -qr ../delivery/nuget ../feed
+          ls -lh >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: artifacts/release/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+  publish-nuget:
+    needs: collect
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'nuget')
+    runs-on: windows-2025
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
       - uses: actions/download-artifact@v5
         with:
           name: distribution
@@ -117,50 +192,13 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
-      - uses: actions/setup-node@v5
-        if: env.COMPONENT == 'all' || env.COMPONENT == 'vscode'
-        with:
-          node-version: '22'
-      - name: Check publisher configuration before the first upload
-        env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
-          HAS_KEY: ${{ secrets.NUGET_API_KEY != '' }}
-          HAS_VS_TOKEN: ${{ secrets.VS_MARKETPLACE_PAT != '' }}
-          HAS_CODE_TOKEN: ${{ secrets.VSCE_PAT != '' }}
-        run: |
-          if ($env:COMPONENT -in 'all','nuget') {
-            if (!$env:NUGET_USER -and $env:HAS_KEY -ne 'true') { throw 'Set NUGET_USER or NUGET_API_KEY' }
-          }
-          if ($env:COMPONENT -in 'all','vscode','visualstudio') {
-            $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
-            if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Set repository variable MARKETPLACE_PUBLISHER before building' }
-          }
-          if ($env:COMPONENT -in 'all','visualstudio') {
-            $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
-            $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
-            if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
-            if ($env:HAS_VS_TOKEN -ne 'true') {
-              $help = & $tool publish -help 2>&1 | Out-String
-              if ($help -notmatch 'oidc') { throw 'Use a runner with VsixPublisher OIDC support or set VS_MARKETPLACE_PAT' }
-              $global:LASTEXITCODE = 0
-            }
-            "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
-            Copy-Item dist/marketplace.json tools/Build/marketplace.json
-          }
-          if ($env:COMPONENT -in 'all','vscode') {
-            $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.0.0' }
-            npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
-            if ($LASTEXITCODE) { throw 'Cannot install vsce' }
-            "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
-          }
       - name: Exchange GitHub identity for a temporary NuGet key
-        if: (env.COMPONENT == 'all' || env.COMPONENT == 'nuget') && vars.NUGET_USER != ''
+        if: vars.NUGET_USER != ''
         uses: NuGet/login@v1
         id: nuget
         with:
           user: ${{ vars.NUGET_USER }}
       - name: Push NuGet packages with adjacent symbols
-        if: env.COMPONENT == 'all' || env.COMPONENT == 'nuget'
         env:
           KEY: ${{ steps.nuget.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
           PACKAGE: ${{ inputs.package }}
@@ -173,8 +211,73 @@ jobs:
             dotnet nuget push "dist/nuget/$id.$version.nupkg" --api-key $env:KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
             if ($LASTEXITCODE) { throw "Push failed for $id" }
           }
+  publish-packages:
+    needs: collect
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'packages')
+    runs-on: windows-2025
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: distribution
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: cd dist && sha256sum -c SHA256SUMS
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
+      - name: Mirror the same nupkg files to GitHub Packages
+        env:
+          KEY: ${{ github.token }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $ids = Get-Content dist/publish-order.txt | Where-Object { !$env:PACKAGE -or $_ -eq $env:PACKAGE }
+          if (!$ids) { throw 'Unknown package ID' }
+          $source = "https://nuget.pkg.github.com/$env:GITHUB_REPOSITORY_OWNER/index.json"
+          $env:NuGetPackageSourceCredentials_mirror = "Username=$env:GITHUB_ACTOR;Password=$env:KEY"
+          dotnet nuget add source $source --name mirror
+          if ($LASTEXITCODE) { throw 'Could not configure the ephemeral runner feed' }
+          foreach ($id in $ids) {
+            dotnet nuget push "dist/nuget/$id.$version.nupkg" --source mirror --api-key $env:KEY --skip-duplicate --no-symbols
+            if ($LASTEXITCODE) { throw "GitHub Packages push failed for $id" }
+          }
+  publish-vscode:
+    needs: collect
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'vscode')
+    runs-on: windows-2025
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: distribution
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: cd dist && sha256sum -c SHA256SUMS
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Prepare vsce
+        env:
+          HAS_CODE_TOKEN: ${{ secrets.VSCE_PAT != '' }}
+        run: |
+          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
+          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
+          $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.0.0' }
+          npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
+          if ($LASTEXITCODE) { throw 'Cannot install vsce' }
+          "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
       - name: Publish VS Code
-        if: env.COMPONENT == 'all' || env.COMPONENT == 'vscode'
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
@@ -182,8 +285,46 @@ jobs:
           $auth = @()
           if (!$env:VSCE_PAT) { $auth += '--oidc' }
           & $env:CODE_PUBLISHER publish --packagePath $file --skip-duplicate @auth
+  publish-visualstudio:
+    needs: collect
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'visualstudio')
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/Build
+            docs/handbook
+      - uses: actions/download-artifact@v5
+        with:
+          name: distribution
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: cd dist && sha256sum -c SHA256SUMS
+      - name: Locate VsixPublisher
+        env:
+          HAS_VS_TOKEN: ${{ secrets.VS_MARKETPLACE_PAT != '' }}
+        run: |
+          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
+          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
+          $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
+          if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
+          if ($env:HAS_VS_TOKEN -ne 'true') {
+            $help = & $tool publish -help 2>&1 | Out-String
+            if ($help -notmatch 'oidc') { throw 'Use a runner with VsixPublisher OIDC support or set VS_MARKETPLACE_PAT' }
+            $global:LASTEXITCODE = 0
+          }
+          "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
+          Copy-Item dist/marketplace.json tools/Build/marketplace.json
       - name: Publish Visual Studio
-        if: env.COMPONENT == 'all' || env.COMPONENT == 'visualstudio'
         env:
           TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
         run: |
@@ -191,10 +332,23 @@ jobs:
           $auth = @('-oidc')
           if ($env:TOKEN) { $auth = @('-personalAccessToken', $env:TOKEN) }
           & $env:VS_PUBLISHER publish -payload $file -publishManifest tools/Build/marketplace.json @auth
-      - name: Attach archives and checksums
-        if: env.COMPONENT == 'all' || env.COMPONENT == 'github'
+  publish-github:
+    needs: collect
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'github')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: release-assets
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: cd dist && sha256sum -c SHA256SUMS
+      - name: Publish all archives with generated release notes
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          $files = (Get-ChildItem dist -File).FullName
-          gh release create $env:GITHUB_REF_NAME --verify-tag --generate-notes @files
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes dist/*

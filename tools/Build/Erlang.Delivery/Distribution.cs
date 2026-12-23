@@ -129,7 +129,7 @@ internal static class Distribution
         }
     }
 
-    private static string Run(string[] command, string? cwd = null, string? cache = null)
+    internal static string Run(string[] command, string? cwd = null, string? cache = null)
     {
         var info = new ProcessStartInfo(command[0]) { UseShellExecute = false, RedirectStandardOutput = cwd != null };
         foreach (string argument in command.Skip(1))

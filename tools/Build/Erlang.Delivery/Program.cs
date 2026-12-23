@@ -6,6 +6,14 @@ else if (args is ["build", _] or ["build", _, "--separate-examples"])
 {
     Distribution.Build(ReleasePlan.VersionOf(args[1]), args.Length == 2);
 }
+else if (args is ["standalone", _, _])
+{
+    ReleaseArchives.Standalone(ReleasePlan.VersionOf(args[1]), args[2]);
+}
+else if (args is ["collect", _])
+{
+    ReleaseArchives.Collect(ReleasePlan.VersionOf(args[1]));
+}
 else if (args is ["verify", _, _] or ["verify", _, _, _])
 {
     var version = ReleasePlan.VersionOf(args[1]);
