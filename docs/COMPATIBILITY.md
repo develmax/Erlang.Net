@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2661 - Erlang source debugging in VS Code
+
+Windows x64 and VS Code 1.133.0 exercised both local .NET engines. This covers an opt-in application profile and static navigation, with no change to registered OTP APIs. No original ERTS debugging or attach support. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Verified Windows x64, .NET SDK 10.0.400 VSTest and OTP 29.2.1 with EUnit assertions, a generator and a setup fixture. Each function and backend gets a separate TRX result. This covers a subset of EUnit and adds no runtime MFAs. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)

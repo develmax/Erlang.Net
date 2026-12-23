@@ -1,0 +1,114 @@
+"""Launch a real DAP server for each engine, from the built DebugDemo folder."""
+import json
+import subprocess
+import threading
+import sys
+from pathlib import Path
+root=Path.cwd()
+def run(engine):
+    local = 'Clr' if engine == 'Mixed' else engine
+    library = 'Beam' if engine == 'Mixed' else engine
+    p=subprocess.Popen(['dotnet','bin/erlang-debug/Debug/net10.0/DebugDemo.dll'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    timer=threading.Timer(35,p.kill)
+    timer.start()
+    seq=0
+    events=[]
+    output=[]
+    def read():
+        header=p.stdout.readline()
+        assert header.startswith(b'Content-Length: '), (header,events,output)
+        assert p.stdout.readline()==b'\r\n'
+        msg=json.loads(p.stdout.read(int(header.split()[1])))
+        if msg['type']=='event':
+            events.append(msg)
+            if msg['event']=='output': output.append(msg['body']['output'])
+        return msg
+    def event(name):
+        while True:
+            for e in events:
+                if e['event']==name:
+                    events.remove(e)
+                    return e['body']
+                assert e['event']!='terminated',(events,output)
+            read()
+    def send(command,**args):
+        nonlocal seq
+        seq+=1
+        data=json.dumps(dict(seq=seq,type='request',command=command,arguments=args),ensure_ascii=False).encode()
+        p.stdin.write(b'Content-Length: %d\r\n\r\n'%len(data)+data)
+        p.stdin.flush()
+        while True:
+            r=read()
+            if r['type']=='response':
+                assert r['request_seq']==seq and r['success'],r
+                return r.get('body')
+    def stack(line):
+        stop=event('stopped')
+        tid=stop['threadId']
+        assert any(t['id']==tid for t in send('threads')['threads'])
+        frames=send('stackTrace',threadId=tid)['stackFrames']
+        assert frames[0]['line']==line,frames
+        return tid,frames
+    def variables(handle):
+        return {v['name']:v for v in send('variables',variablesReference=handle)['variables']}
+    def locals_of(frame):
+        scope=send('scopes',frameId=frame['id'])['scopes'][0]
+        return variables(scope['variablesReference'])
+    try:
+        send('initialize',adapterID='erlang-net')
+        send('launch', backend=local, args=['ёж'], stopOnEntry=True)
+        event('initialized')
+        source=dict(path=str(root/'src/demo.erl'))
+        points=send('setBreakpoints',source=source,breakpoints=[dict(line=3),dict(line=7)])['breakpoints']
+        assert [point['verified'] for point in points]==[False,True],points
+        assert len(send('loadedSources')['sources'])==2
+        locations = send('breakpointLocations',source=source,line=4,endLine=8)
+        assert [b['line'] for b in locations['breakpoints']]==[5,6,7,8]
+        send('configurationDone')
+        tid,frames=stack(5)
+        assert locals_of(frames[0]).keys() == {'Args'}
+        send('continue',threadId=tid)
+        tid,frames=stack(7)
+        assert frames[0]['name']=='demo:main/1 ['+local+']',frames
+        values=locals_of(frames[0])
+        assert values['Base']['value']=='40' and 'Total' not in values,values
+        order=variables(values['Order']['variablesReference'])
+        assert variables(order['[3]']['variablesReference'])['[1]']['value']=='2'
+        print('PASS',engine,'verified breakpoint, arguments, tuple and list children')
+        send('stepIn',threadId=tid)
+        tid,frames=stack(5)
+        assert len(frames)==2 and frames[0]['source']['path'].endswith('price.erl'),frames
+        assert frames[0]['name']=='price:add/1 ['+library+']',frames
+        if engine=='Mixed':
+            assert Path(frames[0]['source']['path'])==root/'library/src/price.erl'
+        assert locals_of(frames[1])['Base']['value']=='40'
+        assert locals_of(frames[0])['Fee']['value']=='2'
+        print('PASS',engine,'step in, nested stack and caller scope')
+        send('next',threadId=tid)
+        tid,frames=stack(6)
+        assert send('evaluate',frameId=frames[0]['id'],expression='Result')['result']=='42'
+        print('PASS',engine,'step over and watch Result=42')
+        send('next',threadId=tid)
+        tid,frames=stack(8)
+        scoped=locals_of(frames[0])
+        assert scoped['Amount']['value']=='42' and 'Summary' not in scoped
+        send('next',threadId=tid)
+        tid,frames=stack(9)
+        assert locals_of(frames[0])['Summary']['value']=='{42,[3]}'
+        print('PASS',engine,'case branch pattern and local bindings')
+        send('stepOut',threadId=tid)
+        tid,frames=stack(8)
+        assert len(frames)==1 and locals_of(frames[0])['Total']['value']=='{42,[3]}'
+        send('continue',threadId=tid)
+        assert event('exited')['exitCode']==0,output
+        event('terminated')
+        send('disconnect')
+        assert p.wait(timeout=5)==0 and '42' in ''.join(output)
+        print('PASS',engine,'step out, continue, output and exit')
+    finally:
+        timer.cancel()
+        if p.poll() is None:
+            p.kill()
+        p.wait()
+for engine in sys.argv[1:] or ['Clr','Beam']:
+    run(engine)

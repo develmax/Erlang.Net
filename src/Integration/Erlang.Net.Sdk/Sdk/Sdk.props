@@ -1,5 +1,7 @@
 <Project>
   <PropertyGroup>
+    <BaseOutputPath Condition="'$(ErlangDebug)' == 'true' And '$(BaseOutputPath)' == ''">bin/erlang-debug/</BaseOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(ErlangDebug)' == 'true' And '$(BaseIntermediateOutputPath)' == ''">obj/erlang-debug/</BaseIntermediateOutputPath>
     <LanguageTargets>$(MSBuildToolsPath)/Microsoft.CSharp.targets</LanguageTargets>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <TargetFramework>net10.0</TargetFramework>

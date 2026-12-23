@@ -1,0 +1,332 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal sealed class DebugSession : IDisposable
+{
+    private sealed record Point(string Module, string Function, string Path, int Line, int Id, string[] Names);
+    private sealed record Frame(Point Site, Term[] Values);
+
+    private sealed class ThreadState(int id, Pid pid)
+    {
+        internal readonly int Id = id;
+        internal readonly string Name = pid.ToString();
+        internal readonly List<Frame?> Stack = [];
+    }
+
+    private readonly DebugWire wire = new();
+    private readonly Dictionary<(string Module, int Id), Point> sites = [];
+    private readonly Dictionary<string, string> engines = [];
+    private readonly Dictionary<string, HashSet<int>> breaks = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+    private readonly Dictionary<Pid, ThreadState> processes = [];
+    private readonly TaskCompletionSource<string[]> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Dictionary<int, Frame> frames = [];
+    private readonly Dictionary<int, Func<IEnumerable<(string Name, Term Value)>>> handles = [];
+    private readonly object gate = new();
+    private TaskCompletionSource? paused;
+    private int nextId;
+    private int stepThread;
+    private int depthLimit;
+    private string[] arguments = [];
+    private bool stop;
+    private bool entry;
+    private readonly System.Threading.ManualResetEventSlim disconnected = new();
+    private volatile bool exiting;
+
+    internal bool Success { get; set; }
+
+    internal Task<string[]> Start()
+    {
+        Console.SetOut(new DebugWire.Writer(wire, "stdout"));
+        Console.SetError(new DebugWire.Writer(wire, "stderr"));
+        Load(SdkModuleCatalog.DebugMap);
+        foreach (string library in SdkModuleCatalog.Libraries)
+        {
+            var catalog = Assembly.Load(new AssemblyName(library)).GetType("Erlang.Generated.SdkModuleCatalog");
+            if (catalog?.GetField("DebugMap")?.GetRawConstantValue() is string json)
+                Load(json);
+        }
+        _ = Task.Run(Listen);
+
+        return ready.Task;
+    }
+
+    private void Load(string json)
+    {
+        foreach (var site in JsonSerializer.Deserialize<Point[]>(json)!)
+            sites[(site.Module, site.Id)] = site;
+    }
+
+    internal void Select(string name, string engine) => engines[name] = engine;
+
+    internal void Attach(ModuleRegistry registry)
+    {
+        registry.Register("erl_net_debug", "enter", 0, (context, _) =>
+        {
+            lock (gate)
+            {
+                if (!processes.TryGetValue(context.Self, out var thread))
+                    processes.Add(context.Self, thread = new ThreadState(++nextId, context.Self));
+                thread.Stack.Add(null);
+            }
+
+            return ValueTask.FromResult<Term>(Term.A("ok"));
+        });
+        registry.Register("erl_net_debug", "leave", 0, (context, _) =>
+        {
+            lock (gate)
+            {
+                var stack = processes[context.Self].Stack;
+                stack.RemoveAt(stack.Count - 1);
+                if (stack.Count == 0)
+                    processes.Remove(context.Self);
+            }
+
+            return ValueTask.FromResult<Term>(Term.A("ok"));
+        });
+        registry.Register("erl_net_debug", "at", 3, (context, args) =>
+            Visit(context.Self, sites[(((Atom)args[0]).Name, (int)((Integer)args[1]).Value)], ((TupleTerm)args[2]).Items.ToArray()));
+    }
+
+    private async ValueTask<Term> Visit(Pid pid, Point site, Term[] locals)
+    {
+        while (true)
+        {
+            Task wait;
+            bool owner = false;
+            lock (gate)
+            {
+                var thread = processes[pid];
+                thread.Stack[^1] = new Frame(site, locals);
+                if (paused == null)
+                {
+                    bool hit = breaks.TryGetValue(site.Path, out var lines) && lines.Contains(site.Line);
+                    bool step = thread.Id == stepThread && thread.Stack.Count <= depthLimit;
+                    if (!entry && !hit && !step && !stop)
+                        return Term.A("ok");
+                    string reason = entry ? "entry" : hit ? "breakpoint" : step ? "step" : "pause";
+                    stepThread = 0;
+                    entry = stop = false;
+                    paused = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                    owner = true;
+                    wire.Event("stopped", new { reason, threadId = thread.Id, allThreadsStopped = false });
+                }
+                wait = paused.Task;
+            }
+            await wait;
+            if (owner)
+                return Term.A("ok");
+        }
+    }
+
+    private void Listen()
+    {
+        try
+        {
+            while (true)
+            {
+                var request = wire.Read();
+                try
+                {
+                    lock (gate)
+                        Handle(request);
+                }
+                catch (Exception error)
+                {
+                    wire.Reply(request, null, error.Message);
+                }
+            }
+        }
+        catch (EndOfStreamException)
+        {
+            Environment.Exit(0);
+        }
+        catch (Exception)
+        {
+            Environment.Exit(1);
+        }
+    }
+
+    private void Handle(JsonElement request)
+    {
+        string command = request.GetProperty("command").GetString()!;
+        request.TryGetProperty("arguments", out var args);
+        void Reply(object? result = null) => wire.Reply(request, result);
+        int Number(string key, int fallback = 0) => args.TryGetProperty(key, out var value) ? value.GetInt32() : fallback;
+        ThreadState Thread() => processes.Values.Single(p => p.Id == Number("threadId"));
+        switch (command)
+        {
+            case "initialize":
+                Reply(new { supportsConfigurationDoneRequest = true, supportsEvaluateForHovers = true,
+                    supportsLoadedSourcesRequest = true, supportsTerminateRequest = true, supportsBreakpointLocationsRequest = true });
+                break;
+            case "launch":
+                entry = args.TryGetProperty("stopOnEntry", out var flag) && flag.GetBoolean();
+                string engine = args.TryGetProperty("backend", out var backend) ? backend.GetString()!.ToLowerInvariant() : "clr";
+                var values = args.TryGetProperty("args", out var argv) ? argv.Deserialize<string[]>()! : [];
+                arguments = ["--erlang-backend=" + engine, "--", .. values];
+                wire.Event("initialized", new { });
+                Reply();
+                break;
+            case "configurationDone":
+                Reply();
+                ready.TrySetResult(arguments);
+                break;
+            case "setExceptionBreakpoints":
+                Reply();
+                break;
+            case "loadedSources":
+                Reply(new { sources = sites.Values.Select(p => p.Path).Distinct().Select(Source) });
+                break;
+            case "breakpointLocations":
+            case "setBreakpoints":
+                string path = Path.GetFullPath(args.GetProperty("source").GetProperty("path").GetString()!);
+                var lines = sites.Values.Where(p => breaks.Comparer.Equals(path, p.Path)).Select(p => p.Line).Distinct().Order().ToArray();
+                if (command == "breakpointLocations")
+                {
+                    Reply(new { breakpoints = lines.Where(line => line >= Number("line") && line <= Number("endLine", Number("line"))).Select(line => new { line }) });
+                    break;
+                }
+                var selected = breaks[path] = [];
+                var confirmed = new List<object>();
+                if (args.TryGetProperty("breakpoints", out var requests))
+                {
+                    foreach (var bp in requests.EnumerateArray())
+                    {
+                        int line = bp.GetProperty("line").GetInt32();
+                        bool verified = lines.Contains(line) && !bp.TryGetProperty("condition", out _);
+                        if (verified)
+                            selected.Add(line);
+                        confirmed.Add(new { line, verified, message = verified ? null : "Choose an executable expression without a condition." });
+                    }
+                }
+                Reply(new { breakpoints = confirmed });
+                break;
+            case "threads":
+                Reply(new { threads = processes.Values.Select(p => new { id = p.Id, name = p.Name }) });
+                break;
+            case "stackTrace":
+                var stack = Thread().Stack.OfType<Frame>().Reverse().ToList();
+                Reply(new
+                {
+                    totalFrames = stack.Count,
+                    stackFrames = stack.Skip(Number("startFrame")).Take(Number("levels") > 0 ? Number("levels") : int.MaxValue).Select(frame =>
+                    {
+                        frames[++nextId] = frame;
+                        Point p = frame.Site;
+
+                        return new { id = nextId, name = $"{p.Module}:{p.Function} [{engines[p.Module]}]", source = Source(p.Path), line = p.Line, column = 1 };
+                    }).ToArray()
+                });
+                break;
+            case "scopes":
+                Frame current = frames[Number("frameId")];
+                Reply(new { scopes = new[] { new { name = "Erlang", presentationHint = "locals", expensive = false,
+                    variablesReference = HandleFor(() => current.Site.Names.Zip(current.Values)) } } });
+                break;
+            case "variables":
+                Reply(new { variables = handles[Number("variablesReference")]().Skip(Number("start"))
+                    .Take(Number("count") > 0 ? Number("count") : 500).Select(v => new
+                    {
+                        name = v.Name, value = Display(v.Value), type = v.Value.GetType().Name, variablesReference = Children(v.Value)
+                    }).ToArray() });
+                break;
+            case "evaluate":
+                var frame = frames[Number("frameId")];
+                int index = Array.IndexOf(frame.Site.Names, args.GetProperty("expression").GetString()!.Trim());
+                if (index < 0)
+                    throw new InvalidOperationException("Expected a bound Erlang variable.");
+                Term term = frame.Values[index];
+                Reply(new { result = Display(term), variablesReference = Children(term) });
+                break;
+            case "pause":
+                stop = true;
+                Reply();
+                break;
+            case "stepIn":
+            case "stepOut":
+            case "next":
+            case "continue":
+                var resume = paused ?? throw new InvalidOperationException("No paused process.");
+                if (command != "continue")
+                {
+                    var thread = Thread();
+                    stepThread = thread.Id;
+                    depthLimit = command == "stepIn" ? int.MaxValue : thread.Stack.Count - (command == "stepOut" ? 1 : 0);
+                }
+                paused = null;
+                frames.Clear();
+                handles.Clear();
+                Reply(new { allThreadsContinued = true });
+                resume.SetResult();
+                break;
+            case "terminate":
+            case "disconnect":
+                Reply();
+                if (exiting)
+                {
+                    disconnected.Set();
+                    break;
+                }
+                wire.Event("terminated", new { });
+                Environment.Exit(0);
+                break;
+            default:
+                wire.Reply(request, null, "Unsupported request " + command);
+                break;
+        }
+    }
+
+    private static object Source(string path) => new { path, name = Path.GetFileName(path) };
+
+    private int HandleFor(Func<IEnumerable<(string, Term)>> items)
+    {
+        handles[++nextId] = items;
+
+        return nextId;
+    }
+
+    private int Children(Term term) => term switch
+    {
+        TupleTerm tuple => HandleFor(() => tuple.Items.Select((item, i) => ($"[{i + 1}]", item))),
+        MapTerm map => HandleFor(() => map.Entries.Select(pair => (Display(pair.Key), pair.Value))),
+        Cons list => HandleFor(() => ListItems(list)),
+        _ => 0
+    };
+
+    private static IEnumerable<(string, Term)> ListItems(Term term)
+    {
+        int i = 0;
+        while (term is Cons cell)
+        {
+            yield return ($"[{++i}]", cell.Head);
+            term = cell.Tail;
+        }
+        if (term is not Nil)
+            yield return ("tail", term);
+    }
+
+    private static string Display(Term term)
+    {
+        string value = term.ToString() ?? "";
+
+        return value.Length <= 2048 ? value : value[..2048] + "…";
+    }
+
+    public void Dispose()
+    {
+        exiting = true;
+        wire.Event("exited", new { exitCode = Success ? 0 : 1 });
+        wire.Event("terminated", new { });
+        // Give the editor time to complete the DAP disconnect handshake.
+        disconnected.Wait(TimeSpan.FromSeconds(3));
+    }
+}

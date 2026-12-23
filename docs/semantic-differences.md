@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2661 - Erlang source debugging in VS Code
+
+Debugger probes can alter timing, memory retention and tail calls. Suspension is cooperative and the stack is limited to instrumented functions. Parsing before preprocessing limits scope precision and source locations. Watch reads bound variables only. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Local EUnit descriptors run sequentially in one process per function. Generator reports aggregate children and stop on the first error. Comparison checks deterministic return terms for ordinary tests and pass/fail for groups. Referenced library images come from the build. There is no comparison of trace output, child counts, timing or exception identity. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)

@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2661 - Erlang source debugging in VS Code
+
+The local VSIX builds and launches pure Erlang applications using the SDK debug profile. Verified editor navigation, breakpoints, stack and variables on CLR and BEAM in VS Code. Direct protocol checks also exercise stepping and local library frames. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Pure Erlang projects can use dotnet test. The SDK includes a VSTest adapter for exported tests and generators, runs CLR and BEAM cases separately and can compare with original EUnit. The erlang-test template creates a ready-to-run project. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)

@@ -1,0 +1,85 @@
+#nullable enable
+using System;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+
+namespace Erlang.Generated;
+
+// DAP frames count UTF-8 bytes, independently of the terminal encoding.
+internal sealed class DebugWire
+{
+    private readonly Stream input = Console.OpenStandardInput();
+    private readonly Stream output = Console.OpenStandardOutput();
+    private int sequence;
+
+    internal JsonElement Read()
+    {
+        int length = -1;
+        var header = new StringBuilder();
+        while (header.Length < 8192)
+        {
+            int c = input.ReadByte();
+            if (c < 0)
+                throw new EndOfStreamException();
+            header.Append((char)c);
+            if (c != '\n')
+                continue;
+            string line = header.ToString().Trim();
+            if (line.Length == 0)
+                break;
+            if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase))
+                length = int.Parse(line[15..]);
+            header.Clear();
+        }
+        if (length is < 1 or > 16777216 || header.Length >= 8192)
+            throw new InvalidDataException("Invalid DAP frame.");
+        byte[] bytes = new byte[length];
+        input.ReadExactly(bytes);
+
+        return JsonSerializer.Deserialize<JsonElement>(bytes);
+    }
+
+    internal void Event(string name, object body)
+    {
+        lock (output)
+            Send(new { seq = ++sequence, type = "event", @event = name, body });
+    }
+
+    internal void Reply(JsonElement request, object? body, string? message = null)
+    {
+        lock (output)
+        {
+            Send(new
+            {
+                seq = ++sequence,
+                type = "response",
+                request_seq = request.GetProperty("seq").GetInt32(),
+                command = request.GetProperty("command").GetString(),
+                success = message == null,
+                message,
+                body
+            });
+        }
+    }
+
+    private void Send(object value)
+    {
+        var json = JsonSerializer.SerializeToUtf8Bytes(value);
+        output.Write(Encoding.ASCII.GetBytes($"Content-Length: {json.Length}\r\n\r\n"));
+        output.Write(json);
+        output.Flush();
+    }
+
+    internal sealed class Writer(DebugWire wire, string category) : TextWriter
+    {
+        public override Encoding Encoding => Encoding.UTF8;
+        public override void Write(char value) => Write(value.ToString());
+
+        public override void Write(string? value)
+        {
+            if (!string.IsNullOrEmpty(value))
+                wire.Event("output", new { category, output = value });
+        }
+    }
+}

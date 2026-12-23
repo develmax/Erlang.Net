@@ -54,6 +54,7 @@
     </PropertyGroup>
     <MakeDir Directories="$(_ErlangDir)" />
     <ItemGroup>
+      <_Plan Include="Debug" Condition="'$(ErlangDebug)' == 'true'" />
       <_Plan Condition="'$(IsTestProject)' == 'true'" Include="Test|$(ErlangCompareOtp)|$(ErlangOtpRoot)|$(ErlangTestTimeoutSeconds)|$(MSBuildThisFileDirectory)../test-lib" />
       <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)|$(ErlangStartApplication)" />
       <_Plan Include="@(ErlangAppSource->'Descriptor|%(FullPath)')" />
@@ -86,6 +87,18 @@
   </Target>
   <Import Project="Application.targets" />
   <Import Project="Test.targets" />
+  <PropertyGroup Condition="'$(ErlangDebug)' == 'true' And '$(OutputType)' == 'Exe'">
+    <DefineConstants>$(DefineConstants);ERLANG_DEBUG</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ErlangDebug)' == 'true' And '$(OutputType)' == 'Exe'">
+    <Compile Include="$(MSBuildThisFileDirectory)Debug*.cs.txt" />
+  </ItemGroup>
+  <Target Name="ValidateErlangDebug" BeforeTargets="CompileErlangProject" Condition="'$(ErlangDebug)' == 'true'">
+    <Error Condition="'$(ErlangHost)' != 'DotNet' Or '$(IsTestProject)' == 'true'" Text="ErlangDebug requires a .NET application or library." />
+  </Target>
+  <Target Name="PreventErlangDebugDelivery" BeforeTargets="PrepareForPublish;GenerateNuspec" Condition="'$(ErlangDebug)' == 'true'">
+    <Error Text="Disable ErlangDebug and rebuild before publishing or packing." />
+  </Target>
   <Import Project="Release.targets" />
   <Import Project="Split.targets" />
 </Project>

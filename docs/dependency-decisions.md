@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2661 - Source debugging
+
+Inspected the installed OTP 29.2.1 debugger int.erl interface, existing compiler lexer, .NET process context, registry and VS Code debug adapter launcher. Reuse the repository lexer, .NET streams and System.Text.Json. The adapter runs in the selected .NET host. The VS Code bridge uses the editor API and Node built-ins. No third-party debugger binaries, external services or new package dependencies.
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Test projects privately reference Microsoft.NET.Test.Sdk 17.14.1 (MIT) for VSTest hosting. The internal adapter compiles against the ObjectModel in the pinned SDK. The language SDK ships existing OTP 29.2.1 eunit.hrl and assert.hrl unchanged under Apache-2.0 with the OTP license. Original erl and erlc are optional external tools for comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)

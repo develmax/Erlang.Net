@@ -1,0 +1,14 @@
+<Project DefaultTargets="Pack">
+  <PropertyGroup>
+    <Destination Condition="'$(Destination)' == ''">$(MSBuildThisFileDirectory)../../../artifacts/vscode</Destination>
+    <Stage>$(Destination)/stage</Stage>
+  </PropertyGroup>
+  <Target Name="Pack">
+    <ItemGroup>
+      <Files Include="extension.js;navigation.js;package.json;README.md;../../../LICENSE" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Files)" DestinationFolder="$(Stage)/extension/" />
+    <Copy SourceFiles="extension.vsixmanifest;[Content_Types].xml" DestinationFolder="$(Stage)/" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)/erlang-net-0.1.0.vsix" Overwrite="true" />
+  </Target>
+</Project>

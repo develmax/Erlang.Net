@@ -21,6 +21,7 @@ string[] settings = rows.Single(row => row[0] == "Output");
 bool executable = settings[1] == "Exe";
 bool publishOtp = settings[4] is "Otp" or "Both";
 var tests = TestCatalog.Create(rows);
+var debug = rows.Any(r => r[0] == "Debug") ? new DebugSources() : null;
 var otp = publishOtp || tests?.Compare == true ? new OtpExport(output) : null;
 string entry = settings[2];
 var candidates = new SortedSet<string>(StringComparer.Ordinal);
@@ -65,10 +66,13 @@ try
         inventory.Add($"{name}:{mode}:{preferred}");
         string register = "null";
         string[] includes = [Path.GetFullPath("include")];
+        string input = debug?.Rewrite(path, output) ?? path;
+        if (debug != null)
+            includes = [Path.GetDirectoryName(path)!, .. includes];
         if (mode != "Beam")
         {
             string source = CodeGeneration.CompileModuleFile(
-                path,
+                input,
                 out var exports,
                 otpLibraryDirectory: librariesPath,
                 includeDirectories: includes
@@ -81,7 +85,7 @@ try
         }
         if (mode != "Clr")
         {
-            byte[] image = CodeGeneration.CompileBeamFile(path, otpLibraryDirectory: librariesPath, includeDirectories: includes);
+            byte[] image = CodeGeneration.CompileBeamFile(input, otpLibraryDirectory: librariesPath, includeDirectories: includes);
             if (discover || tests != null)
             {
                 var exports = Erlang.BeamFile.Read(image).Exports.Select(e => (e.Name, e.Arity));
@@ -111,6 +115,8 @@ try
             _ => throw new InvalidDataException(SdkDiagnostics.AmbiguousMain + string.Join(", ", preferred))
         };
     }
+    if (debug != null)
+        code.AppendLine($"    public const string DebugMap = {JsonSerializer.Serialize(debug.Manifest)};");
     var overrides = new HashSet<string>(StringComparer.Ordinal);
     code.AppendLine("    internal static readonly Dictionary<string, bool> Overrides = new(StringComparer.Ordinal) {");
     foreach (var row in rows.Where(r => r[0] == "Override"))

@@ -1,0 +1,107 @@
+{
+  "name": "erlang-net",
+  "displayName": "Erlang.Net",
+  "publisher": "erlang-net",
+  "version": "0.1.0",
+  "description": "Debug Erlang.Net applications on CLR and BEAM and navigate Erlang source.",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onDebugResolve:erlang-net",
+    "onLanguage:erlang"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "erlang",
+        "extensions": [
+          ".erl",
+          ".hrl"
+        ],
+        "aliases": [
+          "Erlang",
+          "erlang"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "erlang"
+      }
+    ],
+    "commands": [
+      {
+        "command": "erlangNet.debugClr",
+        "title": "Erlang.Net: Debug on Clr"
+      },
+      {
+        "command": "erlangNet.debugBeam",
+        "title": "Erlang.Net: Debug on Beam"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "erlang-net",
+        "label": "Erlang.Net",
+        "languages": [
+          "erlang"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "Clr",
+                  "Beam"
+                ],
+                "default": "Clr"
+              },
+              "project": {
+                "type": "string",
+                "description": "Path to the application .erlproj. Omit to select a project."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "Debug Erlang Clr",
+            "type": "erlang-net",
+            "request": "launch",
+            "backend": "Clr"
+          },
+          {
+            "name": "Debug Erlang Beam",
+            "type": "erlang-net",
+            "request": "launch",
+            "backend": "Beam"
+          }
+        ]
+      }
+    ]
+  }
+}

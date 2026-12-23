@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2661 - Erlang source debugging in VS Code
+
+Use one DAP implementation over the generated host standard streams. Both compilers consume instrumented source copies. The generated map records original files, lines and names. Module registration selects the actual engine. Keep normal builds and deployment separate. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Discover tests from build-time exports and store source locations in a sidecar. Keep test execution outside discovery. Reuse the generated application host in a fresh process per case and the platform TRX logger. Compile the test sources separately with original erlc for optional comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)

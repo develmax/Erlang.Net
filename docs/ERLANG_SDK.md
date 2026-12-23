@@ -25,6 +25,58 @@ dotnet run --project Demo/Demo.erlproj
 dotnet pack Maths/Maths.erlproj -c Release -o packages
 ```
 
+## Debug Erlang applications in VS Code
+
+Use a trusted workspace, .NET 10 on PATH and the local SDK feed described above. Use a fresh NUGET_PACKAGES directory when reusing version 0.1.0. Build and install the extension from the repository root.
+
+```powershell
+dotnet msbuild src/Integration/Erlang.Net.VSCode/Pack.proj
+code --install-extension artifacts/vscode/erlang-net-0.1.0.vsix
+```
+
+Copy [SdkDebug](../examples/SdkDebug) into the workspace and open the copied project folder. Set a breakpoint at [demo.erl line 7](../examples/SdkDebug/src/demo.erl#L7). In the Command Palette choose **Erlang.Net: Debug on Clr** or **Erlang.Net: Debug on Beam**. The extension uses dotnet build and the selected project's TargetPath. The project must produce an executable. Set ErlangBackend to Both to switch engines between sessions. The SDK preserves module overrides. For repeatable F5 launches save the following as .vscode/launch.json.
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Erlang CLR",
+      "type": "erlang-net",
+      "request": "launch",
+      "project": "${workspaceFolder}/DebugDemo.erlproj",
+      "backend": "Clr",
+      "args": [],
+      "stopOnEntry": false
+    },
+    {
+      "name": "Erlang BEAM",
+      "type": "erlang-net",
+      "request": "launch",
+      "project": "${workspaceFolder}/DebugDemo.erlproj",
+      "backend": "Beam"
+    }
+  ]
+}
+```
+
+1. On line 7 inspect Base and expand Order. The value of Base is 40. Total is still unbound.
+2. Press F11 to enter price:add/1. The stack shows the actual engine for each frame. Inspect Fee and Rest, or select the caller to inspect Order.
+3. Press F10 and watch Result become 42. Step into the case branch to see Amount and Items bound by its pattern. Shift+F11 returns to demo with Total bound. F5 continues execution.
+4. In the editor use F12 on add, Shift+F12 for references and Ctrl+Shift+O for functions. Static navigation matches Erlang filenames, literal module names, function names and arity. It does not expand macros, resolve dynamic apply, imports or infer variable-based remote modules.
+
+### Debug build and execution
+
+A debug adapter client can build with `dotnet build DebugDemo.erlproj -c Debug -p:ErlangDebug=true` and launch `dotnet bin/erlang-debug/Debug/net10.0/DebugDemo.dll` with the project directory as its working directory. The application speaks DAP over standard streams and waits for initialize, launch and configurationDone. Use 1-based line and column numbers and absolute local paths. No listening port or debugger service is needed. The adapter supports source breakpoints, breakpointLocations, loadedSources, threads, stackTrace, scopes, variables, variable-name evaluate, pause, continue, next, stepIn, stepOut, terminate and disconnect.
+
+The opt-in profile rewrites temporary copies with a source map and probes. Both .NET engines execute the probes through the same host module. ProjectReference projects also receive the build flag. A normal precompiled package has no probes. The default debug paths are bin/erlang-debug and obj/erlang-debug. Pack and publish reject the debug profile. Omit ErlangDebug to rebuild for delivery. Keep the reserved erl_net_debug module name free.
+
+**Boundaries.** Stops are before expressions in function clause bodies, with additional instrumentation for direct case, if, receive and begin bodies. Each stop exposes the arguments and simple visible bindings collected at that position. Matching lines must have an executable probe. Multiple expressions on a line can stop more than once. Guards, arbitrary subexpressions, macro-generated code and closures have incomplete coverage. The lexer runs before preprocessing, so conditional branches may include non-executing locations. Complex patterns and preprocessor directives may require an ordinary build. Temporary source paths can affect file macros and diagnostics.
+
+Suspension is cooperative at probes. A process blocked in receive or native code may remain there until it reaches another probe. Each thread represents an active instrumented Erlang call chain. The stack omits uninstrumented calls. Instrumentation uses try/after for frame cleanup and can change tail recursion, memory consumption and timing. Use this profile for diagnosis only. Watch accepts bound names, without arbitrary expression execution. Tuple, map and list children are expandable. The default page is capped at 500 items and previews at 2048 characters. This profile covers local .NET applications. Attaching to running programs, original ERTS, test-host debugging, conditional breakpoints, full Visual Studio and remote debugging remain separate work.
+
+See the [IDE and DAP checks](validation/part-2661/README.md).
+
 ## Test Erlang projects with VSTest
 
 Install the templates as above and run `dotnet new erlang-test -n DemoTests`. Alternatively copy [SdkTests](../examples/SdkTests) to a clean workspace. A minimal test project needs no C# or main function.

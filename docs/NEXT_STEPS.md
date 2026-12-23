@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2661 - Erlang source debugging in VS Code
+
+Move debug probes into the compiler after preprocessing, preserve tail calls, extend scopes to closures and add exception stops. Exercise Unix editors and additional IDE clients. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
 ## Part 2660 - EUnit and dotnet test for .erlproj
 
 Validate .erlproj discovery in IDE project systems and on Unix. Extend EUnit coverage for process isolation, parallel groups and individual generated case reporting. Verify the distinct Microsoft.Testing.Platform runner before claiming support. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
