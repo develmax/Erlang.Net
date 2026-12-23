@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><PackageId>Erlang.Net.CSharp</PackageId><Version>0.1.0</Version><PackageLicenseExpression>Apache-2.0</PackageLicenseExpression><Description>Erlang runtime, compiler and MSBuild preprocessor.</Description><IncludeBuildOutput>false</IncludeBuildOutput><PackageReadmeFile>README.md</PackageReadmeFile></PropertyGroup>
+  <PropertyGroup><PackageId>Erlang.Net.CSharp</PackageId><Version>0.1.0</Version><PackageLicenseExpression>Apache-2.0</PackageLicenseExpression><Description>Erlang runtime, compiler and MSBuild preprocessor.</Description><IncludeBuildOutput>false</IncludeBuildOutput><ErlangBundleSymbols>true</ErlangBundleSymbols><PackageReadmeFile>README.md</PackageReadmeFile></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
     <ProjectReference Include="../../../tools/Build/Erlang.BeamBuild/Erlang.BeamBuild.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />

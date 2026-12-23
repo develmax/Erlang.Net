@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Use SDK pack targets for ordinary builds and the existing NuGet.Packaging writer for generated OTP artifacts. Symbol packages have the same identity as their primary package and add no runtime dependencies.
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 The developer metapackage changes only its PackageId. Erlang.Net.Hybrid still references Erlang.Net.CSharp. Erlang.Otp.* identifies OTP library packages resolved by the OTP SDK. No new runtime or UI package dependency. [Evidence](validation/part-2673/README.md).

@@ -4,6 +4,7 @@
     <PackageType>MSBuildSdk</PackageType>
     <OutputType>Exe</OutputType>
     <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ErlangBundleSymbols>true</ErlangBundleSymbols>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <Description>Build Erlang modules as CLR code and embedded BEAM images.</Description>
   </PropertyGroup>

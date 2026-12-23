@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Library and tool packages now have sibling .snupkg archives when they contain managed build outputs with Portable PDBs. Package identities and runtime dependencies remain unchanged. Regenerate older OTP CLR package inputs to supply matching symbols.
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 Use matching Runtime.Core and SDK packages and rebuild debug targets. Change only the old Erlang.Net metapackage reference to Erlang.Net.Hybrid. Existing Erlang.Net.CSharp and Erlang.Otp.* references remain valid. [Evidence](validation/part-2673/README.md).

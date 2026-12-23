@@ -118,11 +118,12 @@ catch (InvalidDataException)
     }
     $splitFeed = Join-Path $work 'split-feed'
     New-Item -Type Directory $splitFeed | Out-Null
-    Copy-Item "$feed/Erlang*.nupkg" $splitFeed
+    Copy-Item "$feed/Erlang*.nupkg","$feed/Erlang*.snupkg" $splitFeed
     '<configuration><packageSources><clear/><add key="split" value="split-feed"/></packageSources></configuration>' |
         Set-Content NuGet.Config
     $env:NUGET_PACKAGES = Join-Path $work 'split-cache'
     Invoke-SdkDotnet pack $lib -c Release '-m:1' '-p:ErlangPackageLayout=Split' -o $splitFeed '-v:q'
+    Invoke-SdkDotnet run --project "$root/tools/Validation/Erlang.PackageSymbols" -c Release -- $feed $splitFeed
     Invoke-SdkDotnet publish $app -c Release '-m:1' '-p:Installed=true' '-p:ErlangHost=Both' -o split '-v:q'
     Assert-Execution split clr
     Assert-Execution split beam

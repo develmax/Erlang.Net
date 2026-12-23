@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Visual Studio now previews Current, New and Changed values in the editor settings and explains their scope on hover. Local pack operations emit matching portable symbol packages. See [validation](validation/part-2674/README.md).
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 Erlang Observer samples runtime and host memory, scheduler occupancy, mailboxes and ETS metadata from local CLR and BEAM sessions. The hybrid C# and Erlang metapackage is now Erlang.Net.Hybrid. [Evidence](validation/part-2673/README.md).

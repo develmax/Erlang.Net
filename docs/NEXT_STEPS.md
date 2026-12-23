@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Verify symbol loading against a staging symbol server and evaluate source retrieval for generated modules. Exercise the picker with additional Visual Studio accessibility themes.
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 Measure observer overhead on sustained runnable and ETS workloads. Investigate retained-object attribution and scheduler interval measurements without changing guest flags. [Evidence](validation/part-2673/README.md).

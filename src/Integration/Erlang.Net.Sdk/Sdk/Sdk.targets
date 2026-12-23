@@ -43,6 +43,9 @@
     <PackageReference Include="@(_ErlangClr->'Erlang.Net.Runtime.Clr'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
     <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(OutputType)' == 'Library' And '$(ErlangPackageLayout)' != 'Split' And '$(IncludeBuildOutput)' != 'false' And '$(DebugType)' != 'none' And '$(DebugType)' != 'embedded'">
+    <IncludeSymbols Condition="'$(IncludeSymbols)' == ''">true</IncludeSymbols>
+  </PropertyGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>
     <ProjectCapability Include="ErlangNet" />

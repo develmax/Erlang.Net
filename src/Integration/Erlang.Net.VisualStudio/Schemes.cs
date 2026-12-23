@@ -36,7 +36,7 @@ internal sealed class Schemes : IDisposable
 
     private void ThemeChanged(ThemeChangedEventArgs args) => Apply();
 
-    private static bool Valid(string value) => value != null && Regex.IsMatch(value, "^#[0-9A-Fa-f]{6}$");
+    internal static bool Valid(string value) => value != null && Regex.IsMatch(value, "^#[0-9A-Fa-f]{6}$");
 
     private static Dictionary<string, string[]> Load(out string selected)
     {
@@ -105,28 +105,27 @@ internal sealed class Schemes : IDisposable
             Grid.SetColumn(element, column);
             grid.Children.Add(element);
         }
+        string[] explanations =
+        {
+            "Function names in this module, such as double in double(X).",
+            "Module-qualified calls, such as map in lists:map(F, Items).",
+            "Erlang variable names, such as Items in lists:map(F, Items)."
+        };
         var fields = new List<TextBox>();
         for (int i = 0; i < Roles.Length; i++)
-            Add(new TextBlock { Text = Roles[i], VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4) }, i + 1, 0);
+            Add(
+                new TextBlock { Text = Roles[i], ToolTip = explanations[i], VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4) },
+                i + 1,
+                0
+            );
         foreach (int column in new[] { 1, 2 })
         {
             Add(new TextBlock { Text = column == 1 ? "Dark" : "Light", Margin = new Thickness(4) }, 0, column);
             for (int i = 0; i < Roles.Length; i++)
             {
-                var input = new TextBox { MinWidth = 96, MaxLength = 7 };
-                Theme.Style(input);
-                input.TextChanged += (_, _) =>
-                {
-                    input.BorderThickness = new Thickness(
-                        6,
-                        1,
-                        1,
-                        1
-                    );
-                    input.BorderBrush = Valid(input.Text) ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(input.Text)) : Brushes.IndianRed;
-                };
-                fields.Add(input);
-                Add(input, i + 1, column);
+                var field = new ColorField(Roles[i] + (column == 1 ? " · dark" : " · light"), explanations[i]);
+                fields.Add(field.Input);
+                Add(field, i + 1, column);
             }
         }
         panel.Children.Add(grid);

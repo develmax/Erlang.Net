@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Current, New and Changed describe bounded debugger previews at stops. They do not compare full Erlang terms. Portable PDBs describe CLR assemblies, including wrappers for embedded BEAM. They do not replace Erlang source maps or provide native symbols.
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 Busy schedulers measures simultaneous normal managed lane occupancy at sample time. It does not measure CPU utilization. Runtime tables report object counts and tracked payload bytes. Working set and GC metrics cover the host. Heap growth may be legitimate retention. [Evidence](validation/part-2673/README.md).

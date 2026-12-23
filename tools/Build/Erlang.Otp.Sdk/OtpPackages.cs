@@ -162,16 +162,45 @@ internal static class OtpPackages
                 )
             )
         );
+        var files = assets.ToArray();
+        var symbols = files.Where(file => file.Target.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+            .Select(file => (Source: Path.ChangeExtension(file.Source, ".pdb"), Target: Path.ChangeExtension(file.Target, ".pdb")))
+            .ToArray();
+        foreach (var symbol in symbols)
+            if (!File.Exists(symbol.Source))
+                throw new FileNotFoundException("Rebuild the OTP package inputs with Portable PDBs.", symbol.Source);
+
+        string path = Path.Combine(feed, id + "." + Version);
+        WritePackage(
+            path + ".nupkg",
+            metadata,
+            files.Append((Path.Combine(root, "docs/OTP-PORTS.md"), "licenses/OTP-PORTS.md"))
+                .Concat(Directory.GetFiles(Path.Combine(root, "licenses"), "*.txt")
+                    .Where(f => Path.GetFileName(f) != "LICENSE.local.txt").Select(f => (f, "licenses/" + Path.GetFileName(f))))
+        );
+        if (symbols.Length == 0)
+            return;
+
+        metadata.Element("dependencies")?.Remove();
+        metadata.Element("packageTypes")?.Remove();
+        metadata.Add(new XElement("packageTypes", new XElement("packageType", new XAttribute("name", "SymbolsPackage"))));
+        WritePackage(path + ".snupkg", metadata, symbols);
+    }
+
+    private static void WritePackage(
+        string path,
+        XElement metadata,
+        IEnumerable<(string Source, string Target)> files
+    )
+    {
         var manifest = new XElement("package", metadata, new XElement("files"));
         using var input = new MemoryStream();
         manifest.Save(input);
         input.Position = 0;
         var builder = new PackageBuilder(input, null!);
-        foreach (var (source, target) in assets.Append((Path.Combine(root, "docs/OTP-PORTS.md"), "licenses/OTP-PORTS.md"))
-            .Concat(Directory.GetFiles(Path.Combine(root, "licenses"), "*.txt")
-                .Where(f => Path.GetFileName(f) != "LICENSE.local.txt").Select(f => (f, "licenses/" + Path.GetFileName(f)))))
+        foreach (var (source, target) in files)
             builder.Files.Add(new PhysicalPackageFile { SourcePath = Path.GetFullPath(source), TargetPath = target });
-        using var output = File.Create(Path.Combine(feed, id + "." + Version + ".nupkg"));
+        using var output = File.Create(path);
         builder.Save(output);
     }
 }

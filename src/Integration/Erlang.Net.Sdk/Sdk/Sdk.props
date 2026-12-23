@@ -4,6 +4,7 @@
     <BaseIntermediateOutputPath Condition="'$(ErlangDebug)' == 'true' And '$(BaseIntermediateOutputPath)' == ''">obj/erlang-debug/</BaseIntermediateOutputPath>
     <LanguageTargets>$(MSBuildToolsPath)/Microsoft.CSharp.targets</LanguageTargets>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SymbolPackageFormat Condition="'$(SymbolPackageFormat)' == ''">snupkg</SymbolPackageFormat>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />

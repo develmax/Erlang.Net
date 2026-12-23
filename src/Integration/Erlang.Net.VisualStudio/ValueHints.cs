@@ -145,20 +145,58 @@ internal sealed class ValueHints : IDisposable
             panel.Children.Add(box);
             checks[name] = box;
         }
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Debugger values",
+            FontWeight = FontWeights.SemiBold,
+            Margin = new Thickness(
+                4,
+                10,
+                4,
+                4
+            ),
+            ToolTip = "Colors for inline values and the root of the debugger DataTip. Examples use sample data."
+        });
+        string[] descriptions =
+        {
+            "The preview matches the previous stop. Also used for every value when Highlight changes is off.",
+            "No previous preview is available for this variable in the same process, function and stack depth.",
+            "The preview differs from the previous stop in the same context. For example, Count was 2 and is now 3."
+        };
+        string[] examples = { "Total = 42", "Next = 7", "Count = 3" };
         var inputs = new List<TextBox>();
         for (int i = 0; i < Labels.Length; i++)
         {
-            panel.Children.Add(new TextBlock { Text = Labels[i] + " (#RRGGBB)" });
-            var input = new TextBox { Text = ColorText(i), MinWidth = 240 };
-            inputs.Add(input);
-            panel.Children.Add(input);
+            string help = "Inline values and DataTips. " + descriptions[i];
+            var row = new DockPanel { ToolTip = help, LastChildFill = true };
+            row.Children.Add(new TextBlock { Text = Labels[i], Width = 86, Margin = new Thickness(4), VerticalAlignment = VerticalAlignment.Center });
+            var field = new ColorField(Labels[i], help);
+            inputs.Add(field.Input);
+            row.Children.Add(field);
+            var preview = new TextBlock
+            {
+                Text = examples[i],
+                FontFamily = new FontFamily("Consolas"),
+                Margin = new Thickness(
+                    14,
+                    0,
+                    4,
+                    0
+                ),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            field.Input.TextChanged += (_, _) => preview.Foreground = field.Sample;
+            field.Input.Text = ColorText(i);
+            row.Children.Add(preview);
+            panel.Children.Add(row);
         }
         var apply = new Button { Content = "Apply", IsDefault = true, Margin = new Thickness(4) };
         apply.Click += (_, _) =>
         {
             try
             {
-                foreach (var input in inputs) ColorConverter.ConvertFromString(input.Text);
+                if (inputs.Any(input => !Schemes.Valid(input.Text)))
+                    throw new ArgumentException("Enter a color in #RRGGBB format or click a swatch.");
                 using var key = Registry.CurrentUser.CreateSubKey(Key);
                 saveScheme(key);
                 foreach (var pair in checks) key.SetValue(pair.Key, pair.Value.IsChecked == true ? 1 : 0);

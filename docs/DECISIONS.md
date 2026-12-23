@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Use the same theme-aware swatch, RGB editor and editable hex field for code and debugger colors. Preview sample values locally with no debug session calls. Keep the existing Apply boundary.
+
 ## Part 2673 - Erlang Observer and hybrid package identity
 
 Use a bounded 60-sample window shared by both IDE transports. Observe occupancy without enabling wall-time tracking or requesting GC. Treat trends as diagnostic hints. Name the developer metapackage Erlang.Net.Hybrid to describe mixed-language usage. [Evidence](validation/part-2673/README.md).

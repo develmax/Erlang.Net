@@ -25,7 +25,18 @@ dotnet run --project Demo/Demo.erlproj
 dotnet pack Maths/Maths.erlproj -c Release -o packages
 ```
 
+### Debug symbols
+
+Keep the matching `.nupkg` and `.snupkg` together when archiving a build. The SDK emits Portable PDBs for managed libraries by default. Single and Unified each produce one pair. Split emits a pair for each implementation and a catalog with no symbols. Templates and dependency-only packages have no assemblies to debug. Use `-p:IncludeSymbols=false` to skip symbol packaging for normal MSBuild packs.
+
+For original OTP libraries, run `tools/pack-otp.ps1` with fresh inputs. The CLR generator emits a Portable PDB per generated assembly. The BEAM packages contain symbols for the .NET host assembly. Native binaries, third-party dependencies and original BEAM instructions are outside this symbol set. PDBs alone do not deliver the generated source files. Retain the matching source tree and generated files for local debugging.
+
+Verify a dedicated local feed with `dotnet run --project tools/Validation/Erlang.PackageSymbols -c Release -- artifacts/erlang-feed`. The check compares package identities, paths and the CodeView GUID and stamp with each Portable PDB.
+
 ## Visual Studio 2026
+
+In **Colors and values**, hover over a debugger color to see when it applies to inline values and DataTips. Click a swatch to choose a preset or adjust RGB, then select **Use color**. You can also edit the hex value directly. The example uses sample variables. **Apply** saves the changes.
+
 
 Build the Windows x64 VSIX using the installed Visual Studio 2026 editor assemblies and .NET Framework 4.8 targeting pack. The default installation path is Community. For another installation pass `-p:VsRoot="C:\path\to\Visual Studio\18\Professional"`.
 
