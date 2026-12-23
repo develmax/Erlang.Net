@@ -13,16 +13,25 @@ namespace Erlang.Net.VisualStudio;
 internal sealed class ErlangMargin : IWpfTextViewMargin
 {
     internal const string Name = "Erlang.Net";
-    private readonly StackPanel bar = new() { Orientation = Orientation.Horizontal };
+    private readonly WrapPanel bar = new() { Orientation = Orientation.Horizontal };
     private readonly IWpfTextView view;
     private readonly ITextDocument document;
     private readonly IServiceProvider services;
     private readonly ComboBox symbols = new() { MinWidth = 160, ToolTip = "Erlang functions" };
     private string project;
     private readonly ValueHints hints;
+    private readonly Schemes schemes;
 
-    internal ErlangMargin(IWpfTextView view, ITextDocument document, IServiceProvider services)
+    internal ErlangMargin(
+        IWpfTextView view,
+        ITextDocument document,
+        IServiceProvider services,
+        ErlangMarginProvider provider
+    )
     {
+        Theme.Surface(bar);
+        Theme.Style(symbols);
+        schemes = new Schemes(view, provider);
         this.view = view;
         this.document = document;
         this.services = services;
@@ -46,6 +55,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
             symbols
         );
         Button("Colors and values…", (_, _) => hints.Settings());
+        Button("Processes", (_, _) => ErlangDebugPackage.ShowProcesses(services));
         Button("Project…", (_, _) => Choose());
         Button("Debug CLR", (_, _) => Launch("Clr"));
         Button("Debug BEAM", (_, _) => Launch("Beam"));
@@ -69,6 +79,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
                 1
             )
         };
+        Theme.Style(button);
         button.Click += click;
         bar.Children.Add(button);
     }
@@ -135,6 +146,7 @@ internal sealed class ErlangMargin : IWpfTextViewMargin
 
     public void Dispose()
     {
+        schemes.Dispose();
         hints.Dispose();
         symbols.DropDownOpened -= Refresh;
         symbols.SelectionChanged -= Navigate;

@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2672 - Erlang Processes and editor schemes
+
+Compare on-demand samples, with no periodic debugger timer or new per-message runtime callback. A visible process view coalesces stop updates. Only mailbox expansion reads message previews. Limit parent traversal to 64 links and flatten filtered results. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 Use DAP threads for instrumented call chains. Stop a single process at probes with its own continuation. Release the session lock before serializing a complete thread list. Resolve mailbox details only on expansion. Use the native Visual Studio proximity expression service for Autos. [Evidence](validation/part-2671/README.md).

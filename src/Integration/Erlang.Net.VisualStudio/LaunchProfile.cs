@@ -60,13 +60,14 @@ internal static class LaunchProfile
         if (!File.Exists(target))
             throw new FileNotFoundException(target);
         string profile = Path.Combine(Path.GetDirectoryName(target), "Erlang." + backend + ".launch.json");
+        string monitor = Guid.NewGuid().ToString("N");
         File.WriteAllText(
             profile,
             serializer.Serialize(new
             {
                 version = "0.2.0",
                 adapter = "dotnet.exe",
-                adapterArgs = "\"" + target + "\"",
+                adapterArgs = "\"" + target + "\" " + monitor,
                 configurations = new[]
             {
                 new { name = "Erlang " + backend, type = "erlang-net", request = "launch", backend,
@@ -74,6 +75,8 @@ internal static class LaunchProfile
             }
             })
         );
+
+        ProcessPanel.Session = monitor;
 
         return profile;
     }

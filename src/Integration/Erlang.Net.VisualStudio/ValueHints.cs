@@ -26,7 +26,7 @@ internal sealed class ValueHints : IDisposable
     [TextViewRole(PredefinedTextViewRoles.Document)]
     internal static readonly AdornmentLayerDefinition Layer = null;
 
-    private const string Key = @"Software\Erlang.Net\Editor";
+    internal const string Key = @"Software\Erlang.Net\Editor";
     private static readonly string[] Labels = { "Current", "New", "Changed" };
     private static readonly string[] Defaults = { "#8096A8", "#48A868", "#D39028" };
     private readonly IWpfTextView view;
@@ -100,10 +100,44 @@ internal sealed class ValueHints : IDisposable
         var window = new Window
         {
             Title = "Erlang.Net editor",
-            Content = panel,
+            Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
+            MaxHeight = SystemParameters.WorkArea.Height * 0.9,
+            WindowStyle = WindowStyle.None,
+            ResizeMode = ResizeMode.NoResize,
+            ShowInTaskbar = false,
+            BorderThickness = new Thickness(1),
             SizeToContent = SizeToContent.WidthAndHeight,
-            WindowStartupLocation = WindowStartupLocation.CenterScreen
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
+        new System.Windows.Interop.WindowInteropHelper(window).Owner = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
+        Theme.Surface(window);
+        window.SetResourceReference(Control.BorderBrushProperty, Microsoft.VisualStudio.PlatformUI.EnvironmentColors.ToolWindowBorderBrushKey);
+        var heading = new DockPanel
+        {
+            Margin = new Thickness(
+                0,
+                0,
+                0,
+                8
+            )
+        };
+        var close = new Button { Content = "×", ToolTip = "Close", IsCancel = true, MinWidth = 26 };
+        Theme.Style(close);
+        AutomationProperties.SetName(close, "Close");
+        DockPanel.SetDock(close, Dock.Right);
+        heading.Children.Add(close);
+        var caption = new TextBlock
+        {
+            Text = window.Title,
+            VerticalAlignment = VerticalAlignment.Center,
+            FontSize = 15,
+            FontWeight = FontWeights.SemiBold
+        };
+        caption.MouseLeftButtonDown += (_, _) => window.DragMove();
+        heading.Children.Add(caption);
+        panel.Children.Add(heading);
+        Theme.Surface(panel);
+        var saveScheme = Schemes.Controls(panel);
         var checks = new Dictionary<string, CheckBox>();
         foreach (var name in new[] { "Inline values", "Highlight changes", "DataTips", "Code colors" })
         {
@@ -126,6 +160,7 @@ internal sealed class ValueHints : IDisposable
             {
                 foreach (var input in inputs) ColorConverter.ConvertFromString(input.Text);
                 using var key = Registry.CurrentUser.CreateSubKey(Key);
+                saveScheme(key);
                 foreach (var pair in checks) key.SetValue(pair.Key, pair.Value.IsChecked == true ? 1 : 0);
                 for (int i = 0; i < inputs.Count; i++) key.SetValue(Labels[i], inputs[i].Text);
                 window.Close();
@@ -138,6 +173,7 @@ internal sealed class ValueHints : IDisposable
             }
         };
         panel.Children.Add(apply);
+        foreach (var control in panel.Children.OfType<Control>()) Theme.Style(control);
         window.ShowDialog();
     }
 
@@ -340,6 +376,7 @@ internal sealed class ValueHints : IDisposable
         {
             if (popup != null) popup.IsOpen = false;
             var tree = new TreeView { MinWidth = 260, MaxWidth = 640, MaxHeight = 320 };
+            Theme.Surface(tree);
             var root = Node(expression, 0);
             var old = last == context && previous.TryGetValue(expression.Name, out var value) ? value : null;
             int color = !highlight ? 0 : old == null ? 1 : old == expression.Value ? 0 : 2;

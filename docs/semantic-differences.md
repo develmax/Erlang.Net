@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2672 - Erlang Processes and editor schemes
+
+The supervision tree reflects declared OTP ancestors and can omit or misidentify relationships. A queued message can legitimately be waiting for a matching receive. A stationary probe can indicate normal work outside instrumented code. Neither heuristic proves deadlock. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 Thread IDs refer to instrumented call chains. Waiting processes stop cooperatively. Other actors can continue, including timers. Mailbox history is a lossy, bounded observation of newly admitted and received messages. A supervision group reflects dictionary metadata, which can be missing, stale or supplied by the application. [Evidence](validation/part-2671/README.md).

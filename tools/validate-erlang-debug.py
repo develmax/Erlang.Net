@@ -78,6 +78,16 @@ def run(engine):
             return [x['value'] for x in variables(info['variablesReference']).values()]
         pid=send('evaluate',frameId=frames[0]['id'],expression='$pid')['result']
         assert inspect(target,'mailbox')==['queued']
+        sample=send('erlang/overview')
+        assert sample['total']>=total+2
+        worker=next(r for r in sample['rows'] if r['name']=='debug_worker')
+        assert worker['parent']==pid and worker['queue']==1 and worker['thread']==target,worker
+        assert send('erlang/overview',pid=worker['pid'])['messages']==['queued']
+        time.sleep(5.1)
+        again=send('erlang/overview')['rows']
+        assert next(r for r in again if r['name']=='debug_worker')['warning']=='Waiting with queued messages'
+        assert not any(r['warning'] for r in again if r['state']=='paused' or r['state']=='receive' and r['queue']==0)
+        print('PASS',engine,'process pane, parent, passive queue and selective receive diagnostic')
         assert inspect(target,'mailbox')==['queued']
         assert pid in inspect(target,'links')
         assert 'watched by '+pid in inspect(target,'monitors')

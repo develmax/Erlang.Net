@@ -12,6 +12,7 @@ using Catalog = System.Collections.Generic.IEnumerable<(string Name, System.Acti
 
 #if ERLANG_DEBUG
 using var debugger = new DebugSession();
+debugger.EnableMonitor(args);
 args = await debugger.Start();
 #endif
 

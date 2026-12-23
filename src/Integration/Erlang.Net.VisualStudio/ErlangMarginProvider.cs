@@ -3,6 +3,7 @@ using System.ComponentModel.Composition;
 using System.IO;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Text;
+using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Utilities;
 
@@ -18,6 +19,15 @@ internal sealed class ErlangMarginProvider : IWpfTextViewMarginProvider
     [Import]
     internal ITextDocumentFactoryService Documents { get; set; }
 
+    [Import]
+    internal IEditorFormatMapService Formats { get; set; }
+
+    [Import]
+    internal IClassificationFormatMapService Classes { get; set; }
+
+    [Import]
+    internal IClassificationTypeRegistryService Types { get; set; }
+
     [Import(typeof(SVsServiceProvider))]
     internal IServiceProvider Services { get; set; }
 
@@ -29,6 +39,11 @@ internal sealed class ErlangMarginProvider : IWpfTextViewMarginProvider
         if (extension is not (".erl" or ".hrl"))
             return null;
 
-        return new ErlangMargin(host.TextView, document, Services);
+        return new ErlangMargin(
+            host.TextView,
+            document,
+            Services,
+            this
+        );
     }
 }

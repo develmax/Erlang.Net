@@ -608,6 +608,7 @@
       ],
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2672 adds process views and editor color schemes for local debugging. Runtime registrations unchanged.",
         "Part 2671 adds per-process debugger suspension, read-only OTP inspection and native editor integration. Runtime registrations unchanged.",
         "Part 2670 adds bounded debugger previews and configurable editor colors. Runtime registrations unchanged.",
         "Part 2669 extends source and NuGet analysis with value constraints. Runtime registrations unchanged.",

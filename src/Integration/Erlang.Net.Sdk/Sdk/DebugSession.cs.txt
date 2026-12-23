@@ -197,6 +197,13 @@ internal sealed partial class DebugSession : IDisposable
                 var request = wire.Read();
                 try
                 {
+                    if (request.GetProperty("command").GetString() == "erlang/overview")
+                    {
+                        string? pid = request.TryGetProperty("arguments", out var options) && options.ValueKind == JsonValueKind.Object &&
+                            options.TryGetProperty("pid", out var selected) ? selected.GetString() : null;
+                        wire.Reply(request, Overview(pid));
+                        continue;
+                    }
                     if (request.GetProperty("command").GetString() == "threads")
                     {
                         // Snapshot under the session lock. Never hold it for a large reply on a slow pipe.
@@ -411,6 +418,7 @@ internal sealed partial class DebugSession : IDisposable
     public void Dispose()
     {
         exiting = true;
+        monitorLifetime.Cancel();
         wire.Event("exited", new { exitCode = Success ? 0 : 1 });
         wire.Event("terminated", new { });
         // Give the editor time to complete the DAP disconnect handshake.

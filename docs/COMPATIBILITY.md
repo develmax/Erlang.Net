@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2672 - Erlang Processes and editor schemes
+
+Local CLR and BEAM-on-.NET debuggers expose the same process data. Rebuild with the new SDK to use the views. Runtime.Core is unchanged. The VS toolbar uses a per-launch Windows pipe, VS Code uses a DAP extension. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 Use the matching SDK, Runtime.Core and editor extension. Rebuild debug targets and refresh local NuGet caches when reusing a development version. Existing production entry points and OTP registrations are unchanged. Local CLR and BEAM-on-.NET sessions support per-process inspection. [Evidence](validation/part-2671/README.md).

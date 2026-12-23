@@ -54,6 +54,34 @@
         "command": "erlangNet.inspect",
         "title": "Erlang.Net: Inspect Paused Variables",
         "enablement": "debugType == erlang-net && debugState == stopped"
+      },
+      {
+        "command": "erlangNet.processes.refresh",
+        "title": "Erlang.Net: Refresh Processes",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "erlangNet.processes.search",
+        "title": "Erlang.Net: Search Processes",
+        "icon": "$(search)"
+      },
+      {
+        "command": "erlangNet.processes.filter",
+        "title": "Erlang.Net: Filter Processes",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "erlangNet.processes.tree",
+        "title": "Erlang.Net: Toggle Supervisor Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "erlangNet.createScheme",
+        "title": "Erlang.Net: Create Color Scheme"
+      },
+      {
+        "command": "erlangNet.chooseScheme",
+        "title": "Erlang.Net: Choose Color Scheme"
       }
     ],
     "debuggers": [
@@ -142,6 +170,43 @@
           "type": "boolean",
           "default": true,
           "description": "Use distinct Erlang function and variable colors in visible code. Disable to inherit theme token colors."
+        },
+        "erlangNet.highlighting.scheme": {
+          "type": "string",
+          "default": "Harbor",
+          "description": "Harbor, Orchard, Dusk or a named custom scheme. Use Erlang.Net: Create Color Scheme to save a copy."
+        },
+        "erlangNet.highlighting.schemes": {
+          "type": "object",
+          "default": {},
+          "description": "Named palettes. Supply dark and light arrays in local function, external function, variable order.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "dark",
+              "light"
+            ],
+            "properties": {
+              "dark": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "light": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
         }
       }
     },
@@ -200,6 +265,39 @@
           "highContrast": "editor.foreground"
         }
       }
-    ]
+    ],
+    "views": {
+      "debug": [
+        {
+          "id": "erlangNet.processes",
+          "name": "Erlang Processes",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "erlangNet.processes.refresh",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "erlangNet.processes.search",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "erlangNet.processes.filter",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "erlangNet.processes.tree",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@3"
+        }
+      ]
+    }
   }
 }

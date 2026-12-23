@@ -71,8 +71,7 @@ module.exports = function connect(context, output, selector) {
     }
     const semantic = new vscode.EventEmitter();
     const highlighted = new WeakMap();
-    const styles = ['localFunction', 'libraryFunction', 'variable'].map(key =>
-        vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('erlangNet.' + key) }));
+    const colors = require('./schemes')(context, () => vscode.window.visibleTextEditors.forEach(paint));
     function paint(editor) {
         const doc = editor.document;
         const tokens = highlighted.get(doc);
@@ -90,10 +89,10 @@ module.exports = function connect(context, output, selector) {
                 }
             }
         }
-        styles.forEach((style, i) => editor.setDecorations(style, buckets[i]));
+        colors.styles.forEach((style, i) => editor.setDecorations(style, buckets[i]));
     }
     const paintTimers = new WeakMap();
-    context.subscriptions.push(...styles, vscode.window.onDidChangeTextEditorVisibleRanges(({ editor }) => {
+    context.subscriptions.push(vscode.window.onDidChangeTextEditorVisibleRanges(({ editor }) => {
         if (!highlighted.has(editor.document)) return;
         clearTimeout(paintTimers.get(editor));
         paintTimers.set(editor, setTimeout(() => {

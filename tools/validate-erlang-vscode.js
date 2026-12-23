@@ -56,6 +56,19 @@ exports.run = async function () {
             assert(!empty?.data.length);
         } finally { await highlighting.update('enabled', undefined, vscode.ConfigurationTarget.Workspace); }
         log('PASS VS Code semantic highlighting disabled and restored');
+        const coloring = vscode.workspace.getConfiguration('erlangNet.highlighting');
+        try {
+            await coloring.update('schemes', { Personal: { dark: ['#DEDEDE','#EEEEDD','#DDDDEE'], light: ['#111111','#222222','#333333'] } }, vscode.ConfigurationTarget.Workspace);
+            for (const scheme of ['Orchard','Dusk','Personal']) {
+                await coloring.update('scheme', scheme, vscode.ConfigurationTarget.Workspace);
+                const snapshot = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', file);
+                assert(snapshot.data.length === tokens.data.length);
+            }
+        } finally {
+            await coloring.update('scheme', undefined, vscode.ConfigurationTarget.Workspace);
+            await coloring.update('schemes', undefined, vscode.ConfigurationTarget.Workspace);
+        }
+        log('PASS VS Code built-in and custom color scheme selection');
         log('PASS VS Code local, external and variable tokens, hover-only default');
         const rename = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file, select, 'calculate');
         assert(rename.entries().length === 2);
@@ -138,6 +151,8 @@ exports.run = async function () {
                                 });
                                 assert(vars.variables.some(v => v.name === 'Base' && v.value === '40'));
                                 log('PASS VS Code ' + backend + ' breakpoint, stack and Base=40');
+                                assert(await vscode.commands.executeCommand('erlangNet.processes.refresh') > 0);
+                                log('PASS VS Code ' + backend + ' process view snapshot');
                                 const where = document.positionAt(document.getText().indexOf('Base') + 1);
                                 let shown = false;
                                 for (let i = 0; i < 30 && !shown; i++) {

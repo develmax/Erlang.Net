@@ -259,6 +259,36 @@ Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/
 
 Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000.
 
+## Erlang Processes
+
+Rebuild with the matching SDK and use Debug CLR or Debug BEAM. In **Visual Studio 2026**, click **Processes** above the Erlang editor to open the dockable **Erlang Processes** window. In **VS Code**, open **Run and Debug → Erlang Processes**. If the view is hidden, use **View: Open View**. Both views are read-only.
+
+* Choose **Refresh** to sample a running or stopped session. The timestamp belongs to the last snapshot. A visible view also requests a snapshot after a stable stop. No continuous polling is required.
+* Expand a supervisor to see children, or toggle the tree for a flat list. Search by PID, registered name, state or function. Filter by state, **Queued** or **Attention**. Filtering shows a flat list so a matching child remains visible even if its parent does not match. Clear search and choose **All** to restore the tree.
+* Expand a row and **Mailbox** to fetch up to 32 previews. This is a separate read and can differ from the count at snapshot time. Message contents can contain sensitive data. Close the view before sharing your screen.
+* Compare two samples at least five seconds apart. Queue growth is reported immediately. **Waiting with queued messages** means the same probe was observed in receive with a nonempty queue. **No new probe** means the last recorded source probe did not advance. Normal selective receive, a long calculation or a native call can explain these results. Paused and suspended processes are excluded from warnings. Inspect the selected process and its peers before diagnosing a deadlock.
+* The first 8192 rows are available per snapshot. The tree uses the first OTP ancestor, resolves registered names and avoids cycles. Missing parents and overlong chains appear at the root. Rendering is paged. VS connects to the latest toolbar launch through a per-user local Windows pipe. VS Code uses the active session and the erlang/overview request. The SDK monitor is compiled only for instrumented builds.
+
+## Editor color schemes
+
+**Harbor** is the original sand, mint and lilac palette. **Orchard** uses honey, sage and rose. **Dusk** uses coral, sky and olive. Each has light and dark variants. The three roles are local function, external function and variable. The theme supplies remaining syntax colors.
+
+In Visual Studio open **Colors and values…** and select a preset. To make a copy, type a new name under **Save as**, edit the six #RRGGBB values and click **Apply**. Select a personal scheme by name to edit it. Presets cannot be overwritten. Presets and custom schemes follow theme changes. Personal schemes are saved in the editor registry key. Inline previews remain optional.
+
+In VS Code run **Erlang.Net: Choose Color Scheme** or **Erlang.Net: Create Color Scheme**. To edit a named scheme use the following settings. Each array lists local functions, external functions and variables, in order. The palette must be enabled.
+
+```json
+{
+  "erlangNet.highlighting.scheme": "Studio",
+  "erlangNet.highlighting.schemes": {
+    "Studio": {
+      "dark": ["#E0BD89", "#90C8B4", "#D4BBE5"],
+      "light": ["#864915", "#146450", "#60427A"]
+    }
+  }
+}
+```
+
 ## Debugging Erlang processes
 
 Use the matching SDK and Runtime.Core from the same feed. Rebuild the debug project. Select **Threads** in Visual Studio or **Call Stack** in VS Code and choose the Erlang PID and frame. Thread labels include registration, state and queue length from a snapshot. A thread follows an instrumented call chain. The **Erlang processes** scope also lists runtime processes without an instrumented frame. Only a stopped process has a stable stack. A running process can move past its last recorded probe.

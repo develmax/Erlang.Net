@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2672 - Erlang Processes and editor schemes
+
+Measure process view latency on workloads dominated by runnable processes, refine diagnostics for repeated selective receive and test high contrast and large fonts with additional user themes. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 Measure scheduler throughput and editor responsiveness on production-shaped workloads with many runnable actors. Expand coverage for supervisor restarts, mixed managed stacks, theme switching and native DataTip interaction. [Evidence](validation/part-2671/README.md).

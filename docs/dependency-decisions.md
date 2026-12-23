@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2672 - Erlang Processes and editor schemes
+
+Use framework named pipes restricted to the current Windows user for the VS DebugAdapterHost inspector, native WPF shell resources and the existing VS Code TreeView API. No new external runtime dependencies. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 The SDK debug templates use the new read-only process inspection API in Runtime.Core. The Visual Studio extension uses installed shell and text manager interfaces plus System.Drawing for theme selection. No new package dependency or OTP module registration. [Evidence](validation/part-2671/README.md).

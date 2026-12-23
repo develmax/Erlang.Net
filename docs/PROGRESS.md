@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2672 - Erlang Processes and editor schemes
+
+Visual Studio and VS Code have dedicated process views, bounded read-only mailbox queries, OTP parent trees and snapshot comparisons. Added theme-aware controls, three palettes and named personal palettes. [Evidence](validation/part-2672/README.md).
+
 ## Part 2671 - Process debugging and native variable windows
 
 CLR and BEAM now support independently stopped Erlang processes, PID conditions, mailbox and supervision views. Visual Studio populates native Autos, Locals and Watch. Both extensions default to hover and distinguish local functions, external calls and variables. [Evidence](validation/part-2671/README.md).

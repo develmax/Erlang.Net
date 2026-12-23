@@ -87,7 +87,10 @@ if ($dte.Debugger.CurrentMode -ne 1 -or $dte.Debugger.Breakpoints.Count -ne 0 -o
 $dte.Debugger.Breakpoints.Add('', $file, 6) | Out-Null
 try {
     foreach ($backend in 'CLR','BEAM') {
-        $dte.Documents.Item($file).Activate()
+        Wait-Editor {
+            $dte.Documents.Item($file).Activate()
+            return $dte.ActiveDocument.FullName -eq $file
+        } 'source activation after debug mode change'
         $window = $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId)) |
             Where-Object { $_.Current.Name -like '*demo.erl*Visual Studio*' } | Select-Object -First 1
         $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, "Debug $backend"))
@@ -98,6 +101,30 @@ try {
         if ($InlineValues) {
             Wait-Editor { Test-EditorPopup '^Args = \[\]$' } 'inline Args'
         } elseif (Test-EditorPopup '^Args = \[\]$') { throw 'Unexpected inline values' }
+        $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, 'Processes'))
+        $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        Wait-Editor {
+            foreach ($node in $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'TreeViewItem'))) {
+                if ($node.Current.Name -like '*paused*queue*demo:main/1*') {
+                    $node.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+                    return $true
+                }
+            }
+            return $false
+        } 'Erlang Processes paused frame'
+        Wait-Editor {
+            foreach ($node in $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'TreeViewItem'))) {
+                if ($node.Current.Name -like 'Mailbox*') {
+                    $node.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+                    return $true
+                }
+            }
+            return $false
+        } 'process mailbox'
+        Wait-Editor {
+            $null -ne $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, 'Empty'))
+        } 'empty queue'
+        Write-Output "PASS Visual Studio $backend Erlang Processes paused main and mailbox"
         $dte.ExecuteCommand('Debug.Autos')
         Wait-Editor { Test-DebugRow 'Autos' 'Args' } 'Autos Args'
         Write-Output "PASS Visual Studio $backend Autos Args (inline=$InlineValues)"
