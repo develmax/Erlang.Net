@@ -19,6 +19,27 @@ concurrency:
   group: delivery-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  examples:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      DOTNET_PROCESSOR_COUNT: '4'
+      DOTNET_DefaultStackSize: '2000000'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tools/Build
+            build
+            examples/Interop
+            licenses
+            docs/handbook
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
+      - run: ./examples/Interop/run-sketches.ps1
   build:
     runs-on: windows-2025-vs2026
     timeout-minutes: 120
@@ -47,14 +68,14 @@ jobs:
           if (!$vs) { throw 'Visual Studio 2026 required' }
           "VS_ROOT=$vs" >> $env:GITHUB_ENV
       - run: python tools/Build/test_delivery.py
-      - run: python tools/Build/delivery.py $env:VERSION_TAG
+      - run: python tools/Build/delivery.py $env:VERSION_TAG --separate-examples
       - uses: actions/upload-artifact@v4
         with:
           name: distribution
           path: artifacts/delivery/
           if-no-files-found: error
   publish:
-    needs: build
+    needs: [build, examples]
     if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component != 'check')
     runs-on: windows-2025-vs2026
     environment: release

@@ -146,7 +146,7 @@ def consume(version):
             print(f"PASS Orders {backend}: 42", flush=True)
 
 
-def build(version):
+def build(version, run_examples=True):
     FEED.mkdir(parents=True)
     props = ["-p:Version=" + version, "-p:PackageVersion=" + version, "-m:1"]
     with stamped(version):
@@ -166,7 +166,8 @@ def build(version):
             check_vsix(vsix, version, name == "VSCode")
             shutil.copyfile(vsix, OUT / f"Erlang.Net.{name}-{version}.vsix")
     consume(version)
-    run("pwsh", "-NoProfile", "-File", "examples/Interop/run-sketches.ps1")
+    if run_examples:
+        run("pwsh", "-NoProfile", "-File", "examples/Interop/run-sketches.ps1")
     shutil.make_archive(str(OUT / ("Erlang.Net-feed-" + version)), "zip", FEED)
     with (OUT / "SHA256SUMS").open("w", encoding="utf8", newline="\n") as sums:
         for file in sorted(OUT.rglob("*")):
@@ -179,4 +180,7 @@ def build(version):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag")
-    build(version_of(parser.parse_args().tag))
+    parser.add_argument("--separate-examples", action="store_true",
+                        help="CI runs the interop suite in a parallel required job")
+    options = parser.parse_args()
+    build(version_of(options.tag), not options.separate_examples)
