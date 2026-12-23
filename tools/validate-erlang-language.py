@@ -1,4 +1,5 @@
 """End-to-end LSP checks. Uses a disposable local workspace and the built server."""
+import argparse
 import json
 import subprocess
 import tempfile
@@ -221,10 +222,191 @@ run(X) -> #local{value=X}.
     assert len(query("references", "add", context=dict(includeDeclaration=False))) == len(refs) - 1
     assert call("erlang/indexStatus")["Parsed"] == count + 1
     print("PASS 250-module reference lookup, zero repeat parses and one invalidated module")
+    def codes(report):
+        return [d["code"] for d in report["diagnostics"]]
+
+    def actions(marker):
+        point = position(text, marker)
+        return call("textDocument/codeAction", textDocument=doc, range=dict(start=point, end=point))
+
+    def apply_action(marker, title):
+        action = next(a for a in actions(marker) if a["title"] == title)
+        edits = action["edit"]["changes"][main.as_uri()]
+        return change(*(dict(range=e["range"], text=e["newText"]) for e in reversed(edits)))
+
+    text = """-module(sample).
+-export([run/1]).
+-define(PAIR(X), {ok,X}).
+-define(A, 6).
+-if((?A * 7) =:= 42).
+-type result(T) :: {ok,T} | error.
+-spec run(atom()) -> result(integer()).
+run(Value) -> ?PAIR(no).
+-else.
+broken() -> does_not_exist().
+-endif.
+"""
+    result = change(dict(text=text))
+    assert set(codes(result)) == {"unused_var", "return-type"}, result
+    assert "broken/0" not in symbols()
+    assert "atom()" in query("hover", "Value")["contents"]["value"]
+    assert "unused_var" not in codes(apply_action("Value", "Mark Value as unused"))
+    print("PASS compiler EPP arithmetic condition, parameter macro, generic union, hover and unused variable edit")
+
+    text = '-module(sample).\n-export([go/0]).\ngo() -> ?UNKNOWN.\n'
+    result = change(dict(text=text))
+    assert codes(result).count("undefined") == 1, result
+    assert next(d for d in result["diagnostics"] if d["code"] == "undefined")["range"]["start"]["line"] == 2
+    assert "include" in codes(change(dict(text='-module(sample).\n-include("missing.hrl").\n')))
+    print("PASS EPP macro and include diagnostics with locations and no duplicate error")
+
+    text = '-module(sample).\n-behaviour(gen_server).\n'
+    diagnostics = change(dict(text=text))
+    assert codes(diagnostics) == ["missing-callback"] * 3, diagnostics
+    assert not codes(apply_action("behaviour", "Implement gen_server callbacks"))
+    assert "handle_call/3" in symbols() and "terminate/2" not in symbols()
+    print("PASS gen_server required and optional callbacks, create, export and relint")
+
+    contract = root / "contract.erl"
+    contract.write_text("-module(contract).\n-callback get(integer()) -> atom().\n"
+                        "-callback reset() -> ok.\n-optional_callbacks([reset/0]).\n")
+    text = """-module(sample).
+-behaviour(contract).
+-spec get(integer()) -> integer().
+get(X) -> X.
+"""
+    result = change(dict(text=text))
+    assert "callback-type" in codes(result) and codes(result).count("missing-callback") == 1, result
+    result = apply_action("behaviour", "Export contract callbacks")
+    assert "missing-callback" not in codes(result) and "callback-type" in codes(result), result
+    call("textDocument/didOpen", textDocument=dict(uri=contract.as_uri(), text="-module(contract).\n-callback get(integer()) -> integer().\n"))
+    assert "callback-type" not in codes(change(dict(text=text)))
+    call("textDocument/didClose", textDocument=dict(uri=contract.as_uri()))
+    print("PASS user behaviour, contract mismatch, export-only action and unsaved contract")
+
+    text = """-module(sample).
+-export([run/0]).
+-opaque id() :: integer().
+-export_type([id/0]).
+-spec accept(id()) -> ok.
+accept(_) -> ok.
+run() -> accept(bad).
+"""
+    assert "argument-type" in codes(change(dict(text=text)))
+    assert "argument-type" not in codes(change(dict(text=text.replace("accept(bad)", "accept(42)"))))
+    assert "undefined_type" in codes(change(dict(text=text.replace("accept(id())", "accept(absent())"))))
+    print("PASS opaque type, bad argument, valid argument and undefined type")
+
+    api = root / "api.erl"
+    api.write_text("-module(api).\n-export([load/1]).\n-spec load(integer()) -> atom().\nload(_) -> ok.\n")
+    text = "-module(sample).\n-export([start/0]).\nstart() -> api:load(bad).\n"
+    assert "argument-type" in codes(change(dict(text=text)))
+    print("PASS remote spec analysis from another workspace module")
+
+    for expression, marker, count in [
+        ("case X of {ok,Y} -> Y; {error,Y} -> Y end", "Y}", 2),
+        ("case X of a -> Y = 1; b -> Y = 2 end, Y", "Y =", 3),
+        ("receive {msg,Y} -> Y after 100 -> X end", "Y}", 2),
+        ("try X of {ok,Y} -> Y catch _:Y -> Y end", "Y}", 2),
+        ("[X*2 || X <- X]", "X*", 2),
+    ]:
+        text = "-module(sample).\n-export([run/1]).\nrun(X) -> " + expression + ".\n"
+        result = change(dict(text=text))
+        assert not [d for d in result["diagnostics"] if d["severity"] == 1], result
+        assert len(query("rename", marker, newName="Fresh")["changes"][main.as_uri()]) == count, expression
+    print("PASS case branch isolation and joining, receive, try/catch and comprehension bindings")
+    text = "-module(sample).\n-define(INVOKE, local()).\n-export([run/0]).\nrun() -> ?INVOKE.\nlocal() -> ok.\n"
+    change(dict(text=text))
+    try:
+        query("rename", "local() ->", newName="modified")
+        raise AssertionError("rename would leave a macro reference")
+    except ValueError:
+        pass
+    print("PASS macro-generated reference prevents partial function rename")
+    schema = root / "schema.erl"
+    schema.write_text("-module(schema).\n-export_type([value/0,secret/0]).\n-type value() :: integer().\n-opaque secret() :: atom().\n")
+    text = "-module(sample).\n-export([f/0]).\n-spec f() -> schema:value().\nf() -> bad.\n"
+    assert "return-type" in codes(change(dict(text=text)))
+    assert "return-type" not in codes(change(dict(text=text.replace("value()", "secret()").replace("bad.", "42."))))
+    print("PASS exported remote alias resolution and opaque boundary")
+
+    text = "-module(sample).\n-export([f/0]).\n-spec f() -> [integer()].\nf() -> [bad].\n"
+    assert "return-type" in codes(change(dict(text=text)))
+    assert "return-type" not in codes(change(dict(text=text.replace("[bad]", "[40+2]"))))
+    print("PASS list element and arithmetic typing")
+
+    text = '-module(sample).\n-export([run/0]).\n-include("body.hrl").\nrun() -> from_header().\n'
+    body = root / "body.hrl"
+    body.write_text("-define(VALUE,42).\nfrom_header() -> ?VALUE.\n")
+    assert not codes(change(dict(text=text)))
+    location = query("definition", "from_header")[0]
+    assert location["uri"] == body.as_uri() and location["range"]["start"]["line"] == 1, location
+    print("PASS expanded header function definition and line mapping")
+
+    if options.erlc:
+        import re
+        catalog = json.loads((server.parent / "otp.behaviours.json").read_bytes())
+        inventory = json.loads((Path(__file__).resolve().parents[1] / "docs/otp-inventory.json").read_bytes())
+        expected = {mod["Name"] for mod in inventory["Modules"] if mod["Callbacks"]}
+        assert set(catalog) == expected
+        assert all(re.fullmatch("[a-z][A-Za-z0-9_]*", name) for name in expected)
+        # Only the installed OTP modules are consulted. Never load any project code.
+        with tempfile.TemporaryDirectory(prefix="OTP contracts ") as isolated:
+            check = Path(isolated) / "contracts.erl"
+            check.write_text("""-module(contracts).
+-export([run/0]).
+run() ->
+  lists:foreach(fun(M) ->
+    Required = M:behaviour_info(callbacks) -- M:behaviour_info(optional_callbacks),
+    io:format("~s ~s~n", [M, lists:join(",", [io_lib:format("~s/~p", [N,A]) || {N,A} <- Required])])
+  end, [""" + ",".join(sorted(expected)) + "]).\n")
+            subprocess.run([options.erlc, check.name], cwd=isolated, check=True, timeout=30)
+            erl = Path(options.erlc).resolve().with_name("erl" + Path(options.erlc).suffix)
+            result = subprocess.run([str(erl), "-noshell", "-s", "contracts", "run", "-s", "init", "stop"],
+                                    cwd=isolated, check=True, stdout=subprocess.PIPE, timeout=45, text=True)
+            rows = result.stdout.splitlines()
+            assert len(rows) == len(expected)
+            for row in rows:
+                module, _, required = row.partition(" ")
+                names = {f"{fn['Name']}/{fn['Arity']}" for fn in catalog[module]}
+                assert set(required.split(",")) - {""} == names, module
+            print(f"PASS original OTP behaviour_info required callbacks: {len(rows)} modules, {sum(map(len, catalog.values()))} callbacks")
+
+        def compile_with_otp(source, success):
+            main.write_text(source)
+            result = subprocess.run([options.erlc, "-Werror", "sample.erl"], cwd=root,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+            assert (result.returncode == 0) == success, result.stdout
+
+        compile_with_otp(text, True)
+        text = "-module(sample).\n-behaviour(gen_server).\n"
+        compile_with_otp(text, False)
+        change(dict(text=text))
+        edits = next(a for a in actions("behaviour") if a["title"] == "Implement gen_server callbacks")["edit"]["changes"][main.as_uri()]
+        def absolute(source, point):
+            return sum(len(x) for x in source.splitlines(keepends=True)[:point["line"]]) + point["character"]
+
+        def edited(source, edits):
+            for e in sorted(edits, key=lambda e: absolute(source, e["range"]["start"]), reverse=True):
+                source = source[:absolute(source, e["range"]["start"])] + e["newText"] + source[absolute(source, e["range"]["end"]):]
+            return source
+
+        compile_with_otp(edited(text, edits), True)
+        print("PASS OTP erlc -Werror accepts header module and repaired gen_server, rejects incomplete behaviour")
+        text = "-module(sample).\n-export([run/1]).\nrun(X) -> case X of {ok,Y} -> Y; {error,Y} -> Y end.\n"
+        change(dict(text=text))
+        edits = query("rename", "Y}", newName="Value")["changes"][main.as_uri()]
+        compile_with_otp(edited(text, edits), True)
+        print("PASS OTP erlc -Werror accepts branch rename")
+
     call("shutdown")
     call("exit")
     assert proc.wait(timeout=5) == 0
 
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--erlc", help="Also compile the edited fixtures with this OTP erlc")
+options = parser.parse_args()
 
 with tempfile.TemporaryDirectory(prefix="Erlang language ") as folder:
     with subprocess.Popen(["dotnet", str(server)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:

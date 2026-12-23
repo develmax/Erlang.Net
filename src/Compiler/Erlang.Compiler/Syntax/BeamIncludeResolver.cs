@@ -30,6 +30,9 @@ internal sealed class BeamIncludeResolver(
             .ToArray();
     }
 
+    // When supplied, includes come exclusively from the editor snapshot.
+    internal Func<string, string, bool, (string Path, string Text)?>? Snapshot { get; init; }
+
     internal ErlangDebugMap? DebugMap { get; set; }
 
     internal string? SourceArgument => pathMap?.SourceArgument;

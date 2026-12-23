@@ -28,6 +28,11 @@ internal sealed class Workspace : IDisposable
     private readonly HashSet<string> files = new(Paths);
     private readonly Dictionary<string, FileSystemWatcher> watchers = new(Paths);
     private readonly ConcurrentQueue<string> updates = new();
+
+    public bool BlocksRename(Function key) => cache.Values.Any(x => x.BlocksRename(key));
+
+    public IEnumerable<string> PendingBuffers => buffers.Keys.Where(path => !cache.ContainsKey(path));
+
     public bool Unresolved => Partial || cache.Values.Any(d => d.Tokens.Count == 0);
 
     public int Parsed { get; private set; }
@@ -198,7 +203,14 @@ internal sealed class Workspace : IDisposable
     private void Invalidate(string path)
     {
         Drop(path);
-        if (!path.EndsWith(".hrl")) return;
+        if (!path.EndsWith(".hrl"))
+        {
+            string name = Path.GetFileNameWithoutExtension(path);
+            foreach (var pair in cache.ToArray())
+                if (pair.Value.Dependencies.Contains(name)) Drop(pair.Key);
+
+            return;
+        }
         foreach (var pair in cache.ToArray())
             if (pair.Value.Headers.Contains(path, Paths) || pair.Value.MissingHeader) Drop(pair.Key);
     }
@@ -234,7 +246,7 @@ internal sealed class Workspace : IDisposable
         var suffix = "/" + name.Replace('\\', '/');
         if (library) candidates.AddRange(files.Where(x => x.Replace('\\', '/').EndsWith(suffix, StringComparison.Ordinal)));
         foreach (var file in candidates)
-            if ((files.Contains(file) || buffers.ContainsKey(file)) && Read(file) is { } source) return (file, source);
+            if ((files.Contains(file) || buffers.ContainsKey(file) || Libraries.ContainsValue(file)) && Read(file) is { } source) return (file, source);
         if (library && Libraries.TryGetValue(name, out var bundled) && Read(bundled) is { } text)
             return (bundled, text);
 
@@ -260,7 +272,10 @@ internal sealed class Workspace : IDisposable
             owners.Add(doc);
         }
 
-        return cache[path] = doc;
+        cache[path] = doc;
+        if (buffers.ContainsKey(path)) doc.Analyze(this);
+
+        return doc;
     }
 
     public IEnumerable<string> ModuleNames() => files.Concat(buffers.Keys).Where(x => x.EndsWith(".erl"))
@@ -270,6 +285,7 @@ internal sealed class Workspace : IDisposable
     {
         foreach (var path in buffers.Keys.Concat(files).Distinct(Paths))
         {
+            if (!path.EndsWith(".erl")) continue;
             if (cache.TryGetValue(path, out var known))
             {
                 if (known.Module == module) yield return known;

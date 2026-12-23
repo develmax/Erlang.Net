@@ -40,7 +40,7 @@ module.exports = function connect(context, output, selector) {
         if (message.method === 'textDocument/publishDiagnostics') {
             const p = message.params;
             diagnostics.set(vscode.Uri.parse(p.uri), p.diagnostics.map(d => {
-                const item = new vscode.Diagnostic(range(d.range), d.message, vscode.DiagnosticSeverity.Error);
+                const item = new vscode.Diagnostic(range(d.range), d.message, d.severity === 2 ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error);
                 item.source = d.source;
                 item.code = d.code;
                 return item;
@@ -72,7 +72,7 @@ module.exports = function connect(context, output, selector) {
     const semantic = new vscode.EventEmitter();
     context.subscriptions.push(semantic);
     const ready = request('initialize', {
-        processId: process.pid, capabilities: {},
+        processId: process.pid, capabilities: { textDocument: { publishDiagnostics: {} } },
         workspaceFolders: vscode.workspace.workspaceFolders?.map(f => ({ name: f.name, uri: f.uri.toString() }))
     }).then(response => {
         const legend = response.capabilities.semanticTokensProvider.legend;

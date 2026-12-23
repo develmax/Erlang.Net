@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2665 - Compiler-backed editor analysis
+
+Both editor clients use compiler EPP, erl_lint, bounded type analysis, callback contract checks and compiler-checked rename edits. OTP behaviour_info matched 210 required callbacks in 57 modules. [Evidence](validation/part-2665/README.md).
+
 ## Part 2664 - Shared Erlang IntelliSense
 
 Both IDEs use the same local OTP catalog and incremental language index. Added semantic classification, signatures, workspace search, header completion, static rename and export actions. [Evidence](validation/part-2664/README.md).

@@ -72,7 +72,7 @@ internal sealed partial class Document
                 enabled = branch.Parent;
                 continue;
             }
-            if (!enabled)
+            if (!(depth == 0 && directive is not ("define" or "undef" or "include" or "include_lib") ? Active(form, enabled) : enabled))
             {
                 if (depth == 0) foreach (var token in form) Inactive.Add(token.Start);
                 continue;

@@ -13,6 +13,7 @@ var input = new BufferedStream(Console.OpenStandardInput());
 var output = Console.OpenStandardOutput();
 using var workspace = new Workspace();
 bool shutdown = false;
+bool related = false;
 
 while (Read() is { } request)
 {
@@ -37,6 +38,8 @@ object? Dispatch(string? method, JsonElement p)
 {
     if (method == "initialize")
     {
+        related = p.TryGetProperty("capabilities", out var caps) && caps.TryGetProperty("textDocument", out var client) &&
+            client.TryGetProperty("publishDiagnostics", out _);
         if (p.TryGetProperty("workspaceFolders", out var folders) && folders.ValueKind == JsonValueKind.Array)
             foreach (var folder in folders.EnumerateArray()) AddRoot(folder.GetProperty("uri").GetString());
         if (p.TryGetProperty("rootUri", out var root)) AddRoot(root.GetString());
@@ -98,6 +101,19 @@ object? Dispatch(string? method, JsonElement p)
         };
         workspace.Change(path, text);
         var diagnostics = text == null ? [] : workspace.Get(path)!.Diagnostics;
+        if (related)
+        {
+            foreach (var affected in workspace.PendingBuffers.ToArray())
+            {
+                var updated = workspace.Get(affected)!.Diagnostics;
+                Send(new
+                {
+                    jsonrpc = "2.0",
+                    method = "textDocument/publishDiagnostics",
+                    @params = new { uri = new Uri(affected).AbsoluteUri, diagnostics = updated }
+                });
+            }
+        }
         Send(new { jsonrpc = "2.0", method = "textDocument/publishDiagnostics", @params = new { uri, diagnostics } });
 
         return null;

@@ -69,7 +69,28 @@ Both VSIX packages launch Erlang.LanguageServer on .NET 10 over standard input a
 
 The build derives a local catalog from [the OTP inventory](otp-inventory.json), retained OTP source specifications and available short descriptions. The two clients share the same data and bundled public headers. No external OTP installation or network lookup is required for these suggestions. OTP API presence is independent of execution support on either .NET engine. Parameters without a usable spec are numbered. BIF suggestions can include functions requiring explicit qualification.
 
-The editor evaluates local includes, include_lib paths, simple module aliases and conditional forms such as `-ifdef`, `-ifndef`, `-if(defined(NAME))`, `-elif(?OTP_RELEASE >= 29)`, `-else`, `-endif` and `-undef`. This is a source index. Build for full EPP expansion, parse transforms, configured include paths and compiler diagnostics. Dynamic calls and generated forms may be absent from references. Variable renames distinguish simple anonymous fun parameters from captures. Complex branches, macro-dependent bindings and comprehensions are rejected for variable rename. Function edits cover statically resolved names, arity references, specs, imports and exports in the indexed workspace. Quoted function names and ambiguous definitions require manual review.
+### Semantic analysis and safe edits
+
+The language server uses the same translated EPP parse pass as the compiler, followed by erl_lint. Analysis uses the current text of open buffers, local includes and bundled OTP headers. Nested and parameterized macros, conditional expressions, include guards and file annotations reach the compiler before type and binding analysis. Source-oriented completion still uses the lexer and a lightweight directive index for incomplete text. Build with the SDK to apply project-specific definitions, additional search paths and parse transforms. The editor does not execute project transforms.
+
+For example, paste the following into a file called semantic.erl.
+
+```erlang
+-module(semantic).
+-behaviour(gen_server).
+-export([run/0]).
+-spec run() -> integer().
+run() -> bad.
+```
+
+1. Inspect the three missing callbacks and the incompatible return in Visual Studio Error List or VS Code Problems.
+2. Invoke Quick Actions on `-behaviour` (Ctrl+. with the default shortcuts). Choose **Implement gen_server callbacks**. The editor adds exports and stubs for init/1, handle_call/3 and handle_cast/2. Replace each `erlang:error(not_implemented)` with real logic before calling the server. Existing definitions are preserved. An unexported existing callback only needs an export.
+3. Replace `bad` with `42` to clear the independent type warning. On an unused variable, the editor can prefix the name with an underscore if that name is available.
+4. Hover over a typed argument or a local call. The editor follows local specs, type aliases, tuple and list shapes, unions and selected remote contracts. It checks simple arguments and returned values and keeps exported opaque representations private across modules. Unknown values and unsupported flows remain conservative. This is not a proof of type safety. OTP behaviour matching uses required names and arities. Typed callback comparisons use source contracts from the workspace.
+
+Rename uses compiler clause bindings, including simple fun shadowing, joined and independent case branches, receive, try/catch and list comprehensions. The compiler rechecks the affected source after proposed edits. The editor refuses unsafe or ambiguous cases such as macro-generated references, colliding names and unsupported patterns. Review changes before applying them. Dynamic calls, generated functions and references outside the indexed project may not be identifiable. When EPP cannot finish, partial source navigation can remain available.
+
+See the [semantic validation record](validation/part-2665/README.md) for scope and host tests.
 
 The server applies UTF-16 edits in sequence, relexes the changed document and invalidates dependents of changed headers. It watches the workspace roots supplied at initialization, falling back to the first document directory. Reopen the workspace after changing roots. A first global query can populate the index lazily. Discovery excludes typical build directories, links and hidden entries. Disk files above 2 MiB and very large workspaces (8192 discovery budget) may produce partial results. Workspace symbol queries return up to 512 matches.
 

@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2665 - Compiler-backed editor analysis
+
+Editor analysis uses default compiler options and current workspace snapshots. It does not execute parse transforms or project build scripts. Unknown types, opaque boundaries and complex value flows can hide errors. Generated stubs raise not_implemented. [Evidence](validation/part-2665/README.md).
+
 ## Part 2664 - Shared Erlang IntelliSense
 
 The editor processes a subset of EPP conditionals, includes and simple aliases. Runtime-dependent dispatch and generated identifiers can evade static rename. The full compiler remains authoritative for build diagnostics. [Evidence](validation/part-2664/README.md).

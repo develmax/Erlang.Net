@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Erlang.CompilerPasses" />
+    <InternalsVisibleTo Include="Erlang.LanguageServer" />
   </ItemGroup>
   <Import Project="ClrSources.props" />
   <ItemGroup>

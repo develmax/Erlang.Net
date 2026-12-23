@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense)
+param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics)
 $ErrorActionPreference = 'Stop'
 $Sample = (Resolve-Path $Sample).Path
 $file = Join-Path $Sample 'src/demo.erl'
@@ -109,4 +109,38 @@ if ($IntelliSense) {
     }
     Wait-Editor { Test-EditorPopup '^mapfoldl/3' } 'module completion'
     Write-Output 'PASS Visual Studio 2026 lists module completion'
+}
+
+if ($Semantics) {
+    if (!$IntelliSense) { throw 'Use -Semantics together with -IntelliSense.' }
+    $fixture = Join-Path $Sample 'semantic.erl'
+    if (Test-Path $fixture) { throw 'Run in a fresh disposable sample directory.' }
+    @('-module(semantic).', '-behaviour(gen_server).', '-export([run/0]).',
+      '-spec run() -> integer().', 'run() -> bad.') | Set-Content $fixture
+    $dte.ItemOperations.OpenFile($fixture) | Out-Null
+    Wait-Editor { $dte.ActiveDocument.FullName -eq $fixture } 'semantic fixture'
+    $doc = $dte.ActiveDocument
+    $dte.ExecuteCommand('View.ErrorList')
+    Wait-Editor { (Test-EditorPopup 'gen_server callback handle_cast/2 is missing') -and
+        (Test-EditorPopup 'run/0 returns bad, expected integer') } 'callback and type warnings'
+    Write-Output 'PASS Visual Studio Error List callback and type warnings'
+    $doc.Activate()
+    $doc.Selection.MoveToLineAndOffset(2, 3)
+    $dte.ExecuteCommand('View.QuickActions')
+    Wait-Editor { Test-EditorPopup 'Implement gen_server callbacks' } 'callback action'
+    $window = $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId)) |
+        Where-Object { $_.Current.Name -like '*semantic.erl*Visual Studio*' } | Select-Object -First 1
+    $action = $window.FindAll($scope::Descendants, $cond::new($ae::ClassNameProperty, 'LightBulbMenuItem')) |
+        Where-Object { $_.Current.Name -like 'Implement gen_server callbacks*' } | Select-Object -First 1
+    $action.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Wait-Editor { $doc.Saved -eq $false -and !(Test-EditorPopup 'gen_server callback handle_cast/2 is missing') } 'callback edit'
+    if (!(Test-EditorPopup 'run/0 returns bad, expected integer')) { throw 'Type warning must remain' }
+    Write-Output 'PASS Visual Studio applied callback action and preserved independent type warning'
+    $doc.Selection.MoveToLineAndOffset(6, 10)
+    $doc.Selection.MoveToLineAndOffset(6, 13, $true)
+    if ($doc.FullName -ne $fixture -or $doc.Selection.Text -ne 'bad') { throw 'Unexpected editor state' }
+    $doc.Selection.Text = '42'
+    $doc.Save() | Out-Null
+    Wait-Editor { !(Test-EditorPopup 'run/0 returns bad, expected integer') } 'type recovery'
+    Write-Output 'PASS Visual Studio type diagnostic cleared after correction'
 }

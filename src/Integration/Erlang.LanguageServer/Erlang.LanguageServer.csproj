@@ -8,7 +8,7 @@
   </ItemGroup>
   <Target Name="BuildOtpCatalog" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'"
           Inputs="$(TargetPath);$(MSBuildThisFileDirectory)../../../docs/otp-inventory.json;@(OtpSource)"
-          Outputs="$(TargetDir)otp.api.json">
+          Outputs="$(TargetDir)otp.api.json;$(TargetDir)otp.behaviours.json">
     <Exec Command="dotnet &quot;$(TargetPath)&quot; --catalog &quot;$(MSBuildThisFileDirectory)../../..&quot;" />
   </Target>
   <ItemGroup>

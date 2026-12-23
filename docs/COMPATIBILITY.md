@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2665 - Compiler-backed editor analysis
+
+Editor analysis shares the translated OTP 29.2.1 EPP boundary. Behaviour validation compares required name/arity sets. Neither the callback catalog nor type inference changes runtime export coverage. [Evidence](validation/part-2665/README.md).
+
 ## Part 2664 - Shared Erlang IntelliSense
 
 The catalog describes OTP 29.2.1 declarations. It confers no runtime compatibility or MFA registration. No changes to runtime engines, compiler output or the SDK package. [Evidence](validation/part-2664/README.md).

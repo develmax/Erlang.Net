@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2665 - Compiler-backed editor analysis
+
+Share compiler parsing with the language server. Use an in-memory include resolver, keep parse transforms out of editor analysis, and recheck proposed renames with the compiler. Report disjoint inferred types as warnings. [Evidence](validation/part-2665/README.md).
+
 ## Part 2664 - Shared Erlang IntelliSense
 
 Generate completion metadata from the pinned inventory and Erlang source specifications at build time. Keep application execution and language-server analysis separate. Use the compiler lexer, cache documents and invalidate dependent modules on header edits. [Evidence](validation/part-2664/README.md).

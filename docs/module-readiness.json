@@ -35431,6 +35431,7 @@
       "Status": "Partially compatible",
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2665 shares compiler EPP and lint with the language server. No runtime export changes.",
         "Part 2664 adds editor intelligence from pinned OTP sources. Completion entries do not register runtime exports.",
         "Part 2663 integrates Erlang projects and a shared language server with the editors. Runtime exports are unchanged.",
         "Part 2662 moves debugger locations to expanded compiler forms and adds a Visual Studio 2026 editor integration. No runtime MFA changes.",

@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2665 - Compiler-backed semantic services
+
+The editor reuses the existing internal compiler passes through friend assembly access. Its virtual source snapshot handles includes. Code generation and parse transforms stay outside the editor analysis boundary. No new runtime or package dependency.
+
 ## Part 2664 - Bundled OTP editor metadata
 
 Generate a local catalog from the pinned OTP 29.2.1 sources, ship the retained include files and OTP license in both extensions. No new library or service dependency. Keep the editor payload out of the application runtime.

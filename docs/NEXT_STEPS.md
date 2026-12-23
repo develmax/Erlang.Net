@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2665 - Compiler-backed editor analysis
+
+Map project-specific definitions and include search paths into editor EPP. Extend guarded overloads, record and map field inference, remote type constraints and safe rename support for generated forms. [Evidence](validation/part-2665/README.md).
+
 ## Part 2664 - Shared Erlang IntelliSense
 
 Extend editor mappings to full compiler EPP output, add clause flow for case and receive and measure latency on very large OTP workspaces. Continue the property and package mutation checks from part 2663. [Evidence](validation/part-2664/README.md).

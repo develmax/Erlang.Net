@@ -64,6 +64,30 @@ exports.run = async function () {
             new vscode.Range(1, 0, 1, 3), 'refactor.rewrite');
         assert(actions.some(a => a.title === 'Export run/1'));
         log('PASS VS Code export refactoring');
+        await replace('-module(demo).\n-behaviour(gen_server).\n');
+        await expectErrors(3);
+        assert(errors().every(d => d.severity === vscode.DiagnosticSeverity.Warning && d.code === 'missing-callback'));
+        const fixes = await vscode.commands.executeCommand('vscode.executeCodeActionProvider', file,
+            new vscode.Range(1, 1, 1, 10), 'quickfix', 10);
+        const implement = fixes.find(a => a.title === 'Implement gen_server callbacks');
+        assert(implement?.edit && await vscode.workspace.applyEdit(implement.edit));
+        await expectErrors(0);
+        assert(document.getText().includes('handle_call(_Arg1, _Arg2, _Arg3)'));
+        log('PASS VS Code callback warnings, apply missing implementations and reanalyze');
+        await replace('-module(demo).\n-export([run/1]).\n-define(M(X),{ok,X}).\n-type t(A) :: {ok,A}.\n-spec run(atom()) -> t(integer()).\nrun(X) -> ?M(X).\n');
+        await expectErrors(1);
+        assert.equal(errors()[0].code, 'return-type');
+        const inferred = await vscode.commands.executeCommand('vscode.executeHoverProvider', file, new vscode.Position(5, 4));
+        assert(inferred.some(h => h.contents.some(c => c.value?.replaceAll('\\', '').replace(/&nbsp;|\s/g, ' ').includes('X :: atom()'))), JSON.stringify(inferred.map(h => h.contents.map(c => c.value))));
+        log('PASS VS Code macro result type and inferred variable hover');
+        await replace('-module(demo).\n-export([run/1]).\nrun(X) -> case X of {ok,Y} -> Y; {error,Y} -> Y end.\n');
+        await expectErrors(0);
+        const branch = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file,
+            new vscode.Position(2, document.lineAt(2).text.indexOf('Y')), 'Result');
+        assert.equal(branch.entries()[0][1].length, 2);
+        assert(await vscode.workspace.applyEdit(branch));
+        assert(document.getText().includes('{ok,Result} -> Result; {error,Y} -> Y'));
+        log('PASS VS Code branch-safe rename edits applied');
         await replace(original + '\nbad() -> "unterminated');
         await expectErrors(1);
         await replace(original);

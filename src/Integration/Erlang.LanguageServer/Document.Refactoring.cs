@@ -56,10 +56,12 @@ internal sealed partial class Document
             var clause = Clause(offset);
             if (clause.Count == 0 || !clause.Contains(token) || !Symbols.Any(x => x.Definition && x.Start == clause[0].Start)) return null;
             var matches = Bindings(clause, token, rename);
-            if (hover) return Info(token.Text);
+            if (hover) return Info(variableTypes.TryGetValue(token.Start, out var inferred) ? $"{token.Text} :: {inferred}" : token.Text);
             if (!rename) return (definition ? matches.Take(1) : matches.Skip(include ? 0 : 1)).Select(t => Location(this, t.Start, t.End));
             if (clause.Any(t => t.Kind == "variable" && t.Text == replacement))
                 throw new ArgumentException("The name already occurs in this clause.");
+            if (unsafeVariables.Contains(token.Text)) throw new ArgumentException("Cannot rename an unsafe or unbound variable.");
+            if (replacement != null) ValidateRename(workspace, matches.Select(t => (t.Start, t.End)), replacement);
             foreach (var t in matches) Edit(this, t.Start, t.End);
         }
         else
@@ -70,9 +72,19 @@ internal sealed partial class Document
             {
                 var otp = Catalog.For(item.Key.Module).FirstOrDefault(x => x.Key == item.Key);
 
-                return Info($"{item.Key.Module}:{item.Key.Label}" + (otp == null ? "" : $"\n{otp.Signature}\n{otp.Documentation}"));
+                return Info($"{item.Key.Module}:{item.Key.Label}{DescribeTypes(item.Key)}" + (otp == null ? "" : $"\n{otp.Signature}\n{otp.Documentation}"));
             }
             var docs = workspace.References(item.Key).ToArray();
+            if (definition)
+            {
+                foreach (var owner in docs)
+                    if (owner.included.TryGetValue(item.Key, out var site) && workspace.Get(site.File) is { } header)
+                    {
+                        int at = header.SourceOffset(site.Location);
+
+                        return new[] { Location(header, at, header.EndAt(at)) };
+                    }
+            }
             var hits = (from doc in docs
                         from symbol in doc.Symbols
                         where symbol.Key == item.Key
@@ -80,11 +92,14 @@ internal sealed partial class Document
             if (!rename)
                 return hits.Where(x => x.symbol.Definition ? include : !definition)
                     .Select(x => Location(x.doc, x.symbol.Start, x.symbol.End));
-            if (workspace.Unresolved || token.Kind != "atom" || hits.Where(x => x.symbol.Definition).Select(x => x.doc).Distinct().Count() != 1)
+            if (workspace.BlocksRename(item.Key) || docs.Any(d => d.incomplete) || workspace.Unresolved || token.Kind != "atom" || hits.Where(x => x.symbol.Definition).Select(x => x.doc).Distinct().Count() != 1)
                 throw new ArgumentException("Rename needs a unique workspace definition and a complete index.");
             if (replacement != null && (workspace.References(item.Key with { Name = replacement }).Any() ||
                 Catalog.For("erlang").Any(e => e.Bif && e.Name == replacement && e.Parameters.Length == item.Key.Arity)))
                 throw new ArgumentException("The target name and arity are already in use.");
+            if (replacement != null)
+                foreach (var group in hits.GroupBy(x => x.doc))
+                    group.Key.ValidateRename(workspace, group.Select(x => (x.symbol.Start, x.symbol.End)), replacement);
             foreach (var (doc, symbol) in hits)
             {
                 if (doc.Text[symbol.Start] == '\'') throw new ArgumentException("Quoted references require manual review.");
@@ -100,7 +115,7 @@ internal sealed partial class Document
     {
         var implemented = Symbols.Where(x => x.Definition).Select(x => x.Key).ToHashSet();
 
-        return Symbols.Where(x => !x.Definition && Exports.Contains(x.Key) && !implemented.Contains(x.Key)
+        return Symbols.Where(x => !x.Definition && Exports.Contains(x.Key) && !implemented.Contains(x.Key) && !definitions.Contains(x.Key)
             && x.Key.Arity is >= 0 and <= 255 && Text[x.Start] != '\'' &&
             Tokens.ElementAtOrDefault(TokenAt(x.Start) + 1)?.Text == "/").DistinctBy(x => x.Key);
     }
@@ -108,6 +123,12 @@ internal sealed partial class Document
     public object[] Fixes(int start, int end)
     {
         var fixes = new List<object>();
+        foreach (var action in suggestions.Where(a => a.Start <= end && a.End >= start))
+        {
+            var changes = new Dictionary<string, object[]> { [new Uri(FilePath).AbsoluteUri] = action.Changes };
+            fixes.Add(new { title = action.Title, kind = "quickfix", edit = new { changes } });
+        }
+        if (incomplete) return [];
         foreach (var fn in Symbols.Where(x => x.Definition && x.Start <= end && x.End >= start && !Exports.Contains(x.Key)))
         {
             var changes = new Dictionary<string, object[]>();

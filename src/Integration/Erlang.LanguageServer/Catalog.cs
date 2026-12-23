@@ -17,6 +17,12 @@ internal static class Catalog
         public string Signature => $"{Module}:{Name}({string.Join(", ", Parameters)})";
     }
 
+    private static string BehaviourFile => Path.Combine(AppContext.BaseDirectory, "otp.behaviours.json");
+    private static readonly Lazy<Dictionary<string, Function[]>> Behaviours = new(() =>
+        JsonSerializer.Deserialize<Dictionary<string, Function[]>>(File.ReadAllBytes(BehaviourFile))!);
+
+    public static Function[]? Required(string module) => Behaviours.Value.GetValueOrDefault(module);
+
     private static string FileName => Path.Combine(AppContext.BaseDirectory, "otp.api.json");
 
     private static readonly Lazy<ILookup<string, Entry>> Entries = new(() =>
@@ -30,8 +36,14 @@ internal static class Catalog
     // function types do not change the exported arity.
     private static string[]? Parameters(string source, int start)
     {
-        int end = source.IndexOf(".\n", start, StringComparison.Ordinal);
-        if (end < 0 || end - start > 16384) return null;
+        int end = start;
+        while (end < source.Length && end - start <= 16384)
+        {
+            end = source.IndexOf('.', end);
+            if (end < 0 || end + 1 == source.Length || char.IsWhiteSpace(source[end + 1]) || source[end + 1] == '%') break;
+            end++;
+        }
+        if (end < 0 || end >= source.Length || end - start > 16384) return null;
         string spec = source[start..(end + 1)];
         List<Erlang.Compiler.Token> tokens;
         try
@@ -113,6 +125,9 @@ internal static class Catalog
             );
         }
 
+        var contracts = new SortedDictionary<string, Function[]>();
+        var callbacks = new Regex(@"(?m)^-callback\s+([a-z]\w*|'[^']+')\s*\(");
+        var optional = new Regex(@"(?ms)^-optional_callbacks\s*\((.*?)\)\s*\.");
         var specs = new Regex(@"(?m)^-spec\s+([a-z]\w*)\s*\(");
         var sources = Directory.EnumerateFiles(Path.Combine(
             root,
@@ -125,6 +140,15 @@ internal static class Catalog
         {
             string module = Path.GetFileNameWithoutExtension(path);
             var source = File.ReadAllText(path).ReplaceLineEndings("\n");
+            var declared = callbacks.Matches(source).Select(m =>
+                (Name: m.Groups[1].Value, Args: Parameters(source, m.Index + m.Length)))
+                .Where(x => x.Args != null).Select(x => new Function(module, x.Name, x.Args!.Length)).Distinct().ToArray();
+            if (declared.Length != 0)
+            {
+                var omitted = optional.Matches(source).SelectMany(m => Regex.Matches(m.Groups[1].Value, @"([a-z]\w*|'[^']+')\s*[/,]\s*(\d+)"))
+                    .Select(m => new Function(module, m.Groups[1].Value, int.Parse(m.Groups[2].Value))).ToHashSet();
+                contracts[module] = declared.Where(x => !omitted.Contains(x)).ToArray();
+            }
             foreach (Match spec in specs.Matches(source))
             {
                 var args = Parameters(source, spec.Index + spec.Length);
@@ -145,6 +169,7 @@ internal static class Catalog
                 entries[key] = entry with { Parameters = args, Documentation = entry.Documentation + summary };
             }
         }
+        File.WriteAllBytes(BehaviourFile, JsonSerializer.SerializeToUtf8Bytes(contracts));
         File.WriteAllBytes(FileName, JsonSerializer.SerializeToUtf8Bytes(entries.Values,
             new JsonSerializerOptions { IgnoreReadOnlyProperties = true }));
         Console.WriteLine($"OTP exports and BIFs: {entries.Count}, documented: {entries.Values.Count(x => x.Documentation.Contains('\n'))}");

@@ -6,7 +6,7 @@
     <Error Condition="!Exists('$(ServerBin)/Erlang.LanguageServer.dll')" Text="Build Erlang.LanguageServer in Release before packing." />
     <ItemGroup>
       <Header Include="$(ServerBin)/headers/**/*.hrl" />
-      <ServerFile Include="$(ServerBin)/*.dll;$(ServerBin)/Erlang.LanguageServer.*json;$(ServerBin)/otp.api.json" />
+      <ServerFile Include="$(ServerBin)/*.dll;$(ServerBin)/Erlang.LanguageServer.*json;$(ServerBin)/otp.api.json;$(ServerBin)/otp.behaviours.json" />
     </ItemGroup>
     <Copy SourceFiles="$(MSBuildThisFileDirectory)../../licenses/OTP-LICENSE.txt" DestinationFolder="$(ServerStage)/server" />
     <Copy SourceFiles="@(Header)" DestinationFiles="@(Header->'$(ServerStage)/server/headers/%(RecursiveDir)%(Filename)%(Extension)')" />

@@ -27,6 +27,8 @@ internal sealed partial class Document
 
         try
         {
+            if (path.EndsWith(".erl") && (validate || text.Contains("-export_type") || text.Contains("-spec") || text.Contains("-behaviour") || text.Contains("-behavior") || text.Contains("-callback") || text.Contains('?') || text.Contains("-if") || text.Contains("-include")))
+                Expand(workspace);
             var tokens = Process(
                 workspace,
                 path,
@@ -34,24 +36,7 @@ internal sealed partial class Document
                 0
             );
             Index(tokens);
-            if (validate && path.EndsWith(".erl") && !MissingHeader && !text.Contains('?') && !text.Contains("-compile"))
-            {
-                foreach (var symbol in MissingExports())
-                    Diagnostics.Add(new
-                    {
-                        range = Range(symbol.Start, symbol.End),
-                        severity = 1,
-                        code = "missing-export",
-                        source = "Erlang.Net",
-                        message = $"Exported function {symbol.Key.Label} is undefined."
-                    });
-            }
-            // Parsing unexpanded directives produces misleading errors.
-            if (validate && path.EndsWith(".erl") && !text.Contains('?') &&
-                !text.Contains("-include") && !text.Contains("-define") && !text.Contains("-if"))
-            {
-                new Parser(text).ParseModule();
-            }
+            if (parsed) IndexForms();
         }
         catch (CompileException error)
         {

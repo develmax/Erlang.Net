@@ -112,7 +112,12 @@ internal sealed class PassSourceFiles(
     )
     {
         Input parent = open.Peek();
-        BeamResolvedInclude? resolved = localOnly
+        var buffer = resolver?.Snapshot?.Invoke(parent.Physical, request, library);
+        if (resolver?.Snapshot != null && buffer == null)
+        {
+            return new object[] { "error", "enoent" };
+        }
+        BeamResolvedInclude? resolved = buffer is { } file ? new BeamResolvedInclude(file.Path, file.Path) : localOnly
             ? resolver?.ResolveBesideSource(parent.Physical, parent.Argument, request)
             : resolver?.ResolveInclude(
                 Argument,
@@ -153,7 +158,7 @@ internal sealed class PassSourceFiles(
         var child = new Input(
             resolved.PhysicalPath,
             recorded,
-            ReadInput(resolved.PhysicalPath),
+            buffer is { } data ? Encoding.UTF8.GetBytes(data.Text) : ReadInput(resolved.PhysicalPath),
             Each(modes).Contains("binary")
         );
         open.Push(child);
