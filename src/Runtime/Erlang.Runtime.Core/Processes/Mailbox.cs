@@ -23,10 +23,10 @@ public sealed partial class Mailbox
     internal Func<long>? SuspensionTime { get; init; }
     internal Func<bool>? ExecutionBlocked { get; init; }
     internal Action? MessageReceived { get; init; }
-    internal Action<Term, Term?>? MessageAdmitted { get; init; }
-    internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot593 { get; init; }
+    internal Action<Term, Term?>? MessageAdmitted { get; set; }
+    internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot593 { get; set; }
     internal Action<int>? QueueLengthChanged { get; init; }
-    internal Action<Term, SequenceTraceToken?, bool>? TraceReceived { get; init; }
+    internal Action<Term, SequenceTraceToken?, bool>? TraceReceived { get; set; }
     internal Action? ReceiveTimedOut { get; init; }
     internal Action<bool>? WaitingStateChanged { get; init; }
 

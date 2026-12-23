@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2671 - Process debugging and native variable windows
+
+Use the matching SDK, Runtime.Core and editor extension. Rebuild debug targets and refresh local NuGet caches when reusing a development version. Existing production entry points and OTP registrations are unchanged. Local CLR and BEAM-on-.NET sessions support per-process inspection. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 Rebuild with the matching SDK to include optional record field metadata. Unavailable or conflicting layouts retain positional tuple access. Normal execution and publication remain separate from the debug adapter. [Evidence](validation/part-2670/README.md).

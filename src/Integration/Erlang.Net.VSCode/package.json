@@ -118,7 +118,7 @@
         },
         "erlangNet.debug.inlineValues": {
           "type": "boolean",
-          "default": true,
+          "default": false,
           "description": "Show bound values beside the paused statement."
         },
         "erlangNet.debug.highlightChanges": {
@@ -137,6 +137,11 @@
           "maximum": 12,
           "default": 5,
           "description": "Maximum inline previews at the current stop."
+        },
+        "erlangNet.highlighting.palette": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use distinct Erlang function and variable colors in visible code. Disable to inherit theme token colors."
         }
       }
     },
@@ -165,6 +170,33 @@
         "defaults": {
           "dark": "#FFD166",
           "light": "#925600",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.localFunction",
+        "description": "Erlang localFunction",
+        "defaults": {
+          "dark": "#E7BB83",
+          "light": "#884C13",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.libraryFunction",
+        "description": "Erlang libraryFunction",
+        "defaults": {
+          "dark": "#91C9BA",
+          "light": "#176957",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.variable",
+        "description": "Erlang variable",
+        "defaults": {
+          "dark": "#D4C2E9",
+          "light": "#614285",
           "highContrast": "editor.foreground"
         }
       }

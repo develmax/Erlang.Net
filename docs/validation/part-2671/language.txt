@@ -1,0 +1,37 @@
+PASS include_lib, active forms and module macro navigation
+PASS record names, fields and bundled OTP header macros
+PASS OTP documentation, completion and nested signature
+PASS semantic classification and inactive branch
+PASS scoped rename, export, spec, arity isolation and invalid identifier
+PASS cache reuse, unsaved header invalidation and close recovery
+PASS exported function diagnostic, apply stub and revalidate
+PASS UTF-16 ranged update after astral character and CRLF
+PASS external file creation and deletion
+PASS OTP_RELEASE elif, fun parameter shadowing and captured outer variables
+PASS typed multiline OTP spec with nested terms
+PASS workspace symbol lookup with module and arity
+PASS import, implicit fun reference and removal of stale call from reverse index
+PASS refusal of variable capture and unsaved function collision
+PASS bounded recursive include and local record navigation
+PASS semantic range starts at document-relative line and skips calls in comments
+PASS 250-module reference lookup, zero repeat parses and one invalidated module
+PASS compiler EPP arithmetic condition, parameter macro, generic union, hover and unused variable edit
+PASS EPP macro and include diagnostics with locations and no duplicate error
+PASS gen_server required and optional callbacks, create, export and relint
+PASS user behaviour, contract mismatch, export-only action and unsaved contract
+PASS opaque type, bad argument, valid argument and undefined type
+PASS remote spec analysis from another workspace module
+PASS case branch isolation and joining, receive, try/catch and comprehension bindings
+PASS macro-generated reference prevents partial function rename
+PASS exported remote alias resolution and opaque boundary
+PASS list element and arithmetic typing
+PASS expanded header function definition and line mapping
+PASS original OTP behaviour_info required callbacks: 57 modules, 210 callbacks
+PASS OTP erlc -Werror accepts header module and repaired gen_server, rejects incomplete behaviour
+PASS OTP erlc -Werror accepts branch rename
+PASS transitive unsaved result and guard domain without specs, edit clears diagnostic
+PASS impossible matches, dead code, guard alternatives, contracts, dynamic fallback and bounded recursion
+PASS standalone src buffer resolves sibling module from nearest erlproj
+PASS polymorphic calls, list callbacks, named and anonymous funs, closures, apply and parameterized aliases
+PASS ranges, success domains, guard paths, map fields, record layouts and binary sizes
+PASS source-free direct and transitive package diagnostics, hover and unsaved recovery

@@ -54,6 +54,69 @@ def run(engine):
     def locals_of(frame):
         scope=send('scopes',frameId=frame['id'])['scopes'][0]
         return variables(scope['variablesReference'])
+    def processes(total):
+        import time
+        send('launch', backend=local)
+        event('initialized')
+        source=dict(path=str(root/'src/demo.erl'))
+        def points(*where):
+            items = send('setBreakpoints',source=source,breakpoints=list(where))['breakpoints']
+            assert all(x['verified'] for x in items),items
+        points(dict(line=11))
+        send('configurationDone')
+        tid,frames=stack(11)
+        begin=time.perf_counter()
+        for _ in range(10):
+            rows=send('threads')['threads']
+        elapsed=(time.perf_counter()-begin)/10
+        assert len(rows)>=total+2, (len(rows),total)
+        print('PASS',engine,len(rows),'instrumented processes, mean of 10 threads requests ms',round(elapsed*1000,1))
+        target=next(x['id'] for x in rows if 'debug_worker' in x['name'])
+        def inspect(tid,key):
+            frame=send('stackTrace',threadId=tid,levels=1)['stackFrames'][0]
+            info=send('evaluate',frameId=frame['id'],expression='$'+key,context='watch')
+            return [x['value'] for x in variables(info['variablesReference']).values()]
+        pid=send('evaluate',frameId=frames[0]['id'],expression='$pid')['result']
+        assert inspect(target,'mailbox')==['queued']
+        assert inspect(target,'mailbox')==['queued']
+        assert pid in inspect(target,'links')
+        assert 'watched by '+pid in inspect(target,'monitors')
+        assert pid in inspect(target,'ancestors')
+        tree=send('evaluate',frameId=frames[0]['id'],expression='$supervision',context='watch')
+        parent=variables(tree['variablesReference'])[pid]
+        assert 'debug_worker' in [row['value'] for row in variables(parent['variablesReference']).values()]
+        assert len(send('erlang/processes',start=1,count=7)['processes'])==7
+        child_pid=send('evaluate',frameId=send('stackTrace',threadId=target)['stackFrames'][0]['id'],expression='$pid')['result']
+        inspect(target,'traffic')
+        print('PASS',engine,'mailbox, links, monitors, OTP ancestors, supervision and process paging')
+        points(dict(line=19,condition=f"$thread =:= {target} andalso $pid =:= '{child_pid}'"),dict(line=13))
+        send('continue',threadId=tid)
+        child,cf=stack(19)
+        assert child==target
+        assert inspect(child,'mailbox')==['queued']
+        traffic=inspect(child,'traffic')
+        assert any('send' in x and 'ping' in x for x in traffic) and any('receive ping' in x for x in traffic),traffic
+        print('PASS',engine,'thread-specific stop and message history')
+        points(dict(line=20),dict(line=13))
+        send('continue',threadId=child,singleThread=True)
+        ids=set()
+        for _ in range(2):
+            hit=event('stopped')
+            ids.add(hit['threadId'])
+        assert ids=={tid,child},ids
+        points()
+        frame=send('stackTrace',threadId=child,levels=1)['stackFrames'][0]
+        send('continue',threadId=tid,singleThread=True)
+        assert not send('scopes',frameId=cf[0]['id'])['scopes']
+        assert not send('stackTrace',threadId=2147483647)['stackFrames']
+        assert send('evaluate',frameId=frame['id'],expression='Parent')['result']==pid
+        send('continue',threadId=child)
+        assert event('exited')['exitCode']==0,output
+        event('terminated')
+        send('disconnect')
+        assert p.wait(timeout=5)==0 and 'done' in ''.join(output),output
+        print('PASS',engine,'two independent stops, preserved frame and FIFO completion')
+
     def expanded():
         send('launch', backend=local, args=['fail'])
         event('initialized')
@@ -99,6 +162,9 @@ def run(engine):
     try:
         features = send('initialize',adapterID='erlang-net')
         assert features['supportsConditionalBreakpoints'] and features['supportsExceptionInfoRequest']
+        if sys.argv[1:2]==['Processes']:
+            assert features['supportsSingleThreadExecutionRequests']
+            return processes(int(sys.argv[2]))
         if (root/'include/steps.hrl').is_file():
             return expanded()
         send('launch', backend=local, args=['ёж'], stopOnEntry=True)
@@ -127,6 +193,9 @@ def run(engine):
         order=variables(values['Order']['variablesReference'])
         if 'Packet' in values:
             assert order['[2] base']['value']=='40', order
+            assert send('evaluate',frameId=repeated['id'],expression='Order.base',context='watch')['result']=='40'
+            assert send('evaluate',frameId=repeated['id'],expression='Packet.payload',context='watch')['result']=='<<255,5:3>>'
+            assert send('evaluate',frameId=repeated['id'],expression='Packet.payload.0',context='watch')['result']=='255'
             packet = variables(values['Packet']['variablesReference'])
             payload = packet['payload']
             assert payload['value']=='<<255,5:3>>', payload
@@ -170,5 +239,5 @@ def run(engine):
         if p.poll() is None:
             p.kill()
         p.wait()
-for engine in sys.argv[1:] or ['Clr','Beam']:
+for engine in (['Clr','Beam'] if sys.argv[1:2]==['Processes'] else sys.argv[1:] or ['Clr','Beam']):
     run(engine)

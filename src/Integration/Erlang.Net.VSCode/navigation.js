@@ -70,8 +70,46 @@ module.exports = function connect(context, output, selector) {
             send('textDocument/didOpen', { textDocument: { ...file(doc), languageId: 'erlang', text: doc.getText() } });
     }
     const semantic = new vscode.EventEmitter();
+    const highlighted = new WeakMap();
+    const styles = ['localFunction', 'libraryFunction', 'variable'].map(key =>
+        vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('erlangNet.' + key) }));
+    function paint(editor) {
+        const doc = editor.document;
+        const tokens = highlighted.get(doc);
+        if (!tokens) return;
+        const config = vscode.workspace.getConfiguration('erlangNet.highlighting', doc.uri);
+        const buckets = [[], [], []];
+        if (tokens.version === doc.version && config.get('enabled', true) && config.get('palette', true)) {
+            let remaining = 5000;
+            for (const area of editor.visibleRanges) {
+                for (let line = area.start.line; line <= area.end.line && remaining > 0; line++) {
+                    for (const [column, length, color] of tokens.lines.get(line) || []) {
+                        if (--remaining < 0) break;
+                        buckets[color].push(new vscode.Range(line, column, line, column + length));
+                    }
+                }
+            }
+        }
+        styles.forEach((style, i) => editor.setDecorations(style, buckets[i]));
+    }
+    const paintTimers = new WeakMap();
+    context.subscriptions.push(...styles, vscode.window.onDidChangeTextEditorVisibleRanges(({ editor }) => {
+        if (!highlighted.has(editor.document)) return;
+        clearTimeout(paintTimers.get(editor));
+        paintTimers.set(editor, setTimeout(() => {
+            if (vscode.window.visibleTextEditors.includes(editor)) paint(editor);
+        }, 50));
+    }), vscode.window.onDidChangeVisibleTextEditors(editors => editors.forEach(paint)),
+    vscode.workspace.onDidChangeTextDocument(({ document }) => {
+        if (highlighted.get(document)?.version === document.version) return;
+        vscode.window.visibleTextEditors.filter(e => e.document === document).forEach(paint);
+        highlighted.delete(document);
+    }));
     context.subscriptions.push(semantic, vscode.workspace.onDidChangeConfiguration(e => {
-        if (e.affectsConfiguration('erlangNet.highlighting.enabled')) semantic.fire();
+        if (e.affectsConfiguration('erlangNet.highlighting')) {
+            vscode.window.visibleTextEditors.forEach(paint);
+            semantic.fire();
+        }
     }));
     const ready = request('initialize', {
         processId: process.pid, capabilities: { textDocument: { publishDiagnostics: {} } },
@@ -119,7 +157,22 @@ module.exports = function connect(context, output, selector) {
         async provideDocumentSemanticTokens(doc) {
             if (!vscode.workspace.getConfiguration('erlangNet.highlighting', doc.uri).get('enabled', true))
                 return new vscode.SemanticTokens(new Uint32Array());
+            const version = doc.version;
             const result = await query('semanticTokens/full', doc);
+            if (version !== doc.version) return;
+            const lines = new Map();
+            const data = result.data;
+            let line = 0, column = 0;
+            for (let i = 0; i < data.length; i += 5) {
+                line += data[i];
+                column = (data[i] ? 0 : column) + data[i + 1];
+                const kind = data[i + 3];
+                if (kind !== 1 && kind !== 2) continue;
+                if (!lines.has(line)) lines.set(line, []);
+                lines.get(line).push([column, data[i + 2], kind === 2 ? 2 : data[i + 4] & 1]);
+            }
+            highlighted.set(doc, { version, lines });
+            vscode.window.visibleTextEditors.filter(e => e.document === doc).forEach(paint);
             return new vscode.SemanticTokens(Uint32Array.from(result.data));
         },
         async provideSignatureHelp(doc, pos) {

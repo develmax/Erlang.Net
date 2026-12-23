@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2671 - Process debugging and native variable windows
+
+Use DAP threads for instrumented call chains. Stop a single process at probes with its own continuation. Release the session lock before serializing a complete thread list. Resolve mailbox details only on expansion. Use the native Visual Studio proximity expression service for Autos. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 Compare short previews in the editor. Never compare entire terms or evaluate arbitrary expressions for highlighting. Cap preview work, invalidate references on resume and page children only when requested. [Evidence](validation/part-2670/README.md).

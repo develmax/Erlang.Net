@@ -12,6 +12,7 @@ internal sealed partial class Document
         int previousLine = 0, previousColumn = 0, cursor = 0;
         var data = new List<int>();
         var functions = Symbols.Select(x => x.Start).ToHashSet();
+        var external = Symbols.Where(x => x.Key.Module != Module).Select(x => x.Start).ToHashSet();
 
         void Emit(int start, int end, int kind)
         {
@@ -26,7 +27,7 @@ internal sealed partial class Document
                 {
                     int column = start - lines[line];
                     data.AddRange([line - previousLine, line == previousLine ? column - previousColumn : column,
-                        stop - start, kind, 0]);
+                        stop - start, kind, kind == 1 && external.Contains(start) ? 1 : 0]);
                     previousLine = line;
                     previousColumn = column;
                 }

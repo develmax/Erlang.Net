@@ -45,6 +45,10 @@ exports.run = async function () {
         };
         const tokens = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', file);
         assert(tokens?.data.length > 10);
+        const kinds = new Set();
+        for (let i = 0; i < tokens.data.length; i += 5) kinds.add(tokens.data[i+3] + '/' + tokens.data[i+4]);
+        assert(['1/0', '1/1', '2/0'].every(k => kinds.has(k)), JSON.stringify([...kinds]));
+        assert.equal(vscode.workspace.getConfiguration('erlangNet.debug').get('inlineValues'), false);
         const highlighting = vscode.workspace.getConfiguration('erlangNet.highlighting');
         try {
             await highlighting.update('enabled', false, vscode.ConfigurationTarget.Workspace);
@@ -52,7 +56,7 @@ exports.run = async function () {
             assert(!empty?.data.length);
         } finally { await highlighting.update('enabled', undefined, vscode.ConfigurationTarget.Workspace); }
         log('PASS VS Code semantic highlighting disabled and restored');
-        log('PASS VS Code semantic tokens');
+        log('PASS VS Code local, external and variable tokens, hover-only default');
         const rename = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', file, select, 'calculate');
         assert(rename.entries().length === 2);
         assert(rename.entries().reduce((sum, [, items]) => sum + items.length, 0) === 3);

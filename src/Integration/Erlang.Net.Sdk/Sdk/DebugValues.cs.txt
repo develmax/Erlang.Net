@@ -17,6 +17,7 @@ internal sealed partial class DebugSession
     {
         if (handles.Count >= 8192) return 0;
         handles[++nextId] = items;
+        owners[nextId] = activeOwner;
         return nextId;
     }
 
@@ -58,7 +59,7 @@ internal sealed partial class DebugSession
     private int Children(Term term)
     {
         if (term is not (TupleTerm or MapTerm or Cons or BitString) || Count(term) == 0) return 0;
-        if (children.TryGetValue(term, out int id)) return id;
+        if (children.TryGetValue(term, out int id) && owners.GetValueOrDefault(id) == activeOwner) return id;
         id = HandleFor(start => Items(term, start));
         if (id != 0) children[term] = id;
         return id;

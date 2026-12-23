@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2671 - Process debugging and native variable windows
+
+Thread IDs refer to instrumented call chains. Waiting processes stop cooperatively. Other actors can continue, including timers. Mailbox history is a lossy, bounded observation of newly admitted and received messages. A supervision group reflects dictionary metadata, which can be missing, stale or supplied by the application. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 A changed preview can indicate a new binding at the same function depth. Two truncated previews can match despite differences outside the visible prefix. Record labels are hints based on tag and arity. Values are read only on suspended frames. [Evidence](validation/part-2670/README.md).

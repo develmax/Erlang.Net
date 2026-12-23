@@ -259,13 +259,32 @@ Open the application folder and [src/demo.erl](../examples/SdkCompilerDebug/src/
 
 Set a breakpoint on line 6, then click either debug button. The extension writes a launch profile next to the instrumented executable and uses the installed Visual Studio Debug Adapter Host. Visual Studio resumes entry events automatically, so this profile stops on explicit breakpoints. Inspect Args in the frame for main/1. F11 enters [include/steps.hrl](../examples/SdkCompilerDebug/include/steps.hrl) at line 9 with N equal to 20000.
 
+## Debugging Erlang processes
+
+Use the matching SDK and Runtime.Core from the same feed. Rebuild the debug project. Select **Threads** in Visual Studio or **Call Stack** in VS Code and choose the Erlang PID and frame. Thread labels include registration, state and queue length from a snapshot. A thread follows an instrumented call chain. The **Erlang processes** scope also lists runtime processes without an instrumented frame. Only a stopped process has a stable stack. A running process can move past its last recorded probe.
+
+A breakpoint suspends the process reaching it. Other processes can reach their own breakpoints. Step operates on the selected process. Standard Continue resumes all stopped processes unless the client requests DAP singleThread. To target a worker, use a breakpoint condition such as `$thread =:= 3` or `$pid =:= '<nonode@nohost.2.0>'`, substituting the actual identifier. A process waiting in receive cannot service a pause until a probe runs.
+
+Visual Studio **Autos** asks the language service for up to 32 candidate names on the current and preceding two lines. **Locals** shows bound values. Use **Add Watch** on a selection, or enter a read-only path in **Watch 1** or another Watch window. In VS Code use **Variables** and **Watch**. The DAP Autos group exposes the frame bindings. The adapter never evaluates Erlang calls for these views.
+
+| Watch expression | Meaning |
+| --- | --- |
+| `Order.base`, `Packet.payload.0`, `Items.1` | Record field, atom-key map and first byte, first list item. Tuple/list positions start at 1, bytes at 0. Paths have up to 16 components, indices up to 4096, map lookup scans the first 256 keys. |
+| `$pid`, `$thread`, `$processes` | Selected process details, DAP ID and process browser. Follow the continuation for more rows. |
+| `$mailbox` | Up to 32 ordinary messages from the first 128 entries. Reading does not dequeue messages. |
+| `$links`, `$monitors` | Linked processes and ports, observed targets and observers. Up to 128 entries, monitor scan limited to 8192. |
+| `$ancestors`, `$supervision` | Up to 32 OTP ancestors from the first 128 dictionary keys and direct parent groups for up to 8192 processes. Groups use the first ancestor. Each level displays up to 128 entries. |
+| `$traffic` | Expanding starts a rolling history of 32 send/receive previews on this mailbox until it exits. Busy observations can be skipped. |
+
+A snapshot can be incomplete or stale under contention. These views work locally in .NET. A pause can affect scheduling, timeouts and message order. Use an ordinary build for performance measurements. The debugger does not add a background poller to the application.
+
 ## Debugger previews and colors
 
-Build the app and its debug libraries with the matching SDK. The editor draws short previews beside the paused statement without inserting source text. On resume the editor removes the labels. Locals and Watch still use the adapter when inline previews are off. Hover over a bound variable to inspect it. The adapter accepts an exact bound name and never runs a user function to compute a preview.
+Build the app and its debug libraries with the matching SDK. Hover shows values by default. Enable inline values to draw short previews beside the paused statement without inserting source text. On resume the editor removes the labels. Locals and Watch still use the adapter when inline previews are off. Hover over a bound variable to inspect it. Watch supports the read-only paths above.
 
 ### Visual Studio 2026 settings
 
-Open **Colors and values…** on the Erlang editor toolbar. Toggle **Inline values**, **Highlight changes**, **DataTips** and **Code colors** separately. Choose current, new and changed preview colors with #RRGGBB. The settings persist per user under HKCU\Software\Erlang.Net\Editor. The code switch controls the extension classifier. Configure standard syntax categories in **Tools → Options → Fonts and Colors**. Other language services and theme settings can still supply color.
+Open **Colors and values…** on the Erlang editor toolbar. Toggle **Inline values**, **Highlight changes**, **DataTips** and **Code colors** separately. Choose current, new and changed preview colors with #RRGGBB. The settings persist per user under HKCU\Software\Erlang.Net\Editor. The code switch controls the extension classifier. Customize **Erlang local function**, **Erlang library function** and **Erlang variable** in Fonts and Colors. The Visual Studio classifier uses the call syntax, including a module qualifier for external calls. Configure standard syntax categories in **Tools → Options → Fonts and Colors**. Other language services and theme settings can still supply color.
 
 Hover over a variable or click its inline label. Expand a node to request children. The custom tree shows up to 32 children per level through 12 levels. Use Locals for more. At most six local previews are shown on the paused line. The extension reads the selected frame after a 120 ms delay.
 
@@ -276,25 +295,23 @@ In Settings search for Erlang.Net. The following is an example for settings.json
 ```json
 {
   "erlangNet.highlighting.enabled": true,
-  "erlangNet.debug.inlineValues": true,
+  "erlangNet.highlighting.palette": true,
+  "erlangNet.debug.inlineValues": false,
   "erlangNet.debug.highlightChanges": true,
   "erlangNet.debug.dataTips": true,
   "erlangNet.debug.maxValues": 5,
   "workbench.colorCustomizations": {
+    "erlangNet.localFunction": "#E7BB83",
+    "erlangNet.libraryFunction": "#91C9BA",
+    "erlangNet.variable": "#D4C2E9",
     "erlangNet.currentValue": "#B0B8C4",
     "erlangNet.newValue": "#89D185",
     "erlangNet.changedValue": "#FFD166"
-  },
-  "editor.semanticTokenColorCustomizations": {
-    "rules": {
-      "variable:erlang": "#89C8FF",
-      "function:erlang": "#DDCB87"
-    }
   }
 }
 ```
 
-The extension requests one batch of up to 64 bindings after a 70 ms delay. The inline limit is 1–12. Use the built-in debugger hover or **Erlang.Net: Inspect Paused Variables** to browse nested values. Disabling DataTips affects this extension. Native IDE windows and static language information remain available. The semantic switch controls Erlang.Net tokens independently of other extensions.
+The palette uses visible semantic tokens. Disable the palette to use theme token rules. The extension requests up to 64 bindings on hover or inspection. Inline mode waits 70 ms after a stop. The inline limit is 1–12. Use the built-in debugger hover or **Erlang.Net: Inspect Paused Variables** to browse nested values. Disabling DataTips affects this extension. Native IDE windows and static language information remain available. The semantic switch controls Erlang.Net tokens independently of other extensions.
 
 ### Interpretation and limits
 
@@ -358,13 +375,13 @@ Copy [SdkDebug](../examples/SdkDebug) into the workspace and open the copied pro
 
 ### Debug build and execution
 
-A debug adapter client can build with `dotnet build DebugDemo.erlproj -c Debug -p:ErlangDebug=true` and launch `dotnet bin/erlang-debug/Debug/net10.0/DebugDemo.dll` with the project directory as its working directory. The application speaks DAP over standard streams and waits for initialize, launch and configurationDone. Use 1-based line and column numbers and absolute local paths. No listening port or debugger service is needed. The adapter supports source breakpoints, breakpointLocations, loadedSources, threads, stackTrace, scopes, variables, variable-name evaluate, pause, continue, next, stepIn, stepOut, terminate and disconnect.
+A debug adapter client can build with `dotnet build DebugDemo.erlproj -c Debug -p:ErlangDebug=true` and launch `dotnet bin/erlang-debug/Debug/net10.0/DebugDemo.dll` with the project directory as its working directory. The application speaks DAP over standard streams and waits for initialize, launch and configurationDone. Use 1-based line and column numbers and absolute local paths. No listening port or debugger service is needed. The adapter supports source breakpoints, breakpointLocations, loadedSources, threads, stackTrace, scopes, variables, read-only evaluate, pause, continue, next, stepIn, stepOut, terminate and disconnect.
 
 The opt-in profile consumes expanded compiler forms with a source map and probes. Both .NET engines execute the probes through the same host module. ProjectReference projects also receive the build flag. A normal precompiled package has no probes. The default debug paths are bin/erlang-debug and obj/erlang-debug. Pack and publish reject the debug profile. Omit ErlangDebug to rebuild for delivery. Keep the reserved erl_net_debug module name free.
 
 **Boundaries.** Stops occur before expressions and a line with multiple probes can stop more than once. See [compiler debug maps and conditions](#compiler-debug-maps-and-conditions) for scope rules and limitations.
 
-Suspension is cooperative at probes. A process blocked in receive or native code may remain there until it reaches another probe. Each thread represents an active instrumented Erlang call chain. The stack omits uninstrumented calls. Instrumentation can change memory consumption and timing. Use this profile for diagnosis only. Watch accepts bound names, without arbitrary expression execution. Tuple, map and list children are expandable. The default page is capped at 500 items and previews at 2048 characters. This profile covers local .NET applications. Attaching to running programs, original ERTS, test-host debugging and remote debugging remain separate work.
+Suspension is cooperative at probes. A process blocked in receive or native code may remain there until it reaches another probe. Each thread represents an active instrumented Erlang call chain. The stack omits uninstrumented calls. Instrumentation can change memory consumption and timing. Use this profile for diagnosis only. Watch accepts bound names and read-only paths. Tuple, map and list children are expandable. The default page is capped at 128 items and previews at 512 characters. This profile covers local .NET applications. Attaching to running programs, original ERTS, test-host debugging and remote debugging remain separate work.
 
 See the [IDE and DAP checks](validation/part-2661/README.md).
 

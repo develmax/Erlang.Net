@@ -18,3 +18,25 @@
 @="Erlang"
 "SortPriority"=dword:00000100
 "TemplatesDir"="$PackageFolder$\ProjectTemplates"
+
+[$RootKey$\Packages\{31F10427-B9D2-48DA-94CF-9C539AD92B92}]
+@="Erlang.Net Debug Language"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="Erlang.Net.VisualStudio.ErlangDebugPackage"
+"CodeBase"="$PackageFolder$\Erlang.Net.VisualStudio.dll"
+
+[$RootKey$\Services\{8B57B19A-56AB-47A8-B694-F71B86131420}]
+@="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"Name"="ErlangNet"
+
+[$RootKey$\Languages\Language Services\ErlangNet]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"
+"Package"="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"ShowCompletion"=dword:00000001
+"ShowSmartIndent"=dword:00000001
+
+[$RootKey$\Languages\File Extensions\.erl]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"
+
+[$RootKey$\Languages\File Extensions\.hrl]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"

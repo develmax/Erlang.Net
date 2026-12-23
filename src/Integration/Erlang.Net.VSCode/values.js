@@ -42,47 +42,55 @@ module.exports = function values(context, selector) {
     }
     function schedule(state, frameId) {
         clear(state);
-        if (!state.thread || !(settings().get('inlineValues') || settings().get('dataTips'))) return;
+        if (!state.thread || !settings().get('inlineValues')) return;
+        state.timer = setTimeout(() => refresh(state), 70);
+    }
+    async function refresh(state) {
+        const frameId = state.focus;
         const generation = state.generation;
         const valid = () => generation === state.generation;
         const send = (op, args) => state.session.customRequest(op, args);
-        state.timer = setTimeout(async () => {
-            try {
-                const stack = await send('stackTrace', { threadId: state.thread, levels: frameId ? 64 : 1 });
-                if (!valid()) return;
-                const index = frameId ? stack.stackFrames.findIndex(f => f.id === frameId) : 0;
-                const frame = stack.stackFrames[index];
-                if (!frame?.source?.path) return;
-                const scopes = await send('scopes', { frameId: frame.id });
-                if (!valid()) return;
-                const ref = scopes.scopes.find(s => s.presentationHint === 'locals')?.variablesReference;
-                if (!ref) return;
-                const data = await send('variables', { variablesReference: ref, count: 64 });
-                if (!valid()) return;
-                const key = JSON.stringify([state.thread, stack.totalFrames - index, frame.name, frame.source.path]);
-                const items = data.variables.map(v => {
-                    const old = state.previous?.key === key ? state.previous.items.find(p => p.name === v.name)?.value : undefined;
-                    return { ...v, old, color: old === undefined ? 1 : old === v.value ? 0 : 2 };
-                });
-                state.current = { key, items, path: frame.source.path, line: frame.line - 1 };
-                render();
-            } catch { /* A step can invalidate any pending frame request. */ }
-        }, 70);
+        try {
+            const stack = await send('stackTrace', { threadId: state.thread, levels: frameId ? 64 : 1 });
+            if (!valid()) return;
+            const index = frameId ? stack.stackFrames.findIndex(f => f.id === frameId) : 0;
+            const frame = stack.stackFrames[index];
+            if (!frame?.source?.path) return;
+            const scopes = await send('scopes', { frameId: frame.id });
+            if (!valid()) return;
+            const ref = scopes.scopes.find(s => s.presentationHint === 'locals')?.variablesReference;
+            if (!ref) return;
+            const data = await send('variables', { variablesReference: ref, count: 64 });
+            if (!valid()) return;
+            const key = JSON.stringify([state.thread, stack.totalFrames - index, frame.name, frame.source.path]);
+            const items = data.variables.map(v => {
+                const old = state.previous?.key === key ? state.previous.items.find(p => p.name === v.name)?.value : undefined;
+                return { ...v, old, color: old === undefined ? 1 : old === v.value ? 0 : 2 };
+            });
+            state.current = { key, items, path: frame.source.path, line: frame.line - 1 };
+            render();
+        } catch { /* A step can invalidate any pending frame request. */ }
     }
     add(vscode.debug.registerDebugAdapterTrackerFactory('erlang-net', {
         createDebugAdapterTracker(session) {
-            const state = { session, generation: 0 };
+            const state = { session, generation: 0, stopped: new Set() };
             states.set(session.id, state);
             return {
                 onDidSendMessage(m) {
                     if (m.event === 'stopped') {
                         state.thread = m.body.threadId;
+                        state.stopped.add(state.thread);
                         state.focus = undefined;
                         schedule(state);
                     }
                 },
                 onWillReceiveMessage(m) {
                     if (['continue', 'stepIn', 'stepOut', 'next', 'terminate', 'disconnect'].includes(m.command)) {
+                        const id = m.arguments?.threadId;
+                        if (m.arguments?.singleThread || ['stepIn', 'stepOut', 'next'].includes(m.command)) {
+                            state.stopped.delete(id);
+                            if (id !== state.thread) return;
+                        } else state.stopped.clear();
                         state.previous = state.current;
                         state.thread = undefined;
                         clear(state);
@@ -99,17 +107,23 @@ module.exports = function values(context, selector) {
     }));
     if (vscode.debug.onDidChangeActiveStackItem) add(vscode.debug.onDidChangeActiveStackItem(item => {
         const s = active();
-        if (s?.thread && item?.session === s.session && item.threadId === s.thread && item.frameId !== undefined) {
+        if (s && item?.session === s.session && s.stopped.has(item.threadId)) {
+            s.thread = item.threadId;
             s.focus = item.frameId;
             schedule(s, s.focus);
         }
     }));
     add(vscode.languages.registerHoverProvider(selector, {
-        provideHover(doc, pos) {
-            const data = active()?.current;
-            if (!settings().get('dataTips') || normalized(data?.path) !== normalized(doc.fileName) || doc.isDirty) return;
+        async provideHover(doc, pos, token) {
+            const s = active();
+            if (!s?.thread || doc.isDirty || !settings().get('dataTips')) return;
             const range = doc.getWordRangeAtPosition(pos, /[A-Z_][\w@]*/);
-            const v = range && data.items.find(x => x.name === doc.getText(range));
+            if (!range) return;
+            if (!s.current) await refresh(s);
+            if (token.isCancellationRequested) return;
+            const data = s.current;
+            if (!settings().get('dataTips') || normalized(data?.path) !== normalized(doc.fileName) || doc.isDirty) return;
+            const v = data.items.find(x => x.name === doc.getText(range));
             if (!v) return;
             const tip = new vscode.MarkdownString();
             tip.appendCodeblock(v.name + ' = ' + v.value, 'erlang');
@@ -118,7 +132,9 @@ module.exports = function values(context, selector) {
         }
     }), vscode.commands.registerCommand('erlangNet.inspect', async () => {
         const s = active();
-        if (!s?.current || !settings().get('dataTips')) return;
+        if (!s?.thread || !settings().get('dataTips')) return;
+        if (!s.current) await refresh(s);
+        if (!s.current) return;
         const generation = s.generation;
         const stack = [{ items: s.current.items, name: 'Erlang', ref: 0, offset: 0 }];
         while (generation === s.generation) {

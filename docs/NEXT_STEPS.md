@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2671 - Process debugging and native variable windows
+
+Measure scheduler throughput and editor responsiveness on production-shaped workloads with many runnable actors. Expand coverage for supervisor restarts, mixed managed stacks, theme switching and native DataTip interaction. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 Measure editor latency on large live multi-process applications. Improve branch-specific binding identity and add automated native popup expansion and palette checks under multiple themes. [Evidence](validation/part-2670/README.md).

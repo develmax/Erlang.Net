@@ -74,7 +74,11 @@ async function show(text, color, thread) {
     const before = count;
     for (let i = 0; i < 10000; i++) { stop(); run(); }
     assert.equal(scheduled, undefined);
-    settings.inlineValues = settings.dataTips = false;
+    settings.inlineValues = false;
+    stop();
+    assert.equal(scheduled, undefined);
+    assert.equal(count, before);
+    settings.dataTips = false;
     stop();
     assert.equal(scheduled, undefined);
     assert.equal(count, before);

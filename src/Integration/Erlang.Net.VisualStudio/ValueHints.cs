@@ -77,7 +77,8 @@ internal sealed class ValueHints : IDisposable
         catch (Exception) { }
     }
 
-    internal static bool Enabled(string name) => Registry.GetValue(@"HKEY_CURRENT_USER\" + Key, name, 1) is not 0;
+    internal static bool Enabled(string name) => Registry.GetValue(@"HKEY_CURRENT_USER\" + Key, name, null) is int value
+        ? value != 0 : name != "Inline values";
 
     private static string ColorText(int i) => Registry.GetValue(@"HKEY_CURRENT_USER\" + Key, Labels[i], Defaults[i]) as string ?? Defaults[i];
 
@@ -219,13 +220,15 @@ internal sealed class ValueHints : IDisposable
             if (!name.EndsWith("[CLR]", StringComparison.OrdinalIgnoreCase) && !name.EndsWith("[BEAM]", StringComparison.OrdinalIgnoreCase)) return;
             context = debugger.CurrentThread.ID + "/" + name + "/" + debugger.CurrentThread.StackFrames.Count;
             line = view.Caret.Position.BufferPosition.GetContainingLine().LineNumber;
+            if (!inline) return;
             var locals = frame.Locals;
             int count = Math.Min(6, locals.Count);
             values.Clear();
             for (int i = 1; i <= count; i++)
             {
                 var item = locals.Item(i);
-                values.Add((item, item.Name, item.Value));
+                if (item.Name != "Autos" && item.Name != "OTP supervision" && !item.Name.StartsWith("Erlang ", StringComparison.Ordinal))
+                    values.Add((item, item.Name, item.Value));
             }
             if (count == 0 && ++attempts < 3) delay.Start();
             Draw();
@@ -258,7 +261,7 @@ internal sealed class ValueHints : IDisposable
             var colors = palette;
             if (preview == null)
             {
-                foreach (var item in values)
+                foreach (var item in values.Take(6))
                 {
                     var old = last == context && previous.TryGetValue(item.Name, out var prior) ? prior : null;
                     int color = !highlight ? 0 : old == null ? 1 : old == item.Value ? 0 : 2;
@@ -309,7 +312,7 @@ internal sealed class ValueHints : IDisposable
 
     private void Hover(object sender, MouseHoverEventArgs args)
     {
-        if (!tips || line < 0 || values.Count == 0 || popup?.IsOpen == true) return;
+        if (!tips || line < 0 || popup?.IsOpen == true) return;
         try
         {
             var snapshot = view.TextSnapshot;
@@ -320,12 +323,13 @@ internal sealed class ValueHints : IDisposable
             while (end < snapshot.Length && end - first < 128 && Word(snapshot[end])) end++;
             if (first == end) return;
             string name = snapshot.GetText(first, end - first);
-            foreach (var item in values)
-                if (item.Name == name)
-                {
-                    Inspect(view.VisualElement, item.Expression);
-                    break;
-                }
+            if (!char.IsUpper(name[0]) && name[0] != '_') return;
+            var expression = values.FirstOrDefault(x => x.Name == name).Expression ??
+                dte.Debugger.GetExpression(name, false, 200);
+            if (expression?.IsValidValue != true) return;
+            if (values.All(x => x.Name != name) && values.Count < 64)
+                values.Add((expression, name, expression.Value));
+            Inspect(view.VisualElement, expression);
         }
         catch (Exception) { }
     }
@@ -336,7 +340,12 @@ internal sealed class ValueHints : IDisposable
         {
             if (popup != null) popup.IsOpen = false;
             var tree = new TreeView { MinWidth = 260, MaxWidth = 640, MaxHeight = 320 };
-            tree.Items.Add(Node(expression, 0));
+            var root = Node(expression, 0);
+            var old = last == context && previous.TryGetValue(expression.Name, out var value) ? value : null;
+            int color = !highlight ? 0 : old == null ? 1 : old == expression.Value ? 0 : 2;
+            root.Foreground = palette[color];
+            if (color == 2) root.ToolTip = "Previous preview: " + old;
+            tree.Items.Add(root);
             tree.PreviewKeyDown += (_, e) =>
  {
      if (e.Key == System.Windows.Input.Key.Escape && popup != null) popup.IsOpen = false;

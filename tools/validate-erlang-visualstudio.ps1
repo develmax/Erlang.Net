@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics, [string]$PackageProject, [string]$PolymorphicProject)
+param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$InlineValues, [switch]$IntelliSense, [switch]$Semantics, [string]$PackageProject, [string]$PolymorphicProject)
 $ErrorActionPreference = 'Stop'
 $Sample = (Resolve-Path $Sample).Path
 $file = Join-Path $Sample 'src/demo.erl'
@@ -51,6 +51,27 @@ function Wait-Editor([scriptblock]$Check, [string]$Expected) {
     }
     throw "Timed out waiting for $Expected"
 }
+function Test-FrameLocal([string]$Function, [string]$Name, [string]$Value) {
+    $frame = $dte.Debugger.CurrentStackFrame
+    if (!$frame -or $frame.FunctionName -ne $Function) { return $false }
+    $locals = $frame.Locals
+    for ($i = 1; $i -le $locals.Count; $i++) {
+        $local = $locals.Item($i)
+        if ($local.Name -eq $Name) { return $local.Value -eq $Value }
+    }
+    return $false
+}
+function Test-DebugRow([string]$Pane, [string]$Name) {
+    foreach ($window in $ae::RootElement.FindAll($scope::Children,$cond::new($ae::ProcessIdProperty,$procId))) {
+        foreach ($view in $window.FindAll($scope::Descendants,$cond::new($ae::NameProperty,$Pane))) {
+            if ($view.Current.ClassName -ne 'ViewPresenter') { continue }
+            foreach ($item in $view.FindAll($scope::Descendants,$cond::new($ae::NameProperty,$Name))) {
+                if ($item.Current.ClassName -eq 'TreeGridItem') { return $true }
+            }
+        }
+    }
+    return $false
+}
 function Test-EditorPopup([string]$Pattern) {
     foreach ($window in $ae::RootElement.FindAll($scope::Children, $cond::new($ae::ProcessIdProperty, $procId))) {
         foreach ($element in $window.FindAll($scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
@@ -72,27 +93,42 @@ try {
         $button = $window.FindFirst($scope::Descendants, $cond::new($ae::NameProperty, "Debug $backend"))
         $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Wait-Editor { $dte.Debugger.CurrentMode -eq 2 -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 6 } 'entry breakpoint'
-        Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:main/1 [$backend]" -and
-            $dte.Debugger.GetExpression('Args').Value -eq '[]' } 'entry frame and variables'
+        Wait-Editor { Test-FrameLocal "demo:main/1 [$backend]" 'Args' '[]' } 'entry frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend toolbar, breakpoint in demo.erl line 6 and Args=[]"
-        Wait-Editor { Test-EditorPopup '^Args = \[\]$' } 'inline Args'
-        Write-Output "PASS Visual Studio $backend inline Args"
+        if ($InlineValues) {
+            Wait-Editor { Test-EditorPopup '^Args = \[\]$' } 'inline Args'
+        } elseif (Test-EditorPopup '^Args = \[\]$') { throw 'Unexpected inline values' }
+        $dte.ExecuteCommand('Debug.Autos')
+        Wait-Editor { Test-DebugRow 'Autos' 'Args' } 'Autos Args'
+        Write-Output "PASS Visual Studio $backend Autos Args (inline=$InlineValues)"
         $dte.Debugger.StepInto($false)
         Wait-Editor { $dte.ActiveDocument.FullName -eq $header -and $dte.ActiveDocument.Selection.ActivePoint.Line -eq 9 } 'included source'
-        Wait-Editor { $dte.Debugger.CurrentStackFrame.FunctionName -eq "demo:loop/2 [$backend]" -and
-            $dte.Debugger.GetExpression('N').Value -eq '20000' } 'loop frame and variables'
+        Wait-Editor { Test-FrameLocal "demo:loop/2 [$backend]" 'N' '20000' } 'loop frame and variables'
         Write-Output "PASS Visual Studio 2026 $backend step into steps.hrl line 9 and N=20000"
-        Wait-Editor { Test-EditorPopup 'N = 20000' } 'inline header N'
-        Write-Output "PASS Visual Studio $backend inline N from header"
+        if ($InlineValues) { Wait-Editor { Test-EditorPopup 'N = 20000' } 'inline header N' }
+        Wait-Editor { Test-DebugRow 'Autos' 'N' } 'Autos N'
+        $dte.ExecuteCommand('Debug.Locals')
+        Wait-Editor { Test-DebugRow 'Locals' 'Acc' } 'Locals Acc'
+        $dte.ActiveDocument.Activate()
+        $dte.ActiveDocument.Selection.MoveToLineAndOffset(8,6)
+        $dte.ActiveDocument.Selection.MoveToLineAndOffset(8,7,$true)
+        Wait-Editor { $dte.Commands.Item('Debug.AddWatch').IsAvailable } 'Add Watch command'
+        $dte.ExecuteCommand('Debug.AddWatch')
+        Wait-Editor { Test-DebugRow 'Watch 1' 'N' } 'Watch 1 N'
+        Write-Output "PASS Visual Studio $backend Autos N, Locals Acc and Watch 1 N"
         $dte.Debugger.Go($false)
         Wait-Editor { $dte.Debugger.CurrentMode -eq 1 } 'session exit'
         Write-Output "PASS Visual Studio 2026 $backend continue and return to design mode"
     }
 } finally {
-    if ($dte.Debugger.Breakpoints.Count -eq 1) {
+    # VS rebinds pending breakpoints as the session leaves run mode.
+    Start-Sleep -Seconds 2
+    Wait-Editor {
+        if ($dte.Debugger.Breakpoints.Count -eq 0) { return $true }
         $bp = $dte.Debugger.Breakpoints.Item(1)
-        if ($bp.File -eq $file -and $bp.FileLine -eq 6) { $bp.Delete() }
-    }
+        if ($bp -and $bp.File -eq $file -and $bp.FileLine -eq 6) { $bp.Delete() | Out-Null }
+        return $false
+    } 'test breakpoint cleanup'
 }
 
 if ($IntelliSense) {

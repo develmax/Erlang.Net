@@ -59,7 +59,7 @@ object? Dispatch(string? method, JsonElement p)
                 hoverProvider = true,
                 renameProvider = new { prepareProvider = true },
                 codeActionProvider = true,
-                semanticTokensProvider = new { legend = new { tokenTypes = Document.Legend, tokenModifiers = Array.Empty<string>() }, full = true, range = true },
+                semanticTokensProvider = new { legend = new { tokenTypes = Document.Legend, tokenModifiers = new[] { "defaultLibrary" } }, full = true, range = true },
                 signatureHelpProvider = new { triggerCharacters = new[] { "(", "," } },
                 completionProvider = new { triggerCharacters = new[] { ":", "?", "#", "{", "." } }
             }

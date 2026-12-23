@@ -33,6 +33,8 @@ try {
 internal sealed partial class DebugSession
 {
     private int nextId;
+    private readonly Dictionary<int,int> owners = new();
+    private const int activeOwner = 1;
     private readonly Dictionary<int, Func<int, IEnumerable<(string Name,Term Value)>>> handles = new();
     private static void Check(bool ok, string label)
     {

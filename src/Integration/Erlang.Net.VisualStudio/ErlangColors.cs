@@ -54,7 +54,7 @@ internal sealed class ErlangColors : IClassifierProvider
         internal Classifier(ITextBuffer buffer, IClassificationTypeRegistryService registry)
         {
             this.buffer = buffer;
-            foreach (string name in new[] { "keyword", "comment", "string", "number", "operator", "identifier", "symbol definition" })
+            foreach (string name in new[] { "Erlang local function", "Erlang library function", "Erlang variable", "keyword", "comment", "string", "number", "operator", "identifier", "symbol definition" })
                 types[name] = registry.GetClassificationType(name);
         }
 
@@ -80,7 +80,8 @@ internal sealed class ErlangColors : IClassifierProvider
                 {
                     var line = source.GetLineFromLineNumber(i);
                     if (line.Length > 4096) continue;
-                    foreach (Match token in Tokens.Matches(line.GetText()))
+                    var text = line.GetText();
+                    foreach (Match token in Tokens.Matches(text))
                     {
                         var where = new SnapshotSpan(source, line.Start.Position + token.Index, token.Length);
                         if (!where.IntersectsWith(span)) continue;
@@ -94,10 +95,18 @@ internal sealed class ErlangColors : IClassifierProvider
                                 '"' or '\'' => "string",
                                 >= '0' and <= '9' => "number",
                                 >= 'a' and <= 'z' => "identifier",
-                                >= 'A' and <= 'Z' or '_' => "symbol definition",
+                                >= 'A' and <= 'Z' or '_' => "Erlang variable",
                                 _ => "operator"
                             }
                         };
+                        if (kind == "identifier" || token.Value[0] == '\'')
+                        {
+                            int before = token.Index - 1, after = token.Index + token.Length;
+                            while (before >= 0 && char.IsWhiteSpace(text[before])) before--;
+                            while (after < text.Length && char.IsWhiteSpace(text[after])) after++;
+                            if (after < text.Length && text[after] is '(' or '/' && (before < 0 || text[before] is not ('-' or '?')))
+                                kind = before >= 0 && text[before] == ':' ? "Erlang library function" : "Erlang local function";
+                        }
                         if (types[kind] != null) result.Add(new ClassificationSpan(where, types[kind]));
                     }
                 }

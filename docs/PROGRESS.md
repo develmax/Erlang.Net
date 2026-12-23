@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2671 - Process debugging and native variable windows
+
+CLR and BEAM now support independently stopped Erlang processes, PID conditions, mailbox and supervision views. Visual Studio populates native Autos, Locals and Watch. Both extensions default to hover and distinguish local functions, external calls and variables. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 Visual Studio and VS Code show bounded variable previews at the paused statement. The SDK supports stable frame handles, tuple and record fields, map entries, lists and byte or bitstring inspection. [Evidence](validation/part-2670/README.md).

@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2671 - Process debugging and native variable windows
+
+The SDK debug templates use the new read-only process inspection API in Runtime.Core. The Visual Studio extension uses installed shell and text manager interfaces plus System.Drawing for theme selection. No new package dependency or OTP module registration. [Evidence](validation/part-2671/README.md).
+
 ## Part 2670 - Debugger visualization
 
 Reviewed Erlang.Terms, the compiler debug map, DAP adapter and existing editor hosts. Reused framework reference identity, VS editor services and VS Code APIs. No additional package or third-party implementation. [Evidence](validation/part-2670/README.md).

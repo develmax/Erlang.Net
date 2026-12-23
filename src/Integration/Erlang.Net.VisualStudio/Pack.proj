@@ -30,7 +30,7 @@
     <Error Condition="!Exists('$(Ide)\devenv.exe')" Text="Set VsRoot to the Visual Studio 2026 installation directory." />
     <MakeDir Directories="$(Stage)" />
     <ItemGroup>
-      <FrameworkDll Include="mscorlib;System;System.Core;System.ComponentModel.Composition;System.Web.Extensions;PresentationCore;PresentationFramework;WindowsBase;System.Xaml;Facades\netstandard" />
+      <FrameworkDll Include="mscorlib;System;System.Core;System.Drawing;System.ComponentModel.Composition;System.Web.Extensions;PresentationCore;PresentationFramework;WindowsBase;System.Xaml;Facades\netstandard" />
       <EditorDll Include="CoreUtility;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
       <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
       <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />

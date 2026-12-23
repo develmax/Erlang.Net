@@ -18,6 +18,11 @@ internal sealed partial class DebugSession : IDisposable
     private sealed class ThreadState(int id, Pid pid)
     {
         internal readonly int Id = id;
+        internal readonly Pid Self = pid;
+        internal TaskCompletionSource? Pause;
+        internal int Step = -1;
+        internal bool Interrupt;
+        internal string? ExceptionId, Description;
         internal readonly string Name = pid.ToString();
         internal readonly List<Frame?> Stack = [];
         internal bool Tail;
@@ -40,17 +45,11 @@ internal sealed partial class DebugSession : IDisposable
     private readonly Dictionary<int, Frame> frames = [];
     private readonly Dictionary<int, Func<int, IEnumerable<(string Name, Term Value)>>> handles = [];
     private readonly object gate = new();
-    private TaskCompletionSource? paused;
     private int nextId;
-    private int stepThread;
-    private int depthLimit;
     private string[] arguments = [];
-    private bool stop;
     private bool entry;
     private bool uncaught;
     private bool caught;
-    private string? exceptionId;
-    private string? description;
     private readonly System.Threading.ManualResetEventSlim disconnected = new();
     private volatile bool exiting;
 
@@ -91,8 +90,12 @@ internal sealed partial class DebugSession : IDisposable
         {
             lock (gate)
             {
+                runtime ??= context.Runtime;
                 if (!processes.TryGetValue(context.Self, out var thread))
+                {
                     processes.Add(context.Self, thread = new ThreadState(++nextId, context.Self));
+                    threads[thread.Id] = thread;
+                }
                 if (thread.Tail)
                 {
                     thread.Tail = false;
@@ -111,7 +114,10 @@ internal sealed partial class DebugSession : IDisposable
                 var thread = processes[context.Self];
                 thread.Restore((int)((Integer)args[0]).Value - 1);
                 if (thread.Stack.Count == 0)
+                {
                     processes.Remove(context.Self);
+                    threads.Remove(thread.Id);
+                }
             }
 
             return ValueTask.FromResult(args[1]);
@@ -140,54 +146,46 @@ internal sealed partial class DebugSession : IDisposable
         Task wait;
         lock (gate)
         {
-            if (!uncaught || !processes.TryGetValue(pid, out var thread) || paused != null)
+            if (!uncaught || !processes.TryGetValue(pid, out var thread) || thread.Pause != null)
                 return;
-            exceptionId = error.ExceptionClass;
-            description = Display(error.Reason);
-            paused = new(TaskCreationOptions.RunContinuationsAsynchronously);
-            wait = paused.Task;
-            wire.Event("stopped", new { reason = "exception", threadId = thread.Id, description, allThreadsStopped = false });
+            thread.ExceptionId = error.ExceptionClass;
+            thread.Description = Display(error.Reason);
+            thread.Pause = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            stopped[thread.Id] = thread;
+            wait = thread.Pause.Task;
+            wire.Event("stopped", new { reason = "exception", threadId = thread.Id, description = thread.Description, allThreadsStopped = false });
         }
         await wait;
     }
 
     private async ValueTask<Term> Visit(Pid pid, int depth, Point site, Term[] locals, bool handler)
     {
-        while (true)
+        Task wait;
+        lock (gate)
         {
-            Task wait;
-            bool owner = false;
-            lock (gate)
+            var thread = processes[pid];
+            thread.Restore(depth);
+            thread.Stack[^1] = new Frame(site, locals);
+            bool hit = breaks.TryGetValue(site.Path, out var lines) && lines.TryGetValue(site.Line, out var condition)
+                && condition.Matches(site.Names, locals, thread.Id, pid);
+            bool exception = handler && caught;
+            bool step = depth <= thread.Step;
+            if (!entry && !hit && !step && !thread.Interrupt && !exception) return Term.A("ok");
+            if (exception)
             {
-                var thread = processes[pid];
-                thread.Restore(depth);
-                thread.Stack[^1] = new Frame(site, locals);
-                if (paused == null)
-                {
-                    bool hit = breaks.TryGetValue(site.Path, out var lines) && lines.TryGetValue(site.Line, out var condition)
-                        && condition.Matches(site.Names, locals);
-                    bool exception = handler && caught;
-                    bool step = thread.Id == stepThread && thread.Stack.Count <= depthLimit;
-                    if (!entry && !hit && !step && !stop && !exception)
-                        return Term.A("ok");
-                    if (exception)
-                    {
-                        exceptionId = "caught";
-                        description = "Erlang catch clause";
-                    }
-                    string reason = exception ? "exception" : entry ? "entry" : hit ? "breakpoint" : step ? "step" : "pause";
-                    stepThread = 0;
-                    entry = stop = false;
-                    paused = new(TaskCreationOptions.RunContinuationsAsynchronously);
-                    owner = true;
-                    wire.Event("stopped", new { reason, threadId = thread.Id, allThreadsStopped = false });
-                }
-                wait = paused.Task;
+                thread.ExceptionId = "caught";
+                thread.Description = "Erlang catch clause";
             }
-            await wait;
-            if (owner)
-                return Term.A("ok");
+            string reason = exception ? "exception" : entry ? "entry" : hit ? "breakpoint" : step ? "step" : "pause";
+            thread.Step = -1;
+            entry = thread.Interrupt = false;
+            thread.Pause = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            stopped[thread.Id] = thread;
+            wait = thread.Pause.Task;
+            wire.Event("stopped", new { reason, threadId = thread.Id, allThreadsStopped = false });
         }
+        await wait;
+        return Term.A("ok");
     }
 
     private void Listen()
@@ -199,6 +197,16 @@ internal sealed partial class DebugSession : IDisposable
                 var request = wire.Read();
                 try
                 {
+                    if (request.GetProperty("command").GetString() == "threads")
+                    {
+                        // Snapshot under the session lock. Never hold it for a large reply on a slow pipe.
+                        RefreshIndex();
+                        object response;
+                        lock (gate)
+                            response = new { threads = threads.Values.Select(p => new { id = p.Id, name = Label(p) }).ToArray() };
+                        wire.Reply(request, response);
+                        continue;
+                    }
                     lock (gate)
                         Handle(request);
                 }
@@ -224,11 +232,11 @@ internal sealed partial class DebugSession : IDisposable
         request.TryGetProperty("arguments", out var args);
         void Reply(object? result = null) => wire.Reply(request, result);
         int Number(string key, int fallback = 0) => args.TryGetProperty(key, out var value) ? value.GetInt32() : fallback;
-        ThreadState Thread() => processes.Values.Single(p => p.Id == Number("threadId"));
+        ThreadState Thread() => threads[Number("threadId")];
         switch (command)
         {
             case "initialize":
-                Reply(new { supportsConfigurationDoneRequest = true, supportsConditionalBreakpoints = true,
+                Reply(new { supportsDelayedStackTraceLoading = true, supportsSingleThreadExecutionRequests = true, supportsConfigurationDoneRequest = true, supportsConditionalBreakpoints = true,
                     supportsExceptionInfoRequest = true,
                     exceptionBreakpointFilters = new[]
                     {
@@ -256,9 +264,10 @@ internal sealed partial class DebugSession : IDisposable
                 Reply();
                 break;
             case "exceptionInfo":
-                if (exceptionId == null)
+                var fault = Thread();
+                if (fault.ExceptionId == null)
                     throw new InvalidOperationException("No exception at this stop.");
-                Reply(new { exceptionId, description, breakMode = exceptionId == "caught" ? "always" : "unhandled" });
+                Reply(new { exceptionId = fault.ExceptionId, description = fault.Description, breakMode = fault.ExceptionId == "caught" ? "always" : "unhandled" });
                 break;
             case "loadedSources":
                 Reply(new { sources = sites.Values.Select(p => p.Path).Distinct().Select(Source) });
@@ -296,20 +305,35 @@ internal sealed partial class DebugSession : IDisposable
                 }
                 Reply(new { breakpoints = confirmed });
                 break;
-            case "threads":
-                Reply(new { threads = processes.Values.Select(p => new { id = p.Id, name = p.Name }) });
+            case "erlang/processes":
+                RefreshIndex();
+                Reply(new { total = index.Count, processes = index.Values.Skip(Math.Max(0, Number("start")))
+                    .Take(Math.Clamp(Number("count", 100),1,256)).Select(p => new
+                    {
+                        pid = p.Pid.ToString(), p.Name, p.State, p.QueueLength,
+                        threadId = processes.GetValueOrDefault(p.Pid)?.Id,
+                        paused = processes.GetValueOrDefault(p.Pid)?.Pause != null
+                    }).ToArray() });
                 break;
             case "stackTrace":
-                var stack = Thread().Stack.OfType<Frame>().Reverse().ToList();
+                if (!threads.TryGetValue(Number("threadId"), out var selectedThread))
+                {
+                    Reply(new { totalFrames = 0, stackFrames = Array.Empty<object>() });
+                    break;
+                }
+                var stack = selectedThread.Stack;
                 Reply(new
                 {
                     totalFrames = stack.Count,
-                    stackFrames = stack.Skip(Number("startFrame")).Take(Number("levels") > 0 ? Number("levels") : int.MaxValue).Select(frame =>
+                    stackFrames = Enumerable.Range(0, stack.Count).Skip(Number("startFrame"))
+                        .Take(Number("levels") > 0 ? Math.Min(Number("levels"), 256) : 256)
+                        .Select(i => stack[stack.Count - i - 1]).OfType<Frame>().Select(frame =>
                     {
                         if (!frameIds.TryGetValue(frame, out int frameId))
                         {
                             frameIds[frame] = frameId = ++nextId;
                             frames[frameId] = frame;
+                            owners[frameId] = selectedThread;
                         }
                         Point p = frame.Site;
 
@@ -318,45 +342,52 @@ internal sealed partial class DebugSession : IDisposable
                 });
                 break;
             case "scopes":
-                Frame current = frames[Number("frameId")];
-                Reply(new { scopes = new[] { new { name = "Erlang", presentationHint = "locals", expensive = false,
-                    variablesReference = HandleFor(start => current.Site.Names.Zip(current.Values).Skip(start)) } } });
+                int id = Number("frameId");
+                if (!frames.TryGetValue(id, out var current))
+                {
+                    Reply(new { scopes = Array.Empty<object>() });
+                    break;
+                }
+                activeOwner = owners[id];
+                Reply(new { scopes = Scopes(current, activeOwner) });
                 break;
             case "variables":
-                Reply(new { variables = Page(Number("variablesReference"), Math.Max(0, Number("start")), Number("count")) });
+                int reference = Number("variablesReference");
+                int start = Math.Max(0, Number("start"));
+                int count = Number("count");
+                if (!owners.TryGetValue(reference, out var owner))
+                {
+                    Reply(new { variables = Array.Empty<object>() });
+                    break;
+                }
+                activeOwner = owner;
+                Reply(new { variables = inspectors.TryGetValue(reference,out var inspect)
+                    ? inspect(start,count) : Page(reference,start,count) });
                 break;
             case "evaluate":
-                var frame = frames[Number("frameId")];
-                int index = Array.IndexOf(frame.Site.Names, args.GetProperty("expression").GetString()!.Trim());
-                if (index < 0)
-                    throw new InvalidOperationException("Expected a bound Erlang variable.");
-                Term term = frame.Values[index];
-                Reply(new { result = Display(term), type = term.GetType().Name, variablesReference = Children(term), indexedVariables = Count(term) });
+                int frameKey = Number("frameId");
+                if (!owners.TryGetValue(frameKey, out var frameOwner) || !frames.ContainsKey(frameKey))
+                    throw new InvalidOperationException("Frame no longer available.");
+                activeOwner = frameOwner;
+                Reply(Evaluate(frames[frameKey],activeOwner,args.GetProperty("expression").GetString()!.Trim()));
                 break;
             case "pause":
-                stop = true;
+                Thread().Interrupt = true;
                 Reply();
                 break;
             case "stepIn":
             case "stepOut":
             case "next":
             case "continue":
-                var resume = paused ?? throw new InvalidOperationException("No paused process.");
+                var thread = Thread();
+                if (thread.Pause == null) throw new InvalidOperationException("This process is not stopped.");
                 if (command != "continue")
-                {
-                    var thread = Thread();
-                    stepThread = thread.Id;
-                    depthLimit = command == "stepIn" ? int.MaxValue : thread.Stack.Count - (command == "stepOut" ? 1 : 0);
-                }
-                exceptionId = description = null;
-                paused = null;
-                frames.Clear();
-                frameIds.Clear();
-                handles.Clear();
-                children.Clear();
-                pages.Clear();
-                Reply(new { allThreadsContinued = true });
-                resume.SetResult();
+                    thread.Step = command == "stepIn" ? int.MaxValue : thread.Stack.Count - (command == "stepOut" ? 1 : 0);
+                bool single = command != "continue" || args.TryGetProperty("singleThread",out var one) && one.GetBoolean();
+                var resumed = single ? [thread] : stopped.Values.ToArray();
+                Reply(new { allThreadsContinued = resumed.Length == stopped.Count });
+                resumeAll = !single;
+                foreach (var target in resumed) Resume(target);
                 break;
             case "terminate":
             case "disconnect":
