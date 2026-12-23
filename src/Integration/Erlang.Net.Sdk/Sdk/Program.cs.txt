@@ -76,7 +76,13 @@ try
 
     string[] entry = SdkModuleCatalog.Entry.Split(':', '/');
     var host = SdkModuleCatalog.ApplicationData.Length == 0 ? null : LocalApplicationHost.Attach(runtime);
+#if ERLANG_TEST
+    bool service = false;
+    if (args.Length != 3)
+        throw new ArgumentException("Run this project through dotnet test.");
+#else
     bool service = SdkModuleCatalog.Entry.Length == 0;
+#endif
     var interrupt = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
     void Cancel(object? sender, ConsoleCancelEventArgs e)
     {
@@ -85,7 +91,9 @@ try
     }
     if (host != null)
         Console.CancelKeyPress += Cancel;
+#if !ERLANG_TEST
     Term[] parameters = service || entry[2] == "0" ? [] : [Cons.From(args.Select(Term.String))];
+#endif
     Term? result = null;
     var worker = runtime.Spawn(async context =>
     {
@@ -101,7 +109,19 @@ try
                 return Nil.Value;
             }
         }
+#if ERLANG_TEST
+        try
+        {
+            result = await EUnit.Run(context, args);
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine(error.Message);
+            throw;
+        }
+#else
         result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+#endif
 
         return Nil.Value;
     });

@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Validate .erlproj discovery in IDE project systems and on Unix. Extend EUnit coverage for process isolation, parallel groups and individual generated case reporting. Verify the distinct Microsoft.Testing.Platform runner before claiming support. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 Integrate Erlang test discovery and execution with dotnet test. Extend release validation to Unix, native library closure and service shutdown. Treat relup and upgrades separately. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)

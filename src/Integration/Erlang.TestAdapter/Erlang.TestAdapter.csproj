@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualStudio.TestPlatform.ObjectModel" HintPath="$(MSBuildToolsPath)/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll" Private="false" />
+  </ItemGroup>
+</Project>

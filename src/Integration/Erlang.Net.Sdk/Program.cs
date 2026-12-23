@@ -20,10 +20,11 @@ string[][] rows = File.ReadAllLines(plan).Select(line => line.Split('|')).ToArra
 string[] settings = rows.Single(row => row[0] == "Output");
 bool executable = settings[1] == "Exe";
 bool publishOtp = settings[4] is "Otp" or "Both";
-var otp = publishOtp ? new OtpExport(output) : null;
+var tests = TestCatalog.Create(rows);
+var otp = publishOtp || tests?.Compare == true ? new OtpExport(output) : null;
 string entry = settings[2];
 var candidates = new SortedSet<string>(StringComparer.Ordinal);
-bool discover = executable && entry.Length == 0
+bool discover = tests == null && executable && entry.Length == 0
     && !(settings[4] == "Otp" && string.Equals(settings[7], "true", StringComparison.OrdinalIgnoreCase));
 var modules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 var inventory = new List<string>();
@@ -48,6 +49,7 @@ try
     if (executable && entry.Length != 0 && !Regex.IsMatch(entry, "^[a-z][a-zA-Z0-9_]*:[a-z][a-zA-Z0-9_]*/[01]$"))
         throw new InvalidDataException(SdkDiagnostics.Entry);
     var applications = new Applications(rows, output, executable);
+    string? librariesPath = tests == null ? applications.LibraryPath : tests.IncludePath(applications.LibraryPath);
     foreach (string[] row in rows.Where(row => row[0] == "Source"))
     {
         string path = row[1];
@@ -68,9 +70,10 @@ try
             string source = CodeGeneration.CompileModuleFile(
                 path,
                 out var exports,
-                otpLibraryDirectory: applications.LibraryPath,
+                otpLibraryDirectory: librariesPath,
                 includeDirectories: includes
             );
+            tests?.Add(path, "Clr", exports);
             if (discover)
                 CollectMain(name, exports);
             File.WriteAllText(Path.Combine(output, name + ".erl.g.cs"), source);
@@ -78,11 +81,13 @@ try
         }
         if (mode != "Clr")
         {
-            byte[] image = CodeGeneration.CompileBeamFile(path, otpLibraryDirectory: applications.LibraryPath, includeDirectories: includes);
-            if (discover)
+            byte[] image = CodeGeneration.CompileBeamFile(path, otpLibraryDirectory: librariesPath, includeDirectories: includes);
+            if (discover || tests != null)
             {
                 var exports = Erlang.BeamFile.Read(image).Exports.Select(e => (e.Name, e.Arity));
-                CollectMain(name, exports);
+                tests?.Add(path, "Beam", exports);
+                if (discover)
+                    CollectMain(name, exports);
             }
             string file = Path.Combine(output, name + ".beam");
             File.WriteAllBytes(file, image);
@@ -136,7 +141,8 @@ try
     code.AppendLine("}");
     File.WriteAllText(Path.Combine(output, "Project.g.cs"), code.ToString());
 
-    applications.Save(otp?.Images());
+    tests?.Save(output, rows, otp);
+    applications.Save(publishOtp ? otp!.Images() : null);
 
     return 0;
 }

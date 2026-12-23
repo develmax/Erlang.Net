@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Pure Erlang projects can use dotnet test. The SDK includes a VSTest adapter for exported tests and generators, runs CLR and BEAM cases separately and can compare with original EUnit. The erlang-test template creates a ready-to-run project. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 ErlangOtpRelease generates a versioned tree with original OTP boot artifacts, launchers and configuration. The orders example starts on the bundled ERTS after archive extraction, with no installation on PATH. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)

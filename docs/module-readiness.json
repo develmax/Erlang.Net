@@ -35431,6 +35431,7 @@
       "Status": "Partially compatible",
       "Implemented": [
         "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2660 adds SDK test discovery, EUnit execution and optional original OTP comparison without changing managed MFA coverage.",
         "native Erlang blocks and .erl generation",
         "incremental/clean/disabled-preprocessing/package consumer",
         "platform_demo.erl uses supervision, gen_server, records, timers and collections; compiled into hybrid and real PackageReference consumer",

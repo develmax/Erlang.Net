@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Discover tests from build-time exports and store source locations in a sidecar. Keep test execution outside discovery. Reuse the generated application host in a fresh process per case and the platform TRX logger. Compile the test sources separately with original erlc for optional comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 Keep a plain BEAM export available without an OTP build dependency. Opt in to the release toolchain with ErlangOtpRelease. Resolve installed application directories explicitly, use original systools to generate boot instructions and make the tarball an optional copy of the runnable tree. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)

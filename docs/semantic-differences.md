@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Local EUnit descriptors run sequentially in one process per function. Generator reports aggregate children and stop on the first error. Comparison checks deterministic return terms for ordinary tests and pass/fail for groups. Referenced library images come from the build. There is no comparison of trace output, child counts, timing or exception identity. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 The launcher starts OTP applications declared by the boot script. It does not invoke a console main. Standalone BEAM modules outside any application use on-demand loading. External runtime mode still delivers the library tree. Use a matching runtime and satisfy native OS dependencies. No automatic discovery of dynamically called applications, cross-compilation, hot upgrade or service installation. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)

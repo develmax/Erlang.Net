@@ -2,7 +2,7 @@
   <Import Project="../../RuntimePackages.props" />
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <Description>Console and library projects written in Erlang.</Description>
+    <Description>Console, library and EUnit test projects written in Erlang.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <EnableDefaultItems>false</EnableDefaultItems>

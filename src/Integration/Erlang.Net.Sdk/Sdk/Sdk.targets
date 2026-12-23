@@ -1,4 +1,18 @@
 <Project>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <ErlangBackend Condition="'$(ErlangBackend)' == ''">Both</ErlangBackend>
+    <ErlangTestTimeoutSeconds Condition="'$(ErlangTestTimeoutSeconds)' == ''">30</ErlangTestTimeoutSeconds>
+    <ErlangCompareOtp Condition="'$(ErlangCompareOtp)' == ''">false</ErlangCompareOtp>
+    <ErlangTestSdkVersion Condition="'$(ErlangTestSdkVersion)' == ''">17.14.1</ErlangTestSdkVersion>
+    <VSTestTestAdapterPath>$(MSBuildThisFileDirectory)../tools/adapter</VSTestTestAdapterPath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <ErlangSource Include="test/**/*.erl;tests/**/*.erl" Exclude="@(ErlangSource)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(ErlangTestSdkVersion)" PrivateAssets="all" Exclude="@(PackageReference)" />
+  </ItemGroup>
   <PropertyGroup>
     <ErlangBackend Condition="'$(ErlangBackend)' == '' And '$(ErlangOtpRelease)' == 'true'">Beam</ErlangBackend>
     <ErlangBackend Condition="'$(ErlangBackend)' == ''">Clr</ErlangBackend>
@@ -40,6 +54,7 @@
     </PropertyGroup>
     <MakeDir Directories="$(_ErlangDir)" />
     <ItemGroup>
+      <_Plan Condition="'$(IsTestProject)' == 'true'" Include="Test|$(ErlangCompareOtp)|$(ErlangOtpRoot)|$(ErlangTestTimeoutSeconds)|$(MSBuildThisFileDirectory)../test-lib" />
       <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)|$(ErlangStartApplication)" />
       <_Plan Include="@(ErlangAppSource->'Descriptor|%(FullPath)')" />
       <_Plan Include="@(ErlangApplicationDependency->'Dependency|%(Identity)|%(Version)|%(External)|%(Optional)')" />
@@ -70,6 +85,7 @@
     </ItemGroup>
   </Target>
   <Import Project="Application.targets" />
+  <Import Project="Test.targets" />
   <Import Project="Release.targets" />
   <Import Project="Split.targets" />
 </Project>

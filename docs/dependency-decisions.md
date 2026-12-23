@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Test projects privately reference Microsoft.NET.Test.Sdk 17.14.1 (MIT) for VSTest hosting. The internal adapter compiles against the ObjectModel in the pinned SDK. The language SDK ships existing OTP 29.2.1 eunit.hrl and assert.hrl unchanged under Apache-2.0 with the OTP license. Original erl and erlc are optional external tools for comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 Use the installed OTP 29.2.1 erl, systools and release_handler for native release metadata. The SDK supplies the repository OTP license text. The existing compiler reads application data and System.Formats.Tar plus System.IO.Compression handle archives. No new NuGet dependency. OTP tools are required only for this publication mode. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)

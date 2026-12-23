@@ -25,6 +25,51 @@ dotnet run --project Demo/Demo.erlproj
 dotnet pack Maths/Maths.erlproj -c Release -o packages
 ```
 
+## Test Erlang projects with VSTest
+
+Install the templates as above and run `dotnet new erlang-test -n DemoTests`. Alternatively copy [SdkTests](../examples/SdkTests) to a clean workspace. A minimal test project needs no C# or main function.
+
+```xml
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+</Project>
+```
+
+The SDK adds a private Microsoft.NET.Test.Sdk dependency (17.14.1 by default, adjustable with ErlangTestSdkVersion). Configure a NuGet source or mirror for its dependency closure alongside the Erlang feed. The SDK package contains the adapter and unchanged OTP headers. A normal application or library has no implicit test packages. Test projects default to Both and disable packing.
+
+Place this module in `test/example_tests.erl` in a minimal project.
+
+```erlang
+-module(example_tests).
+-include_lib("eunit/include/eunit.hrl").
+
+sum_test() -> ?assertEqual(42, 40 + 2).
+values_test_() -> [?_assert(true), ?_assertEqual(6, 2 * 3)].
+```
+
+Discovery reads compiled exports from src, test, tests and explicit ErlangSource items. Include eunit.hrl to auto-export EUnit functions or export them yourself. The adapter discovers zero-argument functions ending in `_test` or `_test_` without running user code. Reference a production library using ProjectReference or PackageReference. Put the tests in the test project. Dependency exports are available for calls and do not create extra tests.
+
+From inside the [sample](../examples/SdkTests), run these commands.
+
+```powershell
+dotnet test SdkTests.erlproj -c Release --list-tests
+dotnet test SdkTests.erlproj -c Release -p:ErlangBackend=Clr
+dotnet test SdkTests.erlproj -c Release -p:ErlangBackend=Beam
+dotnet test SdkTests.erlproj -c Release --filter "Backend=Beam&FullyQualifiedName~sum_test"
+dotnet test SdkTests.erlproj -c Release -p:ErlangCompareOtp=true "-p:ErlangOtpRoot=$OtpRoot" --results-directory TestResults --logger "trx;LogFileName=eunit.trx"
+```
+
+* Both reports six results for the sample. Comparing adds three Otp results. A name such as `math_tests.sum_test.Beam` identifies a test function and engine. Use Backend, Name or FullyQualifiedName filters. ErlangModuleOverride pins individual modules. Each local case starts a separate .NET process with the indicated preference for dual modules.
+* Each generator is one test in discovery and TRX. Its children run at execution time. Local support covers lists, zero-argument funs, labels, line wrappers, module/function pairs, test, generator fun, inorder, integer timeout, setup and foreach with optional cleanup. The local runner executes children sequentially in one Erlang process and stops on failure. Unsupported descriptors fail. Parallel scheduling, distributed fixtures, per-child results and the complete EUnit API remain outside this adapter.
+* The comparison profile needs original erl, erlc and EUnit. Set OtpRoot above to the installation directory or omit the property to resolve tools on PATH. The adapter recompiles the test project's sources with erlc and uses BEAM images from referenced libraries. Supply Beam or Both versions of those libraries. Rebuild after changing sources or settings. With --no-build the local catalog and binaries stay fixed while erlc reads current sources.
+* Original EUnit runs once per selected function per session, even when filtering to a local engine. A failing or unavailable reference fails comparison. For ordinary tests the local host decodes the successful reference result from ETF and compares Erlang terms. Choose deterministic values and avoid PIDs, references, clocks and other machine-specific data. Generators compare success of the group. Console text, exception equivalence and generated child counts are outside the comparison.
+* ErlangTestTimeoutSeconds defaults to 30 per external process (1 through 86400). The adapter terminates the child tree on cancellation or timeout. Native EUnit also enforces its own timeouts. Test code and referenced dependencies must be trusted.
+* For CI preserve the dotnet exit code and collect TestResults/*.trx even on failure. Use unique report names per job. For VSTest tools keep the test DLL, its .erltests.json sidecar, Erlang.TestAdapter.dll and dependencies together. Discovery provides file and line information when available. The adapter targets .NET 10 VSTest. IDE project-system support for .erlproj varies. Microsoft.Testing.Platform integration is separate.
+
+See [validation](validation/part-2660/README.md) for successful runs and intentional failures.
+
 ## OTP applications in .erlproj
 
 Copy [SdkApplications](../examples/SdkApplications) into a workspace configured with the local feed. A project owns one OTP application. The price library supplies [src/pricing.app.src](../examples/SdkApplications/price/src/pricing.app.src). The shop executable opts in by name alone.

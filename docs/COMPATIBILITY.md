@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Verified Windows x64, .NET SDK 10.0.400 VSTest and OTP 29.2.1 with EUnit assertions, a generator and a setup fixture. Each function and backend gets a separate TRX result. This covers a subset of EUnit and adds no runtime MFAs. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
 ## Part 2659 - Standalone OTP release from .erlproj
 
 Partially compatible on Windows x64 with OTP 29.2.1 and ERTS 17.1.4. Verified original release startup, application resources, system configuration and external ERTS. No change to managed runtime export counts. Cross-platform portability and upgrade compatibility remain unverified. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
