@@ -130,8 +130,12 @@ def consume(version):
         config = ET.fromstring("<configuration><packageSources><clear/></packageSources></configuration>")
         ET.SubElement(config[0], "add", key="release", value=str(FEED))
         ET.ElementTree(config).write(work / "NuGet.Config")
-        env = dict(os.environ, NUGET_PACKAGES=str(work / "cache"))
-        subprocess.run(["dotnet", "publish", "SdkOrders/Orders.erlproj", "-c", "Release",
+        # Windows can keep task DLLs mapped after publish. Keep the fresh cache
+        # in the disposable checkout outside the temporary consumer and release assets.
+        cache = OUT.parent / "delivery-consumer-cache"
+        cache.mkdir()
+        env = dict(os.environ, NUGET_PACKAGES=str(cache), MSBUILDDISABLENODEREUSE="1")
+        subprocess.run(["dotnet", "publish", "SdkOrders/Orders.erlproj", "--disable-build-servers", "-c", "Release",
                         "-m:1", "-p:ErlangBackend=Both", "-o", "out"], cwd=work, env=env, check=True)
         for backend in ("clr", "beam"):
             result = subprocess.check_output(
@@ -139,6 +143,7 @@ def consume(version):
                 cwd=work, env=env, text=True)
             if result.strip() != "42":
                 raise ValueError(f"Orders {backend}: {result}")
+            print(f"PASS Orders {backend}: 42", flush=True)
 
 
 def build(version):
