@@ -1,5 +1,121 @@
 # Project progress
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Removed work-part suffixes from the moved BEAM implementation, SDK integration points and original process monitor checks. Corrected cross-assembly BEAM readers. See [checks](validation/part-2676/README.md).
+
+## Part 2675 - PR 165 source verification and review
+
+PR #165 source checks now follow the split runtime and current build inputs. Split the SDK and debugger types by file and centralized analysis diagnostics. See [checks](validation/part-2675/README.md).
+
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Visual Studio now previews Current, New and Changed values in the editor settings and explains their scope on hover. Local pack operations emit matching portable symbol packages. See [validation](validation/part-2674/README.md).
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Erlang Observer samples runtime and host memory, scheduler occupancy, mailboxes and ETS metadata from local CLR and BEAM sessions. The hybrid C# and Erlang metapackage is now Erlang.Net.Hybrid. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+Visual Studio and VS Code have dedicated process views, bounded read-only mailbox queries, OTP parent trees and snapshot comparisons. Added theme-aware controls, three palettes and named personal palettes. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+CLR and BEAM now support independently stopped Erlang processes, PID conditions, mailbox and supervision views. Visual Studio populates native Autos, Locals and Watch. Both extensions default to hover and distinguish local functions, external calls and variables. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+Visual Studio and VS Code show bounded variable previews at the paused statement. The SDK supports stable frame handles, tuple and record fields, map entries, lists and byte or bitstring inspection. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+Erlang.Analysis infers integer intervals, segment lengths, atom-key map fields and tagged record tuples. Successful calls constrain callers. PLT v3 retains direct argument comparisons. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+Erlang.Analysis specializes polymorphic contracts and callback applications across source and NuGet boundaries. PLT v2 preserves type variables, function shapes, deferred applications and public parameterized aliases. Legacy public v1 tables remain readable. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+Erlang.Analysis now owns abstract-form inference, contract checking, persistent tables and restored NuGet interface discovery. The shared editor service and SDK adapt compiler forms to that engine. Packages expose only public summaries. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+The SDK and both IDEs now analyze a graph of compiler forms with bounded iteration, clause domains, flow-sensitive guards, inferred returns and contract checks. MSBuild supports warnings, CI errors, SARIF and reuse of clean input sets. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed editor analysis
+
+Both editor clients use compiler EPP, erl_lint, bounded type analysis, callback contract checks and compiler-checked rename edits. OTP behaviour_info matched 210 required callbacks in 57 modules. [Evidence](validation/part-2665/README.md).
+
+## Part 2664 - Shared Erlang IntelliSense
+
+Both IDEs use the same local OTP catalog and incremental language index. Added semantic classification, signatures, workspace search, header completion, static rename and export actions. [Evidence](validation/part-2664/README.md).
+
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Visual Studio 2026 loaded three .erlproj projects with dependencies, built the solution and ran both EUnit rows. The new console wizard produced a runnable hello_world project. Both editors launched the shared language server and navigated across files. [Evidence](validation/part-2663/README.md).
+
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Compiler maps use expanded Erlang forms. Both .NET engines passed the recursive header, closure and exception scenarios. Visual Studio 2026 and VS Code ran the sample via separate extensions. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
+## Part 2661 - Erlang source debugging in VS Code
+
+The local VSIX builds and launches pure Erlang applications using the SDK debug profile. Verified editor navigation, breakpoints, stack and variables on CLR and BEAM in VS Code. Direct protocol checks also exercise stepping and local library frames. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Pure Erlang projects can use dotnet test. The SDK includes a VSTest adapter for exported tests and generators, runs CLR and BEAM cases separately and can compare with original EUnit. The erlang-test template creates a ready-to-run project. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+ErlangOtpRelease generates a versioned tree with original OTP boot artifacts, launchers and configuration. The orders example starts on the bundled ERTS after archive extraction, with no installation on PATH. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+The language SDK supports manual application startup and automatic startup before main or in a service without main. CLR and BEAM callbacks share the local controller and can run together. Normal host completion stops remaining applications in reverse start order. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+The language SDK builds an application tree from one descriptor or an explicit application name per project. Project and package references carry resources, application dependencies and headers. A two-project example runs on CLR, BEAM on .NET and installed ERTS. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+The console template uses export-based entry discovery. Both SDKs ship the same MSBuild task library. Single, Unified and Split have explicit validation. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+The SDK reports dependency alternatives, blockers and estimated package bytes. A baseline report measures net change across two publications. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+Both SDKs now emit a [Markdown and JSON publication report](ERLANG_SDK.md#explain-a-publication) explaining startup choices, package dependencies and engine paths. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+The SDK restores exact user package variants for direct and transitive catalogs. Cold-cache tests cover Clr, Beam, Both, mixed execution and C# delivery. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Hosts now combine evaluated ProjectReference requirements and NuGet package declarations. Local, installed, mixed and local-again runs agreed on the OTP plan and application result. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+Library packages now carry OTP declarations. The application resolves transitive requirements and can override OTP and user modules individually. Installed checks cover Erlang and C# hosts and conflict handling. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+The local feed now has 34 Beam, 34 Clr, four Managed and 34 family packages. The OTP SDK resolves module dependencies at restore and starts the selected implementations. All 18 installed-package checks and 146 focused runtime cases passed on Windows. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+Windows Release builds the standalone BEAM reader and optional VM. The SDK matrix passes all 17 checks, including real OTP 29.2.1 execution and a format-only consumer. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+Pure Erlang apps and libraries build, pack and publish locally. The full regression gate remains open. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 The default reference now points to OTP 29.2.1. The [promotion record](validation/part-2643/README.md) connects the compiler, boot image, original libraries, runtime checks and generated readiness reports to the reviewed candidate.

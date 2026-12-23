@@ -1,1 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../Erlang.Terms/Erlang.Terms.csproj" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../Erlang.Terms/Erlang.Terms.csproj" /></ItemGroup>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Serialization</PackageId>
+  </PropertyGroup>
+</Project>

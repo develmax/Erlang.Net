@@ -161,7 +161,7 @@ internal static class BeamClosureFactory
             environment,
             selected.ExecutionIdentity,
             invocation: invocation,
-            admittedLease647: lease
+            admittedLease: lease
         ).ConfigureAwait(false);
     }
 

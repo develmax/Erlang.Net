@@ -14,8 +14,9 @@ internal static class DebugCodeChecks
 
     internal static Task Owner()
     {
-        Type owner = typeof(ProcessRuntime).Assembly.GetType(DebugCodeTestNames.ProfileOwner, true)!;
-        PropertyInfo selected = owner.GetProperty(DebugCodeTestNames.ProfileProperty, DebugCodeTestNames.Members)!;
+        Type owner = Type.GetType(DebugCodeTestNames.ProfileOwner, true)!;
+        Type dispatcher = typeof(ProcessRuntime).Assembly.GetType("Erlang.BeamRegisterInterpreter", true)!;
+        PropertyInfo selected = dispatcher.GetProperty(DebugCodeTestNames.ProfileProperty, DebugCodeTestNames.Members)!;
         object profile = selected.GetValue(null) ?? throw new InvalidOperationException(DebugCodeTestNames.Failure);
         Require(ReferenceEquals(profile, selected.GetValue(null)));
 
@@ -25,7 +26,7 @@ internal static class DebugCodeChecks
         Require(Read(DebugCodeTestNames.OwnerProperty).Equals(owner) && entry.DeclaringType == owner && entry.Name == DebugCodeTestNames.EntryMethod
             && machine.DeclaringType == entry.GetCustomAttribute<AsyncStateMachineAttribute>()!.StateMachineType);
         Require(Read(DebugCodeTestNames.ModuleIdentityProperty).Equals(entry.Module.ModuleVersionId) && entry.Module == machine.Module
-            && entry.Module.Assembly == typeof(ProcessRuntime).Assembly);
+            && entry.Module.Assembly == owner.Assembly && owner.Assembly != typeof(ProcessRuntime).Assembly);
         Require(Read(DebugCodeTestNames.EntryHashProperty).Equals(Convert.ToHexString(SHA256.HashData(entry.GetMethodBody()!.GetILAsByteArray()!)))
             && Read(DebugCodeTestNames.MachineHashProperty).Equals(Convert.ToHexString(SHA256.HashData(machine.GetMethodBody()!.GetILAsByteArray()!))));
         Require(machine.DeclaringType!.GetFields(DebugCodeTestNames.Members).Any(field => field.FieldType.FullName == DebugCodeTestNames.RegisterState));

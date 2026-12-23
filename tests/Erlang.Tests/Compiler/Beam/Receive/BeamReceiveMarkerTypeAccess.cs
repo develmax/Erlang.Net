@@ -10,7 +10,7 @@ internal static class BeamReceiveMarkerTypeAccess
 {
     private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 
-    internal static Type Type(string name) => typeof(Mailbox).Assembly.GetType(BeamReceiveMarkerTypeHostNames.RuntimeNamespace + name, true)!;
+    internal static Type Type(string name) => Erlang.Tests.BeamTestTypes.Resolve(BeamReceiveMarkerTypeHostNames.RuntimeNamespace + name);
 
     internal static object New(string name, params object?[] values)
         => Activator.CreateInstance(

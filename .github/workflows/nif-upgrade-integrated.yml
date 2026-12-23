@@ -27,17 +27,17 @@ jobs:
       EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
       OTP_PIN: 6c3c93a67d57d665c2fe204fcf587cb22eaf328f
       ORIGINAL_PLAN: A27A448BBB3A318D77F4A8C699E6CC527081133E5482D9998B87A56A86D61646
-      NATIVE_PLAN: 9A82ADBE5D2EAC9881A3C2205C924596C8ABD4B88410A4311707A775434A5B12
-      CAPTURE_PLAN: 3B5C4CD22325200307EBE99F22965E6ADDC3D40E058528C2AFD8672C75E999CB
-      ACCEPTANCE_PLAN: 0C228827CA1886095924871903D903234F25AFD3964BF162D688FF5093FBF62C
+      NATIVE_PLAN: 3B701787CDB11C74A449B2B1A9EF3EA23B7D61CDCAB8A2C5BE4727CFDACDDF7C
+      CAPTURE_PLAN: 61CD11F443BC789DB92F0936C4BB92F74AAE03C1DA59E091B46178FDF7E9EBEF
+      ACCEPTANCE_PLAN: 9D3E45D8C8DFCA7E7EF2EBDDDA2EDABFA43A7F6623C5D94B93673CC2639DF0CA
       N2_NATIVE_PLAN: 42F004D41C05CFE21A12CACB7CEF6BF3E9A3E2A36A1DCAEA01C3794FC8957A03
-      N2_ORIGINAL_PLAN: 6DEB609983CBE543BF1AEDA761C3B574526DDCCE22C9C16B78D541AFC9AC3372
-      N2_MANAGED_PLAN: A222C879AC5A51B274AE49EDC0AD972C1F494D19B8592D056F1BACD4FDA57429
+      N2_ORIGINAL_PLAN: D8C0DCC6D38812F93E3BA559496D2B76D32D6C145AD7EADDBABC25A3E7F03D79
+      N2_MANAGED_PLAN: AE143FFF88EA7F324168896441EC6CA70F63AF69998C908016246F9895AF698A
       ENV709_NATIVE_PLAN: 5C2E3E3209CAEAB89854A6231D5778A8CA5952F760092C8DC027F788AA3C4E03
       ENV709_ORIGINAL_PLAN: 1429BE07E8382D6C42AC00F0073723AAD409D10F732F03F761065EAD8A0E444E
       ENV709_MANAGED_PLAN: A226862585FA4D22C75022CB7DFA8FC6682AEBEF8E31BFA8825F9443E2EAE098
       INIT582_PLAN: 8F52A6FAD2E47754F9CE236C73F3E905690DD51F3EB9308F8451BE8271B66F9D
-      INTEGRATED_PLAN: F030E64AC3AAFB55071D40D163FDEBB19F88A96D0BD416A94FD60D025BCBB84F
+      INTEGRATED_PLAN: F88024EA809D78127D2F9A6F14A0854E3C7D4BAA34B2388270A66F6774B7624E
       ERLC_USE_SERVER: 'false'
       PYTHONDONTWRITEBYTECODE: '1'
       DOTNET_PROCESSOR_COUNT: '2'
@@ -184,7 +184,7 @@ jobs:
           PY
           dotnet build tools/Native/Erlang.NifNativeBackend/Erlang.NifNativeBackend.csproj -c Release --no-incremental -m:1 > artifacts/nif-version651/ci/managed-build.log 2>&1
       - name: Compare compiled gc_bif2 binary_part full contracts with pinned original
-        id: gc818
+        id: gc-binary
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -231,7 +231,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready='+str(ready).lower()+'\n')
           if not ready:raise SystemExit(1)
           PY
-      - name: Compare original42 plus Module690 four cases through both full-outcome routes
+      - name: Compare 42 reference cases and four module text cases through both full-outcome routes
         id: capture
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.native-ready.outputs.ready == 'true' }}
         continue-on-error: true
@@ -251,8 +251,8 @@ jobs:
             --plan-sha256 "$CAPTURE_PLAN" --framework-version "${N1_FRAMEWORK_VERSION:-10.0.11}" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-version651/capture-linux" \
             > artifacts/nif-version651/ci/capture.log 2>&1
-      - name: Compare Linux mutex795 namespaces and native worker cleanup on the current bridge
-        id: mutex795
+      - name: Compare Linux mutex namespaces and native worker cleanup on the current bridge
+        id: mutex
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.original-build.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.native-ready.outputs.ready == 'true' }}
         continue-on-error: true
         shell: bash
@@ -273,7 +273,7 @@ jobs:
             --runtime-version "$N1_FRAMEWORK_VERSION" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-version651/mutex795-linux" --execute \
             > artifacts/nif-version651/ci/mutex795.log 2>&1
-      - name: Reuse current bridge for legacy68 pthread and ordinary3 acceptance
+      - name: Reuse current bridge for 68 legacy pthread and three ordinary acceptance
         id: acceptance
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
         continue-on-error: true
@@ -410,7 +410,7 @@ jobs:
             --source-freeze "$freeze" --approved-source-freeze-sha256 "$(sha256sum "$freeze" | cut -d ' ' -f 1)" --execute \
             > artifacts/nif-upgrade693/ci/replay.log 2>&1
       - name: Verify same-DLL environment source plans
-        id: env709-inputs
+        id: environment-inputs
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -431,8 +431,8 @@ jobs:
                   path=(root/row['Path']).resolve();assert path.is_relative_to(root) and sha(path)==row['Sha256'],row['Path']
           PY
       - name: Build one genuine same-DLL environment fixture with reused OTP
-        id: env709-native
-        if: ${{ !cancelled() && steps.env709-inputs.outcome == 'success' && steps.original-build.outcome == 'success' }}
+        id: environment-native
+        if: ${{ !cancelled() && steps.environment-inputs.outcome == 'success' && steps.original-build.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
@@ -445,8 +445,8 @@ jobs:
             --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/env-native" \
             > artifacts/nif-upgrade693/env-ci/native.log 2>&1
       - name: Fresh original same-DLL success and veto with real foreign threads
-        id: env709-original
-        if: ${{ !cancelled() && steps.env709-native.outcome == 'success' }}
+        id: environment-original
+        if: ${{ !cancelled() && steps.environment-native.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
@@ -461,8 +461,8 @@ jobs:
             --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/env-original" \
             > artifacts/nif-upgrade693/env-ci/original.log 2>&1
       - name: Build small environment observer against the existing runtime closure
-        id: env709-driver
-        if: ${{ !cancelled() && steps.env709-inputs.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.upgrade-runtime.outcome == 'success' }}
+        id: environment-driver
+        if: ${{ !cancelled() && steps.environment-inputs.outcome == 'success' && steps.managed-build.outcome == 'success' && steps.upgrade-runtime.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
@@ -475,8 +475,8 @@ jobs:
             --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/env-driver" \
             > artifacts/nif-upgrade693/env-ci/driver.log 2>&1
       - name: Compare four complete same-DLL outcomes and cleanup
-        id: env709-replay
-        if: ${{ !cancelled() && steps.env709-original.outcome == 'success' && steps.env709-driver.outcome == 'success' && steps.upgrade-symbols.outcome == 'success' }}
+        id: environment-replay
+        if: ${{ !cancelled() && steps.environment-original.outcome == 'success' && steps.environment-driver.outcome == 'success' && steps.upgrade-symbols.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
@@ -497,17 +497,17 @@ jobs:
             --dotnet "$(readlink -f "$(command -v dotnet)")" --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/env-managed" --execute \
             > artifacts/nif-upgrade693/env-ci/replay.log 2>&1
       - name: Aggregate independent same-DLL environment stages
-        id: env709-strict
+        id: environment-strict
         if: ${{ !cancelled() }}
         shell: bash
         env:
           ENV709_SYMBOLS_OUTCOME: ${{ steps.upgrade-symbols.outcome }}
           ENV709_RUNTIME_OUTCOME: ${{ steps.upgrade-runtime.outcome }}
-          ENV709_INPUTS_OUTCOME: ${{ steps.env709-inputs.outcome }}
-          ENV709_NATIVE_OUTCOME: ${{ steps.env709-native.outcome }}
-          ENV709_ORIGINAL_OUTCOME: ${{ steps.env709-original.outcome }}
-          ENV709_DRIVER_OUTCOME: ${{ steps.env709-driver.outcome }}
-          ENV709_REPLAY_OUTCOME: ${{ steps.env709-replay.outcome }}
+          ENV709_INPUTS_OUTCOME: ${{ steps.environment-inputs.outcome }}
+          ENV709_NATIVE_OUTCOME: ${{ steps.environment-native.outcome }}
+          ENV709_ORIGINAL_OUTCOME: ${{ steps.environment-original.outcome }}
+          ENV709_DRIVER_OUTCOME: ${{ steps.environment-driver.outcome }}
+          ENV709_REPLAY_OUTCOME: ${{ steps.environment-replay.outcome }}
         run: |
           python3 -B - <<'PY'
           import hashlib,json,os
@@ -579,14 +579,14 @@ jobs:
           READY_OUTCOME: ${{ steps.native-ready.outcome }}
           CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
           ACCEPTANCE_OUTCOME: ${{ steps.acceptance.outcome }}
-          GC818_OUTCOME: ${{ steps.gc818.outcome }}
-          MUTEX795_OUTCOME: ${{ steps.mutex795.outcome }}
+          GC818_OUTCOME: ${{ steps.gc-binary.outcome }}
+          MUTEX795_OUTCOME: ${{ steps.mutex.outcome }}
         run: |
           python3 -B - <<'PY'
           import hashlib,json,os,subprocess
           from pathlib import Path
           out=Path('artifacts/nif-version651/ci');out.mkdir(parents=True,exist_ok=True)
-          errors=[];capture={};gc818={};mutex795={};stages={k:os.environ.get(k,'') for k in ['INPUTS_OUTCOME','SOURCE_OUTCOME','ORIGINAL_OUTCOME','NATIVE_OUTCOME','HOST_OUTCOME','READY_OUTCOME','CAPTURE_OUTCOME','ACCEPTANCE_OUTCOME','GC818_OUTCOME','MUTEX795_OUTCOME']}
+          errors=[];capture={};gc_binary={};mutex_results={};stages={k:os.environ.get(k,'') for k in ['INPUTS_OUTCOME','SOURCE_OUTCOME','ORIGINAL_OUTCOME','NATIVE_OUTCOME','HOST_OUTCOME','READY_OUTCOME','CAPTURE_OUTCOME','ACCEPTANCE_OUTCOME','GC818_OUTCOME','MUTEX795_OUTCOME']}
           try:
               assert all(v=='success' for k,v in stages.items() if k not in ['GC818_OUTCOME','MUTEX795_OUTCOME']),stages
               capture=json.loads(Path('artifacts/nif-version651/capture-linux/completion.json').read_bytes())
@@ -611,10 +611,10 @@ jobs:
           try:
               assert stages['GC818_OUTCOME']=='success',stages
               gcroot=Path('artifacts/gc-binary818/ci-linux01')
-              gc818=json.loads((gcroot/'summary.json').read_bytes())
-              assert gc818['Passed'] and gc818['ExpectedRows']==38 and not gc818['Errors'] and len(gc818['Profiles'])==2
-              assert {row['Profile'] for row in gc818['Profiles']}=={'ordinary','private-owned'}
-              for row in gc818['Profiles']:
+              gc_binary=json.loads((gcroot/'summary.json').read_bytes())
+              assert gc_binary['Passed'] and gc_binary['ExpectedRows']==38 and not gc_binary['Errors'] and len(gc_binary['Profiles'])==2
+              assert {row['Profile'] for row in gc_binary['Profiles']}=={'ordinary','private-owned'}
+              for row in gc_binary['Profiles']:
                   complete=row['Completion']
                   assert row['Passed'] and complete['Passed'] and complete['WholeRawAndDeterministicEqual'] and complete['RuntimeClosed'] and not complete['Errors']
                   assert complete['Profile']==row['Profile'] and complete['LibraryApiRegistryDelta']==0 and complete['FullCompatibilityClaimed'] is False
@@ -624,15 +624,15 @@ jobs:
                       assert (gcroot/'original'/original_name).read_bytes()==(actual/actual_name).read_bytes(),row['Profile']
               coverage=json.loads((gcroot/'original/coverage.json').read_bytes())
               assert set(coverage)=={'BodyFailZero','GuardFailNonzero','DestinationAliasesLeft','DestinationAliasesRight','LiveAtLeastThree','ArithmeticGcBifs'} and all(value is True for value in coverage.values())
-              assert gc818['ApiRegistryDelta']==0 and gc818['FullCompatibilityClaimed'] is False and gc818['FramesDropped'] is False and gc818['NormalizationPerformed'] is False
-          except Exception as e:errors.append('gc818: '+repr(e))
+              assert gc_binary['ApiRegistryDelta']==0 and gc_binary['FullCompatibilityClaimed'] is False and gc_binary['FramesDropped'] is False and gc_binary['NormalizationPerformed'] is False
+          except Exception as e:errors.append('GC binary: '+repr(e))
           try:
               assert stages['MUTEX795_OUTCOME']=='success',stages
               root=Path('artifacts/nif-version651/mutex795-linux')
-              mutex795=json.loads((root/'completion.json').read_bytes())
+              mutex_results=json.loads((root/'completion.json').read_bytes())
               expected={'ordinary-ordinary','ordinary-reviewed','private-owned-ordinary','private-owned-reviewed'}
-              assert mutex795['Passed'] and mutex795['Expected']==4 and set(mutex795['Completed'])==expected and not mutex795['Errors']
-              assert mutex795['FullCompatibilityClaimed'] is False and mutex795['FullTlsCompatibilityClaimed'] is False
+              assert mutex_results['Passed'] and mutex_results['Expected']==4 and set(mutex_results['Completed'])==expected and not mutex_results['Errors']
+              assert mutex_results['FullCompatibilityClaimed'] is False and mutex_results['FullTlsCompatibilityClaimed'] is False
               admission=root/'admission.json';admission_sha=hashlib.sha256(admission.read_bytes()).hexdigest().upper()
               for profile in ['ordinary','private-owned']:
                   for route in ['ordinary','reviewed']:
@@ -666,13 +666,13 @@ jobs:
               headers=bridge_proof['ProjectHeaderInputs']
               assert len(headers)==2 and {Path(row['Path']).name for row in headers}=={'nif_bridge_api.h','nif_snprintf791.h'}
               for row in headers:assert hashlib.sha256(Path(row['Path']).read_bytes()).hexdigest().upper()==row['Sha256']
-          except Exception as e:errors.append('mutex795: '+repr(e))
-          result=dict(Passed=not errors,FocusedN1Only=True,SubjectHead=os.environ['EXPECTED_HEAD'],Stages=stages,ExpectedOriginalCases=42,ExpectedComparisons=84,ExpectedModuleTextCases=4,ExpectedModuleTextComparisons=8,ExpectedGcBinary818Rows=38,ExpectedGcBinary818Profiles=2,GcBinary818=gc818,ExpectedMutex795Routes=4,Mutex795=mutex795,Errors=errors,AcceptancePlanSha256=os.environ['ACCEPTANCE_PLAN'],AcceptanceGates=['legacy68 callback comparisons','pthread bindings/create/join','ordinary-loader3 and cleanup'],PendingGates=[] if not errors else ['See failed N1/acceptance stages'],AllTlsFunctionsExecuted=False,CppTlsAndHiddenCallsVerified=False,WholeLoadNifCompatible=False,ApiDelta=0,FullContractDelta=0)
+          except Exception as e:errors.append('Linux mutex: '+repr(e))
+          result=dict(Passed=not errors,FocusedN1Only=True,SubjectHead=os.environ['EXPECTED_HEAD'],Stages=stages,ExpectedOriginalCases=42,ExpectedComparisons=84,ExpectedModuleTextCases=4,ExpectedModuleTextComparisons=8,ExpectedGcBinary818Rows=38,ExpectedGcBinary818Profiles=2,GcBinary818=gc_binary,ExpectedMutex795Routes=4,Mutex795=mutex_results,Errors=errors,AcceptancePlanSha256=os.environ['ACCEPTANCE_PLAN'],AcceptanceGates=['legacy68 callback comparisons','pthread bindings/create/join','ordinary-loader3 and cleanup'],PendingGates=[] if not errors else ['See failed N1/acceptance stages'],AllTlsFunctionsExecuted=False,CppTlsAndHiddenCallsVerified=False,WholeLoadNifCompatible=False,ApiDelta=0,FullContractDelta=0)
           (out/'completion.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result));raise SystemExit(0 if result['Passed'] else 1)
           PY
-      - name: Acquire exact previously passed original D935 ZIP and selected assets
-        id: init582-assets
+      - name: Acquire exact previously passed original environment archive and selected assets
+        id: init-assets
         if: ${{ !cancelled() && steps.integrated-source.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -684,8 +684,8 @@ jobs:
             --plan tools/Native/Erlang.NifIntegratedObservations/inputs.json --plan-sha256 "$INTEGRATED_PLAN" \
             --artifact-id "${{ inputs.original_d935_artifact_id || '13135189737' }}" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/init582-assets"
-      - name: Build exact620 driver against shared actual current runtime
-        id: init582-build
+      - name: Build the environment driver against shared actual current runtime
+        id: init-build
         if: ${{ !cancelled() && steps.integrated-source.outcome == 'success' && steps.upgrade-runtime.outcome == 'success' }}
         continue-on-error: true
         shell: bash
@@ -696,9 +696,9 @@ jobs:
             --runtime-manifest "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/ci/runtime-manifest.json" \
             --dotnet "$(readlink -f "$(command -v dotnet)")" \
             --output "$GITHUB_WORKSPACE/artifacts/nif-upgrade693/init582-build"
-      - name: Compare complete582 positive under both real native loader routes
-        id: init582-replay
-        if: ${{ !cancelled() && steps.init582-assets.outcome == 'success' && steps.init582-build.outcome == 'success' && steps.upgrade-symbols.outcome == 'success' }}
+      - name: Compare successful initialization under both real native loader routes
+        id: init-replay
+        if: ${{ !cancelled() && steps.init-assets.outcome == 'success' && steps.init-build.outcome == 'success' && steps.upgrade-symbols.outcome == 'success' }}
         continue-on-error: true
         shell: bash
         run: |
@@ -717,12 +717,12 @@ jobs:
         env:
           COHORT_SOURCE_OUTCOME: ${{ steps.integrated-source.outcome }}
           COHORT_N2_STRICT_OUTCOME: ${{ steps.n2-strict.outcome }}
-          COHORT_ENV_STRICT_OUTCOME: ${{ steps.env709-strict.outcome }}
+          COHORT_ENV_STRICT_OUTCOME: ${{ steps.environment-strict.outcome }}
           COHORT_N2_OUTCOME: ${{ steps.n2-replay.outcome }}
-          COHORT_ENV_OUTCOME: ${{ steps.env709-replay.outcome }}
-          COHORT_ASSETS_OUTCOME: ${{ steps.init582-assets.outcome }}
-          COHORT_DRIVER_OUTCOME: ${{ steps.init582-build.outcome }}
-          COHORT_582_OUTCOME: ${{ steps.init582-replay.outcome }}
+          COHORT_ENV_OUTCOME: ${{ steps.environment-replay.outcome }}
+          COHORT_ASSETS_OUTCOME: ${{ steps.init-assets.outcome }}
+          COHORT_DRIVER_OUTCOME: ${{ steps.init-build.outcome }}
+          COHORT_582_OUTCOME: ${{ steps.init-replay.outcome }}
         run: |
           python3 -B tools/Native/Erlang.NifIntegratedObservations/integrated.py aggregate \
             --repository "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_HEAD" \

@@ -10,6 +10,24 @@ public static partial class CodeGeneration
         BeamReleaseBuildProfile? buildProfile = null
     )
     {
+        return CompileModuleFile(
+            sourcePath,
+            out _,
+            otpLibraryDirectory,
+            includeDirectories,
+            buildProfile
+        );
+    }
+
+    /// <summary>Return the effective exports of the same preprocessed module used for generation.</summary>
+    public static string CompileModuleFile(
+        string sourcePath,
+        out IReadOnlyList<(string Name, int Arity)> exports,
+        string? otpLibraryDirectory = null,
+        IReadOnlyList<string>? includeDirectories = null,
+        BeamReleaseBuildProfile? buildProfile = null
+    )
+    {
         string path = Path.GetFullPath(sourcePath);
         var module = ReadModuleFile(
             path,
@@ -21,6 +39,8 @@ public static partial class CodeGeneration
         {
             throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
         }
+
+        exports = module.Exports;
 
         return ModuleCode(module, path);
     }

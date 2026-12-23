@@ -1,0 +1,25 @@
+PASS app Clr/clr -> 10
+PASS app Beam/beam -> 10
+PASS app Both/clr -> 20
+PASS app Both/beam -> 20
+PASS ambiguous main rejected with ordered candidates
+PASS app Both/clr -> 31
+PASS app Both/beam -> 31
+PASS private main and comment ignored
+PASS pack Layout.Single.Clr 1
+PASS host Clr/clr -> 42
+PASS pack Layout.Single.Beam 1
+PASS host Beam/beam -> 42
+PASS pack Layout.Unified.Both 1
+PASS host Both/clr -> 42
+PASS host Both/beam -> 42
+PASS pack Layout.Split.Both 3
+PASS host Both/clr -> 42
+PASS host Both/beam -> 42
+PASS rejected Single/Both
+PASS rejected Unified/Clr
+PASS rejected Split/Beam
+PASS rejected Unknown/Clr
+PASS standalone task package and mixed layout
+PASS host Clr/clr -> 50
+PASS Unified mixed module choices

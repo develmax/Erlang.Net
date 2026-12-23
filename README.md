@@ -12,6 +12,10 @@ The runtime includes Erlang terms, local processes and selective receive. See [C
 
 **Compatibility target** — [Erlang/OTP 29.2.1](reference-baseline.json). In the [Windows release comparison](docs/validation/part-2641/README.md#repeated-image-checks), the target compiler passes matched **1,201/1,366 BEAM files** byte for byte. Reproducing the prebuild with a separate compiler profile and regenerated schemas matched **1,366/1,366**. See [runtime and C# validation](docs/validation/part-2643/README.md) for coverage and limitations.
 
+## Pure Erlang projects
+
+[Build the local Erlang.Net.Sdk feed](docs/ERLANG_SDK.md) to run .erlproj applications and pack libraries for CLR, BEAM or both. See the [orders application](examples/SdkOrders) and [pricing library](examples/SdkPricing). The SDK uses .NET 10 and the OTP 29.2.1 reference baseline.
+
 ## Quick start
 
 Use PowerShell 7 on Windows x64 and the .NET SDK pinned in [global.json](global.json) (10.0.400) or the [tested 10.0.404 setup](docs/project-guide.md#sdk-selection). Start at the checkout root in a new PowerShell session with no existing `artifacts/quickstart` folder. This example uses the compiler in the checkout and requires no Erlang installation.

@@ -1,0 +1,174 @@
+[
+  {
+    "Name": "bounded",
+    "Arity": 1,
+    "Inferred": [
+      {
+        "Arguments": [
+          {
+            "Kind": "integer",
+            "Value": "-2..4",
+            "Parts": []
+          }
+        ],
+        "Result": {
+          "Kind": "integer",
+          "Value": "-2..4",
+          "Parts": []
+        },
+        "Identity": 0,
+        "Relations": []
+      }
+    ],
+    "Contracts": []
+  },
+  {
+    "Name": "byte",
+    "Arity": 1,
+    "Inferred": [
+      {
+        "Arguments": [
+          {
+            "Kind": "binary",
+            "Value": "8:0",
+            "Parts": []
+          }
+        ],
+        "Result": {
+          "Kind": "integer",
+          "Value": "0..255",
+          "Parts": []
+        },
+        "Identity": -1,
+        "Relations": []
+      }
+    ],
+    "Contracts": []
+  },
+  {
+    "Name": "checked",
+    "Arity": 1,
+    "Inferred": [
+      {
+        "Arguments": [
+          {
+            "Kind": "integer",
+            "Value": "-2..4",
+            "Parts": []
+          }
+        ],
+        "Result": {
+          "Kind": "atom",
+          "Value": "ok",
+          "Parts": []
+        },
+        "Identity": -1,
+        "Relations": []
+      }
+    ],
+    "Contracts": []
+  },
+  {
+    "Name": "field",
+    "Arity": 1,
+    "Inferred": [
+      {
+        "Arguments": [
+          {
+            "Kind": "map",
+            "Value": "",
+            "Parts": [
+              {
+                "Kind": "field",
+                "Value": "id",
+                "Parts": [
+                  {
+                    "Kind": "param",
+                    "Value": "P1",
+                    "Parts": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Result": {
+          "Kind": "param",
+          "Value": "P1",
+          "Parts": []
+        },
+        "Identity": -1,
+        "Relations": []
+      }
+    ],
+    "Contracts": []
+  },
+  {
+    "Name": "ordered",
+    "Arity": 2,
+    "Inferred": [
+      {
+        "Arguments": [
+          {
+            "Kind": "integer",
+            "Value": null,
+            "Parts": []
+          },
+          {
+            "Kind": "integer",
+            "Value": null,
+            "Parts": []
+          }
+        ],
+        "Result": {
+          "Kind": "integer",
+          "Value": null,
+          "Parts": []
+        },
+        "Identity": 0,
+        "Relations": [
+          {
+            "Left": 0,
+            "Operator": "<",
+            "Right": 1
+          }
+        ]
+      }
+    ],
+    "Contracts": []
+  },
+  {
+    "Name": "read",
+    "Arity": 1,
+    "Inferred": [],
+    "Contracts": [
+      {
+        "Arguments": [
+          {
+            "Kind": "tuple",
+            "Value": "",
+            "Parts": [
+              {
+                "Kind": "atom",
+                "Value": "user",
+                "Parts": []
+              },
+              {
+                "Kind": "integer",
+                "Value": null,
+                "Parts": []
+              }
+            ]
+          }
+        ],
+        "Result": {
+          "Kind": "integer",
+          "Value": null,
+          "Parts": []
+        },
+        "Identity": -1,
+        "Relations": []
+      }
+    ]
+  }
+]

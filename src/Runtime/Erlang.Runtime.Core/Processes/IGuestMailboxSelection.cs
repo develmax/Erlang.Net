@@ -4,5 +4,5 @@ namespace Erlang;
 // callback name/type. On success receiver takes this exact actual heap frame.
 internal interface IGuestMailboxSelection : IDisposable
 {
-    void AttachMailboxCandidate593(ProcessTermFrame candidate);
+    void AttachMailboxCandidate(ProcessTermFrame candidate);
 }

@@ -6,7 +6,7 @@ import json
 import unittest
 import subprocess
 
-from source_bindings import powershell_pin, qualified_inputs, require_producer_fields, verify
+from source_bindings import powershell_pin, qualified_inputs, require_producer_fields, verify, verify_fixture_inputs
 
 
 class IntegratedBindingsTests(unittest.TestCase):
@@ -74,6 +74,24 @@ class IntegratedBindingsTests(unittest.TestCase):
                 qualified_inputs(root, packet, [row])
             row["Sha256"] = hashlib.sha256(b"packet attributes").hexdigest().upper()
             qualified_inputs(root, packet, [row])
+
+    def test_fixture_manifest_cannot_hide_changed_repository_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            tool = root / "fixture"
+            tool.mkdir()
+            attributes = root / ".gitattributes"
+            attributes.write_bytes(b"old")
+            (tool / ".gitattributes").write_bytes(b"old")
+            (root / "workflow.yml").write_bytes(b"workflow")
+            row = dict(Path=".gitattributes", Bytes=3, Sha256=hashlib.sha256(b"old").hexdigest().upper())
+            workflow = dict(Path="workflow.yml", Sha256=hashlib.sha256(b"workflow").hexdigest().upper())
+            manifest = tool / "manifest.json"
+            manifest.write_text(json.dumps(dict(Files=[row], Dependencies=[row], Workflow=workflow)))
+            verify_fixture_inputs(root, manifest)
+            attributes.write_bytes(b"new")
+            with self.assertRaisesRegex(ValueError, "fixture input differs: .gitattributes"):
+                verify_fixture_inputs(root, manifest)
 
     def test_actual_committed_workflow_matches_all_dependency_bytes(self):
         root = Path(__file__).resolve().parents[3]

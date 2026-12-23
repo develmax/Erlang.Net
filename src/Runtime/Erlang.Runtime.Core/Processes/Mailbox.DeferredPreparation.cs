@@ -175,9 +175,9 @@ public sealed partial class Mailbox
         }
         if (admitted is not null)
             for (System.Numerics.BigInteger remaining = copies; remaining > 0; remaining--)
-                if (result?.BackingPublication is { } preparedPublication && MessageAdmittedSnapshot593 is { } tracedPrepared)
+                if (result?.BackingPublication is { } preparedPublication && MessageAdmittedSnapshot is { } tracedPrepared)
                     tracedPrepared(admitted, from, preparedPublication);
-                else if (result?.Payload641 is { } source641 && MessageAdmittedSnapshot593 is { } traced641)
+                else if (result?.Payload641 is { } source641 && MessageAdmittedSnapshot is { } traced641)
                     traced641(admitted, from, source641.Publication641);
                 else
                     MessageAdmitted?.Invoke(admitted, from);

@@ -8,7 +8,7 @@ public sealed partial class Mailbox
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         CancellationToken cancellation
-    ) where T : class => ReceiveBeamAdmitted593(
+    ) where T : class => ReceiveBeamAdmitted(
         select,
         timeout,
         cancellation,
@@ -19,7 +19,7 @@ public sealed partial class Mailbox
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         CancellationToken cancellation
-    ) where T : class => ReceiveBeamGuardAdmitted593(
+    ) where T : class => ReceiveBeamGuardAdmitted(
         select,
         timeout,
         cancellation,
@@ -31,7 +31,7 @@ public sealed partial class Mailbox
         Term timeout,
         CancellationToken cancellation,
         bool rescanRemovedCandidate = false
-    ) where T : class => ReceiveBeamSelectionAdmitted593(
+    ) where T : class => ReceiveBeamSelectionAdmitted(
         select,
         timeout,
         cancellation,

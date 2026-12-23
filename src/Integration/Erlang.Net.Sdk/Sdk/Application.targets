@@ -1,0 +1,65 @@
+<Project>
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangApplication</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <ItemGroup>
+    <_AppPackages Include="@(PackageReference)" />
+    <_AppProjects Include="@(ProjectReference)" />
+  </ItemGroup>
+
+  <Target Name="ReadErlangApplicationFiles" Condition="Exists('$(IntermediateOutputPath)erlang/application-files.json')">
+    <Erlang.Build.Tasks.ReadApplicationFiles Manifest="$(IntermediateOutputPath)erlang/application-files.json">
+      <Output TaskParameter="Files" ItemName="_AppFiles" />
+    </Erlang.Build.Tasks.ReadApplicationFiles>
+    <ItemGroup>
+      <_AppOwn Include="@(_AppFiles->WithMetadataValue('Scope','Own'))" />
+      <_AppResources Include="@(_AppFiles)" Condition="'%(_AppFiles.Scope)' != 'Export'" />
+      <_AppImages Include="@(_AppFiles->WithMetadataValue('Scope','Export'))" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CopyErlangApplications" AfterTargets="CopyFilesToOutputDirectory" DependsOnTargets="ReadErlangApplicationFiles">
+    <Copy SourceFiles="@(_AppResources)" DestinationFiles="@(_AppResources->'$(TargetDir)%(RelativePath)')" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+    <Copy Condition="'@(_AppOwn)' != '' Or Exists('$(TargetPath).erlang-app.json')" SourceFiles="$(IntermediateOutputPath)erlang/application.v1.json"
+          DestinationFiles="$(TargetPath).erlang-app.json">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+
+  <Target Name="PackErlangApplication" DependsOnTargets="ReadErlangApplicationFiles" Condition="'$(ErlangPackageLayout)' != 'Split'">
+    <ItemGroup Condition="'@(_AppOwn)' != ''">
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/application.v1.json" PackagePath="erlang/$(TargetFramework)/application.v1.json" />
+      <!-- NuGet interprets an extensionless PackagePath as a directory.
+           Stage the logical name, including any rename, and pass its parent. -->
+      <_AppExtensionless Include="@(_AppOwn)" Condition="!$([System.IO.Path]::HasExtension('%(_AppOwn.RelativePath)'))" />
+      <TfmSpecificPackageFile Include="@(_AppOwn)" Condition="$([System.IO.Path]::HasExtension('%(_AppOwn.RelativePath)'))"
+                              PackagePath="erlang/$(TargetFramework)/%(_AppOwn.RelativePath)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppExtensionless)" DestinationFiles="@(_AppExtensionless->'$(IntermediateOutputPath)erlang/pack/%(RelativePath)')">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+    <ItemGroup Condition="'@(_AppExtensionless)' != ''">
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/pack/%(_AppExtensionless.RelativePath)"
+                              PackagePath="erlang/$(TargetFramework)/$([System.IO.Path]::GetDirectoryName('%(_AppExtensionless.RelativePath)'))/" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PublishErlangImages" AfterTargets="ComputeFilesToPublish" DependsOnTargets="ReadErlangApplicationFiles">
+    <PropertyGroup>
+      <_OtpRoot Condition="'$(ErlangHost)' == 'Both'">otp/</_OtpRoot>
+    </PropertyGroup>
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'$(ErlangHost)' == 'Otp'" />
+      <_AppDelivery Include="@(_AppResources)" />
+      <_AppDelivery Include="@(_AppImages)" Condition="'$(ErlangHost)' != 'DotNet'" />
+      <_AppDelivery Include="@(_AppResources)" Condition="'$(ErlangHost)' == 'Both'" RelativePath="otp/%(_AppResources.RelativePath)" />
+      <ResolvedFileToPublish Include="@(_AppDelivery)">
+        <RelativePath Condition="'%(_AppDelivery.Scope)' == 'Export'">$(_OtpRoot)%(_AppDelivery.RelativePath)</RelativePath>
+        <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

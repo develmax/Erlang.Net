@@ -1,0 +1,19 @@
+PASS Clr / clr -> 42
+PASS Beam / beam -> 42
+PASS Both / clr -> 42
+PASS Both / beam -> 42
+PASS installed / clr -> 42
+PASS installed / beam -> 42
+PASS standalone BEAM format
+PASS OTP export -> 42
+PASS mixed-Clr / beam -> 42
+PASS mixed-Beam / clr -> 42
+PASS feed packages=17 symbolPackages=15 portablePdbMatches=74
+PASS split-feed packages=19 symbolPackages=16 portablePdbMatches=75
+PASS split / clr -> 42
+PASS split / beam -> 42
+PASS single-Clr-Clr / clr -> 42
+PASS single-Beam-Clr / beam -> 42
+PASS single-Clr-Beam / clr -> 42
+PASS single-Beam-Beam / beam -> 42
+PASS missing BEAM rejected

@@ -187,7 +187,7 @@ internal static class BeamLazyRootSlotsChecks
         throw new InvalidOperationException(Failure);
     }
 
-    private static Type Core(string name) => typeof(ProcessRuntime).Assembly.GetType(name, true)!;
+    private static Type Core(string name) => Erlang.Tests.BeamTestTypes.Resolve(name);
 
     private static object New(string type, params object?[] arguments)
         => Activator.CreateInstance(

@@ -61,7 +61,7 @@ internal sealed class MailboxGuestCandidate : IDisposable
         if (selected is not IGuestMailboxSelection owned)
             throw new InvalidOperationException(MailboxCustodyNames.InvalidReceiveSelection);
 
-        owned.AttachMailboxCandidate593(frame ?? throw new ObjectDisposedException(nameof(MailboxGuestCandidate)));
+        owned.AttachMailboxCandidate(frame ?? throw new ObjectDisposedException(nameof(MailboxGuestCandidate)));
         frame = null;
     }
 

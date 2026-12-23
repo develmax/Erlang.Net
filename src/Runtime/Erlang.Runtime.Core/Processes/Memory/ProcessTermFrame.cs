@@ -130,7 +130,7 @@ internal sealed partial class ProcessTermFrame : IDisposable
 
     // Existing live root only; this grants no new ownership/admission. Callers
     // separately require the actual register cell to be the identical Term.
-    internal bool KeepsLiveRoot550(int slot, Term value)
+    internal bool KeepsLiveRoot(int slot, Term value)
     {
         lock (owner.Gate)
         {

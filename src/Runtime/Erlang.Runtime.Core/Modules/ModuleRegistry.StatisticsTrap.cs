@@ -188,7 +188,7 @@ public sealed partial class ModuleRegistry
             values,
             Array.Empty<Term>(),
             image.ExecutionIdentity,
-            admittedLease647: admission.Lease
+            admittedLease: admission.Lease
         );
         OwnedBindingKind kind = caller.OwnedExecutionEnabled683 ? OwnedBindingKind.PreparedGuest : OwnedBindingKind.Opaque;
 

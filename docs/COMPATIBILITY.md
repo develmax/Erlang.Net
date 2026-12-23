@@ -1,5 +1,121 @@
 # Compatibility overview
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+BEAM metadata inspection has a separate entry point. The two-argument structure reader used by existing reflection clients is preserved. The process monitor scenario now uses runtime/monitor-roles/original-public-role-whole-outcomes.
+
+## Part 2675 - PR 165 source verification and review
+
+MSBuild task names, public namespaces, analysis codes, messages, locations and severities are preserved. Updated source bindings cover the current modular SDK.
+
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Library and tool packages now have sibling .snupkg archives when they contain managed build outputs with Portable PDBs. Package identities and runtime dependencies remain unchanged. Regenerate older OTP CLR package inputs to supply matching symbols.
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Use matching Runtime.Core and SDK packages and rebuild debug targets. Change only the old Erlang.Net metapackage reference to Erlang.Net.Hybrid. Existing Erlang.Net.CSharp and Erlang.Otp.* references remain valid. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+Local CLR and BEAM-on-.NET debuggers expose the same process data. Rebuild with the new SDK to use the views. Runtime.Core is unchanged. The VS toolbar uses a per-launch Windows pipe, VS Code uses a DAP extension. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+Use the matching SDK, Runtime.Core and editor extension. Rebuild debug targets and refresh local NuGet caches when reusing a development version. Existing production entry points and OTP registrations are unchanged. Local CLR and BEAM-on-.NET sessions support per-process inspection. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+Rebuild with the matching SDK to include optional record field metadata. Unavailable or conflicting layouts retain positional tuple access. Normal execution and publication remain separate from the debug adapter. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+PLT format 3 uses engine 3.0 and OTP 29.2.1. Import v1 and v2 public summaries and discard earlier private caches. Upgrade consumers before producing v3-only packages. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+Format 2 requires engine 2.0 and OTP 29.2.1. Public v1 from engine 1.0 is also supported with its original information limits. Local v1 caches rebuild. There is no change to runtime exports or execution semantics. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+Erlang.Net table format 1 requires engine 1.0 and OTP 29.2.1. It is independent of OTP Dialyzer PLT files. A restored dependency without an interface remains unknown. A malformed or incompatible advertised table produces ERL1012. Registered runtime MFAs are unchanged. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+Source analysis covers a conservative subset of OTP success typing. The three-module fixture agrees with OTP 29.2.1 Dialyzer on five selected problems. This is not diagnostic parity or a PLT reader. No new runtime exports. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed editor analysis
+
+Editor analysis shares the translated OTP 29.2.1 EPP boundary. Behaviour validation compares required name/arity sets. Neither the callback catalog nor type inference changes runtime export coverage. [Evidence](validation/part-2665/README.md).
+
+## Part 2664 - Shared Erlang IntelliSense
+
+The catalog describes OTP 29.2.1 declarations. It confers no runtime compatibility or MFA registration. No changes to runtime engines, compiler output or the SDK package. [Evidence](validation/part-2664/README.md).
+
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Verified Visual Studio Community 18.11 x64 and desktop MSBuild 18.11 on Windows, plus VS Code in isolated profiles. The .NET task host runs Erlang build tasks. Other VS releases and architectures remain unverified. Existing BEAM and OTP runtime evidence is unchanged. [Evidence](validation/part-2663/README.md).
+
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Windows x64 testing covers Visual Studio Community 18.11 and VS Code, both engines, a local library and an included function. Direct DAP checks cover conditional breakpoints, closure bindings, caught try handlers and unhandled entry errors. Runtime exports are unchanged. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
+## Part 2661 - Erlang source debugging in VS Code
+
+Windows x64 and VS Code 1.133.0 exercised both local .NET engines. This covers an opt-in application profile and static navigation, with no change to registered OTP APIs. No original ERTS debugging or attach support. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Verified Windows x64, .NET SDK 10.0.400 VSTest and OTP 29.2.1 with EUnit assertions, a generator and a setup fixture. Each function and backend gets a separate TRX result. This covers a subset of EUnit and adds no runtime MFAs. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+Partially compatible on Windows x64 with OTP 29.2.1 and ERTS 17.1.4. Verified original release startup, application resources, system configuration and external ERTS. No change to managed runtime export counts. Cross-platform portability and upgrade compatibility remain unverified. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+Partially compatible with OTP 29.2.1. Local lifecycle checks cover dependency startup, phase ordering, callback state, shutdown, reload, rollback and concurrent requests. Managed controller tests on CLR and BEAM use the same kernel service. Original ERTS runs separately. No global registry count change. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+Partially compatible with OTP 29.2.1. The focused ERTS check loads generated application specs, reads modules, dependencies, map and binary configuration values, reads a nested private file and executes the example. The .NET host checks application metadata and environment lookups on both backends. No controller lifecycle equivalence is claimed. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+An explicit ErlangEntryPoint retains priority. Without one, the application must export a unique main/1 or, in its absence, a unique main/0. Unspecified library layouts retain ordinary packing. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+Schema 1 adds Optimization. Sized baselines must match application name, target framework and runtime identifier. Estimates describe ordinary publish items. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+Reports cover ordinary net10.0 executable publication. New catalogs carry defaults. Legacy dual-format catalogs can have unknown preferences. A C# host determines user module registration. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+Use the updated SDK and repack old split roots at a new version for automatic selection. Existing unconditional dependencies continue to restore both implementations. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Verified ordinary net10.0 Erlang and C# projects on Windows with the paired OTP SDK. Library projects exposing GetErlangOtpRequirements can be substituted for matching packages. No runtime or OTP compatibility classification changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+The .NET 10 SDK consumes versioned OTP requirements from packages in the resolved NuGet graph. Existing libraries without declarations still need explicit OTP items in the host. Runtime APIs and OTP compatibility classifications are unchanged. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+OTP 29.2.1 packages cover 1,323 shipped images and matching compiled definitions. All definitions initialized. Four direct CLR calls matched original OTP external terms. All nine queue/lists backend pairs ran. Other modules retain their existing compatibility ratings. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+The loader retains its existing validation and lifecycle rules. No module exports were added. Rebuild binary consumers of BeamFunctionSignature after the move to Erlang.Beam.Format. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+The SDK example returned 42 on CLR, interpreted BEAM and external OTP 29.2.1. No MFA coverage change is claimed. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 [OTP 29.2.1](validation/part-2643/README.md) is the default reference. The [readiness report](MODULE_READINESS.md) lists 745 registered functions. Registration and selected calls alone cannot establish complete compatibility.

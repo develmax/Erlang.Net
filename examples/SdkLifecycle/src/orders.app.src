@@ -1,0 +1,8 @@
+{application, orders, [
+  {description, "Orders lifecycle example"},
+  {vsn, "1.0.0"},
+  {applications, [kernel, stdlib, pricing]},
+  {mod, {orders, [checkout]}},
+  {start_phases, [{ready, []}]},
+  {env, [{fee, 2}]}
+]}.

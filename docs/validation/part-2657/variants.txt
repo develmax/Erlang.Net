@@ -1,0 +1,15 @@
+PASS pack mathlib
+PASS pack orders
+PASS ProjectReference preserves catalog dependency in all three packages
+PASS clr orders=Clr mathlib=Clr result={42,<<61,101,76,237,140,213,138,241,84,109,176,112,7,57,189,136>>,<<83,125,240,146,97,18,74,92,191,41,207,84,115,53,100,199>>}
+PASS beam orders=Beam mathlib=Beam result={42,<<61,64,106,42,127,35,50,99,229,52,127,9,91,73,213,91>>,<<63,60,217,235,171,251,197,42,0,101,227,205,68,26,22,96>>}
+PASS mixed orders=Clr mathlib=Both result={42,<<61,64,106,42,127,35,50,99,229,52,127,9,91,73,213,91>>,<<83,125,240,146,97,18,74,92,191,41,207,84,115,53,100,199>>}
+PASS reverse orders=Beam mathlib=Both result={42,<<61,101,76,237,140,213,138,241,84,109,176,112,7,57,189,136>>,<<63,60,217,235,171,251,197,42,0,101,227,205,68,26,22,96>>}
+PASS pinned orders=Beam mathlib=Clr result={42,<<61,101,76,237,140,213,138,241,84,109,176,112,7,57,189,136>>,<<83,125,240,146,97,18,74,92,191,41,207,84,115,53,100,199>>}
+PASS policy orders=Beam mathlib=Beam result={42,<<61,64,106,42,127,35,50,99,229,52,127,9,91,73,213,91>>,<<63,60,217,235,171,251,197,42,0,101,227,205,68,26,22,96>>}
+PASS both orders=Both mathlib=Both result={42,<<61,101,76,237,140,213,138,241,84,109,176,112,7,57,189,136>>,<<83,125,240,146,97,18,74,92,191,41,207,84,115,53,100,199>>}
+PASS optimized orders=Clr mathlib=Clr result={42,<<61,101,76,237,140,213,138,241,84,109,176,112,7,57,189,136>>,<<83,125,240,146,97,18,74,92,191,41,207,84,115,53,100,199>>}
+PASS removed package bytes 165376 measured net savings 169391
+PASS mixed module identities match independent executions
+PASS invalid policy ERLVAR001
+PASS C# Beam-only package delivery

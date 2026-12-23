@@ -9,7 +9,7 @@ internal static class BeamBinaryHostAccess
 {
     private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
-    internal static System.Type Type(string name) => typeof(BeamModule).Assembly.GetType(BeamBinaryHostNames.Namespace + name, true)!;
+    internal static System.Type Type(string name) => Erlang.Tests.BeamTestTypes.Resolve(BeamBinaryHostNames.Namespace + name);
 
     internal static object New(string name, params object?[] values) => Activator.CreateInstance(
         Type(name),

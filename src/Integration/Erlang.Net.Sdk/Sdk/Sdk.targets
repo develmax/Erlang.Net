@@ -1,0 +1,136 @@
+<Project>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <ErlangBackend Condition="'$(ErlangBackend)' == ''">Both</ErlangBackend>
+    <ErlangTestTimeoutSeconds Condition="'$(ErlangTestTimeoutSeconds)' == ''">30</ErlangTestTimeoutSeconds>
+    <ErlangCompareOtp Condition="'$(ErlangCompareOtp)' == ''">false</ErlangCompareOtp>
+    <ErlangTestSdkVersion Condition="'$(ErlangTestSdkVersion)' == ''">17.14.1</ErlangTestSdkVersion>
+    <VSTestTestAdapterPath>$(MSBuildThisFileDirectory)../tools/adapter</VSTestTestAdapterPath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <ErlangSource Include="test/**/*.erl;tests/**/*.erl" Exclude="@(ErlangSource)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(ErlangTestSdkVersion)" PrivateAssets="all" Exclude="@(PackageReference)" />
+  </ItemGroup>
+  <PropertyGroup>
+    <ErlangBackend Condition="'$(ErlangBackend)' == '' And '$(ErlangOtpRelease)' == 'true'">Beam</ErlangBackend>
+    <ErlangBackend Condition="'$(ErlangBackend)' == ''">Clr</ErlangBackend>
+    <ErlangDefaultBackend Condition="'$(ErlangDefaultBackend)' == ''">Clr</ErlangDefaultBackend>
+    <ErlangHost Condition="'$(ErlangHost)' == '' And '$(ErlangOtpRelease)' == 'true'">Otp</ErlangHost>
+    <ErlangHost Condition="'$(ErlangHost)' == ''">DotNet</ErlangHost>
+  </PropertyGroup>
+  <!-- Restore passes global properties to referenced projects as well. -->
+  <PropertyGroup Condition="'$(_ErlangVariantProject)' == '$(MSBuildProjectFullPath)'">
+    <_ErlangPart>$(_ErlangVariantPart)</_ErlangPart>
+    <ErlangFamily>$(_ErlangVariantFamily)</ErlangFamily>
+    <PackageId>$(ErlangFamily).$(_ErlangPart)</PackageId>
+    <AssemblyName>$(PackageId)</AssemblyName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ErlangSource>
+      <Backend>$(ErlangBackend)</Backend>
+    </ErlangSource>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ErlangSource Update="@(ErlangSource)" Backend="$(_ErlangPart)" Condition="'$(_ErlangPart)' != ''" />
+    <_ErlangClr Include="@(ErlangSource)" />
+    <_ErlangClr Remove="@(ErlangSource->WithMetadataValue('Backend', 'Beam'))" />
+    <_ErlangBeam Include="@(ErlangSource)" />
+    <_ErlangBeam Remove="@(ErlangSource->WithMetadataValue('Backend', 'Clr'))" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_ErlangCatalogOnly)' != 'true'">
+    <PackageReference Include="@(_ErlangClr->'Erlang.Net.Runtime.Clr'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
+    <PackageReference Include="@(_ErlangBeam->'Erlang.Net.Runtime'->Distinct())" ErlangImplicit="true" Version="[0.1.0]" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(OutputType)' == 'Library' And '$(ErlangPackageLayout)' != 'Split' And '$(IncludeBuildOutput)' != 'false' And '$(DebugType)' != 'none' And '$(DebugType)' != 'embedded'">
+    <IncludeSymbols Condition="'$(IncludeSymbols)' == ''">true</IncludeSymbols>
+  </PropertyGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <ItemGroup>
+    <ProjectCapability Include="ErlangNet" />
+    <ProjectCapability Include="TestContainer" Condition="'$(IsTestProject)' == 'true'" />
+    <PropertyPageSchema Include="$(MSBuildThisFileDirectory)Erlang.xaml" Context="Project" />
+    <AvailableItemName Include="ErlangSource" />
+  </ItemGroup>
+  <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangAnalysis</TargetsForTfmSpecificContentInPackage>
+    <ErlangAnalysis Condition="'$(ErlangAnalysis)' == ''">Warning</ErlangAnalysis>
+  </PropertyGroup>
+  <Target Name="AnalyzeErlang" BeforeTargets="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_AnalysisDir>$(IntermediateOutputPath)erlang/</_AnalysisDir>
+      <ErlangAnalysisReport Condition="'$(ErlangAnalysisReport)' == ''">$(_AnalysisDir)analysis.sarif</ErlangAnalysisReport>
+    </PropertyGroup>
+    <Error Condition="'$(ErlangAnalysis)' != 'Off' And '$(ErlangAnalysis)' != 'Warning' And '$(ErlangAnalysis)' != 'Error'" Text="Expected ErlangAnalysis Off, Warning or Error." />
+    <MakeDir Directories="$(_AnalysisDir)" />
+    <ItemGroup>
+      <_ErlangSourceHeader Include="src/**/*.hrl" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_AnalysisDir)analysis.txt" Lines="Assets|$(ProjectAssetsFile)|$(TargetFramework);@(ErlangSource->'Own|%(FullPath)');@(ErlangSource->'%(FullPath)');@(ErlangHeader->'%(FullPath)');@(_ErlangSourceHeader->'%(FullPath)');@(ErlangAnalysisInput->'%(FullPath)')" Overwrite="true" Condition="'$(ErlangAnalysis)' != 'Off'" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.LanguageServer.dll"
+      Arguments="--analyze;$(ErlangAnalysis);$(ErlangAnalysisReport);$(_AnalysisDir)analysis.txt" Condition="'$(ErlangAnalysis)' != 'Off'" />
+  </Target>
+  <Target Name="PackErlangAnalysis" DependsOnTargets="AnalyzeErlang" Condition="'$(OutputType)' == 'Library' And '$(ErlangAnalysis)' != 'Off'">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/analysis.v3.json" Condition="Exists('$(IntermediateOutputPath)erlang/analysis.v3.json')" PackagePath="erlang/$(TargetFramework)/analysis.v3.json" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
+    <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />
+    <Error Condition="'$(ErlangHost)' != 'DotNet' And '$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="Expected DotNet, Otp or Both." />
+    <PropertyGroup>
+      <_ErlangDir>$(IntermediateOutputPath)erlang/</_ErlangDir>
+      <_ErlangTool>$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll</_ErlangTool>
+    </PropertyGroup>
+    <MakeDir Directories="$(_ErlangDir)" />
+    <ItemGroup>
+      <_Plan Include="Debug" Condition="'$(ErlangDebug)' == 'true'" />
+      <_Plan Condition="'$(IsTestProject)' == 'true'" Include="Test|$(ErlangCompareOtp)|$(ErlangOtpRoot)|$(ErlangTestTimeoutSeconds)|$(MSBuildThisFileDirectory)../test-lib" />
+      <_Plan Include="Application|$(ErlangApplicationName)|$(ErlangApplicationVersion)|$(Version)|$(ProjectAssetsFile)|$(TargetFramework)|$(ErlangStartApplication)" />
+      <_Plan Include="@(ErlangAppSource->'Descriptor|%(FullPath)')" />
+      <_Plan Include="@(ErlangApplicationDependency->'Dependency|%(Identity)|%(Version)|%(External)|%(Optional)')" />
+      <_Plan Include="@(_AppProjects->'Local|%(FullPath)')" />
+      <_Plan Include="@(_ResolvedProjectReferencePaths->'Project|%(FullPath)|%(MSBuildSourceProjectFile)')" />
+      <_Plan Include="@(_AppPackages->'Package|%(Identity)')" />
+      <_Plan Include="@(ErlangPriv->'Asset|%(FullPath)|priv|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangHeader->'Asset|%(FullPath)|include|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangConfig->'Asset|%(FullPath)|config|%(LogicalPath)')" />
+      <_Plan Include="@(ErlangEbin->'Asset|%(FullPath)|ebin|%(LogicalPath)')" />
+      <_Plan Include="Output|$(OutputType)|$(ErlangEntryPoint)|$(ErlangDefaultBackend)|$(ErlangHost)|$(ErlangFamily)|$(PackageVersion)|$(ErlangOtpRelease)" />
+      <_Plan Include="@(ErlangSource->'Source|%(FullPath)|%(Backend)|%(DefaultBackend)')" />
+      <_Plan Include="@(ErlangModuleOverride->'Override|%(Identity)|%(Backend)')" />
+      <_Plan Include="@(ReferenceCopyLocalPaths->'Reference|%(FullPath)')" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_ErlangDir)plan.txt" Lines="@(_Plan)" Overwrite="true" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(_ErlangTool)" Arguments="$(_ErlangDir)plan.txt" />
+    <ItemGroup>
+      <Compile Include="$(_ErlangDir)Project.g.cs" />
+      <Compile Include="$(MSBuildThisFileDirectory)Program.cs.txt;$(MSBuildThisFileDirectory)ApplicationResources.cs.txt" Condition="'$(OutputType)' == 'Exe'" />
+      <Compile Include="@(_ErlangClr->'$(_ErlangDir)%(Filename).erl.g.cs')" />
+      <EmbeddedResource Include="@(_ErlangBeam->'$(_ErlangDir)%(Filename).beam')">
+        <LogicalName>erlang.%(Filename).beam</LogicalName>
+        <WithCulture>false</WithCulture>
+        <Type>Non-Resx</Type>
+      </EmbeddedResource>
+      <FileWrites Include="$(_ErlangDir)*" />
+    </ItemGroup>
+  </Target>
+  <Import Project="Application.targets" />
+  <Import Project="Test.targets" />
+  <PropertyGroup Condition="'$(ErlangDebug)' == 'true' And '$(OutputType)' == 'Exe'">
+    <DefineConstants>$(DefineConstants);ERLANG_DEBUG</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ErlangDebug)' == 'true' And '$(OutputType)' == 'Exe'">
+    <Compile Include="$(MSBuildThisFileDirectory)Debug*.cs.txt" />
+  </ItemGroup>
+  <Target Name="ValidateErlangDebug" BeforeTargets="CompileErlangProject" Condition="'$(ErlangDebug)' == 'true'">
+    <Error Condition="'$(ErlangHost)' != 'DotNet' Or '$(IsTestProject)' == 'true'" Text="ErlangDebug requires a .NET application or library." />
+  </Target>
+  <Target Name="PreventErlangDebugDelivery" BeforeTargets="PrepareForPublish;GenerateNuspec" Condition="'$(ErlangDebug)' == 'true'">
+    <Error Text="Disable ErlangDebug and rebuild before publishing or packing." />
+  </Target>
+  <Import Project="Release.targets" />
+  <Import Project="Split.targets" />
+</Project>

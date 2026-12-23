@@ -265,7 +265,7 @@ internal static class DirectInterpreterEntryChecks
         || typeof(TupleTerm).GetProperty(DirectInterpreterEntryNames.Storage, Members)!.GetValue(tuple) is null;
 
     private static IDisposable Checkpoint(Func<ProcessContext, string, ValueTask> observe)
-        => (IDisposable)typeof(ProcessRuntime).Assembly.GetType(DirectInterpreterEntryNames.CheckpointType, true)!
+        => (IDisposable)Erlang.Tests.BeamTestTypes.Resolve(DirectInterpreterEntryNames.CheckpointType)
             .GetMethod(DirectInterpreterEntryNames.Enter, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, new object[] { observe })!;
 
     private static byte[] Resource(string filename)

@@ -1,0 +1,764 @@
+{
+  "Erlang.Net": {
+    "Dependencies": [
+      "Erlang.Net.CSharp"
+    ],
+    "Sha256": "2EE19410CB514B7FC9AC29B496AD3CD9EB8B08C32E7F419BC60CE7DA7E560E67"
+  },
+  "Erlang.Net.Beam.Format": {
+    "Dependencies": [
+      "Erlang.Net.Serialization"
+    ],
+    "Sha256": "100031F3A6FD949414044347DDC483E462E7D672E3F72CBADBEE0C76CCF10900"
+  },
+  "Erlang.Net.Compiler": {
+    "Dependencies": [
+      "Erlang.Otp.Behaviours",
+      "Erlang.Net.Runtime.Clr",
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "D4530456D03984BC2ED1C23033506AF0335EC66A371FB79632D3C7020E06E5F7"
+  },
+  "Erlang.Net.CSharp": {
+    "Dependencies": [],
+    "Sha256": "7CF660AC1742806DA100992DE6A6BE99F64B1C55D9EADDB8B4DBCD573CA6AE47"
+  },
+  "Erlang.Net.Runtime": {
+    "Dependencies": [
+      "Erlang.Otp.Kernel.Managed",
+      "Erlang.Otp.Stdlib.Managed",
+      "Erlang.Net.Runtime.Beam",
+      "Erlang.Net.Runtime.Core"
+    ],
+    "Sha256": "ABF2874E79193FA4FA41BB579C046D8B560B4B0A0DB09577CEE8C281F06CA855"
+  },
+  "Erlang.Net.Runtime.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Core"
+    ],
+    "Sha256": "23150ED5A8B17B3627514B136AE97457F08E81AB40A0871FFA3D635F24AED695"
+  },
+  "Erlang.Net.Runtime.Clr": {
+    "Dependencies": [
+      "Erlang.Otp.Behaviours"
+    ],
+    "Sha256": "F477C1DF15C417DD29AEE02489CBDAF84A3865B2F732A65883037F7CE546EC7A"
+  },
+  "Erlang.Net.Runtime.Core": {
+    "Dependencies": [
+      "Erlang.Net.Beam.Format",
+      "Erlang.Net.Serialization",
+      "Erlang.Net.Terms"
+    ],
+    "Sha256": "9DA55D63ACEA72B82CD5522C17308D15D2F67543C122AFD92996B91D8FF94589"
+  },
+  "Erlang.Net.Sdk": {
+    "Dependencies": [],
+    "Sha256": "6001A16830E0FBF1CFCD5F5F705CCAC0D442287AF043E25F120064D58BBC9DCB"
+  },
+  "Erlang.Net.Serialization": {
+    "Dependencies": [
+      "Erlang.Net.Terms"
+    ],
+    "Sha256": "728B81968DBBE13B6462D27A5C09BA5134A01B9A41874201E7BEAC6E77D520FF"
+  },
+  "Erlang.Net.Templates": {
+    "Dependencies": [],
+    "Sha256": "5CCDDC6F5FAA310E20F74F0140059EEBA6237E421C028DA66BF8420BEADBCDE3"
+  },
+  "Erlang.Net.Terms": {
+    "Dependencies": [],
+    "Sha256": "C571D7D90E5CBA37C0126090C6F36B21177AEE7E56B6AE2F4371C769604DB085"
+  },
+  "Erlang.Net.Tool": {
+    "Dependencies": [],
+    "Sha256": "874F3008E8867C221E39440C91E3A6565228AA6B865752A77CB4AB2D3B2367AE"
+  },
+  "Erlang.Otp.Asn1": {
+    "Dependencies": [
+      "Erlang.Otp.Asn1.Beam",
+      "Erlang.Otp.Asn1.Clr"
+    ],
+    "Sha256": "00C2638C874D8555E21AE564AD90ECE57187956567AF837321EDF7448519018B"
+  },
+  "Erlang.Otp.Asn1.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "6290B24712C7C063D5870D20235969EFB5043ADCA02F6641DD8DC5D7B087566B"
+  },
+  "Erlang.Otp.Asn1.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "5190922D5D6A483013EE9A9A73A182553640938E2E82AE503A135F378D5F5E50"
+  },
+  "Erlang.Otp.Behaviours": {
+    "Dependencies": [
+      "Erlang.Otp.Kernel.Managed",
+      "Erlang.Otp.Stdlib.Managed",
+      "Erlang.Net.Runtime.Core"
+    ],
+    "Sha256": "C330D78B0FFE18C3E395685BE8029348BE9A59F6BE7BF9D3B295AED724C6A443"
+  },
+  "Erlang.Otp.CommonTest": {
+    "Dependencies": [
+      "Erlang.Otp.CommonTest.Beam",
+      "Erlang.Otp.CommonTest.Clr"
+    ],
+    "Sha256": "5494E2B80CE188A08924349C5B59F01FCC3A2DA5CFFA5586C968DBC78E88FF71"
+  },
+  "Erlang.Otp.CommonTest.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "FE73E958B2CA34AD2C5132A35753A041A3093D37DD8C4071043C8C9F0AD6F3D5"
+  },
+  "Erlang.Otp.CommonTest.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "1C675E8656174FF06B15EA9BE350E0BE196723685B739FF42F8AF54F78E0D222"
+  },
+  "Erlang.Otp.Compiler": {
+    "Dependencies": [
+      "Erlang.Otp.Compiler.Beam",
+      "Erlang.Otp.Compiler.Clr"
+    ],
+    "Sha256": "DE6571D9FB9B371CCA78C9825FE9D4B650535CE58E096F33743DD8836674A302"
+  },
+  "Erlang.Otp.Compiler.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "C30B56736FB3920593241483EC20142130691C74399DFAE5CF6A1268317EB156"
+  },
+  "Erlang.Otp.Compiler.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "B65D65A73820E517E81A3B68740B4E7E71282A14EAF2E247EE302252D3BF70A7"
+  },
+  "Erlang.Otp.Crypto": {
+    "Dependencies": [
+      "Erlang.Otp.Crypto.Beam",
+      "Erlang.Otp.Crypto.Clr"
+    ],
+    "Sha256": "B5916928A92026CABDB24E930A9C521B9A6E3020487B40D15F8025CD5744500F"
+  },
+  "Erlang.Otp.Crypto.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "85DF7CC0FB675F1F72D36FACAC09982949EE4B64490EC1951AB5B7B6E405241E"
+  },
+  "Erlang.Otp.Crypto.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "3B7F8B88CAEFB4F913FB9C69B04AE6540DA1A4F897A34D7636B26E8C927D0460"
+  },
+  "Erlang.Otp.Debugger": {
+    "Dependencies": [
+      "Erlang.Otp.Debugger.Beam",
+      "Erlang.Otp.Debugger.Clr"
+    ],
+    "Sha256": "168787E620BDCB5876ED06C91B6A51F5AA1B951BCC0DEC3524B7B3833E0A9A8D"
+  },
+  "Erlang.Otp.Debugger.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "1DAA714D686C980782F508C4858A194B5AE83D8189600DBE22289CC5ACCACDC9"
+  },
+  "Erlang.Otp.Debugger.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "1A1682EB5A7367F5345F23946903F5C361691B2A7976944F2D964E6B551E499E"
+  },
+  "Erlang.Otp.Dialyzer": {
+    "Dependencies": [
+      "Erlang.Otp.Dialyzer.Beam",
+      "Erlang.Otp.Dialyzer.Clr"
+    ],
+    "Sha256": "AB632077E97600A1D5A8C83944BE3C6D27CFABF3276858B7AFC06F82295E5BD7"
+  },
+  "Erlang.Otp.Dialyzer.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "37E47BA597CBB92596C85DB9B661EEE2D574F667500CBCE837BD2EDA4F193556"
+  },
+  "Erlang.Otp.Dialyzer.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "4839F1FA1E1AE24011D69A73D498C15B4373E6EDAA4ECE31A40885FD90F2BA13"
+  },
+  "Erlang.Otp.Diameter": {
+    "Dependencies": [
+      "Erlang.Otp.Diameter.Beam",
+      "Erlang.Otp.Diameter.Clr"
+    ],
+    "Sha256": "50186E3E30666990D1C5CC03DFFB4CEB197EE59100A5EF2082A8AFD9763BC292"
+  },
+  "Erlang.Otp.Diameter.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "4A43868CA2CB106D11E92526F2072AAA5B523B49FEE699A4CE110C8DE6BF053A"
+  },
+  "Erlang.Otp.Diameter.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "6854D200FBE8DC5DEEA819FCC375C6554D18D983B60868985B26B9CDC73E9C83"
+  },
+  "Erlang.Otp.Edoc": {
+    "Dependencies": [
+      "Erlang.Otp.Edoc.Beam",
+      "Erlang.Otp.Edoc.Clr"
+    ],
+    "Sha256": "CBC73EC4AE1343DBB33D722703034C5D21DED74B06171B7B6579D5DE6C0502FD"
+  },
+  "Erlang.Otp.Edoc.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "B77D13EC5FDAB088764C27C0E4179E5C168A451B42B5DCBA583E0B5DED5CB22E"
+  },
+  "Erlang.Otp.Edoc.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "535DBC694EC77666A3FA87845E6BC6AA39F4DFCBD5596908B30DF8E6097FEBFE"
+  },
+  "Erlang.Otp.Eldap": {
+    "Dependencies": [
+      "Erlang.Otp.Eldap.Beam",
+      "Erlang.Otp.Eldap.Clr"
+    ],
+    "Sha256": "2D402F51DC0C3AFAA2BDE30550AA175AF2C10EABAC265AE5F8F4ED0ACBC4CDF1"
+  },
+  "Erlang.Otp.Eldap.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "F4D702C7D6660B9DB39FF2A6C3B8C2130A46A73C7319E1D96027873B42AEF3F8"
+  },
+  "Erlang.Otp.Eldap.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "7C25B5D7B0B981062403A710AB2B56DBF9478D2426AC8B8C105DF6BFB15BAA2F"
+  },
+  "Erlang.Otp.Erts": {
+    "Dependencies": [
+      "Erlang.Otp.Erts.Beam",
+      "Erlang.Otp.Erts.Clr",
+      "Erlang.Otp.Erts.Managed"
+    ],
+    "Sha256": "C070713FF0936ABF61E75FCEB9CF86E161CD3C47BA63BCCF114EB13A83614D2F"
+  },
+  "Erlang.Otp.Erts.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "2F0E24B786092333A6F75B8F3F367F6EED8F3DF6ACAF4ED6987604ABC993347B"
+  },
+  "Erlang.Otp.Erts.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "38BAAE4028FC4F061BED838A3A2D48F04C84F46B649BC9145E962F5FCC6094BB"
+  },
+  "Erlang.Otp.Erts.Managed": {
+    "Dependencies": [
+      "Erlang.Otp.Kernel.Managed"
+    ],
+    "Sha256": "8F50CA3F19ABF30A85AF7DAFCE5D2E25EEC7BC9DD5E418D741E5782903C194A3"
+  },
+  "Erlang.Otp.Et": {
+    "Dependencies": [
+      "Erlang.Otp.Et.Beam",
+      "Erlang.Otp.Et.Clr"
+    ],
+    "Sha256": "7D484C510FA6CED90A46F927257B03283A4B27A71917019D4C4757802D9F44CB"
+  },
+  "Erlang.Otp.Et.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "72B79E090141BF505BE7D71780F81A125353A7DC20A72916ABEF393170EC4C28"
+  },
+  "Erlang.Otp.Et.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "C97D12ED8B7444C21548160913DB1749794744326B4822CC5E8819835D40F159"
+  },
+  "Erlang.Otp.Eunit": {
+    "Dependencies": [
+      "Erlang.Otp.Eunit.Beam",
+      "Erlang.Otp.Eunit.Clr"
+    ],
+    "Sha256": "78E7C04F284DBD70CFC6317F7E8FF3D61FF5A064EA62A6E4648ABC23116817BD"
+  },
+  "Erlang.Otp.Eunit.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "9BE69507663A4E86DD366572DFFEF2B6CDBA614D1674E76A1BEA7167F20E468D"
+  },
+  "Erlang.Otp.Eunit.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "F5815F9BA999892E05F3B6452170B3532EC1EF53353A3C6B83C05C9B3D3F07A4"
+  },
+  "Erlang.Otp.Ftp": {
+    "Dependencies": [
+      "Erlang.Otp.Ftp.Beam",
+      "Erlang.Otp.Ftp.Clr"
+    ],
+    "Sha256": "AB439FA11CA228951F2D0602975A7C78AEE2F6789C04E99708B4724123A9FB74"
+  },
+  "Erlang.Otp.Ftp.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "A679203241ED97843E983CFE1FDD6D36FD3E34BC13DBCF0299F5B6D65ADDE062"
+  },
+  "Erlang.Otp.Ftp.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "72A1B5E8727ECE900F028DEA61EC0D646C85E92B476AD253EB51C92EEC23ACDD"
+  },
+  "Erlang.Otp.Inets": {
+    "Dependencies": [
+      "Erlang.Otp.Inets.Beam",
+      "Erlang.Otp.Inets.Clr"
+    ],
+    "Sha256": "383DDA3D4D16E30A4F1C84E9ADE37E9805991BCB0707D3B3871E6492AD473271"
+  },
+  "Erlang.Otp.Inets.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "92332AD96F942DA9F0A73B4DD91B5D32B4A2823AEDAEDE4743FA2551645D0725"
+  },
+  "Erlang.Otp.Inets.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "486D28C9BF8E2DEFC6975122343EE7615E42B3779E0607714EE122BB7DE5051C"
+  },
+  "Erlang.Otp.Kernel": {
+    "Dependencies": [
+      "Erlang.Otp.Kernel.Beam",
+      "Erlang.Otp.Kernel.Clr",
+      "Erlang.Otp.Kernel.Managed"
+    ],
+    "Sha256": "B87B1E003148F5ABEF2D868B96C7814D3BA1720935728B3EEA151CD040B940E7"
+  },
+  "Erlang.Otp.Kernel.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "B80093B71F7CF86FF3016B7939D07EB82EE5EFC2B8325AB1EE18CCF8B14F2183"
+  },
+  "Erlang.Otp.Kernel.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "D61D90EDF1EF20666ECF5FE1BEF0C5EF2FA1367FA7E435953E441EA6131ADA8C"
+  },
+  "Erlang.Otp.Kernel.Managed": {
+    "Dependencies": [
+      "Erlang.Otp.Stdlib.Managed",
+      "Erlang.Net.Runtime.Core"
+    ],
+    "Sha256": "D105E41DD7E108AE0A05C1552B35F358EF96E456E0647DD8B10D19D246688E45"
+  },
+  "Erlang.Otp.Megaco": {
+    "Dependencies": [
+      "Erlang.Otp.Megaco.Beam",
+      "Erlang.Otp.Megaco.Clr"
+    ],
+    "Sha256": "8E3CD364878E5AC08D443A3E94A2D013C3515430611DA4052CAF3B91DA98752F"
+  },
+  "Erlang.Otp.Megaco.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "46FBA639AC612845F57BFFEB14B7E1166C34F2453B4B0E90CB283F136D5456D5"
+  },
+  "Erlang.Otp.Megaco.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "B39D3CA45191A438EF051C0D2B77166A3E301C6E66B28F206A7A4F951A29F700"
+  },
+  "Erlang.Otp.Mnesia": {
+    "Dependencies": [
+      "Erlang.Otp.Mnesia.Beam",
+      "Erlang.Otp.Mnesia.Clr"
+    ],
+    "Sha256": "8B8F37B2224A6D137C19E52C513F2E8F3C297B238248DFD0192CFE17D67E52F6"
+  },
+  "Erlang.Otp.Mnesia.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "1FD255FDAC502CB3B1E648A4AA86DD6A44E1352F041463692BD228D786F54A52"
+  },
+  "Erlang.Otp.Mnesia.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "84CC840FE9C60D3E22CCEA976FE70B25D5DBD66DCDFAF7445FF8C04D90F1B6F7"
+  },
+  "Erlang.Otp.Observer": {
+    "Dependencies": [
+      "Erlang.Otp.Observer.Beam",
+      "Erlang.Otp.Observer.Clr"
+    ],
+    "Sha256": "7F62FBA44B5E736C4E0334C3E450DCCDB50FE82D07999E2BB450E27013445A50"
+  },
+  "Erlang.Otp.Observer.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "7D126046BDD85848A7482C4CFEE7962CA7EDAA7D0CCBC044B9A8AC132FB7C3D0"
+  },
+  "Erlang.Otp.Observer.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "491DD658407E2CD7E6F0DADEAF0803E06760684417229C3A96E8FFDA5D5BABC3"
+  },
+  "Erlang.Otp.Odbc": {
+    "Dependencies": [
+      "Erlang.Otp.Odbc.Beam",
+      "Erlang.Otp.Odbc.Clr"
+    ],
+    "Sha256": "4A5A9C55C7C89E84CF34506F343211D7D45CE4A5765C28878C6BF4DEF3DFD77A"
+  },
+  "Erlang.Otp.Odbc.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "DDF45A7DE88092D488B694D05884E3E9B1EEEDD1307A41D26A34EF17A61D2BFD"
+  },
+  "Erlang.Otp.Odbc.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "1B17392AA35E6A890BB3E4020294C2B110ECD95C66C150EBE54AA14CF7C17A32"
+  },
+  "Erlang.Otp.OsMon": {
+    "Dependencies": [
+      "Erlang.Otp.OsMon.Beam",
+      "Erlang.Otp.OsMon.Clr"
+    ],
+    "Sha256": "B90B22C1CEBF7C65CB2C370E9DD7A8D85CB3DF8F5C939DD521DEE7C45AF2E77C"
+  },
+  "Erlang.Otp.OsMon.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "7E12A9C7D9BA654AE663E8FF59EFED4E072CCDF181F8E0C7B4C359BD0980FDC1"
+  },
+  "Erlang.Otp.OsMon.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "36F5AFB19379DBB44A33588CF4FD360C1575C2A173CD04BE084DBFB6A94F1F5E"
+  },
+  "Erlang.Otp.Parsetools": {
+    "Dependencies": [
+      "Erlang.Otp.Parsetools.Beam",
+      "Erlang.Otp.Parsetools.Clr"
+    ],
+    "Sha256": "9C6884E0396B02443AD5D8DAE44A89DC70556ABE4A09A9083B7778D0299CDA40"
+  },
+  "Erlang.Otp.Parsetools.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "E8C360E1BF17975E6A74F2F58431027A8C68120F770CC5E9ED93F7D00602757B"
+  },
+  "Erlang.Otp.Parsetools.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "2B6A773BF559FBA8B6A6D955D033B92DC2A562A18963CF93E17BC6A3D420E0B4"
+  },
+  "Erlang.Otp.PublicKey": {
+    "Dependencies": [
+      "Erlang.Otp.PublicKey.Beam",
+      "Erlang.Otp.PublicKey.Clr"
+    ],
+    "Sha256": "244C83A89E855C550391F0AD8867B3FF54372939F000A2D06D11E6BD5B40102B"
+  },
+  "Erlang.Otp.PublicKey.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "10E9524778D2A025A83ACB9BE15F18FC20CFDC8FA0D382FE83D48B09F2FE5B94"
+  },
+  "Erlang.Otp.PublicKey.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "72908ED9823ED0E44031D5E5A8E1687728C514B0EA6601CA1E4DB97689032ACF"
+  },
+  "Erlang.Otp.Reltool": {
+    "Dependencies": [
+      "Erlang.Otp.Reltool.Beam",
+      "Erlang.Otp.Reltool.Clr"
+    ],
+    "Sha256": "64DF59458B4F7C0F737F3D312DC77BB8BEB025C35139F93785E5348F8FFA7BB6"
+  },
+  "Erlang.Otp.Reltool.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "DBC4FFE5A6E446A5E32073E34C087D3A3BBDBD231C41BD0DBBF75D90D6FB76E6"
+  },
+  "Erlang.Otp.Reltool.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "6E49E86D8FA42CC6F25F28C8311A0816CCD44DB70AD34B94F99B058705E54DDC"
+  },
+  "Erlang.Otp.RuntimeTools": {
+    "Dependencies": [
+      "Erlang.Otp.RuntimeTools.Beam",
+      "Erlang.Otp.RuntimeTools.Clr"
+    ],
+    "Sha256": "7B17E4940D0907BD89C4E03AC7FF6D2179292591491401E36BE9D98FEB0801DC"
+  },
+  "Erlang.Otp.RuntimeTools.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "0F0BF52674A578B051B187F4D41570F0CE205919363BEEF3C8DD253C7C1C5241"
+  },
+  "Erlang.Otp.RuntimeTools.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "5BE2BABA72B3716409FE0FB202ACE4AE5023330BB3E725B03B1E3127A2E64D40"
+  },
+  "Erlang.Otp.Sasl": {
+    "Dependencies": [
+      "Erlang.Otp.Sasl.Beam",
+      "Erlang.Otp.Sasl.Clr"
+    ],
+    "Sha256": "B7DE4752CD32F940D9A641BD5CC813FD7E7CE74727A7DA4802874F5C4FE0627D"
+  },
+  "Erlang.Otp.Sasl.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "FAE482C89C8BB90009934B774698DEE50E76708F4642F7A400082B5D3EFBC17C"
+  },
+  "Erlang.Otp.Sasl.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "804FADFB3E7EBAF0B0477F1650B219237C7EBE64B345385937D7B1ADB12A48AC"
+  },
+  "Erlang.Otp.Sdk": {
+    "Dependencies": [],
+    "Sha256": "6CAB7CCD425BDD8D4E18772708C84B454CEC0D16A1F99D81A02C993494EC0C26"
+  },
+  "Erlang.Otp.Snmp": {
+    "Dependencies": [
+      "Erlang.Otp.Snmp.Beam",
+      "Erlang.Otp.Snmp.Clr"
+    ],
+    "Sha256": "8A6A6D37CC67A597A7AB9961C3E87AADD76E0BC04C7B764D3B2241BAD90C01A8"
+  },
+  "Erlang.Otp.Snmp.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "9CD2A34A06F6DED985F38178E80542EEE31FBB4D4E2D1E983AF76CFBF03A07C1"
+  },
+  "Erlang.Otp.Snmp.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "E79B502CAE91A2A12B15B32B4AD0790CED284F3DA1986FC8FA6743EBEE4BA7BF"
+  },
+  "Erlang.Otp.Ssh": {
+    "Dependencies": [
+      "Erlang.Otp.Ssh.Beam",
+      "Erlang.Otp.Ssh.Clr"
+    ],
+    "Sha256": "BA6CD38E788CDAD4FB5B81FBCF0BECB7C6EDAEC93D77045D949E4961BA30EEB5"
+  },
+  "Erlang.Otp.Ssh.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "7D9A5A3FAB3EC80471FB321E22A3BB0DBB2E162F062AEECEFBA8BD210C6C8743"
+  },
+  "Erlang.Otp.Ssh.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "BFD963360E330D159310853BC7333BE7ECC0289133D5CEA480E43C777632D6BF"
+  },
+  "Erlang.Otp.Ssl": {
+    "Dependencies": [
+      "Erlang.Otp.Ssl.Beam",
+      "Erlang.Otp.Ssl.Clr"
+    ],
+    "Sha256": "E590FD5797954C00EB466F1F9B74979919268B0ECA30766A4060D9EBC1E8C2B4"
+  },
+  "Erlang.Otp.Ssl.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "8D542C704DF859B2B41A853D56AAB618F05D138488136EA50543E2BAC96B768E"
+  },
+  "Erlang.Otp.Ssl.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "4136B05CDB59AA98A6F43495C0444C5E323A27FC64E8FA01C0121BF2F10EBE35"
+  },
+  "Erlang.Otp.Stdlib": {
+    "Dependencies": [
+      "Erlang.Otp.Stdlib.Beam",
+      "Erlang.Otp.Stdlib.Clr",
+      "Erlang.Otp.Stdlib.Managed"
+    ],
+    "Sha256": "7CC10749D87FEFB5B8EE1794709E64233EFC1E52BF2ABC8876FE1CC85FF81812"
+  },
+  "Erlang.Otp.Stdlib.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "597406BE9DAECC01B24EF7C998EB1F22D1FCDC11D3760EFA6CDB63268C9F06BE"
+  },
+  "Erlang.Otp.Stdlib.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "17706F855EDBB12FEBF32774D4D48033ACFABE1E369BC0F627E839F40DF505D1"
+  },
+  "Erlang.Otp.Stdlib.Managed": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Core"
+    ],
+    "Sha256": "983520621A0BBD47D77F68CB99A9B9E810A6488269329AC40FD237DFFF55457A"
+  },
+  "Erlang.Otp.SyntaxTools": {
+    "Dependencies": [
+      "Erlang.Otp.SyntaxTools.Beam",
+      "Erlang.Otp.SyntaxTools.Clr",
+      "Erlang.Otp.SyntaxTools.Managed"
+    ],
+    "Sha256": "DE45F0EE2748C051065D4FBDB1CFEDE452D95E1871D948853B9C8546CDC37857"
+  },
+  "Erlang.Otp.SyntaxTools.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "56E1DDF4895CF72C7B3B3BDC3F2E67D3781253DCB67C87FAAD4B0F9DDBA684C7"
+  },
+  "Erlang.Otp.SyntaxTools.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "AA3C3F94392A0EF1E97B5B2658EA1F109BCCA69D75151A9E6EC50CD274309CF8"
+  },
+  "Erlang.Otp.SyntaxTools.Managed": {
+    "Dependencies": [
+      "Erlang.Otp.Kernel.Managed"
+    ],
+    "Sha256": "58455DA7C4A4D0CD4725D2AE674CD0FCCB11CD50E995980343CD0B27EAB68C68"
+  },
+  "Erlang.Otp.Tftp": {
+    "Dependencies": [
+      "Erlang.Otp.Tftp.Beam",
+      "Erlang.Otp.Tftp.Clr"
+    ],
+    "Sha256": "D7A9E81A1DE3858C32E5D970F25A6A7F271EA23660E741F80F8DCAA61A65B9E9"
+  },
+  "Erlang.Otp.Tftp.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "0384CEADE457D8D3F8A9DB71350A0E79833084179AD94625FFA0A4C4BF38D97A"
+  },
+  "Erlang.Otp.Tftp.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "DAB4D3B0068295FCF690CEB7668443F29AC12A467AF4596C535C0164FAA637E9"
+  },
+  "Erlang.Otp.Tools": {
+    "Dependencies": [
+      "Erlang.Otp.Tools.Beam",
+      "Erlang.Otp.Tools.Clr"
+    ],
+    "Sha256": "87BD55C9041BB39D074D416DAF7399DFB0B4A3F8CA28ED4280E14F3E4B16F90A"
+  },
+  "Erlang.Otp.Tools.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "2C951A797F9AEF46D65DF6351965A5D680B86A12C84647DCCF6240E01AFCBFF2"
+  },
+  "Erlang.Otp.Tools.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "083BA53A2081AFF94313BDC9D5CBAE5590EA6575A2F2C020CA71DC4556D233BF"
+  },
+  "Erlang.Otp.Wx": {
+    "Dependencies": [
+      "Erlang.Otp.Wx.Beam",
+      "Erlang.Otp.Wx.Clr"
+    ],
+    "Sha256": "B9C6C5103C919883331EC2272E9B76A29BFC99F757BED2C80670FAE7520461B5"
+  },
+  "Erlang.Otp.Wx.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "FC538019644D2D3F79E835315F6B29AE560B5FF96F2C6BA24C7A0AC61AC6BCE0"
+  },
+  "Erlang.Otp.Wx.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "E05828E67C7403D58CF65BA1AB57F79FF87336D8DB998B2EEB9F2A47435DA968"
+  },
+  "Erlang.Otp.Xmerl": {
+    "Dependencies": [
+      "Erlang.Otp.Xmerl.Beam",
+      "Erlang.Otp.Xmerl.Clr"
+    ],
+    "Sha256": "01042A42B7A24404A2068FE440414F24C8619666B1C53C5B8D5678C9948761B9"
+  },
+  "Erlang.Otp.Xmerl.Beam": {
+    "Dependencies": [
+      "Erlang.Net.Runtime"
+    ],
+    "Sha256": "1B7C85F8C8A71B46BA537627B3BEB660A57817DB19D63F5D5D10641B50785AE5"
+  },
+  "Erlang.Otp.Xmerl.Clr": {
+    "Dependencies": [
+      "Erlang.Net.Runtime.Clr"
+    ],
+    "Sha256": "10DD058610666C6207BABB1CA029D926471066BCFC1B0137F3AD363E72DFFA3E"
+  }
+}

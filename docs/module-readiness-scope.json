@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2595-otp-inputs/regression/full-managed.json",
+  "ComparisonTestReport": "validation/part-2636-literals/full.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -261,7 +261,9 @@
         "Part378: seven measured BEAM try/re-raise roles with private typed handlers/raw traces, source capture before coherent unwind and pinned tail-FUN dispatch. Actual original17wholeETF and exact previous377guest match;24 new permanent controls include async/CLR/cancellation physical cleanup. Final8080tests/11integration outcomes/two local packages;569guards. API/full-contract delta0/0. Source27partitions16FULL/9PARTIAL/2NOTEXECUTED are bounded layers, not whole role/module compatibility.",
         "Part379: source-backed first-terminal halt election latch fixes a latent initializer race while preserving immediate takeover of pending flush and physical completion timing. Deterministic old-runtime witness fails; final focused lifecycle/port checks and fresh8081full pass. Source guards570; no API/full-contract promotion.",
         "Part457: actual native port distribution owner through shared codec/queue, original net_kernel cookie authentication, two-way data and same-peer reconnect; finite Windows proof, not full module acceptance",
-        "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359."
+        "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359.",
+        "Part 2650. Offline OTP 29.2.1 NuGet delivery and project resolution for Managed, Clr and Beam, with per-module backend snapshots. Package inventory is independent of execution coverage.",
+        "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency."
       ],
       "Id": "Runtime",
       "TestPrefixes": [
@@ -300,6 +302,7 @@
         "The Windows corpus exercises a finite set of inputs. Independent source programs, unselected external transforms, build options outside this set and other targets need further comparison."
       ],
       "Implemented": [
+        "Part 2657 reads one terminated literal term for SDK application descriptors and configuration. No OTP export change.",
         "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
         "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
@@ -604,6 +607,27 @@
         "Application/controller startup and config application are separate runtime work; current resource orchestration timeout has no actual original full-orchestration witness. Exact inherited377/378 obligations remain in docs/open-obligations-377-378.json."
       ],
       "Implemented": [
+        "Part 2659 adds an opt-in .erlproj publication profile using installed OTP 29.2.1 systools, bundled or external ERTS and a relocatable archive. Windows x64 only was exercised.",
+        "Part 2679 checks nested Linux NIF fixture inputs before execution. Runtime registrations unchanged.",
+        "Part 2678 binds the Windows async observer to the packaged BEAM engine and format. Runtime registrations unchanged.",
+        "Part 2677 updates GitHub Actions names and source checks. Runtime registrations unchanged.",
+        "Part 2676 uses domain names for BEAM internals and restores the structure reader signature. Runtime registrations unchanged.",
+        "Part 2675 refreshes source bindings and reorganizes diagnostics and types. Runtime registrations unchanged.",
+        "Part 2674 adds debugger color controls and portable symbol packages. Runtime registrations unchanged.",
+        "Part 2673 adds observer snapshots and renames the hybrid metapackage. Runtime registrations unchanged.",
+        "Part 2672 adds process views and editor color schemes for local debugging. Runtime registrations unchanged.",
+        "Part 2671 adds per-process debugger suspension, read-only OTP inspection and native editor integration. Runtime registrations unchanged.",
+        "Part 2670 adds bounded debugger previews and configurable editor colors. Runtime registrations unchanged.",
+        "Part 2669 extends source and NuGet analysis with value constraints. Runtime registrations unchanged.",
+        "Part 2668 adds polymorphic source and NuGet analysis. Runtime registrations unchanged.",
+        "Part 2667 separates analysis and adds reusable package summaries. Runtime registrations unchanged.",
+        "Part 2666 adds source analysis to both editors and SDK builds. No runtime export changes.",
+        "Part 2665 shares compiler EPP and lint with the language server. No runtime export changes.",
+        "Part 2664 adds editor intelligence from pinned OTP sources. Completion entries do not register runtime exports.",
+        "Part 2663 integrates Erlang projects and a shared language server with the editors. Runtime exports are unchanged.",
+        "Part 2662 moves debugger locations to expanded compiler forms and adds a Visual Studio 2026 editor integration. No runtime MFA changes.",
+        "Part 2661 adds opt-in source debugging for .erlproj on both .NET engines without new registered OTP exports.",
+        "Part 2660 adds SDK test discovery, EUnit execution and optional original OTP comparison without changing managed MFA coverage.",
         "native Erlang blocks and .erl generation",
         "incremental/clean/disabled-preprocessing/package consumer",
         "platform_demo.erl uses supervision, gen_server, records, timers and collections; compiled into hybrid and real PackageReference consumer",
@@ -625,7 +649,8 @@
       ],
       "Implemented": [
         "local CLI/compiler/preprocessor/inventory",
-        "regenerated module readiness report"
+        "regenerated module readiness report",
+        "Parts 2648 and 2649. Local .erlproj SDK and templates, split CLR and BEAM application and library packages, OTP image export, and a standalone BEAM format consumer. Windows x64 delivery checks cover mixed calls and compiler exclusion."
       ],
       "Id": "Tooling and packages",
       "TestPrefixes": [
@@ -991,6 +1016,7 @@
       ],
       "Id": "C# kernel",
       "Implemented": [
+        "Part 2658 provides opt-in local application lifecycle, dependency rollback, callback phases and shutdown for SDK hosts. No default runtime export delta.",
         "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
         "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."

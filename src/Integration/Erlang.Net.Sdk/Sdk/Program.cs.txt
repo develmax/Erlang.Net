@@ -1,0 +1,238 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using Erlang;
+using Erlang.Generated;
+
+using Catalog = System.Collections.Generic.IEnumerable<(string Name, System.Action<Erlang.ModuleRegistry>? Register, bool HasBeam, bool PreferBeam)>;
+
+#if ERLANG_DEBUG
+using var debugger = new DebugSession();
+debugger.EnableMonitor(args);
+args = await debugger.Start();
+#endif
+
+try
+{
+    bool? preferBeam = args.FirstOrDefault() switch
+    {
+        "--erlang-backend=beam" => true,
+        "--erlang-backend=clr" => false,
+        string option when option.StartsWith("--erlang-backend=", StringComparison.Ordinal) =>
+            throw new ArgumentException("Expected --erlang-backend=clr or --erlang-backend=beam."),
+        _ => null
+    };
+    if (preferBeam.HasValue)
+        args = args[1..];
+    if (args.FirstOrDefault() == "--")
+        args = args[1..];
+
+#if ERLANG_OTP
+    await using var runtime = await Erlang.Otp.OtpApplication.StartAsync();
+#else
+    await using var runtime = new ProcessRuntime();
+#endif
+#if ERLANG_DEBUG
+    debugger.Attach(runtime.Modules);
+#endif
+    var images = new List<PreparedBeamImage>();
+    var modules = new Dictionary<string, (string Family, Action<ModuleRegistry>? Clr, Assembly? Beam, bool PreferBeam)>(StringComparer.Ordinal);
+    try
+    {
+        Collect(Assembly.GetExecutingAssembly(), SdkModuleCatalog.Modules(), SdkModuleCatalog.Family);
+        foreach (string library in SdkModuleCatalog.Libraries)
+        {
+            var assembly = Assembly.Load(new AssemblyName(library));
+            var type = assembly.GetType("Erlang.Generated.SdkModuleCatalog", throwOnError: true)!;
+            var catalog = (Catalog)type.GetMethod("Modules")!.Invoke(null, null)!;
+            Collect(assembly, catalog, (string)type.GetField("Family")!.GetRawConstantValue()!);
+        }
+        foreach (var (name, beam) in SdkModuleCatalog.Overrides)
+        {
+            if (!modules.TryGetValue(name, out var candidate) || (beam ? candidate.Beam == null : candidate.Clr == null))
+                throw new InvalidOperationException("Unavailable Erlang module override: " + name + " / " + (beam ? "Beam" : "Clr"));
+        }
+        foreach (var (name, module) in modules)
+        {
+            if (module.Clr != null && (module.Beam == null || !SdkModuleCatalog.Overrides.GetValueOrDefault(name, preferBeam ?? module.PreferBeam)))
+            {
+#if ERLANG_DEBUG
+                debugger.Select(name, "Clr");
+#endif
+                module.Clr(runtime.Modules);
+                continue;
+            }
+
+#if ERLANG_DEBUG
+            debugger.Select(name, "Beam");
+#endif
+            using var stream = module.Beam!.GetManifestResourceStream("erlang." + name + ".beam")
+                ?? throw new InvalidDataException("Missing image for " + name);
+            using var buffer = new MemoryStream();
+            stream.CopyTo(buffer);
+            var image = runtime.Modules.PrepareBeamWithRegistryImports(buffer.ToArray());
+            images.Add(image);
+            if (image.Name != name)
+                throw new InvalidDataException("Image name mismatch for " + name);
+        }
+        if (images.Count > 0 && runtime.Modules.PublishPreparedBeam(images.ToArray()).Status != BeamPublicationStatus.Published)
+            throw new InvalidOperationException("BEAM module publication failed.");
+    }
+    finally
+    {
+        foreach (var image in images)
+            if (!image.IsConsumed)
+                image.Dispose();
+    }
+
+    string[] entry = SdkModuleCatalog.Entry.Split(':', '/');
+    var host = SdkModuleCatalog.ApplicationData.Length == 0 ? null : LocalApplicationHost.Attach(runtime);
+#if ERLANG_TEST
+    bool service = false;
+    if (args.Length != 3)
+        throw new ArgumentException("Run this project through dotnet test.");
+#else
+    bool service = SdkModuleCatalog.Entry.Length == 0;
+#endif
+    var interrupt = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+    void Cancel(object? sender, ConsoleCancelEventArgs e)
+    {
+        e.Cancel = true;
+        interrupt.TrySetResult(true);
+    }
+    if (host != null)
+        Console.CancelKeyPress += Cancel;
+#if !ERLANG_TEST
+    Term[] parameters = service || entry[2] == "0" ? [] : [Cons.From(args.Select(Term.String))];
+#endif
+    Term? result = null;
+    var worker = runtime.Spawn(async context =>
+    {
+        if (SdkModuleCatalog.ApplicationData.Length != 0)
+            await SdkApplicationResources.Install(runtime, context, SdkModuleCatalog.ApplicationData, host);
+        if (SdkModuleCatalog.AutoStart.Length != 0)
+        {
+            var started = await runtime.Modules.Call(context, "application", "ensure_all_started", Term.A(SdkModuleCatalog.AutoStart));
+            if (started is not TupleTerm { Items: [Atom { Name: "ok" }, _] })
+            {
+                result = started;
+
+                return Nil.Value;
+            }
+        }
+#if ERLANG_TEST
+        try
+        {
+            result = await EUnit.Run(context, args);
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine(error.Message);
+            throw;
+        }
+#elif ERLANG_DEBUG
+        try
+        {
+            result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+        }
+        catch (ErlangException exception)
+        {
+            await debugger.Unhandled(context.Self, exception);
+            throw;
+        }
+#else
+        result = service ? Term.A("ok") : await runtime.Modules.Call(context, entry[0], entry[1], parameters);
+#endif
+
+        return Nil.Value;
+    });
+    Term reason;
+    try
+    {
+        if (host != null)
+        {
+            var finished = await Task.WhenAny(worker.Completion, interrupt.Task, host.Shutdown);
+            if (finished == worker.Completion && service && result?.Equals(Term.A("ok")) == true)
+            {
+                var serviceExit = host.Completion(SdkModuleCatalog.AutoStart);
+                finished = await Task.WhenAny(interrupt.Task, host.Shutdown, serviceExit);
+                if (finished == serviceExit && await serviceExit is not Atom { Name: "normal" })
+                {
+                    Console.Error.WriteLine(await serviceExit);
+
+                    return 1;
+                }
+            }
+            if (host.Shutdown.IsCompleted)
+            {
+                Console.Error.WriteLine(await host.Shutdown);
+
+                return 1;
+            }
+            if (finished == interrupt.Task)
+                return 0;
+        }
+        reason = await worker.Completion;
+    }
+    finally
+    {
+        if (host != null)
+        {
+            Console.CancelKeyPress -= Cancel;
+            await host.StopAsync();
+        }
+    }
+    if (host?.Shutdown.IsCompleted == true)
+    {
+        Console.Error.WriteLine(await host.Shutdown);
+
+        return 1;
+    }
+    if (!reason.Equals(Term.A("normal")) || result is null)
+    {
+        Console.Error.WriteLine(reason);
+
+        return 1;
+    }
+    if (result is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0].Equals(Term.A("error")))
+    {
+        Console.Error.WriteLine(tuple.Items[1]);
+
+        return 1;
+    }
+    if (!result.Equals(Term.A("ok")))
+        Console.WriteLine(result);
+
+#if ERLANG_DEBUG
+    debugger.Success = true;
+#endif
+    return 0;
+
+    void Collect(Assembly assembly, Catalog catalog, string family)
+    {
+        foreach (var module in catalog)
+        {
+            bool seen = modules.TryGetValue(module.Name, out var previous);
+            if (seen && (family.Length == 0 || previous.Family != family
+                || (previous.Clr != null && module.Register != null)
+                || (previous.Beam != null && module.HasBeam)))
+                throw new InvalidOperationException("Duplicate Erlang module: " + module.Name);
+            modules[module.Name] = (
+                family,
+                module.Register ?? previous.Clr,
+                module.HasBeam ? assembly : previous.Beam,
+                module.PreferBeam
+            );
+        }
+    }
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error.Message);
+
+    return 1;
+}

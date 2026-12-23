@@ -25,8 +25,8 @@ internal static class DebugCodeTestNames
     internal const string Module = "erts_debug";
     internal const string Disassemble = "disassemble";
     internal const string Size = "interpreter_size";
-    internal const string ProfileOwner = "Erlang.BeamRegisterInterpreter";
-    internal const string ProfileProperty = "ManagedDebugCodeProfile427";
+    internal const string ProfileOwner = "Erlang.BeamExecutionEngine, Erlang.Runtime.Beam";
+    internal const string ProfileProperty = "ManagedDebugCodeProfile";
     internal const string CaptureOwner = "Erlang.DebugCodeNative";
     internal const string Capture = "TryCapture";
 }

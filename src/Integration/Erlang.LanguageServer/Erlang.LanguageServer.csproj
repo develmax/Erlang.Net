@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Erlang.Analysis" />
+    <ProjectReference Include="../../Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
+    <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+  </ItemGroup>
+  <Target Name="BuildOtpCatalog" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(TargetPath);$(MSBuildThisFileDirectory)../../../docs/otp-inventory.json;@(OtpSource)"
+          Outputs="$(TargetDir)otp.api.json;$(TargetDir)otp.behaviours.json">
+    <Exec Command="dotnet &quot;$(TargetPath)&quot; --catalog &quot;$(MSBuildThisFileDirectory)../../..&quot;" />
+  </Target>
+  <ItemGroup>
+    <Content Include="../../Otp/Original/**/*.Beam/Otp/include/*.hrl" Link="headers/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <OtpSource Include="../../Otp/Original/**/*.erl" />
+  </ItemGroup>
+</Project>

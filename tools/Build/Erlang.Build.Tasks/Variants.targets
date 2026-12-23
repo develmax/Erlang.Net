@@ -1,0 +1,77 @@
+<Project>
+  <Import Project="Erlang.Build.Tasks.targets" />
+  <PropertyGroup>
+    <_ErlangVariantsImported>true</_ErlangVariantsImported>
+    <RestoreOutputPath Condition="'$(_OtpDiscovery)' == '$(MSBuildProjectFullPath)'">$(MSBuildProjectExtensionsPath)otp-discovery/</RestoreOutputPath>
+  </PropertyGroup>
+  <Target Name="ResolveErlangVariants" BeforeTargets="CollectPackageReferences;PrepareForBuild"
+          Condition="'$(_OtpDiscovery)' == '' And '$(TargetFramework)' != '' And '$(OutputType)' != 'Library'">
+    <PropertyGroup>
+      <_OtpAssets>$(ProjectAssetsFile)</_OtpAssets>
+      <_OtpAssets Condition="'$(_OtpAssets)' == ''">$(MSBuildProjectExtensionsPath)project.assets.json</_OtpAssets>
+      <_VariantDir>$(IntermediateOutputPath)erlang-variants/</_VariantDir>
+      <_LibraryMode>$(ErlangLibraryBackend)</_LibraryMode>
+      <_LibraryMode Condition="'$(_LibraryMode)' == ''">$(ErlangBackend)</_LibraryMode>
+      <_LibraryMode Condition="'$(_LibraryMode)' == ''">Clr</_LibraryMode>
+    </PropertyGroup>
+    <!-- Ask NuGet for the exact user graph before adding any OTP implementation. -->
+    <ItemGroup>
+      <_ReportDirect Include="@(PackageReference)" />
+      <_OtpUserPackage Include="@(PackageReference)" Exclude="Erlang.Net.Runtime;Erlang.Net.Runtime.Clr;Erlang.Net.Runtime.Core" />
+    </ItemGroup>
+    <PropertyGroup Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true'">
+      <_OtpAssets>-</_OtpAssets>
+      <_OtpAssets Condition="('@(_OtpUserPackage)' != '' Or '@(ProjectReference)' != '')">$(MSBuildProjectExtensionsPath)otp-discovery/project.assets.json</_OtpAssets>
+    </PropertyGroup>
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore"
+             Condition="'$(OutputType)' != 'Library' And '$(ExcludeRestorePackageImports)' == 'true' And '$(_OtpAssets)' != '-'"
+             Properties="_OtpDiscovery=$(MSBuildProjectFullPath);RestoreRecursive=false;RestorePackagesWithLockFile=false;RestoreLockedMode=false;NuGetLockFilePath=$(MSBuildProjectExtensionsPath)otp-discovery/packages.lock.json" />
+    <PropertyGroup Condition="'@(_OtpUserPackage)' != '' Or '@(ProjectReference)' != ''">
+      <_SelectVariants>true</_SelectVariants>
+    </PropertyGroup>
+    <MakeDir Directories="$(_VariantDir)" Condition="'$(_SelectVariants)' == 'true'" />
+    <WriteLinesToFile File="$(_VariantDir)request.txt" Condition="'$(_SelectVariants)' == 'true'"
+                      Lines="mode=$(_LibraryMode);host=$(ErlangHost);@(ErlangModuleOverride->'%(Identity)=%(Backend)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Erlang.Build.Tasks.ResolveVariants Condition="'$(_SelectVariants)' == 'true'" Assets="$(_OtpAssets)"
+                                        Framework="$(TargetFramework)" Request="$(_VariantDir)request.txt" />
+    <ReadLinesFromFile File="$(_VariantDir)references.txt" Condition="'$(_SelectVariants)' == 'true'">
+      <Output TaskParameter="Lines" ItemName="_SelectedVariant" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_VariantDir)defaults.txt" Condition="'$(_SelectVariants)' == 'true'">
+      <Output TaskParameter="Lines" ItemName="_VariantDefault" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_VariantReference Include="$([System.String]::Copy('%(_SelectedVariant.Identity)').Split('|')[0])" Condition="'@(_SelectedVariant)' != ''">
+        <Version>$([System.String]::Copy('%(_SelectedVariant.Identity)').Split('|')[1])</Version>
+      </_VariantReference>
+      <_VariantReference Remove="@(PackageReference)" />
+      <PackageReference Include="@(_VariantReference)" />
+      <ErlangModuleOverride Include="@(_VariantDefault)" Backend="$(_LibraryMode)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ErlangPublishReport" AfterTargets="Publish"
+          Condition="'$(OutputType)' != 'Library' And '$(TargetFramework)' != '' And '$(ErlangPublishReport)' != 'false'">
+    <PropertyGroup>
+      <_ReportDir>$(IntermediateOutputPath)erlang-publish/</_ReportDir>
+      <_ReportOutput Condition="'$(ErlangPublishReportDirectory)' == ''">$(_ReportDir)</_ReportOutput>
+      <_ReportOutput Condition="'$(ErlangPublishReportDirectory)' != ''">$(ErlangPublishReportDirectory)</_ReportOutput>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ReportLine Include="App|$(AssemblyName)|$(TargetFramework)|$(RuntimeIdentifier)|$(ErlangHost)|$(_LibraryMode)" />
+      <_ReportLine Include="Delivery|$(PublishDir)|$(ErlangPublishBaseline)" />
+      <_ReportLine Include="Assets|$(ProjectAssetsFile)" />
+      <_ReportLine Include="Destination|$(_ReportOutput)" />
+      <_ReportLine Include="Otp|$(_OtpDir)plan.json" Condition="'$(_OtpDir)' != ''" />
+      <_ReportLine Include="@(_ReportDirect->'Direct|%(Identity)|%(ErlangImplicit)')" />
+      <_ReportLine Include="@(_VariantReference->'Variant|%(Identity)')" />
+      <_ReportLine Include="@(_VariantDefault->'Default|%(Identity)')" />
+      <_ReportLine Include="@(ErlangModuleOverride->'Pin|%(Identity)|%(Backend)')" />
+      <_ReportLine Include="@(_ResolvedProjectReferencePaths->'Project|%(FullPath)|%(MSBuildSourceProjectFile)')" />
+      <_ReportLine Include="@(ResolvedFileToPublish->'File|%(RelativePath)|%(NuGetPackageId)|%(FullPath)')" />
+    </ItemGroup>
+    <MakeDir Directories="$(_ReportDir)" />
+    <WriteLinesToFile File="$(_ReportDir)input.txt" Lines="@(_ReportLine)" Overwrite="true" />
+    <Erlang.Build.Tasks.GeneratePublishReport Request="$(_ReportDir)input.txt" />
+    <Message Importance="high" Text="Erlang publish report: $(_ReportOutput)/report.md" />
+  </Target>
+</Project>

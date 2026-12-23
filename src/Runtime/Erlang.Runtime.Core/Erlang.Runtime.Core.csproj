@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><AssemblyName>Erlang.Runtime</AssemblyName><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Erlang.Beam.Format/Erlang.Beam.Format.csproj" />
     <ProjectReference Include="../Erlang.Terms/Erlang.Terms.csproj" />
     <ProjectReference Include="../Erlang.Serialization/Erlang.Serialization.csproj" />
   </ItemGroup>
@@ -42,4 +43,8 @@
     <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(PosixFileOutput)'))" />
     <Exec Command="cc -std=c11 -O2 -fPIC -Wall -Wextra -Werror $(PosixFileLinkFlag) &quot;$(PosixFileSource)/filesystem.c&quot; -o &quot;$(PosixFileOutput)&quot;" />
   </Target>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Runtime.Core</PackageId>
+  </PropertyGroup>
 </Project>

@@ -7,7 +7,7 @@ internal static class SupervisorBeamImports
     internal static string[] Read(ModuleRegistry registry, byte[] bytes)
     {
         const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-        Type reader = typeof(ProcessRuntime).Assembly.GetType(SupervisorBeamReflectionNames.StructureReader, true)!;
+        Type reader = typeof(BeamFile).Assembly.GetType(SupervisorBeamReflectionNames.StructureReader, true)!;
         object decoding = typeof(ModuleRegistry).GetMethod(SupervisorBeamReflectionNames.PreparationDecodeOptions, members)!.Invoke(registry, null)!;
         object structure = reader.GetMethod(SupervisorBeamReflectionNames.Read, members)!.Invoke(null, [(ReadOnlyMemory<byte>)bytes, decoding])!;
         var atoms = (IReadOnlyList<string?>)structure.GetType().GetProperty(SupervisorBeamReflectionNames.Atoms, members)!.GetValue(structure)!;

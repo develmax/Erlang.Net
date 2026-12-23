@@ -56,7 +56,7 @@ internal static class PreparedBeamValidationCacheChecks
         Require(!Has(certificate, alias));
 
         object malformed = Clone(code);
-        Type instruction = typeof(ProcessRuntime).Assembly.GetType(InstructionTypeName, true)!;
+        Type instruction = Erlang.Tests.BeamTestTypes.Resolve(InstructionTypeName);
         malformed.GetType().GetProperty(InstructionsProperty, Instance)!.SetValue(malformed, Array.CreateInstance(instruction, 0));
         Require(Certificate(malformed) is null);
         bool refused = false;
@@ -84,7 +84,7 @@ internal static class PreparedBeamValidationCacheChecks
         Assembly assembly = typeof(ProcessRuntime).Assembly;
         Type validation = assembly.GetType(ValidationTypeName, true)!;
         Type batchType = validation.GetNestedType(PreparationBatchTypeName, BindingFlags.NonPublic)!;
-        Type operandType = assembly.GetType(OperandTypeName, true)!;
+        Type operandType = Erlang.Tests.BeamTestTypes.Resolve(OperandTypeName);
         object exemplarInstruction = ((IEnumerable)Get(source, InstructionsProperty)).Cast<object>().First();
         Type definitionType = Get(exemplarInstruction, DefinitionProperty).GetType();
 

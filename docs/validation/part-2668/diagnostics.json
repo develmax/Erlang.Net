@@ -1,0 +1,57 @@
+[
+  {
+    "rule": "ERL1006",
+    "line": 4,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 5,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 6,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 7,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 8,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 9,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1006",
+    "line": 10,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "rule": "ERL1002",
+    "line": 11,
+    "message": "Arguments do not match any spec for poly:dispatch/2."
+  },
+  {
+    "rule": "ERL1002",
+    "line": 12,
+    "message": "Arguments do not match any spec for poly:atom_id/1."
+  },
+  {
+    "rule": "ERL1013",
+    "line": 13,
+    "message": "Cannot invoke fun((integer()) -> integer()) with (bad)."
+  },
+  {
+    "rule": "ERL1014",
+    "line": 14,
+    "message": "lists:filter/2 callback must return boolean(), got wrong."
+  }
+]

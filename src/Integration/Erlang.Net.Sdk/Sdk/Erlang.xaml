@@ -1,0 +1,20 @@
+<Rule Name="ErlangNet" DisplayName="Erlang" PageTemplate="generic" Order="25"
+      xmlns="http://schemas.microsoft.com/build/2009/properties">
+  <Rule.DataSource>
+    <DataSource Persistence="ProjectFile" HasConfigurationCondition="False" />
+  </Rule.DataSource>
+  <EnumProperty Name="ErlangBackend" DisplayName="Compile modules for">
+    <EnumValue Name="Clr" DisplayName="CLR" />
+    <EnumValue Name="Beam" DisplayName="BEAM" />
+    <EnumValue Name="Both" DisplayName="CLR and BEAM" />
+  </EnumProperty>
+  <EnumProperty Name="ErlangDefaultBackend" DisplayName="Default execution engine">
+    <EnumValue Name="Clr" DisplayName="CLR" />
+    <EnumValue Name="Beam" DisplayName="BEAM" />
+  </EnumProperty>
+  <StringProperty Name="ErlangEntryPoint" DisplayName="Entry point" Description="Leave empty to discover main/0 or main/1." />
+  <StringProperty Name="ErlangApplicationName" DisplayName="OTP application" />
+  <BoolProperty Name="ErlangCompareOtp" DisplayName="Compare tests with original OTP" />
+  <StringProperty Name="ErlangOtpRoot" DisplayName="OTP installation" Subtype="folder" />
+  <IntProperty Name="ErlangTestTimeoutSeconds" DisplayName="Test timeout in seconds" MinValue="1" MaxValue="86400" />
+</Rule>

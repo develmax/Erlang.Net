@@ -1,0 +1,62 @@
+[
+  {
+    "From": "both",
+    "To": "keep",
+    "Goal": "Keep startup selections",
+    "RemovedFiles": 2,
+    "PackageBytes": 14848,
+    "Before": 8843246,
+    "After": 8826972,
+    "MeasuredSavings": 16274
+  },
+  {
+    "From": "both",
+    "To": "optimized",
+    "Goal": "Remove Beam",
+    "RemovedFiles": 4,
+    "PackageBytes": 165376,
+    "Before": 8843246,
+    "After": 8674367,
+    "MeasuredSavings": 168879
+  },
+  {
+    "From": "both",
+    "To": "beam",
+    "Goal": "Remove Clr",
+    "RemovedFiles": 4,
+    "PackageBytes": 448512,
+    "Before": 8843246,
+    "After": 8390061,
+    "MeasuredSavings": 453185
+  },
+  {
+    "From": "mixed",
+    "To": "clr",
+    "Goal": "Remove Beam",
+    "RemovedFiles": 3,
+    "PackageBytes": 158208,
+    "Before": 8834810,
+    "After": 8673847,
+    "MeasuredSavings": 160963
+  },
+  {
+    "From": "reverse",
+    "To": "beam",
+    "Goal": "Remove Clr",
+    "RemovedFiles": 3,
+    "PackageBytes": 440320,
+    "Before": 8832576,
+    "After": 8390061,
+    "MeasuredSavings": 442515
+  },
+  {
+    "From": "Meta",
+    "To": "Lean",
+    "Goal": "Use planned OTP packages",
+    "RemovedFiles": 103,
+    "PackageBytes": 23218688,
+    "Before": 31463616,
+    "After": 8218852,
+    "MeasuredSavings": 23244764
+  }
+]

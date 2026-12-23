@@ -1,0 +1,89 @@
+#nullable enable
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal static class EUnit
+{
+    internal static async ValueTask<Term> Run(ProcessContext context, string[] args)
+    {
+        var value = await context.Runtime.Modules.Call(context, args[0], args[1]);
+        if (args[1].EndsWith("_test_", StringComparison.Ordinal))
+            await Execute(context, value);
+        else if (args[2].Length != 0)
+        {
+            var expected = ExternalTermFormat.Decode(File.ReadAllBytes(args[2]));
+            if (!expected.Equals(value))
+                throw new InvalidOperationException($"OTP result {expected}, actual {value}");
+        }
+
+        return Term.A("ok");
+    }
+
+    private static async ValueTask Execute(ProcessContext context, Term test)
+    {
+        switch (test)
+        {
+            case Nil:
+                return;
+            case Cons:
+                foreach (var child in Cons.Items(test))
+                    await Execute(context, child);
+                return;
+            case FunctionTerm { Arity: 0 } body:
+                await body.Invoke(context, []);
+                return;
+            case TupleTerm { Items: [Atom { Name: "generator" }, FunctionTerm generator] }:
+                await Execute(context, await generator.Invoke(context, []));
+                return;
+            case TupleTerm { Items: [Atom { Name: "test" }, Atom module, Atom function] }:
+                await context.Runtime.Modules.Call(context, module.Name, function.Name);
+                return;
+            case TupleTerm { Items: [Atom { Name: "timeout" }, Integer seconds, var group] }:
+                await Execute(context, group).AsTask().WaitAsync(TimeSpan.FromSeconds((double)seconds.Value));
+                return;
+            case TupleTerm { Items: [Atom { Name: "inorder" }, var group] }:
+                await Execute(context, group);
+                return;
+            case TupleTerm { Items: [Atom { Name: "setup" }, FunctionTerm start, var tests] }:
+                await Fixture(context, start, null, tests);
+                return;
+            case TupleTerm { Items: [Atom { Name: "setup" }, FunctionTerm start, FunctionTerm stop, var tests] }:
+                await Fixture(context, start, stop, tests);
+                return;
+            case TupleTerm { Items: [Atom { Name: "foreach" }, FunctionTerm start, var tests] }:
+                foreach (var child in Cons.Items(tests))
+                    await Fixture(context, start, null, child);
+                return;
+            case TupleTerm { Items: [Atom { Name: "foreach" }, FunctionTerm start, FunctionTerm stop, var tests] }:
+                foreach (var child in Cons.Items(tests))
+                    await Fixture(context, start, stop, child);
+                return;
+            case TupleTerm { Items: [Atom module, Atom function] }:
+                await context.Runtime.Modules.Call(context, module.Name, function.Name);
+                return;
+            case TupleTerm { Items: [var label, var child] } when label is not Atom:
+                await Execute(context, child);
+                return;
+            default:
+                throw new InvalidOperationException("Unsupported EUnit descriptor: " + test);
+        }
+    }
+
+    private static async ValueTask Fixture(ProcessContext context, FunctionTerm setup, FunctionTerm? cleanup, Term body)
+    {
+        var state = await setup.Invoke(context, []);
+        try
+        {
+            await Execute(context, body is FunctionTerm { Arity: 1 } make ? await make.Invoke(context, [state]) : body);
+        }
+        finally
+        {
+            if (cleanup != null)
+                await cleanup.Invoke(context, [state]);
+        }
+    }
+}

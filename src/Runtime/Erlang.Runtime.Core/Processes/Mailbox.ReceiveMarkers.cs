@@ -169,7 +169,7 @@ public sealed partial class Mailbox
         CancellationToken cancellation,
         Func<TimeSpan?>? resolveTimeout = null,
         bool rescanRemovedCandidate = false,
-        MailboxSelectionAdmission? admission593 = null
+        MailboxSelectionAdmission? receiveAdmission = null
     ) where T : class
     {
         ReceiveMarkerState? selected;
@@ -197,7 +197,7 @@ public sealed partial class Mailbox
                     cancellation,
                     resolveTimeout,
                     rescanRemovedCandidate,
-                    admission593
+                    receiveAdmission
                 );
 
             return await ReceiveMarkedCore593(
@@ -206,7 +206,7 @@ public sealed partial class Mailbox
                 cancellation,
                 resolveTimeout,
                 selected,
-                admission593
+                receiveAdmission
             );
         }
         finally

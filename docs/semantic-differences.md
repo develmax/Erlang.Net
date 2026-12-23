@@ -1,5 +1,121 @@
 # Semantic differences
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+The monitor fixture and test host share the same source bytes. Their ten results were compared with OTP 29.2.1. No change to VM semantics is intended.
+
+## Part 2675 - PR 165 source verification and review
+
+The PR #165 fixes change file organization and source verification. They do not change the OTP baseline or assert new VM behavior.
+
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Current, New and Changed describe bounded debugger previews at stops. They do not compare full Erlang terms. Portable PDBs describe CLR assemblies, including wrappers for embedded BEAM. They do not replace Erlang source maps or provide native symbols.
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Busy schedulers measures simultaneous normal managed lane occupancy at sample time. It does not measure CPU utilization. Runtime tables report object counts and tracked payload bytes. Working set and GC metrics cover the host. Heap growth may be legitimate retention. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+The supervision tree reflects declared OTP ancestors and can omit or misidentify relationships. A queued message can legitimately be waiting for a matching receive. A stationary probe can indicate normal work outside instrumented code. Neither heuristic proves deadlock. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+Thread IDs refer to instrumented call chains. Waiting processes stop cooperatively. Other actors can continue, including timers. Mailbox history is a lossy, bounded observation of newly admitted and received messages. A supervision group reflects dictionary metadata, which can be missing, stale or supplied by the application. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+A changed preview can indicate a new binding at the same function depth. Two truncated previews can match despite differences outside the visible prefix. Record labels are hints based on tag and arity. Values are read only on suspended frames. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+Analysis is bounded. Unknown term ordering does not establish numeric types. Integer and size constraints can widen. Optional fields and computed keys may lose precision. The OTP execution oracle checks valid results only. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+The analyzer specializes structural aliases, callback signatures, named and anonymous funs and selected list operations. Dynamic applications, arbitrary overload correlations and unbounded recursion remain conservative. Literal fold order is tracked for short lists. The reference OTP run covers the valid chain and does not certify warnings against Dialyzer. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+The new table stores bounded inferred shapes and explicit contracts, with a separate public projection for source-free NuGet consumption. Only public nullary type aliases and required callbacks are projected. Opaque definitions are withheld. A consumer cannot recompute upstream bodies when the effective versions of their dependencies change. Package summaries describe the build that produced them. No OTP PLT binary compatibility or full success-typing equivalence. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+Inference operates on EPP forms, before project parse transforms. It widens bounded recursive shapes and skips uncertain dynamic calls. Explicit specs can hide erroneous results at call sites even when the implementation is diagnosed. Only the selected five fixture findings were compared with OTP Dialyzer. Warning locations and additional no-local-return messages differ. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed editor analysis
+
+Editor analysis uses default compiler options and current workspace snapshots. It does not execute parse transforms or project build scripts. Unknown types, opaque boundaries and complex value flows can hide errors. Generated stubs raise not_implemented. [Evidence](validation/part-2665/README.md).
+
+## Part 2664 - Shared Erlang IntelliSense
+
+The editor processes a subset of EPP conditionals, includes and simple aliases. Runtime-dependent dispatch and generated identifiers can evade static rename. The full compiler remains authoritative for build diagnostics. [Evidence](validation/part-2664/README.md).
+
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+The editor indexes literal Erlang calls before expansion. Diagnostics are limited for preprocessed files. A workspace query has a bounded file scan and may omit results. Design-time builds skip code generation, so test discovery relies on an actual build. [Evidence](validation/part-2663/README.md).
+
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Compiler probes use effective EPP positions. The debugger does not recreate a macro expansion stack or guarantee every nested binding. Catch filters stop at a selected handler. Uncaught covers the top-level entry call. Scheduling, retained values and execution cost can differ from a normal build. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
+## Part 2661 - Erlang source debugging in VS Code
+
+Debugger probes can alter timing, memory retention and tail calls. Suspension is cooperative and the stack is limited to instrumented functions. Parsing before preprocessing limits scope precision and source locations. Watch reads bound variables only. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Local EUnit descriptors run sequentially in one process per function. Generator reports aggregate children and stop on the first error. Comparison checks deterministic return terms for ordinary tests and pass/fail for groups. Referenced library images come from the build. There is no comparison of trace output, child counts, timing or exception identity. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+The launcher starts OTP applications declared by the boot script. It does not invoke a console main. Standalone BEAM modules outside any application use on-demand loading. External runtime mode still delivers the library tree. Use a matching runtime and satisfy native OS dependencies. No automatic discovery of dynamically called applications, cross-compilation, hot upgrade or service installation. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+Local controller scope covers delivered applications. Kernel and stdlib satisfy bootstrap requirements. Application lists reflect local specifications. External dependencies need an installed provider. No distributed placement, coordinated application_starter phases across included applications, hot upgrade or full OTP boot protocol is claimed. Shutdown waits for the linked root, so a root trapping exits must cooperate. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+The SDK accepts a literal descriptor and literal configuration lists. It rebuilds the module list and validates dependency versions. The .NET host reads a build-time configuration snapshot for delivered applications. It supplies a limited set of missing lookups without starting callbacks. ERTS reads the exported files and handles its own application lifecycle. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Console entry discovery is a .NET SDK convention. It does not start an OTP application or supervision tree. A Unified assembly can mix single-format modules. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+Startup-equivalent pruning can remove launch-time alternatives. The report cannot infer all dynamic uses. Blocked options have no savings estimate. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+The report describes the planned startup before command-line changes or dynamic registrations. Exported ERTS modules and .NET startup choices have separate rows. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+Delivery operates on whole assemblies. A mixed family includes both assemblies even when each module runs in just one format. A local project still supplies the formats it compiled. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Projects that do not expose OTP declarations contribute only the requirements of their selected dependencies. The host still needs explicit items for undeclared calls. A local project can differ from a released package if its version, evaluated conditions or available implementations have changed. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+Only packaged requirements for the selected target framework participate. Unpacked project declarations, older packages without manifests and dynamic module calls require explicit host items. Selecting a user implementation cannot synthesize a format absent from the referenced assemblies. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+The resolver uses startup requirements and static import data. Dynamic calls may require explicit roots. Automatic on_load staging, external dependencies and whole-application behavior remain separate checks. The host backend switch does not override OTP selections. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+BeamFile.Read returns structural declarations. A successful read does not establish that the loader can admit the instructions or that the module executes identically to ERTS. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+The console host invokes main/0 or main/1. OTP export produces ebin files and requires an external installation with dependencies. Moved CLR types require rebuilding existing binary consumers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 The target passes retain the OTP optimizer and documentation changes. [165 shipped images](validation/part-2641/README.md) differ from the target output. For the runtime, erts_internal:cmp_term/4 is the built-in and the exact two-argument interface remains callable through the wrapper.

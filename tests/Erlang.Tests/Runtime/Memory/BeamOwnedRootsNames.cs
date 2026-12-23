@@ -32,14 +32,14 @@ internal static class BeamOwnedRootsNames
     internal const string Deallocate = "Deallocate";
     internal const string Trim = "Trim";
     internal const string Clone = "Clone";
-    internal const string Live = "ApplyLiveHint507";
+    internal const string Live = "ApplyLiveHint";
     internal const string Clear = "ClearXExcept";
     internal const string CodeProperty = "Code";
     internal const string InstructionsProperty = "Instructions";
     internal const string DefinitionProperty = "Definition";
     internal const string OpcodeNameProperty = "Name";
-    internal const string CreateCons = "WriteCons507";
-    internal const string CreateTuple = "WriteTuple507";
+    internal const string CreateCons = "WriteCons";
+    internal const string CreateTuple = "WriteTuple";
     internal const string X = "x";
     internal const string Failure = "BEAM owned507 root bridge control failed.";
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(30);

@@ -158,7 +158,7 @@ public sealed partial class ProcessRuntime
                 registry.PublishStartupLibraries(plan);
             }).AsTask();
             await setup.WaitAsync(cancellation).ConfigureAwait(false);
-            runtime.LibrarySelection = plan!.Images.Count == 0
+            runtime.LibrarySelection = plan!.Images.Count == 0 && plan.ClrImages.Count == 0
                 ? runtime.Modules.CaptureStartupLibraries(plan)
                 : await runtime.FinishStartupLibraries(plan, cancellation).ConfigureAwait(false);
             cancellation.ThrowIfCancellationRequested();
@@ -260,7 +260,7 @@ public sealed partial class ProcessRuntime
                     await admission;
                     acquired = true;
                     observer?.Invoke(LibraryStartupObservationNames.PurgerPermitAcquired, this, context);
-                    foreach (string module in plan.Images.Keys.Order(StringComparer.Ordinal))
+                    foreach (string module in plan.Images.Keys.Concat(plan.ClrImages.Keys).Order(StringComparer.Ordinal))
                         if (Modules.HasOldCode(module) && !await PurgeOldCode(context, module))
                             throw new InvalidOperationException(LibrarySelectionNames.Purge + LibrarySelectionNames.ContextSeparator + module);
                 }

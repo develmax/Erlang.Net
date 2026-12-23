@@ -1,0 +1,50 @@
+[$RootKey$\Projects\{89329EB4-1664-4E2D-BFC1-5881F97F1D01}]
+@="ProjectFactory"
+"ProjectFactoryPackage"="{3347bee8-d7a1-4082-95e4-38a439553cc2}"
+"Package"="{860a27c0-b665-47f3-bc12-637e16a1050a}"
+"DisplayName"="Erlang.Net"
+"DisplayProjectFileExtensions"="Erlang projects (*.erlproj);*.erlproj"
+"DefaultProjectExtension"="erlproj"
+"PossibleProjectExtensions"="erlproj"
+"Capabilities"="ErlangNet;AppDesigner;HandlesOwnReload;OpenProjectFile;PreserveFormatting;ProjectConfigurationsDeclaredDimensions;.NET;Managed;UseProjectEvaluationCache"
+"Language(VsTemplate)"="Erlang"
+"NewProjectRequiresNewFolder(VsTemplate)"=dword:00000001
+"SupportsSolutionChangeWithoutReload"=dword:00000001
+"DisableAsynchronousProjectTreeLoad"=dword:00000001
+"PrefetchFactory"="{3998970a-aee1-4216-a54f-0a99d20a1fab}"
+"ProjectTemplatesDir"="$PackageFolder$\ProjectTemplates"
+
+[$RootKey$\NewProjectTemplates\TemplateDirs\{89329EB4-1664-4E2D-BFC1-5881F97F1D01}\/1]
+@="Erlang"
+"SortPriority"=dword:00000100
+"TemplatesDir"="$PackageFolder$\ProjectTemplates"
+
+[$RootKey$\Packages\{31F10427-B9D2-48DA-94CF-9C539AD92B92}]
+@="Erlang.Net Debug Language"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="Erlang.Net.VisualStudio.ErlangDebugPackage"
+"CodeBase"="$PackageFolder$\Erlang.Net.VisualStudio.dll"
+
+[$RootKey$\Services\{8B57B19A-56AB-47A8-B694-F71B86131420}]
+@="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"Name"="ErlangNet"
+
+[$RootKey$\Languages\Language Services\ErlangNet]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"
+"Package"="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"ShowCompletion"=dword:00000001
+"ShowSmartIndent"=dword:00000001
+
+[$RootKey$\Languages\File Extensions\.erl]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"
+
+[$RootKey$\Languages\File Extensions\.hrl]
+@="{8B57B19A-56AB-47A8-B694-F71B86131420}"
+
+[$RootKey$\ToolWindows\{985E4357-634B-47FB-8C7B-F74496B6AD59}]
+@="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"Name"="Erlang Processes"
+
+[$RootKey$\ToolWindows\{25F4BFAB-11B7-4414-B162-1759C076EB71}]
+@="{31F10427-B9D2-48DA-94CF-9C539AD92B92}"
+"Name"="Erlang Observer"

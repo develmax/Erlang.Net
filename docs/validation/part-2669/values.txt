@@ -1,0 +1,8 @@
+PASS v3 producer and bridge export type variables and symbolic callback results without source
+PASS source preserves eleven value diagnostics and accepts valid record, map, range, relation and binary calls
+PASS source matches all eleven diagnostics and accepts good/0
+PASS consumer preserves eleven value diagnostics and accepts valid record, map, range, relation and binary calls
+PASS consumer matches all eleven diagnostics and accepts good/0
+PASS strict cache replay preserves callback diagnostics
+PASS OTP 29.2.1 executes the valid polymorphic chain
+PASS OTP confirms ten runtime errors and one record contract violation that returns bad

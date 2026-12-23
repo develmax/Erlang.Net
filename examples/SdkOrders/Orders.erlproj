@@ -1,0 +1,11 @@
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangBackend>Both</ErlangBackend>
+    <ErlangEntryPoint>orders:main/1</ErlangEntryPoint>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SdkPricing/Pricing.erlproj" Condition="'$(Installed)' != 'true'" />
+    <PackageReference Include="Example.Pricing" Version="1.0.0" Condition="'$(Installed)' == 'true'" />
+  </ItemGroup>
+</Project>

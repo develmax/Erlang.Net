@@ -1,0 +1,10 @@
+PASS inferred calls, transitive tuple extraction, recursive results, contracts, unreachable clauses and arithmetic
+PASS strict Beam CI fails with report
+PASS disabled mode
+PASS original OTP Dialyzer confirms all five findings
+PASS corrected leaf clears the entire chain in Both mode
+PASS clean cache reused then invalidated despite preserved timestamp
+PASS standalone strict analysis target
+PASS clean publish excludes analyzer, compiler, SDK and reports
+PASS unsupported analysis mode rejected
+PASS explicitly supplied dependency source with header correction

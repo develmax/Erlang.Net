@@ -1,0 +1,126 @@
+{
+  "Passed": true,
+  "Checks": [
+    {
+      "Plan": "Erlang.NifMapFamily504Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB",
+        "VerifiedRows": 568,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.NifMapMaterialized505Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E30162A09B17A9314BCFF4616C7C1F720B81267166807C5D2DB5EBA89C5A9E12",
+        "VerifiedRows": 575,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.NifMapReentry505Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E2A9B79B63268EDD574D5224A916DB5D5C9AAF677565ADEE796D6F0C26316E39",
+        "VerifiedRows": 575,
+        "NativeExecuted": false
+      }
+    },
+    {
+      "Plan": "tools/Runtime/Erlang.OwnedGuest506Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "0E779D61C36311EF2D64E0A2D33B6EFE786C8D0531E2E629DCEE50B88BC4BB43",
+        "VerifiedRows": 1010
+      }
+    },
+    {
+      "Plan": "tools/Native/Erlang.NifVariadic526Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "7693FB2E43CB56402ED476DBA0EFB0B9714464D7A601EB90C095D1417BEA1649",
+        "VerifiedRows": 935
+      }
+    },
+    {
+      "Plan": "Pending",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "62F25AD03C9F6D692C3D840A135D15B80569C2190603287AB85C8D26E6DCE095",
+        "VerifiedRows": 5659,
+        "CompleteGitMembershipChecked": false
+      }
+    },
+    {
+      "Plan": "Reallocation",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "9019866181A4D779BF27D3AAB90DFA06DF44B514A6A8313575C119B3F98EC527",
+        "VerifiedRows": 3746
+      }
+    },
+    {
+      "Plan": "Private557",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "8E84DB86702BC0156F450D0BE46EB7191B0526E991356B7975FACDCD61843460",
+        "VerifiedFiles": 3262
+      }
+    },
+    {
+      "Plan": "Erlang.Dictionary537Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "41FDACF7103CA4E935882889CD665A129443CA580F6942E41B43E34D3929480B",
+        "VerifiedRows": 5,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MatchSaved634Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "7FFC2CA60AA5D11E8E78289F52EBC0AD3E5F2DA21E3290C495B05BA9F7919AC0",
+        "VerifiedRows": 31,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.EtsDispatch540Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "AE7E83CCD97A4C98D8FCD97AFCA6AA67D134CDAE329255E8F3A90EF63631CF6C",
+        "VerifiedRows": 130,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.MonitorOriginalObservations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E8C673AB14D5FFC0921063CDAD26530B6BE6C0C93A6E17F4AEC98AB7068B539A",
+        "VerifiedRows": 13,
+        "BuildOrVmExecuted": false
+      }
+    },
+    {
+      "Plan": "Erlang.BeamFunction542Observations",
+      "Passed": true,
+      "Details": {
+        "PlanSha256": "E6D179B2B1CDF2172AC49809E2311063C992EB312C7297DF398182E63CBB7C5D",
+        "VerifiedRows": 38,
+        "BuildOrVmExecuted": false
+      }
+    }
+  ],
+  "ExpectedPlans": 13,
+  "ExpectedNativePlans": 8,
+  "FocusedInputPlans": 5,
+  "BuildOrVmExecuted": false,
+  "NativeExecuted": false,
+  "SourceHeadAuthenticityClaimed": false,
+  "FullSourceMembershipClaimed": false,
+  "WholeContractsClosed": 0
+}

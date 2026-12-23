@@ -9,8 +9,8 @@ namespace Erlang.Tests;
 
 internal static class LazyFloatRegisterChecks
 {
-    private static readonly Type State = typeof(ProcessRuntime).Assembly.GetType(StateType, true)!;
-    private static readonly Type Operand = typeof(ProcessRuntime).Assembly.GetType(OperandType, true)!;
+    private static readonly Type State = typeof(BeamRegisterState).Assembly.GetType(StateType, true)!;
+    private static readonly Type Operand = typeof(BeamFile).Assembly.GetType(OperandType, true)!;
 
     internal static async Task Run()
     {

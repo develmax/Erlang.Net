@@ -1,0 +1,81 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal sealed partial class DebugSession
+{
+    private sealed record Reading(long Heap, long Resident, long Retained, int Processes, long Messages,
+        int Busy, int Ready, long Objects, long Bytes);
+    private readonly Queue<Reading> history = new(60);
+    private long lastCollection, lastLive;
+    private int rising;
+    private readonly object observerGate = new();
+
+    private object Observe()
+    {
+        lock (observerGate)
+        {
+            ProcessRuntime? instance;
+            lock (gate) instance = runtime;
+            var sample = instance?.TryObserve();
+            if (sample == null) return new { busy = true };
+            var full = GC.GetGCMemoryInfo(GCKind.FullBlocking);
+            var background = GC.GetGCMemoryInfo(GCKind.Background);
+            if (background.Index > full.Index) full = background;
+            if (full.Index > lastCollection)
+            {
+                long live = Math.Max(0, full.HeapSizeBytes - full.FragmentedBytes);
+                rising = lastCollection != 0 && live - lastLive >= 1048576 ? rising + 1 : 0;
+                lastLive = live;
+                lastCollection = full.Index;
+            }
+            int percent = sample.Online == 0 ? 0 : (int)Math.Round(100.0 * sample.Busy / sample.Online);
+            if (history.Count == 60) history.Dequeue();
+            history.Enqueue(new(GC.GetTotalMemory(false), Environment.WorkingSet, lastLive, sample.Processes,
+                sample.Messages, percent, sample.Ready, sample.Objects, sample.PayloadBytes));
+            var points = history.ToArray();
+            var notes = new List<string>();
+            if (rising >= 3) notes.Add("Live heap grew by at least 1 MiB across three observed full GC intervals. Check retained objects.");
+            if (points.Length >= 6)
+            {
+                var recent = points.TakeLast(6).ToArray();
+                bool Growing(Func<Reading, long> field) => recent.Zip(recent.Skip(1), (a, b) => field(b) > field(a)).All(x => x);
+                if (Growing(p => p.Messages)) notes.Add("Mailbox backlog grew in five consecutive intervals.");
+                if (Growing(p => p.Processes)) notes.Add("Process count grew in five consecutive intervals.");
+                if (!sample.Partial && Growing(p => p.Objects)) notes.Add("ETS object count grew in five consecutive intervals.");
+                if (Growing(p => p.Bytes)) notes.Add("ETS payload grew in five consecutive intervals.");
+            }
+            object Series(string title, Func<Reading, long> field, string? label = null)
+            {
+                long[] values = points.Select(field).ToArray();
+                return new { title, values, label = label ?? values[^1].ToString() };
+            }
+            string MiB(long n) => $"{n / 1048576.0:F1} MiB";
+            var current = points[^1];
+            return new
+            {
+                id = Environment.ProcessId,
+                charts = new[]
+                {
+                    Series("Managed heap", p => p.Heap, MiB(current.Heap)),
+                    Series("Working set", p => p.Resident, MiB(current.Resident)),
+                    Series("Live after full GC", p => p.Retained, lastCollection == 0 ? "No full GC yet" : MiB(lastLive)),
+                    Series("Busy schedulers", p => p.Busy, $"{sample.Busy}/{sample.Online} · {percent}%"),
+                    Series("Scheduler queue", p => p.Ready),
+                    Series("Processes", p => p.Processes),
+                    Series("Mailbox messages", p => p.Messages),
+                    Series("ETS objects", p => p.Objects),
+                    Series("ETS array payload", p => p.Bytes, MiB(sample.PayloadBytes))
+                },
+                alerts = notes.ToArray(),
+                mailbox = sample.LargestQueue == 0 ? "Queues empty" : $"Largest queue: {sample.LargestMailbox} · {sample.LargestQueue}",
+                summary = $"ETS · {sample.Tables} tables" + (sample.Partial ? " · object counts limited to first 4096" : ""),
+                tables = sample.LargestTables.Select(t => $"{t.Name} · {t.Objects} objects · {t.Owner}").ToArray()
+            };
+        }
+    }
+}

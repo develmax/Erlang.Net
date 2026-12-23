@@ -1,0 +1,62 @@
+<Project>
+  <PropertyGroup>
+    <_ErlangTasksAssembly Condition="'$(_ErlangTasksAssembly)' == ''">$(MSBuildThisFileDirectory)../tools/Erlang.Build.Tasks.dll</_ErlangTasksAssembly>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangOtpRequirements</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
+
+  <!-- A project reference exposes exactly the declaration that Pack would ship. -->
+  <Target Name="GetErlangOtpRequirements" Returns="@(_OtpManifest)"
+          Condition="'$(OutputType)' == 'Library' And '@(ErlangOtp)' != ''" DependsOnTargets="ResolveErlangOtp">
+    <ItemGroup>
+      <_OtpManifest Include="$(_OtpDir)requirements.json" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Only the host chooses concrete packages. Libraries carry their own declarations. -->
+  <Target Name="PackErlangOtpRequirements" DependsOnTargets="GetErlangOtpRequirements">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(_OtpManifest)" PackagePath="erlang/$(TargetFramework)/otp.v1.json" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="ResolveErlangOtp" DependsOnTargets="ResolveErlangVariants" BeforeTargets="CollectPackageReferences;PrepareForBuild"
+          Condition="'$(_OtpDiscovery)' == '' And '$(TargetFramework)' != '' And ('@(ErlangOtp)' != '' Or ('$(OutputType)' != 'Library' And ('@(PackageReference)' != '' Or '@(ProjectReference)' != '')))">
+    <PropertyGroup>
+      <_OtpDir>$(IntermediateOutputPath)otp/</_OtpDir>
+      <_OtpTool>$(MSBuildThisFileDirectory)../tools/Erlang.Otp.Sdk.dll</_OtpTool>
+    </PropertyGroup>
+    <MakeDir Directories="$(_OtpDir)" />
+    <WriteLinesToFile File="$(_OtpDir)requests.txt" Lines="default=$(ErlangOtpDefaultBackend);@(ErlangOtp->'%(Identity)=%(Backend)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Erlang.Build.Tasks.RunSdkTool Condition="'$(OutputType)' == 'Library'" AssemblyPath="$(_OtpTool)" Arguments="declare;$(_OtpDir)requests.txt" />
+
+    <!-- Use the selected NuGet graph, including projects behind ordinary SDK libraries. -->
+    <PropertyGroup Condition="'$(OutputType)' != 'Library' And '@(ProjectReference)' != ''">
+      <_OtpProjectList>$(_OtpDir)projects.txt</_OtpProjectList>
+    </PropertyGroup>
+    <Erlang.Build.Tasks.RunSdkTool Condition="'$(_OtpProjectList)' != ''"
+          AssemblyPath="$(_OtpTool)" Arguments="projects;$(_OtpAssets);$(TargetFramework);$(_OtpProjectList)" />
+    <ReadLinesFromFile File="$(_OtpProjectList)" Condition="'$(_OtpProjectList)' != ''">
+      <Output TaskParameter="Lines" ItemName="_OtpProjects" />
+    </ReadLinesFromFile>
+    <MSBuild Projects="@(_OtpProjects)" Targets="GetErlangOtpRequirements" SkipNonexistentTargets="true" RebaseOutputs="true"
+             Condition="'@(_OtpProjects)' != ''" Properties="TargetFramework=$(TargetFramework)">
+      <Output TaskParameter="TargetOutputs" ItemName="_OtpLocal" />
+    </MSBuild>
+    <WriteLinesToFile File="$(_OtpDir)project-manifests.txt" Condition="'$(OutputType)' != 'Library'"
+                      Lines="v1;@(_OtpLocal->'%(MSBuildSourceProjectFile)|%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Erlang.Build.Tasks.RunSdkTool Condition="'$(OutputType)' != 'Library'" AssemblyPath="$(_OtpTool)" Arguments="resolve;$(_OtpDir)requests.txt;$(_OtpAssets);$(TargetFramework)" />
+    <ReadLinesFromFile File="$(_OtpDir)packages.txt" Condition="'$(OutputType)' != 'Library'">
+      <Output TaskParameter="Lines" ItemName="_OtpPackages" />
+    </ReadLinesFromFile>
+    <PropertyGroup Condition="'@(_OtpPackages)' != ''">
+      <DefineConstants>$(DefineConstants);ERLANG_OTP</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'@(_OtpPackages)' != ''">
+      <Compile Include="$(_OtpDir)OtpApplication.g.cs" />
+      <_OtpPackages Remove="@(PackageReference)" />
+      <PackageReference Include="@(_OtpPackages)" Version="[0.1.0]" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,134 @@
+[
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 4,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 5,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 6,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 7,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 8,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 9,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1006",
+    "line": 10,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1002",
+    "line": 11,
+    "message": "Arguments do not match any spec for poly:dispatch/2."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1002",
+    "line": 12,
+    "message": "Arguments do not match any spec for poly:atom_id/1."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1013",
+    "line": 13,
+    "message": "Cannot invoke fun((integer()) -> integer()) with (bad)."
+  },
+  {
+    "file": "poly_client.erl",
+    "rule": "ERL1014",
+    "line": 14,
+    "message": "lists:filter/2 callback must return boolean(), got wrong."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 4,
+    "message": "No clause of poly:ordered/2 accepts (5, 3)."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 5,
+    "message": "No clause of poly:bounded/1 accepts (-3)."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 6,
+    "message": "No clause of poly:checked/1 accepts (7)."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 7,
+    "message": "No clause of poly:field/1 accepts (#{})."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 8,
+    "message": "No clause of poly:add/1 accepts (bad)."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1002",
+    "line": 9,
+    "message": "Arguments do not match any spec for poly:read/1."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1006",
+    "line": 10,
+    "message": "No clause of poly:byte/1 accepts (<<_:16, _:_*0>>)."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1007",
+    "line": 11,
+    "message": "Pattern cannot match 0..255."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1015",
+    "line": 12,
+    "message": "Map has no key missing."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1017",
+    "line": 13,
+    "message": "Incompatible binary segment value bad."
+  },
+  {
+    "file": "value_client.erl",
+    "rule": "ERL1008",
+    "line": 14,
+    "message": "Operator div has a zero divisor."
+  }
+]

@@ -2,5 +2,5 @@ namespace Erlang.Tests;
 
 internal static class BeamReceiveSelectionHostNames
 {
-    internal const string TakeRegisters = "TakeRegisters507";
+    internal const string TakeRegisters = "TakeRegisters";
 }

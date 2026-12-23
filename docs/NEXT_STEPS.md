@@ -1,5 +1,121 @@
 # Next steps
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Verify the Linux runtime metadata comparisons against the same Linux installation that produced the reference images. Check the PR workflows on the final revision.
+
+## Part 2675 - PR 165 source verification and review
+
+Check the remote workflow results for the current PR #165 revision. Local passive checks only establish source consistency.
+
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Verify symbol loading against a staging symbol server and evaluate source retrieval for generated modules. Exercise the picker with additional Visual Studio accessibility themes.
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Measure observer overhead on sustained runnable and ETS workloads. Investigate retained-object attribution and scheduler interval measurements without changing guest flags. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+Measure process view latency on workloads dominated by runnable processes, refine diagnostics for repeated selective receive and test high contrast and large fonts with additional user themes. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+Measure scheduler throughput and editor responsiveness on production-shaped workloads with many runnable actors. Expand coverage for supervisor restarts, mixed managed stacks, theme switching and native DataTip interaction. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+Measure editor latency on large live multi-process applications. Improve branch-specific binding identity and add automated native popup expansion and palette checks under multiple themes. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+Extend correlated branch environments beyond simple guard complements. Cover dynamic map keys, floating-point bounds, recursive record declarations and binary comprehensions with additional OTP differential fixtures. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+Extend dynamic apply, overload correlation, fold widening, higher-order library models and range reasoning. Compare more cases with reference OTP. Preserve v1 package coverage and v2 source-versus-consumer parity checks. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+Extend packaged aliases to parameterized types. Track dependency constraints inside previously compiled interfaces when downstream applications override a provider version. Add project-specific IDE selection for non-default assets paths, targets and custom restore layouts. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+Extend success typing to higher-order calls, range and binary constraints, correlated overloaded type variables and project dependency metadata. Compare larger OTP applications and measure missed findings and false positives. Preserve conservative handling of dynamic calls. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed editor analysis
+
+Map project-specific definitions and include search paths into editor EPP. Extend guarded overloads, record and map field inference, remote type constraints and safe rename support for generated forms. [Evidence](validation/part-2665/README.md).
+
+## Part 2664 - Shared Erlang IntelliSense
+
+Extend editor mappings to full compiler EPP output, add clause flow for case and receive and measure latency on very large OTP workspaces. Continue the property and package mutation checks from part 2663. [Evidence](validation/part-2664/README.md).
+
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Exercise UI package mutations and property round trips in disposable profiles. Add incremental indexing and preprocessing-aware symbol resolution. Extend debug scopes to named recursive funs and comprehensions. [Evidence](validation/part-2663/README.md).
+
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Extend lexical coverage to named fun recursion and comprehensions, test independent process failure stops and add project-system support in Visual Studio. Exercise non-Windows DAP clients. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
+## Part 2661 - Erlang source debugging in VS Code
+
+Move debug probes into the compiler after preprocessing, preserve tail calls, extend scopes to closures and add exception stops. Exercise Unix editors and additional IDE clients. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Validate .erlproj discovery in IDE project systems and on Unix. Extend EUnit coverage for process isolation, parallel groups and individual generated case reporting. Verify the distinct Microsoft.Testing.Platform runner before claiming support. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+Integrate Erlang test discovery and execution with dotnet test. Extend release validation to Unix, native library closure and service shutdown. Treat relup and upgrades separately. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+Complete the original OTP release workflow with boot scripts, versioned application paths and reproducible release manifests. Extend lifecycle comparisons to included application phase coordination, supervisor trees and controller shutdown under load. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+Exercise application start, stop, restart and included application ownership against the OTP controller. Keep boot scripts, ERTS release packaging and test and IDE integration as separate work. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Integrate OTP application resource declarations, configuration and priv assets with pure Erlang projects. Treat lifecycle and full ERTS releases as separate follow-up work. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+Check optimization diagnostics for additional runtime identifiers and custom publish transforms. Keep dynamic registration decisions with the application owner. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+Check report attribution for bundled and trimmed deployments. Keep restore and startup explanations distinct from runtime tracing. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+Exercise split catalogs under locked restore, central package management and static graph builds. Compare local and packaged outputs when a local project compiles both formats. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Extend testing to central versions, locked restore and solution-level static graph restore. Validate framework-specific project selection before supporting additional target frameworks. Explicit on_load ordering and native providers remain separate work. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+Exercise additional restore modes including solution-wide static graphs, central versions and locked restore. Extend declarative requirements to unpacked ProjectReference libraries. Explicit on_load ordering and native dependencies remain independent work. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+Extend cross-application execution tests to include native providers, explicit callback ordering and downstream package consumers. Run the full regression and required platform gates before release. Keep the earlier part 2649 full run associated with its own revision. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+Check Linux and the remaining CI lanes for the new dependency graph. Keep engine delivery independent of the shared loader and exercise additional consumer environments before any public package release. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+Complete a clean full regression run with native probes and the reference provider prepared. Refresh readiness from a passing report. Continue separating image decoding and execution helpers from shared module lifecycle. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 Check the fresh pull request workflow against the promotion commit. Keep the historical backend variant isolated. Extend behavior coverage of the new comparator and maintain the separate [compiler reproduction profiles](validation/part-2643/README.md) when updating the corpus.

@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <ErlangReleaseArchive Condition="'$(ErlangReleaseArchive)' == ''">false</ErlangReleaseArchive>
+    <ErlangIncludeErts Condition="'$(ErlangIncludeErts)' == ''">true</ErlangIncludeErts>
+    <ErlangVmArgsFile Condition="'$(ErlangVmArgsFile)' == '' And Exists('vm.args')">vm.args</ErlangVmArgsFile>
+  </PropertyGroup>
+  <Target Name="CreateErlangOtpRelease" AfterTargets="PublishErlangImages" Condition="'$(ErlangOtpRelease)' == 'true'">
+    <Error Condition="'$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="ERLREL001: ErlangOtpRelease requires ErlangHost=Otp or Both." />
+    <PropertyGroup>
+      <_ReleaseRequest>$(IntermediateOutputPath)erlang/release.txt</_ReleaseRequest>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ReleaseInput Include="Root=$(ErlangOtpRoot)" />
+      <_ReleaseInput Include="Name=$(ErlangReleaseName)" />
+      <_ReleaseInput Include="Version=$(ErlangReleaseVersion)" />
+      <_ReleaseInput Include="Archive=$(ErlangReleaseArchive)" />
+      <_ReleaseInput Include="Erts=$(ErlangIncludeErts)" />
+      <_ReleaseInput Include="Args=$(ErlangVmArgsFile)" />
+      <_ReleaseInput Include="License=$(MSBuildThisFileDirectory)OTP-LICENSE.txt" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_ReleaseRequest)" Lines="@(_ReleaseInput)" Overwrite="true" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll" Arguments="release;$(_ReleaseRequest)" />
+    <Erlang.Build.Tasks.ReadApplicationFiles Manifest="$(IntermediateOutputPath)erlang/release-files.json">
+      <Output TaskParameter="Files" ItemName="_ReleaseFiles" />
+    </Erlang.Build.Tasks.ReadApplicationFiles>
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(_ReleaseFiles)" RelativePath="$(_OtpRoot)%(_ReleaseFiles.RelativePath)" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+</Project>

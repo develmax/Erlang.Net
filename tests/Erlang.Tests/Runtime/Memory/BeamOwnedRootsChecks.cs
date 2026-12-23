@@ -249,12 +249,12 @@ internal static class BeamOwnedRootsChecks
     }
 
     private static IDisposable Checkpoint(Func<ProcessContext, string, ValueTask> callback)
-        => (IDisposable)typeof(ProcessRuntime).Assembly.GetType(ProbeType, true)!
+        => (IDisposable)Erlang.Tests.BeamTestTypes.Resolve(ProbeType)
             .GetMethod(ProbeEnter, BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [callback])!;
 
     private static object Construct(string name, params object?[] arguments)
         => Activator.CreateInstance(
-            typeof(ProcessRuntime).Assembly.GetType(name, true)!,
+            Erlang.Tests.BeamTestTypes.Resolve(name),
             Members,
             null,
             arguments,

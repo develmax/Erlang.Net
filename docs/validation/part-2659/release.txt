@@ -1,0 +1,12 @@
+PASS release metadata and runtime file set
+PASS out shop-1.5.0 callback, dependency, priv, config, vm.args and root
+PASS moved release shop-1.5.0 callback, dependency, priv, config, vm.args and root
+PASS repeat publication has identical release files and archive
+PASS dual/otp market-3.0 callback, dependency, priv, config, vm.args and root
+PASS rejected ErlangOtpRelease requires ErlangHost
+PASS rejected invalid version
+PASS rejected missing release input
+PASS rejected expected one installed OTP application absent_otp_package
+PASS rejected version conflict shop -> crypto
+PASS nuget shop-1.5.0 callback, dependency, priv, config, vm.args and root
+PASS plain shop-1.5.0 callback, dependency, priv, config, vm.args and root

@@ -52,6 +52,28 @@ public sealed class RuntimeModuleSelection
     public RuntimeModuleBackend Backend { get; }
     public IReadOnlyList<string> Dependencies { get; }
     internal ReadOnlyMemory<byte> OwnedImage => image;
+    internal object? ClrOwner { get; private init; }
+    internal IReadOnlySet<(string, int)>? ClrExports { get; private init; }
+    internal Action<ModuleRegistry, IReadOnlyDictionary<(string, int), ErlangFunction>>? PublishClr { get; private init; }
+
+    internal static RuntimeModuleSelection Clr(
+        string module,
+        IEnumerable<string> dependencies,
+        object owner,
+        IEnumerable<(string, int)> exports,
+        Action<ModuleRegistry, IReadOnlyDictionary<(string, int), ErlangFunction>> publish
+    ) => new(
+        module,
+        RuntimeModuleBackend.Clr,
+        ReadOnlyMemory<byte>.Empty,
+        dependencies
+    )
+    {
+        ClrOwner = owner,
+        ClrExports = exports.ToHashSet(),
+        PublishClr = publish
+    };
+
     internal bool RegistryImports { get; private init; }
 
     /// <summary>

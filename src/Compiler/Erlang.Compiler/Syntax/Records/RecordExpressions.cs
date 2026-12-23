@@ -60,7 +60,7 @@ public static class RecordExpressions
         return new Expr.Tuple(new[] { tag }.Concat(record.Definition.Fields.Select(SelectValue)).ToArray());
     }
 
-    public static Pattern Pattern(Expr.RecordConstruction record) => new Erlang.Pattern.Tuple(new[] { (Erlang.Pattern)new Erlang.Pattern.Literal(Term.A(record.Definition.Name)) }.Concat(record.Definition.Fields.Select(field => Parser.ToPattern(record.Fields.FirstOrDefault(value => value.Name == field.Name)?.Value ?? record.Wildcard ?? new Expr.Variable(VariableScopeNames.Wildcard)))).ToArray());
+    public static Pattern Pattern(Expr.RecordConstruction record) => new Erlang.Pattern.Tuple(new[] { (Erlang.Pattern)new Erlang.Pattern.Literal(Term.A(record.Definition.Name)) }.Concat(record.Definition.Fields.Select(field => ExpressionPattern.ToPattern(record.Fields.FirstOrDefault(value => value.Name == field.Name)?.Value ?? record.Wildcard ?? new Expr.Variable(VariableScopeNames.Wildcard)))).ToArray());
 
     public static TupleTerm Require(Term value, string name, int arity)
     {

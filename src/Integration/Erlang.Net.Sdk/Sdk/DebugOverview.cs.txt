@@ -1,0 +1,126 @@
+#nullable enable
+using System;
+using System.IO;
+using System.IO.Pipes;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal sealed partial class DebugSession
+{
+    private sealed record Observation(WeakReference<Frame>? Probe, string State, int Length, long Since);
+    private Dictionary<Pid, Observation> samples = [];
+    private Dictionary<string, Pid> displayed = [];
+    private readonly object sampleGate = new();
+    private readonly CancellationTokenSource monitorLifetime = new();
+
+    // Only the inspector requests samples. Never call into a process or retain its stack between samples.
+    private object Overview(string? selected)
+    {
+        lock (sampleGate)
+        {
+            ProcessRuntime? host;
+            lock (gate) host = runtime;
+            if (selected is { Length: > 0 })
+            {
+                var messages = host != null && displayed.TryGetValue(selected, out var target)
+                    ? host.DebugProcessDetails(target, "mailbox") : ["<unavailable>"];
+
+                return new { messages };
+            }
+            var snapshot = host?.DebugProcesses();
+            if (snapshot is not { Length: > 0 }) return new { busy = true };
+            var rows = snapshot.Take(8192).ToArray();
+            var ids = rows.ToDictionary(x => x.Pid.ToString(), x => x.Pid);
+            var registered = rows.Where(x => x.Name != null).ToDictionary(x => x.Name!, x => x.Pid.ToString());
+            var next = new Dictionary<Pid, Observation>();
+            var result = new List<object>(rows.Length);
+            long now = Environment.TickCount64;
+            foreach (var row in rows)
+            {
+                string pid = row.Pid.ToString();
+                var parent = host!.DebugProcessDetails(row.Pid, "ancestors").FirstOrDefault();
+                if (parent != null) parent = registered.GetValueOrDefault(parent, parent);
+                string state = row.State;
+                Frame? probe;
+                int thread;
+                lock (gate)
+                {
+                    var item = processes.GetValueOrDefault(row.Pid);
+                    if (item?.Pause != null) state = "paused";
+                    probe = item?.Stack.LastOrDefault();
+                    thread = item?.Id ?? 0;
+                }
+                var old = samples.GetValueOrDefault(row.Pid);
+                bool same = old != null && old.State == state && probe != null &&
+                    old.Probe != null && old.Probe.TryGetTarget(out var prior) && ReferenceEquals(prior, probe);
+                long since = same ? old!.Since : now;
+                long seconds = (now - since) / 1000;
+                int delta = old == null ? 0 : row.QueueLength - old.Length;
+                string warning = state is "paused" or "suspended" ? ""
+                    : delta > 0 ? $"Queue grew by {delta}"
+                    : seconds < 5 ? ""
+                    : state == "receive" ? row.QueueLength > 0 ? "Waiting with queued messages" : ""
+                    : $"No new probe for {seconds}s";
+                next[row.Pid] = new(probe == null ? null : new(probe), state, row.QueueLength, since);
+                var site = probe?.Site;
+                string location = site == null ? "" : $"{site.Module}:{site.Function} · {site.Line}";
+                result.Add(new { pid, parent, name = row.Name ?? "", state, thread, location, warning, seconds, queue = row.QueueLength });
+            }
+            samples = next;
+            displayed = ids;
+
+            return new { rows = result, total = snapshot.Length };
+        }
+    }
+
+    // VS DebugAdapterHost does not expose custom DAP requests through DTE.
+    // Accept only local, same-user reads on an unpredictable, launch-specific pipe.
+    internal void EnableMonitor(string[] args)
+    {
+        if (!OperatingSystem.IsWindows() || args.Length != 1 || !Guid.TryParseExact(args[0], "N", out var id)) return;
+        _ = Task.Run(() => ListenMonitor(id, monitorLifetime.Token));
+    }
+
+    private async Task ListenMonitor(Guid id, CancellationToken stop)
+    {
+        try
+        {
+            using var pipe = new NamedPipeServerStream("ErlangNet-" + id.ToString("N"), PipeDirection.InOut, 1,
+                PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+            while (!stop.IsCancellationRequested)
+            {
+                await pipe.WaitForConnectionAsync(stop);
+                try
+                {
+                    using var deadline = CancellationTokenSource.CreateLinkedTokenSource(stop);
+                    deadline.CancelAfter(5000);
+                    byte[] buffer = new byte[1024];
+                    int size = 0;
+                    while (size < buffer.Length)
+                    {
+                        int count = await pipe.ReadAsync(buffer.AsMemory(size), deadline.Token);
+                        if (count == 0) break;
+                        size += count;
+                        if (buffer[size - 1] != 10) continue;
+                        var selected = System.Text.Encoding.UTF8.GetString(buffer, 0, size - 1);
+                        var bytes = JsonSerializer.SerializeToUtf8Bytes(selected == "@observer" ? Observe() : Overview(selected));
+                        await pipe.WriteAsync(BitConverter.GetBytes(bytes.Length), deadline.Token);
+                        await pipe.WriteAsync(bytes, deadline.Token);
+                        await pipe.FlushAsync(deadline.Token);
+                        await pipe.ReadExactlyAsync(buffer.AsMemory(0, 1), deadline.Token);
+                        break;
+                    }
+                }
+                catch (Exception) { /* An inspector can close during a read. */ }
+                finally { pipe.Disconnect(); }
+            }
+        }
+        catch (Exception) { /* Monitoring is optional and must not end a debug session. */ }
+    }
+}

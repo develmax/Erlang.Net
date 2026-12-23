@@ -1,0 +1,11 @@
+<Project Sdk="Erlang.Net.Sdk/0.1.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ErlangBackend>Both</ErlangBackend>
+    <ErlangApplicationName>shop</ErlangApplicationName>
+    <Version>3.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../price/price.erlproj"/>
+  </ItemGroup>
+</Project>

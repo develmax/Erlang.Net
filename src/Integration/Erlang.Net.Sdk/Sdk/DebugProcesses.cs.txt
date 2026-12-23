@@ -1,0 +1,171 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal sealed partial class DebugSession
+{
+    private ProcessRuntime? runtime;
+    private readonly Dictionary<int, ThreadState> threads = [], stopped = [], owners = [];
+    private readonly Dictionary<int, Func<int,int,object[]>> inspectors = [];
+    private Dictionary<Pid,ProcessDebugInfo> index = [];
+    private ThreadState activeOwner = null!;
+    private static readonly string[] Sections = ["mailbox","links","monitors","ancestors","traffic"];
+
+    private void RefreshIndex()
+    {
+        ProcessRuntime? host;
+        lock (gate) host = runtime;
+        var snapshot = host?.DebugProcesses();
+        if (snapshot is not { Length: > 0 }) return;
+        var current = snapshot.ToDictionary(p => p.Pid);
+        lock (gate) index = current;
+    }
+
+    private string Label(ThreadState thread)
+    {
+        var row = index.GetValueOrDefault(thread.Self);
+        string state = thread.Pause != null ? "paused" : row?.State ?? "running";
+        return $"{thread.Name} {row?.Name} [{state}] mailbox={row?.QueueLength ?? 0}";
+    }
+
+    private void Resume(ThreadState thread)
+    {
+        var wait = thread.Pause!;
+        thread.Pause = null;
+        thread.ExceptionId = thread.Description = null;
+        stopped.Remove(thread.Id);
+        if (stopped.Count == 0)
+        {
+            owners.Clear();
+            handles.Clear();
+            inspectors.Clear();
+            frames.Clear();
+            frameIds.Clear();
+            children.Clear();
+            pages.Clear();
+            index.Clear();
+        }
+        else if (!resumeAll)
+        {
+            foreach (int id in owners.Where(k => k.Value == thread).Select(k => k.Key).ToArray())
+            {
+                if (frames.Remove(id,out var frame)) frameIds.Remove(frame);
+                handles.Remove(id);
+                owners.Remove(id);
+                pages.Remove(id);
+                inspectors.Remove(id);
+            }
+            children.Clear();
+        }
+        activeOwner = null!;
+        wait.TrySetResult();
+    }
+
+    private bool resumeAll;
+
+    private int Inspector(Func<int,int,object[]> read)
+    {
+        if (inspectors.Count >= 8192) return 0;
+        inspectors[++nextId] = read;
+        owners[nextId] = activeOwner;
+        return nextId;
+    }
+
+    private static object Row(string name,string value,int reference = 0) =>
+        new { name, value, type = "Erlang", variablesReference = reference };
+
+    private object[] Details(Pid pid,string section,int start,int count)
+    {
+        var entries = runtime?.DebugProcessDetails(pid,section) ?? [];
+        if (entries.Length == 0) return [Row(section,section == "traffic" ? "Recording next 32 events" : "(empty)")];
+        return entries.Skip(start).Take(Math.Clamp(count <= 0 ? 128 : count,1,128))
+            .Select((x,i) => Row($"[{start+i+1}]",x)).ToArray();
+    }
+
+    private object[] ProcessRows(Pid pid) => Sections.Select(section =>
+        Row(section,section == "traffic" ? "Expand to start recording" : "Expand to inspect",
+            Inspector((start,count)=>Details(pid,section,start,count)))).ToArray();
+
+    private object[] Browse(int start,int count)
+    {
+        if (index.Count == 0) RefreshIndex();
+        int size = count > 0 ? Math.Min(count,128) : 100;
+        var rows = index.Values.Skip(start).Take(size).Select(p => Row(p.Pid.ToString(),
+            $"{p.Name} [{(processes.GetValueOrDefault(p.Pid)?.Pause == null ? p.State : "paused")}] mailbox={p.QueueLength}",
+            Inspector((_,_)=>ProcessRows(p.Pid)))).ToList();
+        if (count <= 0 && start + size < index.Count)
+        {
+            int next = start + size;
+            rows.Add(Row("…","Next processes", Inspector((_,n)=>Browse(next,n))));
+        }
+        return rows.ToArray();
+    }
+
+    // Derive parent groups from OTP metadata only on demand. No supervisor calls or recursion.
+    private object[] Supervision(int start, int count)
+    {
+        if (index.Count == 0) RefreshIndex();
+        var groups = new Dictionary<string, List<ProcessDebugInfo>>();
+        foreach (var process in index.Values.Take(8192))
+        {
+            var parents = runtime?.DebugProcessDetails(process.Pid, "ancestors");
+            if (parents is not { Length: > 0 } || parents[0] is "<busy>" or "<exited>") continue;
+            if (!groups.TryGetValue(parents[0], out var children)) groups[parents[0]] = children = [];
+            children.Add(process);
+        }
+
+        var rows = groups.Skip(start).Take(count > 0 ? Math.Min(count, 128) : 128).Select(pair =>
+            Row(pair.Key, $"{pair.Value.Count} children", Inspector((offset, size) =>
+                pair.Value.Skip(offset).Take(size > 0 ? Math.Min(size, 128) : 128)
+                    .Select(child => Row(child.Pid.ToString(), child.Name ?? child.State, Inspector((_, _) => ProcessRows(child.Pid))))
+                    .ToArray()))).ToList();
+        if (index.Count > 8192 || start + rows.Count < groups.Count) rows.Add(Row("…", "Partial supervision snapshot"));
+
+        return rows.ToArray();
+    }
+
+    private object[] Scopes(Frame frame,ThreadState thread)
+    {
+        int locals = HandleFor(start=>frame.Site.Names.Zip(frame.Values).Skip(start));
+        return [
+            new { name = "Locals", presentationHint = "locals", expensive = false, variablesReference = locals },
+            new { name = "Autos", expensive = false, variablesReference = locals },
+            new { name = "Erlang " + thread.Name, expensive = true, variablesReference = Inspector((_,_)=>ProcessRows(thread.Self)) },
+            new { name = "OTP supervision", expensive = true, variablesReference = Inspector(Supervision) },
+            new { name = "Erlang processes", expensive = true, variablesReference = Inspector(Browse) }
+        ];
+    }
+
+    private object Evaluate(Frame frame, ThreadState thread, string expression)
+    {
+        if (expression == "$pid") return new { result = thread.Name, variablesReference = Inspector((_,_)=>ProcessRows(thread.Self)) };
+        if (expression == "$thread") return new { result = thread.Id.ToString(), variablesReference = 0 };
+        if (expression == "$supervision") return new { result = "OTP supervision", variablesReference = Inspector(Supervision) };
+        if (expression == "$processes") return new { result = "Processes", variablesReference = Inspector(Browse) };
+        if (expression.StartsWith('$') && Sections.Contains(expression[1..]))
+            return new { result = expression, variablesReference = Inspector((start,count)=>Details(thread.Self,expression[1..],start,count)) };
+        if (expression.Length > 512) throw new InvalidOperationException("Watch expression too long.");
+        var path = expression.Split('.');
+        int i = Array.IndexOf(frame.Site.Names,path[0]);
+        if (i < 0 || path.Length > 16) throw new InvalidOperationException("Expected a bound Erlang variable or field.");
+        Term term = frame.Values[i];
+        foreach (string key in path.Skip(1))
+        {
+            if (term is MapTerm map && map.Entries.Take(256).FirstOrDefault(p=>p.Key is Atom a && a.Name == key).Value is Term field)
+                term = field;
+            else if (term is TupleTerm tuple && tuple.Items.Count > 0 && tuple.Items[0] is Atom tag &&
+                records.GetValueOrDefault((tag.Name,tuple.Items.Count)) is {} layout && Array.IndexOf(layout,key) is int slot && slot >= 0)
+                term = tuple.Items[slot+1];
+            else if (term is TupleTerm or Cons or BitString && int.TryParse(key,out int pos) &&
+                pos >= (term is BitString ? 0 : 1) && pos <= 4096 &&
+                Items(term,term is BitString ? pos : pos-1).FirstOrDefault().Item2 is Term child)
+                term = child;
+            else throw new InvalidOperationException("Field unavailable.");
+        }
+        return new { result = Display(term), type = term.GetType().Name, variablesReference = Children(term), indexedVariables = Count(term) };
+    }
+}

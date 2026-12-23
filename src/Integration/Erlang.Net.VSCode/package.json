@@ -1,0 +1,329 @@
+{
+  "name": "erlang-net",
+  "displayName": "Erlang.Net",
+  "publisher": "erlang-net",
+  "version": "0.1.0",
+  "description": "Debug Erlang.Net applications on CLR and BEAM and navigate Erlang source.",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onDebugResolve:erlang-net",
+    "onLanguage:erlang"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "erlang",
+        "extensions": [
+          ".erl",
+          ".hrl"
+        ],
+        "aliases": [
+          "Erlang",
+          "erlang"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "erlang"
+      }
+    ],
+    "commands": [
+      {
+        "command": "erlangNet.debugClr",
+        "title": "Erlang.Net: Debug on Clr"
+      },
+      {
+        "command": "erlangNet.debugBeam",
+        "title": "Erlang.Net: Debug on Beam"
+      },
+      {
+        "command": "erlangNet.inspect",
+        "title": "Erlang.Net: Inspect Paused Variables",
+        "enablement": "debugType == erlang-net && debugState == stopped"
+      },
+      {
+        "command": "erlangNet.processes.refresh",
+        "title": "Erlang.Net: Refresh Processes",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "erlangNet.processes.search",
+        "title": "Erlang.Net: Search Processes",
+        "icon": "$(search)"
+      },
+      {
+        "command": "erlangNet.processes.filter",
+        "title": "Erlang.Net: Filter Processes",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "erlangNet.processes.tree",
+        "title": "Erlang.Net: Toggle Supervisor Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "erlangNet.createScheme",
+        "title": "Erlang.Net: Create Color Scheme"
+      },
+      {
+        "command": "erlangNet.chooseScheme",
+        "title": "Erlang.Net: Choose Color Scheme"
+      },
+      {
+        "command": "erlangNet.observer.refresh",
+        "title": "Erlang.Net: Refresh Observer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "erlangNet.observer.toggle",
+        "title": "Erlang.Net: Start or Pause Observer Sampling",
+        "icon": "$(pulse)"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "erlang-net",
+        "label": "Erlang.Net",
+        "languages": [
+          "erlang"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "Clr",
+                  "Beam"
+                ],
+                "default": "Clr"
+              },
+              "project": {
+                "type": "string",
+                "description": "Path to the application .erlproj. Omit to select a project."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "Debug Erlang Clr",
+            "type": "erlang-net",
+            "request": "launch",
+            "backend": "Clr"
+          },
+          {
+            "name": "Debug Erlang Beam",
+            "type": "erlang-net",
+            "request": "launch",
+            "backend": "Beam"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Erlang.Net",
+      "properties": {
+        "erlangNet.highlighting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Erlang semantic highlighting. Customize token colors with editor.semanticTokenColorCustomizations."
+        },
+        "erlangNet.debug.inlineValues": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show bound values beside the paused statement."
+        },
+        "erlangNet.debug.highlightChanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compare visible previews with the previous stop in this process and frame."
+        },
+        "erlangNet.debug.dataTips": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show current values on hover and enable the variable inspector."
+        },
+        "erlangNet.debug.maxValues": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 5,
+          "description": "Maximum inline previews at the current stop."
+        },
+        "erlangNet.highlighting.palette": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use distinct Erlang function and variable colors in visible code. Disable to inherit theme token colors."
+        },
+        "erlangNet.highlighting.scheme": {
+          "type": "string",
+          "default": "Harbor",
+          "description": "Harbor, Orchard, Dusk or a named custom scheme. Use Erlang.Net: Create Color Scheme to save a copy."
+        },
+        "erlangNet.highlighting.schemes": {
+          "type": "object",
+          "default": {},
+          "description": "Named palettes. Supply dark and light arrays in local function, external function, variable order.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "dark",
+              "light"
+            ],
+            "properties": {
+              "dark": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "light": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "erlangNet.currentValue",
+        "description": "Unchanged Erlang preview",
+        "defaults": {
+          "dark": "#B0B8C4",
+          "light": "#575E69",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.newValue",
+        "description": "New Erlang binding",
+        "defaults": {
+          "dark": "#89D185",
+          "light": "#15723C",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.changedValue",
+        "description": "Changed Erlang preview",
+        "defaults": {
+          "dark": "#FFD166",
+          "light": "#925600",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.localFunction",
+        "description": "Erlang localFunction",
+        "defaults": {
+          "dark": "#E7BB83",
+          "light": "#884C13",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.libraryFunction",
+        "description": "Erlang libraryFunction",
+        "defaults": {
+          "dark": "#91C9BA",
+          "light": "#176957",
+          "highContrast": "editor.foreground"
+        }
+      },
+      {
+        "id": "erlangNet.variable",
+        "description": "Erlang variable",
+        "defaults": {
+          "dark": "#D4C2E9",
+          "light": "#614285",
+          "highContrast": "editor.foreground"
+        }
+      }
+    ],
+    "views": {
+      "debug": [
+        {
+          "id": "erlangNet.processes",
+          "name": "Erlang Processes",
+          "visibility": "collapsed"
+        },
+        {
+          "type": "webview",
+          "id": "erlangNet.observer",
+          "name": "Erlang Observer",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "erlangNet.processes.refresh",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "erlangNet.processes.search",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "erlangNet.processes.filter",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "erlangNet.processes.tree",
+          "when": "view == erlangNet.processes",
+          "group": "navigation@3"
+        },
+        {
+          "command": "erlangNet.observer.refresh",
+          "when": "view == erlangNet.observer",
+          "group": "navigation"
+        },
+        {
+          "command": "erlangNet.observer.toggle",
+          "when": "view == erlangNet.observer",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}

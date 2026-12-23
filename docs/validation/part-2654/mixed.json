@@ -1,0 +1,343 @@
+{
+  "Schema": 1,
+  "Application": "app",
+  "Framework": "net10.0",
+  "RuntimeIdentifier": "",
+  "Host": "DotNet",
+  "LibraryPolicy": "Clr",
+  "Engines": [
+    {
+      "Name": "Clr",
+      "Published": true,
+      "Paths": [
+        "Erlang.Net.Runtime.Clr",
+        "Sample.mathlib.Clr -\u003E Erlang.Net.Runtime.Clr",
+        "Sample.orders.Clr -\u003E Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Name": "Beam",
+      "Published": true,
+      "Paths": [
+        "Sample.mathlib.Beam -\u003E Erlang.Net.Runtime -\u003E Erlang.Net.Runtime.Beam"
+      ]
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "app",
+      "Kind": "User",
+      "Selected": "Clr",
+      "Reason": "Only implementation",
+      "Providers": [
+        "app.dll (Clr)"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "fee",
+      "Kind": "User",
+      "Selected": "Clr",
+      "Reason": "ErlangLibraryBackend",
+      "Providers": [
+        "Sample.mathlib.Beam.dll (Beam)",
+        "Sample.mathlib.Clr.dll (Clr)"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "orders",
+      "Kind": "User",
+      "Selected": "Clr",
+      "Reason": "Only implementation",
+      "Providers": [
+        "Sample.orders.Clr.dll (Clr)"
+      ],
+      "Dependencies": []
+    },
+    {
+      "Name": "price",
+      "Kind": "User",
+      "Selected": "Beam",
+      "Reason": "ErlangModuleOverride",
+      "Providers": [
+        "Sample.mathlib.Beam.dll (Beam)",
+        "Sample.mathlib.Clr.dll (Clr)"
+      ],
+      "Dependencies": []
+    }
+  ],
+  "Packages": [
+    {
+      "Id": "Erlang.Net.Beam.Format",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Serialization"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Beam.Format.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.Bundle.dll"
+      ],
+      "Parents": [
+        "Sample.mathlib.Beam"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Beam",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.Beam.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Clr",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Otp.Behaviours"
+      ],
+      "Reasons": [
+        "Application source backend"
+      ],
+      "Files": [
+        "Erlang.Runtime.Clr.dll"
+      ],
+      "Parents": [
+        "Sample.mathlib.Clr",
+        "Sample.orders.Clr"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Runtime.Core",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Serialization",
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Runtime.dll",
+        "runtimes/win-arm64/native/Erlang.Nif.WindowsVariadic.dll",
+        "runtimes/win-x64/native/Erlang.Nif.WindowsVariadic.dll",
+        "runtimes/win-x86/native/Erlang.Nif.WindowsVariadic.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Net.Runtime.Beam",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Serialization",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Terms"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Serialization.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Beam.Format",
+        "Erlang.Net.Runtime.Core"
+      ]
+    },
+    {
+      "Id": "Erlang.Net.Terms",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Terms.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Net.Serialization"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Behaviours",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Kernel.Managed",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Behaviours.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime.Clr"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Kernel.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core",
+        "Erlang.Otp.Stdlib.Managed"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Kernel.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours"
+      ]
+    },
+    {
+      "Id": "Erlang.Otp.Stdlib.Managed",
+      "Version": "0.1.0",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Core"
+      ],
+      "Reasons": [],
+      "Files": [
+        "Erlang.Otp.Stdlib.dll"
+      ],
+      "Parents": [
+        "Erlang.Net.Runtime",
+        "Erlang.Otp.Behaviours",
+        "Erlang.Otp.Kernel.Managed"
+      ]
+    },
+    {
+      "Id": "Sample.mathlib",
+      "Version": "1.2.3",
+      "Kind": "package",
+      "Dependencies": [],
+      "Reasons": [],
+      "Files": [],
+      "Parents": [
+        "Sample.orders",
+        "Sample.orders.Clr"
+      ]
+    },
+    {
+      "Id": "Sample.mathlib.Beam",
+      "Version": "1.2.3",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime"
+      ],
+      "Reasons": [
+        "Split catalog Sample.mathlib",
+        "fee available / Beam",
+        "price selected / Beam"
+      ],
+      "Files": [
+        "Sample.mathlib.Beam.dll"
+      ],
+      "Parents": []
+    },
+    {
+      "Id": "Sample.mathlib.Clr",
+      "Version": "1.2.3",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Clr"
+      ],
+      "Reasons": [
+        "Split catalog Sample.mathlib",
+        "fee selected / Clr",
+        "price available / Clr"
+      ],
+      "Files": [
+        "Sample.mathlib.Clr.dll"
+      ],
+      "Parents": []
+    },
+    {
+      "Id": "Sample.orders",
+      "Version": "1.2.3",
+      "Kind": "package",
+      "Dependencies": [
+        "Sample.mathlib"
+      ],
+      "Reasons": [
+        "PackageReference"
+      ],
+      "Files": [],
+      "Parents": []
+    },
+    {
+      "Id": "Sample.orders.Clr",
+      "Version": "1.2.3",
+      "Kind": "package",
+      "Dependencies": [
+        "Erlang.Net.Runtime.Clr",
+        "Sample.mathlib"
+      ],
+      "Reasons": [
+        "Split catalog Sample.orders",
+        "orders selected / Clr"
+      ],
+      "Files": [
+        "Sample.orders.Clr.dll"
+      ],
+      "Parents": []
+    }
+  ],
+  "UninspectedCatalogs": [],
+  "Files": [
+    "Erlang.Beam.Format.dll",
+    "Erlang.Otp.Behaviours.dll",
+    "Erlang.Otp.Kernel.dll",
+    "Erlang.Otp.Stdlib.dll",
+    "Erlang.Runtime.Beam.dll",
+    "Erlang.Runtime.Bundle.dll",
+    "Erlang.Runtime.Clr.dll",
+    "Erlang.Runtime.dll",
+    "Erlang.Serialization.dll",
+    "Erlang.Terms.dll",
+    "Sample.mathlib.Beam.dll",
+    "Sample.mathlib.Clr.dll",
+    "Sample.orders.Clr.dll",
+    "app.deps.json",
+    "app.dll",
+    "app.exe",
+    "app.pdb",
+    "app.runtimeconfig.json",
+    "runtimes/win-arm64/native/Erlang.Nif.WindowsVariadic.dll",
+    "runtimes/win-x64/native/Erlang.Nif.WindowsVariadic.dll",
+    "runtimes/win-x86/native/Erlang.Nif.WindowsVariadic.dll"
+  ]
+}

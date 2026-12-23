@@ -37,9 +37,9 @@ public sealed partial class ModuleRegistry
                 if (!ReferenceEquals(current, expected))
                     throw new InvalidOperationException(StartupPreparationNames.Changed);
                 var actualBindings = functions.Where(entry => entry.Key.Module == choice.Module).ToArray();
-                var expectedBindings = plan.BootstrapBindings802.Where(entry => entry.Key.Module == choice.Module).ToArray();
+                var expectedBindings = plan.BootstrapBindings.Where(entry => entry.Key.Module == choice.Module).ToArray();
                 if (actualBindings.Length != expectedBindings.Length || actualBindings.Any(entry =>
-                    !plan.BootstrapBindings802.TryGetValue(entry.Key, out ErlangFunction? body) || !ReferenceEquals(body, entry.Value)))
+                    !plan.BootstrapBindings.TryGetValue(entry.Key, out ErlangFunction? body) || !ReferenceEquals(body, entry.Value)))
                     throw new InvalidOperationException(StartupPreparationNames.Changed);
             }
         }

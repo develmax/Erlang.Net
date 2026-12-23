@@ -173,7 +173,7 @@ internal static class ProcessOwnedWordChecks
 
     private static object CreateTyped(string type, params object?[] arguments)
         => Activator.CreateInstance(
-            typeof(ProcessRuntime).Assembly.GetType(type, throwOnError: true)!,
+            Erlang.Tests.BeamTestTypes.Resolve(type),
             Members,
             null,
             arguments,

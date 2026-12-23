@@ -1,0 +1,16 @@
+{
+  "lists": {
+    "Backend": "Clr",
+    "Package": "Erlang.Otp.Stdlib.Clr",
+    "Dependencies": [],
+    "RequestedBy": "project"
+  },
+  "queue": {
+    "Backend": "Beam",
+    "Package": "Erlang.Otp.Stdlib.Beam",
+    "Dependencies": [
+      "lists"
+    ],
+    "RequestedBy": "Demo.leaf/1.0.0"
+  }
+}

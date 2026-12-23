@@ -1,0 +1,57 @@
+{"Partial":true,"SelectedCount":35,"TotalCount":10746}
+PASS runtime/beam/unicode-fields392/scalar-boundaries-big-little
+PASS runtime/beam/unicode-fields392/independent-surrogate-bytes-offset3
+PASS runtime/beam/unicode-fields392/invalid-no-consume-no-write-and-flags
+PASS runtime/beam/prepared-validation-cache825
+PASS runtime/beam/artifact-inspector383/retained-original-callbacks
+PASS runtime/beam/artifact-inspector383/no-runtime-table-or-invocation-leak
+PASS runtime/beam/artifact-inspector383/default-and-runtime-policies-distinct
+PASS runtime/beam/artifact-inspector383/malformed-export-refuses
+PASS runtime/beam/artifact-inspector383/on-load-metadata-no-execution
+PASS runtime/beam/artifact-inspector383/new-fun-literal-still-refuses
+List550 native=False, sourceY=False, alias=0, actual retains=2, visits=6
+List550 native=False, sourceY=False, alias=1, actual retains=3, visits=13
+List550 native=False, sourceY=False, alias=2, actual retains=2, visits=6
+List550 native=False, sourceY=True, alias=0, actual retains=2, visits=6
+List550 native=False, sourceY=True, alias=1, actual retains=3, visits=13
+List550 native=False, sourceY=True, alias=2, actual retains=2, visits=6
+List550 native=True, sourceY=False, alias=0, actual retains=2, visits=6
+List550 native=True, sourceY=False, alias=1, actual retains=3, visits=13
+List550 native=True, sourceY=False, alias=2, actual retains=2, visits=6
+List550 native=True, sourceY=True, alias=0, actual retains=2, visits=6
+List550 native=True, sourceY=True, alias=1, actual retains=3, visits=13
+List550 native=True, sourceY=True, alias=2, actual retains=2, visits=6
+PASS runtime/beam-list550/current-root-pair-publication-matrix
+PASS runtime/beam-receive557/actual-current-close-order-and-gc
+PASS runtime/beam-receive557/three-generations-siblings-and-aba
+PASS runtime/beam-receive557/pending-generation-and-real-504-rollback
+PASS runtime/beam-receive557/source-state-retirement-and-legacy-baseline
+PASS runtime/beam-list550/gc-custody-and-exact-root-refusal
+PASS runtime/beam-list550/closed-y-store-publication-rollback
+Constructed548 words=False Y=False tuple=False actual retains=2 visits=8
+Constructed548 words=False Y=False tuple=True actual retains=2 visits=6
+Constructed548 words=False Y=True tuple=False actual retains=2 visits=8
+Constructed548 words=False Y=True tuple=True actual retains=2 visits=6
+Constructed548 words=True Y=False tuple=False actual retains=2 visits=8
+Constructed548 words=True Y=False tuple=True actual retains=2 visits=6
+Constructed548 words=True Y=True tuple=False actual retains=2 visits=8
+Constructed548 words=True Y=True tuple=True actual retains=2 visits=6
+PASS runtime/beam-constructed548/single-candidate-publication-matrix
+PASS runtime/beam-constructed548/closed-504-store-candidate-rollback
+PASS runtime/beam-constructed548/exact-candidate-reuse-and-structural-impostor-refused
+PASS runtime/beam-owned507/original-try-values-and-stacks-with-collection-at-instructions
+PASS runtime/beam-owned507/local-aliases-live-prefix-trim-and-frame-release
+PASS runtime/beam-owned507/cancel-after-owned-tuple-publication
+PASS runtime/beam-owned507/receive/original-protected-receive-values-and-stacks
+PASS runtime/beam-owned507/receive/cancel-before-physical-callback-completion
+PASS runtime/beam-owned507/receive/cancel-after-selection-before-admission
+PASS runtime/beam-owned507/receive/source-message-after-sender-retirement
+PASS runtime/beam-owned507/receive/metadata-retains-payload-without-register-roots
+PASS runtime/beam-owned507/receive/removed-candidate-rollback
+PASS runtime/beam-owned507/receive/pending-admission-cancellation
+PASS runtime/beam-owned507/receive/post-consumption-trace-failure-both-routes
+PASS runtime/process-owned-words504/actual-native-slots-and-gc-roots
+PASS runtime/process-owned-words504/beam-frames-clone-trim-and-escape
+PASS runtime/process-owned-words504/awaited-operation-drains-orphaned-frame
+PASS runtime/process-owned-words504/limit-and-held-lease-retirement
+35/35 passed

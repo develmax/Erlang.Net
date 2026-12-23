@@ -1,0 +1,28 @@
+<Project DefaultTargets="Pack">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildThisFileDirectory)../../artifacts/erlang-feed</PackageOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageProject Include="../../src/Runtime/Erlang.Terms/Erlang.Terms.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Serialization/Erlang.Serialization.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Beam.Format/Erlang.Beam.Format.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
+    <PackageProject Include="../../src/Otp/Managed/Erlang.Otp.Stdlib/Erlang.Otp.Stdlib.csproj" />
+    <PackageProject Include="../../src/Otp/Managed/Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Runtime.Beam/Erlang.Runtime.Beam.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Runtime/Erlang.Runtime.csproj" />
+    <PackageProject Include="../../src/Otp/Managed/Erlang.Otp.Behaviours/Erlang.Otp.Behaviours.csproj" />
+    <PackageProject Include="../../src/Runtime/Erlang.Runtime.Clr/Erlang.Runtime.Clr.csproj" />
+    <PackageProject Include="../../src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
+    <PackageProject Include="../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <PackageProject Include="Erlang.Build.Tasks/Erlang.Build.Tasks.csproj" />
+    <PackageProject Include="Erlang.Tool/Erlang.Tool.csproj" />
+    <PackageProject Include="../../src/Integration/*/*.csproj" />
+    <PackageProject Include="../../src/Otp/Original/*/*/*.csproj" Condition="'$(IncludeOriginalOtp)' != 'false'" />
+  </ItemGroup>
+  <Target Name="Pack">
+    <MSBuild Projects="@(PackageProject)" Targets="Pack" BuildInParallel="false"
+             Properties="Configuration=$(Configuration);NoBuild=true;PackageOutputPath=$(PackageOutputPath);UseInstalledPackage=false" />
+  </Target>
+</Project>

@@ -396,7 +396,7 @@ docs/validation/part-540/** -text
 /tests/Erlang.Tests/Erlang.Tests.csproj -text
 docs/validation/part-540-ci-preflight/** -text
 
-tools/Runtime/Erlang.MonitorOriginal645Observations/** -text
+tools/Runtime/Erlang.MonitorOriginalObservations/** -text
 docs/validation/part-541/** -text
 
 tools/Runtime/Erlang.BeamFunction542Observations/** -text
@@ -437,7 +437,7 @@ tools/Runtime/Erlang.BeamFunction542Observations/inputs.json whitespace=trailing
 /tools/Native/Erlang.NifOrdinaryLoaderObservations/native/thread-destructors.cpp -text
 /tools/Native/Erlang.NifOrdinaryLoaderObservations/run.py -text
 /tools/Native/Erlang.NifVersion651Observations/** -text
-/.github/workflows/nif-version651-linux.yml -text
+/.github/workflows/nif-version-linux.yml -text
 /tools/Native/Erlang.NifLinuxCallbackObservations/acceptance.py -text
 /tools/Native/Erlang.NifLinuxCallbackObservations/acceptance-inputs.json -text
 /tools/Native/Erlang.NifLinuxCallbackObservations/prepare.py -text
@@ -464,7 +464,7 @@ tools/Runtime/Erlang.BeamFunction542Observations/inputs.json whitespace=trailing
 /tests/Runtime/Erlang.NativeGc.Observations/** -text
 /tests/Runtime/Erlang.NativeGc.TestSupport/** -text
 /tools/Runtime/Erlang.NativeGc825Observations/** -text
-/.github/workflows/native-gc825.yml -text
+/.github/workflows/native-gc-roots.yml -text
 
 # Exact final NativeGC825 metadata transport; preserve all previous rules.
 /tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json -text

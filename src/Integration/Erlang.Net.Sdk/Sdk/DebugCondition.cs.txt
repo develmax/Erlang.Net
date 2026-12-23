@@ -1,0 +1,101 @@
+#nullable enable
+using System;
+using System.Linq;
+using System.Numerics;
+using System.Text.RegularExpressions;
+using Erlang;
+
+namespace Erlang.Generated;
+
+// A read-only subset of Erlang guards. Never evaluate a call in the stopped process.
+internal sealed class DebugCondition
+{
+    private const string Operand = @"(?:\$thread|\$pid|[A-Za-z_][a-zA-Z0-9_@]*|-?[0-9]+|'[^']+')";
+    private static readonly Regex Comparison = new(
+        "^(" + Operand + @")\s*(=:=|=/=|==|/=|>=|=<|<|>)\s*(" + Operand + ")$",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    internal static readonly DebugCondition Always = new([]);
+    private readonly Test[][] groups;
+    internal string[] Names { get; }
+
+    private DebugCondition(Test[][] groups)
+    {
+        this.groups = groups;
+        Names = groups.SelectMany(group => group).SelectMany(test => new[] { test.Left, test.Right })
+            .Where(x => x[0] != '$' && IsVariable(x)).Distinct().ToArray();
+    }
+
+    private static bool IsVariable(string text) => char.IsUpper(text[0]) || text[0] == '_';
+
+    internal static DebugCondition Parse(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return Always;
+        if (value.Length > 1024)
+            throw new FormatException("Condition exceeds 1024 characters.");
+
+        return new DebugCondition(Regex.Split(value.Trim(), @"\s+orelse\s+")
+            .Select(group => Regex.Split(group, @"\s+andalso\s+").Select(ParseTest).ToArray()).ToArray());
+    }
+
+    private static Test ParseTest(string text)
+    {
+        var match = Comparison.Match(text);
+        if (!match.Success)
+            throw new FormatException("Use a comparison such as Count =:= 3 or Value >= Limit.");
+
+        var test = new Test(match.Groups[1].Value, match.Groups[2].Value, match.Groups[3].Value);
+        if ((test.Left == "$pid" || test.Right == "$pid") && test.Operator is not ("=:=" or "==" or "=/=" or "/="))
+            throw new FormatException("PID conditions support equality and inequality.");
+
+        return test;
+    }
+
+    internal bool Matches(string[] names, Term[] values, int thread, Pid pid)
+    {
+        if (groups.Length == 0)
+            return true;
+        Term? Get(string key)
+        {
+            if (key == "$thread") return Term.I(thread);
+            if (key == "$pid") return pid;
+            if (IsVariable(key))
+            {
+                int i = Array.IndexOf(names, key);
+
+                return i < 0 ? null : values[i];
+            }
+
+            return BigInteger.TryParse(key, out var number) ? new Integer(number) : Term.A(key.Trim('\''));
+        }
+
+        bool ComparePid(Test test)
+        {
+            string other = test.Left == "$pid" ? test.Right : test.Left;
+            bool equal = other.StartsWith('\'') ? pid.ToString() == other.Trim('\'') : Get(other) is Pid value && pid.Equals(value);
+
+            return test.Operator switch
+            {
+                "=:=" or "==" => equal,
+                "=/=" or "/=" => !equal,
+                _ => false
+            };
+        }
+
+        return groups.Any(group => group.All(test => test.Left == "$pid" || test.Right == "$pid" ? ComparePid(test) : Get(test.Left) is { } a && Get(test.Right) is { } b &&
+            (test.Operator switch
+            {
+                "=:=" => a.Equals(b),
+                "=/=" => !a.Equals(b),
+                "==" => a.NumericEquals(b),
+                "/=" => !a.NumericEquals(b),
+                ">" => a.CompareTo(b) > 0,
+                "<" => a.CompareTo(b) < 0,
+                ">=" => a.CompareTo(b) >= 0,
+                "=<" => a.CompareTo(b) <= 0,
+                _ => false
+            })));
+    }
+
+    private sealed record Test(string Left, string Operator, string Right);
+}

@@ -1,0 +1,75 @@
+#nullable enable
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Erlang;
+
+namespace Erlang.Generated;
+
+internal static class SdkApplicationResources
+{
+    internal static async ValueTask Install(ProcessRuntime runtime, ProcessContext context, string data, LocalApplicationHost? host)
+    {
+        var registry = runtime.Modules;
+        var apps = new Dictionary<Term, (string Path, Dictionary<Term, Term> Properties, Dictionary<Term, Term> Environment)>();
+        var env = Term.A("env");
+        var ok = Term.A("ok");
+        var undefined = Term.A("undefined");
+        foreach (var item in Cons.Items(ExternalTermFormat.Decode(Convert.FromBase64String(data))))
+        {
+            var row = ((TupleTerm)item).Items;
+            var spec = ((TupleTerm)row[1]).Items;
+            var props = Pairs(spec[2]);
+            var settings = Pairs(props.GetValueOrDefault(env, Nil.Value));
+            apps.Add(spec[1], (Path.GetFullPath(Term.Text(row[0]), AppContext.BaseDirectory), props, settings));
+            if (registry.HasExport("application_controller", "load_application", 1))
+            {
+                var result = host?.Install(row[1]) ?? await registry.Call(context, "application_controller", "load_application", [row[1]]);
+                if (!result.Equals(ok))
+                    throw new InvalidDataException("Could not load " + spec[1] + ": " + result);
+            }
+            else if (registry.HasExport("application", "set_env", 3))
+            {
+                foreach (var setting in settings)
+                    await registry.Call(context, "application", "set_env", [spec[1], setting.Key, setting.Value]);
+            }
+        }
+        Term Get(IReadOnlyList<Term> args, bool property)
+        {
+            if (apps.TryGetValue(args[0], out var app)
+                && (property ? app.Properties : app.Environment).TryGetValue(args[1], out var value))
+                return args.Count == 3 ? value : Term.Tuple(ok, value);
+
+            return args.Count == 3 ? args[2] : undefined;
+        }
+
+        Term DirectoryOf(Term app, string child)
+        {
+            if (apps.TryGetValue(app, out var entry))
+                return Term.String(child.Length == 0 ? entry.Path : Path.Combine(entry.Path, child));
+
+            return Term.Tuple(Term.A("error"), Term.A("bad_name"));
+        }
+
+        if (!registry.HasExport("application", "get_key", 2))
+            registry.Register("application", "get_key", 2, (_, args) => ValueTask.FromResult(Get(args, true)));
+        foreach (int arity in new[] { 2, 3 })
+            if (!registry.HasExport("application", "get_env", arity))
+                registry.Register("application", "get_env", arity, (_, args) => ValueTask.FromResult(Get(args, false)));
+        if (!registry.HasExport("code", "priv_dir", 1))
+            registry.Register("code", "priv_dir", 1, (_, args) => ValueTask.FromResult(DirectoryOf(args[0], "priv")));
+        if (!registry.HasExport("code", "lib_dir", 1))
+            registry.Register("code", "lib_dir", 1, (_, args) => ValueTask.FromResult(DirectoryOf(args[0], "")));
+    }
+
+    private static Dictionary<Term, Term> Pairs(Term list)
+    {
+        var result = new Dictionary<Term, Term>();
+        foreach (var row in Cons.Items(list).Cast<TupleTerm>())
+            result[row.Items[0]] = row.Items[1];
+
+        return result;
+    }
+}

@@ -1,5 +1,113 @@
 # Dependency and compatibility decisions
 
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Use SDK pack targets for ordinary builds and the existing NuGet.Packaging writer for generated OTP artifacts. Symbol packages have the same identity as their primary package and add no runtime dependencies.
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+The developer metapackage changes only its PackageId. Erlang.Net.Hybrid still references Erlang.Net.CSharp. Erlang.Otp.* identifies OTP library packages resolved by the OTP SDK. No new runtime or UI package dependency. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+Use framework named pipes restricted to the current Windows user for the VS DebugAdapterHost inspector, native WPF shell resources and the existing VS Code TreeView API. No new external runtime dependencies. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+The SDK debug templates use the new read-only process inspection API in Runtime.Core. The Visual Studio extension uses installed shell and text manager interfaces plus System.Drawing for theme selection. No new package dependency or OTP module registration. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+Reviewed Erlang.Terms, the compiler debug map, DAP adapter and existing editor hosts. Reused framework reference identity, VS editor services and VS Code APIs. No additional package or third-party implementation. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+Reviewed existing abstract forms, public table validation and SDK packing. Original Apache-2.0 C# uses System.Numerics.BigInteger from the framework. No additional library, runtime component or third-party source. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+Reviewed existing C# inference and PLT readers plus installed OTP 29.2.1 stdlib lists.erl specs for map, filter, flatmap, foldl and mapfoldl. Keep the analyzer independent with original Apache-2.0 C# and System.Text.Json. No new package, upstream code copy or runtime dependency. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+Reviewed the existing C# AnalysisCommand, Workspace, compiler forms adapter and SDK split packaging. Consulted the installed OTP 29.2.1 dialyzer_cplt implementation for version checks. Use an original Apache-2.0 implementation with .NET 10 collections, System.Text.Json, SHA-256 and same-directory temporary files. No new external dependency, OTP table reader, native runtime requirement or additional upstream code. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+Inspected Erlang.Net Document.Types, Workspace and BeamPassCompiler.AnalyzeSource (Apache-2.0), the installed OTP 29.2.1 dialyzer_succ_typings module (upstream Apache-2.0) and the .NET SDK ToolTask pipeline. Use original C# transfer functions and BCL collections, JSON and SHA-256. The existing compiler supplies EPP and lint. Dialyzer remains a validation oracle only. No new NuGet dependency or OTP source copy. The SDK includes the existing OTP license for bundled headers. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed semantic services
+
+The editor reuses the existing internal compiler passes through friend assembly access. Its virtual source snapshot handles includes. Code generation and parse transforms stay outside the editor analysis boundary. No new runtime or package dependency.
+
+## Part 2664 - Bundled OTP editor metadata
+
+Generate a local catalog from the pinned OTP 29.2.1 sources, ship the retained include files and OTP license in both extensions. No new library or service dependency. Keep the editor payload out of the application runtime.
+
+## Part 2663 - Erlang project and language services
+
+Use the installed Visual Studio Common Project System, managed project capabilities, NuGet, Test Explorer and language client contracts. The existing compiler and .NET JSON APIs provide the shared language service. No Visual Studio binaries are distributed. Build against the installed Visual Studio 2026 SDK.
+
+## Part 2662 - Compiler debugging and Visual Studio 2026
+
+Use the existing EPP forms and Erlang term comparisons. The Windows VSIX references the installed Visual Studio 18 editor and shell contracts, WPF and .NET Framework 4.8 at build time. The existing Visual Studio Debug Adapter Host launches the same .NET debug host. No IDE or third-party binaries are redistributed. Original extension code is Apache-2.0.
+
+## Part 2661 - Source debugging
+
+Inspected the installed OTP 29.2.1 debugger int.erl interface, existing compiler lexer, .NET process context, registry and VS Code debug adapter launcher. Reuse the repository lexer, .NET streams and System.Text.Json. The adapter runs in the selected .NET host. The VS Code bridge uses the editor API and Node built-ins. No third-party debugger binaries, external services or new package dependencies.
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Test projects privately reference Microsoft.NET.Test.Sdk 17.14.1 (MIT) for VSTest hosting. The internal adapter compiles against the ObjectModel in the pinned SDK. The language SDK ships existing OTP 29.2.1 eunit.hrl and assert.hrl unchanged under Apache-2.0 with the OTP license. Original erl and erlc are optional external tools for comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+Use the installed OTP 29.2.1 erl, systools and release_handler for native release metadata. The SDK supplies the repository OTP license text. The existing compiler reads application data and System.Formats.Tar plus System.IO.Compression handle archives. No new NuGet dependency. OTP tools are required only for this publication mode. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+Reused the Apache-2.0 managed ApplicationModule, SourceApplicationController, runtime process groups and existing SDK delivery of Erlang.Otp.Kernel.Managed. The local concurrent path reuses application graph traversal and uses Task.WhenAny for local request completion. The ordinary controller protocol remains available. No third-party package was added. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+The compiler parses literal application terms at build time. The generated host decodes ETF through the runtime. The task assembly maps the resulting manifest into MSBuild items. No new package or installed OTP dependency is required to build. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Both SDKs carry Erlang.Build.Tasks from one build project. The MSBuild host supplies the framework and utilities assemblies. Custom builds can reference the standalone private package. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+The reporter uses existing restore metadata, SDK inventories and published file lengths. It introduces no runtime dependency or license change. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+The publication report shares one implementation across both SDKs. It uses the existing .NET metadata and JSON libraries without new runtime dependencies or a change to the OTP baseline. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+Both SDKs share the catalog resolver. It reads NuGet assets and text manifests with the .NET libraries already in use. No additional dependency or change to OTP licensing. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Reused MSBuild target outputs, package restore and the existing OTP JSON format. The local path index stays under obj. No new external dependencies or license changes. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+Use the existing .NET SDK NuGet restore and System.Text.Json. A private discovery graph in obj supplies manifests before the final host restore. Libraries publish declarative JSON with their package. No new runtime dependency or package feed is required. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+The build tool uses NuGet.Packaging and NuGet.Common supplied with the pinned SDK. Generated libraries depend on Erlang.Net.Runtime.Clr. The optional SDK has no application runtime assets. Preserve the shared Managed bootstrap and the OTP license material. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+Erlang.Net.Beam.Format depends on Serialization and Terms. The core uses format services for loader operations. The optional VM depends on Core. No new third-party dependency was introduced. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+SDK build tools stay private. Dynamic compiler consumers opt into Erlang.Net.Compiler. Existing notices apply. The local package catalog lists dependencies. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 Use [OTP 29.2.1](../reference-baseline.json) at 6c3c93a67d57d665c2fe204fcf587cb22eaf328f for new builds and reference checks. Keep .NET SDK 10.0.400 and the existing license terms. Preserve dated fixtures and the [frozen backend evidence](validation/part-2642/README.md) with their original provenance.

@@ -2,7 +2,7 @@ namespace Erlang.Tests;
 
 internal static class BeamUnicodeFieldTestNames
 {
-    internal const string StableWord = "TryStableWord492";
+    internal const string StableWord = "TryStableWord";
     internal const string InitializeWriter = "InitializeWritable";
     internal const string AppendWriter = "FromValidatedAppend";
     internal const string NativeAppendWriter = "AppendWritableBinary";

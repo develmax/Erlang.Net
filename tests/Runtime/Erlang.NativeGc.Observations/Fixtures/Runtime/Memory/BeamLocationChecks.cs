@@ -37,14 +37,14 @@ internal static class BeamLocationChecks
  {
      object heap = Get(context, BeamLocationNames.HeapProperty);
      object target = Activator.CreateInstance(
-         Core.GetType(BeamLocationNames.LinkedFunctionType)!,
+         typeof(BeamFile).Assembly.GetType(BeamLocationNames.LinkedFunctionType, true)!,
          Members,
          null,
          new object[] { BeamLocationNames.Module, BeamLocationNames.Function, BeamLocationNames.TargetArity, BeamLocationNames.InfoLabel, BeamLocationNames.EntryLabel, BeamLocationNames.FirstInstruction, BeamLocationNames.EndInstruction },
          null
      )!;
      var scope = (IDisposable)Activator.CreateInstance(
-         Core.GetType(BeamLocationNames.FunctionScopeType)!,
+         typeof(BeamRegisterState).Assembly.GetType(BeamLocationNames.FunctionScopeType, true)!,
          Members,
          null,
          new object[] { context, target, Array.Empty<Term>() },
@@ -62,7 +62,7 @@ internal static class BeamLocationChecks
          Require(!ReferenceEquals(actualA, a) && actualA.Equals(a));
          Require(ReferenceEquals(Get(Call(context, BeamLocationNames.ExecutionChainMethod)!, BeamLocationNames.SourceLocationProperty), actualA));
          using (var inner = (IDisposable)Activator.CreateInstance(
-             Core.GetType(BeamLocationNames.FunctionScopeType)!,
+             typeof(BeamRegisterState).Assembly.GetType(BeamLocationNames.FunctionScopeType, true)!,
              Members,
              null,
              new object[] { context, target, Array.Empty<Term>() },
@@ -182,14 +182,14 @@ internal static class BeamLocationChecks
         await plainActor.InvokeAsync(context =>
  {
      object target = Activator.CreateInstance(
-         Core.GetType(BeamLocationNames.LinkedFunctionType)!,
+         typeof(BeamFile).Assembly.GetType(BeamLocationNames.LinkedFunctionType, true)!,
          Members,
          null,
          new object[] { BeamLocationNames.Module, BeamLocationNames.Function, BeamLocationNames.TargetArity, BeamLocationNames.InfoLabel, BeamLocationNames.EntryLabel, BeamLocationNames.FirstInstruction, BeamLocationNames.EndInstruction },
          null
      )!;
      using var scope = (IDisposable)Activator.CreateInstance(
-         Core.GetType(BeamLocationNames.FunctionScopeType)!,
+         typeof(BeamRegisterState).Assembly.GetType(BeamLocationNames.FunctionScopeType, true)!,
          Members,
          null,
          new object[] { context, target, Array.Empty<Term>() },

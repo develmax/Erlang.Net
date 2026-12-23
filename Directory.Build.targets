@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' And $(MSBuildProjectName.StartsWith('Erlang.'))
+                            And '$(IsPackable)' != 'false' And '$(DebugType)' != 'none' And '$(DebugType)' != 'embedded'">
+    <SymbolPackageFormat Condition="'$(SymbolPackageFormat)' == ''">snupkg</SymbolPackageFormat>
+    <IncludeSymbols Condition="'$(IncludeSymbols)' == '' And ('$(IncludeBuildOutput)' != 'false' Or '$(ErlangBundleSymbols)' == 'true')">true</IncludeSymbols>
+  </PropertyGroup>
+
+  <!-- These packages explicitly lay out DLLs under several lib/ and tools/ paths.
+       Use NuGet's symbol inputs without adding duplicate binaries or a TFM prefix. -->
+  <Target Name="CollectErlangBundleSymbols" AfterTargets="_GetPackageFiles"
+          Condition="'$(ErlangBundleSymbols)' == 'true' And '$(IncludeSymbols)' == 'true'">
+    <PropertyGroup>
+      <IncludeBuildOutput>true</IncludeBuildOutput>
+      <IsTool>true</IsTool>
+      <BuildOutputTargetFolder>.</BuildOutputTargetFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ErlangBinary Include="@(_PackageFiles)" Condition="'%(_PackageFiles.Extension)' == '.dll'
+                      And $([System.String]::Copy('%(_PackageFiles.Filename)').StartsWith('Erlang.'))
+                      And '%(_PackageFiles.Filename)' != 'Erlang.Beam.Zlib'
+                      And '%(_PackageFiles.Filename)' != 'Erlang.Nif.WindowsVariadic'" />
+      <_TargetPathsToSymbols Include="@(_ErlangBinary->'%(RootDir)%(Directory)%(Filename).pdb')">
+        <TargetFramework>$(TargetFramework)</TargetFramework>
+        <FinalOutputPath>%(RootDir)%(Directory)%(Filename).pdb</FinalOutputPath>
+        <TargetPath>%(PackagePath)%(Filename).pdb</TargetPath>
+      </_TargetPathsToSymbols>
+    </ItemGroup>
+  </Target>
+</Project>

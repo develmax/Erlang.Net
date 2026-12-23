@@ -1,0 +1,17 @@
+PASS TupleTerm bounded preview
+PASS Cons bounded preview
+PASS TupleTerm bounded preview
+PASS MapTerm bounded preview
+PASS BitString bounded preview
+PASS Integer bounded preview
+PASS stable handles without structural hashing
+PASS bounded list with tail continuation
+PASS expand complex map value
+PASS direct binary seek
+PASS partial byte width and value
+PASS improper list
+PASS record field label
+PASS ambiguous record uses tuple indices
+PASS continuation for clients without paging
+PASS flat continuation chain without recursive delegates
+6000 previews in 15 ms

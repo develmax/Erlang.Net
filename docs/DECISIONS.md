@@ -1,5 +1,117 @@
 # Architecture decisions
 
+## Part 2676 - Domain names and BEAM reader compatibility
+
+Use domain terms for new symbols, filenames, test namespaces and helper scripts. Keep externally consumed observation keys, version numbers and historical evidence stable.
+
+## Part 2674 - Debugger color controls and NuGet symbols
+
+Use the same theme-aware swatch, RGB editor and editable hex field for code and debugger colors. Preview sample values locally with no debug session calls. Keep the existing Apply boundary.
+
+## Part 2673 - Erlang Observer and hybrid package identity
+
+Use a bounded 60-sample window shared by both IDE transports. Observe occupancy without enabling wall-time tracking or requesting GC. Treat trends as diagnostic hints. Name the developer metapackage Erlang.Net.Hybrid to describe mixed-language usage. [Evidence](validation/part-2673/README.md).
+
+## Part 2672 - Erlang Processes and editor schemes
+
+Compare on-demand samples, with no periodic debugger timer or new per-message runtime callback. A visible process view coalesces stop updates. Only mailbox expansion reads message previews. Limit parent traversal to 64 links and flatten filtered results. [Evidence](validation/part-2672/README.md).
+
+## Part 2671 - Process debugging and native variable windows
+
+Use DAP threads for instrumented call chains. Stop a single process at probes with its own continuation. Release the session lock before serializing a complete thread list. Resolve mailbox details only on expansion. Use the native Visual Studio proximity expression service for Autos. [Evidence](validation/part-2671/README.md).
+
+## Part 2670 - Debugger visualization
+
+Compare short previews in the editor. Never compare entire terms or evaluate arbitrary expressions for highlighting. Cap preview work, invalidate references on resume and page children only when requested. [Evidence](validation/part-2670/README.md).
+
+## Part 2669 - Value constraints and successful paths
+
+Represent records as Erlang tuples, binary sizes as arithmetic progressions and integer intervals using arbitrary precision. Export relations only for mandatory comparisons in a single guard sequence. [Evidence](validation/part-2669/README.md).
+
+## Part 2668 - Higher-order type analysis
+
+Keep type variables in signatures and instantiate a fresh environment per candidate. Bind ordinary inputs before callbacks and resolve composed callbacks in dependency order. Represent unresolved higher-order outputs as portable bounded shapes. Keep source bodies out of public interfaces. [Evidence](validation/part-2668/README.md).
+
+## Part 2667 - Persistent analysis tables
+
+Keep Erlang.Analysis free of compiler, IDE and MSBuild references. Use two projections of one versioned format. Keep private inference and invalidation metadata under obj. Package public signatures and summaries with their own library. Read the restored target graph instead of probing the entire NuGet cache. [Evidence](validation/part-2667/README.md).
+
+## Part 2666 - Intermodule source analysis
+
+Use the existing C# language server in batch mode for build diagnostics, including the same compiler and header tree. Keep analysis in the SDK tool directory. Default to Warning and opt into Error in CI. Memoize document summaries and only cache clean build inputs by content. [Evidence](validation/part-2666/README.md).
+
+## Part 2665 - Compiler-backed editor analysis
+
+Share compiler parsing with the language server. Use an in-memory include resolver, keep parse transforms out of editor analysis, and recheck proposed renames with the compiler. Report disjoint inferred types as warnings. [Evidence](validation/part-2665/README.md).
+
+## Part 2664 - Shared Erlang IntelliSense
+
+Generate completion metadata from the pinned inventory and Erlang source specifications at build time. Keep application execution and language-server analysis separate. Use the compiler lexer, cache documents and invalidate dependent modules on header edits. [Evidence](validation/part-2664/README.md).
+
+## Part 2663 - Visual Studio projects and shared Erlang language service
+
+Register .erlproj through the installed Common Project System and expose an MSBuild property rule. Reuse the NuGet and Test Explorer hosts. Package the same compiler-backed stdio language server beside both editor clients. Keep editor dependencies outside application publish output. [Evidence](validation/part-2663/README.md).
+
+## Part 2662 - Compiler debug maps and Visual Studio 2026
+
+Generate probes on the shared expanded forms. Evaluate tail-call arguments before a frame replacement and leave the call last. Use a read-only guard subset and existing term ordering. Reuse the installed Visual Studio Debug Adapter Host through a classic editor MEF extension. [Guide](ERLANG_SDK.md#visual-studio-2026) · [Evidence](validation/part-2662/README.md)
+
+## Part 2661 - Erlang source debugging in VS Code
+
+Use one DAP implementation over the generated host standard streams. Both compilers consume instrumented source copies. The generated map records original files, lines and names. Module registration selects the actual engine. Keep normal builds and deployment separate. [Guide](ERLANG_SDK.md#debug-erlang-applications-in-vs-code) · [Evidence](validation/part-2661/README.md)
+
+## Part 2660 - EUnit and dotnet test for .erlproj
+
+Discover tests from build-time exports and store source locations in a sidecar. Keep test execution outside discovery. Reuse the generated application host in a fresh process per case and the platform TRX logger. Compile the test sources separately with original erlc for optional comparison. [Guide](ERLANG_SDK.md#test-erlang-projects-with-vstest) · [Evidence](validation/part-2660/README.md)
+
+## Part 2659 - Standalone OTP release from .erlproj
+
+Keep a plain BEAM export available without an OTP build dependency. Opt in to the release toolchain with ErlangOtpRelease. Resolve installed application directories explicitly, use original systools to generate boot instructions and make the tarball an optional copy of the runnable tree. [Guide](ERLANG_SDK.md#standalone-otp-release) · [Evidence](validation/part-2659/README.md)
+
+## Part 2658 - Local OTP application lifecycle
+
+Keep the SDK opt-in. ErlangStartApplication=true ensures the project application before main, or waits for its master when main is absent. A console can manage the application API directly. Use one controller per registry with local metadata, group leadership and linked root ownership. Map terminal restart policies to host termination. [Guide](ERLANG_SDK.md#application-lifecycle) · [Evidence](validation/part-2658/README.md)
+
+## Part 2657 - OTP application resources in .erlproj
+
+Store relative application metadata next to local outputs and in each implementation package. Preserve original resource files. Resolve the application graph before compilation for include_lib and emit the same dependency order for host data and OTP publication. [SDK guide](ERLANG_SDK.md#otp-applications-in-erlproj) · [Evidence](validation/part-2657/README.md)
+
+## Part 2656 - SDK entry discovery, build tasks and package layouts
+
+Discover the entry point from effective module exports. Keep compiler processes isolated and share restore, layout and report tasks across SDKs. [Evidence](validation/part-2656/README.md)
+
+## Part 2655 - Publication dependency analysis
+
+Simulate removal by following dependencies from surviving roots. Keep shared assets and count each disposable file once. Measure net changes separately with a baseline. [Evidence](validation/part-2655/README.md)
+
+## Part 2654 - Publication report
+
+Generate publication diagnostics in the build tool from NuGet assets, final publish items and catalog metadata. Read PE metadata without loading user assemblies. Keep reports outside the deployment by default. [Evidence](validation/part-2654/README.md)
+
+## Part 2653 - User library variant selection
+
+Keep the user dependency graph on each catalog root. Select whole sibling packages at executable restore using the resolved root version and per-module choices. [Evidence](validation/part-2653/README.md)
+
+## Part 2652 - Local and packaged library requirements
+
+Use the NuGet framework graph as the only list of active projects and packages. MSBuild evaluates local declarations via the pack target. Merge both inputs under the selected identity and version before computing implementation dependencies. See [switching references](OTP_PACKAGES.md#switch-between-a-local-project-and-a-package) and [checks](validation/part-2652/README.md).
+
+## Part 2651 - Transitive OTP requirements
+
+Use the NuGet-selected graph for transitive declarations. A host pin wins over library requests. Two distinct concrete requests fail without a decision. A separate ErlangModuleOverride chooses a delivered user module implementation before considering the launch flag. See [usage](OTP_PACKAGES.md#pass-requirements-through-nuget) and [verification](validation/part-2651/README.md).
+
+## Part 2650 - OTP application variants
+
+Resolve module edges once in the host project before NuGet collection. Keep graph cycles out of package metadata. Use first-class CLR selections with image-local native bindings, startup ownership checks, old code purge and runtime snapshots. See [usage](OTP_PACKAGES.md) and [verification](validation/part-2650/README.md).
+
+## Part 2649 - Independent BEAM execution and structural format
+
+The interpreter owns the register file, calls, binary operations and receive execution. Runtime.Core exposes a typed provider contract and discovers the optional engine once. The scheduler, process state, shared loader and execution admission stay in Core. See [SDK guide](ERLANG_SDK.md) and [local evidence](validation/part-2649/README.md).
+
+## Part 2648 - Modular SDK checkpoint
+
+Keep source compilation separate from expression execution. Generate module catalogs per project. Libraries may ship both implementations together or as version-matched siblings. The register dispatch loop ships independently. Core retains image preparation and execution helpers. See [SDK usage](ERLANG_SDK.md) and [validation](validation/part-2648/README.md).
+
 ## Part 2643 - OTP 29.2.1 baseline
 
 Use one [pinned reference](../reference-baseline.json) for OTP 29.2.1 compilation, runtime and library refreshes. Keep the older compiler profile confined to [release reproduction](validation/part-2643/README.md). The updater prepares a reviewable change and leaves promotion to an explicit repository decision.

@@ -1,8 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup></PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../Runtime/Erlang.Runtime/Erlang.Runtime.csproj" />
+    <ProjectReference Include="../../../Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
     <ProjectReference Include="../Erlang.Otp.Stdlib/Erlang.Otp.Stdlib.csproj" />
     <ProjectReference Include="../Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />
   </ItemGroup>
+  <Import Project="../../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Otp.Behaviours</PackageId>
+  </PropertyGroup>
 </Project>

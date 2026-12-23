@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Erlang.Serialization/Erlang.Serialization.csproj" />
+    <InternalsVisibleTo Include="Erlang.Otp.Stdlib" />
+    <InternalsVisibleTo Include="Erlang.Runtime" />
+    <InternalsVisibleTo Include="Erlang.Runtime.Beam" />
+    <InternalsVisibleTo Include="Erlang.Compiler" />
+    <InternalsVisibleTo Include="Erlang.NifNativeBackend" />
+    <InternalsVisibleTo Include="Erlang.Tests" />
+  </ItemGroup>
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <PackageId>Erlang.Net.Beam.Format</PackageId>
+  </PropertyGroup>
+</Project>

@@ -16,7 +16,7 @@ internal static class BeamLazyRootSlotsNames
     internal const string Heap = "TermHeap506";
     internal const string NativeArena = "OwnedWords504";
     internal const string Authority = "OwnedExecutionEnabled683";
-    internal const string Roots = "roots507";
+    internal const string Roots = "ownedRoots";
     internal const string Frame = "frame";
     internal const string Frames = "frames";
     internal const string Issued = "IssuedRootSlotIds507";

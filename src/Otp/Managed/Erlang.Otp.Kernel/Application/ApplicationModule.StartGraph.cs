@@ -79,6 +79,14 @@ public static partial class ApplicationModule
         }
         if (Is(mode, ApplicationProtocol.Concurrent))
         {
+            if (SourceApplicationController.Hosted(context.Runtime.Modules) is { } local)
+                return await local.StartGraph(
+                    context,
+                    result.Dag,
+                    result.Started,
+                    type
+                );
+
             Term pending = await Call(
                 context,
                 ApplicationProtocol.Maps,

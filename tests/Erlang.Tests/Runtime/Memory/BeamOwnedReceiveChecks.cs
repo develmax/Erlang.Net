@@ -375,9 +375,8 @@ internal static class BeamOwnedReceiveChecks
 
     private static object NewSelection(ProcessContext context)
     {
-        var assembly = typeof(ProcessRuntime).Assembly;
         object state = Activator.CreateInstance(
-            assembly.GetType(StateType, true)!,
+            Erlang.Tests.BeamTestTypes.Resolve(StateType),
             Members,
             null,
             [null, context],
@@ -394,7 +393,7 @@ internal static class BeamOwnedReceiveChecks
             Term value = (Term)Call(state, Read, 0)!;
 
             return Activator.CreateInstance(
-                assembly.GetType(SelectionType, true)!,
+                Erlang.Tests.BeamTestTypes.Resolve(SelectionType),
                 Members,
                 null,
                 [0, state, new Term[] { value }],
@@ -414,9 +413,8 @@ internal static class BeamOwnedReceiveChecks
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await actor.Invoke(context =>
         {
-            var assembly = typeof(ProcessRuntime).Assembly;
             object state = Activator.CreateInstance(
-                assembly.GetType(StateType, true)!,
+                Erlang.Tests.BeamTestTypes.Resolve(StateType),
                 Members,
                 null,
                 [null, context],
@@ -433,7 +431,7 @@ internal static class BeamOwnedReceiveChecks
                 );
                 Term marker = (Term)Call(state, Read, 0)!;
                 selection = (IDisposable)Activator.CreateInstance(
-                    assembly.GetType(SelectionType, true)!,
+                    Erlang.Tests.BeamTestTypes.Resolve(SelectionType),
                     Members,
                     null,
                     [0, state, new Term[] { marker }],
@@ -466,7 +464,7 @@ internal static class BeamOwnedReceiveChecks
             .Invoke(instance, arguments);
 
     private static IDisposable Checkpoint(Func<ProcessContext, string, ValueTask> callback)
-        => (IDisposable)typeof(ProcessRuntime).Assembly.GetType(CheckpointType, true)!
+        => (IDisposable)Erlang.Tests.BeamTestTypes.Resolve(CheckpointType)
             .GetMethod(Enter, BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [callback])!;
 
     private static object Get(object value, string name) => value.GetType().GetProperty(name, Members)!.GetValue(value)!;

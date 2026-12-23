@@ -19,5 +19,6 @@ public sealed partial class ModuleCodeImage
     {
         get;
     }
+    internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction>? ClrPrimitives { get; set; }
     internal NifImageBindings NifBindings => NifImageBindingStore.Get(this);
 }

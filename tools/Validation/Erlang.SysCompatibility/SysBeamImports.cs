@@ -7,7 +7,7 @@ internal static class SysBeamImports
     internal static string[] Read(ModuleRegistry registry, byte[] bytes)
     {
         const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-        Type reader = typeof(ProcessRuntime).Assembly.GetType(SysBeamReflectionNames.StructureReader, true)!;
+        Type reader = typeof(BeamFile).Assembly.GetType(SysBeamReflectionNames.StructureReader, true)!;
         object decoding = typeof(ModuleRegistry).GetMethod(SysBeamReflectionNames.PreparationDecodeOptions, members)!.Invoke(registry, null)!;
         object structure = reader.GetMethod(SysBeamReflectionNames.Read, members)!.Invoke(null, [(ReadOnlyMemory<byte>)bytes, decoding])!;
         var atoms = (IReadOnlyList<string?>)structure.GetType().GetProperty(SysBeamReflectionNames.Atoms, members)!.GetValue(structure)!;

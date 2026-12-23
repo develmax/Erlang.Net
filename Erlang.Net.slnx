@@ -12,9 +12,15 @@
     <Project Path="examples/HelloOtpString/HelloOtpString.csproj" />
   </Folder>
   <Folder Name="/src/Compiler/">
+    <Project Path="src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <Project Path="src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </Folder>
   <Folder Name="/src/Integration/">
+    <Project Path="src/Integration/Erlang.Net.Templates/Erlang.Net.Templates.csproj" />
+    <Project Path="src/Integration/Erlang.Net/Erlang.Net.csproj" />
+    <Project Path="src/Integration/Erlang.Net.Sdk/Erlang.Net.Sdk.csproj" />
+    <Project Path="src/Integration/Erlang.LanguageServer/Erlang.LanguageServer.csproj" />
+    <Project Path="src/Integration/Erlang.TestAdapter/Erlang.TestAdapter.csproj" />
     <Project Path="src/Integration/Erlang.CSharp.MSBuild/Erlang.CSharp.MSBuild.csproj" />
   </Folder>
   <Folder Name="/src/Otp/Managed/">
@@ -74,6 +80,9 @@
   </Folder>
   <Folder Name="/src/Runtime/">
     <Project Path="src/Runtime/Erlang.DriverHost/Erlang.DriverHost.csproj" />
+    <Project Path="src/Runtime/Erlang.Beam.Format/Erlang.Beam.Format.csproj" />
+    <Project Path="src/Runtime/Erlang.Runtime.Beam/Erlang.Runtime.Beam.csproj" />
+    <Project Path="src/Runtime/Erlang.Runtime.Clr/Erlang.Runtime.Clr.csproj" />
     <Project Path="src/Runtime/Erlang.Runtime.Core/Erlang.Runtime.Core.csproj" />
     <Project Path="src/Runtime/Erlang.Runtime/Erlang.Runtime.csproj" />
     <Project Path="src/Runtime/Erlang.Serialization/Erlang.Serialization.csproj" />
@@ -110,7 +119,10 @@
     <Project Path="tools/Validation/Erlang.RpcCompatibility/Erlang.RpcCompatibility.csproj" />
     <Project Path="tools/Validation/Erlang.UnicodeCompatibility/Erlang.UnicodeCompatibility.csproj" />
     <Project Path="tools/Validation/Erlang.UnicodeUtilCompatibility/Erlang.UnicodeUtilCompatibility.csproj" />
+    <Project Path="tools/Build/Erlang.BeamBuild/Erlang.BeamBuild.csproj" />
     <Project Path="tools/Build/Erlang.OtpUpdate/Erlang.OtpUpdate.csproj" />
+    <Project Path="tools/Build/Erlang.Build.Tasks/Erlang.Build.Tasks.csproj" />
+    <Project Path="tools/Build/Erlang.Otp.Sdk/Erlang.Otp.Sdk.csproj" />
     <Project Path="tools/Build/Erlang.Style/Erlang.Style.csproj" />
     <Project Path="tools/Build/Erlang.Tool/Erlang.Tool.csproj" />
   </Folder>

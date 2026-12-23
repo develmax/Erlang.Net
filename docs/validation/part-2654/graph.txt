@@ -1,0 +1,15 @@
+PASS pack leaf
+PASS pack middle
+PASS pack other
+PASS pack choiceclr
+PASS pack choicebeam
+PASS inherited 3
+PASS C# inherited and overridden lists/Clr,queue/Beam
+PASS C# package Beam engine inventory lists/Beam,queue/Beam
+PASS C# package Managed engine inventory queue/Managed
+PASS conflicting packages rejected
+PASS overridden 3
+PASS shared dependency counted once and publish assets verified
+PASS choiceBeam 42
+PASS choiceClr 41
+PASS missing user variant rejected

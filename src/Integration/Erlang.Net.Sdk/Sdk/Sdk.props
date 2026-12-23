@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath Condition="'$(ErlangDebug)' == 'true' And '$(BaseOutputPath)' == ''">bin/erlang-debug/</BaseOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(ErlangDebug)' == 'true' And '$(BaseIntermediateOutputPath)' == ''">obj/erlang-debug/</BaseIntermediateOutputPath>
+    <LanguageTargets>$(MSBuildToolsPath)/Microsoft.CSharp.targets</LanguageTargets>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SymbolPackageFormat Condition="'$(SymbolPackageFormat)' == ''">snupkg</SymbolPackageFormat>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="../targets/Microsoft.NET.Sdk.CSharp.props" Sdk="Microsoft.NET.Sdk"
+          Condition="'$(MSBuildProjectExtension)' != '.csproj'" />
+  <ItemGroup>
+    <ErlangSource Include="src/**/*.erl" />
+    <ErlangAppSource Include="src/*.app.src" />
+    <ErlangPriv Include="priv/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangHeader Include="include/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangConfig Include="config/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+    <ErlangEbin Include="ebin/**/*" LogicalPath="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

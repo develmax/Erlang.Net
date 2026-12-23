@@ -1,0 +1,33 @@
+PASS local publish
+PASS ERTS out/otp metadata env priv and main
+PASS out clr -> 42
+PASS out beam -> 42
+PASS managed clr -> 42
+PASS managed beam -> 42
+PASS Unified resource parity
+PASS Unified clr -> 42
+PASS Unified beam -> 42
+PASS ERTS Unified/otp metadata env priv and main
+PASS Split resource parity
+PASS Split clr -> 42
+PASS Split beam -> 42
+PASS ERTS Split/otp metadata env priv and main
+PASS ERTS export metadata env priv and main
+PASS Clr only resource registration
+PASS Beam only resource registration
+PASS rejected missing dependency shop -> absent
+PASS rejected version conflict shop -> pricing
+PASS rejected dependency cycle
+PASS rejected unsafe resource path
+PASS rejected duplicate resource
+PASS rejected expected {application,shop
+PASS rejected duplicate property vsn
+PASS non-literal configuration rejected
+PASS transitive local application graph and version
+PASS chain clr -> 42
+PASS chain beam -> 42
+PASS indirect clr -> 42
+PASS indirect beam -> 42
+PASS transitive package resource parity
+PASS Single Clr app registration
+PASS exact version override, explicit private file, config order and prebuilt BEAM on ERTS

@@ -1,0 +1,350 @@
+[
+  {
+    "Report": "absent.trx",
+    "Total": 2,
+    "Passed": 0,
+    "Failed": 2,
+    "Tests": [
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Failed"
+      }
+    ]
+  },
+  {
+    "Report": "assertion.trx",
+    "Total": 3,
+    "Passed": 0,
+    "Failed": 3,
+    "Tests": [
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "math_tests.group_test_.Otp",
+        "Outcome": "Failed"
+      }
+    ]
+  },
+  {
+    "Report": "Beam.trx",
+    "Total": 3,
+    "Passed": 3,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "both.trx",
+    "Total": 6,
+    "Passed": 6,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "Clr.trx",
+    "Total": 3,
+    "Passed": 3,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "deadline.trx",
+    "Total": 2,
+    "Passed": 0,
+    "Failed": 2,
+    "Tests": [
+      {
+        "Name": "wait_tests.wait_test.Beam",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "wait_tests.wait_test.Clr",
+        "Outcome": "Failed"
+      }
+    ]
+  },
+  {
+    "Report": "filtered.trx",
+    "Total": 1,
+    "Passed": 1,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "mixed.trx",
+    "Total": 6,
+    "Passed": 6,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "reference.trx",
+    "Total": 9,
+    "Passed": 9,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "skew.trx",
+    "Total": 3,
+    "Passed": 1,
+    "Failed": 2,
+    "Tests": [
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Failed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "selected.trx",
+    "Total": 1,
+    "Passed": 1,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "example_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "template.trx",
+    "Total": 2,
+    "Passed": 2,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "example_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "example_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "nuget.trx",
+    "Total": 9,
+    "Passed": 9,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Passed"
+      }
+    ]
+  },
+  {
+    "Report": "ref.trx",
+    "Total": 9,
+    "Passed": 9,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "fixture_tests.addition_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "fixture_tests.addition_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.group_test_.Otp",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Beam",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Clr",
+        "Outcome": "Passed"
+      },
+      {
+        "Name": "math_tests.sum_test.Otp",
+        "Outcome": "Passed"
+      }
+    ]
+  }
+]

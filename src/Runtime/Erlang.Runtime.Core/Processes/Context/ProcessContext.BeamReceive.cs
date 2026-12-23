@@ -2,44 +2,44 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    internal ValueTask<T?> ReceiveBeamAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? admission593 = null) where T : class =>
-        ReceiveBeamSelectionAdmitted593(
+    internal ValueTask<T?> ReceiveBeamAdmitted<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? receiveAdmission = null) where T : class =>
+        ReceiveBeamSelectionAdmitted(
             select,
             timeout,
             rescanRemovedCandidate: false,
-            admission593
+            receiveAdmission
         );
 
-    internal ValueTask<T?> ReceiveBeamGuardAdmitted593<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? admission593 = null) where T : class =>
-        ReceiveBeamSelectionAdmitted593(
+    internal ValueTask<T?> ReceiveBeamGuardAdmitted<T>(Func<Term, ValueTask<T?>> select, Term timeout, MailboxSelectionAdmission? receiveAdmission = null) where T : class =>
+        ReceiveBeamSelectionAdmitted(
             select,
             timeout,
             rescanRemovedCandidate: true,
-            admission593
+            receiveAdmission
         );
 
-    private async ValueTask<T?> ReceiveBeamSelectionAdmitted593<T>(
+    private async ValueTask<T?> ReceiveBeamSelectionAdmitted<T>(
         Func<Term, ValueTask<T?>> select,
         Term timeout,
         bool rescanRemovedCandidate,
-        MailboxSelectionAdmission? admission593
+        MailboxSelectionAdmission? receiveAdmission
     ) where T : class
     {
         Runtime.ThrowIfHalted();
         try
         {
             T? result = await (rescanRemovedCandidate
-                ? Mailbox.ReceiveBeamGuardAdmitted593(
+                ? Mailbox.ReceiveBeamGuardAdmitted(
                     select,
                     timeout,
                     Cancellation,
-                    admission593
+                    receiveAdmission
                 )
-                : Mailbox.ReceiveBeamAdmitted593(
+                : Mailbox.ReceiveBeamAdmitted(
                     select,
                     timeout,
                     Cancellation,
-                    admission593
+                    receiveAdmission
                 ));
             try
             {
@@ -50,8 +50,8 @@ public sealed partial class ProcessContext
             }
             catch
             {
-                if (result is BeamReceiveSelection abandoned507)
-                    abandoned507.Dispose();
+                if (result is IGuestMailboxSelection abandonedSelection)
+                    abandonedSelection.Dispose();
                 throw;
             }
         }

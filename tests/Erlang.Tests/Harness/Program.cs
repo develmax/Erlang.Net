@@ -17683,9 +17683,9 @@ try
 
     Test(
 
-        Erlang.Tests.MonitorOriginal645.MonitorOriginalNames.Case,
+        Erlang.Tests.MonitorOriginal.MonitorOriginalNames.Case,
 
-        Erlang.Tests.MonitorOriginal645.MonitorOriginalChecks.Run
+        Erlang.Tests.MonitorOriginal.MonitorOriginalChecks.Run
 
     );
 

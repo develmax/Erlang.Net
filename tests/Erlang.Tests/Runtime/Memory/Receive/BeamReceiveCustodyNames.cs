@@ -6,7 +6,7 @@ internal static class BeamReceiveCustodyNames
     internal const string GenerationsTest = "runtime/beam-receive557/three-generations-siblings-and-aba";
     internal const string CandidateTest = "runtime/beam-receive557/pending-generation-and-real-504-rollback";
     internal const string RetentionTest = "runtime/beam-receive557/source-state-retirement-and-legacy-baseline";
-    internal const string ReceiveClone = "CloneForReceive553";
+    internal const string ReceiveClone = "CloneForReceive";
     internal const string OwnedBits = "OwnedStorage577";
     internal const string NativeIdentity = "NativeResourceIdentity524";
     internal const string TuplePreparation = "Tuple";

@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <DefineConstants>$(DefineConstants);ERLANG_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)../tools/adapter/Erlang.TestAdapter.dll" Link="Erlang.TestAdapter.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Compile Include="$(MSBuildThisFileDirectory)EUnit.cs.txt" />
+  </ItemGroup>
+  <Target Name="CopyErlangTests" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(DesignTimeBuild)' != 'true' And '$(IsTestProject)' == 'true'">
+    <Copy SourceFiles="$(IntermediateOutputPath)erlang/tests.json" DestinationFiles="$(TargetPath).erltests.json">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+</Project>

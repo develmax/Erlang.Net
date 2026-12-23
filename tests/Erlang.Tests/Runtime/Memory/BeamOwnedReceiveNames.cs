@@ -10,9 +10,9 @@ internal static class BeamOwnedReceiveNames
     internal const string RollbackTest = "runtime/beam-owned507/receive/removed-candidate-rollback";
     internal const string PendingTest = "runtime/beam-owned507/receive/pending-admission-cancellation";
     internal const string TraceFailureTest = "runtime/beam-owned507/receive/post-consumption-trace-failure-both-routes";
-    internal const string Failure = "Owned BEAM receive507 contract failed.";
-    internal const string CallbackEntered = "receive507/callback-entered";
-    internal const string CallbackSelected = "receive507/callback-selected";
+    internal const string Failure = "Owned BEAM receive contract failed.";
+    internal const string CallbackEntered = "owned-receive/callback-entered";
+    internal const string CallbackSelected = "owned-receive/callback-selected";
     internal const string GuestRun = "run";
     internal const string Chosen = "chosen507";
     internal const string Kill = "kill";
