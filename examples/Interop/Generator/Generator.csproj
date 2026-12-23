@@ -8,7 +8,7 @@
   <Target Name="PureCompilerDependencies" AfterTargets="GetTargetPathWithTargetPlatformMoniker">
     <ItemGroup>
       <!-- MSBuild requests these paths before the first copy to TargetDir. -->
-      <PureDependency Include="Compiler;Otp.Behaviours;Otp.Kernel;Otp.Stdlib;Runtime.Bundle;Runtime;Serialization;Terms" />
+      <PureDependency Include="Compiler;Otp.Behaviours;Otp.Kernel;Otp.Stdlib;Runtime.Bundle;Runtime.Beam;Runtime.Clr;Runtime;Beam.Format;Serialization;Terms" />
       <TargetPathWithTargetPlatformMoniker Include="@(PureDependency->'$(TargetDir)Erlang.%(Identity).dll')" />
     </ItemGroup>
   </Target>
