@@ -119,9 +119,19 @@ await Check(Call(
     I(-1)
 ), Tuple(A(Protocol.Error), A(Protocol.UnsupportedInput)));
 foreach (var size in new[] { 0, 65536 })
-    await Check(Call("routing_policy", "route", chat, I(size)),
+    await Check(Call(
+        "routing_policy",
+        "route",
+        chat,
+        I(size)
+    ),
         Tuple(A(Protocol.Ok), Tuple(new BitString("interactive"u8), I(65536))));
-await Check(Call("routing_policy", "route", new BitString("mail"u8), I(1)),
+await Check(Call(
+    "routing_policy",
+    "route",
+    new BitString("mail"u8),
+    I(1)
+),
     Tuple(A(Protocol.Error), A(Protocol.UnsupportedInput)));
 Console.WriteLine("PASS host, bridge, restart, selective receive, routes");
 
