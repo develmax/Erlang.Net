@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics)
+param([Parameter(Mandatory)][int]$ProcessId, [Parameter(Mandatory)][string]$Sample, [switch]$IntelliSense, [switch]$Semantics, [string]$PackageProject)
 $ErrorActionPreference = 'Stop'
 $Sample = (Resolve-Path $Sample).Path
 $file = Join-Path $Sample 'src/demo.erl'
@@ -144,4 +144,13 @@ if ($Semantics) {
     $doc.Save() | Out-Null
     Wait-Editor { !(Test-EditorPopup 'run/0 returns bad, expected integer') } 'type recovery'
     Write-Output 'PASS Visual Studio type diagnostic cleared after correction'
+    if ($PackageProject) {
+        $consumer = (Resolve-Path "$PackageProject/src/client.erl").Path
+        $dte.ItemOperations.OpenFile($consumer) | Out-Null
+        Wait-Editor { $dte.ActiveDocument.FullName -eq $consumer } 'NuGet consumer'
+        $dte.ExecuteCommand('View.ErrorList')
+        Wait-Editor { (Test-EditorPopup 'No clause of numeric:accept/1') -and
+            (Test-EditorPopup 'Arguments do not match any spec for numeric:typed/1') } 'package warnings'
+        Write-Output 'PASS Visual Studio source-free NuGet argument and inferred call diagnostics'
+    }
 }

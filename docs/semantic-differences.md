@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2667 - Persistent analysis tables
+
+The new table stores bounded inferred shapes and explicit contracts, with a separate public projection for source-free NuGet consumption. Only public nullary type aliases and required callbacks are projected. Opaque definitions are withheld. A consumer cannot recompute upstream bodies when the effective versions of their dependencies change. Package summaries describe the build that produced them. No OTP PLT binary compatibility or full success-typing equivalence. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 Inference operates on EPP forms, before project parse transforms. It widens bounded recursive shapes and skips uncertain dynamic calls. Explicit specs can hide erroneous results at call sites even when the implementation is diagnosed. Only the selected five fixture findings were compared with OTP Dialyzer. Warning locations and additional no-local-return messages differ. [Evidence](validation/part-2666/README.md).

@@ -69,6 +69,62 @@ Both VSIX packages launch Erlang.LanguageServer on .NET 10 over standard input a
 
 The build derives a local catalog from [the OTP inventory](otp-inventory.json), retained OTP source specifications and available short descriptions. The two clients share the same data and bundled public headers. No external OTP installation or network lookup is required for these suggestions. OTP API presence is independent of execution support on either .NET engine. Parameters without a usable spec are numbered. BIF suggestions can include functions requiring explicit qualification.
 
+### Persistent lookup tables
+
+The independent [Erlang.Analysis](../src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj) package targets .NET 10. It accepts Erlang abstract forms and has no compiler, language server or MSBuild dependency. The SDK and the two editor extensions supply the compiler adapter. Installing the package directly is optional for application developers.
+
+Build a library with the updated SDK and consume it using the normal NuGet graph.
+
+```powershell
+dotnet pack Numbers.erlproj -c Release -o ./feed
+dotnet build App.erlproj -p:ErlangAnalysis=Error
+```
+
+Make the feed available to the consuming project and reference the library in its project file.
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Test.Bridge" Version="1.0.0" />
+</ItemGroup>
+```
+
+If Test.Bridge depends on Test.Numeric, NuGet selects both versions. The analyzer reads project.assets.json and resolves tables from the selected target and package folders. It does not execute dependency assemblies or require library sources. For example, if bridge:value/0 returns an atom and numeric:accept/1 accepts integers only, numeric:accept(bridge:value()) produces ERL1006. A call that conflicts with an explicit spec produces ERL1002.
+
+| Location | Contents |
+| --- | --- |
+| Intermediate erlang/project.plt.json | Private module and function summaries, input identities, dependency edges, external digests and clean snapshot metadata |
+| Intermediate erlang/analysis.v1.json | Public interface used for packaging |
+| Package erlang/net10.0/analysis.v1.json | Exported contracts or inferred signatures, public zero-argument aliases and required callbacks |
+| Intermediate erlang/analysis.sarif | Diagnostics and run properties including packages, reused, analyzed and cacheHit |
+
+Each library ships its own interface. Single, Unified, Split catalog and backend packages use the same format. Identical summaries for the same module are coalesced. Conflicting summaries are excluded with ERL1012. Local modules take precedence. Entries can include inferred literal values and types, so review the public projection when publishing sensitive applications. No private function index, local paths or source bodies are included. ErlangAnalysis=Off skips generation and packing.
+
+The table records Format 1, Engine 1.0 and Otp 29.2.1 separately from the NuGet version. Readers require all three to match. A missing legacy interface means unknown types. A malformed or incompatible advertised table yields ERL1012 and fails Error mode. Repack the dependency with a compatible SDK. Invalid local caches are regenerated. The format is specific to Erlang.Net and cannot be exchanged with OTP Dialyzer.
+
+A clean hit skips the whole project. Otherwise the SDK reads sources and headers and compares module inputs and package interface digests. Invalidations follow reverse dependency edges through cycles, changes and removals. Unchanged modules reuse inference summaries. Parsing and diagnostic checks can still run, including re-emission of previous warnings. The properties analyzed and reused describe summary inference. Deleting the intermediate erlang directory forces a cold build.
+
+The editors locate the nearest .erlproj and use its default obj/project.assets.json after restore. They select the first non-RID framework target and refresh on a changed assets timestamp during a subsequent request. Custom assets paths, multi-target selection and source-free analysis of older packages without tables need explicit project support. Public results describe the library build. Changing a provider downstream cannot reconstruct already compiled intermediate bodies.
+
+#### Using the standalone package
+
+```powershell
+dotnet add package Erlang.Analysis --version 0.1.0
+```
+
+```csharp
+using Erlang.Analysis;
+
+var resolved = NuGetAnalysis.Load("obj/project.assets.json", "net10.0");
+foreach (var warning in resolved.Warnings)
+    Console.Error.WriteLine(warning);
+
+foreach (var module in resolved.Table.Modules)
+    foreach (var fn in module.Functions)
+        Console.WriteLine($"{module.Name}:{fn.Name}/{fn.Arity}");
+```
+
+Use AnalysisModule.Analyze for a collection of forms, or AnalysisModule.Update with a previous PersistentLookupTable and one input identity per module. The caller must include every relevant source, header and compilation option in the identity. Save UpdateResult.Cache privately with Write and distribute only UpdateResult.Exports. For a runnable round trip and source-free example see the [fixture](../tools/validate-erlang-plt.ps1) and [evidence](validation/part-2667/README.md).
+
 ### Static analysis in the SDK and CI
 
 Both extensions and the SDK use the same Erlang.LanguageServer assembly. It reads compiler EPP forms without running application code. For ordinary builds the default is Warning. Use Error to fail CI on findings or Off to skip the analysis step. Design-time MSBuild skips this step because the editor analyzes open buffers. These properties control the build, not the editor.
@@ -85,7 +141,7 @@ Both extensions and the SDK use the same Erlang.LanguageServer assembly. It read
 </Project>
 ```
 
-Inputs contain ErlangSource, ErlangHeader and headers under src. ErlangAnalysisInput adds source or header files to the analysis graph only. Findings in those files count. Avoid duplicate module names. A referenced project builds with its own graph. Include source explicitly for cross-project inference. Binary-only NuGet dependencies do not supply source summaries.
+Inputs contain ErlangSource, ErlangHeader and headers under src. ErlangAnalysisInput adds source or header files to the analysis graph only. Findings in those files count. Avoid duplicate module names. A referenced project builds with its own graph. Include source explicitly for cross-project inference when a package interface is unavailable. Restored packages produced by this SDK supply public type summaries automatically.
 
 ```powershell
 dotnet build example.erlproj -p:ErlangAnalysis=Error -p:ErlangAnalysisReport=reports/analysis.sarif
@@ -102,6 +158,7 @@ Restore the SDK before standalone analysis. The first command also builds the ap
 | ERL1006 / ERL1007 | Impossible call or match |
 | ERL1008 | Invalid arithmetic operands |
 | ERL1009 / ERL1010 / ERL1011 | Unreachable clause, contradictory guard or unreachable expression |
+| ERL1012 | Incompatible, missing advertised or conflicting package interface |
 | ERL1099 | Incomplete analysis or source error |
 
 For example, if leaf:fetch/0 returns {ok, bad}, middle:read/0 extracts the second element, and leaf:accept/1 guards on is_integer, the call below produces ERL1006 without any explicit specs.
@@ -110,7 +167,7 @@ For example, if leaf:fetch/0 returns {ok, bad}, middle:read/0 extracts the secon
 run() -> leaf:accept(middle:read()).
 ```
 
-The work queue revisits callers when inferred clause domains or returns change. IDE summaries are invalidated transitively after edits. Batch mode reuses only clean input sets by digest of source, headers, analyzer assemblies and callback catalog. The SARIF run properties include cacheHit. Any input change reruns the project analysis. No warning result is cached.
+The work queue revisits callers when inferred clause domains or returns change. IDE summaries are invalidated transitively after edits. Batch mode reuses only clean input sets by digest of source, headers, analyzer assemblies and callback catalog. The SARIF run properties include cacheHit. An input change invalidates affected summaries and their callers. Warnings are checked again.
 
 Inference covers literal and structural types, selected BIFs, list elements, atom-keyed literal maps, tuple destructuring, guarded alternatives, branch joins, simple aliases, bounded type variables and recursion. It widens large unions, deep results and nonconverging cycles to unknown. Dynamic calls, external libraries, higher-order functions, dependent overloads, integer ranges, arbitrary bitstrings and transforms can lose precision. This is a bounded source analysis. The [comparison with OTP Dialyzer](validation/part-2666/README.md) covers a specific fixture.
 

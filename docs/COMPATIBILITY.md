@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2667 - Persistent analysis tables
+
+Erlang.Net table format 1 requires engine 1.0 and OTP 29.2.1. It is independent of OTP Dialyzer PLT files. A restored dependency without an interface remains unknown. A malformed or incompatible advertised table produces ERL1012. Registered runtime MFAs are unchanged. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 Source analysis covers a conservative subset of OTP success typing. The three-module fixture agrees with OTP 29.2.1 Dialyzer on five selected problems. This is not diagnostic parity or a PLT reader. No new runtime exports. [Evidence](validation/part-2666/README.md).

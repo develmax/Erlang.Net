@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2667 - Persistent analysis tables
+
+Erlang.Analysis now owns abstract-form inference, contract checking, persistent tables and restored NuGet interface discovery. The shared editor service and SDK adapt compiler forms to that engine. Packages expose only public summaries. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 The SDK and both IDEs now analyze a graph of compiler forms with bounded iteration, clause domains, flow-sensitive guards, inferred returns and contract checks. MSBuild supports warnings, CI errors, SARIF and reuse of clean input sets. [Evidence](validation/part-2666/README.md).

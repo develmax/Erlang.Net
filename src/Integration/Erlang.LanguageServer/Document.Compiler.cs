@@ -12,25 +12,25 @@ internal sealed partial class Document
         object[] Changes
     );
     private readonly List<Suggestion> suggestions = [];
-    private readonly HashSet<Function> definitions = [];
-    private readonly Dictionary<Function, object> contracts = [];
-    private readonly HashSet<Function> optional = [];
-    private readonly Dictionary<Function, object> specs = [];
     private readonly List<(string Name, object Position)> behaviours = [];
-    private readonly List<object[]> functions = [];
     private readonly HashSet<(int, string, string)> reported = [];
     private readonly Dictionary<Function, (string File, object Location)> included = [];
-    private readonly List<(Function Function, int Offset)> expandedCalls = [];
     private readonly HashSet<int> expandedLines = [];
     private readonly HashSet<Function> protectedNames = [];
-    private bool parsed;
-    private bool incomplete;
     private bool analyzed;
-    public HashSet<string> Dependencies { get; } = [];
 
-    private static int Number(object n) => Convert.ToInt32(n);
+    internal override IEnumerable<object> Items(object input) => Each(input);
 
-    private int SourceOffset(object location)
+    internal override int? Definition(Function key) => Symbols.FirstOrDefault(x => x.Key == key && x.Definition)?.Start;
+
+    internal override void Prepare(IAnalysisWorkspace workspace)
+    {
+        if (parsed || incomplete || Tokens.Count == 0) return;
+        Expand((Workspace)workspace);
+        if (parsed) IndexForms();
+    }
+
+    internal override int SourceOffset(object location)
     {
         if (location is Link)
             location = Each(location).OfType<object[]>().FirstOrDefault(x => x[0] is "location")?[1] ?? 1L;
@@ -54,7 +54,7 @@ internal sealed partial class Document
         return i < 0 ? Math.Min(at + 1, Text.Length) : Tokens[i].End;
     }
 
-    private void Report(
+    internal override void Report(
         int start,
         string code,
         string message,
@@ -155,6 +155,10 @@ internal sealed partial class Document
                         break;
                     case ["attribute", _, "module", string module]:
                         Module = module;
+                        break;
+                    case ["attribute", _, "import", object[] import] when import is [string owner, var imported]:
+                        foreach (var fn in Each(imported).OfType<object[]>())
+                            Imports[((string)fn[0], Number(fn[1]))] = owner;
                         break;
                     case ["attribute", _, "export", var exports]:
                         foreach (var fn in Each(exports).OfType<object[]>())

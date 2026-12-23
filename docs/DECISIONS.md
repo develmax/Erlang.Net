@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2667 - Persistent analysis tables
+
+Keep Erlang.Analysis free of compiler, IDE and MSBuild references. Use two projections of one versioned format. Keep private inference and invalidation metadata under obj. Package public signatures and summaries with their own library. Read the restored target graph instead of probing the entire NuGet cache. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 Use the existing C# language server in batch mode for build diagnostics, including the same compiler and header tree. Keep analysis in the SDK tool directory. Default to Warning and opt into Error in CI. Memoize document summaries and only cache clean build inputs by content. [Evidence](validation/part-2666/README.md).

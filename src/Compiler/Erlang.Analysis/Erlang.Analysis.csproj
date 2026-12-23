@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../RuntimePackages.props" />
+  <PropertyGroup>
+    <Description>Intermodule Erlang type inference and versioned persistent lookup tables for Erlang abstract forms.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Erlang.LanguageServer" />
+  </ItemGroup>
+</Project>

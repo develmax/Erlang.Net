@@ -1,21 +1,37 @@
-using static Erlang.Compiler.Passes.PassPrimitives;
+namespace Erlang.Analysis;
 
-namespace Erlang.LanguageServer;
-
-internal sealed partial class Document
+public partial class AnalysisModule
 {
     private sealed class FlowGraph
     {
         private const int IterationLimit = 32;
-        internal readonly Dictionary<string, Document> Modules = [];
+        internal readonly Dictionary<string, AnalysisModule> Modules = [];
         internal readonly Dictionary<Function, TypeSignature[]> Results = [];
         internal readonly Dictionary<Function, TypeSignature[]> Contracts = [];
+
+        internal readonly HashSet<Function> External = [];
+
+        internal void Import(PersistentLookupTable table)
+        {
+            var required = Modules.Values.SelectMany(m => m.Dependencies).ToHashSet();
+            foreach (var module in table.Modules)
+            {
+                if (!required.Contains(module.Name) || Modules.ContainsKey(module.Name)) continue;
+                foreach (var fn in module.Functions)
+                {
+                    var key = new Function(module.Name, fn.Name, fn.Arity);
+                    Results[key] = fn.Inferred;
+                    Contracts[key] = fn.Contracts;
+                    External.Add(key);
+                }
+            }
+        }
 
         internal void Solve()
         {
             // Seed known functions at no normal return. Unknown external calls
             // start at top instead. Only reschedule callers on summary changes.
-            var callers = new Dictionary<string, HashSet<Document>>();
+            var callers = new Dictionary<string, HashSet<AnalysisModule>>();
             foreach (var doc in Modules.Values)
             {
                 foreach (var fn in doc.functions)
@@ -31,9 +47,9 @@ internal sealed partial class Document
                 foreach (var (key, spec) in doc.specs)
                     Contracts[key] = doc.ReadSignatures(spec, true).ToArray();
             }
-            var queue = new Queue<Document>(Modules.Values.Reverse());
+            var queue = new Queue<AnalysisModule>(Modules.Values.Reverse());
             var scheduled = queue.ToHashSet();
-            var visits = new Dictionary<Document, int>();
+            var visits = new Dictionary<AnalysisModule, int>();
             while (queue.TryDequeue(out var doc))
             {
                 scheduled.Remove(doc);
@@ -55,13 +71,65 @@ internal sealed partial class Document
     private Dictionary<Function, TypeSignature[]>? summaries;
     private FlowGraph? batch;
 
-    private FlowGraph ResolveGraph(Workspace workspace)
+    internal PersistentLookupTable.Summary Snapshot(bool exports, string? input = null)
+    {
+        var entries = new List<PersistentLookupTable.Entry>();
+        foreach (var (key, inferred) in (summaries ?? []).OrderBy(x => x.Key.Name, StringComparer.Ordinal).ThenBy(x => x.Key.Arity))
+        {
+            if (exports && !Exports.Contains(key)) continue;
+            var contracts = specs.TryGetValue(key, out var spec) ? ReadSignatures(spec, true).ToArray() : [];
+            entries.Add(new(
+                key.Name,
+                key.Arity,
+                exports && contracts.Length > 0 ? [] : inferred,
+                contracts
+            ));
+        }
+
+        var aliases = new Dictionary<string, Shape>();
+        if (exports)
+        {
+            foreach (var key in exportedTypes.OrderBy(k => k.Item1, StringComparer.Ordinal))
+            {
+                if (key.Item2 != 0 || !aliasesByArity.TryGetValue(key, out var definition) || definition.Opaque) continue;
+                remainingTypes = EvaluationBudget;
+                aliases[key.Item1] = Bound(TypeOf(definition.Body, [], external: true));
+            }
+        }
+
+        return new(Module, entries.ToArray())
+        {
+            Aliases = aliases,
+            Callbacks = exports ? contracts.Keys.Except(optional).OrderBy(k => k.Name, StringComparer.Ordinal).ThenBy(k => k.Arity)
+                .Select(k => new PersistentLookupTable.Entry(
+                    k.Name,
+                    k.Arity,
+                    [],
+                    ReadSignatures(contracts[k], true).ToArray()
+                )).ToArray() : [],
+            Input = input,
+            Dependencies = exports ? [] : Dependencies.Order(StringComparer.Ordinal).ToArray()
+        };
+    }
+
+    internal bool Restore(PersistentLookupTable.Summary prior)
+    {
+        var saved = prior.Functions.ToDictionary(x => new Function(Module, x.Name, x.Arity), x => x.Inferred);
+        if (!saved.Keys.ToHashSet().SetEquals(functions.Select(f => new Function(Module, (string)f[2], Number(f[3])))))
+            return false;
+        summaries = saved;
+        Dependencies.UnionWith(prior.Dependencies);
+
+        return true;
+    }
+
+    private FlowGraph ResolveGraph(IAnalysisWorkspace workspace)
     {
         var graph = new FlowGraph();
-        var pending = new Queue<Document>();
+        var pending = new Queue<AnalysisModule>();
         if (workspace.Batch)
         {
-            foreach (var doc in workspace.Documents().Where(x => x.FilePath.EndsWith(".erl")))
+            foreach (var doc in workspace.Sources())
             {
                 graph.Modules.Add(doc.Module, doc);
                 doc.batch = graph;
@@ -76,11 +144,7 @@ internal sealed partial class Document
         while (pending.TryDequeue(out var doc))
         {
             doc.typeWorkspace = workspace;
-            if (!doc.parsed && !doc.incomplete && doc.Tokens.Count != 0)
-            {
-                doc.Expand(workspace);
-                if (doc.parsed) doc.IndexForms();
-            }
+            doc.Prepare(workspace);
             if (doc.incomplete || !doc.parsed) continue;
             foreach (var (key, spec) in doc.specs) doc.signatures[key] = doc.ReadSignatures(spec).ToArray();
             foreach (var name in doc.expandedCalls.Select(x => x.Function.Module).Concat(doc.Imports.Values).Distinct())
@@ -95,6 +159,8 @@ internal sealed partial class Document
             }
         }
 
+        graph.Import(workspace.ReferencesFor(this));
+
         return graph;
     }
 
@@ -103,7 +169,7 @@ internal sealed partial class Document
         if (args.Any(x => x.Kind == "none")) return Bottom;
         bool local = key.Module == Module;
         if (flow == null) return Unknown;
-        if (!local && (!flow.Modules.TryGetValue(key.Module, out var owner) || !owner.Exports.Contains(key)))
+        if (!local && !flow.External.Contains(key) && (!flow.Modules.TryGetValue(key.Module, out var owner) || !owner.Exports.Contains(key)))
             return key.Module == "erlang" ? Builtin(key, args, position) : Unknown;
         var contracts = local && specs.ContainsKey(key)
             ? signatures.GetValueOrDefault(key, [])
@@ -188,10 +254,10 @@ internal sealed partial class Document
             var key = new Function(Module, (string)fn[2], Number(fn[3]));
             var declared = diagnostics ? signatures.GetValueOrDefault(key, []) : [];
             var inferred = new List<TypeSignature>();
-            foreach (var clause in Each(fn[4]).OfType<object[]>())
+            foreach (var clause in Items(fn[4]).OfType<object[]>())
             {
                 var env = new Dictionary<string, Shape>();
-                var patterns = Each(clause[2]).ToArray();
+                var patterns = Items(clause[2]).ToArray();
                 foreach (var pattern in patterns) BindPattern(pattern, Unknown, env);
                 if (!Guards(clause[3], env))
                 {
@@ -208,7 +274,7 @@ internal sealed partial class Document
                 var result = Bound(Sequence(clause[4], env));
                 if (diagnostics && contracts.Length > 0 && contracts.All(x => x.Result.Kind == "none" ? result.Kind is not ("none" or "term") : Disjoint(x.Result, result)))
                     Warn(
-                        ((object[])Each(clause[4]).Last())[1],
+                        ((object[])Items(clause[4]).Last())[1],
                         "return-type",
                         $"{key.Label} returns {result}, expected {string.Join(" | ", contracts.Select(s => s.Result))}."
                     );
@@ -219,7 +285,7 @@ internal sealed partial class Document
                     break;
                 }
                 int identity = -1;
-                if (Each(clause[4]).Last() is object[] last && last is ["var", _, string name])
+                if (Items(clause[4]).Last() is object[] last && last is ["var", _, string name])
                     identity = Array.FindIndex(patterns, p => p is object[] v && v is ["var", _, string arg] && arg == name);
                 inferred.Add(new(patterns.Select(p => Bound(Pattern(p, env))).ToArray(), result, identity));
             }
@@ -239,8 +305,8 @@ internal sealed partial class Document
         }
         if (diagnostics)
             foreach (var (key, types) in graph.Results)
-                if (key.Module == Module || Dependencies.Contains(key.Module) && graph.Modules[key.Module].Exports.Contains(key))
-                    inferredTypes[key] = graph.Contracts.GetValueOrDefault(key, types);
+                if (key.Module == Module || Dependencies.Contains(key.Module) && (graph.External.Contains(key) || graph.Modules[key.Module].Exports.Contains(key)))
+                    inferredTypes[key] = graph.Contracts.GetValueOrDefault(key) is { Length: > 0 } declaredTypes ? declaredTypes : types;
         flow = null;
         checking = false;
 

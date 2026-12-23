@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2667 - Persistent analysis tables
+
+Extend packaged aliases to parameterized types. Track dependency constraints inside previously compiled interfaces when downstream applications override a provider version. Add project-specific IDE selection for non-default assets paths, targets and custom restore layouts. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 Extend success typing to higher-order calls, range and binary constraints, correlated overloaded type variables and project dependency metadata. Compare larger OTP applications and measure missed findings and false positives. Preserve conservative handling of dynamic calls. [Evidence](validation/part-2666/README.md).

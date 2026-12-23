@@ -52,6 +52,7 @@
   </ItemGroup>
   <Import Project="Variants.targets" Condition="'$(_ErlangVariantsImported)' != 'true'" />
   <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackErlangAnalysis</TargetsForTfmSpecificContentInPackage>
     <ErlangAnalysis Condition="'$(ErlangAnalysis)' == ''">Warning</ErlangAnalysis>
   </PropertyGroup>
   <Target Name="AnalyzeErlang" BeforeTargets="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'">
@@ -64,9 +65,14 @@
     <ItemGroup>
       <_ErlangSourceHeader Include="src/**/*.hrl" />
     </ItemGroup>
-    <WriteLinesToFile File="$(_AnalysisDir)analysis.txt" Lines="@(ErlangSource->'%(FullPath)');@(ErlangHeader->'%(FullPath)');@(_ErlangSourceHeader->'%(FullPath)');@(ErlangAnalysisInput->'%(FullPath)')" Overwrite="true" Condition="'$(ErlangAnalysis)' != 'Off'" />
+    <WriteLinesToFile File="$(_AnalysisDir)analysis.txt" Lines="Assets|$(ProjectAssetsFile)|$(TargetFramework);@(ErlangSource->'Own|%(FullPath)');@(ErlangSource->'%(FullPath)');@(ErlangHeader->'%(FullPath)');@(_ErlangSourceHeader->'%(FullPath)');@(ErlangAnalysisInput->'%(FullPath)')" Overwrite="true" Condition="'$(ErlangAnalysis)' != 'Off'" />
     <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.LanguageServer.dll"
       Arguments="--analyze;$(ErlangAnalysis);$(ErlangAnalysisReport);$(_AnalysisDir)analysis.txt" Condition="'$(ErlangAnalysis)' != 'Off'" />
+  </Target>
+  <Target Name="PackErlangAnalysis" DependsOnTargets="AnalyzeErlang" Condition="'$(OutputType)' == 'Library' And '$(ErlangAnalysis)' != 'Off'">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)erlang/analysis.v1.json" Condition="Exists('$(IntermediateOutputPath)erlang/analysis.v1.json')" PackagePath="erlang/$(TargetFramework)/analysis.v1.json" />
+    </ItemGroup>
   </Target>
   <Target Name="CompileErlangProject" Condition="'$(DesignTimeBuild)' != 'true'" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveReferences">
     <Error Condition="'@(ErlangSource)' == ''" Text="Expected ErlangSource items under src/." />

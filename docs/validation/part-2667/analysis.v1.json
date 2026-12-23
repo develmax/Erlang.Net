@@ -1,0 +1,116 @@
+{
+  "Format": 1,
+  "Engine": "1.0",
+  "Otp": "29.2.1",
+  "Modules": [
+    {
+      "Name": "numeric",
+      "Functions": [
+        {
+          "Name": "accept",
+          "Arity": 1,
+          "Inferred": [
+            {
+              "Arguments": [
+                {
+                  "Kind": "integer",
+                  "Value": null,
+                  "Parts": []
+                }
+              ],
+              "Result": {
+                "Kind": "integer",
+                "Value": null,
+                "Parts": []
+              },
+              "Identity": -1
+            }
+          ],
+          "Contracts": []
+        },
+        {
+          "Name": "read",
+          "Arity": 0,
+          "Inferred": [
+            {
+              "Arguments": [],
+              "Result": {
+                "Kind": "atom",
+                "Value": "bad",
+                "Parts": []
+              },
+              "Identity": -1
+            }
+          ],
+          "Contracts": []
+        },
+        {
+          "Name": "typed",
+          "Arity": 1,
+          "Inferred": [],
+          "Contracts": [
+            {
+              "Arguments": [
+                {
+                  "Kind": "integer",
+                  "Value": null,
+                  "Parts": []
+                }
+              ],
+              "Result": {
+                "Kind": "integer",
+                "Value": null,
+                "Parts": []
+              },
+              "Identity": -1
+            }
+          ]
+        }
+      ],
+      "Aliases": {
+        "count": {
+          "Kind": "integer",
+          "Value": null,
+          "Parts": []
+        }
+      },
+      "Callbacks": [],
+      "Input": null,
+      "Dependencies": []
+    },
+    {
+      "Name": "policy",
+      "Functions": [],
+      "Aliases": {},
+      "Callbacks": [
+        {
+          "Name": "apply_value",
+          "Arity": 1,
+          "Inferred": [],
+          "Contracts": [
+            {
+              "Arguments": [
+                {
+                  "Kind": "integer",
+                  "Value": null,
+                  "Parts": []
+                }
+              ],
+              "Result": {
+                "Kind": "integer",
+                "Value": null,
+                "Parts": []
+              },
+              "Identity": -1
+            }
+          ]
+        }
+      ],
+      "Input": null,
+      "Dependencies": []
+    }
+  ],
+  "External": {},
+  "Snapshot": null,
+  "InterfaceHash": null
+}

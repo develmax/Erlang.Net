@@ -9,9 +9,13 @@ internal sealed partial class Document
             int at = SourceOffset(location);
             var candidates = workspace.Modules(name).ToArray();
             var provider = candidates.Length == 1 ? candidates[0] : null;
+            var packaged = candidates.Length == 0
+                ? workspace.ReferencesFor(this).Modules.FirstOrDefault(m => m.Name == name && m.Callbacks.Length > 0)
+                : null;
             Function[]? required = provider != null && provider.contracts.Count > 0
                 ? provider.contracts.Keys.Except(provider.optional).ToArray()
-                : candidates.Length == 0 ? Catalog.Required(name) : null;
+                : packaged?.Callbacks.Select(c => new Function(name, c.Name, c.Arity)).ToArray()
+                    ?? (candidates.Length == 0 ? Catalog.Required(name) : null);
             if (required == null)
             {
                 Report(
@@ -30,6 +34,8 @@ internal sealed partial class Document
                 var key = callback with { Module = Module };
                 protectedNames.Add(key);
                 if (provider != null) CheckContract(key, provider, provider.contracts[callback]);
+                if (packaged != null)
+                    CheckContract(key, name, packaged.Callbacks.Single(c => c.Name == key.Name && c.Arity == key.Arity).Contracts);
                 bool defined = definitions.Contains(key);
                 if (defined && Exports.Contains(key)) continue;
                 if (!defined) create.Add(key);

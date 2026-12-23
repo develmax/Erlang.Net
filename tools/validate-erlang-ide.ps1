@@ -1,5 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$Feed,
+    [string]$PackageProject,
     [string]$CodeExe = (Join-Path $env:LOCALAPPDATA 'Programs/Microsoft VS Code/Code.exe'),
     [string]$Work = (Join-Path ([IO.Path]::GetTempPath()) ("erlang ide " + [Guid]::NewGuid())))
 $ErrorActionPreference = 'Stop'
@@ -8,8 +9,10 @@ $Work = [IO.Path]::GetFullPath($Work)
 New-Item -ItemType Directory $Work | Out-Null
 $previousCache = $env:NUGET_PACKAGES
 $previousReport = $env:ERLANG_IDE_REPORT
+$previousPackage = $env:ERLANG_PLT_PROJECT
 try {
     $env:NUGET_PACKAGES = Join-Path $Work 'cache'
+    $env:ERLANG_PLT_PROJECT = if ($PackageProject) { (Resolve-Path $PackageProject).Path } else { $null }
     $env:ERLANG_IDE_REPORT = Join-Path $Work 'session.txt'
     $app = Join-Path $Work 'sample'
     $sample = "$PSScriptRoot/../examples/SdkDebug"
@@ -36,8 +39,9 @@ try {
     }
     $lines = @(Get-Content $env:ERLANG_IDE_REPORT | Where-Object { $_.StartsWith('PASS ') })
     $lines
-    if ($process.ExitCode -ne 0 -or $lines.Count -ne 15) { throw "VS Code checks failed in $Work" }
+    if ($process.ExitCode -ne 0 -or $lines.Count -ne (15 + [int][bool]$PackageProject)) { throw "VS Code checks failed in $Work" }
 } finally {
     $env:NUGET_PACKAGES = $previousCache
     $env:ERLANG_IDE_REPORT = $previousReport
+    $env:ERLANG_PLT_PROJECT = $previousPackage
 }

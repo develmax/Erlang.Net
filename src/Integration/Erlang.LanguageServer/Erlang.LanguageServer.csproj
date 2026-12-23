@@ -4,6 +4,8 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Using Include="Erlang.Analysis" />
+    <ProjectReference Include="../../Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </ItemGroup>
   <Target Name="BuildOtpCatalog" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'"

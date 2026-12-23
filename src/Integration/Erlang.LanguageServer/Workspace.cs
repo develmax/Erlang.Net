@@ -2,8 +2,12 @@ using System.Collections.Concurrent;
 
 namespace Erlang.LanguageServer;
 
-internal sealed class Workspace : IDisposable
+internal sealed class Workspace : IDisposable, IAnalysisWorkspace
 {
+    IEnumerable<AnalysisModule> IAnalysisWorkspace.Modules(string name) => Modules(name);
+
+    public IEnumerable<AnalysisModule> Sources() => Documents().Where(x => x.FilePath.EndsWith(".erl"));
+
     private static readonly Dictionary<string, string> Libraries = BundledHeaders();
 
     private static Dictionary<string, string> BundledHeaders()
@@ -28,6 +32,30 @@ internal sealed class Workspace : IDisposable
     private readonly HashSet<string> files = new(Paths);
     private readonly Dictionary<string, FileSystemWatcher> watchers = new(Paths);
     private readonly ConcurrentQueue<string> updates = new();
+
+    internal PersistentLookupTable Packages { get; set; } = new();
+
+    private readonly Dictionary<string, (DateTime Stamp, NuGetAnalysis.Resolution Data)> restored = new(Paths);
+    private readonly Dictionary<string, string> manifests = new(Paths);
+
+    public PersistentLookupTable ReferencesFor(AnalysisModule source)
+    {
+        if (Batch || source is not Document doc || !manifests.TryGetValue(doc.FilePath, out var manifest)) return Packages;
+        if (!restored.TryGetValue(manifest, out var state))
+        {
+            var stamp = File.GetLastWriteTimeUtc(manifest);
+            state = (stamp, File.Exists(manifest) ? NuGetAnalysis.Load(manifest) : new(new(), [], []));
+            restored[manifest] = state;
+        }
+        foreach (var warning in state.Data.Warnings) doc.Report(
+            0,
+            "package-table",
+            warning,
+            2
+        );
+
+        return state.Data.Table;
+    }
 
     public bool Batch { get; private set; }
 
@@ -133,6 +161,14 @@ internal sealed class Workspace : IDisposable
 
     public void Refresh()
     {
+        foreach (var (file, state) in restored.ToArray())
+        {
+            if (File.GetLastWriteTimeUtc(file) == state.Stamp) continue;
+            restored.Remove(file);
+            // Closed callees can also depend on packages. Their previous
+            // summaries cannot be reused after a restore.
+            foreach (var path in cache.Keys.ToArray()) Drop(path);
+        }
         var changed = new HashSet<string>(Paths);
         while (updates.TryDequeue(out var path)) changed.Add(path);
         foreach (var path in changed)
@@ -207,7 +243,11 @@ internal sealed class Workspace : IDisposable
             {
                 while (project?.Parent != null && !project.EnumerateFiles("*.erlproj").Any())
                     project = project.Parent;
-                if (project?.Parent != null) Add(project.FullName);
+                if (project?.Parent != null)
+                {
+                    Add(project.FullName);
+                    manifests[path] = Path.Combine(project.FullName, "obj", "project.assets.json");
+                }
                 else if (watchers.Count == 0) Add(folder.FullName);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -218,6 +258,7 @@ internal sealed class Workspace : IDisposable
         if (text == null)
         {
             buffers.Remove(path);
+            manifests.Remove(path);
             if (!File.Exists(path)) files.Remove(path);
             else if (Source(path)) files.Add(path);
         }

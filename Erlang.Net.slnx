@@ -12,6 +12,7 @@
     <Project Path="examples/HelloOtpString/HelloOtpString.csproj" />
   </Folder>
   <Folder Name="/src/Compiler/">
+    <Project Path="src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <Project Path="src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </Folder>
   <Folder Name="/src/Integration/">

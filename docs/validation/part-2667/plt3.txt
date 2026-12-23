@@ -1,0 +1,12 @@
+PASS library includes only exported signatures and inferred results
+PASS direct and transitive restored packages provide inferred and declared types
+PASS warm summaries preserve diagnostics
+PASS changing helper reanalyzes its caller and retains unrelated module
+PASS corrupt local cache rebuilt
+PASS incompatible package format diagnosed in strict mode
+PASS restored tables recover after incompatible input
+PASS packaged public type and required callback, optional callback excluded
+PASS opaque type stays abstract
+PASS independent C# consumer, persisted round trip and removal of provider
+PASS Unified public table in all 1 packages
+PASS Split public table in all 3 packages

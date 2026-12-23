@@ -14,8 +14,6 @@ internal sealed partial class Document
     public HashSet<string> Headers { get; } = [];
     public bool MissingHeader { get; private set; }
     public Dictionary<string, Declaration> Declarations { get; } = [];
-    public HashSet<Function> Exports { get; } = [];
-    public Dictionary<(string Name, int Arity), string> Imports { get; } = [];
     public List<Token> Tokens { get; private set; } = [];
     public HashSet<int> Inactive { get; } = [];
     private readonly Dictionary<string, string> aliases = [];

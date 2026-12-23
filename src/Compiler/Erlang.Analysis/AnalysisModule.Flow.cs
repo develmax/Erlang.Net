@@ -1,8 +1,6 @@
-using static Erlang.Compiler.Passes.PassPrimitives;
+namespace Erlang.Analysis;
 
-namespace Erlang.LanguageServer;
-
-internal sealed partial class Document
+public partial class AnalysisModule
 {
     private static readonly Shape Bottom = new("none");
     private const int UnionLimit = 12;
@@ -85,19 +83,19 @@ internal sealed partial class Document
         return a;
     }
 
-    private static Shape Pattern(object node, Dictionary<string, Shape> env) => node switch
+    private Shape Pattern(object node, Dictionary<string, Shape> env) => node switch
     {
         object[] t when t is ["var", _, string name] => env.GetValueOrDefault(name, Unknown),
         object[] t when t is ["atom", _, string atom] => new("atom", atom),
         object[] t when t is ["integer", _, var n] => new("integer", n.ToString()),
-        object[] t when t is ["tuple", _, var items] => new("tuple", "", Each(items).Select(x => Pattern(x, env)).ToArray()),
+        object[] t when t is ["tuple", _, var items] => new("tuple", "", Items(items).Select(x => Pattern(x, env)).ToArray()),
         object[] t when t is ["map", _, ..] => new("map"),
         object[] t when t is ["nil", _] => new("list", "[]"),
         object[] t when t is ["string", _, _] => new("list"),
         _ => Unknown
     };
 
-    private static bool Refine(object[] test, Dictionary<string, Shape> env)
+    private bool Refine(object[] test, Dictionary<string, Shape> env)
     {
         if (test is ["op", _, "andalso", object[] left, object[] right])
             return Refine(left, env) && Refine(right, env);
@@ -112,7 +110,7 @@ internal sealed partial class Document
         if (test is ["atom", _, "false"]) return false;
         if (test is not ["call", _, object[] target, var args]) return true;
         if (target is ["remote", _, object[] owner, object[] remote] && owner is ["atom", _, "erlang"]) target = remote;
-        if (target is not ["atom", _, string guard] || Each(args).ToArray() is not [object[] arg]) return true;
+        if (target is not ["atom", _, string guard] || Items(args).ToArray() is not [object[] arg]) return true;
         var kind = guard switch
         {
             "is_atom" or "is_integer" or "is_number" or "is_float" or "is_list" or "is_tuple" or
@@ -126,15 +124,15 @@ internal sealed partial class Document
         return type.Kind != "none";
     }
 
-    private static bool Guards(object guards, Dictionary<string, Shape> env)
+    private bool Guards(object guards, Dictionary<string, Shape> env)
     {
-        var alternatives = Each(guards).ToArray();
+        var alternatives = Items(guards).ToArray();
         if (alternatives.Length == 0) return true;
         var possible = new List<Dictionary<string, Shape>>();
         foreach (var sequence in alternatives)
         {
             var trial = new Dictionary<string, Shape>(env);
-            if (Each(sequence).OfType<object[]>().All(test => Refine(test, trial))) possible.Add(trial);
+            if (Items(sequence).OfType<object[]>().All(test => Refine(test, trial))) possible.Add(trial);
         }
         if (possible.Count == 0) return false;
         foreach (var name in env.Keys.ToArray()) env[name] = Join(possible.Select(x => x[name]));
@@ -145,7 +143,7 @@ internal sealed partial class Document
     private Shape Sequence(object body, Dictionary<string, Shape> env)
     {
         var result = Unknown;
-        foreach (var expression in Each(body).OfType<object[]>())
+        foreach (var expression in Items(body).OfType<object[]>())
         {
             if (result.Kind == "none")
             {
@@ -168,10 +166,10 @@ internal sealed partial class Document
         if (input?.Kind == "none") return Bottom;
         var options = new List<Shape>();
         var exits = new List<Dictionary<string, Shape>>();
-        foreach (var clause in Each(alternatives).OfType<object[]>())
+        foreach (var clause in Items(alternatives).OfType<object[]>())
         {
             var local = new Dictionary<string, Shape>(environment);
-            var pattern = Each(clause[2]).FirstOrDefault();
+            var pattern = Items(clause[2]).FirstOrDefault();
             if (input != null && pattern != null)
             {
                 var matched = Narrow(input, Pattern(pattern, local));

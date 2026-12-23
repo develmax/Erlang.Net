@@ -1,10 +1,8 @@
-using static Erlang.Compiler.Passes.PassPrimitives;
+namespace Erlang.Analysis;
 
-namespace Erlang.LanguageServer;
-
-internal sealed partial class Document
+public partial class AnalysisModule
 {
-    private sealed record Shape(string Kind, string? Value = null, params Shape[] Parts)
+    public sealed record Shape(string Kind, string? Value = null, params Shape[] Parts)
     {
         public override string ToString() => Kind switch
         {
@@ -17,19 +15,19 @@ internal sealed partial class Document
         };
     }
 
-    private sealed record TypeSignature(Shape[] Arguments, Shape Result, int Identity = -1);
+    public sealed record TypeSignature(Shape[] Arguments, Shape Result, int Identity = -1);
     private static readonly Shape Unknown = new("term");
     private readonly Dictionary<(string, int), (object Body, string[] Variables, bool Opaque)> aliasesByArity = [];
     private readonly Dictionary<Function, TypeSignature[]> signatures = [];
-    private readonly Dictionary<int, Shape> variableTypes = [];
+    internal readonly Dictionary<int, Shape> variableTypes = [];
     private int remainingTypes = 10000;
-    private readonly HashSet<(string, int)> exportedTypes = [];
-    private Workspace? typeWorkspace;
+    internal readonly HashSet<(string, int)> exportedTypes = [];
+    private IAnalysisWorkspace? typeWorkspace;
 
-    private void RegisterType(object[] alias, bool opaque)
+    internal void RegisterType(object[] alias, bool opaque)
     {
         if (alias is not [string name, var body, var parameters]) return;
-        var names = Each(parameters).OfType<object[]>().Select(x => (string)x[2]).ToArray();
+        var names = Items(parameters).OfType<object[]>().Select(x => (string)x[2]).ToArray();
         aliasesByArity[(name, names.Length)] = (body, names, opaque);
     }
 
@@ -51,7 +49,7 @@ internal sealed partial class Document
         switch (type)
         {
             case ["ann_type", _, var annotations]:
-                return Resolve(Each(annotations).Last());
+                return Resolve(Items(annotations).Last());
             case ["var", _, string variable]:
                 return environment.GetValueOrDefault(variable, Unknown);
             case ["atom", _, string literal]:
@@ -61,12 +59,14 @@ internal sealed partial class Document
             case ["integer", _, var integer]:
                 return new("integer", integer.ToString());
             case ["remote_type", _, var reference]:
-                if (Each(reference).ToArray() is [object[] owner, object[] member, var arguments] &&
+                if (Items(reference).ToArray() is [object[] owner, object[] member, var arguments] &&
                     owner is ["atom", _, string module] && member is ["atom", _, string remote] && typeWorkspace != null)
                 {
                     Dependencies.Add(module);
                     var modules = typeWorkspace.Modules(module).Take(2).ToArray();
-                    var args = Each(arguments).Select(Resolve).ToArray();
+                    var args = Items(arguments).Select(Resolve).ToArray();
+                    if (modules.Length == 0 && args.Length == 0)
+                        return typeWorkspace.ReferencesFor(this).Modules.FirstOrDefault(m => m.Name == module)?.Aliases.GetValueOrDefault(remote) ?? Unknown;
                     if (modules.Length != 1 || !modules[0].exportedTypes.Contains((remote, args.Length))) return Unknown;
                     if (!modules[0].aliasesByArity.TryGetValue((remote, args.Length), out var found) || found.Opaque) return Unknown;
 
@@ -80,7 +80,7 @@ internal sealed partial class Document
 
                 return Unknown;
             case ["user_type", _, string name, var values]:
-                var actual = Each(values).Select(Resolve).ToArray();
+                var actual = Items(values).Select(Resolve).ToArray();
                 if (!aliasesByArity.TryGetValue((name, actual.Length), out var alias)) return Unknown;
                 if (external && alias.Opaque) return Unknown;
 
@@ -96,11 +96,11 @@ internal sealed partial class Document
                 if (kind is "tuple" or "union" or "list" or "nonempty_list")
                 {
                     if (items is "any") return new(kind);
-                    var parts = Each(items).Select(Resolve).ToArray();
+                    var parts = Items(items).Select(Resolve).ToArray();
 
                     return new(kind == "nonempty_list" ? "list" : kind, kind == "tuple" ? "" : null, parts);
                 }
-                if (kind == "binary" && items is Link) return Unknown;
+                if (kind == "binary" && items is not string && Items(items).Any()) return Unknown;
                 if (kind is "integer" or "atom" or "number" or "float" or "binary" or "boolean" or "map" or "pid" or "reference" or "port" or "fun")
                     return new(kind);
                 if (kind is "pos_integer" or "neg_integer" or "non_neg_integer" or "byte" or "char") return new("integer");
@@ -114,18 +114,18 @@ internal sealed partial class Document
     private IEnumerable<TypeSignature> ReadSignatures(object clauses, bool external = false)
     {
         remainingTypes = 10000;
-        foreach (var form in Each(clauses).OfType<object[]>())
+        foreach (var form in Items(clauses).OfType<object[]>())
         {
             var item = form;
             var constraints = new Dictionary<string, Shape>();
             if (item is ["type", _, "bounded_fun", var bounds] &&
-                Each(bounds).ToArray() is [object[] function, var conditions])
+                Items(bounds).ToArray() is [object[] function, var conditions])
             {
                 item = function;
-                foreach (var condition in Each(conditions).OfType<object[]>())
+                foreach (var condition in Items(conditions).OfType<object[]>())
                     if (condition is ["type", _, "constraint", var pair] &&
-                        Each(pair).ToArray() is [object[] op, var relation] && op is ["atom", _, "is_subtype"] &&
-                        Each(relation).ToArray() is [object[] parameter, var type] && parameter is ["var", _, string name])
+                        Items(pair).ToArray() is [object[] op, var relation] && op is ["atom", _, "is_subtype"] &&
+                        Items(relation).ToArray() is [object[] parameter, var type] && parameter is ["var", _, string name])
                         constraints[name] = TypeOf(
                             type,
                             constraints,
@@ -134,9 +134,9 @@ internal sealed partial class Document
                         );
             }
             if (item is not ["type", _, "fun", var list]) continue;
-            var parts = Each(list).ToArray();
+            var parts = Items(list).ToArray();
             if (parts.Length != 2 || parts[0] is not object[] product || product is not ["type", _, "product", var args]) continue;
-            yield return new(Each(args).Select(x => TypeOf(
+            yield return new(Items(args).Select(x => TypeOf(
                 x,
                 constraints,
                 0,
@@ -171,9 +171,13 @@ internal sealed partial class Document
         return a.Value != null && b.Value != null && a.Value != b.Value;
     }
 
-    private void CheckContract(Function key, Document provider, object clauses)
+    internal void CheckContract(Function key, AnalysisModule provider, object clauses)
     {
-        var expected = provider.ReadSignatures(clauses, true).ToArray();
+        CheckContract(key, provider.Module, provider.ReadSignatures(clauses, true).ToArray());
+    }
+
+    internal void CheckContract(Function key, string module, TypeSignature[] expected)
+    {
         if (expected.Length == 0) return;
         if (!specs.TryGetValue(key, out var declared))
         {
@@ -181,18 +185,18 @@ internal sealed partial class Document
 
             return;
         }
-        var symbol = Symbols.FirstOrDefault(x => x.Key == key && x.Definition);
+        var symbol = Definition(key);
         if (symbol != null && ReadSignatures(declared).All(s => expected.All(e =>
             Disjoint(s.Result, e.Result) || s.Arguments.Zip(e.Arguments).Any(pair => Disjoint(pair.First, pair.Second)))))
             Report(
-                symbol.Start,
+                symbol.Value,
                 "callback-type",
-                $"Spec for {key.Label} conflicts with {provider.Module} callback.",
+                $"Spec for {key.Label} conflicts with {module} callback.",
                 2
             );
     }
 
-    private void CheckTypes(Workspace workspace)
+    internal void CheckTypes(IAnalysisWorkspace workspace)
     {
         var graph = batch;
         if (graph == null)
@@ -218,14 +222,14 @@ internal sealed partial class Document
         }
         if (term is ["map", _, var entries])
         {
-            foreach (var entry in Each(entries).OfType<object[]>())
+            foreach (var entry in Items(entries).OfType<object[]>())
                 if (entry is ["map_field_exact", _, object[] key, var value] && key is ["atom", _, string field])
                     BindPattern(value, MapValue(shape, field), env);
         }
         if (term is ["tuple", _, var fields])
         {
             int index = 0;
-            foreach (var field in Each(fields))
+            foreach (var field in Items(fields))
             {
                 BindPattern(field, shape.Kind == "tuple" && index < shape.Parts.Length ? shape.Parts[index] : Unknown, env);
                 index++;
@@ -287,7 +291,7 @@ internal sealed partial class Document
 
                 return Bound(new("list", "+", Join(elementsInList)));
             case ["bin", _, var elements]:
-                return Each(elements).OfType<object[]>().All(e => e.Length == 5 && e[3] is "default" && e[4] is "default")
+                return Items(elements).OfType<object[]>().All(e => e.Length == 5 && e[3] is "default" && e[4] is "default")
                     ? new("binary") : Unknown;
             case ["case", _, object[] input, var cases]:
                 return BranchType(
@@ -299,7 +303,7 @@ internal sealed partial class Document
             case ["try", _, var expressions, var success, var failures, var after]:
                 var normal = new Dictionary<string, Shape>(env);
                 var valueOfTry = Sequence(expressions, normal);
-                if (Each(success).Any()) valueOfTry = BranchType(success, normal, valueOfTry);
+                if (Items(success).Any()) valueOfTry = BranchType(success, normal, valueOfTry);
                 var caught = BranchType(failures, new(env));
                 if (Sequence(after, new(env)).Kind == "none") return Bottom;
 
@@ -316,7 +320,7 @@ internal sealed partial class Document
             case ["string", _, _] or ["lc", _, _, _]: return new("list");
             case ["map", _, var entries]:
                 var fieldsByName = new Dictionary<string, Shape>();
-                foreach (var entry in Each(entries).OfType<object[]>())
+                foreach (var entry in Items(entries).OfType<object[]>())
                 {
                     if (entry is not [_, _, object[] field, object[] item] || field is not ["atom", _, string label]) return new("map");
                     fieldsByName[label] = new("field", label, Infer(item, env));
@@ -331,7 +335,7 @@ internal sealed partial class Document
 
                 return value;
             case ["tuple", _, var fields]:
-                var values = Each(fields).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
+                var values = Items(fields).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
 
                 return values.Any(x => x.Kind == "none") ? Bottom : Bound(new("tuple", "", values));
             case ["match", _, var pattern, object[] right]:
@@ -355,7 +359,7 @@ internal sealed partial class Document
                     target = remote;
                 }
                 if (target is not ["atom", _, string called]) break;
-                var actual = Each(args).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
+                var actual = Items(args).OfType<object[]>().Select(x => Infer(x, env)).ToArray();
                 if (expr[2] is object[] { Length: 3 })
                     module = Imports.GetValueOrDefault((called, actual.Length), Module);
 
@@ -369,7 +373,7 @@ internal sealed partial class Document
         return Unknown;
     }
 
-    private string DescribeTypes(Function key)
+    internal string DescribeTypes(Function key)
     {
         if (!signatures.TryGetValue(key, out var choices) && !inferredTypes.TryGetValue(key, out choices)) return "";
 

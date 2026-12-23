@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Part 2667 - Persistent analysis tables
+
+Reviewed the existing C# AnalysisCommand, Workspace, compiler forms adapter and SDK split packaging. Consulted the installed OTP 29.2.1 dialyzer_cplt implementation for version checks. Use an original Apache-2.0 implementation with .NET 10 collections, System.Text.Json, SHA-256 and same-directory temporary files. No new external dependency, OTP table reader, native runtime requirement or additional upstream code. [Evidence](validation/part-2667/README.md).
+
 ## Part 2666 - Intermodule source analysis
 
 Inspected Erlang.Net Document.Types, Workspace and BeamPassCompiler.AnalyzeSource (Apache-2.0), the installed OTP 29.2.1 dialyzer_succ_typings module (upstream Apache-2.0) and the .NET SDK ToolTask pipeline. Use original C# transfer functions and BCL collections, JSON and SHA-256. The existing compiler supplies EPP and lint. Dialyzer remains a validation oracle only. No new NuGet dependency or OTP source copy. The SDK includes the existing OTP license for bundled headers. [Evidence](validation/part-2666/README.md).

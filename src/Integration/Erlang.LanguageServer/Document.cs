@@ -2,13 +2,12 @@ using Erlang.Compiler;
 
 namespace Erlang.LanguageServer;
 
-internal sealed partial class Document
+internal sealed partial class Document : AnalysisModule
 {
     private readonly List<int> lines = [0];
     public List<Occurrence> Symbols { get; } = [];
     public List<object> Diagnostics { get; } = [];
     public string Text { get; }
-    public string Module { get; private set; }
 
     public Document(
         string path,

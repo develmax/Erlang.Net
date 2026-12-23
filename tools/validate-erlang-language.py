@@ -448,6 +448,20 @@ run() ->
         assert codes(result) == ["return-type"], result
         call("textDocument/didClose", textDocument=dict(uri=target))
         print("PASS standalone src buffer resolves sibling module from nearest erlproj")
+    if options.package_project:
+        app = options.package_project.resolve()
+        assert (app / "obj/project.assets.json").exists()
+        assert not list(app.rglob("numeric.erl")) and not list(app.rglob("bridge.erl"))
+        source = app / "src/client.erl"
+        doc = dict(uri=source.as_uri())
+        text = source.read_text(encoding="utf-8-sig")
+        result = call("textDocument/didOpen", textDocument=dict(**doc, text=text))
+        assert codes(result) == ["impossible-call", "argument-type"], result
+        hover = query("hover", "accept")["contents"]["value"]
+        assert "integer()" in hover, hover
+        fixed = text.replace("helper:load()", "1").replace("typed(bad)", "typed(2)")
+        assert not codes(change(dict(text=fixed)))
+        print("PASS source-free direct and transitive package diagnostics, hover and unsaved recovery")
     call("shutdown")
     call("exit")
     assert proc.wait(timeout=5) == 0
@@ -455,6 +469,7 @@ run() ->
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--erlc", help="Also compile the edited fixtures with this OTP erlc")
+parser.add_argument("--package-project", type=Path, help="App folder from validate-erlang-plt.ps1")
 parser.add_argument("--server", type=Path, default=server, help="Test a packaged language server")
 options = parser.parse_args()
 server = options.server.resolve()

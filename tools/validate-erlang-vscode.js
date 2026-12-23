@@ -155,6 +155,15 @@ exports.run = async function () {
         }
         vscode.debug.removeBreakpoints([bp]);
         log('PASS VS Code sessions terminated');
+        if (process.env.ERLANG_PLT_PROJECT) {
+            const client = vscode.Uri.file(path.join(process.env.ERLANG_PLT_PROJECT, 'src', 'client.erl'));
+            await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(client));
+            const findings = () => vscode.languages.getDiagnostics(client).map(d => d.code).sort();
+            for (let i = 0; i < 100 && findings().length !== 2; i++)
+                await new Promise(resolve => setTimeout(resolve, 50));
+            assert.deepEqual(findings(), ['argument-type', 'impossible-call']);
+            log('PASS VS Code source-free NuGet argument and inferred call diagnostics');
+        }
     } catch (e) {
         log(e.stack);
         throw e;
