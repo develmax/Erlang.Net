@@ -1,5 +1,9 @@
 # Compatibility overview
 
+## Part 2675 - PR 165 source verification and review
+
+MSBuild task names, public namespaces, analysis codes, messages, locations and severities are preserved. Updated source bindings cover the current modular SDK.
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Library and tool packages now have sibling .snupkg archives when they contain managed build outputs with Portable PDBs. Package identities and runtime dependencies remain unchanged. Regenerate older OTP CLR package inputs to supply matching symbols.

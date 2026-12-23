@@ -10,12 +10,12 @@ public partial class AnalysisModule
     private bool checking;
     private FlowGraph? flow;
 
-    private void Warn(object position, string code, string message)
+    private void Warn(object position, (string Code, string Message) diagnostic)
     {
         if (checking) Report(
             SourceOffset(position),
-            code,
-            message,
+            diagnostic.Code,
+            diagnostic.Message,
             2
         );
     }
@@ -199,7 +199,7 @@ public partial class AnalysisModule
         {
             if (result.Kind == "none")
             {
-                Warn(expression[1], "unreachable-expression", "The preceding expression cannot return normally.");
+                Warn(expression[1], AnalysisDiagnostics.UnreachableExpression());
                 break;
             }
             result = Infer(expression, env);
@@ -225,7 +225,7 @@ public partial class AnalysisModule
             var local = new Dictionary<string, Shape>(remaining);
             if (!reachable)
             {
-                Warn(clause[1], "unreachable-clause", "Earlier conditions cover all remaining values.");
+                Warn(clause[1], AnalysisDiagnostics.CoveredClause());
                 continue;
             }
             var pattern = Items(clause[2]).FirstOrDefault();
@@ -235,7 +235,7 @@ public partial class AnalysisModule
                 var matched = Narrow(residual, Pattern(pattern, local));
                 if (matched.Kind == "none")
                 {
-                    Warn(clause[1], "unreachable-clause", $"Pattern cannot match {input}.");
+                    Warn(clause[1], AnalysisDiagnostics.UnreachablePattern(input));
                     continue;
                 }
                 BindPattern(pattern, matched, local);
@@ -248,7 +248,7 @@ public partial class AnalysisModule
                     bool positive = label[2] is "true";
                     if (!(positive ? Refine(source, local) : Reject(source, local)))
                     {
-                        Warn(clause[1], "unreachable-clause", "Condition cannot match this branch.");
+                        Warn(clause[1], AnalysisDiagnostics.UnreachableBranch());
                         continue;
                     }
                     reachable = positive ? Reject(source, remaining) : Refine(source, remaining);
@@ -260,7 +260,7 @@ public partial class AnalysisModule
                 Items(guardList).ToArray() is [object[] single]) reachable = Reject(single, remaining);
             if (!Guards(clause[3], local))
             {
-                Warn(clause[1], "impossible-guard", "Guard cannot succeed for these bindings.");
+                Warn(clause[1], AnalysisDiagnostics.ImpossibleGuard());
                 continue;
             }
             var result = Sequence(clause[4], local);

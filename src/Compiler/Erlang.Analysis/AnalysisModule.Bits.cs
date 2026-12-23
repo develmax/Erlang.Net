@@ -94,7 +94,7 @@ public partial class AnalysisModule
             }
             else if (!pattern && Disjoint(source, bits ? Bits(0, size is "default" ? unit : 1) : new(floating ? "number" : "integer")))
             {
-                Warn(pos, "bad-segment", $"Incompatible binary segment value {source}.");
+                Warn(pos, AnalysisDiagnostics.BinarySegment(source));
 
                 return Bottom;
             }

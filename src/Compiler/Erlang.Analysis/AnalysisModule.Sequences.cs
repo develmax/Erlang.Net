@@ -45,7 +45,7 @@ public partial class AnalysisModule
                     Unknown,
                     Unknown
                 )))
-                    Warn(position, "callback-result", $"lists:{name}/3 callback must return a pair, got {current}.");
+                    Warn(position, AnalysisDiagnostics.CallbackPair(name, current));
 
                 return Unknown;
             }
@@ -78,7 +78,7 @@ public partial class AnalysisModule
         var list = args[^1];
         if (Disjoint(list, new("list")))
         {
-            Warn(position, "argument-type", $"lists:{name}/{args.Length} expects a list, got {list}.");
+            Warn(position, AnalysisDiagnostics.ListArgument(name, args.Length, list));
 
             return Bottom;
         }
@@ -105,7 +105,7 @@ public partial class AnalysisModule
                 Unknown
             )))
             {
-                Warn(position, "callback-result", $"lists:{name}/3 callback must return a pair, got {result}.");
+                Warn(position, AnalysisDiagnostics.CallbackPair(name, result));
 
                 return Bottom;
             }
@@ -134,7 +134,7 @@ public partial class AnalysisModule
         var required = new Shape(name == "flatmap" ? "list" : "boolean");
         if (Disjoint(result, required))
         {
-            Warn(position, "callback-result", $"lists:{name}/2 callback must return {required}, got {result}.");
+            Warn(position, AnalysisDiagnostics.CallbackResult(name, required, result));
 
             return Bottom;
         }

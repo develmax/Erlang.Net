@@ -1,5 +1,9 @@
 # Semantic differences
 
+## Part 2675 - PR 165 source verification and review
+
+The PR #165 fixes change file organization and source verification. They do not change the OTP baseline or assert new VM behavior.
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Current, New and Changed describe bounded debugger previews at stops. They do not compare full Erlang terms. Portable PDBs describe CLR assemblies, including wrappers for embedded BEAM. They do not replace Erlang source maps or provide native symbols.

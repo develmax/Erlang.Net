@@ -216,7 +216,7 @@ public partial class AnalysisModule
             };
             if (Disjoint(args[0], new(required)) || key.Name is "hd" or "tl" && args[0].Kind == "list" && args[0].Value == "[]")
             {
-                Warn(position, "impossible-call", $"erlang:{key.Label} cannot accept {args[0]}.");
+                Warn(position, AnalysisDiagnostics.BifArgument(key.Label, args[0]));
 
                 return Bottom;
             }
@@ -226,7 +226,7 @@ public partial class AnalysisModule
             int.TryParse(index.Value, out int n) && tuple.Kind == "tuple" && tuple.Value != null)
         {
             if (n > 0 && n <= tuple.Parts.Length) return tuple.Parts[n - 1];
-            Warn(position, "impossible-call", $"Tuple of arity {tuple.Parts.Length} has no element {n}.");
+            Warn(position, AnalysisDiagnostics.MissingElement(tuple.Parts.Length, n));
 
             return Bottom;
         }
@@ -266,7 +266,7 @@ public partial class AnalysisModule
                 else SeedParameters(patterns, env, "P");
                 if (!Guards(clause[3], env))
                 {
-                    Warn(clause[1], "impossible-guard", "Contradictory guards exclude this clause.");
+                    Warn(clause[1], AnalysisDiagnostics.ContradictoryGuards());
                     continue;
                 }
                 var domain = patterns.Select(p => Pattern(p, env)).ToArray();
@@ -280,8 +280,7 @@ public partial class AnalysisModule
                 if (diagnostics && contracts.Length > 0 && contracts.All(x => x.Result.Kind == "none" ? result.Kind is not ("none" or "term") : Disjoint(x.Result, result)))
                     Warn(
                         ((object[])Items(clause[4]).Last())[1],
-                        "return-type",
-                        $"{key.Label} returns {result}, expected {string.Join(" | ", contracts.Select(s => s.Result))}."
+                        AnalysisDiagnostics.ReturnType(key.Label, result, contracts)
                     );
                 if (widen || incomplete || remainingTypes <= 0)
                 {
@@ -296,10 +295,10 @@ public partial class AnalysisModule
             }
             if (diagnostics)
             {
-                if (remainingTypes <= 0) Warn(fn[1], "analysis", $"Analysis budget exhausted for {key.Label}.");
+                if (remainingTypes <= 0) Warn(fn[1], AnalysisDiagnostics.Budget(key.Label));
                 foreach (var spec in declared)
                     if (inferred.Count > 0 && inferred.All(i => i.Arguments.Zip(spec.Arguments).Any(p => Disjoint(p.First, p.Second))))
-                        Warn(fn[1], "contract-domain", $"No clause of {key.Label} accepts the declared arguments.");
+                        Warn(fn[1], AnalysisDiagnostics.ContractDomain(key.Label));
                 continue;
             }
             var old = graph.Results[key];

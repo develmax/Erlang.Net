@@ -1,5 +1,9 @@
 # Next steps
 
+## Part 2675 - PR 165 source verification and review
+
+Check the remote workflow results for the current PR #165 revision. Local passive checks only establish source consistency.
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Verify symbol loading against a staging symbol server and evaluate source retrieval for generated modules. Exercise the picker with additional Visual Studio accessibility themes.

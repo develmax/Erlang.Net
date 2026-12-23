@@ -1,5 +1,9 @@
 # Project progress
 
+## Part 2675 - PR 165 source verification and review
+
+PR #165 source checks now follow the split runtime and current build inputs. Split the SDK and debugger types by file and centralized analysis diagnostics. See [checks](validation/part-2675/README.md).
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Visual Studio now previews Current, New and Changed values in the editor settings and explains their scope on hover. Local pack operations emit matching portable symbol packages. See [validation](validation/part-2674/README.md).

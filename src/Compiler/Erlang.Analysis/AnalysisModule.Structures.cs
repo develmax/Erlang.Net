@@ -76,7 +76,7 @@ public partial class AnalysisModule
         var expected = RecordShape(name, new List<object>(), _ => Unknown);
         if (Disjoint(value, expected))
         {
-            Warn(pos, "bad-record", $"Expected #{name}{{}}, got {value}.");
+            Warn(pos, AnalysisDiagnostics.Record(name, value));
 
             return Bottom;
         }
@@ -136,7 +136,7 @@ public partial class AnalysisModule
             }
             if (update && entry[0] is "map_field_exact" && closed && !fields.ContainsKey(field))
             {
-                Warn(entry[1], "missing-key", $"Map has no key {field} for exact update.");
+                Warn(entry[1], AnalysisDiagnostics.UpdateKey(field));
 
                 return Bottom;
             }
@@ -159,7 +159,7 @@ public partial class AnalysisModule
             return field.Kind == "optional" && fallback != null ? Join([field.Parts[0], fallback]) : field.Parts[0];
         if (map.Value != "closed") return Unknown;
         if (fallback != null) return fallback;
-        Warn(pos, "missing-key", $"Map has no key {key}.");
+        Warn(pos, AnalysisDiagnostics.MissingKey(key));
 
         return Bottom;
     }

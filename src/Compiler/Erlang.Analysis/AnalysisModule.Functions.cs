@@ -195,7 +195,7 @@ public partial class AnalysisModule
             position,
             out var result
         )) return result;
-        Warn(position, "callback-argument", $"Cannot invoke {callable} with ({string.Join(", ", args.AsEnumerable())}).");
+        Warn(position, AnalysisDiagnostics.CallbackArgument(callable, args));
 
         return Bottom;
     }

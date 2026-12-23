@@ -3,30 +3,6 @@ using Erlang;
 using Erlang.Compiler;
 using static ApplicationTerms;
 
-internal sealed record Requirement(
-    string Name,
-    string Version,
-    bool External,
-    bool Optional
-);
-internal sealed record ApplicationIndex(
-    string Name,
-    string Version,
-    string[] Modules,
-    string[] Files,
-    Requirement[] Dependencies
-)
-{
-    public string DirectoryName => "lib/" + Name + "-" + Version;
-}
-
-internal sealed record ApplicationFile(
-    string Path,
-    string RelativePath,
-    string Scope,
-    string Package = ""
-);
-
 internal sealed class Applications
 {
     private readonly string output;

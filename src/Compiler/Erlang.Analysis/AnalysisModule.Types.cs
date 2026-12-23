@@ -251,12 +251,15 @@ public partial class AnalysisModule
         var symbol = Definition(key);
         if (symbol != null && ReadSignatures(declared).All(s => expected.All(e =>
             Disjoint(s.Result, e.Result) || s.Arguments.Zip(e.Arguments).Any(pair => Disjoint(pair.First, pair.Second)))))
+        {
+            var diagnostic = AnalysisDiagnostics.CallbackType(key.Label, module);
             Report(
                 symbol.Value,
-                "callback-type",
-                $"Spec for {key.Label} conflicts with {module} callback.",
+                diagnostic.Code,
+                diagnostic.Message,
                 2
             );
+        }
     }
 
     internal void CheckTypes(IAnalysisWorkspace workspace)
@@ -342,13 +345,13 @@ public partial class AnalysisModule
                     var required = new Shape(op is "div" or "rem" ? "integer" : "number");
                     if (Disjoint(lhs, required) || Disjoint(rhs, required))
                     {
-                        Warn(expr[1], "bad-arithmetic", $"Operator {op} cannot accept {lhs} and {rhs}.");
+                        Warn(expr[1], AnalysisDiagnostics.Operands(op, lhs, rhs));
 
                         return Bottom;
                     }
                     if (op is "/" or "div" or "rem" && rhs is { Kind: "integer", Value: "0" })
                     {
-                        Warn(expr[1], "bad-arithmetic", $"Operator {op} has a zero divisor.");
+                        Warn(expr[1], AnalysisDiagnostics.ZeroDivisor(op));
 
                         return Bottom;
                     }
@@ -408,7 +411,7 @@ public partial class AnalysisModule
                 var initial = Infer(origin, env);
                 if (Disjoint(initial, new("map")))
                 {
-                    Warn(expr[1], "impossible-match", $"Cannot update non-map {initial}.");
+                    Warn(expr[1], AnalysisDiagnostics.MapUpdate(initial));
 
                     return Bottom;
                 }
@@ -476,7 +479,7 @@ public partial class AnalysisModule
                 if (shape.Kind == "none") return Bottom;
                 if (Disjoint(Pattern(pattern, env), shape))
                 {
-                    Warn(expr[1], "impossible-match", $"Pattern cannot match {shape}.");
+                    Warn(expr[1], AnalysisDiagnostics.Match(shape));
 
                     return Bottom;
                 }
@@ -526,7 +529,7 @@ public partial class AnalysisModule
                 {
                     if (Disjoint(binary, Bits(0, 1)))
                     {
-                        Warn(pos, "bad-segment", $"{called}/1 requires a bitstring.");
+                        Warn(pos, AnalysisDiagnostics.Bitstring(called));
 
                         return Bottom;
                     }

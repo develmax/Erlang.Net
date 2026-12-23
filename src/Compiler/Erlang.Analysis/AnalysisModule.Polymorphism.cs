@@ -102,7 +102,7 @@ public partial class AnalysisModule
         {
             if (parts.Any(p => Disjoint(p, new("number"))))
             {
-                Warn(position, "bad-arithmetic", $"Numeric expression cannot accept {parts[0]} and {parts[1]}.");
+                Warn(position, AnalysisDiagnostics.NumericOperands(parts[0], parts[1]));
 
                 return Bottom;
             }
@@ -149,11 +149,11 @@ public partial class AnalysisModule
         if (options.Count > 0) return Join(options);
         if (declared)
         {
-            Warn(position, "argument-type", $"Arguments do not match any spec for {key.Module}:{key.Label}.");
+            Warn(position, AnalysisDiagnostics.ArgumentType(key.Module, key.Label));
 
             return Unknown;
         }
-        Warn(position, "impossible-call", $"No clause of {key.Module}:{key.Label} accepts ({string.Join(", ", args.AsEnumerable())}).");
+        Warn(position, AnalysisDiagnostics.CallDomain(key.Module, key.Label, args));
 
         return Bottom;
     }
