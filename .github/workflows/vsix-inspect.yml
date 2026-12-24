@@ -23,8 +23,10 @@ jobs:
             <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" />
             <Target Name="Package">
               <ItemGroup>
-                <Payload Include="$(Stage)\**\*" Exclude="$(Stage)\extension.vsixmanifest;$(Stage)\[Content_Types].xml">
-                  <VSIXSubPath>%(RecursiveDir)</VSIXSubPath>
+                <SourceFile Include="$(Stage)\**\*" Exclude="$(Stage)\extension.vsixmanifest;$(Stage)\[Content_Types].xml" />
+                <Payload Include="@(SourceFile)">
+                  <VSIXSubPath>%(SourceFile.RecursiveDir)</VSIXSubPath>
+                  <TargetPath>%(SourceFile.RecursiveDir)%(SourceFile.Filename)%(SourceFile.Extension)</TargetPath>
                 </Payload>
               </ItemGroup>
               <GenerateFileManifest FileItems="@(Payload)" FileManifest="$(Stage).files.json" />
@@ -38,7 +40,9 @@ jobs:
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\result")
           $m = Get-Content result/manifest.json -Raw | ConvertFrom-Json
           $m.files.Count
-          $m.files | Select-Object -First 5
+          $m.files | Select-Object -First 5 | Format-List | Out-String | Write-Host
+          Get-ChildItem result -Filter console.zip -Recurse | ForEach-Object FullName
+          (Get-Content stage.files.json -Raw).Substring(0,540)
           Get-ChildItem stage -File -Recurse | ForEach-Object {
             $name = [IO.Path]::GetRelativePath("$pwd\stage",$_.FullName)
             if ($name -notin '[Content_Types].xml','extension.vsixmanifest' -and (Get-FileHash -LiteralPath $_.FullName).Hash -ne (Get-FileHash -LiteralPath "result\$name").Hash) {throw $name}
