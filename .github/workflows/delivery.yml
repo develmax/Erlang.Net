@@ -397,9 +397,30 @@ jobs:
             if ($id.Id -cne 'Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361' -or
                 $id.Version -cne $env:VS_VERSION -or $id.Publisher -cne $manifest.publisher) { throw 'Unexpected VSIX identity' }
           } finally { $zip.Dispose() }
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
-          $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
-          if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
+          # 18.13.1091 fails uploads with VS30063 even after a successful OIDC exchange.
+          # https://github.com/madskristensen/publish-marketplace/issues/4
+          $version = '18.12.1606'
+          $dir = Join-Path $env:RUNNER_TEMP 'publisher'
+          $package = "$dir.nupkg"
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.vssdk.buildtools/$version/microsoft.vssdk.buildtools.$version.nupkg" -OutFile $package
+          dotnet nuget verify $package --all
+          if ($LASTEXITCODE) { throw 'Cannot verify signed VS publisher package' }
+          [IO.Compression.ZipFile]::ExtractToDirectory($package, $dir)
+          $tools = @(Get-ChildItem $dir -Filter VsixPublisher.exe -Recurse)
+          if ($tools.Count -ne 1) { throw 'Expected one VsixPublisher executable' }
+          $tool = $tools[0].FullName
+          # Align the private copy's MSAL binding with the assembly bundled by BuildTools.
+          $msal = Join-Path $tools[0].DirectoryName 'lib\Microsoft.Identity.Client.dll'
+          if (Test-Path $msal) {
+            $assembly = [Reflection.AssemblyName]::GetAssemblyName($msal)
+            $config = [xml](Get-Content "$tool.config" -Raw)
+            $binding = $config.configuration.runtime.assemblyBinding
+            $ns = 'urn:schemas-microsoft-com:asm.v1'
+            $node = $binding.SelectSingleNode("*[*[local-name()='assemblyIdentity' and @name='Microsoft.Identity.Client']]")
+            if (!$node) { $node = $binding.AppendChild($config.CreateElement('dependentAssembly', $ns)) }
+            $node.InnerXml = "<assemblyIdentity xmlns='$ns' name='Microsoft.Identity.Client' publicKeyToken='0a613f4dd989e8ae' culture='neutral'/><bindingRedirect xmlns='$ns' oldVersion='0.0.0.0-$($assembly.Version)' newVersion='$($assembly.Version)'/>"
+            $config.Save("$tool.config")
+          }
           "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
           Write-Host "VsixPublisher $((Get-Item $tool).VersionInfo.FileVersion)"
           Copy-Item dist/marketplace.json source/tools/Build/marketplace.json
@@ -429,38 +450,15 @@ jobs:
           }
           $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("OAuth:$credential"))
           Write-Host "::add-mask::$basic"
-          $headers = @{ Authorization="Basic $basic"; Accept='application/json' }
-          $root = 'https://marketplace.visualstudio.com/_apis'
-          $publisher = $env:MARKETPLACE_PUBLISHER
-          $checks = [ordered]@{
-            Session = "$root/connectionData?connectOptions=0&lastChangeId=-1&lastChangeId64=-1"
-            Roles = "$root/securityroles/scopes/gallery.publisher/roleassignments/resources/${publisher}?api-version=7.1-preview.1"
-            Publisher = "$root/gallery/publishers/${publisher}?api-version=7.2-preview.1"
-            ExistingListing = "$root/gallery/publishers/$publisher/extensions/erlang-net?api-version=7.2-preview.1"
-          }
-          foreach ($check in $checks.GetEnumerator()) {
-            $probe = Invoke-WebRequest -Uri $check.Value -Headers $headers -SkipHttpErrorCheck -MaximumRedirection 0
-            Write-Host "$($check.Key) HTTP $($probe.StatusCode)"
-            if ($check.Key -eq 'Session' -and $probe.StatusCode -eq 200) {
-              $user = ($probe.Content | ConvertFrom-Json).authenticatedUser
-              Write-Host "Authenticated identity present: $([bool]($user.id -and $user.id -ne [guid]::Empty -and $user.providerDisplayName -ne 'Anonymous'))"
-            }
-          }
           $url = "https://marketplace.visualstudio.com/_apis/gallery/publishers/$env:MARKETPLACE_PUBLISHER/extensions/ErlangNet?api-version=7.2-preview.1"
           $response = Invoke-WebRequest -Uri $url -Headers @{Authorization="Basic $basic";Accept='application/json'} -SkipHttpErrorCheck -MaximumRedirection 0
           Write-Host "Gallery lookup HTTP $($response.StatusCode)"
+          if ($response.StatusCode -notin 200,404) { throw 'Cannot check Marketplace listing' }
           if ($response.StatusCode -eq 200) {
             $listing = $response.Content | ConvertFrom-Json
             if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
           }
-          if ($env:TOKEN) {
-            Write-Host 'Publishing with the release environment PAT'
-            $auth = @('-personalAccessToken', $env:TOKEN)
-          } else {
-            Write-Host 'Publishing with native VsixPublisher OIDC'
-            $auth = @('-oidc')
-          }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json @auth
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
           if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
   publish-github:
     needs: collect
