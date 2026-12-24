@@ -119,3 +119,7 @@ Publishing across registries is not atomic. Record which destinations succeeded.
 ## Documentation hosting
 
 Enable Pages with GitHub Actions as its source. Enable Wiki and initialize it once with a Home page if the wiki repository is empty. The documentation workflow builds a preview on pull requests and deploys on main. The Wiki job replaces generated chapters including Home and preserves unrelated pages. Run the handbook workflow from main after enabling either destination.
+
+### Visual Studio recovery from a GitHub release
+
+Push a fresh lightweight tag such as `v0.1.1-vsretry.1` on the reviewed recovery workflow commit. Only the Visual Studio publisher runs. The original lightweight version tag must be on main. The job downloads the published VSIX and listing manifest, checks both against SHA256SUMS and reads the overview from the original commit. It rejects mismatched identities and versions. Check the existing listing before each retry. Use a new attempt number only for workflow changes. For credential changes rerun the failed job. Keep both the original release and its tag intact.

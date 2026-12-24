@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
+    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
     name: Build .NET 10 and verify both package targets
     needs: solution-net11
     runs-on: windows-2025-vs2026
@@ -74,6 +75,7 @@ jobs:
           path: artifacts/delivery/
           if-no-files-found: error
   solution-net11:
+    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
     name: Build solution (.NET 11)
     runs-on: windows-2025-vs2026
     timeout-minutes: 90
@@ -110,6 +112,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   standalone:
+    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
     name: Compiler (${{ matrix.rid }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
@@ -160,6 +163,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   collect:
+    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
     needs: [build, solution-net11, standalone]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -212,7 +216,7 @@ jobs:
           retention-days: 7
   publish-nuget:
     needs: collect
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'nuget')
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'nuget')
     runs-on: windows-2025
     timeout-minutes: 45
     environment: release
@@ -251,7 +255,7 @@ jobs:
           }
   publish-packages:
     needs: collect
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'packages')
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'packages')
     runs-on: windows-2025
     timeout-minutes: 45
     environment: release
@@ -287,7 +291,7 @@ jobs:
           }
   publish-vscode:
     needs: collect
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'vscode')
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'vscode')
     runs-on: windows-2025
     timeout-minutes: 45
     environment: release
@@ -325,7 +329,11 @@ jobs:
           & $env:CODE_PUBLISHER publish --packagePath $file --skip-duplicate @auth
   publish-visualstudio:
     needs: collect
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'visualstudio')
+    if: >-
+      !cancelled() && github.ref_type == 'tag' &&
+      ((needs.collect.result == 'success' && !contains(github.ref_name, '-vsretry.') &&
+        (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'visualstudio')) ||
+       (needs.collect.result == 'skipped' && github.event_name == 'push' && !github.event.deleted && contains(github.ref_name, '-vsretry.')))
     runs-on: windows-2025-vs2026
     timeout-minutes: 45
     environment: release
@@ -333,28 +341,68 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Resolve original release on main
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cmatch '^(v\d+\.\d+\.\d+)-vsretry\.[1-9]\d*$') {
+            $tag = $Matches[1]
+            $base = gh api "repos/$env:GITHUB_REPOSITORY/compare/${tag}...main" --jq .merge_base_commit.sha
+            if ($LASTEXITCODE -or $base -cnotmatch '^[0-9a-f]{40}$') { throw 'Missing base commit' }
+            $sha = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha
+            if ($LASTEXITCODE -or $base -cne $sha) { throw 'Original tag must be on main' }
+            "retry=true" >> $env:GITHUB_OUTPUT
+            "sha=$sha" >> $env:GITHUB_OUTPUT
+            gh release download $tag -R $env:GITHUB_REPOSITORY -D dist -p SHA256SUMS -p marketplace.json -p "Erlang.Net.VisualStudio-$($tag.Substring(1)).vsix"
+            if ($LASTEXITCODE) { throw 'Missing release assets' }
+          } elseif ($tag -cnotmatch '^v\d+\.\d+\.\d+$') { throw 'Invalid version tag' }
+          "VS_VERSION=$($tag.Substring(1))" >> $env:GITHUB_ENV
       - uses: actions/checkout@v6
         with:
+          ref: ${{ steps.source.outputs.sha || github.sha }}
+          path: source
           persist-credentials: false
           sparse-checkout: |
             tools/Build
             docs/handbook
       - uses: actions/download-artifact@v7
+        if: steps.source.outputs.retry != 'true'
         with:
           name: distribution
           path: dist
       - name: Verify downloaded files
         shell: bash
-        run: cd dist && sha256sum -c SHA256SUMS
+        run: |
+          cd dist
+          if [[ "${{ steps.source.outputs.retry }}" == true ]]; then
+            for file in marketplace.json "Erlang.Net.VisualStudio-$VS_VERSION.vsix"; do
+              awk -v f="$file" 'length($1)==64 && $2==f {print $1 "  " f; n++} END {exit n!=1}' SHA256SUMS | sha256sum -c -
+            done
+          else
+            sha256sum -c SHA256SUMS
+          fi
       - name: Locate VsixPublisher
         run: |
           $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
           if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
+          if ($manifest.identity.internalName -cne 'ErlangNet' -or $manifest.overview -cne '../../docs/handbook/Editors.md') { throw 'Unexpected listing' }
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist/Erlang.Net.VisualStudio-$env:VS_VERSION.vsix").Path)
+          try {
+            $xml = [xml]::new()
+            $xml.XmlResolver = $null
+            $xml.Load($zip.GetEntry('extension.vsixmanifest').Open())
+            $id = $xml.PackageManifest.Metadata.Identity
+            if ($id.Id -cne 'Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361' -or
+                $id.Version -cne $env:VS_VERSION -or $id.Publisher -cne $manifest.publisher) { throw 'Unexpected VSIX identity' }
+          } finally { $zip.Dispose() }
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
           if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
           "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
-          Copy-Item dist/marketplace.json tools/Build/marketplace.json
+          Write-Host "VsixPublisher $((Get-Item $tool).VersionInfo.FileVersion)"
+          Copy-Item dist/marketplace.json source/tools/Build/marketplace.json
       - name: Publish Visual Studio
         env:
           TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
@@ -379,11 +427,20 @@ jobs:
             if (!$credential) { throw 'Marketplace returned no publishing credential' }
             Write-Host "::add-mask::$credential"
           }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest tools/Build/marketplace.json -personalAccessToken $credential
+          $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("OAuth:$credential"))
+          Write-Host "::add-mask::$basic"
+          $url = "https://marketplace.visualstudio.com/_apis/gallery/publishers/$env:MARKETPLACE_PUBLISHER/extensions/ErlangNet?api-version=7.2-preview.1"
+          $response = Invoke-WebRequest -Uri $url -Headers @{Authorization="Basic $basic";Accept='application/json'} -SkipHttpErrorCheck -MaximumRedirection 0
+          Write-Host "Gallery lookup HTTP $($response.StatusCode)"
+          if ($response.StatusCode -eq 200) {
+            $listing = $response.Content | ConvertFrom-Json
+            if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
+          }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
           if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
   publish-github:
     needs: collect
-    if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'github')
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'github')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: release
