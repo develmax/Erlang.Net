@@ -108,6 +108,38 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     {
     }
 
+    public SchedulerStrategy Scheduler => actorDispatcher.Strategy;
+
+    public int OnlineSchedulerCount => actorDispatcher.State().Online;
+
+    /// <summary>
+    /// Switch normal scheduling policy between actor turns. Await without blocking
+    /// the calling worker. Cancellation before commit leaves the policy unchanged.
+    /// </summary>
+    public Task SwitchSchedulerAsync(
+        SchedulerStrategy strategy,
+        uint seed = 0,
+        CancellationToken cancellationToken = default
+    )
+    {
+        lock (gate)
+            ObjectDisposedException.ThrowIf(disposed, this);
+
+        return actorDispatcher.SwitchSchedulerAsync(strategy, seed, cancellationToken);
+    }
+
+    public ProcessRuntime(int maximumActorConcurrency, ProcessRuntimeOptions options)
+        : this(
+            ProcessNodeDefaults.Local,
+            null,
+            ProcessTableParameters.DefaultCapacity,
+            null,
+            maximumActorConcurrency,
+            options
+        )
+    {
+    }
+
     public ProcessRuntime(int maximumActorConcurrency)
         : this(
             ProcessNodeDefaults.Local,
@@ -207,6 +239,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         WarningMapping = options.WarningMapping;
         PrintableRange = options.PrintableRange;
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximumActorConcurrency);
+        if (!Enum.IsDefined(options.Scheduler))
+            throw new ArgumentOutOfRangeException(nameof(options.Scheduler));
+
         gcParticipantCounters = new(maximumActorConcurrency);
         processSlots = new(maximumProcesses);
         OsEnvironment = OperatingSystem.IsWindows() ? RuntimeOsEnvironment.CaptureWindows() : null;
@@ -219,7 +254,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 Statistics.UserCpu,
                 Statistics.Microstates,
                 true,
-                workerCreation
+                workerCreation,
+                options.Scheduler,
+                options.SchedulerSeed
             );
             workerCreation?.ConstructorCheckpoint(RuntimeWorkerCreationNames.BeforeAtoms, this);
             AtomNameRegistry.Observe(node);
