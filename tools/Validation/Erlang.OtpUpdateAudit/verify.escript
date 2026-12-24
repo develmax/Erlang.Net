@@ -53,4 +53,15 @@ main([Input, Output]) ->
     ok = file:write_file(Output, json:encode(#{images => length(Beams), modules => Actual,
                                               failures => Failures, absent => Missing, samples => Results}), [exclusive]),
     io:format("~p selectable modules, ~p images, ~p~n", [length(Names),length(Beams),Results]),
-    true = lists:all(fun(X) -> X end, maps:values(Results)).
+    true = lists:all(fun(X) -> X end, maps:values(Results)),
+    true = Names =/= [],
+    true = lists:sort(Names) =:= lists:sort(maps:keys(Exports)),
+    [] = Missing,
+    0 = maps:size(Failures),
+    case [M || {M, Row} <- maps:to_list(Actual),
+               maps:get(missing,Row) =/= [] orelse maps:get(extra,Row) =/= []] of
+        [] -> ok;
+        Mismatches ->
+            io:format(standard_error, "Export mismatch in ~p~n", [Mismatches]),
+            halt(1)
+    end.

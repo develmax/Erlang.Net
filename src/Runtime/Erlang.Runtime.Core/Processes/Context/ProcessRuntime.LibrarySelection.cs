@@ -61,7 +61,11 @@ public sealed partial class ProcessRuntime
             }
             setup = runtime.InitializeModulesAsync(registry =>
             {
-                RuntimeNativePrimitiveProviders.Register(runtime, registry, options.NativePrimitives);
+                var primitives = options.NativePrimitives;
+                if (libraries.Modules.Any(choice => choice.Module == PersistentTermNativeNames.Module
+                    && choice.Backend == RuntimeModuleBackend.Managed))
+                    primitives |= RuntimeNativePrimitives.PersistentTermCore;
+                RuntimeNativePrimitiveProviders.Register(runtime, registry, primitives);
                 if (libraries.Modules.Any(choice => choice.Module == RpcLibraryModuleNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                 {
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Rpc);

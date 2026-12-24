@@ -4,7 +4,7 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureBeamPrimitives(BeamLinkedCode code)
+    internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureBeamPrimitives(BeamLinkedCode code, string originalBeamSha256)
     {
         var primitives = new Dictionary<(string Function, int Arity), ErlangFunction>();
         var unbound = new List<(string Module, string Name, int Arity)>();
@@ -12,8 +12,15 @@ public sealed partial class ModuleRegistry
             ? new Dictionary<ErlangFunction, OwnedBindingKind>(ReferenceEqualityComparer.Instance) : null;
         lock (gate)
         {
-            foreach (BeamLinkedFunction function in code.Functions.Where(function => BeamNativePrimitives.IsStub(code, function)))
+            // The pinned erlang image has executable bodies for some BIFs, including apply and min.
+            // Never replace a user image's Erlang body based on its MFA alone.
+            bool pinned = originalBeamSha256 == GcStatisticsNames.ImageSha256;
+            foreach (BeamLinkedFunction function in code.Functions)
             {
+                bool shadowed = pinned && function.Module == ErlangModuleNames.Module
+                    && NativeBuiltinCatalog.Contains(function.Module, function.Name, function.Arity);
+                if (!shadowed && !BeamNativePrimitives.IsStub(code, function))
+                    continue;
                 var signature = (function.Module, function.Name, function.Arity);
                 if (!sourceOwners.ContainsKey(signature) && IsNativeEntry(signature.Module, signature.Name, signature.Arity))
                 {

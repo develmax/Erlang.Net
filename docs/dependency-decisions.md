@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Reused the existing runtime BIF catalog, ETF importer and OTP beam_lib. No external dependency or license change. The OTP installation is used only for validation. See [paired validation](validation/part-2700/README.md).
+
 ## Release tooling and handbook rendering
 
 The distribution tool uses the .NET 10 BCL for archive inspection, XML, JSON and process execution. The handbook renderer uses [Markdig 1.3.2](https://github.com/xoofx/markdig/tree/fc705234fa211d179ee1d5e7656b51ab99f70ca9) under BSD-2-Clause for fenced code and pipe tables with raw HTML disabled. The package metadata and net10.0 assets were inspected locally. This development-only dependency is outside PackErlang.proj and the published runtime.

@@ -1,5 +1,7 @@
 # Next steps
 
+Replay the native flatmap order counterexamples on both backends and test application_controller startup without the ac_tab fixture. Extend paired coverage beyond 65 distinct MFAs. See [paired validation](validation/part-2700/README.md).
+
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 
 Before tagging, verify the publisher accounts, environment and policies in [release setup](handbook/Releases.md).

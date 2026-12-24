@@ -1,5 +1,7 @@
 # Project progress
 
+Managed selection now covers 31 modules and 1,612 exports, including records and persistent_term. The paired audit checks 79 inputs per route. See [paired validation](validation/part-2700/README.md).
+
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 
 [Dual-target delivery](handbook/Releases.md) builds .NET 10 and .NET 11 in separate checkouts and checks combined packages with both SDKs. See the [validation checkpoint](validation/part-2692/README.md).

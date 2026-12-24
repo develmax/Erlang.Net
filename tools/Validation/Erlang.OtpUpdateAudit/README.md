@@ -25,3 +25,23 @@ pwsh -NoProfile -File tools/Validation/Erlang.OtpUpdateAudit/test-pass-differenc
 ```
 
 For all 165 differences the script checks the input hashes and compares executable chunks with the target compiler on abstract forms. It reverts one pass change at a time in extracted source copies. Only the diagnostic VM loads that pass. Never install these copies or use them as production optimizer settings. Source-based documentation controls switch beam_doc alone and omit the local source_path metadata field. Inspect attribution.tsv, native.jsonl, reverse-update.jsonl, reverse-zero.jsonl, current.jsonl and previous.jsonl. The scope assertions and revisions are specific to this pair. A new target requires a new analysis.
+
+## Paired library contracts
+
+Run from the repository root with the pinned SDK and a trusted local installation.
+
+```powershell
+pwsh -File tools/validate-managed-contracts.ps1 -Installation C:/otp/installed
+```
+
+The script creates a new directory under artifacts/managed-contracts. The capture must come from the same OTP release as the baseline and the ledger. To replay an existing trusted capture, pass the repository root, capture directory and a new output path to the built tool.
+
+```powershell
+dotnet $auditDll --contracts $root $capture $report
+```
+
+Each selected module must appear in contracts.escript with a live OTP case. Add required test dependencies in ManagedContractAudit.Dependencies. Both modes check the target backend and compare exports. The Beam mode uses trusted registry imports and may use managed dependencies. The persistent_term managed selection requests its own provider. The error_logger profile creates ac_tab explicitly.
+
+Inspect summary.failures before using entries. A null historical field means that the function is outside the default compatibility ledger. casesPerBackend counts scheduled probes. Only results records successful calls, errors and actual backend identity. Neither a matching export nor a passing probe grants semantic acceptance.
+
+The original verify.escript also rejects absent modules, startup failures and missing or extra exports after writing the diagnostics.

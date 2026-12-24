@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Managed and BEAM contracts are reported separately. The 745-entry historical registry remains unchanged. Of 1,612 selectable MFAs, 912 are outside that ledger. See [paired validation](validation/part-2700/README.md).
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 BEAM metadata inspection has a separate entry point. The two-argument structure reader used by existing reflection clients is preserved. The process monitor scenario now uses runtime/monitor-roles/original-public-role-whole-outcomes.

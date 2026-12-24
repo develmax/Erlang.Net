@@ -1,5 +1,7 @@
 # Semantic differences
 
+The pinned erlang image now captures native BIFs with executable upstream bodies. EqOnly map comparison sign, physical map key order and process resource contracts remain open. See [paired validation](validation/part-2700/README.md).
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 The monitor fixture and test host share the same source bytes. Their ten results were compared with OTP 29.2.1. No change to VM semantics is intended.
