@@ -1,0 +1,20 @@
+name: Inspect VSIX packaging
+on:
+  push:
+    branches: [fix/visualstudio-release-retry]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: windows-2025-vs2026
+    steps:
+      - shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
+          $tool = "$vs\VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe"
+          & $tool /?
+          Get-ChildItem "$vs\MSBuild" -Recurse -Filter 'Microsoft.VsSDK.targets' | ForEach-Object {
+            $_.FullName
+            Select-String -Path $_.FullName -Pattern 'VsixUtil|manifest.json|catalog.json' -Context 2,5 | ForEach-Object { $_.ToString() }
+          }
+          exit 0
