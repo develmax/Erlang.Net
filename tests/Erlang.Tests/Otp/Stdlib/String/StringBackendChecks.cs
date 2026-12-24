@@ -49,13 +49,15 @@ internal static class StringBackendChecks
             {
                 foreach (TupleTerm row in batch)
                 {
-                    var actual = (TupleTerm)await runtime.Modules.Call(
-                        context,
-                        Observer,
-                        "run",
-                        row.Items[0],
-                        row.Items[1]
-                    );
+                    var actual = jaro && !managed
+                        ? await RunBeamJaroWorker(context, row)
+                        : (TupleTerm)await runtime.Modules.Call(
+                            context,
+                            Observer,
+                            "run",
+                            row.Items[0],
+                            row.Items[1]
+                        );
                     var expected = (TupleTerm)row.Items[2];
                     Require(expected.Items[0].Equals(actual.Items[0]) && expected.Items[1].Equals(actual.Items[1]));
                     if (expected.Items.Count > 2)
@@ -77,6 +79,45 @@ internal static class StringBackendChecks
 
             return true;
         });
+    }
+
+    // The pinned run/2 wrapper has its own ten-second receive. Keep its exact
+    // worker/3 and monitor protocol, with one bounded wait for this large row.
+    private static async Task<TupleTerm> RunBeamJaroWorker(ProcessContext context, TupleTerm row)
+    {
+        var pair = (TupleTerm)await context.Runtime.Modules.Call(
+            context,
+            "erlang",
+            "spawn_monitor",
+            Term.A(Observer),
+            Term.A(JaroWorker),
+            Term.List(row.Items[0], row.Items[1], context.Self)
+        );
+        Term pid = pair.Items[0];
+        Term monitor = pair.Items[1];
+        Term? reply = await context.ReceiveAsync(message => message, BeamJaroResultDeadline);
+        if (reply is null)
+        {
+            await context.Runtime.Modules.Call(
+                context,
+                "erlang",
+                "exit",
+                pid,
+                Term.A("kill")
+            );
+            throw new TimeoutException(BeamJaroFailure);
+        }
+        Require(reply is TupleTerm result && result.Items.Count == 2 && result.Items[0].Equals(pid));
+        Term? down = await context.ReceiveAsync(message => message, RuntimeNodeFoundationHostActorParameters.Deadline);
+        Require(Term.Tuple(
+            Term.A("DOWN"),
+            monitor,
+            Term.A("process"),
+            pid,
+            Term.A("normal")
+        ).Equals(down));
+
+        return (TupleTerm)((TupleTerm)reply).Items[1];
     }
 
     internal static async Task Refusals()
