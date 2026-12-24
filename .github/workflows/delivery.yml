@@ -435,6 +435,11 @@ jobs:
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           $file = (Get-Item dist/Erlang.Net.VisualStudio-0.1.1.vsix).FullName
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\stage")
+          # VSIX Identity.Publisher is the display name. marketplace.json uses the publisher ID.
+          $path = "$pwd\stage\extension.vsixmanifest"
+          $document = [xml](Get-Content $path -Raw)
+          $document.PackageManifest.Metadata.Identity.SetAttribute('Publisher', 'Erlang.Net')
+          $document.Save($path)
           @'
           param(
               [Parameter(Mandatory)][string]$VsRoot,
