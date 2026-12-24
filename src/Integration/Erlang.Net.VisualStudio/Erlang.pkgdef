@@ -22,6 +22,7 @@
 [$RootKey$\Packages\{31F10427-B9D2-48DA-94CF-9C539AD92B92}]
 @="Erlang.Net Debug Language"
 "InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"AllowsBackgroundLoading"=dword:00000001
 "Class"="Erlang.Net.VisualStudio.ErlangDebugPackage"
 "CodeBase"="$PackageFolder$\Erlang.Net.VisualStudio.dll"
 

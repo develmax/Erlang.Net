@@ -3,10 +3,16 @@
   <Metadata>
     <Identity Language="en-US" Id="erlang-net" Version="0.1.0" Publisher="erlang-net" />
     <DisplayName>Erlang.Net</DisplayName>
-    <Description xml:space="preserve">Debug Erlang.Net applications on CLR and BEAM and navigate Erlang source.</Description>
+    <Description xml:space="preserve">Write Erlang on .NET with OTP completions, source navigation, live process views and debugging on CLR or BEAM.</Description>
+    <GalleryFlags>Public</GalleryFlags>
+    <Tags>erlang,otp,beam,dotnet,debugger,language server</Tags>
     <Categories>Debuggers,Programming Languages</Categories>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.95.0" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/develmax/Erlang.Net" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="https://github.com/develmax/Erlang.Net" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="https://github.com/develmax/Erlang.Net/issues" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://develmax.github.io/Erlang.Net/" />
     </Properties>
     <License>extension/LICENSE</License>
     <Icon>extension/erlang-net.png</Icon>

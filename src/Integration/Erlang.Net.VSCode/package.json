@@ -3,7 +3,11 @@
   "displayName": "Erlang.Net",
   "publisher": "erlang-net",
   "version": "0.1.0",
-  "description": "Debug Erlang.Net applications on CLR and BEAM and navigate Erlang source.",
+  "description": "Write Erlang on .NET with OTP completions, source navigation, live process views and debugging on CLR or BEAM.",
+  "homepage": "https://develmax.github.io/Erlang.Net/",
+  "repository": { "type": "git", "url": "https://github.com/develmax/Erlang.Net.git" },
+  "bugs": { "url": "https://github.com/develmax/Erlang.Net/issues" },
+  "keywords": ["erlang", "otp", "beam", "dotnet", "debugger", "language server"],
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.95.0"

@@ -1,0 +1,21 @@
+<Project DefaultTargets="Package">
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" />
+  <Target Name="Package">
+    <ItemGroup>
+      <SourceFile Include="$(Stage)\**\*" Exclude="$(Stage)\extension.vsixmanifest;$(Stage)\[Content_Types].xml" />
+      <Payload Include="@(SourceFile)">
+        <VSIXSubPath>%(SourceFile.RecursiveDir)</VSIXSubPath>
+      </Payload>
+    </ItemGroup>
+    <GenerateFileManifest FileItems="@(Payload)" FileManifest="$(Stage).files.json" />
+    <Exec Command="&quot;$(VsRoot)\VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe&quot; createTemplateManifests -files &quot;$(Stage).files.json&quot; -outputDirectory &quot;$(Stage).expanded&quot; -outputFileManifest &quot;$(Stage).templates.json&quot;" />
+    <ItemGroup>
+      <Payload Remove="$(Stage)\ProjectTemplates\**\*.zip" />
+    </ItemGroup>
+    <ReadFileManifest FileManifest="$(Stage).templates.json">
+      <Output TaskParameter="ContentFiles" ItemName="Payload" />
+    </ReadFileManifest>
+    <GenerateFileManifest FileItems="@(Payload)" FileManifest="$(Stage).files.json" />
+    <Exec Command="&quot;$(VsRoot)\VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe&quot; package -outputPath &quot;$(PackageFile)&quot; -sourceManifest &quot;$(Stage)\extension.vsixmanifest&quot; -files &quot;$(Stage).files.json&quot; -compressionLevel Normal -targetSdkVersion 18.0 -is64BitBuild" />
+  </Target>
+</Project>
