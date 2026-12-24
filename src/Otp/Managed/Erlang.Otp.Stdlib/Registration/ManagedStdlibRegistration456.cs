@@ -10,6 +10,8 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
         {
             case RuntimeManagedLibraryStage456.ErlAnno: ErlAnnoModule.Register(r); break;
             case RuntimeManagedLibraryStage456.PosixMessage: PosixMessageModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.OtpInternal: OtpInternalModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ErlInternal: ErlInternalModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Base64: Base64Module.Register(r); break;
             case RuntimeManagedLibraryStage456.Orddict: OrddictModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Collections: RegisterCollections(r); break;

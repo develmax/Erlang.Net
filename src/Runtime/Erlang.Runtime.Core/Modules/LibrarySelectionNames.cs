@@ -8,6 +8,8 @@ internal static class LibrarySelectionNames
     [
         ErlAnnoNames.Module,
         PosixMessageNames.Module,
+        OtpInternalNames.Module,
+        ErlInternalNames.Module,
         Base64Names.Module,
         OrddictNames.Module,
         NativeRecordNames.Module,

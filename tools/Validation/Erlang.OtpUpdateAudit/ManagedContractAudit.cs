@@ -229,6 +229,7 @@ internal static class ManagedContractAudit
     private static string[] Dependencies(string name, bool original) => name switch
     {
         "error_logger" => ["application", "application_controller", "ets", "lists", "maps", "gen_server", "io_lib"],
+        "erl_internal" when original => ["erl_parse", "lists"],
         "proplists" when original => ["sets", "maps"],
         "rpc" => ["erpc"],
         "logger" => ["logger_config"],

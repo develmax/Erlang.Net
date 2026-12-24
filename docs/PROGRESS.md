@@ -1,6 +1,6 @@
 # Project progress
 
-Managed selection covers 35 modules and 1,666 exports. The paired audit samples 358 signatures using 2,522 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2703](validation/part-2703/README.md).
+Managed selection covers 37 modules and 1,683 exports. The paired audit samples 375 signatures using 3,470 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2704](validation/part-2704/README.md).
 
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 

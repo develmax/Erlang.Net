@@ -62,7 +62,7 @@ main([Directory]) ->
         {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
-    All = annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
+    All = internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,apply(M,F,A)} catch Class:Reason -> {Class,Reason} end] || {M,F,A} <- All],
     Modules = lists:usort([M || {M,_,_} <- All]),
     Catalog = maps:from_list([{M, image(M)} || M <- Modules]),
@@ -243,3 +243,38 @@ posix_cases() ->
              esuccess,etime,etimedout,etoomanyrefs,etxtbsy,euclean,eunatch,eusers,
              eversion,ewouldblock,exdev,exfull,nxdomain,exbadport,exbadseq],
     [{erl_posix_msg,message,[Code]} || Code <- Codes ++ [unknown,'ошибка',1,[]]].
+
+%% Derive positive inputs from the reference BEAM, including wildcard clauses.
+internal_cases() ->
+    Pairs = literal_clauses(erl_internal),
+    Predicates = [bif,guard_bif,new_type_test,old_type_test,type_test,is_type,
+                  arith_op,bool_op,comp_op,list_op,send_op,op_type],
+    Module = {attribute,1,module,demo},
+    Callback = {attribute,2,callback,{{handle,1},[]}},
+    Optional = {attribute,3,optional_callbacks,[{handle,1}]},
+    Forms = [[Module],[Module,Callback,Optional],[Module,Callback,Callback],
+             [Module,Callback,{attribute,4,optional_callbacks,[{bad,-1}]}],
+             [Module,{attribute,2,callback,bad}],[],bad],
+    Keys = lists:usort([Args || {_,_,Args} <- Pairs]),
+    Pairs ++ literal_clauses(otp_internal)
+    ++ [{erl_internal,F,A} || F <- Predicates, A <- [[abs,1],[foo,0],[is_atom,1],
+        [integer,1],[foo,-1],[abs,1 bsl 100],[42,1],[a,b]]]
+    ++ [{erl_internal,bif,[erlang|A]} || A <- Keys]
+    ++ [{erl_internal,type_test,A} || {_,F,A} <- Pairs, F == new_type_test orelse F == old_type_test]
+    ++ [{erl_internal,guard_bif,A} || {_,new_type_test,A} <- Pairs]
+    ++ [{erl_internal,bif,[other,abs,1]},{erl_internal,bif,[bad,bad,bad]}]
+    ++ [{erl_internal,add_predefined_functions,[L]} || L <- Forms]
+    ++ [{otp_internal,F,A} || F <- [obsolete,obsolete_type,obsolete_callback],
+                              A <- [[unknown,nothing,0],[random,42,bad],[foo,bar,1 bsl 70]]].
+
+literal_clauses(M) ->
+    {module,M} = code:ensure_loaded(M),
+    {ok,{M,[{abstract_code,{raw_abstract_v1,Forms}}]}} =
+        beam_lib:chunks(code:which(M),[abstract_code]),
+    [{M,F,[literal(P) || P <- Args]} || {function,_,F,N,Clauses} <- Forms,
+        erlang:function_exported(M,F,N), {clause,_,Args,[],_} <- Clauses,
+        lists:all(fun({atom,_,_}) -> true; ({integer,_,_}) -> true;
+                     ({var,_,'_'}) -> true; (_) -> false end, Args)].
+
+literal({var,_,'_'}) -> wildcard;
+literal({_,_,V}) -> V.
