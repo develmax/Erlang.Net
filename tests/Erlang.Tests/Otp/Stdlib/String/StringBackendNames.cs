@@ -8,6 +8,10 @@ internal static class StringBackendNames
     internal const string BeamTest = "runtime/string/original-selection-and-original-contracts";
     internal const string ManagedJaroTest = "runtime/string/managed-jaro-indexed-resource-contract";
     internal const string BeamJaroTest = "runtime/string/original-jaro-indexed-resource-contract";
+    internal const string JaroWorker = "worker";
+    internal const string BeamJaroFailure = "Original Jaro worker failed to reply within its resource test deadline";
+    internal static readonly TimeSpan BeamJaroResultDeadline = TimeSpan.FromSeconds(30);
+    internal static readonly TimeSpan BeamJaroDeadline = BeamJaroResultDeadline + RuntimeNodeFoundationHostActorParameters.Deadline + TimeSpan.FromSeconds(5);
     internal const string JaroFixture = "jaro-regression.etf";
     internal const int CasesPerActorCommand = 16;
     internal const string RefusalTest = "runtime/string/explicit-dependencies-and-no-fallback";

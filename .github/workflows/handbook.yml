@@ -1,0 +1,75 @@
+name: Developer handbook
+on:
+  pull_request:
+    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/Erlang.Handbook/**', '.github/workflows/handbook.yml']
+  push:
+    branches: [main]
+    paths: ['docs/handbook/**', 'docs/brand/**', 'tools/Build/Erlang.Handbook/**', '.github/workflows/handbook.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: handbook-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/handbook
+            docs/brand
+            tools/Build
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
+      - run: dotnet run --project tools/Build/Erlang.Handbook
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/handbook/site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiki
+          path: artifacts/handbook/wiki
+  pages:
+    needs: render
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
+  wiki:
+    needs: render
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: wiki
+          path: generated
+      - name: Synchronize handbook chapters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git clone --depth=1 "https://github.com/$GITHUB_REPOSITORY.wiki.git" wiki
+          cp generated/*.md wiki/
+          cd wiki
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.md'
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync Erlang.Net handbook from $GITHUB_SHA"
+            git push origin HEAD
+          fi

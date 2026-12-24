@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Release tooling and handbook rendering
+
+The distribution tool uses the .NET 10 BCL for archive inspection, XML, JSON and process execution. The handbook renderer uses [Markdig 1.3.2](https://github.com/xoofx/markdig/tree/fc705234fa211d179ee1d5e7656b51ab99f70ca9) under BSD-2-Clause for fenced code and pipe tables with raw HTML disabled. The package metadata and net10.0 assets were inspected locally. This development-only dependency is outside PackErlang.proj and the published runtime.
+
 ## Part 2674 - Debugger color controls and NuGet symbols
 
 Use SDK pack targets for ordinary builds and the existing NuGet.Packaging writer for generated OTP artifacts. Symbol packages have the same identity as their primary package and add no runtime dependencies.
