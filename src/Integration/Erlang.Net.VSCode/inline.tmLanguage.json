@@ -1,0 +1,103 @@
+{
+  "scopeName": "erlang.inline.injection",
+  "injectionSelector": "L:source.cs -comment -string",
+  "patterns": [
+    {
+      "begin": "\\berl\\s*(?:\\(\\s*\\w+\\s*\\)\\s*)?\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#tuple"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    {
+      "begin": "\\[\\s*(?:global::)?(?:Erlang\\.)?Erlang(?:Attribute)?\\s*\\(\\s*\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.cs"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    {
+      "begin": "\\[\\s*(?:global::)?(?:Erlang\\.)?Erlang(?:Attribute)?\\s*\\(\\s*@\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "match": "\"\"",
+          "name": "constant.character.escape.cs"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    {
+      "begin": "\\[\\s*(?:global::)?(?:Erlang\\.)?Erlang(?:Attribute)?\\s*\\(\\s*\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.cs"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "tuple": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#tuple"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "match": "%.*$",
+          "name": "comment.line.percentage.erlang"
+        },
+        {
+          "match": "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'",
+          "name": "string.quoted.erlang"
+        },
+        {
+          "match": "\\b(?:receive|after|case|of|when|begin|end|fun|if|andalso|orelse|div|rem|not|and|or|try|catch|throw|true|false)\\b",
+          "name": "keyword.control.erlang"
+        },
+        {
+          "match": "@\\w+|\\b[A-Z_]\\w*",
+          "name": "variable.other.erlang"
+        },
+        {
+          "match": "\\b[0-9]+",
+          "name": "constant.numeric.erlang"
+        },
+        {
+          "match": "\\b[a-z]\\w*",
+          "name": "entity.name.function.erlang"
+        },
+        {
+          "match": "[=+*/<>!:\\-|]+",
+          "name": "keyword.operator.erlang"
+        }
+      ]
+    }
+  }
+}

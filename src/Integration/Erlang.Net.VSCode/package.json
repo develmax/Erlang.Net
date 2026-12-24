@@ -27,7 +27,12 @@
     }
   },
   "contributes": {
+    "grammars": [
+      { "language": "erlang-mixed", "scopeName": "source.erlang-mixed", "path": "./mixed.tmLanguage.json" },
+      { "scopeName": "erlang.inline.injection", "path": "./inline.tmLanguage.json", "injectTo": ["source.cs", "source.erlang-mixed"] }
+    ],
     "languages": [
+      { "id": "erlang-mixed", "aliases": ["C# with Erlang"] },
       {
         "id": "erlang",
         "extensions": [

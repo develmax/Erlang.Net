@@ -31,7 +31,7 @@ pwsh -NoProfile -File tests/Erlang.Hybrid.Tests/verify-editors.ps1
 
 The first run from a regular user shell loaded C# in VS Code 1.133.0 and passed capture completion. Definition lookup returned no matching location despite a valid map on disk. The provider now checks project obj directories directly before falling back to workspace search. A Node regression test covers excluded build output. The host test logs trust, document state and returned locations.
 
-Visual Studio treated quoted command switches as file names. The runner now puts the project first, quotes only arguments containing spaces and puts /Log last. The Windows PowerShell argument check passed. The next run identified the actual VS Code blocker. The new profile reported an untrusted workspace and the provider declined symbol lookup before reading maps. The automated check now opens only a temporary copy of Program.cs and its matching map, with trust prompts disabled for that fixture. The extension retains its trust guard. Visual Studio accepted the arguments and started building the full repository solution, including missing projects in a sparse checkout. The script now creates a one-project solution and uses prebuilt dependencies. Both revised paths need a fresh desktop run.
+Visual Studio treated quoted command switches as file names. The runner now puts the project first, quotes only arguments containing spaces and puts /Log last. The Windows PowerShell argument check passed. The next run identified the actual VS Code blocker. The new profile reported an untrusted workspace and the provider declined symbol lookup before reading maps. The automated check now opens only a temporary copy of Program.cs and its matching map, with trust prompts disabled for that fixture. The extension retains its trust guard. Visual Studio accepted the arguments and started building the full repository solution, including missing projects in a sparse checkout. The script now creates a one-project solution and uses prebuilt dependencies. The desktop retry passed completion, definition, references and rename in VS Code 1.133.0 before the mixed language change. Visual Studio 18.11.4 rebuilt the example and produced the expected output. Automatic NuGet restore reported missing project details. A separate forced dotnet restore succeeded.
 
 ## Open interactive windows
 
@@ -43,10 +43,20 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/Erlang.Hybri
 
 The interactive mode opens the original project with normal trust prompts. VS Code uses the staged development extension. Visual Studio opens a separate ErlangInlineUI profile without installing the VSIX. Open Program.cs from Solution Explorer. This mode leaves the windows open and skips the automated assertions. Omit the switch for the background tests.
 
+## Stage the Visual Studio editor component
+
+After creating the profile once, close the test IDE windows. Use the following command only for the isolated test profile. It copies the packaged files into its Extensions directory, preserves the previous component cache under a unique backup name, refreshes the profile and checks the VS 18 MEF catalog. The normal Visual Studio profile is untouched.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/Erlang.Hybrid.Tests/verify-editors.ps1 -Interactive -StageVsExtension
+```
+
+The initial manual launch had no VSIX. Copying the package subsequently populated extension metadata but left the old editor catalog in place. Verify discovery and actual rendering separately. Run classifier.ps1 to check both sample files against Visual Studio text buffers. Run editor.js after the sample build for the VS Code token and map checks.
+
 ## Remaining desktop checks
 
 The host script checks VS Code capture completion, definition, references and rename preview. The Visual Studio command checks a project build through devenv. It does not install a VSIX or exercise the UI.
 
-Install the built extension in a disposable Visual Studio profile. Open InlineErlang/Program.cs, check keyword completion inside the block and verify that C# outside the block keeps its original classification. Repeat in VS Code with C# tooling enabled. Edit the list without rebuilding and verify that stale rename edits are unavailable. Rebuild and check the preview again.
+Open InlineErlang/Program.cs and check the mixed editor colors, keyword completion inside the block and the absence of C# parser errors for Erlang syntax. Check Calculator.cs separately for colored Erlang in the attribute and normal C# services outside it. Repeat in VS Code with C# tooling enabled. Edit the list without rebuilding and verify that stale rename edits are unavailable. Rebuild and check the preview again.
 
 In each IDE, debug InlineProcesses with a managed debugger. Break on io:format, inspect Name in __erlBindings, continue and verify one greeting and normal termination. Record actual stepping locations and any C# parser diagnostics. The PDB and callback tests alone cannot verify the interactive debugger.

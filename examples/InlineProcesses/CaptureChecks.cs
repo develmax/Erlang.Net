@@ -1,3 +1,4 @@
+// erlang: mixed
 using Erlang;
 
 internal static class CaptureChecks

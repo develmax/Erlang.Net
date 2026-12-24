@@ -44,3 +44,14 @@ async function verifyExcludedMaps() {
 }
 
 verifyExcludedMaps().catch(error => { console.error(error); process.exitCode = 1; });
+const calculator = fs.readFileSync(path.join(root, 'Calculator.cs'), 'utf8');
+const [attribute] = blocks(calculator);
+assert.equal(calculator.slice(attribute.start, attribute.end), 'lists:sum([X * X || X <- Numbers, X rem 2 =:= 0])');
+for (const [value, kind] of [['sum', 6], ['Numbers', 2], ['rem', 0], ['2', 5], ['=:=', 7]]) {
+    assert.ok(attribute.tokens.some(token => token.value === value && token.kind === kind));
+}
+assert.equal(blocks('var unrelated = "lists:sum(X)"; // [Erlang("X")]').length, 0);
+for (const source of ['[Erlang(@"case X of 1 -> ok end")]', '[Erlang("""case X of 1 -> ok end""")]']) {
+    assert.equal(blocks(source)[0].tokens[0].value, 'case');
+}
+console.log('PASS regular, verbatim and raw Erlang attributes');

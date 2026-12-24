@@ -64,7 +64,11 @@ dotnet run --project examples/InlineProcesses
 
 Build Debug before opening the source in an editor. Use the managed .NET debugger on the console application. Set a breakpoint on the C# assignment or the line containing `io:format` in the receive clause. The debug build emits mapped call sites. At a call, inspect `__erlBindings` to see the Erlang variables in scope. Release omits this call instrumentation. The current mapping covers source statements and evaluator calls. It does not give every Erlang subexpression its own stepping location.
 
-The source VS Code extension includes inline token coloring, keyword and capture suggestions, and same-file local references, definition and rename from an `@capture`. Save the file and rebuild before renaming. Stale maps are ignored. The Visual Studio extension includes a C# classifier and keyword completion provider. Both editor integrations are experimental. C# language services can still flag the original mixed syntax. Use the attribute form when standard C# parsing is required.
+The first line `// erlang: mixed` opts a file into mixed editing on open. Reopen the document after changing this marker. The extension recognizes `erl { ... }` and `erl(context) { ... }` and supplies lexical C# and Erlang colors. The mixed editor gives up standard Roslyn editor services for that document, including live C# diagnostics and full C# IntelliSense. Build the project to check C# errors. This marker does not change MSBuild or the generated assembly.
+
+Keep regular C# files such as [Calculator.cs](Calculator.cs) in C# mode. The extensions recognize Erlang expressions in `[Erlang("...")]`, including verbatim and triple-quoted strings. Other strings retain their normal color. The classifier works on source text, so complex escape sequences can differ from the decoded compiler input.
+
+VS Code offers same-file references, definition and rename from an `@capture`. Trust the sample folder, save and rebuild before navigation. Stale maps are ignored. The Visual Studio provider offers Erlang keywords. For the isolated Windows profile, follow the [extension staging instructions](../../docs/validation/part-2701/README.md).
 
 ## 5. Verify and measure
 

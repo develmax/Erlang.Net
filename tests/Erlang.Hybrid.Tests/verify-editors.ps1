@@ -1,7 +1,8 @@
 param(
     [string]$Ide = "$env:ProgramFiles/Microsoft Visual Studio/18/Community/Common7/IDE",
     [string]$Code = "$env:LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe",
-    [switch]$Interactive
+    [switch]$Interactive,
+    [switch]$StageVsExtension
 )
 $ErrorActionPreference = 'Stop'
 Push-Location "$PSScriptRoot/../.."
@@ -13,6 +14,31 @@ try {
     # Use the tool built by verify.ps1 and build only the consumer here.
     $solution = Join-Path $work 'InlineErlang.slnx'
     [IO.File]::WriteAllText($solution, '<Solution><Project Path="../../examples/InlineErlang/InlineErlang.csproj" /></Solution>')
+    if ($StageVsExtension) {
+        if (!$Interactive) { throw 'Use -StageVsExtension with -Interactive.' }
+        # Only deploy into the dedicated test hive, never the default VS profile.
+        $profiles = @(Get-ChildItem "$env:LOCALAPPDATA\Microsoft\VisualStudio" -Directory -Filter '18.0_*ErlangInlineUI')
+        if ($profiles.Count -ne 1) { throw 'Start -Interactive once to create a unique VS 18 ErlangInlineUI profile, then close it.' }
+        $extensions = Join-Path $profiles[0].FullName 'Extensions'
+        $destination = Join-Path $extensions 'Erlang.Net.InlineTest'
+        $package = (Resolve-Path 'artifacts/vs2026/package').Path
+        if (!(Test-Path "$package/Erlang.Net.VisualStudio.dll")) { throw 'Build the VSIX first.' }
+        $null = New-Item -ItemType Directory -Force $destination
+        Copy-Item "$package/*" $destination -Recurse -Force
+        $stamp = Join-Path $extensions 'extensions.configurationchanged'
+        if (Test-Path $stamp) { (Get-Item $stamp).LastWriteTime = Get-Date }
+        else { $null = New-Item -ItemType File $stamp }
+        # A profile that was already used may retain a catalog without the new MEF exports.
+        $cache = Join-Path $profiles[0].FullName 'ComponentModelCache'
+        if (Test-Path $cache) {
+            Rename-Item -LiteralPath $cache -NewName "ComponentModelCache.before-inline-$([guid]::NewGuid())"
+        }
+        $refresh = Start-Process "$Ide/devenv.com" -ArgumentList @(
+            '/RootSuffix', 'ErlangInlineUI', '/UpdateConfiguration', '/Log', ('"' + $work + '\UpdateConfiguration.xml"')
+        ) -PassThru -WindowStyle Hidden
+        if (!$refresh.WaitForExit(120000) -or $refresh.ExitCode) { throw 'Unable to refresh the experimental Visual Studio profile.' }
+        Write-Host "Staged Visual Studio extension in $destination"
+    }
     if ($Interactive) {
         # Leave the windows open for manual checks. Keep workspace trust prompts enabled.
         $sample = (Resolve-Path 'examples/InlineErlang').Path
@@ -26,12 +52,27 @@ try {
             ('"' + $solution + '"'), '/RootSuffix', 'ErlangInlineUI', '/Log', ('"' + $work + '\ActivityLog.xml"')
         ) -WindowStyle Normal
         Write-Host 'Interactive windows requested. No automated assertions run in this mode.'
+        if ($StageVsExtension) {
+            $catalog = Join-Path $cache 'Microsoft.VisualStudio.Default.catalogs'
+            for ($i = 0; $i -lt 60; $i++) {
+                Start-Sleep 1
+                if (!(Test-Path $catalog)) { continue }
+                try { $entries = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($catalog)) }
+                catch [IO.IOException] { continue }
+                if ($entries.Contains('Erlang.Net.VisualStudio')) {
+                    Write-Host 'PASS Visual Studio discovered the Erlang.Net editor component'
+                    return
+                }
+            }
+            throw 'Erlang.Net was not found in the test profile MEF catalog. Check Manage Extensions and ActivityLog.xml.'
+        }
         return
     }
     $env:ERLANG_IDE_REPORT = "$work/result.txt"
     # Trust only the disposable test fixture. Never open the checkout with trust disabled.
     $fixture = New-Item -ItemType Directory "$work/fixture"
     $source = Copy-Item 'examples/InlineErlang/Program.cs' $fixture.FullName -PassThru
+    Copy-Item 'examples/InlineErlang/Calculator.cs' $fixture.FullName
     $digest = (Get-FileHash $source.FullName -Algorithm SHA256).Hash
     $map = Get-ChildItem 'examples/InlineErlang/obj/Debug/net10.0/inline/*/Program.g.cs.map.json' |
         ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json } |

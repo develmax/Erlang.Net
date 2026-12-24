@@ -25,7 +25,7 @@ try {
     $registry = [Activator]::CreateInstance((Get-EditorClass ClassificationTypeRegistryService))
     $prop = $registry.GetType().GetProperty('ClassificationTypeDefinitions',60)
     $prop.SetValue($registry,[Activator]::CreateInstance($prop.PropertyType))
-    foreach ($k in 'keyword','Erlang variable') {
+    foreach ($k in 'keyword','Erlang variable','number','operator','Erlang library function','string','comment','identifier') {
         [void]$registry.CreateClassificationType($k,[Microsoft.VisualStudio.Text.Classification.IClassificationType[]]@())
     }
     $ext = [reflection.assembly]::LoadFrom((Resolve-Path artifacts/vs2026/package/Erlang.Net.VisualStudio.dll).Path)
@@ -39,7 +39,28 @@ try {
         if ($tokens -notcontains $token) { throw "Unclassified $token" }
     }
     if ($tokens -contains 'Console') { throw 'Classifier escaped into C#' }
-    Write-Host 'PASS Visual Studio text buffer and packaged classifier'
+    function Get-Highlight([string]$source, [string]$contentType) {
+        $content = [Activator]::CreateInstance((Get-EditorClass ContentTypeImpl), 52, $null, [object[]]@($contentType,$contentType,[string[]]@()), $null)
+        $tree = (Get-EditorClass StringRebuilder)::Create($source)
+        $doc = $ctor.Invoke([object[]]@($content,$tree,$null,$guard,$false,$factory))
+        $range = [Microsoft.VisualStudio.Text.SnapshotSpan]::new($doc.CurrentSnapshot,0,$source.Length)
+        $lang.GetClassifier($doc).GetClassificationSpans($range) | ForEach-Object {
+            $_.Span.GetText() + '=' + $_.ClassificationType.Classification
+        }
+    }
+    $attr = Get-Highlight (Get-Content examples/InlineErlang/Calculator.cs -Raw) CSharp
+    foreach ($expected in 'lists=Erlang library function','sum=Erlang library function','Numbers=Erlang variable','rem=keyword','2=number','=:==operator') {
+        if ($attr -cnotcontains $expected) { throw "Missing $expected in $attr" }
+    }
+    foreach ($source in '[Erlang(@"case X of 1 -> ok end")]', '[Erlang("""case X of 1 -> ok end""")]') {
+        if ((Get-Highlight $source CSharp) -notcontains 'case=keyword') { throw "Missing keyword in $source" }
+    }
+    if (Get-Highlight 'var s = "lists:sum(X)"; // [Erlang("Y")]' CSharp) { throw 'Unrelated C# classified' }
+    $mixed = Get-Highlight $text ErlangMixed
+    foreach ($expected in 'using=keyword','@numbers=Erlang variable','case=keyword','rem=keyword') {
+        if ($mixed -notcontains $expected) { throw "Missing $expected in mixed file" }
+    }
+    Write-Host 'PASS mixed file, attribute strings and C# boundaries in the packaged VS classifier'
 }
 finally {
     Pop-Location

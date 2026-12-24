@@ -1,38 +1,48 @@
 'use strict';
 
 const keywords = ['receive', 'after', 'case', 'of', 'when', 'begin', 'end', 'fun', 'if', 'andalso', 'orelse', 'div', 'rem'];
-const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
-const guest = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+/g;
+const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|(\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?("""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
+const guest = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+|[=+*/<>!:\-|]+/g;
 
 function blocks(text) {
     const result = [];
     host.lastIndex = 0;
     for (let m; (m = host.exec(text));) {
-        if (!m[0].startsWith('erl')) continue;
+        if (!m[1] && !m[0].startsWith('erl')) continue;
         let depth = 1;
-        const block = { start: host.lastIndex, end: text.length, tokens: [] };
+        const quote = m[1] && m[2].startsWith('"""') ? 3 : 1;
+        const start = m[1] ? m.index + m[1].length + quote + Number(m[2][0] === '@') : host.lastIndex;
+        const block = { start, end: m[1] ? host.lastIndex - quote : text.length, tokens: [] };
         guest.lastIndex = block.start;
         for (let token; (token = guest.exec(text));) {
             const value = token[0];
+            if (token.index >= block.end || token.index + value.length > block.end) break;
             if (value === '{') depth++;
-            if (value === '}' && --depth === 0) {
+            if (!m[1] && value === '}' && --depth === 0) {
                 block.end = token.index;
                 break;
             }
             const kind = keywords.includes(value) ? 0 : value.startsWith('@') ? 1 :
-                /^[A-Z_]/.test(value) ? 2 : value.startsWith('%') ? 3 : /^['"]/.test(value) ? 4 : -1;
+                /^[A-Z_]/.test(value) ? 2 : value.startsWith('%') ? 3 : /^['"]/.test(value) ? 4 :
+                /^\d/.test(value) ? 5 : /^[a-z]/.test(value) ? 6 : 7;
             if (kind >= 0) block.tokens.push({ value, kind, start: token.index });
         }
         result.push(block);
-        host.lastIndex = block.end + 1;
+        if (!m[1]) host.lastIndex = block.end + 1;
     }
     return result;
 }
 
 function register(vscode, context) {
     const languages = vscode.languages;
-    const selector = { language: 'csharp', scheme: 'file' };
-    const legend = new vscode.SemanticTokensLegend(['keyword', 'parameter', 'variable', 'comment', 'string']);
+    const selector = ['csharp', 'erlang-mixed'].map(language => ({ language, scheme: 'file' }));
+    const selectMixed = doc => {
+        if (doc.languageId === 'csharp' && doc.uri.scheme === 'file' && doc.lineAt(0).text === '// erlang: mixed')
+            return languages.setTextDocumentLanguage(doc, 'erlang-mixed');
+    };
+    context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(selectMixed));
+    for (const doc of vscode.workspace.textDocuments) selectMixed(doc);
+    const legend = new vscode.SemanticTokensLegend(['keyword', 'parameter', 'variable', 'comment', 'string', 'number', 'function', 'operator']);
     const range = (doc, token) => new vscode.Range(doc.positionAt(token.start), doc.positionAt(token.start + token.value.length));
     const find = (doc, pos) => blocks(doc.getText()).find(b => b.start <= doc.offsetAt(pos) && doc.offsetAt(pos) <= b.end);
     context.subscriptions.push(

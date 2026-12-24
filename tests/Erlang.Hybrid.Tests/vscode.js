@@ -8,10 +8,14 @@ exports.run = async () => {
     try {
         await vscode.extensions.getExtension('erlang-net.erlang-net').activate();
         const uri = vscode.Uri.joinPath(vscode.workspace.workspaceFolders[0].uri, 'Program.cs');
-        const doc = await vscode.workspace.openTextDocument(uri);
+        let doc = await vscode.workspace.openTextDocument(uri);
+        for (let i = 0; i < 50 && doc.languageId !== 'erlang-mixed'; i++) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            doc = await vscode.workspace.openTextDocument(uri);
+        }
+        assert.equal(doc.languageId, 'erlang-mixed');
         await vscode.window.showTextDocument(doc);
-        assert.equal(doc.languageId, 'csharp');
-        log('PASS loaded C# in VS Code ' + vscode.version);
+        log('PASS loaded mixed C# in VS Code ' + vscode.version);
         const text = doc.getText();
         const start = text.indexOf('@numbers');
         const exec = vscode.commands.executeCommand;
@@ -29,6 +33,13 @@ exports.run = async () => {
         const edit = await exec('vscode.executeDocumentRenameProvider', uri, pos, 'newNumbers');
         assert.equal(edit.get(uri).length, 4);
         log('PASS scoped rename preview');
+        const calculator = await vscode.workspace.openTextDocument(vscode.Uri.joinPath(vscode.workspace.workspaceFolders[0].uri, 'Calculator.cs'));
+        assert.equal(calculator.languageId, 'csharp');
+        await vscode.window.showTextDocument(calculator);
+        const span = new vscode.Range(calculator.positionAt(0), calculator.positionAt(calculator.getText().length));
+        const tokens = await exec('vscode.provideDocumentRangeSemanticTokens', calculator.uri, span);
+        assert.ok(tokens?.data.length >= 25, 'Expected Erlang attribute tokens');
+        log('PASS C# attribute range tokens');
     } catch (error) {
         log(error.stack);
         throw error;

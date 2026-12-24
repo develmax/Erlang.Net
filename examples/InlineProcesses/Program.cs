@@ -1,3 +1,4 @@
+// erlang: mixed
 using Erlang;
 
 await using var runtime = new ProcessRuntime();
