@@ -46,6 +46,7 @@ internal static class MinorHeapLimitChecks
                 throw new InvalidOperationException($"Threshold={threshold}, warmup={warmup}, limit={limit}, exit={reason}");
         }
         await CheckBinaryPromotion(runtime);
+        await HeapNoticeChecks.Run(runtime);
     }
 
     private static async Task CheckBinaryPromotion(ProcessRuntime runtime)

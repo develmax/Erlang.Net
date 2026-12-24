@@ -18,13 +18,13 @@ public sealed partial class ProcessContext
     // Track their policy sizes independently of physical process_info.
     private ulong oldHeapBudget;
 
-    internal (bool Major, ulong Peak, ulong NextOld) PlanCollection(bool requestedMajor)
+    internal (bool Major, ulong Peak, ulong NextOld, ulong MinorAttempt) PlanCollection(bool requestedMajor)
     {
         var policy = GarbageCollectionPolicy.Snapshot;
         bool major = requestedMajor || policy.MinorCollections >= policy.Threshold
             || termHeap506?.OldBinaryHeapFull == true;
         bool limited = MaximumHeap.Size != 0;
-        if (major && !limited) return (true, 0, 0);
+        if (major && !limited) return (true, 0, 0, 0);
 
         var occupied = termHeap506?.AllocationSnapshot567 ?? default;
         ulong mature = (ulong)occupied.SurvivorAllocationWords;
@@ -37,6 +37,7 @@ public sealed partial class ProcessContext
         // A minor pass needs a destination for objects below high water.
         // The first such allocation uses the next larger class. Later passes
         // reuse that space until promotion cannot fit or a full sweep runs.
+        bool attemptMinor = !major;
         ulong nextOld = oldHeapBudget;
         if (!major)
         {
@@ -44,24 +45,23 @@ public sealed partial class ProcessContext
                 nextOld = ProcessRuntime.HeapClasses.Next(young, oneClassLarger: true);
             major = nextOld == 0 || old + mature > nextOld;
         }
-        if (!limited) return (major, 0, major ? 0 : nextOld);
+        if (!limited) return (major, 0, major ? 0 : nextOld, 0);
 
         ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
         ulong capacity = (ulong)(termHeap506?.CapacityWords ?? 0);
         ulong minimum = HeapPolicy.MinimumHeapWords;
         ulong source = Math.Max(minimum, capacity - Math.Min(old, capacity) + stack);
+        // A failed minor attempt is checked before the full sweep. Preserve
+        // both peaks for the logger even when kill is disabled.
+        ulong attempt = attemptMinor ? young + nextOld + ProcessRuntime.HeapClasses.Next(source + fragments) : 0;
         if (major)
         {
             ulong destination = Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + stack));
 
-            return (true, source + fragments + oldHeapBudget + destination, 0);
+            return (true, source + fragments + oldHeapBudget + destination, 0, attempt);
         }
 
-        // The minor check charges used young words, the spare stack/heap
-        // gap in the destination class and the entire old heap reservation.
-        ulong destinationYoung = ProcessRuntime.HeapClasses.Next(source + fragments);
-
-        return (false, young + nextOld + destinationYoung, nextOld);
+        return (false, attempt, nextOld, 0);
     }
 
     internal void CommitCollectionBudget(ulong words) => oldHeapBudget = words;

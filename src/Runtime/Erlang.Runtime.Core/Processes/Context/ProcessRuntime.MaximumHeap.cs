@@ -28,7 +28,9 @@ public sealed partial class ProcessRuntime
         }
         try
         {
-            if (limit.Log == true && !context.HeapWarningSent)
+            // Debounce repeated reduction checks, but each GC attempt has
+            // its own peak and can independently emit a VM notice.
+            if (limit.Log == true && (afterCollection || !context.HeapWarningSent))
             {
                 context.HeapWarningSent = true;
                 var info = context.CollectionDetails().Details;

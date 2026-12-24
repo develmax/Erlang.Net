@@ -144,7 +144,10 @@ public sealed partial class ProcessRuntime
         }
         );
         target.CommitCollectionBudget(swept ? 0 : plan.NextOld);
-        if (target.MaximumHeap.Size != 0) CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.Peak);
+        if (target.MaximumHeap.Size == 0) return;
+        if (plan.MinorAttempt != 0)
+            CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.MinorAttempt);
+        CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.Peak);
     }
 
     private void CompleteCollectionRequest(ProcessGarbageCollectionRequest request, bool result, bool sendReply)
