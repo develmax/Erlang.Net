@@ -19,6 +19,9 @@ internal static class TestExecutionBudgets
         UnicodeUtilUnalignedNames.Test => UnicodeUtilUnalignedNames.Deadline,
         _ when name.StartsWith(UnicodeUtilBackendNames.Managed + "/", StringComparison.Ordinal)
             || name.StartsWith(UnicodeUtilBackendNames.Beam + "/", StringComparison.Ordinal) => UnicodeUtilBackendNames.CorpusDeadline,
+        // The outer harness must allow the actor to enforce its own worker deadline.
+        StringBackendNames.BeamJaroTest => StringBackendNames.BeamJaroDeadline
+            + TimeSpan.FromSeconds(TestExecutionBudgetNames.DeepPreparationAndCleanupSeconds),
         StringBackendNames.ManagedUnicodeTest => StringBackendNames.ManagedUnicodeDeadline,
         HaltSubprocessHostNames.Test => TimeSpan.FromSeconds(HaltSubprocessHostNames.OuterHostBudgetSeconds),
         BeamLifecycleHostNames.DeepTest or BeamLifecycleHostNames.AlternatingTest => BeamLifecycleHostNames.Deadline
