@@ -39,13 +39,7 @@ jobs:
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\result")
           $m = Get-Content result/manifest.json -Raw | ConvertFrom-Json
           $m.files.Count
-          & $tool createTemplateManifests -?
-          Get-Content result/extension.vsixmanifest
-          $global:LASTEXITCODE = 0
-          Get-ChildItem result -Filter console.zip -Recurse | ForEach-Object FullName
-                    $m.files.fileName | Where-Object { $_ -notmatch 'headers' }
-          Get-ChildItem stage -File -Recurse | Where-Object {!(Test-Path -LiteralPath ($_.FullName.Replace('\stage\','\result\')))} | Select-Object -First 8 -ExpandProperty FullName
-          Get-ChildItem stage -File -Recurse | ForEach-Object {
-            $name = [IO.Path]::GetRelativePath("$pwd\stage",$_.FullName)
-            if ($name -notin '[Content_Types].xml','extension.vsixmanifest' -and (Get-FileHash -LiteralPath $_.FullName).Hash -ne (Get-FileHash -LiteralPath "result\$name").Hash) {throw $name}
-          }
+          Get-Content result/catalog.json
+          Get-Content result/manifest.json -Raw | ConvertFrom-Json | Select-Object -ExcludeProperty files | ConvertTo-Json -Depth 10
+          & $tool createTemplateManifests -files stage.files.json -outputDirectory "$pwd\templates" -outputFileManifest "$pwd\templates.json"
+          if (Test-Path templates.json) {(Get-Content templates.json -Raw) | ForEach-Object { $_.Substring(0,[Math]::Min(900,$_.Length)) } }
