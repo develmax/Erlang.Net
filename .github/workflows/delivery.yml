@@ -64,6 +64,29 @@ jobs:
           name: distribution
           path: artifacts/delivery/
           if-no-files-found: error
+  solution-net11:
+    name: Build solution (.NET 11)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    env:
+      DOTNET_PROCESSOR_COUNT: '4'
+      DOTNET_DefaultStackSize: '2000000'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Select SDK 11 in this isolated checkout
+        run: |
+          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+          dotnet --version
+      - name: Build the solution and exercise the hybrid application
+        run: |
+          dotnet build Erlang.Net.slnx -c Release -m:1 -p:TargetFramework=net11.0 -p:AnalysisLevel=10.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
   standalone:
     name: Compiler (${{ matrix.rid }})
     runs-on: ${{ matrix.runner }}
@@ -102,7 +125,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   collect:
-    needs: [build, standalone]
+    needs: [build, solution-net11, standalone]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

@@ -2,7 +2,14 @@
 
 # Erlang.Net
 
-Erlang.Net is an Erlang compiler and runtime for .NET 10, written in C#. Compile Erlang to BEAM or C# and run supported modules on .NET.
+[![Build and test](https://img.shields.io/github/actions/workflow/status/develmax/Erlang.Net/validate.yml?branch=main&label=build%20and%20test&logo=github)](https://github.com/develmax/Erlang.Net/actions/workflows/validate.yml)
+[![BEAM SHA-256](https://img.shields.io/github/actions/workflow/status/develmax/Erlang.Net/beam-sha256.yml?branch=main&label=BEAM%20SHA-256&logo=github)](https://github.com/develmax/Erlang.Net/actions/workflows/beam-sha256.yml)
+[![Latest release](https://img.shields.io/github/v/release/develmax/Erlang.Net?label=release)](https://github.com/develmax/Erlang.Net/releases/latest)
+[![NuGet SDK](https://img.shields.io/nuget/v/Erlang.Net.Sdk?label=NuGet&logo=nuget)](https://www.nuget.org/packages/Erlang.Net.Sdk)
+[![SDK downloads](https://img.shields.io/nuget/dt/Erlang.Net.Sdk?label=SDK%20downloads)](https://www.nuget.org/packages/Erlang.Net.Sdk#versions-body-tab)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+Erlang.Net is an Erlang compiler and runtime for .NET 10 and .NET 11, written in C#. Compile Erlang to BEAM or C# and run supported modules on .NET.
 
 The runtime includes Erlang terms, local processes and selective receive. See [Contributing](CONTRIBUTING.md) to report a difference from OTP, improve an example or submit a patch.
 
@@ -50,6 +57,12 @@ The build limits CPU use, increases the .NET thread stack and skips analyzers fo
 - [Build and test](docs/project-guide.md#build-and-test) · [Hybrid application example](examples/HelloHybrid) · [Project layout](docs/project-layout.md)
 - [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Module readiness](docs/MODULE_READINESS.md)
 - [Compatibility](docs/COMPATIBILITY.md) · [Semantic differences](docs/semantic-differences.md) · [Progress](docs/PROGRESS.md) · [Next steps](docs/NEXT_STEPS.md) · [Changelog](CHANGELOG.md)
+
+## Support development
+
+If you use Erlang.Net, you can support its maintenance, testing, and documentation. Donations are optional.
+
+[Patreon](https://www.patreon.com/develmax) · [Boosty](https://boosty.to/develmax/donate) · [YooMoney](https://yoomoney.ru/to/4100119529133322) · [PayPal](https://paypal.me/develmax)
 
 ## License
 
