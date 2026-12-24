@@ -44,7 +44,8 @@ internal static class StringBackendChecks
         TimeSpan deadline = jaro && !managed ? BeamJaroDeadline : RuntimeNodeFoundationHostActorParameters.Deadline;
         foreach (Term[] batch in rows.Chunk(jaro ? 1 : CasesPerActorCommand))
         {
-            await actor.InvokeWithDeadline500Async(async context =>
+            await actor.InvokeWithDeadline500Async(
+                async context =>
             {
                 foreach (TupleTerm row in batch)
                 {
@@ -65,7 +66,9 @@ internal static class StringBackendChecks
                 }
 
                 return true;
-            }, deadline);
+            },
+                deadline
+            );
         }
         if (!jaro)
             await actor.InvokeAsync(async context =>
