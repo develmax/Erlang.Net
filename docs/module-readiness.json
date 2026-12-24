@@ -4471,7 +4471,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Binary/BinaryProgramArena.cs",
-      "Sha256": "69D040BCC85E78A26969A79CD86633A5C515557CB364BD1C861617989BF7F175"
+      "Sha256": "183BBF2DC628487FD4F2BC95C6C739DB2F2F2E37894541C1E00EC24AB7CCD6DB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Binary/BinaryProgramBacking.cs",
@@ -5963,7 +5963,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/MailboxPayloadLease.cs",
-      "Sha256": "BFF0D59A45176B61E1B58B89FE84A37B70D2D998C8FCA3F0945839226A09F17F"
+      "Sha256": "8DDD84BC52CD078CB55D0188828EB35C7CF85A33BC21A77C2159FFFB63C69AA2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/MailboxPublicationScope.cs",
@@ -6103,7 +6103,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeOffheapHeader.cs",
-      "Sha256": "EA396256B05198734D65E09B8ABBDD352ABEA540DB94557488CE3BE9DA89CAE0"
+      "Sha256": "267052C8A2A4A60FA2C0646981480C3E322228E6EC063F02980FD543271A78C2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeOffheapKind.cs",
@@ -6411,7 +6411,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.cs",
-      "Sha256": "D02988F53A197419E2EB9B94837DCF217BC00C78DD356CDCA1401D7928740C2A"
+      "Sha256": "A49BAD9135860A47E1E7DEB30A815E03A2462D301870A806941F2B9595F17796"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermGenerationSnapshot.cs",
@@ -6447,7 +6447,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
-      "Sha256": "A3318FD8A946B434B0550E5809CC04CC8D6BB79B2ED04795F04CF9BF614C1EE0"
+      "Sha256": "54AEA09BF22D187F2DA98014DECD2511F00FAF2DDDDCDC30DFFFB752FA4ABB90"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -35865,7 +35865,7 @@
       "Project": "src/Otp/Managed/Erlang.Otp.Stdlib",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
+        "Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
         "Part603: fixed managed DETS scans read retained FREE collections and reject an unknown status at a recorded collection address as bad_object. The public select continuation regression exercises deletion between chunks. This does not expand the registered MFA surface or whole-module compatibility.",
         "Part592: shared deletion result boundary with Windows and Linux/macOS POSIX implementations. Windows native OTP comparison and cross-ABI/path checks are focused evidence; Unix syscall execution and full bootstrap/DETS startup remain unverified. No canonical readiness refresh.",
         "Part591 DETS: all64 explicit exports with selectable C#/original Erlang backend and native v9 incremental storage. Focused backend/upstream/file interchange and connected GC/filesystem evidence is recorded separately; no whole-module or canonical readiness promotion.",

@@ -14,6 +14,22 @@ public sealed partial class ProcessContext
         return (heap, stack, heap + Mailbox.FragmentCapacityWords());
     }
 
+    // A major copying GC budgets both the source and destination heap.
+    // Our collector is nonmoving. Keep the admission calculation separate
+    // from physical process_info and never allocate a dummy destination.
+    internal ulong MajorCollectionBudget()
+    {
+        var memory = PhysicalMemory();
+        var occupied = termHeap506?.AllocationSnapshot567 ?? default;
+        ulong minimum = HeapPolicy.MinimumHeapWords;
+        ulong fragments = (ulong)(memory.Total - memory.Heap);
+        ulong source = Math.Max(minimum, (ulong)memory.Heap) + fragments;
+        ulong used = (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords
+            + occupied.OldAllocationWords + memory.Stack) + fragments;
+
+        return source + Math.Max(minimum, ProcessRuntime.HeapClasses.Next(used));
+    }
+
     internal bool HeapWarningSent { get; set; }
     internal ulong SharedBinaryWords => termHeap506?.SharedBinaryWords() ?? 0;
 

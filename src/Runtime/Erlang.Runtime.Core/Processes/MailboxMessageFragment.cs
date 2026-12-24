@@ -13,6 +13,12 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     internal Term Value { get; private set; }
     internal SequenceTraceToken? Token { get; }
     internal long CapacityWords => heap.CapacityWords;
+
+    internal void ReleaseRecipientRoots()
+    {
+        if (!ownsHeap) Volatile.Read(ref frame)?.ReleaseRecipientRoots();
+    }
+
     internal ProcessTermHeapSnapshot StorageSnapshot => heap.Snapshot;
 
     private MailboxMessageFragment(

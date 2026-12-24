@@ -112,10 +112,13 @@ public sealed partial class ProcessRuntime
             throw new InvalidOperationException(RuntimeActorControlNames.Foreign);
         target.Cancellation.ThrowIfCancellationRequested();
         ThrowIfHalted();
+        ulong majorBudget = 0;
         target.CollectManagedGarbage(
             major,
             selectedMajor =>
         {
+            if (selectedMajor && target.MaximumHeap.Size != 0)
+                majorBudget = target.MajorCollectionBudget();
             if (target.VmStorageBackingEnabled)
             {
                 target.CollectOwnedGeneration508(selectedMajor);
@@ -129,7 +132,7 @@ public sealed partial class ProcessRuntime
                 CollectManagedHeap(selectedMajor); // existing opaque Host backing only
         }
         );
-        if (target.MaximumHeap.Size != 0) CheckMaximumHeap(target, afterCollection: true);
+        if (target.MaximumHeap.Size != 0) CheckMaximumHeap(target, afterCollection: true, majorBudget: majorBudget);
     }
 
     private void CompleteCollectionRequest(ProcessGarbageCollectionRequest request, bool result, bool sendReply)

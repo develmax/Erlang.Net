@@ -9,6 +9,7 @@ internal static class AtomicsMagicChecks
 {
     internal static Task PhysicalHeaders() => AtomicsP2aChecks.Run(async f =>
     {
+        f.Ensure(131072);
         IDisposable pin = f.Lease(AtomicsP2aNames.GuestKind);
         await using var actor = new RuntimeNodeFoundationHostActor(f.Runtime);
         ProcessContext context = await actor.Ready.WaitAsync(Deadline);
@@ -38,6 +39,10 @@ internal static class AtomicsMagicChecks
             first
         );
         var alias = (ReferenceTerm)Call(frame, Read, aliasSlot)!;
+        const ulong words = 131077;
+        Require((ulong)Property(heap, "BinaryPressureWords") == 2 * words);
+        Require((ulong)Call(heap, "SharedBinaryWords")! == 2 * words);
+        await MagicHeapLimitChecks.Run(f.Runtime, f.Reference, words);
         object firstBlock = Property(first, OwnedStorage);
         object secondBlock = Property(second, OwnedStorage);
         Require(!ReferenceEquals(firstBlock, secondBlock) && ReferenceEquals(firstBlock, Property(alias, OwnedStorage)));
@@ -60,6 +65,7 @@ internal static class AtomicsMagicChecks
         Call(frame, Clear, firstSlot);
         Call(frame, Clear, aliasSlot);
         Call(heap, Collect);
+        Require((ulong)Call(heap, "SharedBinaryWords")! == words);
         Require((bool)Property(f.Array, AtomicsP2aNames.Allocated));
         Call(frame, Clear, secondSlot);
         Call(heap, Collect);

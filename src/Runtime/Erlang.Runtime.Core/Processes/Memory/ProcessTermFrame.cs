@@ -11,6 +11,13 @@ internal sealed partial class ProcessTermFrame : IDisposable
     internal ProcessTermFrame(ProcessTermHeap owner) => this.owner = owner;
 
     internal IEnumerable<Term> Roots => values.Values;
+    private volatile bool recipientReleased;
+
+    // The last queue/selector lease can expire under a mailbox monitor.
+    // No heap lock, disposal or native callback is allowed there. Physical
+    // cleanup stays with the existing retirement worker.
+    internal void ReleaseRecipientRoots() => recipientReleased = true;
+    internal IEnumerable<Term> CollectionRoots => recipientReleased ? Array.Empty<Term>() : Roots;
     internal bool IsDisposed => disposed;
 
     internal void InitializeBorrow506(Term value)

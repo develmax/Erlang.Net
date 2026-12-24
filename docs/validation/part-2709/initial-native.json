@@ -1,0 +1,421 @@
+{
+  "Partial": true,
+  "SelectedCount": 68,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-owned-writable-roots-across-an-element-call",
+    "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+    "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+    "native-resource524/physical-destructor-image-pin",
+    "native-resource524/view-guest-collection",
+    "native-resource527/create-duplicate-rollback",
+    "native-resource527/magic-header-identity",
+    "native-resource527/takeover-new-physical-destructor",
+    "native-resource528/arena-image-close-foreign-free",
+    "native-resource528/new-destructor-old-child",
+    "native-resource529/held-callback-forked-image-pin",
+    "native-resource529/logical-name-unlink-live-payload",
+    "native-resource531/parallel-host-export-lease-custody",
+    "native-resource535/canonical-readers-public-refusal",
+    "native-resource535/public-reregister-canonical-delegate-opaque",
+    "native-resource536/guest-gc-real-normal-auxiliary-once",
+    "native-resource536/held-normal-destructor-physical-close",
+    "native-resource536/non-gc-foreign-context-retained",
+    "native-resource544/domain-close-before-upgrade-admission-rejected",
+    "native-resource544/preadmitted-upgrade-across-domain-close",
+    "native-resource575/empty-committed-types-retire-before-vm-shutdown",
+    "native-resource575/payload-and-physical-invocation-custody-survive-detach",
+    "native-resource575/pending-rollback-and-new-owner-prevent-premature-detach",
+    "runtime/atomics586/active-pin-outlives-last-guest-root",
+    "runtime/atomics586/foreign-before-stale-header-read",
+    "runtime/atomics586/guest-retirement-ignores-stale-clr-entry",
+    "runtime/atomics586/host-custody-independent-of-guest",
+    "runtime/atomics586/old-magic-root-survives-minor-not-major",
+    "runtime/atomics586/real-process-headers-share-live-prefix",
+    "runtime/atomics586/shutdown-retains-backing-until-owned-heap-retires",
+    "runtime/atomics586/shutdown-waits-outside-runtime-gate",
+    "runtime/beam/writable-receive411/initialize-after-consume",
+    "runtime/beam/writable-receive411/initialize-before-scan-retained-alias",
+    "runtime/beam/writable-receive411/matcher-init-and-opaque-remain-refused",
+    "runtime/beam/writable-receive411/original-peer-owned-publication",
+    "runtime/beam/writable-receive411/original-whole72-strict-worker",
+    "runtime/binary598/active-reader-and-host-store-retirement",
+    "runtime/binary598/host-reservation-shared-alias-transfer-retirement",
+    "runtime/binary598/physical-bm-ac-headers-and-gc",
+    "runtime/binary598/pinned-x64-simd-trie-root-bytes-and-cap",
+    "runtime/counters596/active-pin-outlives-last-guest-root",
+    "runtime/counters596/ets-domain-source-drop-destination-retirement",
+    "runtime/counters596/foreign-before-stale-header-read",
+    "runtime/counters596/genuine-native-facet-authority-public-reregister-stays-opaque",
+    "runtime/counters596/guest-retirement-ignores-stale-clr-entry",
+    "runtime/counters596/host-custody-independent-of-guest",
+    "runtime/counters596/late-export-failure-releases-actual-host-custody",
+    "runtime/counters596/old-magic-root-survives-minor-not-major",
+    "runtime/counters596/persistent-domain-source-drop-destination-retirement",
+    "runtime/counters596/public-dictionary-getter-host-retains-after-erase-gc",
+    "runtime/counters596/public-dictionary-snapshot-host-retains-after-erase-gc",
+    "runtime/counters596/queue-export-source-drop-destination-retirement",
+    "runtime/counters596/real-native-five-entrypoints-and-entry-only-refusal",
+    "runtime/counters596/real-process-headers-share-live-prefix",
+    "runtime/counters596/successful-export-commits-only-returned-wrappers",
+    "runtime/dictionary538/native-resource-key-selected-list-last-root",
+    "runtime/native-magic576/actual-wrapper-alias-and-prefix-reader",
+    "runtime/native-magic576/early-failure-restores-and-drains",
+    "runtime/native-magic576/host-escape-and-foreign-custody",
+    "runtime/native-magic576/minor-major-and-construction-rollback",
+    "runtime/regex597/actual-prefix-header-and-guest-retirement",
+    "runtime/regex597/minor-major-foreign-and-code-reader",
+    "runtime/regex597/public-compile-import-and-closed-host",
+    "runtime/resource-bits577/canonical-part-and-public-reregister-opaque",
+    "runtime/resource-bits577/unpublished-rollback-host-export-and-stale-foreign",
+    "runtime/statistics-native-writable-genuine-source-wait-vm-close-real-retirement",
+    "runtime/statistics-native-writable-partial-byte-actual-flags-and-payload",
+    "runtime/statistics-ordinary-refc-writable-origin-preserves-append-token-capacity-aliases"
+  ],
+  "Passed": 67,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "runtime/atomics586/real-process-headers-share-live-prefix",
+      "Status": "Passed",
+      "Milliseconds": 485
+    },
+    {
+      "Name": "runtime/atomics586/old-magic-root-survives-minor-not-major",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "runtime/atomics586/foreign-before-stale-header-read",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "runtime/atomics586/guest-retirement-ignores-stale-clr-entry",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/atomics586/active-pin-outlives-last-guest-root",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/atomics586/host-custody-independent-of-guest",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/atomics586/shutdown-waits-outside-runtime-gate",
+      "Status": "Passed",
+      "Milliseconds": 1322
+    },
+    {
+      "Name": "runtime/atomics586/shutdown-retains-backing-until-owned-heap-retires",
+      "Status": "Passed",
+      "Milliseconds": 310
+    },
+    {
+      "Name": "native-resource575/empty-committed-types-retire-before-vm-shutdown",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "native-resource575/pending-rollback-and-new-owner-prevent-premature-detach",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "native-resource575/payload-and-physical-invocation-custody-survive-detach",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/native-magic576/early-failure-restores-and-drains",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/resource-bits577/unpublished-rollback-host-export-and-stale-foreign",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "runtime/resource-bits577/canonical-part-and-public-reregister-opaque",
+      "Status": "Passed",
+      "Milliseconds": 2033
+    },
+    {
+      "Name": "runtime/native-magic576/actual-wrapper-alias-and-prefix-reader",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/native-magic576/minor-major-and-construction-rollback",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/native-magic576/host-escape-and-foreign-custody",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "runtime/beam/writable-receive411/original-whole72-strict-worker",
+      "Status": "Passed",
+      "Milliseconds": 884
+    },
+    {
+      "Name": "runtime/beam/writable-receive411/original-peer-owned-publication",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "runtime/beam/writable-receive411/initialize-after-consume",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/beam/writable-receive411/initialize-before-scan-retained-alias",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "runtime/beam/writable-receive411/matcher-init-and-opaque-remain-refused",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+      "Status": "Passed",
+      "Milliseconds": 1325
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-writable-roots-across-an-element-call",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "native-resource529/logical-name-unlink-live-payload",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "native-resource529/held-callback-forked-image-pin",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "native-resource531/parallel-host-export-lease-custody",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "native-resource535/canonical-readers-public-refusal",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "native-resource535/public-reregister-canonical-delegate-opaque",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "native-resource536/guest-gc-real-normal-auxiliary-once",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "native-resource536/held-normal-destructor-physical-close",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "native-resource536/non-gc-foreign-context-retained",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "native-resource524/view-guest-collection",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "native-resource524/physical-destructor-image-pin",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "native-resource527/magic-header-identity",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "native-resource527/create-duplicate-rollback",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "native-resource527/takeover-new-physical-destructor",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "native-resource544/preadmitted-upgrade-across-domain-close",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "native-resource544/domain-close-before-upgrade-admission-rejected",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "native-resource528/arena-image-close-foreign-free",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "native-resource528/new-destructor-old-child",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/counters596/guest-retirement-ignores-stale-clr-entry",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "runtime/counters596/active-pin-outlives-last-guest-root",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/counters596/host-custody-independent-of-guest",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/counters596/real-process-headers-share-live-prefix",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/counters596/old-magic-root-survives-minor-not-major",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/counters596/foreign-before-stale-header-read",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "runtime/counters596/queue-export-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "runtime/counters596/ets-domain-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 258
+    },
+    {
+      "Name": "runtime/counters596/persistent-domain-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "runtime/counters596/public-dictionary-getter-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/counters596/public-dictionary-snapshot-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/counters596/real-native-five-entrypoints-and-entry-only-refusal",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "runtime/counters596/genuine-native-facet-authority-public-reregister-stays-opaque",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/counters596/late-export-failure-releases-actual-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "runtime/counters596/successful-export-commits-only-returned-wrappers",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "runtime/dictionary538/native-resource-key-selected-list-last-root",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "runtime/binary598/physical-bm-ac-headers-and-gc",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Binary598 actual arena/root invariant failed.\r\n   at Erlang.Tests.BinaryArenaChecks.Require(Boolean value) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Otp\\Stdlib\\Binary\\BinaryArenaChecks.cs:line 224\r\n   at Erlang.Tests.BinaryArenaChecks.\u003C\u003Ec__DisplayClass0_0.\u003C\u003CPhysical\u003Eb__0\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Otp\\Stdlib\\Binary\\BinaryArenaChecks.cs:line 45\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BinaryArenaFixture.Run(Term input, Func\u00602 body) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Otp\\Stdlib\\Binary\\BinaryArenaFixture.cs:line 64\r\n   at Erlang.Tests.BinaryArenaFixture.Run(Term input, Func\u00602 body) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Otp\\Stdlib\\Binary\\BinaryArenaFixture.cs:line 112\r\n   at Erlang.Tests.BinaryArenaChecks.Physical() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Otp\\Stdlib\\Binary\\BinaryArenaChecks.cs:line 13\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "runtime/binary598/active-reader-and-host-store-retirement",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/binary598/host-reservation-shared-alias-transfer-retirement",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "runtime/binary598/pinned-x64-simd-trie-root-bytes-and-cap",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "runtime/regex597/actual-prefix-header-and-guest-retirement",
+      "Status": "Passed",
+      "Milliseconds": 106064
+    },
+    {
+      "Name": "runtime/regex597/minor-major-foreign-and-code-reader",
+      "Status": "Passed",
+      "Milliseconds": 3693
+    },
+    {
+      "Name": "runtime/regex597/public-compile-import-and-closed-host",
+      "Status": "Passed",
+      "Milliseconds": 4374
+    },
+    {
+      "Name": "runtime/statistics-ordinary-refc-writable-origin-preserves-append-token-capacity-aliases",
+      "Status": "Passed",
+      "Milliseconds": 759
+    },
+    {
+      "Name": "runtime/statistics-native-writable-partial-byte-actual-flags-and-payload",
+      "Status": "Passed",
+      "Milliseconds": 401
+    },
+    {
+      "Name": "runtime/statistics-native-writable-genuine-source-wait-vm-close-real-retirement",
+      "Status": "Passed",
+      "Milliseconds": 413
+    }
+  ]
+}

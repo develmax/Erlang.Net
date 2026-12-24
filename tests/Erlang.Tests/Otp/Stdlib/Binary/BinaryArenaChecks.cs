@@ -8,7 +8,8 @@ internal static class BinaryArenaChecks
 {
     internal static async Task Physical()
     {
-        foreach (Term input in new Term[] { new BitString([1]), new BitString([1, 2, 1]), Term.List(new BitString([1, 2]), new BitString([2])) })
+        foreach (Term input in new Term[] { new BitString([1]), new BitString([1, 2, 1]), Term.List(new BitString([1, 2]), new BitString([2])),
+            Term.List(new BitString([1, 2, 3]), new BitString([4, 5, 6])) })
             await BinaryArenaFixture.Run(
                 input,
                 async fixture =>
@@ -38,6 +39,14 @@ internal static class BinaryArenaChecks
                 object arena = Property(fixture.BackingOwner, Arena);
                 nuint bytes = (nuint)Property(arena, TotalBytes);
                 Require((ulong)Marshal.ReadInt64(binary, OriginalSizeOffset) == (ulong)bytes - 32 && Marshal.ReadInt64(binary, DestructorOffset) != 0);
+                // Measured on OTP 29.2.1 with two patterns totalling three
+                // or six bytes. The local SIMD cache is physical storage only.
+                ulong words = input is Cons
+                    ? Cons.Items(input).Cast<BitString>().First().BitLength == 24 ? 1811UL : 1037UL
+                    : ((ulong)bytes - 32) / 8;
+                Require((ulong)Call(fixture.HeapOwner, "SharedBinaryWords")! == 2 * words);
+                if (input is BitString { BitLength: 24 }) Require(words == 267);
+                await MagicHeapLimitChecks.Run(fixture.Runtime, fixture.Reference, words);
                 int saved = Marshal.ReadInt32(binary, Ref0Offset);
                 fixture.Restore(() =>
  {

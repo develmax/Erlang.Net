@@ -23,6 +23,8 @@ internal static class RegexCustodyChecks
             second,
             fixture.Reference
         );
+        Require((ulong)Call(fixture.Heap, "SharedBinaryWords")! == 8);
+        await MagicHeapLimitChecks.Run(fixture.Runtime, fixture.Reference, 4);
         var a = (ReferenceTerm)Call(frame, Read, first)!;
         var b = (ReferenceTerm)Call(frame, Read, second)!;
         object? firstBlock = a.GetType().GetProperty(Storage, Members)!.GetValue(a);

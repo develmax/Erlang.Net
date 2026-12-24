@@ -15,6 +15,19 @@ internal sealed unsafe class BinaryProgramArena
     internal BinaryArenaKind Kind598 { get; }
     internal bool IsAllocated598 => Volatile.Read(ref memory) != 0;
     internal nuint AllocationBytes598 => allocationBytes;
+
+    // OTP 29.2.1 x64 charges the AC counter and root pointer, without
+    // our inline SIMD root-byte cache. The physical arena still owns it.
+    internal long HeapPressureWords
+    {
+        get
+        {
+            int localBytes = Kind598 == BinaryArenaKind.AhoCorasick
+                ? BinaryArenaNames.AcTrieBytes - BinaryArenaNames.AcRootByteCountOffset : 0;
+
+            return checked((long)allocationBytes - BinaryArenaNames.BinaryBytesOffset - localBytes) / IntPtr.Size;
+        }
+    }
     internal nint Binary598
     {
         get

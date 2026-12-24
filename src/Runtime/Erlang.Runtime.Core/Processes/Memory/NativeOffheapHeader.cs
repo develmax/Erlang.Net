@@ -28,7 +28,6 @@ internal sealed class NativeOffheapHeader
     internal ResourceReferenceTerm? MagicTerm { get; set; }
     internal bool Published { get; set; }
     internal long InitialPressureWords { get; }
-    internal bool HasNativePayload => payload is not null;
     private PhysicalNodeLease? externalNode;
     internal PhysicalNodeLease? ExternalNode => externalNode;
 
@@ -64,6 +63,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Atomics586 = backing;
+        InitialPressureWords = checked((long)backing.Array.OriginalSize585) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -82,6 +82,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Counters596 = backing;
+        InitialPressureWords = checked((long)backing.Array.OriginalSize591) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -100,6 +101,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Regex597 = backing;
+        InitialPressureWords = (ReMagicNames.AllocationBytes - ReMagicNames.BinaryDataOffset) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -118,6 +120,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Binary598 = backing;
+        InitialPressureWords = backing.Arena598.HeapPressureWords;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -173,6 +176,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Prepared807 = backing;
+        InitialPressureWords = (backing.ActualAllocationBytes807 - NativeResourceMagic.BinaryBytesOffset527) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;

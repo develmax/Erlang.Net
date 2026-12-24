@@ -157,6 +157,9 @@ internal sealed class MailboxPayloadLease : IThreadPoolWorkItem
         int count = Interlocked.Decrement(ref references);
         if (count < 0) throw new InvalidOperationException(MailboxCustodyNames.NativeUnderflow);
         if (count != 0) return;
+        // A concurrent collector must not retain a consumed recipient copy
+        // just because the asynchronous retirement worker has not run yet.
+        RecipientFragment?.ReleaseRecipientRoots();
         Volatile.Write(ref ready, 1);
         try
         {

@@ -10,6 +10,7 @@ internal static class SharedBinaryHeapChecks
         typeof(ProcessRuntimeOptions).GetProperty("OwnedTermsPilot506", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(options, true);
         await using var runtime = new ProcessRuntime(options);
+        await CheckMajorBoundary();
         var binary = new BitString(new byte[1048576]);
         // A slice above the heap-binary threshold retains the entire backing.
         // Sending a tuple with two occurrences creates two recipient BinRefs.
@@ -67,6 +68,35 @@ internal static class SharedBinaryHeapChecks
                 if (!result.Equals(Term.A(killed ? "killed" : ProcessExitReasons.Normal)))
                     throw new InvalidOperationException($"Mode={mode}, BinRefs={headers}, shared={shared}, size={size}, exit={result}");
             }
+        }
+    }
+
+    private static async Task CheckMajorBoundary()
+    {
+        await using var runtime = new ProcessRuntime(1);
+        var setup = runtime.Spawn(async context =>
+            await runtime.Modules.Call(context, "erlang", "system_flag", Term.A("min_heap_size"), Term.I(4096)));
+        if (!(await setup.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline)).Equals(Term.A("normal")))
+            throw new InvalidOperationException("Could not set minimum heap size.");
+        // The 4096 request rounds to 4185. The source and destination
+        // require 8370 words together. Equality must not terminate the actor.
+        foreach (int size in new[] { 8369, 8370, 8371 })
+        {
+            var child = runtime.Spawn(async context =>
+            {
+                var policy = new MapTerm(new Dictionary<Term, Term>
+                {
+                    [Term.A("size")] = Term.I(size),
+                    [Term.A("error_logger")] = Term.A("false")
+                });
+                await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("max_heap_size"), policy);
+                await runtime.Modules.Call(context, "erlang", "garbage_collect");
+
+                return Nil.Value;
+            });
+            var reason = await child.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+            if (!reason.Equals(Term.A(size < 8370 ? "killed" : "normal")))
+                throw new InvalidOperationException($"Major GC limit={size}, exit={reason}");
         }
     }
 }

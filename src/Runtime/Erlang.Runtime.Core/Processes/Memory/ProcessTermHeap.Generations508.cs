@@ -51,7 +51,7 @@ internal sealed partial class ProcessTermHeap
             bool major = requestedMajor || minorCollections508 >= fullSweepAfter;
             var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
             var marked = new HashSet<long>();
-            var pending = new Stack<Term>(frames.SelectMany(frame => frame.Roots));
+            var pending = new Stack<Term>(frames.SelectMany(frame => frame.CollectionRoots));
             if (!major)
             {
                 // Even an unreachable old object is retained by a minor pass.
