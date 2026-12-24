@@ -14,7 +14,12 @@ foreach (string directory in new[] { "src", "tools", "tests", "benchmarks", "exa
     foreach (string path in Directory.EnumerateFiles(Path.Combine(root, directory), "*.cs", SearchOption.AllDirectories))
     {
         string relative = Path.GetRelativePath(root, path).Replace('\\', '/');
-        if (relative.Split('/').Any(part => part is "bin" or "obj") || relative == "examples/HelloHybrid/Program.cs")
+        // Roslyn cannot format embedded Erlang before the hybrid build step.
+        if (relative.Split('/').Any(part => part is "bin" or "obj") ||
+            relative is "examples/HelloHybrid/Program.cs" or
+                "examples/HybridBasics/Expression.cs" or
+                "examples/HybridBasics/OneMessage.cs" or
+                "examples/HybridBasics/Greeting.cs")
             continue;
 
         string original = File.ReadAllText(path);

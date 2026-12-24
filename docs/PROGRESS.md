@@ -1,5 +1,7 @@
 # Project progress
 
+[HybridBasics](../examples/HybridBasics) introduces embedded Erlang through an expression, a single message and a greeting loop. Its [project checks](../examples/HybridBasics/Verify.targets) cover output, exit status and missing prerequisites.
+
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 
 [Dual-target delivery](handbook/Releases.md) builds .NET 10 and .NET 11 in separate checkouts and checks combined packages with both SDKs. See the [validation checkpoint](validation/part-2692/README.md).
