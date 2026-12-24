@@ -647,7 +647,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Map family requires successful host/provider preparation; dependent execution was not started'
           }
-          python -B tools/Native/Erlang.NifMapFamily504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB --output artifacts/native-map504/ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapFamily504Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 7F0A8EBA682C550BA935FE2565EEEE4D2ADBB2F720DEC1E2DAB049200CB72BB1 --output artifacts/native-map504/ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Native map family original/ordinary/reviewed comparison failed; all prepared independent route receipts are retained' }
           $profileComparison = Get-Content 'artifacts/native-map504/ci/completion.json' -Raw | ConvertFrom-Json
           if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
@@ -668,7 +668,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Materialized map host/provider preparation missing; dependent execution skipped'
           }
-          python -B tools/Native/Erlang.NifMapMaterialized505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 E30162A09B17A9314BCFF4616C7C1F720B81267166807C5D2DB5EBA89C5A9E12 --output artifacts/native-map505/ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapMaterialized505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 AA337292043D78D5E44B2201568949B3AB3CE8543DCF272114F26DCD149131AE --output artifacts/native-map505/ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Materialized map independent original/ordinary/reviewed comparison failed; inspect retained full results' }
           $profileComparison = Get-Content 'artifacts/native-map505/ci/completion.json' -Raw | ConvertFrom-Json
           if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }
@@ -682,7 +682,7 @@ jobs:
           if (!(Test-Path artifacts/library376-official-compiler/official-admission.json)) {
             throw 'Map reentry host/provider preparation missing; dependent execution skipped'
           }
-          python -B tools/Native/Erlang.NifMapReentry505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 E2A9B79B63268EDD574D5224A916DB5D5C9AAF677565ADEE796D6F0C26316E39 --output artifacts/native-map505/reentry-ci --check-golden --both-runtime-profiles516
+          python -B tools/Native/Erlang.NifMapReentry505Observations/collect.py --repository $PWD.Path --provider-admission artifacts/library376-official-compiler/official-admission.json --plan-sha256 90984993F01634A690E86F3C2CB9AE517D2E13A2EEFED0BB2C04F34CD62F68EA --output artifacts/native-map505/reentry-ci --check-golden --both-runtime-profiles516
           if ($LASTEXITCODE -ne 0) { throw 'Map reentry original/ordinary/reviewed comparison failed; independent routes and cleanup retained' }
           $profileComparison = Get-Content 'artifacts/native-map505/reentry-ci/completion.json' -Raw | ConvertFrom-Json
           if (!$profileComparison.Passed -or !$profileComparison.BothRuntimeProfiles516 -or $profileComparison.ExpectedRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawLoaderComparisons -ne 4 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'ordinary-runtime' -ne 2 -or $profileComparison.WholeRawComparisonsByRuntimeProfile.'owned-runtime' -ne 2) { throw 'All four runtime-profile/loader comparisons are required' }

@@ -3321,13 +3321,13 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
       "HashMode": "Raw",
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
+      "Sha256": "FE25A557C44AE7C5034338F2415D08D08DC99DBD288379B31FD1D68F93667EDB"
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
       "HashMode": "Raw",
-      "Sha256": "705AC0C350D561CE43E00DC2EA9870113F51C73F5077DF46FD5C6EF97C9614D7"
+      "Sha256": "A330834FC1BB9464F05E9169D691EC9684839EC5268858D173FC418EE42F7F48"
     },
     {
       "Scope": "Repository",
@@ -3801,7 +3801,19 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
       "HashMode": "Raw",
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9"
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "HashMode": "Raw",
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "HashMode": "Raw",
+      "Sha256": "FA42225E10553AA79DD4BE02CF74472AF492C4ECA2B1D424D171CA134257010D"
     },
     {
       "Scope": "Repository",
@@ -3837,7 +3849,7 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeSchedulerLane.cs",
       "HashMode": "Raw",
-      "Sha256": "BCC8815C1D572F6A884473A28DD2A018904FE38B2CC783BF5C378244FA8F0C22"
+      "Sha256": "2B0B3C6360D51D7F6161CE5FF2B9D2CA34580158BBE231E0F2FA5F43E9FAF193"
     },
     {
       "Scope": "Repository",

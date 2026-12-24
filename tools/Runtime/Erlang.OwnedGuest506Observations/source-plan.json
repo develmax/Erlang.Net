@@ -3612,8 +3612,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
       "HashMode": "Raw",
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA",
-      "SealedBytes": 75035
+      "Sha256": "FE25A557C44AE7C5034338F2415D08D08DC99DBD288379B31FD1D68F93667EDB",
+      "SealedBytes": 76123
     },
     {
       "Scope": "Repository",
@@ -4669,8 +4669,8 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "7FFC2CA60AA5D11E8E78289F52EBC0AD3E5F2DA21E3290C495B05BA9F7919AC0",
-      "SealedBytes": 6226
+      "Sha256": "3D3E4EE77964D30A841A978EF2764AFFC91B02874D6AD3E2EAE07976A135945B",
+      "SealedBytes": 6182
     },
     {
       "Scope": "Repository",
@@ -5250,8 +5250,8 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MonitorOriginalObservations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "0508FF9F6D5D692C2FE7A494B265A27E35F6183B9E99C191636CE81A974383E4",
-      "SealedBytes": 2914
+      "Sha256": "19EEBA695B23E02C8F4C902185D4924C04AFEE2B940F7741134E725514B167BB",
+      "SealedBytes": 2880
     },
     {
       "Scope": "Repository",
@@ -5558,8 +5558,8 @@
       "Scope": "Repository",
       "Path": ".github/workflows/validate.yml",
       "HashMode": "TextLF",
-      "Sha256": "1D0A3BAD31B3FA960FE2FDA5FFE73E619FC83E32C5091B3952ADE384F74F4C1A",
-      "SealedBytes": 103939
+      "Sha256": "4652901B3381D6002D65099B6CD23FF148A32045D54886B97A8783B046D11169",
+      "SealedBytes": 104365
     },
     {
       "Scope": "Repository",
@@ -6094,7 +6094,19 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
+      "Scope": "Repository",
+      "HashMode": "Raw"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876",
+      "Scope": "Repository",
+      "HashMode": "Raw"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "Sha256": "FA42225E10553AA79DD4BE02CF74472AF492C4ECA2B1D424D171CA134257010D",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6352,7 +6364,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
-      "Sha256": "F88024EA809D78127D2F9A6F14A0854E3C7D4BAA34B2388270A66F6774B7624E",
+      "Sha256": "D1534643F575170D1217B0567C9346B8C03B8D6FE1877C1794D0C5C0B1A4882A",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
