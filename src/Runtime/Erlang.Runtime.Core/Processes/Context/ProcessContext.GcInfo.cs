@@ -66,6 +66,8 @@ public sealed partial class ProcessContext
 
     internal void CommitCollectionBudget(ulong words) => oldHeapBudget = words;
 
+    internal bool BinaryCollectionPending => termHeap506?.YoungBinaryHeapFull == true;
+
     internal bool HeapWarningSent { get; set; }
     internal ulong SharedBinaryWords => termHeap506?.SharedBinaryWords() ?? 0;
 

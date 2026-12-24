@@ -2311,7 +2311,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OwnedTerms506.cs",
-      "Sha256": "794AE37DE75C7ABA4B58089A85411998CE62C9738B20BB8502272098D7390558"
+      "Sha256": "E6F95AB3B4C8AE1B1F7398BFD96CCB1F5A866B4B3C4C92CD9083CF3636B3940C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs",
@@ -6503,7 +6503,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
-      "Sha256": "67265DE32E661E089E5BD9AD41BE9696B030257CF11ED2DBB42FEC9A6751318A"
+      "Sha256": "2A196CBB3533DB9E53E47E9245F6E2472A46B51A39D7474E198063BA6AA1C824"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeapSnapshot.cs",
@@ -35865,7 +35865,7 @@
       "Project": "src/Otp/Managed/Erlang.Otp.Stdlib",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part2711: promoted binary pressure can force a full sweep. Nine explicit request sequences cover 54 observed counts. Automatic collection timing remains open. Part2710: actor minor requests account for promotion space and full sweep fallback. The 64 retained-list scenarios match OTP. Exact heap geometry and binary pressure timing remain open. Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
+        "Part2712: automatic young binary pressure checks at rooted calls and BEAM heap checks. Fourteen owned actor sequences exercise 168 minor counts. Other allocation points remain open. Part2711: promoted binary pressure can force a full sweep. Nine explicit request sequences cover 54 observed counts. Automatic collection timing remains open. Part2710: actor minor requests account for promotion space and full sweep fallback. The 64 retained-list scenarios match OTP. Exact heap geometry and binary pressure timing remain open. Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
         "Part603: fixed managed DETS scans read retained FREE collections and reject an unknown status at a recorded collection address as bad_object. The public select continuation regression exercises deletion between chunks. This does not expand the registered MFA surface or whole-module compatibility.",
         "Part592: shared deletion result boundary with Windows and Linux/macOS POSIX implementations. Windows native OTP comparison and cross-ABI/path checks are focused evidence; Unix syscall execution and full bootstrap/DETS startup remain unverified. No canonical readiness refresh.",
         "Part591 DETS: all64 explicit exports with selectable C#/original Erlang backend and native v9 incremental storage. Focused backend/upstream/file interchange and connected GC/filesystem evidence is recorded separately; no whole-module or canonical readiness promotion.",

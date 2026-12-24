@@ -50,7 +50,7 @@ internal static class MinorHeapLimitChecks
 
     private static async Task CheckBinaryPromotion(ProcessRuntime runtime)
     {
-        foreach (int words in new[] { 0, 20000, 23210, 23211, 23212, 30000, 40000, 46421, 46422 })
+        foreach (int words in new[] { 0, 20000, 23210, 23211, 23212, 30000, 40000, 46421, 46422, 46423, 50000, 75000, 131072, 524288 })
         {
             var child = runtime.Spawn(async context =>
             {
@@ -67,16 +67,29 @@ internal static class MinorHeapLimitChecks
                         await runtime.Modules.Call(context, "erlang", "put",
                             Term.A(step == 1 ? "first" : "second"), new BitString(bytes));
                     }
+                    // OTP 29.2.1 sequences before and after each explicit request.
+                    // Growth after the first sweep can absorb the second allocation.
+                    var (before, after) = words switch
+                    {
+                        75000 or 524288 => ("120101", "201010"),
+                        > 46422 => ("121010", "200101"),
+                        46422 => ("012010", "120101"),
+                        >= 23211 => ("012340", "123401"),
+                        _ => ("012345", "123456")
+                    };
+                    await CheckCount(before[step - 1] - '0');
                     await runtime.Modules.Call(context, "erlang", "garbage_collect", context.Self, options);
-                    var info = (TupleTerm)await runtime.Modules.Call(context, "erlang", "process_info",
-                        context.Self, Term.A("garbage_collection"));
-                    var count = Cons.Items(info.Items[1]).Cast<TupleTerm>().Single(
-                        pair => pair.Items[0].Equals(Term.A("minor_gcs"))).Items[1];
-                    // OTP checks old occupancy before the next promotion.
-                    int expected = words >= 23211 && step >= 5 ? step - 5
-                        : words == 46422 && step >= 3 ? step - 3 : step;
-                    if (!count.Equals(Term.I(expected)))
-                        throw new InvalidOperationException($"Words={words}, step={step}, expected={expected}, actual={count}");
+                    await CheckCount(after[step - 1] - '0');
+
+                    async Task CheckCount(int expected)
+                    {
+                        var info = (TupleTerm)await runtime.Modules.Call(context, "erlang", "process_info",
+                            context.Self, Term.A("garbage_collection"));
+                        var count = Cons.Items(info.Items[1]).Cast<TupleTerm>().Single(
+                            pair => pair.Items[0].Equals(Term.A("minor_gcs"))).Items[1];
+                        if (!count.Equals(Term.I(expected)))
+                            throw new InvalidOperationException($"Words={words}, step={step}, expected={expected}, actual={count}");
+                    }
                 }
 
                 return Nil.Value;

@@ -66,6 +66,9 @@ public sealed partial class ModuleRegistry
         Func<ProcessContext, IDisposable>? nativeCaller = null
     )
     {
+        // Observe pressure from the preceding operation. Do not collect
+        // during import or expose a partially published argument graph.
+        bool collectBinaries = context.BinaryCollectionPending;
         using OwnedTermInvocation owned = hostBoundary
             ? OwnedTermInvocation.CreatePublic414(context, arguments)
             : context.EnterOwnedInvocation506(arguments, false)!;
@@ -73,6 +76,7 @@ public sealed partial class ModuleRegistry
         {
             // The selected binding bridge applies its exact body capability;
             // opaque callbacks export arguments before invoking host code.
+            if (collectBinaries) context.Runtime.CheckBinaryHeap(context);
             Term[] selectedArguments = owned.Arguments;
             Term result = await CallWithDispatch(
                 context,

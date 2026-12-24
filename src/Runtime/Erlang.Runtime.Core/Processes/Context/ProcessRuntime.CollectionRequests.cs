@@ -89,11 +89,24 @@ public sealed partial class ProcessRuntime
 
     internal bool CollectOnHeapPressure { get; init; }
 
+    internal void CheckBinaryHeap(ProcessContext context)
+    {
+        if (context.BinaryCollectionPending && context.VmStorageBackingEnabled
+            && RuntimeActorExecutionTurn.IsOwnedBy(context) && !context.Mailbox.DeferredGateHeld
+            && !System.Threading.Monitor.IsEntered(gate))
+            CollectAtProcessSafePoint(context, false);
+    }
+
     internal void CheckBeamHeap(ProcessContext context)
     {
         // Only after applying the instruction's Live operand. The ordinary
         // process collector owns all register, stack, message and native roots.
         if (context.MaximumHeap.Size != 0) CheckMaximumHeap(context);
+        if (context.BinaryCollectionPending)
+        {
+            CheckBinaryHeap(context);
+            return;
+        }
         bool sharedLimit = context.MaximumHeap is { Size: > 0, Shared: true };
         if ((CollectOnHeapPressure || sharedLimit) && context.VmStorageBackingEnabled
             && (context.TermHeap506.NurseryFull || (sharedLimit &&

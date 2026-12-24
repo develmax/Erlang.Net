@@ -25,7 +25,9 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     }
 
     internal bool NurseryFull => (ulong)Volatile.Read(ref nurseryWords) >= Math.Max(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords)
-        || YoungBinaryWords > Math.Max(MinimumBinaryHeapWords, youngBinaryLimit);
+        || YoungBinaryHeapFull;
+
+    internal bool YoungBinaryHeapFull => YoungBinaryWords > Math.Max(MinimumBinaryHeapWords, youngBinaryLimit);
 
     private readonly List<ProcessTermSlab> slabs = new();
     private readonly Dictionary<long, ProcessTermSequence> blocks = new();
