@@ -22,7 +22,7 @@ The Windows distribution directory is artifacts/delivery. The nuget folder conta
 sha256sum -c SHA256SUMS
 ```
 
-The C# tool verifies exact package and symbol sets and writes publish-order.txt with dependencies first. The build checks versions, internal dependencies, server DLLs and templates. A clean package cache restores Orders and Pricing from this feed only. CLR and BEAM must both print 42. The interop runner also checks the six archived sketches. These checks complement the repository's existing validation and OTP comparisons. Review the other required checks on the chosen commit before tagging.
+The C# tool verifies exact package and symbol sets and writes publish-order.txt with dependencies first. The build checks versions, internal dependencies, server DLLs and templates. A clean package cache restores Orders and Pricing from this feed only. CLR and BEAM must both print 42. The separate Documentation examples workflow runs the six interop sketches on pull requests only. Tag and manual delivery runs retain the package checks and skip the sketches. The local build command above still runs them by default. These checks complement the repository's existing validation and OTP comparisons. Review the other required checks on the chosen commit before tagging.
 
 ## Standalone compilers
 
@@ -61,7 +61,7 @@ The generated C# still needs a C# build environment. To reproduce a native packa
 | Workflow filename | delivery.yml |
 | Environment | release |
 
-The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher with OIDC](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). Check the activation window shown by each service when creating a new policy.
+The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce 4.1.0 with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). The Visual Studio job exchanges the GitHub identity at the versioned Marketplace token endpoint used by [vsce 4.1.0](https://github.com/microsoft/vscode-vsce/blob/v4.1.0/src/oidc.ts). It passes the masked short-lived credential directly to VsixPublisher for that invocation. Check the activation window shown by each service when creating a new policy.
 
 ### Optional fallback
 
