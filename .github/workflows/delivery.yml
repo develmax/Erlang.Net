@@ -528,7 +528,12 @@ jobs:
             $listing = $response.Content | ConvertFrom-Json
             if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
           }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
+          $options = @()
+          if ($env:GITHUB_REF_NAME -cmatch '^v0\.1\.1-vsretry\.[1-9]\d*\z') {
+            Write-Warning '0.1.1 ships a synchronous debug Package. Preserve the original DLL.'
+            $options = @('-ignoreWarnings', 'VSIXValidatorWarning03')
+          }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential @options
           if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
   publish-github:
     needs: collect
