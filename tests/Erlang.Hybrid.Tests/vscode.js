@@ -22,6 +22,19 @@ exports.run = async () => {
         const items = await exec('vscode.executeCompletionItemProvider', uri, doc.positionAt(start + 1), '@');
         assert.ok(items.items.some(i => i.label === 'numbers'));
         log('PASS capture completion');
+        for (const [prefix, expected] of [['Console.', 'WriteLine'], ['lists:', 'sum'], ['O.', 'IsPaid']]) {
+            const at = doc.positionAt(text.indexOf(prefix) + prefix.length);
+            const list = await exec('vscode.executeCompletionItemProvider', uri, at);
+            assert.ok(list.items.some(item => item.label === expected), prefix + expected);
+            log('PASS ' + prefix + expected);
+        }
+        for (const [target, expected] of [['WriteLine', 'WriteLine'], ['@numbers', 'List<int> numbers'],
+            ['lists:sum', 'lists:sum('], ['O.IsPaid', 'bool Order.IsPaid']]) {
+            const point = doc.positionAt(text.indexOf(target) + target.length - 1);
+            const hover = await exec('vscode.executeHoverProvider', uri, point);
+            assert.ok(hover.some(item => JSON.stringify(item.contents).includes(expected)), target);
+            log('PASS hover ' + target);
+        }
         const pos = doc.positionAt(start + 2);
         log('Workspace trusted=' + vscode.workspace.isTrusted + ', dirty=' + doc.isDirty + ', source=' + doc.uri.fsPath);
         const defs = await exec('vscode.executeDefinitionProvider', uri, pos);

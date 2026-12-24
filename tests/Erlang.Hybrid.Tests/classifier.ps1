@@ -63,7 +63,7 @@ try {
     }
     $null = Get-Highlight 'return erl(context) { receive {stop} -> ok end };' ErlangMixed
     $mixed = Get-Highlight $text ErlangMixed
-    foreach ($expected in 'using=keyword','@numbers=Erlang variable','case=keyword','rem=keyword') {
+    foreach ($expected in 'var=keyword','@numbers=Erlang variable','case=keyword','rem=keyword') {
         if ($mixed -notcontains $expected) { throw "Missing $expected in mixed file" }
     }
     Write-Host 'PASS mixed file, attribute strings and C# boundaries in the packaged VS classifier'

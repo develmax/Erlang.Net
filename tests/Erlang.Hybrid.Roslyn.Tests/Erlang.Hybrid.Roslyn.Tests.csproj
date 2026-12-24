@@ -1,7 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../src/Integration/Erlang.Net.VisualStudio/MixedSymbols.cs" Link="MixedSymbols.cs" />
     <Compile Include="../../src/Integration/Erlang.Net.VisualStudio/HostProjection.cs" Link="HostProjection.cs" />
+    <Reference Include="Microsoft.DiaSymReader" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.DiaSymReader.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.Features" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.CodeAnalysis.Features.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp.Features" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.CodeAnalysis.CSharp.Features.dll" />
     <Reference Include="Microsoft.CodeAnalysis"><HintPath>$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.CodeAnalysis.dll</HintPath></Reference>
     <Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.CodeAnalysis.CSharp.dll</HintPath></Reference>
     <Reference Include="Microsoft.CodeAnalysis.Workspaces"><HintPath>$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/DotnetTools/dotnet-format/Microsoft.CodeAnalysis.Workspaces.dll</HintPath></Reference>

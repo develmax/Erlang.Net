@@ -1,6 +1,6 @@
 'use strict';
 
-const keywords = ['receive', 'after', 'case', 'of', 'when', 'begin', 'end', 'fun', 'if', 'andalso', 'orelse', 'div', 'rem'];
+const keywords = 'receive after case of when begin end fun if andalso orelse div rem not and or try catch throw true false'.split(' ');
 const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|(\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?("""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|(?:\b(?:class|new|struct|record|namespace|is)\s+|\.)erl\b|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
 const guest = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+|[=+*/<>!:\-|]+/g;
 
@@ -38,7 +38,57 @@ function hasBlock(text) {
     return text.length <= 1024 * 1024 && text.includes('erl') && blocks(text).some(b => b.raw);
 }
 
-function register(vscode, context) {
+function projection(text, offset) {
+    const regions = blocks(text);
+    const block = regions.find(b => b.start <= offset && offset <= b.end);
+    if (block?.tokens.some(t => (t.kind === 3 || t.kind === 4) && t.start < offset && offset <= t.start + t.value.length)) return;
+    const chars = text.split('');
+    for (const region of regions) {
+        if (!region.raw) continue;
+        const start = region.tokens[0].start;
+        for (let i = start; i <= region.end && i < text.length; i++)
+            if (text[i] !== '\r' && text[i] !== '\n') chars[i] = ' ';
+        chars[start] = '0';
+    }
+    return {
+        text: chars.join(''), position: block?.raw ? block.tokens[0].start : offset,
+        body: block ? text.slice(block.start, block.end) : '', cursor: block ? offset - block.start : -1
+    };
+}
+
+function register(vscode, context, query) {
+    async function suggestions(doc, pos, cancel, hover = false) {
+        if (!vscode.workspace.isTrusted) return [];
+        const version = doc.version;
+        const text = doc.getText();
+        if (text.length > 1024 * 1024) return [];
+        const input = projection(text, doc.offsetAt(pos));
+        if (!input || (input.cursor < 0 && doc.languageId !== 'erlang-mixed')) return [];
+        input.hover = hover;
+        input.siblings = vscode.workspace.textDocuments
+            .filter(d => d !== doc && d.languageId === 'csharp' && d.uri.scheme === 'file' &&
+                require('node:path').dirname(d.fileName) === require('node:path').dirname(doc.fileName))
+            .slice(0, 24).map(d => d.getText()).filter(t => t.length <= 65536);
+        if (input.cursor < 0 || /\b[A-Z]\w*\.\w*$/.test(input.body.slice(0, input.cursor))) {
+            const folder = vscode.Uri.joinPath(doc.uri, '..');
+            if (vscode.workspace.getWorkspaceFolder(doc.uri)) {
+                const files = await vscode.workspace.findFiles(new vscode.RelativePattern(folder, '*.cs'), null, 25, cancel);
+                const opened = new Set(vscode.workspace.textDocuments.map(d => d.uri.toString()));
+                for (const file of files) {
+                    if (cancel.isCancellationRequested || input.siblings.length >= 24) break;
+                    if (opened.has(file.toString())) continue;
+                    try {
+                        const stat = await vscode.workspace.fs.stat(file);
+                        if (stat.type !== vscode.FileType.File || stat.size > 65536) continue;
+                        input.siblings.push(Buffer.from(await vscode.workspace.fs.readFile(file)).toString('utf8'));
+                    } catch { /* A project file may have been removed. */ }
+                }
+            }
+        }
+        if (cancel.isCancellationRequested || doc.version !== version) return [];
+        const results = await query(input);
+        return doc.version === version && !cancel.isCancellationRequested ? results : [];
+    }
     const languages = vscode.languages;
     const selector = ['csharp', 'erlang-mixed'].map(language => ({ language, scheme: 'file' }));
     const selectMixed = doc => {
@@ -64,16 +114,25 @@ function register(vscode, context) {
             }
         }, legend),
         languages.registerCompletionItemProvider(selector, {
-            provideCompletionItems(doc, pos) {
-                const block = find(doc, pos);
-                if (!block) return;
-                const before = doc.getText().slice(0, block.start);
-                const names = [...before.matchAll(/\b(?:var|[A-Za-z_]\w*(?:<[^;\n]+>|\[\])?)\s+([a-zA-Z_]\w*)\s*(?=[=,;)])/g)].map(m => m[1]);
-                if (doc.lineAt(pos).text.slice(0, pos.character).endsWith('@'))
-                    return [...new Set(names)].map(name => new vscode.CompletionItem(name, vscode.CompletionItemKind.Variable));
-                return keywords.map(name => new vscode.CompletionItem(name, vscode.CompletionItemKind.Keyword));
+            async provideCompletionItems(doc, pos, cancel) {
+                const kinds = vscode.CompletionItemKind;
+                return (await suggestions(doc, pos, cancel)).map(h => {
+                    const item = new vscode.CompletionItem(h.Name, kinds[h.Kind] ?? kinds.Variable);
+                    item.detail = h.Detail;
+                    return item;
+                });
             }
-        }, '@'),
+        }, '@', ':', '.'),
+        languages.registerHoverProvider(selector, {
+            async provideHover(doc, pos, cancel) {
+                const word = doc.getWordRangeAtPosition(pos, /[A-Za-z_]\w*/);
+                if (!word) return;
+                const hints = await suggestions(doc, word.end, cancel, true);
+                const hint = hints.find(h => h.Name === doc.getText(word));
+                if (hint) return new vscode.Hover(new vscode.MarkdownString().appendCodeblock(hint.Detail,
+                    hint.Kind === 'Function' || hint.Kind === 'Module' ? 'erlang' : 'csharp'), word);
+            }
+        }),
         languages.registerDefinitionProvider(selector, {
             async provideDefinition(doc, pos) {
                 const local = await lookup(doc, pos);
@@ -166,4 +225,4 @@ function symbolAt(map, text, position) {
     }
 }
 
-module.exports = { blocks, hasBlock, register, symbolAt, bindingMaps };
+module.exports = { projection, blocks, hasBlock, register, symbolAt, bindingMaps };

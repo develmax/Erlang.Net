@@ -61,6 +61,12 @@ The desktop screenshots confirmed Erlang coloring in both IDEs but showed reduce
 
 Run `dotnet run --project tests/Erlang.Hybrid.Roslyn.Tests` from the repository root. The test uses SDK Roslyn workspaces to classify a masked copy of the five-block sample. It checks types, methods, locals and a lambda parameter, plus unchanged offsets, line breaks and source document. It does not verify the active Visual Studio theme or MEF composition.
 
+## Mixed completion and hover
+
+Run `dotnet run --project tests/Erlang.Hybrid.Roslyn.Tests` to exercise Roslyn's completion service, resolved method hover, capture scope and element property lookup. The headless Windows editor script also sends framed requests to the packaged local server. It checks seven completion cases and four hover cases before launching the IDEs. The VS Code host asserts Ctrl+Space suggestions and hover provider results on the sample.
+
+The local server checks passed for Console.WriteLine, numbers.Count, captures, OTP functions and record properties. The packaged Visual Studio assembly returned the lists:sum signature and documentation when loaded in Windows PowerShell. The Visual Studio build reported CS1702 for System.Collections.Immutable version unification. Verify the providers in a running IDE before declaring UI coverage.
+
 ## Remaining desktop checks
 
 The host script checks VS Code capture completion, definition, references and rename preview. The Visual Studio command checks a project build through devenv. It does not install a VSIX or exercise the UI.

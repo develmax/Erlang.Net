@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
-using Microsoft.VisualStudio.Language.Intellisense;
+using Erlang.Net.Editing;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Utilities;
@@ -15,15 +15,16 @@ namespace Erlang.Net.VisualStudio;
 
 internal interface IHostColors
 {
+    Task<Hint[]> CompleteAsync(string file, MixedInput input, CancellationToken cancellation);
+
     Task<List<HostToken>> ReadAsync(string file, string text, CancellationToken cancellation);
 }
 
 [Export(typeof(IClassifierProvider))]
-[Export(typeof(ICompletionSourceProvider))]
 [ContentType("CSharp")]
 [ContentType("ErlangMixed")]
 [Name("Erlang.Net inline")]
-internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourceProvider
+internal sealed class InlineLanguage : IClassifierProvider
 {
     [Import]
     internal IClassificationTypeRegistryService Types { get; set; }
@@ -49,9 +50,15 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
 
     internal static bool HasBlock(ITextSnapshot snapshot) => Source.HasBlock(snapshot);
 
-    public ICompletionSource TryCreateCompletionSource(ITextBuffer buffer) => new Source(buffer, Types);
+    internal static MixedInput Input(ITextSnapshot snapshot, int position)
+    {
+        if (snapshot.Length > 1024 * 1024) return null;
+        var scanner = new Source(snapshot.TextBuffer, null);
 
-    private sealed class Source : IClassifier, ICompletionSource
+        return scanner.Input(snapshot, position);
+    }
+
+    private sealed class Source : IClassifier
     {
         private static readonly Regex Host = Pattern(
             """"//[^\n]*|/\*[\s\S]*?\*/|'(?:\\.|[^'\\])*'|(?<attr>\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?(?<literal>"""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|(?:\b(?:class|new|struct|record|namespace|is)\s+|\.)erl\b|(?<block>\berl\s*(?:\(\s*\w+\s*\)\s*)?\{)|\w+""""
@@ -153,6 +160,7 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
 
         private void Add(int start, int length, string kind)
         {
+            if (types == null) return;
             var type = types.GetClassificationType(kind);
             if (type != null && length != 0)
                 spans.Add(new ClassificationSpan(new SnapshotSpan(cached, start, length), type));
@@ -277,24 +285,36 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
                 .Where(item => item.Span.IntersectsWith(span)).OrderBy(item => item.Span.Start.Position).ToList();
         }
 
-        public void AugmentCompletionSession(ICompletionSession session, IList<CompletionSet> sets)
+        internal MixedInput Input(ITextSnapshot snapshot, int position)
         {
-            var snapshot = buffer.CurrentSnapshot;
-            var point = session.GetTriggerPoint(snapshot);
-            if (!point.HasValue) return;
             Scan(snapshot);
-            int end = point.Value.Position;
-            if (!blocks.Any(span => span.Start <= end && span.End >= end)) return;
-            int start = end;
-            while (start > 0 && char.IsLetter(snapshot[start - 1])) start--;
-            var applicable = snapshot.CreateTrackingSpan(start, end - start, SpanTrackingMode.EdgeInclusive);
-            sets.Add(new CompletionSet(
-                "Erlang.Net",
-                "Erlang",
-                applicable,
-                Keywords.Select(k => new Completion(k)),
-                null
-            ));
+            int index = blocks.FindIndex(b => b.Start <= position && position <= b.End);
+            if (index < 0 && !snapshot.ContentType.IsOfType("ErlangMixed")) return null;
+            if (index >= 0)
+            {
+                var block = blocks[index];
+                string body = snapshot.GetText(block);
+                int offset = position - block.Start;
+                foreach (Match token in Guest.Matches(body))
+                    if (token.Index < offset && offset <= token.Index + token.Length && token.Value[0] is '%' or '"' or '\'')
+                        return null;
+
+                return new MixedInput(
+                    snapshot,
+                    excluded.ToArray(),
+                    excluded[index].Start,
+                    body,
+                    offset
+                );
+            }
+
+            return new MixedInput(
+                snapshot,
+                excluded.ToArray(),
+                position,
+                "",
+                -1
+            );
         }
     }
 }

@@ -31,12 +31,13 @@
     <MakeDir Directories="$(Stage)" />
     <ItemGroup>
       <FrameworkDll Include="mscorlib;System;System.Core;System.Drawing;System.ComponentModel.Composition;System.Web.Extensions;PresentationCore;PresentationFramework;WindowsBase;System.Xaml;Facades\netstandard" />
-      <EditorDll Include="CoreUtility;Language.Intellisense;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
+      <EditorDll Include="CoreUtility;Language;Language.Intellisense;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
       <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
       <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />
       <Dependencies Include="$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll;$(Ide)\CommonExtensions\Microsoft\LanguageServer\Microsoft.VisualStudio.LanguageServer.Client.dll" />
-      <RoslynDll Include="Microsoft.CodeAnalysis;Microsoft.CodeAnalysis.Workspaces;Microsoft.VisualStudio.LanguageServices" />
+      <RoslynDll Include="Microsoft.CodeAnalysis;Microsoft.CodeAnalysis.CSharp;Microsoft.CodeAnalysis.Workspaces;Microsoft.CodeAnalysis.Features;Microsoft.VisualStudio.LanguageServices" />
       <Dependencies Include="@(RoslynDll->'$(Ide)\CommonExtensions\Microsoft\VBCSharp\LanguageServices\%(Identity).dll')" />
+      <Dependencies Include="$(Ide)\PublicAssemblies\System.Collections.Immutable.dll;$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime.dll" />
       <Source Include="*.cs" />
     </ItemGroup>
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"

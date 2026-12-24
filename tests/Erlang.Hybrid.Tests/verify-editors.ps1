@@ -83,10 +83,18 @@ try {
         }
         return
     }
+    node "$PSScriptRoot/mixed-server.js" write "$work/mixed.in"
+    if ($LASTEXITCODE) { throw 'Creating mixed language requests failed.' }
+    $server = Start-Process dotnet -ArgumentList 'artifacts/vscode/stage/extension/server/Erlang.LanguageServer.dll' `
+        -WindowStyle Hidden -PassThru -RedirectStandardInput "$work/mixed.in" -RedirectStandardOutput "$work/mixed.out"
+    if (!$server.WaitForExit(60000) -or $server.ExitCode) { throw 'Mixed language server failed.' }
+    node "$PSScriptRoot/mixed-server.js" read "$work/mixed.out"
+    if ($LASTEXITCODE) { throw 'Mixed language server assertions failed.' }
     $env:ERLANG_IDE_REPORT = "$work/result.txt"
     # Trust only the disposable test fixture. Never open the checkout with trust disabled.
     $fixture = New-Item -ItemType Directory "$work/fixture"
     $source = Copy-Item 'examples/InlineErlang/Program.cs' $fixture.FullName -PassThru
+    Copy-Item 'examples/InlineErlang/Order.cs' $fixture.FullName
     Copy-Item 'examples/InlineErlang/Calculator.cs' $fixture.FullName
     $digest = (Get-FileHash $source.FullName -Algorithm SHA256).Hash
     $map = Get-ChildItem 'examples/InlineErlang/obj/Debug/net10.0/inline/*/Program.g.cs.map.json' |
@@ -121,7 +129,7 @@ try {
                 -RedirectStandardOutput "$work/$($test.Name).log" -RedirectStandardError "$work/$($test.Name).err"
             if (!$process.WaitForExit(300000)) { throw "Timeout for PID $($process.Id)" }
             if ($process.ExitCode) { throw "Exit code $($process.ExitCode)" }
-            if ($test.Name -eq 'Code' -and !(Select-String $env:ERLANG_IDE_REPORT -Pattern 'PASS scoped rename preview' -Quiet)) {
+            if ($test.Name -eq 'Code' -and !(Select-String $env:ERLANG_IDE_REPORT -Pattern 'PASS C# attribute range tokens' -Quiet)) {
                 throw 'Missing extension host assertions'
             }
             if ($test.Name -eq 'VS' -and !(Test-Path "$work/build.log")) { throw 'Missing devenv build log' }

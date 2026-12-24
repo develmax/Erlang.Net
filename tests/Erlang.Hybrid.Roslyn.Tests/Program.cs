@@ -1,3 +1,5 @@
+using Erlang.Net.Editing;
+using Microsoft.CodeAnalysis.Completion;
 using System.Text.RegularExpressions;
 using Erlang.Net.VisualStudio;
 using Microsoft.CodeAnalysis;
@@ -40,3 +42,43 @@ Expect("Calculator", "class name", "Calculator.Sum");
 Expect("Sum", "method name", "Calculator.Sum");
 if ((await document.GetTextAsync()).ToString() != source) throw new Exception("Original document changed.");
 Console.WriteLine("PASS Roslyn type, method, parameter and local colors across five inline blocks.");
+
+var projection = document.WithText(SourceText.From(masked));
+var model = await projection.GetSemanticModelAsync() ?? throw new Exception("Missing model.");
+var consolePosition = source.IndexOf("Console.", StringComparison.Ordinal) + "Console.".Length;
+var members = MixedSymbols.Query(
+    model,
+    consolePosition,
+    "",
+    -1,
+    CancellationToken.None
+).ToArray();
+if (CompletionService.GetService(projection) == null) throw new Exception("Missing Roslyn completion service.");
+var completions = await HostProjection.CompleteAsync(
+    projection,
+    consolePosition,
+    members,
+    CancellationToken.None
+);
+if (!completions.Any(h => h.Name == "WriteLine" && h.Detail.Contains("Console.WriteLine"))) throw new Exception("Missing WriteLine.");
+var captures = MixedSymbols.Query(
+    model,
+    holes[0].Index,
+    "@nu",
+    3,
+    CancellationToken.None
+).ToArray();
+if (!captures.Any(h => h.Name == "numbers") || captures.Any(h => h.Name is "squares" or "orders"))
+    throw new Exception("Incorrect capture scope.");
+var properties = MixedSymbols.Query(
+    model,
+    holes[2].Index,
+    "[O. || O <- @orders]",
+    3,
+    CancellationToken.None
+);
+if (!properties.Any(h => h.Name == "IsPaid")) throw new Exception("Missing Order property.");
+Console.WriteLine("PASS Roslyn completion service, scoped captures and element properties.");
+var hover = MixedSymbols.Hover(model, consolePosition + "WriteLine".Length, CancellationToken.None);
+if (hover.Length != 1 || !hover[0].Detail.Contains("WriteLine")) throw new Exception("Missing C# hover.");
+Console.WriteLine("PASS C# hover on a method invocation.");

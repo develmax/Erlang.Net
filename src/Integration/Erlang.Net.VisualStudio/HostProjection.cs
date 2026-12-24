@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Classification;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Completion;
+using Erlang.Net.Editing;
 
 namespace Erlang.Net.VisualStudio;
 
@@ -29,6 +31,26 @@ internal static class HostProjection
         }
 
         return new string(chars);
+    }
+
+    internal static async Task<Hint[]> CompleteAsync(
+        Document projection,
+        int position,
+        Hint[] symbols,
+        CancellationToken cancellation
+    )
+    {
+        var service = CompletionService.GetService(projection);
+        if (service == null) return symbols;
+        var result = await service.GetCompletionsAsync(projection, position, cancellationToken: cancellation).ConfigureAwait(false);
+        if (result == null) return symbols;
+        var named = symbols.ToDictionary(h => h.Name);
+
+        // The VS adapter replaces one identifier. Exclude suggestions requiring other edits.
+        return result.ItemsList.Where(i => i.DisplayText.Length > 0 && !i.IsComplexTextEdit)
+            .GroupBy(i => i.DisplayText)
+            .Select(g => named.TryGetValue(g.Key, out var hint)
+                ? hint : new Hint(g.Key, "CSharp", g.First().InlineDescription ?? g.Key)).ToArray();
     }
 
     internal static async Task<List<HostToken>> ClassifyAsync(Document document, string text, CancellationToken cancellation)

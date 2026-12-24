@@ -70,7 +70,20 @@ In Visual Studio, the mixed editor asks Roslyn to classify a temporary copy of t
 
 Keep regular C# files such as [Calculator.cs](Calculator.cs) in C# mode. The extensions recognize Erlang expressions in `[Erlang("...")]`, including verbatim and triple-quoted strings. Other strings retain their normal color. The classifier works on source text, so complex escape sequences can differ from the decoded compiler input.
 
-VS Code offers same-file references, definition and rename from an `@capture`. Trust the sample folder, save and rebuild before navigation. Stale maps are ignored. The Visual Studio provider offers Erlang keywords. For the isolated Windows profile, follow the [extension staging instructions](../../docs/validation/part-2701/README.md).
+VS Code offers same-file references, definition and rename from an `@capture`. Trust the sample folder, save and rebuild before navigation. Stale maps are ignored. The Visual Studio extension uses Roslyn's project workspace for simple identifier completion and Quick Info. The VS Code extension sends its projection to the bundled local language server. Its C# context includes standard .NET references and up to 24 nearby C# files, each limited to 64 KiB on disk. This does not load the entire solution. For the isolated Windows profile, follow the [extension staging instructions](../../docs/validation/part-2701/README.md).
+
+### Try completion and hover
+
+Open Program.cs and press Ctrl+Space at the following positions. Hover over the identifier to check its type or signature.
+
+| Position | Expected suggestion | Hover example |
+| --- | --- | --- |
+| After `Console.` | `WriteLine` | The selected overload of `Console.WriteLine` |
+| After `@` in the first block | `numbers` | `List<int> numbers` |
+| After `O.` in the selector | `IsPaid` | `bool Order.IsPaid` |
+| After `lists:` | `sum` | `lists:sum(List)` and OTP documentation |
+
+The editor extensions are optional for compilation. The OTP catalog describes exported functions, including functions outside the native CLR subset. Only the build verifies support for the selected execution mode. Member lookup on generator elements currently recognizes simple `O <- @orders` bindings. Nested scope analysis, live diagnostics, parameter tracking, automatic imports and cross-file refactoring remain incomplete. No completion provider executes the embedded expressions.
 
 ## 5. Verify and measure
 
