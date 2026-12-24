@@ -50,12 +50,12 @@ internal static class InternalSpawnRequestNative
             // when a resource value is malformed. A valid unsupported policy
             // is refused only after every independent validation has passed.
             ProcessSpawnRequestOptions parsed = ProcessSpawnRequestOptions.Parse(
-                options.Where(option => !ProcessSpawnResourceOptions.IsResourceOption(option)).ToArray(),
+                options.Where(option => !ProcessSpawnResourceOptions.RequiresLimitEnforcement(option)).ToArray(),
                 false,
                 owner.ActorDispatchCapacity
             );
             bool badOptions = parsed.BadOptions || resources.Invalid;
-            if (resources.HasResourceOption && !badOptions)
+            if (resources.HasResourceOption && !badOptions && options.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
                 throw new NotSupportedException(InternalSpawnRequestNames.HeapPartition);
             Term? failure = badOptions ? Term.A(InternalSpawnRequestNames.BadOptions) : null;
             Term[] copiedArguments = values.ToArray();

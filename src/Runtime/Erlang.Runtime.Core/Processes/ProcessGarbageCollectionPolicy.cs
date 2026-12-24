@@ -6,6 +6,15 @@ internal sealed class ProcessGarbageCollectionPolicy
     private ushort threshold = ProcessFullSweepNames.DefaultThreshold;
     private ushort minorCollections;
 
+    internal (ushort Threshold, ushort MinorCollections) Snapshot
+    {
+        get
+        {
+            lock (gate)
+                return (threshold, minorCollections);
+        }
+    }
+
     internal ushort Threshold
     {
         get

@@ -7,7 +7,12 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal object Gate { get; } = new();
     private long nurseryWords;
 
-    internal bool NurseryFull => Volatile.Read(ref nurseryWords) >= ProcessTermNames.LastFibonacciSlabWords;
+    internal ulong MinimumHeapWords { get; init; } = ResourcePolicyNames.InitialHeapWords;
+    internal ulong MinimumBinaryHeapWords { get; init; } = ResourcePolicyNames.InitialBinaryHeapWords;
+    private long binaryPressureBytes;
+
+    internal bool NurseryFull => (ulong)Volatile.Read(ref nurseryWords) >= Math.Max(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords)
+        || (ulong)Volatile.Read(ref binaryPressureBytes) / (ulong)IntPtr.Size >= MinimumBinaryHeapWords;
 
     private readonly List<ProcessTermSlab> slabs = new();
     private readonly Dictionary<long, ProcessTermSequence> blocks = new();
@@ -372,6 +377,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 previous = size;
                 size = next;
             }
+            // Keep individual allocations bounded. Larger process minima defer the
+            // pressure collection across slabs instead of forcing a huge CLR array.
+            if (slabs.Count == 0)
+                size = Math.Max(size, (int)Math.Min(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords));
             selectedIndex = slabs.Count;
             selected = new(size);
             try

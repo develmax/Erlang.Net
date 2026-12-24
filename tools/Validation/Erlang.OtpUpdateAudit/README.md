@@ -47,3 +47,5 @@ The capture also binds the sets image used by original proplists. Capture fresh 
 Inspect summary.failures before using entries. A null historical field means that the function is outside the default compatibility ledger. casesPerBackend counts scheduled probes. Only results records successful calls, errors and actual backend identity. Neither a matching export nor a passing probe grants semantic acceptance.
 
 The original verify.escript also rejects absent modules, startup failures and missing or extra exports after writing the diagnostics.
+
+Heap probes execute in fresh VMs and change system flags. For timer:sleep spawn cases the recorded outcome is the child's policy, or the asynchronous error reply. The audit matches the spawn reference and kills the temporary child after observation. For process_info the audit_self placeholder refers to the executing process. The original erlang route explicitly selects erts_internal BEAM for the native request entrypoint.

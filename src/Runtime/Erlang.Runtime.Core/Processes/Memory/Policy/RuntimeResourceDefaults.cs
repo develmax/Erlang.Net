@@ -1,8 +1,6 @@
 namespace Erlang;
 
 // One instance per logical VM. No static default shared by .NET hosts/VMs.
-// This policy object is deliberately not wired to public system_flag while
-// complete guest backing and all process-root domains remain unavailable.
 internal sealed class RuntimeResourceDefaults(PinnedHeapSizeClasses classes, ProcessResourcePolicy initial)
 {
     private readonly object gate = new();

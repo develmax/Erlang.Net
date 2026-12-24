@@ -40,8 +40,12 @@ internal static class SequenceTraceRegistrations
             ? ValueTask.FromResult(context.Runtime.SequenceTracing.SetTracer(arguments[1]))
             : arguments[0] is Atom { Name: RuntimeSystemLoggerNames.Flag }
             ? ValueTask.FromResult(context.Runtime.ExchangeSystemLogger(context, arguments[1]))
+            : arguments[0] is Atom { Name: ResourcePolicyNames.MinimumHeap or ResourcePolicyNames.MinimumBinaryHeap } heapFlag
+            ? ValueTask.FromResult(context.Runtime.ChangeHeapDefault(heapFlag, arguments[1]))
             : arguments[0] is Atom { Name: ProcessFullSweepNames.Flag }
             ? ValueTask.FromResult(ProcessFullSweepAfter.SetDefault(context, arguments))
+            : arguments[0] is Atom { Name: ProcessSpawnResourceNames.MaximumHeap }
+            ? ValueTask.FromResult(context.Runtime.ExchangeMaximumHeap(arguments[1]))
             : arguments[0] is Atom { Name: BacktraceDepthNames.Flag }
             ? ValueTask.FromResult(BacktraceDepthFlag.Set(context, arguments))
             : arguments[0] is Atom { Name: RuntimeStatisticsNames.MicrostateAccounting }
@@ -73,8 +77,12 @@ internal static class SequenceTraceRegistrations
             ? ValueTask.FromResult(context.Runtime.ReadSystemLogger())
             : arguments[0] is Atom { Name: ProcessMessageQueueDataNames.Flag }
             ? ValueTask.FromResult<Term>(ProcessMessageQueueData.Atom(ProcessMessageQueueData.Default))
+            : arguments[0] is Atom { Name: ResourcePolicyNames.MinimumHeap or ResourcePolicyNames.MinimumBinaryHeap } heapFlag
+            ? ValueTask.FromResult(context.Runtime.HeapDefault(heapFlag))
             : arguments[0] is Atom { Name: ProcessFullSweepNames.Flag }
             ? ValueTask.FromResult<Term>(Term.Tuple(Term.A(ProcessFullSweepNames.Flag), Term.I(context.Runtime.DefaultFullSweepAfter)))
+            : arguments[0] is Atom { Name: ProcessSpawnResourceNames.MaximumHeap }
+            ? ValueTask.FromResult(context.Runtime.ReadMaximumHeap())
             : arguments[0] is Atom { Name: AtomRegistryInfoNames.AtomCount }
             ? ValueTask.FromResult<Term>(Term.I(context.Runtime.AtomCount))
             : arguments[0] is Atom { Name: AtomRegistryInfoNames.AtomLimit }

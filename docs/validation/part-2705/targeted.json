@@ -1,0 +1,114 @@
+{
+  "Partial": true,
+  "SelectedCount": 17,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/internal-spawn429-status-and-owner",
+    "oracle/compiled-module/fullsweep_default_snapshot",
+    "oracle/compiled-module/fullsweep_process_domain",
+    "oracle/compiled-module/fullsweep_request_forms",
+    "oracle/compiled-module/fullsweep_spawn_forms",
+    "oracle/compiled-module/process-info-logical-defaults",
+    "process-gc-actual-collection-and-pending-death",
+    "runtime/allocation567/failed-publication-not-garbage-collection",
+    "runtime/fullsweep-zero-real-major-collection",
+    "runtime/process-info-default-supported-subset-public-registration",
+    "runtime/process-info-logical-default-and-dynamic-owner-isolation",
+    "runtime/resource-policy508/actual-young-old-slab-reclamation",
+    "runtime/resource-policy508/pinned-size-table-and-original-137-classes",
+    "runtime/resource-policy508/vm-default-snapshots-and-distinct-sweep-conversions",
+    "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+    "runtime/spawn-resource540/public-invalid-options-error-metadata",
+    "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds"
+  ],
+  "Passed": 17,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+      "Status": "Passed",
+      "Milliseconds": 443
+    },
+    {
+      "Name": "runtime/spawn-resource540/public-invalid-options-error-metadata",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "HOST/internal-spawn429-status-and-owner",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "process-gc-actual-collection-and-pending-death",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-defaults",
+      "Status": "Passed",
+      "Milliseconds": 2221
+    },
+    {
+      "Name": "runtime/process-info-logical-default-and-dynamic-owner-isolation",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "runtime/process-info-default-supported-subset-public-registration",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_process_domain",
+      "Status": "Passed",
+      "Milliseconds": 212
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_spawn_forms",
+      "Status": "Passed",
+      "Milliseconds": 223
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_request_forms",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_default_snapshot",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "runtime/fullsweep-zero-real-major-collection",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/allocation567/failed-publication-not-garbage-collection",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "runtime/resource-policy508/pinned-size-table-and-original-137-classes",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/resource-policy508/vm-default-snapshots-and-distinct-sweep-conversions",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "runtime/resource-policy508/actual-young-old-slab-reclamation",
+      "Status": "Passed",
+      "Milliseconds": 58
+    }
+  ]
+}

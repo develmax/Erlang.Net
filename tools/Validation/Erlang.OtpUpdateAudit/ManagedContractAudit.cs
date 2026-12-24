@@ -122,12 +122,16 @@ internal static class ManagedContractAudit
                             Term observed;
                             try
                             {
+                                if (name == "erlang" && function == "process_info" && arguments[0] is Atom { Name: "audit_self" })
+                                    arguments[0] = caller.Self;
                                 var result = await engine.Modules.Call(
                                     caller,
                                     name,
                                     function,
                                     arguments
                                 );
+                                if (name == "erlang" && function is ("spawn_opt" or "spawn_request") && arguments.Length == 4)
+                                    result = await ChildPolicy(engine, caller, result);
                                 observed = Term.Tuple(Term.A("ok"), result);
                             }
                             catch (ErlangException error)
@@ -226,9 +230,54 @@ internal static class ManagedContractAudit
         return keys.Count == 0;
     }
 
+    private static async Task<Term> ChildPolicy(ProcessRuntime engine, ProcessContext caller, Term result)
+    {
+        if (result is ReferenceTerm reference)
+        {
+            var reply = await caller.ReceiveAsync(
+                message => message is TupleTerm { Items: [Atom { Name: "spawn_reply" }, var id, _, _] }
+                    && id.Equals(reference) ? message : null,
+                TimeSpan.FromSeconds(5)
+            ) as TupleTerm ?? throw new TimeoutException();
+            if (reply.Items[2] is Atom { Name: "error" })
+                return Term.Tuple(reply.Items[2], reply.Items[3]);
+            result = reply.Items[3];
+        }
+
+        var child = (Pid)result;
+        try
+        {
+            return await engine.Modules.Call(
+                caller,
+                "erlang",
+                "process_info",
+                child,
+                Term.List(
+                    Term.A("min_heap_size"),
+                    Term.A("min_bin_vheap_size"),
+                    Term.A("max_heap_size"),
+                    Term.A("fullsweep_after"),
+                    Term.A("garbage_collection")
+                )
+            );
+        }
+        finally
+        {
+            await engine.Modules.Call(
+                caller,
+                "erlang",
+                "exit",
+                child,
+                Term.A("kill")
+            );
+        }
+    }
+
     private static string[] Dependencies(string name, bool original) => name switch
     {
         "error_logger" => ["application", "application_controller", "ets", "lists", "maps", "gen_server", "io_lib"],
+        "erlang" when original => ["timer", "erts_internal"],
+        "erlang" => ["timer"],
         "erl_internal" when original => ["erl_parse", "lists"],
         "proplists" when original => ["sets", "maps"],
         "rpc" => ["erpc"],

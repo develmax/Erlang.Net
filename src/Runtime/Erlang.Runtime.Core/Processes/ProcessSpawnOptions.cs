@@ -2,6 +2,34 @@ namespace Erlang;
 
 internal sealed class ProcessSpawnOptions
 {
+    internal UnlimitedHeapPolicy? MaximumHeap { get; private set; }
+    private ulong minimumHeap;
+    private ulong minimumBinaryHeap;
+
+    internal ProcessResourcePolicy ResolveHeapPolicy(ProcessResourcePolicy defaults)
+        => defaults with
+        {
+            MinimumHeapWords = Math.Max(defaults.MinimumHeapWords, minimumHeap),
+            MinimumBinaryHeapWords = Math.Max(defaults.MinimumBinaryHeapWords, minimumBinaryHeap)
+        };
+
+    private void ReadMinimum(TupleTerm tuple)
+    {
+        var classes = ProcessRuntime.HeapClasses;
+        try
+        {
+            ulong rounded = classes.Next(classes.NonnegativeSmall(tuple.Items[1]));
+            if (tuple.Items[0] is Atom { Name: ResourcePolicyNames.MinimumHeap })
+                minimumHeap = rounded;
+            else
+                minimumBinaryHeap = rounded;
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            throw new ErlangException(ErlangErrorReasons.BadArgument);
+        }
+    }
+
     internal List<Term> SchedulerOptions { get; } = new();
     internal ushort? FullSweepAfter { get; private set; }
     internal ProcessMessageQueueDataMode MessageQueueData { get; private set; } = ProcessMessageQueueData.Default;
@@ -52,7 +80,14 @@ internal sealed class ProcessSpawnOptions
         foreach (Term option in allOptions)
         {
             if (ProcessSpawnResourceOptions.IsResourceOption(option))
+            {
+                var tuple = (TupleTerm)option;
+                if (tuple.Items[0] is not Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
+                    result.ReadMinimum(tuple);
+                else if (!ProcessSpawnResourceOptions.RequiresLimitEnforcement(tuple))
+                    result.MaximumHeap = UnlimitedHeapPolicy.Parse(tuple.Items[1]);
                 continue;
+            }
             if (option is TupleTerm { Items: [Atom { Name: ProcessSchedulerNames.Binding }, ..] })
             {
                 result.SchedulerOptions.Add(option);
@@ -75,7 +110,7 @@ internal sealed class ProcessSpawnOptions
                 result.MonitorOptions = current.MonitorOptions;
         }
 
-        if (resources.HasResourceOption)
+        if (resources.HasResourceOption && allOptions.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
             throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;
@@ -94,7 +129,14 @@ internal sealed class ProcessSpawnOptions
         foreach (Term option in allOptions)
         {
             if (ProcessSpawnResourceOptions.IsResourceOption(option))
+            {
+                var tuple = (TupleTerm)option;
+                if (tuple.Items[0] is not Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
+                    result.ReadMinimum(tuple);
+                else if (!ProcessSpawnResourceOptions.RequiresLimitEnforcement(tuple))
+                    result.MaximumHeap = UnlimitedHeapPolicy.Parse(tuple.Items[1]);
                 continue;
+            }
             switch (option)
             {
                 case TupleTerm { Items: [Atom { Name: ProcessAsyncDistributionNames.Flag }, Atom { Name: ErlangBooleanAtoms.True }] }:
@@ -155,7 +197,7 @@ internal sealed class ProcessSpawnOptions
             }
         }
 
-        if (resources.HasResourceOption)
+        if (resources.HasResourceOption && allOptions.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
             throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;

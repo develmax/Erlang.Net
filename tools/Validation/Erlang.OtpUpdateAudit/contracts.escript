@@ -63,7 +63,8 @@ main([Directory]) ->
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
     All = internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
-    Rows = [[M,F,A,try {ok,apply(M,F,A)} catch Class:Reason -> {Class,Reason} end] || {M,F,A} <- All],
+    Rows = [[M,F,A,try {ok,observe(M,F,A)} catch Class:Reason -> {Class,Reason} end]
+            || {M,F,A} <- All ++ heap_cases()],
     Modules = lists:usort([M || {M,_,_} <- All]),
     Catalog = maps:from_list([{M, image(M)} || M <- Modules]),
     Root = code:root_dir(),
@@ -278,3 +279,36 @@ literal_clauses(M) ->
 
 literal({var,_,'_'}) -> wildcard;
 literal({_,_,V}) -> V.
+
+heap_cases() ->
+    Min = min_heap_size, Bin = min_bin_vheap_size,
+    Query = [{erlang,system_info,[K]} || K <- [Min,Bin,max_heap_size]],
+    Changes = [{erlang,system_flag,[K,V]} || K <- [Min,Bin], V <- [-1,bad,0,1,234,1000]],
+    Children = [{erlang,F,[timer,sleep,[10000],Opts]} || F <- [spawn_opt,spawn_request],
+        Opts <- [[],[{Min,0},{Bin,0}],[{Min,234},{Bin,50000}],
+                 [{Min,50000},{Min,234},{fullsweep_after,9}],[{Min,-1}]]],
+    Max = max_heap_size,
+    Flags = [{erlang,system_flag,[Max,#{size=>0,kill=>false}]},
+             {erlang,system_flag,[Max,#{size=>0,error_logger=>false}]},
+             {erlang,system_flag,[Max,0]}],
+    Extra = [{erlang,F,[timer,sleep,[10000],[{Max,V}]]} || F <- [spawn_opt,spawn_request],
+             V <- [0,#{size=>0,include_shared_binaries=>true},#{size=>0,kill=>true}]],
+    Query ++ Children ++ Changes ++ Flags ++ Query ++ Children ++ Extra ++
+        [{erlang,system_flag,[Max,#{size=>0,kill=>true,error_logger=>true}]}] ++
+        [{erlang,process_info,[audit_self,[Min,Bin,max_heap_size]]},
+         {erlang,system_flag,[Min,233]},{erlang,system_flag,[Bin,46422]}].
+
+observe(erlang,process_info,[audit_self,Keys]) -> process_info(self(),Keys);
+observe(erlang,F,[timer,sleep,_,_]=A) when F == spawn_opt; F == spawn_request ->
+    case apply(erlang,F,A) of
+        P when is_pid(P) -> child_policy(P);
+        Ref -> receive
+            {spawn_reply,Ref,ok,Child} -> child_policy(Child);
+            {spawn_reply,Ref,error,Reason} -> {error,Reason}
+        after 5000 -> error(no_spawn_reply) end
+    end;
+observe(M,F,A) -> apply(M,F,A).
+
+child_policy(P) ->
+    try process_info(P,[min_heap_size,min_bin_vheap_size,max_heap_size,fullsweep_after,garbage_collection])
+    after exit(P,kill) end.

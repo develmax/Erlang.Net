@@ -23,19 +23,13 @@ internal static class InternalSpawnRequestHostChecks
                 Term.A(InternalSpawnRequestHostNames.Error),
                 Term.A(InternalSpawnRequestHostNames.BadOptions)
             )));
-            bool held = false;
-            try
+            var heapOption = Term.Tuple(Term.A(InternalSpawnRequestHostNames.MinimumHeap), Term.I(233));
+            var accepted = (ReferenceTerm)await body(context, InternalSpawnRequestHostAccess.Arguments(Term.List(heapOption)));
+            Term success = await InternalSpawnRequestHostAccess.ErrorReply(context, accepted);
+            InternalSpawnRequestHostAccess.Require(success is TupleTerm
             {
-                await body(
-                    context,
-                    InternalSpawnRequestHostAccess.Arguments(Term.List(Term.Tuple(Term.A(InternalSpawnRequestHostNames.MinimumHeap), Term.I(233))))
-                );
-            }
-            catch (NotSupportedException)
-            {
-                held = true;
-            }
-            InternalSpawnRequestHostAccess.Require(held);
+                Items: [Atom { Name: InternalSpawnRequestHostNames.Reply }, _, Atom { Name: InternalSpawnRequestHostNames.Ok }, Pid]
+            });
 
             return true;
         });

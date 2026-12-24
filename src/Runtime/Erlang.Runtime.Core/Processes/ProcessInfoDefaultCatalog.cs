@@ -27,8 +27,7 @@ internal static class ProcessInfoDefaultCatalog
     [
         ProcessInfoResourceNames.TotalHeapSize,
         ProcessInfoResourceNames.HeapSize,
-        ProcessInfoResourceNames.StackSize,
-        ProcessInfoResourceNames.GarbageCollection
+        ProcessInfoResourceNames.StackSize
     ]);
 
     internal static readonly IReadOnlyList<ProcessInfoItem> LogicalItems = Array.AsReadOnly(

@@ -287,7 +287,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ushort? initialFullSweepAfter = null,
         bool systemProcess = false,
         ProcessMessageQueueDataMode initialMessageQueueData = ProcessMessageQueueData.Default,
-        PreparedLocalSpawnTrace? preparedTrace641 = null
+        PreparedLocalSpawnTrace? preparedTrace641 = null,
+        ProcessSpawnOptions? heapOptions = null
     )
     {
         using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
@@ -322,6 +323,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 {
                     IsSystemProcess = systemProcess
                 };
+                var defaults = heapDefaults.Snapshot;
+                ctx.MaximumHeap = heapOptions?.MaximumHeap?.Resolve(maximumHeap) ?? maximumHeap;
+                ctx.HeapPolicy = heapOptions?.ResolveHeapPolicy(defaults) ?? defaults;
                 ctx.GarbageCollectionPolicy.ExchangeThreshold(initialFullSweepAfter ?? DefaultFullSweepAfter);
                 ctx.AsyncDistribution = initialAsyncDistribution;
                 ctx.Mailbox.ExchangeMessageQueueData411(initialMessageQueueData);
@@ -525,7 +529,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         schedulerBinding: options.ResolveScheduler(ActorDispatchCapacity),
                         initialFullSweepAfter: options.FullSweepAfter,
                         initialMessageQueueData: options.MessageQueueData,
-                        preparedTrace641: trace641
+                        preparedTrace641: trace641,
+                        heapOptions: options
                     );
                     if (options.PriorityLink)
                         parent.PriorityLinks.Add(process.Pid);
@@ -666,7 +671,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                                 options.Spawn.ResolveScheduler(ActorDispatchCapacity),
                                 options.Spawn.FullSweepAfter,
                                 initialMessageQueueData: options.Spawn.MessageQueueData,
-                                preparedTrace641: trace641
+                                preparedTrace641: trace641,
+                                heapOptions: options.Spawn
                             );
                         }
                         catch (ErlangException exception) when (exception.Reason.Equals(Term.A(ErlangErrorReasons.SystemLimit)))
@@ -1068,6 +1074,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         }
         if (keys.Any(key => key.Name == ProcessInfoNames.Links || key.RequiresOwnerSnapshot || key.Name == ProcessInfoNames.MessageQueueLength))
             AdmitSignals(observed);
+        // Do not hold the runtime gate while waiting for a collection to commit.
+        Term? collectionInfo = keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollection)
+            ? observed.CollectionInfo() : null;
         if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
         {
             binary823 = CaptureLiveBinaryInfo823(observed);
@@ -1089,6 +1098,10 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoLogicalNames.InitialCall => process.InitialCall,
                     ProcessInfoLogicalNames.ErrorHandler => process.ErrorHandler,
                     ProcessInfoLogicalNames.Priority => process.SchedulingPriority,
+                    ResourcePolicyNames.MinimumHeap => new Integer(process.HeapPolicy.MinimumHeapWords),
+                    ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
+                    ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
+                    ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
                     ProcessFullSweepNames.Flag => Term.I(process.GarbageCollectionPolicy.Threshold),
                     ProcessAsyncDistributionNames.Flag => CoreModules.Boolean(process.AsyncDistribution),
                     ProcessMessageQueueDataNames.Flag => ProcessMessageQueueData.Atom(process.Mailbox.MessageQueueData411),

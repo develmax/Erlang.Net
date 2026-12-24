@@ -50,7 +50,10 @@ async Task<ProcessRuntime> Start(IEnumerable<string> requested, string? original
     }
     while (names.Count != before);
 
-    var managed = names.Intersect(selectable).Where(name => name != original).ToArray();
+    // The original spawn_request wrapper enters the erts_internal native stub.
+    var managed = names.Intersect(selectable)
+        .Where(name => name != original && !(original == "erlang" && name == "erts_internal"))
+        .ToArray();
     var choices = managed.Select(name => RuntimeModuleSelection.Managed(name, dependencies.GetValueOrDefault(name))).ToList();
     foreach (string name in names.Except(managed))
     {

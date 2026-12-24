@@ -122,6 +122,7 @@ internal sealed partial class ProcessTermHeap
             }
             else magicOffHeap576 = address;
             linked = true;
+            binaryPressureBytes += (long)owner.ReadBinaryInfo822(binary).OriginalSize;
             lease = null;
 
             return node;

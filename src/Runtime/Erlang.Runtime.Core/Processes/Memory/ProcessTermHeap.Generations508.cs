@@ -117,6 +117,7 @@ internal sealed partial class ProcessTermHeap
             minorCollections508 = nextMinor;
             completedCollections508 = completed;
             nurseryWords = 0;
+            binaryPressureBytes = 0;
             reclaimedPayloadWords508 = totalReclaimed;
             reclaimedAllocationWords567 = totalReclaimedAllocation;
             runtime.Statistics.RecordVmCollection(reclaimedAllocation);
