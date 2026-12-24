@@ -1,9 +1,10 @@
 {
   "scopeName": "erlang.inline.injection",
-  "injectionSelector": "L:source.cs -comment -string",
+  "injectionSelector": "L:source.cs -comment -string, L:source.erlang-mixed -comment -string",
   "patterns": [
     {
-      "begin": "\\berl\\s*(?:\\(\\s*\\w+\\s*\\)\\s*)?\\{",
+      "begin": "\\b(erl)\\s*(?:\\(\\s*\\w+\\s*\\)\\s*)?\\{",
+      "beginCaptures": { "1": { "name": "keyword.control.erl.erlang" } },
       "end": "\\}",
       "patterns": [
         {

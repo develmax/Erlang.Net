@@ -25,6 +25,21 @@ try {
         if (!(Test-Path "$package/Erlang.Net.VisualStudio.dll")) { throw 'Build the VSIX first.' }
         $null = New-Item -ItemType Directory -Force $destination
         Copy-Item "$package/*" $destination -Recurse -Force
+        # Discovery of an unpacked VSIX alone does not enable its MEF assets.
+        # Use the VS installation's private registry tool only for this test suffix.
+        [xml]$manifest = Get-Content (Join-Path $package 'extension.vsixmanifest') -Raw
+        $identity = $manifest.PackageManifest.Metadata.Identity
+        if ($identity.Id -ne 'Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361' -or !$identity.Version) {
+            throw 'Expected the Erlang.Net VSIX identity.'
+        }
+        $registration = "$($identity.Id),$($identity.Version)"
+        $key = 'ExtensionManager\EnabledExtensions'
+        $reg = Join-Path $Ide 'VsRegEdit.exe'
+        $install = (Resolve-Path "$Ide/../..").Path
+        & $reg set $install ErlangInlineUI HKCU $key $registration string ($destination + '\')
+        if ($LASTEXITCODE) { throw 'Could not enable Erlang.Net in the test profile. Close its Visual Studio window first.' }
+        & $reg read $install ErlangInlineUI HKCU $key $registration string
+        if ($LASTEXITCODE) { throw 'Could not verify the test extension registration.' }
         $stamp = Join-Path $extensions 'extensions.configurationchanged'
         if (Test-Path $stamp) { (Get-Item $stamp).LastWriteTime = Get-Date }
         else { $null = New-Item -ItemType File $stamp }

@@ -13,6 +13,7 @@ function blocks(text) {
         const quote = m[1] && m[2].startsWith('"""') ? 3 : 1;
         const start = m[1] ? m.index + m[1].length + quote + Number(m[2][0] === '@') : host.lastIndex;
         const block = { start, end: m[1] ? host.lastIndex - quote : text.length, tokens: [] };
+        if (!m[1]) block.tokens.push({ value: 'erl', kind: 0, start: m.index });
         guest.lastIndex = block.start;
         for (let token; (token = guest.exec(text));) {
             const value = token[0];

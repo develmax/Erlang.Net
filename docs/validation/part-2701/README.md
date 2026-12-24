@@ -45,13 +45,15 @@ The interactive mode opens the original project with normal trust prompts. VS Co
 
 ## Stage the Visual Studio editor component
 
-After creating the profile once, close the test IDE windows. Use the following command only for the isolated test profile. It copies the packaged files into its Extensions directory, preserves the previous component cache under a unique backup name, refreshes the profile and checks the VS 18 MEF catalog. The normal Visual Studio profile is untouched.
+After creating the profile once, close the test IDE windows. Use the following command only for the isolated test profile. It copies the packaged files into its Extensions directory, registers the package identity and path in the experimental profile’s ExtensionManager\\EnabledExtensions key with VsRegEdit, preserves the previous component cache under a unique backup name, refreshes the profile and checks the VS 18 MEF catalog. The normal Visual Studio profile is untouched.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/Erlang.Hybrid.Tests/verify-editors.ps1 -Interactive -StageVsExtension
 ```
 
-The initial manual launch had no VSIX. Copying the package subsequently populated extension metadata but left the old editor catalog in place. Verify discovery and actual rendering separately. Run classifier.ps1 to check both sample files against Visual Studio text buffers. Run editor.js after the sample build for the VS Code token and map checks.
+The initial manual launch had no VSIX. Copying the package subsequently populated extension metadata but left the old editor catalog in place. Rebuilding the catalog alone did not enable the package. The registration step mirrors the value in a working VS 18 experimental profile. Verify discovery and actual rendering separately. Run classifier.ps1 to check both sample files against Visual Studio text buffers. Run editor.js after the sample build for the VS Code token and map checks.
+
+The VS Code TextMate test used the installed C# grammar and tokenizer with the staged injection. Both source.cs and source.erlang-mixed classified the opening erl in plain and process blocks as keyword.control.erl.erlang. The attribute expression classified lists as a function and X as a variable. The Node checks also assert the semantic keyword token and ignore markers in ordinary strings.
 
 ## Remaining desktop checks
 

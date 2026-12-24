@@ -16,7 +16,19 @@ assert.equal(binding.offsets[0], source.indexOf('numbers'));
 assert.equal(symbolAt(position, source + ' ', offset), undefined);
 assert.equal(blocks(source).length, 5);
 assert.equal(blocks('// erl {x}\n "erl {x}" /* erl {x} */').length, 0);
-assert.equal(blocks('erl { receive {x, Y} -> "}" % }\n end }')[0].tokens.filter(t => t.kind === 0).length, 2);
+assert.equal(blocks('erl { receive {x, Y} -> "}" % }\n end }')[0].tokens.filter(t => t.kind === 0).length, 3);
+const injection = require('../../src/Integration/Erlang.Net.VSCode/inline.tmLanguage.json');
+for (const scope of ['source.cs', 'source.erlang-mixed']) {
+    assert.ok(injection.injectionSelector.split(', ').includes('L:' + scope + ' -comment -string'));
+}
+const grammar = injection.patterns[0];
+for (const line of ['var result = erl { X };', 'return erl(context) { ok };']) {
+    const token = blocks(line)[0].tokens[0];
+    assert.deepEqual(token, { value: 'erl', kind: 0, start: line.indexOf('erl') });
+    assert.equal(new RegExp(grammar.begin).exec(line)[1], 'erl');
+    assert.equal(grammar.beginCaptures[1].name, 'keyword.control.erl.erlang');
+}
+assert.equal(blocks('var erl = "erl(context) { ok }";').length, 0);
 console.log('PASS editor regions, capture references and stale map rejection');
 
 // Model a workspace where search ignores the entire obj directory.
