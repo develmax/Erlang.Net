@@ -3,6 +3,12 @@
     <Project Path="benchmarks/Erlang.Benchmarks/Erlang.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/examples/">
+    <Project Path="examples/Embedding/AutomaticProcess/AutomaticProcess.csproj" />
+    <Project Path="examples/Embedding/DirectExpression/DirectExpression.csproj" />
+    <Project Path="examples/Embedding/DirectReceive/DirectReceive.csproj" />
+    <Project Path="examples/Embedding/ExplicitProcess/ExplicitProcess.csproj" />
+    <Project Path="examples/Embedding/InlineList/InlineList.csproj" />
+    <Project Path="examples/Embedding/PartialMethod/PartialMethod.csproj" />
     <Project Path="examples/HelloBeam/HelloBeam.csproj" />
     <Project Path="examples/HelloHybrid/HelloHybrid.csproj" />
     <Project Path="examples/HelloOtpBackends/HelloOtpBackends.csproj" />

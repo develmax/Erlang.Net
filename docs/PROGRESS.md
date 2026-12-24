@@ -1,5 +1,7 @@
 # Project progress
 
+[Six standalone C# projects](../examples/Embedding) demonstrate embedding from a source checkout. See the [verification record](validation/part-2702/README.md).
+
 [Windows editor checks](validation/part-2701/README.md) cover the packaged Visual Studio classifier. IDE startup remains blocked on the test host.
 
 [Inline Erlang](../examples/InlineErlang) adds opt-in typed CLR and process execution, with [focused Windows validation](validation/part-2700/README.md).

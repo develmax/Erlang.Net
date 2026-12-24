@@ -17,6 +17,11 @@ foreach (string directory in new[] { "src", "tools", "tests", "benchmarks", "exa
         // Roslyn cannot format embedded Erlang before the hybrid build step.
         if (relative.Split('/').Any(part => part is "bin" or "obj") ||
             relative is "examples/HelloHybrid/Program.cs" or
+                "examples/Embedding/AutomaticProcess/Program.cs" or
+                "examples/Embedding/DirectExpression/Program.cs" or
+                "examples/Embedding/DirectReceive/Program.cs" or
+                "examples/Embedding/ExplicitProcess/Program.cs" or
+                "examples/Embedding/InlineList/Program.cs" or
                 "examples/InlineErlang/Program.cs" or
                 "examples/InlineProcesses/Program.cs" or
                 "examples/InlineProcesses/CaptureChecks.cs" or
