@@ -429,6 +429,23 @@ jobs:
           }
           $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("OAuth:$credential"))
           Write-Host "::add-mask::$basic"
+          $headers = @{ Authorization="Basic $basic"; Accept='application/json' }
+          $root = 'https://marketplace.visualstudio.com/_apis'
+          $publisher = $env:MARKETPLACE_PUBLISHER
+          $checks = [ordered]@{
+            Session = "$root/connectionData?connectOptions=0&lastChangeId=-1&lastChangeId64=-1"
+            Roles = "$root/securityroles/scopes/gallery.publisher/roleassignments/resources/${publisher}?api-version=7.1-preview.1"
+            Publisher = "$root/gallery/publishers/${publisher}?api-version=7.2-preview.1"
+            ExistingListing = "$root/gallery/publishers/$publisher/extensions/erlang-net?api-version=7.2-preview.1"
+          }
+          foreach ($check in $checks.GetEnumerator()) {
+            $probe = Invoke-WebRequest -Uri $check.Value -Headers $headers -SkipHttpErrorCheck -MaximumRedirection 0
+            Write-Host "$($check.Key) HTTP $($probe.StatusCode)"
+            if ($check.Key -eq 'Session' -and $probe.StatusCode -eq 200) {
+              $user = ($probe.Content | ConvertFrom-Json).authenticatedUser
+              Write-Host "Authenticated identity present: $([bool]($user.id -and $user.id -ne [guid]::Empty -and $user.providerDisplayName -ne 'Anonymous'))"
+            }
+          }
           $url = "https://marketplace.visualstudio.com/_apis/gallery/publishers/$env:MARKETPLACE_PUBLISHER/extensions/ErlangNet?api-version=7.2-preview.1"
           $response = Invoke-WebRequest -Uri $url -Headers @{Authorization="Basic $basic";Accept='application/json'} -SkipHttpErrorCheck -MaximumRedirection 0
           Write-Host "Gallery lookup HTTP $($response.StatusCode)"
@@ -436,7 +453,14 @@ jobs:
             $listing = $response.Content | ConvertFrom-Json
             if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
           }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
+          if ($env:TOKEN) {
+            Write-Host 'Publishing with the release environment PAT'
+            $auth = @('-personalAccessToken', $env:TOKEN)
+          } else {
+            Write-Host 'Publishing with native VsixPublisher OIDC'
+            $auth = @('-oidc')
+          }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json @auth
           if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
   publish-github:
     needs: collect
