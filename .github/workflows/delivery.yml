@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
 env:
+  VS_VERSION: '0.1.2'
   MARKETPLACE_PUBLISHER: ${{ vars.MARKETPLACE_PUBLISHER }}
 jobs:
   collect:
@@ -14,15 +15,27 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src/Integration
+            docs/brand
+            docs/handbook
+            licenses
+            tools/Build
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
       - name: Build and verify editor packages
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
-          dotnet build src/Integration/Erlang.LanguageServer -c Release -m:2 -v:q
-          if ($LASTEXITCODE) {throw 'server'}
+          gh release download v0.1.1 -R $env:GITHUB_REPOSITORY -p SHA256SUMS -p Erlang.Net.VisualStudio-0.1.1.vsix
+          $original = 'Erlang.Net.VisualStudio-0.1.1.vsix'
+          if ($LASTEXITCODE -or !(Select-String SHA256SUMS -SimpleMatch -Pattern "$((Get-FileHash $original).Hash)  $original")) { throw 'Release checksum mismatch' }
+          [IO.Compression.ZipFile]::ExtractToDirectory("$pwd\$original","$pwd\original")
+          New-Item -ItemType Directory -Force src/Integration/Erlang.LanguageServer/bin/Release | Out-Null
+          Copy-Item original/server src/Integration/Erlang.LanguageServer/bin/Release/net10.0 -Recurse
           mkdir dist
           foreach ($file in Get-ChildItem src/Integration/Erlang.Net.Templates/content -Filter *.erlproj -Recurse) {
             (Get-Content $file.FullName -Raw).Replace('Erlang.Net.Sdk/0.1.0','Erlang.Net.Sdk/0.1.1') | Set-Content $file.FullName
@@ -57,3 +70,148 @@ jobs:
         with:
           name: distribution
           path: dist
+  publish-vscode:
+    needs: collect
+    if: github.ref_type == 'tag' && github.ref_name == 'v0.1.2-editors.1' && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: distribution
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: cd dist && sha256sum -c SHA256SUMS
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Prepare vsce
+        env:
+          HAS_CODE_TOKEN: ${{ secrets.VSCE_PAT != '' }}
+        run: |
+          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
+          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
+          $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.1.0' }
+          npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
+          if ($LASTEXITCODE) { throw 'Cannot install vsce' }
+          "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
+      - name: Publish VS Code
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          $file = (Get-Item dist/Erlang.Net.VSCode-*.vsix).FullName
+          $auth = @()
+          if (!$env:VSCE_PAT) { $auth += '--oidc' }
+          & $env:CODE_PUBLISHER publish --packagePath $file @auth
+  publish-visualstudio:
+    needs: collect
+    if: github.ref_type == 'tag' && github.ref_name == 'v0.1.2-editors.1' && !github.event.deleted
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            tools/Build
+            docs/handbook
+      - uses: actions/download-artifact@v7
+        with:
+          name: distribution
+          path: dist
+      - name: Verify downloaded files
+        shell: bash
+        run: |
+          cd dist && sha256sum -c SHA256SUMS
+      - name: Locate VsixPublisher
+        run: |
+          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
+          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
+          if ($manifest.identity.internalName -cne 'ErlangNet' -or $manifest.overview -cne '../../docs/handbook/VisualStudio.md') { throw 'Unexpected listing' }
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist/Erlang.Net.VisualStudio-$env:VS_VERSION.vsix").Path)
+          try {
+            $xml = [xml]::new()
+            $xml.XmlResolver = $null
+            $xml.Load($zip.GetEntry('extension.vsixmanifest').Open())
+            $id = $xml.PackageManifest.Metadata.Identity
+            if ($id.Id -cne 'Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361' -or
+                $id.Version -cne $env:VS_VERSION -or $id.Publisher -cne 'Erlang.Net') { throw 'Unexpected VSIX identity' }
+          } finally { $zip.Dispose() }
+          # 18.13.1091 fails uploads with VS30063 even after a successful OIDC exchange.
+          # https://github.com/madskristensen/publish-marketplace/issues/4
+          $version = '18.12.1606'
+          $dir = Join-Path $env:RUNNER_TEMP 'publisher'
+          $package = "$dir.nupkg"
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.vssdk.buildtools/$version/microsoft.vssdk.buildtools.$version.nupkg" -OutFile $package
+          dotnet nuget verify $package --all
+          if ($LASTEXITCODE) { throw 'Cannot verify signed VS publisher package' }
+          [IO.Compression.ZipFile]::ExtractToDirectory($package, $dir)
+          $tool = Join-Path $dir 'tools/VSSDK/bin/VsixPublisher.exe'
+          if (!(Test-Path -LiteralPath $tool -PathType Leaf)) { throw 'Missing pinned VsixPublisher' }
+          # Align the private copy's MSAL binding with the assembly bundled by BuildTools.
+          $msal = Join-Path (Split-Path $tool -Parent) 'lib\Microsoft.Identity.Client.dll'
+          if (Test-Path $msal) {
+            $assembly = [Reflection.AssemblyName]::GetAssemblyName($msal)
+            $config = [xml](Get-Content "$tool.config" -Raw)
+              $ns = 'urn:schemas-microsoft-com:asm.v1'
+            $manager = [Xml.XmlNamespaceManager]::new($config.NameTable)
+          $manager.AddNamespace('asm', $ns)
+          $binding = $config.SelectSingleNode('/configuration/runtime/asm:assemblyBinding', $manager)
+          if ($null -eq $binding) { throw 'Missing assembly binding section' }
+          $node = $binding.SelectSingleNode("*[*[local-name()='assemblyIdentity' and @name='Microsoft.Identity.Client']]")
+            if ($null -eq $node) {
+            $node = $config.CreateElement('dependentAssembly', $ns)
+            [void]$binding.AppendChild($node)
+          }
+            $node.psbase.InnerXml = "<assemblyIdentity xmlns='$ns' name='Microsoft.Identity.Client' publicKeyToken='0a613f4dd989e8ae' culture='neutral'/><bindingRedirect xmlns='$ns' oldVersion='0.0.0.0-$($assembly.Version)' newVersion='$($assembly.Version)'/>"
+            $config.Save("$tool.config")
+          }
+          "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
+          Write-Host "VsixPublisher $((Get-Item $tool).VersionInfo.FileVersion)"
+          Copy-Item dist/marketplace.json source/tools/Build/marketplace.json
+      - name: Publish Visual Studio
+        env:
+          TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
+        run: |
+          $file = (Get-Item dist/Erlang.Net.VisualStudio-*.vsix).FullName
+          # Use the same versioned Marketplace exchange as microsoft/vscode-vsce v4.1.0.
+          $credential = $env:TOKEN
+          if (!$credential) {
+            if (!$env:ACTIONS_ID_TOKEN_REQUEST_URL -or !$env:ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
+              throw 'GitHub OIDC unavailable. Check id-token: write.'
+            }
+            $uri = [UriBuilder]$env:ACTIONS_ID_TOKEN_REQUEST_URL
+            $uri.Query = ($uri.Query.TrimStart('?') + '&audience=marketplace.visualstudio.com').TrimStart('&')
+            $headers = @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" }
+            $jwt = (Invoke-RestMethod -Uri $uri.Uri -Headers $headers -MaximumRedirection 0 -ErrorAction Stop).value
+            if (!$jwt) { throw 'GitHub returned no OIDC token' }
+            Write-Host "::add-mask::$jwt"
+            $headers = @{ Authorization = "FederatedToken $jwt"; Accept = 'application/json' }
+            $body = @{ publisherName = $env:MARKETPLACE_PUBLISHER } | ConvertTo-Json -Compress
+            $endpoint = 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1'
+            $credential = (Invoke-RestMethod -Uri $endpoint -Method Post -Headers $headers -Body $body -ContentType 'application/json' -MaximumRedirection 0 -ErrorAction Stop).credential
+            if (!$credential) { throw 'Marketplace returned no publishing credential' }
+            Write-Host "::add-mask::$credential"
+          }
+          $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("OAuth:$credential"))
+          Write-Host "::add-mask::$basic"
+          $url = "https://marketplace.visualstudio.com/_apis/gallery/publishers/$env:MARKETPLACE_PUBLISHER/extensions/ErlangNet?api-version=7.2-preview.1"
+          $response = Invoke-WebRequest -Uri $url -Headers @{Authorization="Basic $basic";Accept='application/json'} -SkipHttpErrorCheck -MaximumRedirection 0
+          Write-Host "Gallery lookup HTTP $($response.StatusCode)"
+          if ($response.StatusCode -notin 200,404) { throw 'Cannot check Marketplace listing' }
+          if ($response.StatusCode -eq 200) {
+            $listing = $response.Content | ConvertFrom-Json
+            if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
+          }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
+          if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
