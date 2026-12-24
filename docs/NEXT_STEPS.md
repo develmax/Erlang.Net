@@ -1,5 +1,7 @@
 # Next steps
 
+When changing hybrid preprocessing or process execution, run `dotnet build examples/HybridBasics -m:1 -t:VerifyFailures` alongside the larger HelloHybrid regression.
+
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 
 Before tagging, verify the publisher accounts, environment and policies in [release setup](handbook/Releases.md).

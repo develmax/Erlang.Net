@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ErlangExplicitHybridOnly>true</ErlangExplicitHybridOnly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <ProjectReference Include="../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" ReferenceOutputAssembly="false" />
+    <ErlangHybrid Include="Expression.cs;OneMessage.cs;Greeting.cs" />
+  </ItemGroup>
+  <Import Project="../../build/Erlang.Net.targets" />
+  <Import Project="Verify.targets" />
+</Project>
