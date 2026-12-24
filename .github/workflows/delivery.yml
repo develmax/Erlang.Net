@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   examples:
+    name: Interop examples (CLR and BEAM)
     runs-on: windows-2025
     timeout-minutes: 45
     env:
@@ -80,7 +81,7 @@ jobs:
           "NuGet packages in dependency order ($($ids.Count))" >> $env:GITHUB_STEP_SUMMARY
           $ids | ForEach-Object { "- $_" >> $env:GITHUB_STEP_SUMMARY }
           Get-ChildItem artifacts/delivery/*.vsix | ForEach-Object { "- $($_.Name)" >> $env:GITHUB_STEP_SUMMARY }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: distribution
           path: artifacts/delivery/
@@ -115,7 +116,7 @@ jobs:
       - name: Publish self-contained compiler and test extracted archive
         shell: pwsh
         run: dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: standalone-${{ matrix.rid }}
           path: artifacts/standalone/
@@ -145,11 +146,11 @@ jobs:
         run: |
           base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .merge_base_commit.sha)
           test "$base" = "$GITHUB_SHA" || { echo 'Select a tag on main'; exit 1; }
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: artifacts/delivery
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           pattern: standalone-*
           merge-multiple: true
@@ -165,7 +166,7 @@ jobs:
           unzip -q "Erlang.Net-Symbols-${VERSION_TAG#v}.zip" -d ../feed
           diff -qr ../delivery/nuget ../feed
           ls -lh >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: release-assets
           path: artifacts/release/
@@ -182,7 +183,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: dist
@@ -221,7 +222,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: dist
@@ -257,7 +258,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: dist
@@ -273,7 +274,7 @@ jobs:
         run: |
           $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
           if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
-          $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.0.0' }
+          $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.1.0' }
           npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
           if ($LASTEXITCODE) { throw 'Cannot install vsce' }
           "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
@@ -301,7 +302,7 @@ jobs:
           sparse-checkout: |
             tools/Build
             docs/handbook
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: dist
@@ -309,19 +310,12 @@ jobs:
         shell: bash
         run: cd dist && sha256sum -c SHA256SUMS
       - name: Locate VsixPublisher
-        env:
-          HAS_VS_TOKEN: ${{ secrets.VS_MARKETPLACE_PAT != '' }}
         run: |
           $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
           if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
           $tool = Join-Path $vs 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe'
           if (!(Test-Path $tool)) { throw 'VsixPublisher missing' }
-          if ($env:HAS_VS_TOKEN -ne 'true') {
-            $help = & $tool publish -help 2>&1 | Out-String
-            if ($help -notmatch 'oidc') { throw 'Use a runner with VsixPublisher OIDC support or set VS_MARKETPLACE_PAT' }
-            $global:LASTEXITCODE = 0
-          }
           "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
           Copy-Item dist/marketplace.json tools/Build/marketplace.json
       - name: Publish Visual Studio
@@ -329,9 +323,27 @@ jobs:
           TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
         run: |
           $file = (Get-Item dist/Erlang.Net.VisualStudio-*.vsix).FullName
-          $auth = @('-oidc')
-          if ($env:TOKEN) { $auth = @('-personalAccessToken', $env:TOKEN) }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest tools/Build/marketplace.json @auth
+          # Use the same versioned Marketplace exchange as microsoft/vscode-vsce v4.1.0.
+          $credential = $env:TOKEN
+          if (!$credential) {
+            if (!$env:ACTIONS_ID_TOKEN_REQUEST_URL -or !$env:ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
+              throw 'GitHub OIDC unavailable. Check id-token: write.'
+            }
+            $uri = [UriBuilder]$env:ACTIONS_ID_TOKEN_REQUEST_URL
+            $uri.Query = ($uri.Query.TrimStart('?') + '&audience=marketplace.visualstudio.com').TrimStart('&')
+            $headers = @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" }
+            $jwt = (Invoke-RestMethod -Uri $uri.Uri -Headers $headers -MaximumRedirection 0 -ErrorAction Stop).value
+            if (!$jwt) { throw 'GitHub returned no OIDC token' }
+            Write-Host "::add-mask::$jwt"
+            $headers = @{ Authorization = "FederatedToken $jwt"; Accept = 'application/json' }
+            $body = @{ publisherName = $env:MARKETPLACE_PUBLISHER } | ConvertTo-Json -Compress
+            $endpoint = 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1'
+            $credential = (Invoke-RestMethod -Uri $endpoint -Method Post -Headers $headers -Body $body -ContentType 'application/json' -MaximumRedirection 0 -ErrorAction Stop).credential
+            if (!$credential) { throw 'Marketplace returned no publishing credential' }
+            Write-Host "::add-mask::$credential"
+          }
+          & $env:VS_PUBLISHER publish -payload $file -publishManifest tools/Build/marketplace.json -personalAccessToken $credential
+          if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
   publish-github:
     needs: collect
     if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'github')
@@ -341,7 +353,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: release-assets
           path: dist

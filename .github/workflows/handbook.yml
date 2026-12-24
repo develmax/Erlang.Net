@@ -26,10 +26,10 @@ jobs:
         with:
           dotnet-version: '10.0.400'
       - run: dotnet run --project tools/Build/Erlang.Handbook
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: artifacts/handbook/site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: wiki
           path: artifacts/handbook/wiki
@@ -44,7 +44,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deploy
   wiki:
     needs: render
@@ -53,7 +53,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: wiki
           path: generated

@@ -61,7 +61,7 @@ The generated C# still needs a C# build environment. To reproduce a native packa
 | Workflow filename | delivery.yml |
 | Environment | release |
 
-The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher with OIDC](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). Check the activation window shown by each service when creating a new policy.
+The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce 4.1.0 with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). The Visual Studio job exchanges the GitHub identity at the versioned Marketplace token endpoint used by [vsce 4.1.0](https://github.com/microsoft/vscode-vsce/blob/v4.1.0/src/oidc.ts). It passes the masked short-lived credential directly to VsixPublisher for that invocation. Check the activation window shown by each service when creating a new policy.
 
 ### Optional fallback
 
