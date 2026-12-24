@@ -27,7 +27,7 @@ internal sealed class NativeOffheapHeader
     internal NativeOffheapKind Kind { get; }
     internal ResourceReferenceTerm? MagicTerm { get; set; }
     internal bool Published { get; set; }
-    internal long InitialPressureWords { get; }
+    internal long PressureWords { get; set; }
     private PhysicalNodeLease? externalNode;
     internal PhysicalNodeLease? ExternalNode => externalNode;
 
@@ -44,7 +44,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         this.payload = payload;
-        InitialPressureWords = payload.ReferencedBytes527 / IntPtr.Size;
+        PressureWords = payload.ReferencedBytes527 / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = kind;
@@ -63,7 +63,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Atomics586 = backing;
-        InitialPressureWords = checked((long)backing.Array.OriginalSize585) / IntPtr.Size;
+        PressureWords = checked((long)backing.Array.OriginalSize585) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -82,7 +82,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Counters596 = backing;
-        InitialPressureWords = checked((long)backing.Array.OriginalSize591) / IntPtr.Size;
+        PressureWords = checked((long)backing.Array.OriginalSize591) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -101,7 +101,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Regex597 = backing;
-        InitialPressureWords = (ReMagicNames.AllocationBytes - ReMagicNames.BinaryDataOffset) / IntPtr.Size;
+        PressureWords = (ReMagicNames.AllocationBytes - ReMagicNames.BinaryDataOffset) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -120,7 +120,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Binary598 = backing;
-        InitialPressureWords = backing.Arena598.HeapPressureWords;
+        PressureWords = backing.Arena598.HeapPressureWords;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
@@ -139,7 +139,7 @@ internal sealed class NativeOffheapHeader
         Block = block;
         OrdinaryBinary = binary;
         var state = binary.WritableState;
-        InitialPressureWords = (state.Flags & NativeWritableBinaryLayout.Writable) != 0
+        PressureWords = (state.Flags & NativeWritableBinaryLayout.Writable) != 0
             ? (long)state.Apparent / IntPtr.Size : state.Capacity / IntPtr.Size;
         binarySnapshot = binary.BinaryPointer;
         Address = address;
@@ -176,7 +176,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         Prepared807 = backing;
-        InitialPressureWords = (backing.ActualAllocationBytes807 - NativeResourceMagic.BinaryBytesOffset527) / IntPtr.Size;
+        PressureWords = (backing.ActualAllocationBytes807 - NativeResourceMagic.BinaryBytesOffset527) / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = NativeOffheapKind.MagicReference;

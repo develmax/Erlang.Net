@@ -21,7 +21,8 @@ public sealed partial class ProcessContext
     internal (bool Major, ulong Peak, ulong NextOld) PlanCollection(bool requestedMajor)
     {
         var policy = GarbageCollectionPolicy.Snapshot;
-        bool major = requestedMajor || policy.MinorCollections >= policy.Threshold;
+        bool major = requestedMajor || policy.MinorCollections >= policy.Threshold
+            || termHeap506?.OldBinaryHeapFull == true;
         bool limited = MaximumHeap.Size != 0;
         if (major && !limited) return (true, 0, 0);
 

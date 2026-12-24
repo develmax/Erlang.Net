@@ -15,7 +15,7 @@ internal sealed partial class ProcessTermHeap
                 // process_info(binary) projection restricted to BinRefs.
                 if (node.Kind == NativeOffheapKind.MagicReference)
                 {
-                    words += (ulong)node.InitialPressureWords;
+                    words += (ulong)node.PressureWords;
                     continue;
                 }
                 if (node.Kind != NativeOffheapKind.BinaryReference) continue;

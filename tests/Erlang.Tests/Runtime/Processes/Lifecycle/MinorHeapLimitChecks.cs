@@ -45,5 +45,45 @@ internal static class MinorHeapLimitChecks
             if (!reason.Equals(Term.A(killed ? "killed" : "normal")))
                 throw new InvalidOperationException($"Threshold={threshold}, warmup={warmup}, limit={limit}, exit={reason}");
         }
+        await CheckBinaryPromotion(runtime);
+    }
+
+    private static async Task CheckBinaryPromotion(ProcessRuntime runtime)
+    {
+        foreach (int words in new[] { 0, 20000, 23210, 23211, 23212, 30000, 40000, 46421, 46422 })
+        {
+            var child = runtime.Spawn(async context =>
+            {
+                var options = Term.List(Term.Tuple(Term.A("type"), Term.A("minor")));
+                var held = Cons.From(Enumerable.Range(1, 100).Select(i => (Term)Term.I(i)));
+                await runtime.Modules.Call(context, "erlang", "put", Term.A("hold"), held);
+                await runtime.Modules.Call(context, "erlang", "garbage_collect");
+                for (int step = 1; step <= 6; step++)
+                {
+                    if (step is 1 or 3)
+                    {
+                        var bytes = new byte[words * IntPtr.Size];
+                        Array.Fill(bytes, (byte)(step == 1 ? 1 : 2));
+                        await runtime.Modules.Call(context, "erlang", "put",
+                            Term.A(step == 1 ? "first" : "second"), new BitString(bytes));
+                    }
+                    await runtime.Modules.Call(context, "erlang", "garbage_collect", context.Self, options);
+                    var info = (TupleTerm)await runtime.Modules.Call(context, "erlang", "process_info",
+                        context.Self, Term.A("garbage_collection"));
+                    var count = Cons.Items(info.Items[1]).Cast<TupleTerm>().Single(
+                        pair => pair.Items[0].Equals(Term.A("minor_gcs"))).Items[1];
+                    // OTP checks old occupancy before the next promotion.
+                    int expected = words >= 23211 && step >= 5 ? step - 5
+                        : words == 46422 && step >= 3 ? step - 3 : step;
+                    if (!count.Equals(Term.I(expected)))
+                        throw new InvalidOperationException($"Words={words}, step={step}, expected={expected}, actual={count}");
+                }
+
+                return Nil.Value;
+            });
+            var reason = await child.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+            if (!reason.Equals(Term.A("normal")))
+                throw new InvalidOperationException($"Binary promotion words={words}, exit={reason}");
+        }
     }
 }
