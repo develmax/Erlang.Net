@@ -27,7 +27,7 @@ The runtime includes Erlang terms, local processes and selective receive. See [C
 
 ## Pure Erlang projects
 
-[Build the local Erlang.Net.Sdk feed](docs/ERLANG_SDK.md) to run .erlproj applications and pack libraries for CLR, BEAM or both. See the [orders application](examples/SdkOrders) and [pricing library](examples/SdkPricing). The SDK uses .NET 10 and the OTP 29.2.1 reference baseline.
+[Build the local Erlang.Net.Sdk feed](docs/ERLANG_SDK.md) to run .erlproj applications and pack libraries for CLR, BEAM or both. See the [orders application](examples/SdkOrders) and [pricing library](examples/SdkPricing). The SDK defaults to .NET 10 and uses the OTP 29.2.1 reference baseline. For .NET 11, use `dotnet new erlang-console --Framework net11.0` with the dual-target templates or set `<TargetFramework>net11.0</TargetFramework>` in the `.erlproj`. See [building both targets](docs/handbook/Releases.md#build-without-publishing).
 
 ## Quick start
 

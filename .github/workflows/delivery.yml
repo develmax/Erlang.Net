@@ -23,6 +23,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
+    name: Build .NET 10 and verify both package targets
+    needs: solution-net11
     runs-on: windows-2025-vs2026
     timeout-minutes: 120
     env:
@@ -35,6 +37,13 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - uses: actions/download-artifact@v7
+        with:
+          name: feed-net11
+          path: artifacts/feed-net11
       - name: Check inputs and locate the editor
         env:
           COMPONENT: ${{ inputs.component }}
@@ -88,7 +97,9 @@ jobs:
           ErlangBuildNet11: 'true'
           AnalysisLevel: '10.0'
         run: |
-          dotnet run --project tools/Build/Erlang.Delivery -- pack11 $env:VERSION_TAG
+          dotnet run --project tools/Build/Erlang.Delivery -- test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --no-build --project tools/Build/Erlang.Delivery -- pack11 $env:VERSION_TAG
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

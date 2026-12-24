@@ -34,8 +34,10 @@ internal static class Distribution
             File.Copy("tools/Build/marketplace.json", Output + "/marketplace.json");
         }
         );
+        FrameworkFeed.Combine(Feed, "artifacts/feed-net11");
         ReleasePlan.Create(Output, version);
-        Consume(version);
+        Consume(version, "net10.0", "10.0.400");
+        Consume(version, "net11.0", "11.0.100");
         if (examples)
             Run(["pwsh", "-NoProfile", "-File", "examples/Interop/run-sketches.ps1"]);
         ZipFile.CreateFromDirectory(Feed, $"{Output}/Erlang.Net-feed-{version}.zip");
@@ -86,12 +88,14 @@ internal static class Distribution
         }
     }
 
-    private static void Consume(string version)
+    private static void Consume(string version, string framework, string sdk)
     {
         var work = Directory.CreateTempSubdirectory();
         var cache = Directory.CreateDirectory(Output + "-consumer-cache").FullName;
         try
         {
+            File.WriteAllText(Path.Combine(work.FullName, "global.json"),
+                System.Text.Json.JsonSerializer.Serialize(new { sdk = new { version = sdk, rollForward = "latestPatch" } }));
             foreach (string sample in new[] { "SdkOrders", "SdkPricing" })
             {
                 string source = "examples/" + sample;
@@ -103,8 +107,11 @@ internal static class Distribution
                     File.Copy(path, target);
                 }
                 foreach (var project in Directory.GetFiles(source, "*.erlproj"))
-                    File.WriteAllText(Path.Combine(destination.FullName, Path.GetFileName(project)),
-                        File.ReadAllText(project).Replace(DefaultVersion, version));
+                {
+                    var xml = XElement.Parse(File.ReadAllText(project).Replace(DefaultVersion, version));
+                    xml.Add(new XElement("PropertyGroup", new XElement("TargetFramework", framework)));
+                    xml.Save(Path.Combine(destination.FullName, Path.GetFileName(project)));
+                }
             }
             var config = XElement.Parse("<configuration><packageSources><clear/></packageSources></configuration>");
             config.Element("packageSources")!.Add(new XElement("add", new XAttribute("key", "local"), new XAttribute("value", Path.GetFullPath(Feed))));
@@ -115,12 +122,15 @@ internal static class Distribution
                 work.FullName,
                 cache
             );
+            using var configJson = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(work.FullName, "out/Orders.runtimeconfig.json")));
+            if (configJson.RootElement.GetProperty("runtimeOptions").GetProperty("tfm").GetString() != framework)
+                throw new InvalidDataException("Wrong runtime for " + framework);
             foreach (string backend in new[] { "clr", "beam" })
             {
                 string result = Run(["dotnet", "out/Orders.dll", "--erlang-backend=" + backend, "customer"], work.FullName, cache);
                 if (result.Trim() != "42")
                     throw new InvalidDataException(DeliveryErrors.Consumer);
-                Console.WriteLine($"PASS Orders {backend}: 42");
+                Console.WriteLine($"PASS Orders {framework} {backend}: 42");
             }
         }
         finally

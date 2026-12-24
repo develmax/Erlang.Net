@@ -108,6 +108,7 @@ internal static class ReleasePlan
             string path = Path.Combine(feed, stem + ".nupkg");
             expectedFiles.Add(Path.GetFileName(path));
             using var zip = ZipFile.OpenRead(path);
+            FrameworkFeed.Verify(zip, name);
             var spec = zip.Entries.Single(x => x.FullName.EndsWith(".nuspec"));
             using var stream = spec.Open();
             var meta = XElement.Load(stream).Elements().Single(x => x.Name.LocalName == "metadata");
@@ -129,6 +130,7 @@ internal static class ReleasePlan
                 continue;
             expectedFiles.Add(stem + ".snupkg");
             using var symbols = ZipFile.OpenRead(Path.Combine(feed, stem + ".snupkg"));
+            FrameworkFeed.Verify(symbols, name);
             if (!symbols.Entries.Any(x => x.FullName.EndsWith(".pdb")))
                 throw new InvalidDataException(DeliveryErrors.Package + ": " + stem);
         }

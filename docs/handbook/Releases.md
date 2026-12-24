@@ -2,15 +2,29 @@
 
 ## Build without publishing
 
-Use a clean disposable checkout on Windows x64 with PowerShell 7, .NET SDK 10.0.400, Visual Studio 2026 and the .NET Framework 4.8 targeting pack. Set VS_ROOT to the Visual Studio installation directory if it is outside the default Community path. Run from the repository root.
+Use a clean disposable checkout on Windows x64 with PowerShell 7, .NET SDKs 10.0.400 and 11.0.100, Visual Studio 2026 and the .NET Framework 4.8 targeting pack. Set VS_ROOT to the Visual Studio installation directory if it is outside the default Community path. Run from the repository root.
 
 ```powershell
 $env:DOTNET_DefaultStackSize = '2000000'
 $env:DOTNET_PROCESSOR_COUNT = '4'
+# Stage the .NET 11 feed in a separate checkout, as in the solution-net11 job.
+# Copy artifacts/feed-net11 from that checkout into this .NET 10 checkout.
 dotnet run --project tools/Build/Erlang.Delivery -- test
 dotnet run --project tools/Build/Erlang.Delivery -- build v1.2.3
 dotnet run --project tools/Build/Erlang.Delivery -- verify v1.2.3 artifacts/delivery Erlang.Net.Compiler
 ```
+
+For the .NET 11 checkout, use the SDK selection and environment below before running the same tool. Run this in its own PowerShell session.
+
+```powershell
+'{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+$env:BeforeTargetFrameworkInferenceTargets = Join-Path $PWD build/Net11.targets
+$env:ErlangBuildNet11 = 'true'
+$env:AnalysisLevel = '10.0'
+dotnet run --project tools/Build/Erlang.Delivery -- pack11 v1.2.3
+```
+
+The release combines the two SDK outputs before computing checksums. It checks the framework assets and runs Orders with both backends on each target. The default project target remains net10.0. To create an application targeting .NET 11, run `dotnet new erlang-console --Framework net11.0` or set `<TargetFramework>net11.0</TargetFramework>` in the project. The editor language server targets .NET 10 with major runtime roll-forward for .NET 11 installations.
 
 The tag argument is a local input. These commands do not create a Git tag. Use three decimal components from 0 through 65534 with no leading zeros. This range works for assembly and editor versions. Development defaults stay at 0.1.0. During a build, the C# tool temporarily stamps SDK dependencies, template references, OTP build tooling and both editor manifests. It restores their original bytes on exit. Avoid concurrent builds in that checkout. Use a new checkout after interruption.
 
@@ -26,7 +40,7 @@ The C# tool verifies exact package and symbol sets and writes publish-order.txt 
 
 ## Standalone compilers
 
-Each platform builds a self-contained .NET 10 executable with its own runtime, native dependencies and notices. Download the archive for your machine and extract the whole directory. No installed .NET SDK is required to run the compiler. The files are unsigned. macOS notarization and platform installers are outside this build.
+Each platform builds two self-contained executables (.NET 10 and .NET 11), each with its own runtime, native dependencies and notices. The .NET 10 archive keeps its existing name. The .NET 11 archive adds `-net11.0` before the platform suffix. Download the archive for your machine and extract the whole directory. No installed .NET SDK is required to run the compiler. The files are unsigned. macOS notarization and platform installers are outside this build.
 
 | OS | Archive suffix | Entry point |
 | --- | --- | --- |
@@ -43,7 +57,7 @@ printf '%s\n' '-module(answer).' '-export([value/0]).' 'value() -> 42.' > answer
 ./Erlang.Tool compile answer.erl answer.g.cs
 ```
 
-The generated C# still needs a C# build environment. To reproduce a native package on its target OS from a separate clean checkout with the SDK and native build tools installed, run `dotnet run --project tools/Build/Erlang.Delivery -- standalone v1.2.3 linux-x64` with the appropriate RID. The command extracts the archive and exercises both compiler paths. CI merges the four standalone artifacts under artifacts/standalone and downloads the original distribution under artifacts/delivery before running `dotnet run --project tools/Build/Erlang.Delivery -- collect v1.2.3`.
+The generated C# still needs a C# build environment. To reproduce a native package on its target OS from a separate clean checkout with the SDK and native build tools installed, run `dotnet run --project tools/Build/Erlang.Delivery -- standalone v1.2.3 linux-x64` with the appropriate RID. The command extracts the archive and exercises both compiler paths. Run the standalone command once per SDK using the same environment as the corresponding build. CI merges all eight archives under artifacts/standalone and downloads the original distribution under artifacts/delivery before running `dotnet run --project tools/Build/Erlang.Delivery -- collect v1.2.3`.
 
 ## Configure once
 

@@ -19,7 +19,7 @@
       <_ReleaseInput Include="License=$(MSBuildThisFileDirectory)OTP-LICENSE.txt" />
     </ItemGroup>
     <WriteLinesToFile File="$(_ReleaseRequest)" Lines="@(_ReleaseInput)" Overwrite="true" />
-    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll" Arguments="release;$(_ReleaseRequest)" />
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/$(TargetFramework)/Erlang.Net.Sdk.dll" Arguments="release;$(_ReleaseRequest)" />
     <Erlang.Build.Tasks.ReadApplicationFiles Manifest="$(IntermediateOutputPath)erlang/release-files.json">
       <Output TaskParameter="Files" ItemName="_ReleaseFiles" />
     </Erlang.Build.Tasks.ReadApplicationFiles>

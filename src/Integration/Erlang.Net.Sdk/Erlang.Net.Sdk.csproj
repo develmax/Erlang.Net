@@ -19,7 +19,7 @@
     <None Include="../../../tools/Build/Erlang.Build.Tasks/*.targets" Pack="true" PackagePath="Sdk/" />
     <None Include="../../../licenses/OTP-LICENSE.txt" Pack="true" PackagePath="Sdk/" />
     <ProjectReference Include="../Erlang.TestAdapter/Erlang.TestAdapter.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <None Include="../Erlang.TestAdapter/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.TestAdapter.dll" Pack="true" PackagePath="tools/adapter/" />
+    <None Include="../Erlang.TestAdapter/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.TestAdapter.dll" Pack="true" PackagePath="tools/adapter/$(_ErlangPackageTfm)/" />
     <None Include="../../Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/include/eunit.hrl" Pack="true" PackagePath="test-lib/eunit/include/" />
     <None Include="../../Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/include/assert.hrl" Pack="true" PackagePath="test-lib/stdlib/include/" />
     <None Update="Sdk/**/*" Pack="true" PackagePath="Sdk/%(Filename)%(Extension)" />

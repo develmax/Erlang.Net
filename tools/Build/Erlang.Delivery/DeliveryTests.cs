@@ -1,3 +1,6 @@
+using System.IO.Compression;
+using System.Xml.Linq;
+
 internal static class DeliveryTests
 {
     internal static void Run()
@@ -27,6 +30,7 @@ internal static class DeliveryTests
         var temp = Directory.CreateTempSubdirectory();
         try
         {
+            TestFeed(temp);
             ReleasePlan.WriteChecksums(temp.FullName);
             File.WriteAllText(Path.Combine(temp.FullName, "unexpected"), "extra");
             Reject<InvalidDataException>(() => ReleasePlan.Verify(temp.FullName, "1.2.3"));
@@ -43,6 +47,28 @@ internal static class DeliveryTests
             temp.Delete(true);
         }
         Console.WriteLine("PASS release versions, restoration, dependency order, selection, integrity and VSIX");
+    }
+
+    private static void TestFeed(DirectoryInfo temp)
+    {
+        var first = temp.CreateSubdirectory("ten").FullName;
+        var second = temp.CreateSubdirectory("eleven").FullName;
+        const string file = "Example.1.0.0.nupkg";
+        foreach (var (folder, tfm) in new[] { (first, "net10.0"), (second, "net11.0") })
+        {
+            using var archive = ZipFile.Open(Path.Combine(folder, file), ZipArchiveMode.Create);
+            archive.CreateEntry($"lib/{tfm}/Example.dll");
+            using var writer = new StreamWriter(archive.CreateEntry("Example.nuspec").Open());
+            writer.Write($"<package><metadata><id>Example</id><version>1.0.0</version><dependencies><group targetFramework='{tfm}'/></dependencies></metadata></package>");
+        }
+        using (var single = ZipFile.OpenRead(Path.Combine(first, file)))
+            Reject<InvalidDataException>(() => FrameworkFeed.Verify(single, file));
+        FrameworkFeed.Combine(first, second);
+        using var both = ZipFile.OpenRead(Path.Combine(first, file));
+        FrameworkFeed.Verify(both, file);
+        using var spec = both.GetEntry("Example.nuspec")!.Open();
+        Assert(XElement.Load(spec).Descendants("group").Select(x => (string?)x.Attribute("targetFramework"))
+            .SequenceEqual(new[] { "net10.0", "net11.0" }));
     }
 
     private static void Assert(bool condition)
