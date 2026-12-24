@@ -429,6 +429,66 @@ jobs:
           "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
           Write-Host "VsixPublisher $((Get-Item $tool).VersionInfo.FileVersion)"
           Copy-Item dist/marketplace.json source/tools/Build/marketplace.json
+      - name: Complete missing VSIX v3 metadata for the original 0.1.1 release
+        if: steps.source.outputs.retry == 'true' && env.VS_VERSION == '0.1.1'
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
+          $file = (Get-Item dist/Erlang.Net.VisualStudio-0.1.1.vsix).FullName
+          [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\stage")
+          @'
+          param(
+              [Parameter(Mandatory)][string]$VsRoot,
+              [Parameter(Mandatory)][string]$Stage,
+              [Parameter(Mandatory)][string]$PackageFile
+          )
+          $ErrorActionPreference = 'Stop'
+          $tool = Join-Path $VsRoot 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe'
+          $root = (Resolve-Path -LiteralPath $Stage).Path
+          $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+          [void][IO.Directory]::CreateDirectory($work)
+          $payload = foreach ($item in Get-ChildItem -LiteralPath $root -File -Recurse) {
+              $relative = [IO.Path]::GetRelativePath($root, $item.FullName)
+              if ($relative -in 'extension.vsixmanifest','[Content_Types].xml') { continue }
+              @{ path = $item.FullName; vsixSubPath = [IO.Path]::GetDirectoryName($relative); targetPath = '' }
+          }
+          $inputList = "$work\files.json"
+          @{ files = @($payload) } | ConvertTo-Json -Depth 5 | Set-Content $inputList
+          & $tool createTemplateManifests -files $inputList -outputDirectory "$work\expanded" -outputFileManifest "$work\templates.json"
+          if ($LASTEXITCODE) { throw 'Failed to generate Visual Studio template metadata' }
+          $templates = (Get-Content "$work\templates.json" -Raw | ConvertFrom-Json).files
+          $files = @($payload | Where-Object { $_.vsixSubPath -notlike 'ProjectTemplates*' }) + $templates
+          @{ files = $files } | ConvertTo-Json -Depth 8 | Set-Content $inputList
+          $output = Join-Path $work ([IO.Path]::GetFileName($PackageFile))
+          & $tool package -outputPath $output -sourceManifest "$root\extension.vsixmanifest" -files $inputList -compressionLevel Normal -targetSdkVersion 18.0 -is64BitBuild -setupProductArch amd64
+          if ($LASTEXITCODE) { throw 'Failed to generate Visual Studio package' }
+          $result = "$work\verified"
+          [IO.Compression.ZipFile]::ExtractToDirectory($output,$result)
+          $manifest = Get-Content "$result\manifest.json" -Raw | ConvertFrom-Json
+          $catalog = Get-Content "$result\catalog.json" -Raw | ConvertFrom-Json
+          $identity = ([xml](Get-Content "$root\extension.vsixmanifest" -Raw)).PackageManifest.Metadata.Identity
+          if ($manifest.version -cne $identity.Version -or $manifest.id -cne $identity.Id -or
+              $catalog.packages.id -cnotcontains $identity.Id) { throw 'Invalid VSSDK metadata' }
+          function Compare-PayloadFile($source, $relative) {
+              $expected = (Get-FileHash -LiteralPath $source).Hash
+              $actual = (Get-FileHash -LiteralPath (Join-Path $result $relative)).Hash
+              if ($actual -ne $expected) { throw "Changed payload file $relative" }
+          }
+          foreach ($entry in $payload) {
+              if ($entry.vsixSubPath -like 'ProjectTemplates*') {
+                  $kind = [IO.Path]::GetFileNameWithoutExtension($entry.path)
+                  $original = "$work\original\$kind"
+                  [IO.Compression.ZipFile]::ExtractToDirectory($entry.path,$original)
+                  foreach ($item in Get-ChildItem $original -Recurse -File) {
+                      Compare-PayloadFile $item.FullName "$($entry.vsixSubPath)\$kind\$([IO.Path]::GetRelativePath($original,$item.FullName))"
+                  }
+              } else {
+                  Compare-PayloadFile $entry.path ([IO.Path]::GetRelativePath($root,$entry.path))
+              }
+          }
+          Copy-Item -LiteralPath $output -Destination $PackageFile -Force
+          Write-Host "Verified $($manifest.files.Count) installer entries. VSIX SHA-256 $((Get-FileHash -LiteralPath $PackageFile).Hash)"
+          '@ | Set-Content "$env:RUNNER_TEMP/package.ps1"
+          & "$env:RUNNER_TEMP/package.ps1" -VsRoot $vs -Stage stage -PackageFile $file
       - name: Publish Visual Studio
         env:
           TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
