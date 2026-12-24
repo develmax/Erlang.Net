@@ -68,15 +68,12 @@ internal sealed class ProcessSpawnRequestOptions
         {
             result.Spawn = disconnected
                 ? ProcessSpawnOptions.ParseRemote(Cons.From(spawn))
-                : ProcessSpawnOptions.Parse(Cons.From(spawn.Where(option => !ProcessSpawnResourceOptions.RequiresLimitEnforcement(option))), configuredSchedulers);
+                : ProcessSpawnOptions.Parse(Cons.From(spawn), configuredSchedulers);
         }
         catch (ErlangException)
         {
             result.BadOptions = true;
         }
-        if (resources.HasResourceOption && !result.BadOptions && spawn.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
-            throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
-
         return result;
     }
 }

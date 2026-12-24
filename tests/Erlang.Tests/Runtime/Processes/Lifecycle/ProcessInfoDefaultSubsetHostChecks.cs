@@ -20,10 +20,10 @@ internal static class ProcessInfoDefaultSubsetHostChecks
                 Term plain = await Query(context, context.Self);
                 Term[] fields = Cons.Items(plain).ToArray();
                 Require(Keys(fields).SequenceEqual(ProcessInfoDefaultHostNames.LogicalKeys.Skip(1)));
-                Require(!Keys(fields).Intersect(ProcessInfoDefaultHostNames.ResourceKeys).Any());
                 Require((await QueryItem(context, context.Self, ProcessInfoNames.RegisteredName)).Equals(Nil.Value));
-                foreach (string key in ProcessInfoDefaultHostNames.ResourceKeys)
-                    await BadArgument(QueryItem(context, context.Self, key));
+                foreach (string key in ProcessInfoDefaultHostNames.LogicalKeys.Skip(11).Take(3))
+                    Require((await QueryItem(context, context.Self, key)).Equals(fields.Single(
+                        field => Keys([field]).Single() == key)));
                 first.Register(ProcessInfoDefaultSubsetHostNames.Registration, context.Self);
                 fields = Cons.Items(await Query(context, context.Self)).ToArray();
                 Require(Keys(fields).SequenceEqual(ProcessInfoDefaultHostNames.LogicalKeys));
@@ -49,6 +49,53 @@ internal static class ProcessInfoDefaultSubsetHostChecks
             finishForeign.TrySetResult();
         }
         await foreign.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+        var observer = first.Spawn(async context =>
+        {
+            await first.Modules.Call(context, ErlangModuleNames.Module, "system_flag", Term.A("system_logger"), context.Self);
+            await CheckLimit(context, false);
+            await CheckLimit(context, true);
+
+            return Nil.Value;
+        });
+        Require((await observer.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline)).Equals(Term.A(ProcessExitReasons.Normal)));
+    }
+
+    private static async Task CheckLimit(ProcessContext observer, bool kill)
+    {
+        bool survived = false;
+        var runtime = observer.Runtime;
+        var (actor, reference) = runtime.SpawnMonitor(observer, async context =>
+        {
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var arena = typeof(ProcessContext).GetProperty("OwnedWords504", flags)!.GetValue(context)!;
+            await runtime.Modules.Call(context, ErlangModuleNames.Module, "process_flag", Term.A("trap_exit"), Term.A("true"));
+            var limit = new MapTerm(new Dictionary<Term, Term>
+            {
+                [Term.A("size")] = Term.I(1000),
+                [Term.A("kill")] = Term.A(kill ? "true" : "false"),
+                [Term.A("error_logger")] = Term.A(kill ? "false" : "true")
+            });
+            await runtime.Modules.Call(context, ErlangModuleNames.Module, "process_flag", Term.A("max_heap_size"), limit);
+            using var lease = (IDisposable)arena.GetType().GetMethod("Allocate", flags)!.Invoke(arena, [2000])!;
+            if (!kill)
+                Require((await QueryItem(context, context.Self, "stack_size")).Equals(
+                    Term.Tuple(Term.A("stack_size"), Term.I(2000))));
+            await runtime.Modules.Call(context, ErlangModuleNames.Module, "garbage_collect");
+            survived = true;
+
+            return Nil.Value;
+        });
+        var reason = await actor.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+        Require(reason.Equals(Term.A(kill ? "killed" : ProcessExitReasons.Normal)) && survived != kill);
+        if (!kill)
+        {
+            var notice = await observer.ReceiveAsync(term => term, ProcessInfoDefaultSubsetHostNames.Deadline);
+            Require(notice is TupleTerm { Items: [Atom { Name: "log" }, Atom { Name: "error" }, _, var args, MapTerm] }
+                && Cons.Items(args).First().Equals(actor.Pid));
+        }
+        var down = await observer.ReceiveAsync(term => term, ProcessInfoDefaultSubsetHostNames.Deadline);
+        Require(down is not null && down.Equals(Term.Tuple(Term.A("DOWN"), reference, Term.A("process"), actor.Pid, reason)));
     }
 
     private static ValueTask<Term> Query(ProcessContext context, Term target)

@@ -1,6 +1,6 @@
 # Next steps
 
-Enforce positive max_heap_size across all live process roots, then verify physical heap and stack accounting. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,303 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2705](validation/part-2705/README.md).
+Verify max_heap_size at ERTS collection boundaries, including shared binaries, NIF roots and temporary copies. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,302 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2706](validation/part-2706/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

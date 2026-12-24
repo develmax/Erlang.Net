@@ -23,12 +23,7 @@ internal static class ProcessInfoDefaultCatalog
         ProcessInfoLogicalNames.Suspending
     ]);
 
-    internal static readonly IReadOnlyList<string> MissingPhysicalKeys = Array.AsReadOnly<string>(
-    [
-        ProcessInfoResourceNames.TotalHeapSize,
-        ProcessInfoResourceNames.HeapSize,
-        ProcessInfoResourceNames.StackSize
-    ]);
+    internal static readonly IReadOnlyList<string> MissingPhysicalKeys = Array.Empty<string>();
 
     internal static readonly IReadOnlyList<ProcessInfoItem> LogicalItems = Array.AsReadOnly(
         OrderedKeys.Where(key => !MissingPhysicalKeys.Contains(key))

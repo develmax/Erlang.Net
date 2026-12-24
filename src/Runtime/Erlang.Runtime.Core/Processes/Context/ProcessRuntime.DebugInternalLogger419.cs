@@ -16,11 +16,7 @@ public sealed partial class ProcessRuntime
             _ => DebugInternalNames.Error
         };
         Term text = Cons.From(Encoding.UTF8.GetBytes(message).Select(value => (Term)Term.I(value)));
-        var origin = new MapTerm([new(Term.A(DebugInternalNames.Emulator), Term.A(ErlangBooleanAtoms.True)), new(Term.A(DebugInternalNames.Tag), Term.A(tag))]);
-        var metadata = new MapTerm([new(Term.A(DebugInternalNames.ErrorLogger),origin),new(Term.A(DebugInternalNames.GroupLeader),context.GroupLeader),new(Term.A(DebugInternalNames.Pid),context.Self),new(
-            Term.A(DebugInternalNames.Time),
-            new Integer(ErlangClockState.SystemNanoseconds/(ErlangClockParameters.NanosecondsPerSecond/ErlangClockParameters.MicrosecondsPerSecond))
-        )]);
+        var metadata = EmulatorMetadata(context, tag);
         Term notice = Term.Tuple(
             Term.A(DebugInternalNames.Log),
             level,
@@ -28,6 +24,11 @@ public sealed partial class ProcessRuntime
             Term.List(text),
             metadata
         );
+        DeliverVmNotice(context, notice);
+    }
+
+    private void DeliverVmNotice(ProcessContext context, Term notice)
+    {
         bool fallback = false;
         lock (gate)
         {
@@ -65,5 +66,14 @@ public sealed partial class ProcessRuntime
                 BitString.FromOwnedBytes(OperatingSystem.IsWindows() ? NativePrintfOutput.Encode(bytes) : bytes)
             );
         }
+    }
+
+    private static Term EmulatorMetadata(ProcessContext context, string tag)
+    {
+        var origin = new MapTerm([new(Term.A(DebugInternalNames.Emulator), Term.A(ErlangBooleanAtoms.True)), new(Term.A(DebugInternalNames.Tag), Term.A(tag))]);
+        return new MapTerm([new(Term.A(DebugInternalNames.ErrorLogger),origin),new(Term.A(DebugInternalNames.GroupLeader),context.GroupLeader),new(Term.A(DebugInternalNames.Pid),context.Self),new(
+            Term.A(DebugInternalNames.Time),
+            new Integer(ErlangClockState.SystemNanoseconds/(ErlangClockParameters.NanosecondsPerSecond/ErlangClockParameters.MicrosecondsPerSecond))
+        )]);
     }
 }

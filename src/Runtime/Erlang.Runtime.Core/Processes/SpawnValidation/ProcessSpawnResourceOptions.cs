@@ -6,12 +6,6 @@ namespace Erlang;
 // nor constructs a guest process. The optional default is actual VM policy input.
 internal static class ProcessSpawnResourceOptions
 {
-    internal static bool RequiresLimitEnforcement(Term option)
-        => option is TupleTerm { Items: [Atom { Name: ProcessSpawnResourceNames.MaximumHeap }, var value] }
-            && !(value is Integer size && size.Value.IsZero)
-            && !(value is MapTerm map && map.TryGet(Term.A(ProcessSpawnResourceNames.Size), out var raw)
-                && raw is Integer limit && limit.Value.IsZero);
-
     internal static bool IsResourceOption(Term option)
         => option is TupleTerm
         {

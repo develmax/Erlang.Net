@@ -13,7 +13,7 @@ internal static class ProcessInfoDefaultHostNames
     internal const string FieldsProperty = "AvailableFields";
     internal const string MissingProperty = "UnavailableMandatoryFields";
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(15);
-    internal static readonly string[] ResourceKeys = ["total_heap_size", "heap_size", "stack_size"];
+    internal static readonly string[] ResourceKeys = [];
     internal static readonly string[] LogicalKeys =
     [
         ProcessInfoNames.RegisteredName,
@@ -27,6 +27,7 @@ internal static class ProcessInfoDefaultHostNames
         ProcessInfoLogicalNames.ErrorHandler,
         ProcessInfoLogicalNames.Priority,
         ProcessInfoNames.GroupLeader,
+        "total_heap_size", "heap_size", "stack_size",
         ProcessInfoLogicalNames.Reductions,
         "garbage_collection",
         ProcessInfoLogicalNames.Suspending

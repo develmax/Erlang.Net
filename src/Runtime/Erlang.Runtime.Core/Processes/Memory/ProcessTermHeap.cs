@@ -6,6 +6,8 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 {
     internal object Gate { get; } = new();
     private long nurseryWords;
+    private long capacityWords;
+    internal long CapacityWords => Volatile.Read(ref capacityWords);
 
     internal ulong MinimumHeapWords { get; init; } = ResourcePolicyNames.InitialHeapWords;
     internal ulong MinimumBinaryHeapWords { get; init; } = ResourcePolicyNames.InitialBinaryHeapWords;
@@ -386,6 +388,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             try
             {
                 slabs.Add(selected);
+                Interlocked.Add(ref capacityWords, size);
             }
             catch
             {
@@ -518,6 +521,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         mapHeaders517.Clear();
         oldBlocks508.Clear();
         slabs.Clear();
+        Volatile.Write(ref capacityWords, 0);
         allocationCandidates519.Clear();
         drained.TrySetResult();
     }

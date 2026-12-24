@@ -12,6 +12,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     internal bool OwnsHeap => ownsHeap;
     internal Term Value { get; private set; }
     internal SequenceTraceToken? Token { get; }
+    internal long CapacityWords => heap.CapacityWords;
     internal ProcessTermHeapSnapshot StorageSnapshot => heap.Snapshot;
 
     private MailboxMessageFragment(

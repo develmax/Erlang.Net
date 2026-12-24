@@ -305,6 +305,8 @@ public static class CoreModules
          return await c.Runtime.ChangeSchedulerBinding(c, a[1]);
      if (a[0] is Atom { Name: ProcessMessageQueueDataNames.Flag })
          return ProcessMessageQueueData.ChangeSelf(c, a[1]);
+     if (a[0] is Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
+         return c.ChangeMaximumHeap(a[1]);
      if (a[0] is Atom { Name: ProcessFullSweepNames.Flag })
          return ProcessFullSweepAfter.SetSelf(c, a[1]);
      if (a[0] is Atom { Name: ProcessPriorityNames.Flag })

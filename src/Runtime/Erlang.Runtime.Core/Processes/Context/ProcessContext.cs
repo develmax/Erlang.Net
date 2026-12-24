@@ -470,6 +470,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
         {
             Runtime.ThrowIfHalted();
             Cancellation.ThrowIfCancellationRequested();
+            if (MaximumHeap.Size != 0) Runtime.CheckMaximumHeap(this);
             if (Mailbox.HasMessageQueuePolicyWork)
                 return ChargeAfterStoragePolicies(count, capToRemainingSlice);
             if (SuspensionRequested)

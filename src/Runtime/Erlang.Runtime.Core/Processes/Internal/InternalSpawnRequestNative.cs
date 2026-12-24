@@ -42,21 +42,12 @@ internal static class InternalSpawnRequestNative
             }
             if (tail is not Nil)
                 return ValueTask.FromResult<Term>(Term.A(InternalSpawnRequestNames.BadOptions));
-            ProcessSpawnResourceValidation resources = ProcessSpawnResourceOptions.Analyze(
-                options,
-                IntPtr.Size * ProcessSpawnResourceNames.BitsPerByte
-            );
-            // Validate all ordinary options and keep reply/tag processing even
-            // when a resource value is malformed. A valid unsupported policy
-            // is refused only after every independent validation has passed.
             ProcessSpawnRequestOptions parsed = ProcessSpawnRequestOptions.Parse(
-                options.Where(option => !ProcessSpawnResourceOptions.RequiresLimitEnforcement(option)).ToArray(),
+                options,
                 false,
                 owner.ActorDispatchCapacity
             );
-            bool badOptions = parsed.BadOptions || resources.Invalid;
-            if (resources.HasResourceOption && !badOptions && options.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
-                throw new NotSupportedException(InternalSpawnRequestNames.HeapPartition);
+            bool badOptions = parsed.BadOptions;
             Term? failure = badOptions ? Term.A(InternalSpawnRequestNames.BadOptions) : null;
             Term[] copiedArguments = values.ToArray();
             SequenceSpawnDescription description = SequenceSpawnDescription.Module(

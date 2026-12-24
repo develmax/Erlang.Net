@@ -2,6 +2,24 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
+    internal ulong SharedBinaryWords()
+    {
+        lock (Gate)
+        {
+            ulong words = 0;
+            foreach (var node in magicAddresses576.Values)
+            {
+                if (node.Kind != NativeOffheapKind.BinaryReference) continue;
+                var row = node.OrdinaryBinary is { } ordinary
+                    ? ordinary.ReadBinaryInfo822(node.Binary)
+                    : node.Payload.ReadBinaryInfo822(node.Binary);
+                words += row.OriginalSize / (ulong)IntPtr.Size;
+            }
+
+            return words;
+        }
+    }
+
     // Internal physical primitive, not process_info admission. Walk the actual
     // MSO chains, including registered provisional headers: a metadata flag
     // must not hide an incorrectly exposed physical ownership boundary.

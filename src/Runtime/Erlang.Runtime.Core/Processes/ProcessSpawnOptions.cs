@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed class ProcessSpawnOptions
 {
-    internal UnlimitedHeapPolicy? MaximumHeap { get; private set; }
+    internal ProcessHeapLimit? MaximumHeap { get; private set; }
     private ulong minimumHeap;
     private ulong minimumBinaryHeap;
 
@@ -84,8 +84,8 @@ internal sealed class ProcessSpawnOptions
                 var tuple = (TupleTerm)option;
                 if (tuple.Items[0] is not Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
                     result.ReadMinimum(tuple);
-                else if (!ProcessSpawnResourceOptions.RequiresLimitEnforcement(tuple))
-                    result.MaximumHeap = UnlimitedHeapPolicy.Parse(tuple.Items[1]);
+                else
+                    result.MaximumHeap = ProcessHeapLimit.Parse(tuple.Items[1]);
                 continue;
             }
             if (option is TupleTerm { Items: [Atom { Name: ProcessSchedulerNames.Binding }, ..] })
@@ -110,8 +110,6 @@ internal sealed class ProcessSpawnOptions
                 result.MonitorOptions = current.MonitorOptions;
         }
 
-        if (resources.HasResourceOption && allOptions.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
-            throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;
     }
@@ -133,8 +131,8 @@ internal sealed class ProcessSpawnOptions
                 var tuple = (TupleTerm)option;
                 if (tuple.Items[0] is not Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
                     result.ReadMinimum(tuple);
-                else if (!ProcessSpawnResourceOptions.RequiresLimitEnforcement(tuple))
-                    result.MaximumHeap = UnlimitedHeapPolicy.Parse(tuple.Items[1]);
+                else
+                    result.MaximumHeap = ProcessHeapLimit.Parse(tuple.Items[1]);
                 continue;
             }
             switch (option)
@@ -197,8 +195,6 @@ internal sealed class ProcessSpawnOptions
             }
         }
 
-        if (resources.HasResourceOption && allOptions.Any(ProcessSpawnResourceOptions.RequiresLimitEnforcement))
-            throw new NotSupportedException(ProcessSpawnResourceNames.Unsupported);
 
         return result;
     }

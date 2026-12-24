@@ -225,24 +225,13 @@ internal sealed class ProcLibCrashReportBuilder(
             Term result;
             if (node.Equals(context.Runtime.NodeAtom))
             {
-                Term query = item;
-                Term[]? requested = null;
-                if (item is Cons or Nil)
-                {
-                    requested = Cons.Items(item).ToArray();
-                    query = Cons.From(requested.Where(key => !UnavailablePhysicalKey(key)));
-                }
                 result = await context.Runtime.Modules.Call(
                     context,
                     ProcLibNames.Erlang,
                     ProcLibCrashReportNames.ProcessInfo,
                     pid,
-                    query
+                    item
                 );
-                if (requested is not null && result is Cons or Nil)
-                    result = Cons.From(requested.Select(key => UnavailablePhysicalKey(key)
-                        ? Term.Tuple(key, ProcessInfoAtoms.Undefined)
-                        : Find(key, result)));
             }
             else
             {
@@ -271,9 +260,6 @@ internal sealed class ProcLibCrashReportBuilder(
             return ProcessInfoAtoms.Undefined;
         }
     }
-
-    private static bool UnavailablePhysicalKey(Term key)
-        => key is Atom { Name: ProcLibCrashReportNames.HeapSize or ProcLibCrashReportNames.StackSize };
 
     private static Term Pair(string key, Term value) => Term.Tuple(Term.A(key), value);
 

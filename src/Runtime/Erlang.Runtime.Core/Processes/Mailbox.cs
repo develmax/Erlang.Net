@@ -88,6 +88,18 @@ public sealed partial class Mailbox
         await completion;
     }
 
+    internal long FragmentCapacityWords()
+    {
+        lock (gate)
+        {
+            long words = 0;
+            foreach (var message in messages)
+                words += message.Custody593?.RecipientFragment?.CapacityWords ?? 0;
+
+            return words;
+        }
+    }
+
     public int Count
     {
         get

@@ -292,7 +292,9 @@ heap_cases() ->
              {erlang,system_flag,[Max,#{size=>0,error_logger=>false}]},
              {erlang,system_flag,[Max,0]}],
     Extra = [{erlang,F,[timer,sleep,[10000],[{Max,V}]]} || F <- [spawn_opt,spawn_request],
-             V <- [0,#{size=>0,include_shared_binaries=>true},#{size=>0,kill=>true}]],
+             V <- [100,100000,#{size=>200000,kill=>false,error_logger=>false,include_shared_binaries=>true},
+                   0,#{size=>0,include_shared_binaries=>true},#{size=>0,kill=>true}]],
+    [{erlang,process_flag,[Max,V]} || V <- [100,100000,#{size=>200000,kill=>false},0,#{size=>0,kill=>true}]] ++
     Query ++ Children ++ Changes ++ Flags ++ Query ++ Children ++ Extra ++
         [{erlang,system_flag,[Max,#{size=>0,kill=>true,error_logger=>true}]}] ++
         [{erlang,process_info,[audit_self,[Min,Bin,max_heap_size]]},

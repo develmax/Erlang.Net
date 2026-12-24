@@ -2,16 +2,27 @@ namespace Erlang;
 
 // Unspecified flags come from the creating VM, not the parent or an earlier
 // occurrence of the option. No guest terms escape into a child or VM default.
-internal sealed record UnlimitedHeapPolicy(bool? Kill, bool? Log, bool? Shared)
+internal sealed record ProcessHeapLimit(ulong Size, bool? Kill, bool? Log, bool? Shared)
 {
-    internal static readonly UnlimitedHeapPolicy Default = new(true, true, false);
+    internal const string WarningFormat =
+        "     Process:            ~p ~n     Context:            maximum heap size reached~n" +
+        "     Max Heap Size:      ~p~n     Total Heap Size:    ~p~n     Kill:               ~p~n" +
+        "     Error Logger:       ~p~n     Message Queue Len:  ~p~n     GC Info:            ~p~n" +
+        "     Stacktrace:         ~p~n";
 
-    internal static UnlimitedHeapPolicy Parse(Term value)
+    internal static readonly ProcessHeapLimit Default = new(0, true, true, false);
+
+    internal static ProcessHeapLimit Parse(Term value)
     {
-        if (value is Integer number && number.Value.IsZero)
-            return new(null, null, null);
-        if (value is not MapTerm map || !map.TryGet(Term.A(ProcessSpawnResourceNames.Size), out var raw)
-            || raw is not Integer size || !size.Value.IsZero)
+        var classes = ProcessRuntime.HeapClasses;
+        if (value is Integer)
+            return new(
+                classes.NonnegativeSmall(value),
+                null,
+                null,
+                null
+            );
+        if (value is not MapTerm map || !map.TryGet(Term.A(ProcessSpawnResourceNames.Size), out var raw) || raw is null)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
 
         bool? Read(string key)
@@ -27,17 +38,24 @@ internal sealed record UnlimitedHeapPolicy(bool? Kill, bool? Log, bool? Shared)
             };
         }
 
-        return new(Read(ProcessSpawnResourceNames.Kill),
+        return new(
+            classes.NonnegativeSmall(raw),
+            Read(ProcessSpawnResourceNames.Kill),
             Read(ProcessSpawnResourceNames.ErrorLogger),
             Read(ProcessSpawnResourceNames.IncludeSharedBinaries));
     }
 
-    internal UnlimitedHeapPolicy Resolve(UnlimitedHeapPolicy defaults)
-        => new(Kill ?? defaults.Kill, Log ?? defaults.Log, Shared ?? defaults.Shared);
+    internal ProcessHeapLimit Resolve(ProcessHeapLimit defaults)
+        => new(
+            Size,
+            Kill ?? defaults.Kill,
+            Log ?? defaults.Log,
+            Shared ?? defaults.Shared
+        );
 
     internal Term ToTerm() => new MapTerm(new Dictionary<Term, Term>
     {
-        [Term.A(ProcessSpawnResourceNames.Size)] = Term.I(0),
+        [Term.A(ProcessSpawnResourceNames.Size)] = new Integer(Size),
         [Term.A(ProcessSpawnResourceNames.Kill)] = CoreModules.Boolean(Kill!.Value),
         [Term.A(ProcessSpawnResourceNames.ErrorLogger)] = CoreModules.Boolean(Log!.Value),
         [Term.A(ProcessSpawnResourceNames.IncludeSharedBinaries)] = CoreModules.Boolean(Shared!.Value)

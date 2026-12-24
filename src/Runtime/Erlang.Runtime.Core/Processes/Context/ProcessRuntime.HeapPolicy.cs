@@ -9,16 +9,19 @@ public sealed partial class ProcessRuntime
         ProcessFullSweepNames.DefaultThreshold
     ));
 
-    private UnlimitedHeapPolicy maximumHeap = UnlimitedHeapPolicy.Default;
+    private ProcessHeapLimit maximumHeap = ProcessHeapLimit.Default;
 
-    internal Term ReadMaximumHeap() => Volatile.Read(ref maximumHeap).ToTerm();
+    internal ProcessHeapLimit MaximumHeapDefault => Volatile.Read(ref maximumHeap);
+    internal Term ReadMaximumHeap() => MaximumHeapDefault.ToTerm();
 
     internal Term ExchangeMaximumHeap(Term value)
     {
-        var parsed = UnlimitedHeapPolicy.Parse(value);
-        UnlimitedHeapPolicy previous;
+        var parsed = ProcessHeapLimit.Parse(value);
+        ProcessHeapLimit previous;
         lock (gate)
         {
+            if (parsed.Size != 0 && parsed.Size < heapDefaults.Snapshot.MinimumHeapWords)
+                throw new ErlangException(ErlangErrorReasons.BadArgument);
             previous = maximumHeap;
             Volatile.Write(ref maximumHeap, parsed.Resolve(previous));
         }

@@ -314,6 +314,11 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         throw new InvalidOperationException(SequenceTraceRootNames.Invalid);
                     continue;
                 }
+                var defaults = heapDefaults.Snapshot;
+                var policy = heapOptions?.ResolveHeapPolicy(defaults) ?? defaults;
+                var limit = heapOptions?.MaximumHeap?.Resolve(maximumHeap) ?? maximumHeap;
+                if (limit.Size != 0 && limit.Size < policy.MinimumHeapWords)
+                    throw new ErlangException(ErlangErrorReasons.BadArgument);
                 processSlots.RequireCapacity();
                 ctx = new(
                     this,
@@ -323,9 +328,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 {
                     IsSystemProcess = systemProcess
                 };
-                var defaults = heapDefaults.Snapshot;
-                ctx.MaximumHeap = heapOptions?.MaximumHeap?.Resolve(maximumHeap) ?? maximumHeap;
-                ctx.HeapPolicy = heapOptions?.ResolveHeapPolicy(defaults) ?? defaults;
+                ctx.MaximumHeap = limit;
+                ctx.HeapPolicy = policy;
                 ctx.GarbageCollectionPolicy.ExchangeThreshold(initialFullSweepAfter ?? DefaultFullSweepAfter);
                 ctx.AsyncDistribution = initialAsyncDistribution;
                 ctx.Mailbox.ExchangeMessageQueueData411(initialMessageQueueData);
@@ -678,6 +682,11 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         catch (ErlangException exception) when (exception.Reason.Equals(Term.A(ErlangErrorReasons.SystemLimit)))
                         {
                             failure = exception.Reason;
+                            reference = ordinaryReference;
+                        }
+                        catch (ErlangException exception) when (exception.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
+                        {
+                            failure = Term.A(ProcessSpawnOptionNames.BadOption);
                             reference = ordinaryReference;
                         }
                     }
@@ -1075,6 +1084,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         if (keys.Any(key => key.Name == ProcessInfoNames.Links || key.RequiresOwnerSnapshot || key.Name == ProcessInfoNames.MessageQueueLength))
             AdmitSignals(observed);
         // Do not hold the runtime gate while waiting for a collection to commit.
+        var memory = keys.Any(key => key.Name is ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize
+            or ProcessInfoResourceNames.TotalHeapSize) ? observed.PhysicalMemory() : default;
         Term? collectionInfo = keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollection)
             ? observed.CollectionInfo() : null;
         if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
@@ -1101,6 +1112,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ResourcePolicyNames.MinimumHeap => new Integer(process.HeapPolicy.MinimumHeapWords),
                     ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
                     ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
+                    ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
+                    ProcessInfoResourceNames.StackSize => Term.I(memory.Stack),
+                    ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
                     ProcessFullSweepNames.Flag => Term.I(process.GarbageCollectionPolicy.Threshold),
                     ProcessAsyncDistributionNames.Flag => CoreModules.Boolean(process.AsyncDistribution),
