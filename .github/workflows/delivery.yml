@@ -84,7 +84,7 @@ jobs:
           dotnet --version
       - name: Build the solution and exercise the hybrid application
         run: |
-          dotnet build Erlang.Net.slnx -c Release -m:1 -p:TargetFramework=net11.0 -p:AnalysisLevel=10.0
+          dotnet build Erlang.Net.slnx -c Release -m:1 -p:ErlangBuildNet11=true -p:AnalysisLevel=10.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
   standalone:
