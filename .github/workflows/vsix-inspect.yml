@@ -25,7 +25,6 @@ jobs:
               <ItemGroup>
                 <SourceFile Include="$(Stage)\**\*" Exclude="$(Stage)\extension.vsixmanifest;$(Stage)\[Content_Types].xml" />
                 <Payload Include="@(SourceFile)">
-                  <VSIXSubPath>%(SourceFile.RecursiveDir)</VSIXSubPath>
                   <TargetPath>%(SourceFile.RecursiveDir)%(SourceFile.Filename)%(SourceFile.Extension)</TargetPath>
                 </Payload>
               </ItemGroup>
@@ -40,10 +39,11 @@ jobs:
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\result")
           $m = Get-Content result/manifest.json -Raw | ConvertFrom-Json
           $m.files.Count
-          $m.files | Select-Object -First 5 | Format-List | Out-String | Write-Host
+          & $tool createTemplateManifests -?
+          Get-Content result/extension.vsixmanifest
+          $global:LASTEXITCODE = 0
           Get-ChildItem result -Filter console.zip -Recurse | ForEach-Object FullName
-          (Get-Content stage.files.json -Raw|ConvertFrom-Json).files | Where-Object path -like '*.zip' | ConvertTo-Json
-          $m.files.fileName | Where-Object { $_ -notmatch 'headers' }
+                    $m.files.fileName | Where-Object { $_ -notmatch 'headers' }
           Get-ChildItem stage -File -Recurse | Where-Object {!(Test-Path -LiteralPath ($_.FullName.Replace('\stage\','\result\')))} | Select-Object -First 8 -ExpandProperty FullName
           Get-ChildItem stage -File -Recurse | ForEach-Object {
             $name = [IO.Path]::GetRelativePath("$pwd\stage",$_.FullName)
