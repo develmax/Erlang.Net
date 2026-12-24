@@ -39,8 +39,8 @@
     </ItemGroup>
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"
          TargetType="Library" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
-    <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
     <Copy SourceFiles="../../../docs/brand/erlang-net.png" DestinationFolder="$(ServerStage)" />
-    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)\Erlang.Net.VS2026.vsix" Overwrite="true" />
+    <Exec Command="&quot;$(VsRoot)\MSBuild\Current\Bin\MSBuild.exe&quot; PackageVsix.proj /nologo /v:minimal &quot;/p:VSToolsPath=$(VsRoot)\MSBuild\Microsoft\VisualStudio\v18.0&quot; &quot;/p:VsRoot=$(VsRoot)&quot; &quot;/p:Stage=$(Stage)&quot; &quot;/p:PackageFile=$(Destination)\Erlang.Net.VS2026.vsix&quot;" />
   </Target>
 </Project>
