@@ -17,15 +17,14 @@ try {
     '<Project />' | Set-Content "$Work/Directory.Build.props","$Work/Directory.Build.targets"
     $solution = @('<Solution>')
     foreach ($kind in 'console','lib','test') {
-        Expand-Archive "$Work/content/ProjectTemplates/Erlang/$kind.zip" "$Work/templates/$kind"
-        $template = ([xml](Get-Content "$Work/templates/$kind/$kind.vstemplate" -Raw)).VSTemplate.TemplateContent.Project
+        $template = ([xml](Get-Content "$Work/content/ProjectTemplates/Erlang/$kind/$kind.vstemplate" -Raw)).VSTemplate.TemplateContent.Project
         $dest = "$Work/$kind"
         New-Item -ItemType Directory $dest | Out-Null
-        Copy-Item "$Work/templates/$kind/$($template.File)" "$dest/$kind.erlproj"
+        Copy-Item "$Work/content/ProjectTemplates/Erlang/$kind/$($template.File)" "$dest/$kind.erlproj"
         foreach ($item in $template.ProjectItem) {
             $path = Join-Path $dest $item.TargetFileName
             New-Item -ItemType Directory (Split-Path $path) -Force | Out-Null
-            Copy-Item "$Work/templates/$kind/$($item.InnerText)" $path
+            Copy-Item "$Work/content/ProjectTemplates/Erlang/$kind/$($item.InnerText)" $path
         }
         $solution += "  <Project Path=""$kind/$kind.erlproj"" Type=""89329eb4-1664-4e2d-bfc1-5881f97f1d01"" />"
     }

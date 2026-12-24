@@ -100,7 +100,7 @@ internal static class Distribution
                 if (!path.EndsWith("marketplace.json") && !text.Contains(DefaultVersion))
                     throw new InvalidDataException(DeliveryErrors.Stamp + path);
                 text = text.Replace(DefaultVersion, version);
-                if (path.Contains("Erlang.Net.VSCode") || path.Contains("Erlang.Net.VisualStudio") || path.EndsWith("marketplace.json"))
+                if (path.Contains("Erlang.Net.VSCode") || path.EndsWith("marketplace.json"))
                 {
                     if (path.EndsWith("package.json"))
                         text = text.Replace("\"publisher\": \"erlang-net\"", $"\"publisher\": \"{ReleasePlan.Publisher()}\"");

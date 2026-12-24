@@ -152,7 +152,7 @@ internal static class ReleasePlan
         var document = XElement.Load(manifest);
         var identity = document.Descendants().Single(x => x.Name.LocalName == "Identity");
         var publisher = identity.Attribute("Publisher")!.Value;
-        if (identity.Attribute("Version")!.Value != version || publisher != Publisher())
+        if (identity.Attribute("Version")!.Value != version || publisher != (code ? Publisher() : "Erlang.Net"))
             throw new InvalidDataException(DeliveryErrors.Extension);
         string icon = code ? "extension/erlang-net.png" : "erlang-net.png";
         VerifyIcon(zip, document.Descendants().Single(x => x.Name.LocalName == "Icon").Value, icon);
@@ -172,11 +172,21 @@ internal static class ReleasePlan
         else
         {
             using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(path)!, "marketplace.json")));
-            if (config.RootElement.GetProperty("publisher").GetString() != publisher)
+            if (config.RootElement.GetProperty("publisher").GetString() != Publisher())
                 throw new InvalidDataException(DeliveryErrors.Extension);
             using var library = Read("Erlang.Net.VisualStudio.dll");
+            using var installer = Read("manifest.json");
+            using var metadata = JsonDocument.Parse(installer);
+            using var catalog = Read("catalog.json");
+            using var index = JsonDocument.Parse(catalog);
+            if (metadata.RootElement.GetProperty("version").GetString() != version ||
+                metadata.RootElement.GetProperty("id").GetString() != identity.Attribute("Id")!.Value ||
+                !index.RootElement.GetProperty("packages").EnumerateArray().Any(package =>
+                    package.GetProperty("id").GetString() == identity.Attribute("Id")!.Value &&
+                    package.GetProperty("version").GetString() == version))
+                throw new InvalidDataException(DeliveryErrors.Extension);
             foreach (string kind in new[] { "console", "lib", "test" })
-                Read($"ProjectTemplates/Erlang/{kind}.zip").Dispose();
+                Read($"ProjectTemplates/Erlang/{kind}/{kind}.vstemplate").Dispose();
         }
     }
 
