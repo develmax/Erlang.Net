@@ -54,6 +54,7 @@ The build limits CPU use, increases the .NET thread stack and skips analyzers fo
 
 ## Explore the project
 
+- [Inline Erlang with Roslyn](examples/InlineErlang) · Use `erl { ... }`, capture C# variables or implement a partial method.
 - [Embedded Erlang in C# step by step](examples/HybridBasics) · Start with an expression, receive a message, then greet a caller and stop.
 - [Build and test](docs/project-guide.md#build-and-test) · [Hybrid application example](examples/HelloHybrid) · [Project layout](docs/project-layout.md)
 - [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Module readiness](docs/MODULE_READINESS.md)

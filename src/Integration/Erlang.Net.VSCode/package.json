@@ -19,7 +19,7 @@
   "main": "./extension.js",
   "activationEvents": [
     "onDebugResolve:erlang-net",
-    "onLanguage:erlang"
+    "onLanguage:csharp", "onLanguage:erlang"
   ],
   "capabilities": {
     "untrustedWorkspaces": {

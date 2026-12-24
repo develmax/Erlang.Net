@@ -1,0 +1,125 @@
+'use strict';
+
+const keywords = ['receive', 'after', 'case', 'of', 'when', 'begin', 'end', 'fun', 'if', 'andalso', 'orelse', 'div', 'rem'];
+const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
+const guest = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+/g;
+
+function blocks(text) {
+    const result = [];
+    host.lastIndex = 0;
+    for (let m; (m = host.exec(text));) {
+        if (!m[0].startsWith('erl')) continue;
+        let depth = 1;
+        const block = { start: host.lastIndex, end: text.length, tokens: [] };
+        guest.lastIndex = block.start;
+        for (let token; (token = guest.exec(text));) {
+            const value = token[0];
+            if (value === '{') depth++;
+            if (value === '}' && --depth === 0) {
+                block.end = token.index;
+                break;
+            }
+            const kind = keywords.includes(value) ? 0 : value.startsWith('@') ? 1 :
+                /^[A-Z_]/.test(value) ? 2 : value.startsWith('%') ? 3 : /^['"]/.test(value) ? 4 : -1;
+            if (kind >= 0) block.tokens.push({ value, kind, start: token.index });
+        }
+        result.push(block);
+        host.lastIndex = block.end + 1;
+    }
+    return result;
+}
+
+function register(vscode, context) {
+    const languages = vscode.languages;
+    const selector = { language: 'csharp', scheme: 'file' };
+    const legend = new vscode.SemanticTokensLegend(['keyword', 'parameter', 'variable', 'comment', 'string']);
+    const range = (doc, token) => new vscode.Range(doc.positionAt(token.start), doc.positionAt(token.start + token.value.length));
+    const find = (doc, pos) => blocks(doc.getText()).find(b => b.start <= doc.offsetAt(pos) && doc.offsetAt(pos) <= b.end);
+    context.subscriptions.push(
+        languages.registerDocumentRangeSemanticTokensProvider(selector, {
+            provideDocumentRangeSemanticTokens(doc, visible) {
+                const result = new vscode.SemanticTokensBuilder(legend);
+                for (const block of blocks(doc.getText())) {
+                    for (const token of block.tokens) {
+                        const span = range(doc, token);
+                        if (span.isSingleLine && span.intersection(visible)) result.push(span.start.line, span.start.character, token.value.length, token.kind, 0);
+                    }
+                }
+                return result.build();
+            }
+        }, legend),
+        languages.registerCompletionItemProvider(selector, {
+            provideCompletionItems(doc, pos) {
+                const block = find(doc, pos);
+                if (!block) return;
+                const before = doc.getText().slice(0, block.start);
+                const names = [...before.matchAll(/\b(?:var|[A-Za-z_]\w*(?:<[^;\n]+>|\[\])?)\s+([a-zA-Z_]\w*)\s*(?=[=,;)])/g)].map(m => m[1]);
+                if (doc.lineAt(pos).text.slice(0, pos.character).endsWith('@'))
+                    return [...new Set(names)].map(name => new vscode.CompletionItem(name, vscode.CompletionItemKind.Variable));
+                return keywords.map(name => new vscode.CompletionItem(name, vscode.CompletionItemKind.Keyword));
+            }
+        }, '@'),
+        languages.registerDefinitionProvider(selector, {
+            async provideDefinition(doc, pos) {
+                const local = await lookup(doc, pos);
+                if (local) return new vscode.Location(doc.uri, doc.positionAt(local.offsets[0]));
+            }
+        }),
+        languages.registerReferenceProvider(selector, {
+            async provideReferences(doc, pos, options) {
+                const local = await lookup(doc, pos);
+                return local?.offsets.slice(options.includeDeclaration ? 0 : 1)
+                    .map(start => new vscode.Location(doc.uri, range(doc, { start, value: local.name })));
+            }
+        }),
+        languages.registerRenameProvider(selector, {
+            async prepareRename(doc, pos) {
+                const local = await lookup(doc, pos);
+                if (!local) return;
+                return range(doc, { start: local.start, value: local.name });
+            },
+            async provideRenameEdits(doc, pos, name) {
+                const local = await lookup(doc, pos);
+                if (!local) return;
+                if (!/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(name) || new RegExp('\\b' + name + '\\b').test(doc.getText()))
+                    throw new Error('Use a fresh C# identifier.');
+                const edit = new vscode.WorkspaceEdit();
+                for (const start of local.offsets)
+                    edit.replace(doc.uri, range(doc, { start, value: local.name }), name);
+                return edit;
+            }
+        })
+    );
+
+    async function lookup(doc, pos) {
+        if (!find(doc, pos) || doc.isDirty || !vscode.workspace.isTrusted) return;
+        const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
+        if (!folder) return;
+        const version = doc.version;
+        const pattern = new vscode.RelativePattern(folder, '**/obj/*/*/inline/*/*.g.cs.map.json');
+        for (const file of await vscode.workspace.findFiles(pattern, null, 256)) {
+            try {
+                const bytes = await vscode.workspace.fs.readFile(file);
+                const map = JSON.parse(Buffer.from(bytes).toString('utf8'));
+                if (doc.version !== version || doc.isDirty || doc.isClosed) return;
+                const source = doc.uri.fsPath;
+                if (process.platform === 'win32' ? map.source.toLowerCase() !== source.toLowerCase() : map.source !== source) continue;
+                const result = symbolAt(map, doc.getText(), doc.offsetAt(pos));
+                if (result) return result;
+            } catch { /* The build may be replacing the map. */ }
+        }
+    }
+}
+
+function symbolAt(map, text, position) {
+    const digest = require('node:crypto').createHash('sha256').update(text).digest('hex').toUpperCase();
+    if (digest !== map.digest) return;
+    for (const { name, offsets } of map.locals) {
+        if (!/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(name) ||
+            !offsets.every(i => Number.isInteger(i) && i >= 0 && text.slice(i, i + name.length) === name)) continue;
+        const start = offsets.find(i => i <= position + 1 && position <= i + name.length && text[i - 1] === '@');
+        if (start !== undefined) return { start, offsets, name };
+    }
+}
+
+module.exports = { blocks, register, symbolAt };

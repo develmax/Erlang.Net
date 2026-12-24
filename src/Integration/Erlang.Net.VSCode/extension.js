@@ -21,6 +21,7 @@ async function project(folder, configured) {
 }
 
 function activate(context) {
+    require('./inline').register(vscode, context);
     const output = vscode.window.createOutputChannel('Erlang.Net');
     const add = (...items) => context.subscriptions.push(...items);
     add(output, vscode.debug.registerDebugConfigurationProvider(type, {

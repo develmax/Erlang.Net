@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Inline Erlang](../examples/InlineErlang) is an opt-in host integration. Its typed CLR expressions have a restricted contract. The new examples do not change registered OTP exports or module readiness.
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 BEAM metadata inspection has a separate entry point. The two-argument structure reader used by existing reflection clients is preserved. The process monitor scenario now uses runtime/monitor-roles/original-public-role-whole-outcomes.

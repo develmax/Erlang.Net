@@ -1,0 +1,40 @@
+<Project>
+  <!-- Change only this project's intermediate directory, keeping reference assemblies in place. -->
+  <PropertyGroup Condition="'$(HybridDisableProbe)' == 'true'">
+    <IntermediateOutputPath>obj/$(Configuration)/$(TargetFramework)/disabled/</IntermediateOutputPath>
+  </PropertyGroup>
+  <Target Name="Verify" DependsOnTargets="Build">
+    <Error Condition="'$(ErlangPreprocessEnabled)' == 'false'" Text="Inline preprocessing is required." />
+    <Exec Command="dotnet &quot;$(TargetPath)&quot; &gt; &quot;$(IntermediateOutputPath)greeting.txt&quot;" Timeout="20000" />
+    <Error Condition="$([System.IO.File]::ReadAllText('$(IntermediateOutputPath)greeting.txt').TrimEnd().Equals('Hello World')) != true"
+           Text="Expected Hello World from the worker." />
+    <Message Importance="high" Text="PASS greeting and normal exit." />
+  </Target>
+
+  <!-- Exercise both failure paths without changing the normal build output. -->
+  <Target Name="VerifyFailures" DependsOnTargets="Verify">
+    <PropertyGroup>
+      <ProbeDir>$(IntermediateOutputPath)missing-runtime-$([System.Guid]::NewGuid())/</ProbeDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProbeFile Include="$(TargetDir)*.dll;$(TargetDir)*.json" Exclude="$(TargetDir)Erlang.Runtime.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ProbeFile)" DestinationFolder="$(ProbeDir)" />
+    <Exec Command="dotnet &quot;$(ProbeDir)$(TargetFileName)&quot; &gt; &quot;$(IntermediateOutputPath)missing-runtime.log&quot; 2&gt;&amp;1"
+          IgnoreExitCode="true" Timeout="120000">
+      <Output TaskParameter="ExitCode" PropertyName="RuntimeExit" />
+    </Exec>
+    <RemoveDir Directories="$(ProbeDir)" />
+    <Error Condition="'$(RuntimeExit)' == '0' or !$([System.IO.File]::ReadAllText('$(IntermediateOutputPath)missing-runtime.log').Contains('Erlang.Runtime,'))"
+           Text="Expected the sample to fail because Erlang.Runtime.dll is missing." />
+    <Message Importance="high" Text="PASS missing runtime rejected." />
+
+    <Exec Command="dotnet build &quot;$(MSBuildProjectFullPath)&quot; --no-restore -c $(Configuration) -m:1 -p:BuildProjectReferences=false -p:ErlangPreprocessEnabled=false -p:HybridDisableProbe=true &gt; &quot;$(IntermediateOutputPath)disabled.log&quot; 2&gt;&amp;1"
+          IgnoreExitCode="true" Timeout="120000">
+      <Output TaskParameter="ExitCode" PropertyName="DisabledExit" />
+    </Exec>
+    <Error Condition="'$(DisabledExit)' == '0' or !$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('$(IntermediateOutputPath)disabled.log')), 'Program\.cs\(\d+,\d+\).*CS\d+'))"
+           Text="Expected a C# syntax error in Program.cs with preprocessing disabled." />
+    <Message Importance="high" Text="PASS unprocessed receive rejected." />
+  </Target>
+</Project>

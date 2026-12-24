@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
+    <ErlangInline Include="Program.cs;CaptureChecks.cs" />
+  </ItemGroup>
+  <Import Project="../../build/Erlang.Inline.targets" />
+  <Import Project="Verify.targets" />
+</Project>

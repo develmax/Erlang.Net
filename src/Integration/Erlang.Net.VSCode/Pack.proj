@@ -7,7 +7,7 @@
   <Import Project="../LanguageServer.targets" />
   <Target Name="Pack">
     <ItemGroup>
-      <Files Include="extension.js;processes.js;observer.js;schemes.js;values.js;navigation.js;package.json;README.md;../../../LICENSE" />
+      <Files Include="extension.js;inline.js;processes.js;observer.js;schemes.js;values.js;navigation.js;package.json;README.md;../../../LICENSE" />
     </ItemGroup>
     <Copy SourceFiles="@(Files)" DestinationFolder="$(Stage)/extension/" />
     <Copy SourceFiles="extension.vsixmanifest;[Content_Types].xml" DestinationFolder="$(Stage)/" />

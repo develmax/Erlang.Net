@@ -1,5 +1,9 @@
 # Project progress
 
+[Windows editor checks](validation/part-2701/README.md) cover the packaged Visual Studio classifier. IDE startup remains blocked on the test host.
+
+[Inline Erlang](../examples/InlineErlang) adds opt-in typed CLR and process execution, with [focused Windows validation](validation/part-2700/README.md).
+
 [HybridBasics](../examples/HybridBasics) introduces embedded Erlang through an expression, a single message and a greeting loop. Its [project checks](../examples/HybridBasics/Verify.targets) cover output, exit status and missing prerequisites.
 
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
