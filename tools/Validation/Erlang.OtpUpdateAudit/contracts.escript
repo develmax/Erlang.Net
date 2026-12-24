@@ -9,6 +9,10 @@ main([Directory]) ->
     {persistent_term,erase,[Key]},{persistent_term,erase,[Key]},
     {persistent_term,put_new,[Key,other]},{persistent_term,get,[Key]},
     {persistent_term,erase,[Key]},{persistent_term,get,[Key]},
+    {records,create,[otp_audit_absent,rec,#{},#{}]},{records,get,[field,not_a_record]},
+    {records,get_definition,[otp_audit_absent,rec]},{records,get_field_names,[not_a_record]},
+    {records,is_exported,[not_a_record]},{records,update,[not_a_record,otp_audit_absent,rec,#{}]},
+    {lists,reverse,[[1,2],tail]},{binary,compile_pattern,[<<>>]},
     {records,get_name,[not_a_record]},{records,get_module,[not_a_record]},
     {erlang,apply,[erlang,abs,[-7]]},
     {erl_comment_scan,string,["% x\n"]},{error_logger,limit_term,[{ok,42}]},
@@ -42,14 +46,30 @@ main([Directory]) ->
             {filter,[fun erlang:is_integer/1,[1,2,b]]},
             {map,[fun erlang:abs/1,[-2,-1,1,2]]},
             {filtermap,[fun erlang:is_integer/1,[1,2,b]]}],
-    All = Cases ++ [{ordsets,F,A} || {F,A} <- Sets],
+    Dict = [{1,-2},{3,4}],
+    DictCases = [{new,[]},{is_key,[1.0,Dict]},{is_key,[2,Dict]},{to_list,[Dict]},
+        {from_list,[[{3,a},{1,b},{1.0,c},{3,d}]]},{from_list,[[a]]},
+        {size,[Dict]},{size,[bad]},{is_empty,[[]]},{is_empty,[Dict]},
+        {fetch,[3,Dict]},{fetch,[2,Dict]},{find,[1.0,Dict]},{find,[4,Dict]},
+        {fetch_keys,[Dict]},{erase,[1.0,Dict]},{erase,[4,Dict]},{take,[3,Dict]},
+        {take,[2,Dict]},{store,[2,b,Dict]},{store,[1.0,a,Dict]},
+        {append,[a,2,[{a,[1]}]]},{append_list,[a,[2,3],[{a,[1]}]]},
+        {update,[1.0,fun erlang:abs/1,Dict]},{update,[4,fun erlang:abs/1,Dict]},
+        {update,[0,fun erlang:abs/1,42,Dict]},{update,[3,fun erlang:abs/1,99,Dict]},
+        {update_counter,[3,1.5,Dict]},{update_counter,[1,foo,Dict]},
+        {fold,[fun erlang:insert_element/3,{},[]]},
+        {fold,[fun erlang:setelement/3,42,[{1,{a}}]]},
+        {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
+        {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
+        {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
+    All = Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,apply(M,F,A)} catch Class:Reason -> {Class,Reason} end] || {M,F,A} <- All],
-    Modules = lists:usort([M || {M,_,_} <- Cases]),
+    Modules = lists:usort([M || {M,_,_} <- All]),
     Catalog = maps:from_list([{M, image(M)} || M <- Modules]),
     Root = code:root_dir(),
     {ok, Version} = file:read_file(filename:join([Root,"releases",erlang:system_info(otp_release),"OTP_VERSION"])),
     Data = term_to_binary(Rows),
-    Manifest = #{tag => <<"OTP-", (string:trim(Version))/binary>>, modules => Catalog,
+    Manifest = #{tag => <<"OTP-", (string:trim(Version))/binary>>, modules => Catalog, sets_sha256 => maps:get(sha256,image(sets)),
                  cases_sha256 => binary:encode_hex(crypto:hash(sha256,Data))},
     ok = file:write_file(filename:join(Directory,"contracts.json"),json:encode(Manifest),[exclusive]),
     ok = file:write_file(filename:join(Directory,"cases.etf"),Data,[exclusive]).
@@ -65,3 +85,124 @@ image(M) ->
                 {N,A} <- Exports, erlang:is_builtin(M,N,A)],
     #{sha256 => binary:encode_hex(crypto:hash(sha256,Bytes)), exports => lists:sort(Names),
       builtins => lists:sort(Builtins)}.
+
+%% Keep the input construction on the oracle side. Each backend receives the same ETF terms.
+collection_cases() ->
+    Q = queue:from_list([a,2,b,2]),
+    Pred = fun erlang:is_atom/1,
+    Queue = [{F,[Q]} || F <- [daeh,drop,drop_r,get,get_r,head,init,is_empty,is_queue,
+                             lait,last,len,liat,out,out_r,peek,peek_r,reverse,tail,to_list]]
+        ++ [{F,[Pred,Q]} || F <- [all,any,delete_with,delete_with_r,filter,filtermap]]
+        ++ [{F,[2,Q]} || F <- [cons,delete,delete_r,in,in_r,member,split]]
+        ++ [{new,[]},{snoc,[Q,3]},{join,[Q,Q]},{fold,[fun erlang:max/2,0,Q]},
+            {split,[5,Q]},{out,[{[],[]}]},{is_queue,[{[],bad}]}],
+    P = [a,{b,2},{a,false},{a,[3]},c],
+    Stages = [{aliases,[{a,z}]},{negations,[{c,d}]}],
+    Props = [{F,[a,P]} || F <- [append_values,delete,get_all_values,get_bool,is_defined,lookup,lookup_all]]
+        ++ [{F,[P]} || F <- [compact,get_keys,to_map,unfold]]
+        ++ [{expand,[[{a,[x,y]}],P]},{from_map,[#{a=>true,b=>2}]},{get_value,[x,P,missing]},{get_keys,[[{1,a},{1.0,b},{1,a}]]},
+            {normalize,[P,Stages]},{property,[{a,true}]},{property,[a,false]},{split,[P,[a,c]]},
+            {substitute_aliases,[[{a,x}],P]},{substitute_negations,[[{a,z}],P]},{to_map,[P,Stages]}],
+    M = #{1=>-1,2=>2},
+    K = #{1=>{a}},
+    Combine = fun erlang:setelement/3,
+    Maps = [{F,[M]} || F <- [iterator,keys,size,to_list,values]]
+        ++ [{F,[1,M]} || F <- [find,is_key,remove,take]]
+        ++ [{F,[[1],M]} || F <- [with,without]]
+        ++ [{F,[fun erlang:'>'/2,M]} || F <- [filter,filtermap,foreach]]
+        ++ [{fold,[fun erlang:insert_element/3,{},K]},{from_keys,[[a,b,a],1]},{from_list,[[{a,1},{a,2}]]},
+            {get,[3,M,none]},{groups_from_list,[Pred,[a,1,b]]},
+            {groups_from_list,[Pred,fun erlang:abs/1,[-1,2]]},{intersect,[K,M]},
+            {intersect_with,[Combine,K,M]},{is_iterator_valid,[maps:iterator(M)]},
+            {iterator,[M,ordered]},{map,[fun erlang:max/2,M]},{merge,[M,K]},
+            {merge_with,[Combine,K,M]},{new,[]},{next,[maps:iterator(M)]},{put,[3,c,M]},
+            {update,[1,b,M]},{update,[3,b,M]},{update_with,[1,fun erlang:abs/1,M]},
+            {update_with,[3,fun erlang:abs/1,42,M]}],
+    [{queue,F,A} || {F,A} <- Queue] ++ [{proplists,F,A} || {F,A} <- Props]
+        ++ [{maps,F,A} || {F,A} <- Maps].
+
+binary_math_cases() ->
+    B = <<"a:b:c">>,
+    Sep = <<":">>,
+    Binary = [{F,[B]} || F <- [bin_to_list,copy,decode_unsigned,encode_hex,first,last,referenced_byte_size]]
+        ++ [{F,[B,Sep]} || F <- [match,matches]]
+        ++ [{F,[B,Sep,[{scope,{2,3}}]]} || F <- [match,matches]]
+        ++ [{F,[[B,<<"a:x:c">>]]} || F <- [longest_common_prefix,longest_common_suffix]]
+        ++ [{bin_to_list,[B,{1,2}]},{bin_to_list,[B,4,-2]},{copy,[B,3]},
+            {decode_hex,[<<"aaFF">>]},{decode_hex,[<<"xy">>]},{decode_unsigned,[B,little]},
+            {encode_hex,[B,lowercase]},{encode_unsigned,[256]},{encode_unsigned,[513,little]},
+            {join,[[B,B],Sep]},{list_to_bin,[[1,[2],B]]},{part,[B,{2,-1}]},{part,[B,1,2]},
+            {replace,[B,Sep,<<"!">>]},{replace,[B,Sep,<<"!">>,[global]]},{split,[B,Sep,[global]]}],
+    Math = [{F,[0]} || F <- [asin,asinh,atan,atanh,cos,cosh,erf,erfc,exp,sin,sinh,tan,tanh]]
+        ++ [{F,[1]} || F <- [acos,acosh,log,log10,log2]]
+        ++ [{pi,[]},{tau,[]},{ceil,[-1.75]},{floor,[-1.75]},{pow,[2,5]},{atan2,[0,1]},
+            {fmod,[7,2]},{log,[0]},{pow,[-1,0.5]}],
+    [{binary,F,A} || {F,A} <- Binary] ++ [{math,F,A} || {F,A} <- Math].
+
+list_cases() ->
+    L = [1,2,3],
+    R = [2,4,6],
+    P = [{1,a},{2,b}],
+    Q = [{2,c},{3,d}],
+    Pred = fun erlang:is_integer/1,
+    Less = fun erlang:'=<'/2,
+    Add = fun erlang:'+'/2,
+    Insert = fun erlang:insert_element/3,
+    Rows = [{F,[L]} || F <- [droplast,enumerate,last,max,min,reverse,sum,uniq,usort]]
+        ++ [{F,[Pred,[1,a,3]]} || F <- [all,any,dropwhile,filter,filtermap,foreach,partition,search,splitwith,takewhile,zf]]
+        ++ [{F,[2,L]} || F <- [delete,enumerate,member,nth,nthtail,split]]
+        ++ [{F,[L,R]} || F <- [append,merge,prefix,subtract,suffix,umerge,zip]]
+        ++ [{F,[[L,R]]} || F <- [append,flatlength,flatten,merge,umerge]]
+        ++ [{F,[2,1,P]} || F <- [keydelete,keyfind,keymember,keysearch,keytake]]
+        ++ [{F,[2,1,P,{2,x}]} || F <- [keyreplace,keystore]]
+        ++ [{F,[1,P,Q]} || F <- [keymerge,ukeymerge]]
+        ++ [{F,[1,lists:reverse(P),lists:reverse(Q)]} || F <- [rkeymerge,rukeymerge]]
+        ++ [{F,[Add,0,L]} || F <- [foldl,foldr]]
+        ++ [{F,[fun lists:split/2,L,[1,1]]} || F <- [mapfoldl,mapfoldr]]
+        ++ [{F,[Less,L,R]} || F <- [merge,umerge]]
+        ++ [{F,[Less,[2,1,2]]} || F <- [sort,usort]]
+        ++ [{F,[L,R,[3,7]]} || F <- [merge3,umerge3,zip3]]
+        ++ [{F,[lists:reverse(L),lists:reverse(R)]} || F <- [rmerge,rumerge]]
+        ++ [{F,[Less,lists:reverse(L),lists:reverse(R)]} || F <- [rmerge,rumerge]]
+        ++ [{F,[lists:reverse(L),lists:reverse(R),[7,3]]} || F <- [rmerge3,rumerge3]]
+        ++ [{F,[1,lists:reverse(P)]} || F <- [keysort,ukeysort]]
+        ++ [{concat,[[a,12,"z"]]},{duplicate,[3,a]},{enumerate,[1,2,L]},
+            {flatmap,[fun erlang:tuple_to_list/1,P]},{flatten,[[L,R],tail]},{join,[x,L]},
+            {keymap,[fun erlang:abs/1,1,P]},{map,[fun erlang:abs/1,[-1,2]]},
+            {seq,[1,4]},{seq,[5,1,-2]},{sublist,[L,2]},{sublist,[L,2,2]},
+            {uniq,[fun erlang:abs/1,[1,-1,2]]},{unzip,[P]},{unzip3,[[{a,b,c}]]},
+            {zip,[L,[a],trim]},{zip3,[L,R,[a],trim]},
+            {zipwith,[Add,L,R]},{zipwith,[Add,L,[1],trim]},
+            {zipwith3,[Insert,[1],[{}],[a]]},{zipwith3,[Insert,[1],[{}],L,trim]}],
+    [{lists,F,A} || {F,A} <- Rows].
+%% Include malformed tails and exact-distinct keys which compare equal numerically.
+dictionary_matrix() ->
+    Domains = [[], [{1,a}], [{1,2},{3,4}], [{1,[a]}], [{1,[a|b]}],
+               [{1,a}|bad], [bad], bad, [{#{a=>1},2}], [{1.0,a},{1,b}]],
+    Calls = fun(K,D) ->
+        [{F,[K,D]} || F <- [is_key,fetch,find,erase,take]]
+        ++ [{store,[K,x,D]},{append,[K,x,D]},{append_list,[K,[x,y],D]},
+            {update,[K,fun erlang:abs/1,D]},{update,[K,fun erlang:abs/1,zero,D]},
+            {update_counter,[K,1,D]}]
+    end,
+    [{orddict,F,A} || D <- Domains, K <- [0,1,1.0,2,3,4,#{a=>1}], {F,A} <- Calls(K,D)]
+    ++ [{orddict,F,[D]} || D <- Domains, F <- [from_list,is_empty,to_list,size,fetch_keys]]
+    ++ [{orddict,merge,[fun erlang:setelement/3,L,R]} || L <- Domains, R <- Domains].
+
+base64_cases() ->
+    Data = [<<>>,<<"M">>,<<"Ma">>,<<"Man">>,<<251,255,0,1>>,list_to_binary(lists:seq(0,255))],
+    Options = [#{},#{mode=>urlsafe},#{padding=>false},#{mode=>urlsafe,padding=>false}],
+    Enc = [encode,encode_to_string],
+    Dec = [decode,decode_to_string,mime_decode,mime_decode_to_string],
+    [{base64,F,[<<"TWFu">>]} || F <- Enc ++ Dec]
+    ++ [{base64,F,[I,O]} || D <- Data, O <- Options, I <- [D,binary_to_list(D)], F <- Enc]
+    ++ [{base64,F,[I,O]} || D <- Data, O <- Options, B <- [base64:encode(D,O)],
+                            I <- [B,binary_to_list(B)], F <- Dec]
+    ++ [{base64,F,[I]} || F <- Dec, I <- [<<"A">>,<<"AA">>,<<"AAA">>,<<"AA=">>,
+        <<" T W\rF\nu ">>,<<"AA==A">>,<<"T!W=F#u">>,<<"AAAA====">>,<<"====">>,<<"?abc">>,bad]]
+    ++ [{base64,F,[I,O]} || F <- Dec, O <- [#{},#{padding=>false}],
+        B <- [<<"AA=A">>,<<"AA==">>,<<"!">>,<<"=A==">>,<<"A=AA">>,<<"A===">>,
+              <<"T=WFu">>,<<"TQ=A=">>,<<"TQ= = !!!">>,<<"??">>,<<"A??=">>,<<"A A A A">>],
+        I <- [B,binary_to_list(B)]]
+    ++ [{base64,F,[I]} || F <- Enc ++ Dec, I <- [[bad],[1|tail],<<1:1>>]]
+    ++ [{base64,format_error,[Reason,[]]} || Reason <- [missing_padding,badarg]].

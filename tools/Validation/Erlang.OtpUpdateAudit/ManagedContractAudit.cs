@@ -30,6 +30,9 @@ internal static class ManagedContractAudit
             row => row.GetProperty("Status").GetString()
         );
         var modules = reference.RootElement.GetProperty("modules");
+        string setsHash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(images["sets"])));
+        if (setsHash != reference.RootElement.GetProperty("sets_sha256").GetString())
+            throw new InvalidDataException("Reference BEAM mismatch for sets.");
         var bytes = File.ReadAllBytes(Path.Combine(inputs, "cases.etf"));
         string casesHash = Convert.ToHexString(SHA256.HashData(bytes));
         if (casesHash != reference.RootElement.GetProperty("cases_sha256").GetString())
@@ -88,7 +91,7 @@ internal static class ManagedContractAudit
                 string id = name + "/" + backend;
                 try
                 {
-                    await using var engine = await start(Dependencies(name).Append(name), original ? name : null);
+                    await using var engine = await start(Dependencies(name, original).Append(name), original ? name : null);
                     var selected = engine.LibrarySelection.Modules.Single(x => x.Module == name);
                     var actual = engine.Modules.Exports.Where(x => x.Module == name && x.Function != "module_info")
                         .Select(x => x.Function + "/" + x.Arity).Order(StringComparer.Ordinal).ToArray();
@@ -132,10 +135,12 @@ internal static class ManagedContractAudit
                                 observed = Term.Tuple(Term.A(error.ExceptionClass), error.Reason);
                             }
 
-                            bool equal = TermOrder.Compare(row[3], observed, true) == 0;
+                            bool rawEqual = TermOrder.Compare(row[3], observed, true) == 0;
+                            bool unorderedItems = name == "proplists" && function is ("get_keys" or "from_map") && arguments.Length == 1;
+                            bool equal = rawEqual || unorderedItems && SameItems(row[3], observed);
                             passed &= equal;
                             probes.Add(new { function, arity = arguments.Length, input = row[2].ToString(),
-                                expected = row[3].ToString(), actual = observed.ToString(), equal });
+                                expected = row[3].ToString(), actual = observed.ToString(), rawEqual, unorderedItems, equal });
                         }
 
                         return Term.A("ok");
@@ -163,6 +168,7 @@ internal static class ManagedContractAudit
             tag,
             commit,
             casesHash,
+            setsHash,
             casesPerBackend = cases.Sum(group => group.Count()),
             modules = names.Length,
             exports = entries.Count,
@@ -201,9 +207,29 @@ internal static class ManagedContractAudit
         }
     }
 
-    private static string[] Dependencies(string name) => name switch
+    // OTP can enumerate the same atom keys in different orders across fresh VMs.
+    // Preserve multiplicity, exact key identity and all error outcomes.
+    private static bool SameItems(Term expected, Term actual)
+    {
+        if (expected is not TupleTerm { Items.Count: 2 } left || actual is not TupleTerm { Items.Count: 2 } right
+            || left.Items[0] is not Atom { Name: "ok" } || right.Items[0] is not Atom { Name: "ok" })
+            return false;
+
+        var keys = Cons.Items(left.Items[1]).ToList();
+        foreach (var key in Cons.Items(right.Items[1]))
+        {
+            int index = keys.FindIndex(item => TermOrder.Compare(item, key, true) == 0);
+            if (index < 0)
+                return false;
+            keys.RemoveAt(index);
+        }
+        return keys.Count == 0;
+    }
+
+    private static string[] Dependencies(string name, bool original) => name switch
     {
         "error_logger" => ["application", "application_controller", "ets", "lists", "maps", "gen_server", "io_lib"],
+        "proplists" when original => ["sets", "maps"],
         "rpc" => ["erpc"],
         "logger" => ["logger_config"],
         _ => []

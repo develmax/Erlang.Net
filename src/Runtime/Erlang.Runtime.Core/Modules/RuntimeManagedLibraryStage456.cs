@@ -23,5 +23,7 @@ public enum RuntimeManagedLibraryStage456
     Logger,
     ErrorLogger,
     Erpc,
-    Rpc
+    Rpc,
+    Orddict,
+    Base64
 }

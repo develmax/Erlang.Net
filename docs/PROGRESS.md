@@ -1,6 +1,6 @@
 # Project progress
 
-Managed selection now covers 31 modules and 1,612 exports, including records and persistent_term. The paired audit checks 79 inputs per route. See [paired validation](validation/part-2700/README.md).
+Managed selection covers 33 modules and 1,646 exports. The paired audit samples 338 signatures using 1,835 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. See [Part 2701](validation/part-2701/README.md).
 
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 

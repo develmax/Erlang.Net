@@ -1,6 +1,6 @@
 # Next steps
 
-Replay the native flatmap order counterexamples on both backends and test application_controller startup without the ac_tab fixture. Extend paired coverage beyond 65 distinct MFAs. See [paired validation](validation/part-2700/README.md).
+Validate application_controller startup without ac_tab, isolate Jaro and DETS under the full test budget, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,308 selectable signatures and extend the module inventory beyond the 33 alternatives. See [Part 2701](validation/part-2701/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

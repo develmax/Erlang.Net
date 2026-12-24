@@ -21834,8 +21834,8 @@
       "Module": "ordsets",
       "Function": "add_element",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -21884,19 +21884,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 28,70,112,154. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "del_element",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -21945,11 +21950,16 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 29,71,113,155. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
@@ -22062,8 +22072,8 @@
       "Module": "ordsets",
       "Function": "filtermap",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22112,11 +22122,16 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 39,81,123,165. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
@@ -22229,8 +22244,8 @@
       "Module": "ordsets",
       "Function": "from_list",
       "Arity": 1,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22279,19 +22294,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 36,78,120,162. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "intersection",
       "Arity": 1,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22340,19 +22360,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 32,74,116,158. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "intersection",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22401,19 +22426,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 31,73,115,157. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "is_disjoint",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22462,19 +22492,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 33,75,117,159. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "is_element",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Known native flatmap numeric/order discrepancy after a supported physical binary-key mutation; see current source audit. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22535,12 +22570,17 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
         "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 27,69,111,153. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required."
       ]
     },
     {
@@ -22641,8 +22681,8 @@
       "Module": "ordsets",
       "Function": "is_equal",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Known native flatmap numeric/order discrepancy after a supported physical binary-key mutation; see current source audit. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22703,20 +22743,25 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
         "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 26,68,110,152. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "is_set",
       "Arity": 1,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Known native flatmap numeric/order discrepancy after a supported physical binary-key mutation; see current source audit. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22777,20 +22822,25 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
         "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 25,67,109,151. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Known difference: physical non-atom flat-key order is sorted for numeric/order comparison; is_equal/is_element disagree with pinned native OTP, and is_set([F,M]) follows the source-derived wrong order. Separate fix and complete contract validation required."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "is_subset",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22839,19 +22889,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 35,77,119,161. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "map",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -22900,11 +22955,16 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 38,80,122,164. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
@@ -23105,8 +23165,8 @@
       "Module": "ordsets",
       "Function": "subtract",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -23155,11 +23215,16 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 34,76,118,160. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
@@ -23260,8 +23325,8 @@
       "Module": "ordsets",
       "Function": "union",
       "Arity": 1,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -23310,19 +23375,24 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 37,79,121,163. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
       "Module": "ordsets",
       "Function": "union",
       "Arity": 2,
-      "Status": "Known differences",
-      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. Actual supplemental native-layout counterexamples expose the shared flatmap comparison difference.",
+      "Status": "Needs verification",
+      "Scope": "Implemented source port; all 21 APIs have actual pinned OTP finite value/full-stack comparisons. This is not a whole-domain compatibility claim. The eight historical native layouts now match on both backends.",
       "Evidence": [
         {
           "Kind": "SourceReview",
@@ -23371,11 +23441,16 @@
           "Path": "validation/integration-20261103/native-flat-order-all-apis/manifest.json",
           "Sha256": "A8D49F6E37C9B89452599443B7F8DD8CCD5DDFE3F1B38B8BE289D2018DA2175A",
           "Scope": "8 genuine native505 layouts x21 exports:168 raw whole outcomes per backend,60 baseline row differences affecting these15 MFAs. Exact row indices/spans, provider/native identities and old/fixed lab assembly hashes are preserved; the candidate fix is not applied to this integration."
+        },
+        {
+          "Kind": "OriginalOtpComparison",
+          "Path": "validation/part-2701/ordsets.json",
+          "Sha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+          "Scope": "Replay of all eight native layouts on OTP 29.2.1 after shared map ordering fixes. All 168 deterministic ETF outcomes match per backend, including former counterexamples."
         }
       ],
       "Limits": [
-        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts.",
-        "Known native flatmap numeric/order discrepancy: actual matching-owner baseline counterexamples at zero-based rows 30,72,114,156. Requires the separate physical-key-order fix and full contract validation; no whole-module acceptance."
+        "Whole-domain source dependency closure remains pending: complete term ordering/equality including HAMT map keys and all function terms, dependent lists private helper/error paths, or length trapping/resource lifetime as applicable. Finite samples do not establish these general contracts."
       ]
     },
     {
@@ -25721,7 +25796,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs",
-      "Sha256": "6C99DB771EEC91C313909F8FB2966FBA988DD4142DD7E5D467D022D3A927E5B5"
+      "Sha256": "13EC2367DBD6309A5F59C537FCB7A16654B72E5F93030E43B4A1430184F6803F"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Support/LibraryFriends.cs",
@@ -27017,7 +27092,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibrarySelectionNames.cs",
-      "Sha256": "E8BA0326BD6FF3C9C7DEC01EEF2648D3830A123FFA80A2A4717719E52B31515D"
+      "Sha256": "E0D251BA213A8F6128536C39521C1875907E65B257E5A183676A16580F93F111"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibraryStartupObservationNames.cs",
@@ -27421,7 +27496,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryStage456.cs",
-      "Sha256": "B75DF750A72045928151A2E050C78C414DB514EF9F0D378A0467DE9E0E788589"
+      "Sha256": "C6C6AFF28C85B628290ED473CFCFCAEDA88B4DC3C210CAB2259E65CDE5693EE9"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/SourceCodeLease.cs",
@@ -30589,7 +30664,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelection.cs",
-      "Sha256": "4259BD80F92699D1369EC4930AC5AC050F9FF1F8A4DF818DDD0CAFD88D94CE7D"
+      "Sha256": "263291EEDB2EEBA9A9B484CBA9F22EB0047804FFABC50DFE601B399DB46F1A37"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelectionObservation.cs",

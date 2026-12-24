@@ -42,6 +42,8 @@ dotnet $auditDll --contracts $root $capture $report
 
 Each selected module must appear in contracts.escript with a live OTP case. Add required test dependencies in ManagedContractAudit.Dependencies. Both modes check the target backend and compare exports. The Beam mode uses trusted registry imports and may use managed dependencies. The persistent_term managed selection requests its own provider. The error_logger profile creates ac_tab explicitly.
 
+The capture also binds the sets image used by original proplists. Capture fresh inputs with this version of contracts.escript. For proplists:get_keys/1 and proplists:from_map/1, successful lists permit reordering only. The report retains both orders, rawEqual and the final equal verdict. Multiplicity, key types and exception results are strict. Other probes require exact term comparison.
+
 Inspect summary.failures before using entries. A null historical field means that the function is outside the default compatibility ledger. casesPerBackend counts scheduled probes. Only results records successful calls, errors and actual backend identity. Neither a matching export nor a passing probe grants semantic acceptance.
 
 The original verify.escript also rejects absent modules, startup failures and missing or extra exports after writing the diagnostics.

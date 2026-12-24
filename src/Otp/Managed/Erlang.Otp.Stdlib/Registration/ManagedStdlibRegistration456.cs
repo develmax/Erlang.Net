@@ -8,6 +8,8 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
     {
         switch (stage)
         {
+            case RuntimeManagedLibraryStage456.Base64: Base64Module.Register(r); break;
+            case RuntimeManagedLibraryStage456.Orddict: OrddictModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Collections: RegisterCollections(r); break;
             case RuntimeManagedLibraryStage456.Dets: DetsModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Code: CodeModule.Register(r); break;

@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Reused the existing runtime BIF catalog, ETF importer and OTP beam_lib. No external dependency or license change. The OTP installation is used only for validation. See [paired validation](validation/part-2700/README.md).
+The explicit proplists BEAM probe supplies the pinned sets image and maps provider. Both are existing dependencies. The managed orddict path reuses lists:ukeysort/2 and the runtime callback machinery. The managed base64 codec has no external dependencies. See [Part 2701](validation/part-2701/README.md).
 
 ## Release tooling and handbook rendering
 

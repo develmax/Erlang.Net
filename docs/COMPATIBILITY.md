@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Managed and BEAM contracts are reported separately. The 745-entry historical registry remains unchanged. Of 1,612 selectable MFAs, 912 are outside that ledger. See [paired validation](validation/part-2700/README.md).
+The opt-in registry includes 1,646 signatures, of which 946 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2701](validation/part-2701/README.md).
 
 ## Part 2676 - Domain names and BEAM reader compatibility
 

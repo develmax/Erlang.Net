@@ -6,6 +6,8 @@ internal static class LibrarySelectionNames
 
     internal static readonly string[] ManagedModules =
     [
+        Base64Names.Module,
+        OrddictNames.Module,
         NativeRecordNames.Module,
         PersistentTermNativeNames.Module,
         ErlCommentScan.Module,

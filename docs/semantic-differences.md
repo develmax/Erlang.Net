@@ -1,6 +1,6 @@
 # Semantic differences
 
-The pinned erlang image now captures native BIFs with executable upstream bodies. EqOnly map comparison sign, physical map key order and process resource contracts remain open. See [paired validation](validation/part-2700/README.md).
+All eight historical native ordsets layouts match after the shared ordering fixes. The 15 affected MFAs still require whole-domain verification. Map enumeration varies across ERTS launches. Only successful proplists:get_keys/1 and from_map/1 lists are compared as multisets in the paired audit. EqOnly sign and process resource differences remain open. See [Part 2701](validation/part-2701/README.md).
 
 ## Part 2676 - Domain names and BEAM reader compatibility
 
