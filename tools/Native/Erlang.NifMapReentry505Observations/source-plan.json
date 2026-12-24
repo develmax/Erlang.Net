@@ -432,8 +432,8 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 74927,
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
+      "Bytes": 76123,
+      "Sha256": "FE25A557C44AE7C5034338F2415D08D08DC99DBD288379B31FD1D68F93667EDB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeMapOwnedRoots.cs",
@@ -1223,8 +1223,22 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
       "HashMode": "TextLF",
       "When": "managed",
-      "Bytes": 28373,
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9"
+      "Bytes": 30538,
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 129,
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "HashMode": "TextLF",
+      "When": "managed",
+      "Bytes": 4670,
+      "Sha256": "32C7C707A5A83760A809930E889FFAEF17478BAB70C61F93325A376C253EF2BB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeNormalAuxiliaryTurn.cs",

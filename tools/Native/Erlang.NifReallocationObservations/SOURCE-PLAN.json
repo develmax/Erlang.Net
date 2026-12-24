@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "E7EE9B32065659DA1DABD3C04DA4657EC6DB2AD5FE8552EDFA540B76B657674E",
+      "Sha256": "7CD5D85DAF5B16D8C5F5D8FAD4548D69FA61E5ACC0E11E81489C1B71704CD346",
       "HashMode": "TextLF"
     },
     {
@@ -13087,15 +13087,15 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Bytes": 74927,
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA",
+      "Bytes": 76123,
+      "Sha256": "FE25A557C44AE7C5034338F2415D08D08DC99DBD288379B31FD1D68F93667EDB",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
       "HashMode": "TextLF",
-      "Bytes": 1263,
-      "Sha256": "705AC0C350D561CE43E00DC2EA9870113F51C73F5077DF46FD5C6EF97C9614D7"
+      "Bytes": 1510,
+      "Sha256": "A330834FC1BB9464F05E9169D691EC9684839EC5268858D173FC418EE42F7F48"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Identifiers/ParsedProcessIdentifierText.cs",
@@ -14251,8 +14251,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSchedulerNames.cs",
-      "Bytes": 558,
-      "Sha256": "0EB4AB42835F27166E591A65748E723F0396BE82ED9F688C3A10AA48A3559712",
+      "Bytes": 807,
+      "Sha256": "468BF48109548862AB496504DB0D318E1A703DAB05F43124F34283856F3A0E8E",
       "HashMode": "TextLF"
     },
     {
@@ -14731,8 +14731,20 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Bytes": 28373,
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Bytes": 30538,
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "Bytes": 129,
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "Bytes": 4670,
+      "Sha256": "32C7C707A5A83760A809930E889FFAEF17478BAB70C61F93325A376C253EF2BB",
       "HashMode": "TextLF"
     },
     {
@@ -14767,8 +14779,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeSchedulerLane.cs",
-      "Bytes": 1401,
-      "Sha256": "BCC8815C1D572F6A884473A28DD2A018904FE38B2CC783BF5C378244FA8F0C22",
+      "Bytes": 1598,
+      "Sha256": "2B0B3C6360D51D7F6161CE5FF2B9D2CA34580158BBE231E0F2FA5F43E9FAF193",
       "HashMode": "TextLF"
     },
     {
@@ -19286,8 +19298,8 @@
     {
       "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
       "HashMode": "TextLF",
-      "Sha256": "6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB",
-      "Bytes": 148622
+      "Sha256": "B405F64AE503CA2DE8283AD5CDFC03E8E539DB6601C4453F46726F703B5B5C56",
+      "Bytes": 149137
     },
     {
       "Path": "tools/Native/Erlang.NifMapMaterialized505Observations/collect.py",
@@ -19304,8 +19316,8 @@
     {
       "Path": "tools/Native/Erlang.NifMapMaterialized505Observations/source-plan.json",
       "HashMode": "TextLF",
-      "Sha256": "E30162A09B17A9314BCFF4616C7C1F720B81267166807C5D2DB5EBA89C5A9E12",
-      "Bytes": 151936
+      "Sha256": "B4D93412059A7D3899DAB3C539FBF1A173318E33A3F0AF5FB73D3BCFEE2DB4F0",
+      "Bytes": 152451
     },
     {
       "Path": "tools/Native/Erlang.NifMapReentry505Observations/collect.py",
@@ -19316,8 +19328,8 @@
     {
       "Path": "tools/Native/Erlang.NifMapReentry505Observations/source-plan.json",
       "HashMode": "TextLF",
-      "Sha256": "E2A9B79B63268EDD574D5224A916DB5D5C9AAF677565ADEE796D6F0C26316E39",
-      "Bytes": 150435
+      "Sha256": "527067EB73BC773D353B590F31F21AA452BE52B505ABE67A9982B92E9E066462",
+      "Bytes": 150950
     },
     {
       "Path": "tools/Native/Erlang.NifMapSizeCallbackNativeFocus/Erlang.NifMapSizeCallbackNativeFocus.csproj",
@@ -20617,8 +20629,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1321988,
-      "Sha256": "12EE2977456D5FB29A9DFD97B223A0B6158E4FF7BB59DEBAFF550B9A215C2142",
+      "Bytes": 1322453,
+      "Sha256": "B14723AA48609D6349DC35B8C7C8A2097644B346C07BC30543706EBF8FA430B5",
       "HashMode": "TextLF"
     },
     {
