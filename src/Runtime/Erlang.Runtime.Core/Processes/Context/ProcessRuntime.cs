@@ -1084,8 +1084,13 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         if (keys.Any(key => key.Name == ProcessInfoNames.Links || key.RequiresOwnerSnapshot || key.Name == ProcessInfoNames.MessageQueueLength))
             AdmitSignals(observed);
         // Do not hold the runtime gate while waiting for a collection to commit.
-        var memory = keys.Any(key => key.Name is ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize
-            or ProcessInfoResourceNames.TotalHeapSize) ? observed.PhysicalMemory() : default;
+        var memory = default((long Heap, long Stack, long Total));
+        Term? details = null;
+        if (keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollectionInfo))
+            (memory, details) = observed.CollectionDetails();
+        else if (keys.Any(key => key.Name is ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize
+            or ProcessInfoResourceNames.TotalHeapSize))
+            memory = observed.PhysicalMemory();
         Term? collectionInfo = keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollection)
             ? observed.CollectionInfo() : null;
         if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
@@ -1115,6 +1120,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
                     ProcessInfoResourceNames.StackSize => Term.I(memory.Stack),
                     ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
+                    ProcessInfoResourceNames.GarbageCollectionInfo => details!,
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
                     ProcessFullSweepNames.Flag => Term.I(process.GarbageCollectionPolicy.Threshold),
                     ProcessAsyncDistributionNames.Flag => CoreModules.Boolean(process.AsyncDistribution),

@@ -93,7 +93,8 @@ internal static class ProcessInfoDefaultSubsetHostChecks
         {
             var notice = await observer.ReceiveAsync(term => term, ProcessInfoDefaultSubsetHostNames.Deadline);
             Require(notice is TupleTerm { Items: [Atom { Name: "log" }, Atom { Name: "error" }, _, var args, MapTerm] }
-                && Cons.Items(args).First().Equals(actor.Pid));
+                && Cons.Items(args).First().Equals(actor.Pid)
+                && CollectionDetailsChecks.HasLayout(Cons.Items(args).ElementAt(6)));
         }
         var down = await observer.ReceiveAsync(term => term, ProcessInfoDefaultSubsetHostNames.Deadline);
         Require(down is not null && down.Equals(Term.Tuple(Term.A("DOWN"), reference, Term.A("process"), actor.Pid, reason)));

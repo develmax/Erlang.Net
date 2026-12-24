@@ -4,17 +4,7 @@ internal static class ProcessHibernateRegistrations
 {
     public static void Register(ModuleRegistry registry)
     {
-        registry.Register(
-            ErlangModuleNames.Module,
-            ProcessHibernateNames.Function,
-            0,
-            async (context, _) =>
-        {
-            await context.Mailbox.WaitForMessage(context.Cancellation);
-
-            return Term.A(ProcessHibernateNames.Completed);
-        }
-        );
+        registry.Register(ErlangModuleNames.Module, ProcessHibernateNames.Function, 0, (context, _) => Wait(context));
         registry.RegisterCanonicalRuntimeRead535(
             ErlangModuleNames.Module,
             ProcessHibernateNames.Function,
@@ -41,5 +31,12 @@ internal static class ProcessHibernateRegistrations
             );
         }
         );
+    }
+
+    internal static async ValueTask<Term> Wait(ProcessContext context)
+    {
+        await context.Mailbox.WaitForMessage(context.Cancellation);
+
+        return Term.A(ProcessHibernateNames.Completed);
     }
 }

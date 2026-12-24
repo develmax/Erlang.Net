@@ -1,0 +1,1032 @@
+{
+  "Partial": true,
+  "SelectedCount": 170,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:spawn_request/4",
+    "mfa/erlang:spawn_request/5",
+    "mfa/erlang:spawn_request_abandon/1",
+    "mfa/erlang:split_binary/2",
+    "mfa/erlang:start_timer/3",
+    "mfa/erlang:start_timer/4",
+    "mfa/erlang:statistics/1",
+    "mfa/erlang:subtract/2",
+    "mfa/erlang:suspend_process/1",
+    "mfa/erlang:suspend_process/2",
+    "mfa/erlang:system_flag/2",
+    "mfa/erlang:system_info/1",
+    "mfa/erlang:system_monitor/0",
+    "mfa/erlang:system_monitor/1",
+    "mfa/erlang:system_monitor/2",
+    "mfa/erlang:system_profile/0",
+    "mfa/erlang:system_profile/2",
+    "mfa/erlang:system_time/0",
+    "mfa/erlang:system_time/1",
+    "mfa/erlang:term_to_binary/1",
+    "mfa/erlang:term_to_binary/2",
+    "mfa/erlang:term_to_iovec/1",
+    "mfa/erlang:term_to_iovec/2",
+    "mfa/erlang:throw/1",
+    "mfa/erlang:time/0",
+    "mfa/erlang:time_offset/0",
+    "mfa/erlang:time_offset/1",
+    "mfa/erlang:timestamp/0",
+    "mfa/erlang:tl/1",
+    "mfa/erlang:trace/3",
+    "mfa/erlang:trace_delivered/1",
+    "mfa/erlang:trace_info/2",
+    "mfa/erlang:trace_pattern/2",
+    "mfa/erlang:trace_pattern/3",
+    "mfa/erlang:trunc/1",
+    "mfa/erlang:tuple_size/1",
+    "mfa/erlang:tuple_to_list/1",
+    "mfa/erlang:unalias/1",
+    "mfa/erlang:unique_integer/0",
+    "mfa/erlang:unique_integer/1",
+    "mfa/erlang:universaltime/0",
+    "mfa/erlang:universaltime_to_localtime/1",
+    "mfa/erlang:universaltime_to_posixtime/1",
+    "mfa/erlang:unlink/1",
+    "mfa/erlang:unregister/1",
+    "mfa/erlang:whereis/1",
+    "mfa/erlang:xor/2",
+    "mfa/erlang:yield/0",
+    "mfa/erpc:call/4",
+    "mfa/erpc:call/5",
+    "mfa/erpc:execute_call/4",
+    "mfa/error_logger:get_format_depth/0",
+    "mfa/error_logger:limit_term/1",
+    "mfa/erts_internal:abort_pending_connection/2",
+    "mfa/erts_internal:cmp_term/2",
+    "mfa/erts_internal:cmp_term/4",
+    "mfa/erts_internal:get_creation/0",
+    "mfa/erts_internal:map_next/3",
+    "mfa/erts_internal:mc_iterator/1",
+    "mfa/erts_internal:mc_refill/1",
+    "mfa/erts_internal:new_connection/1",
+    "mfa/gen_server:call/2",
+    "mfa/gen_server:call/3",
+    "mfa/gen_server:cast/2",
+    "mfa/gen_server:reply/2",
+    "mfa/gen_server:start/3",
+    "mfa/gen_server:start/4",
+    "mfa/gen_server:start_link/3",
+    "mfa/gen_server:start_link/4",
+    "mfa/gen_server:stop/1",
+    "mfa/gen_server:stop/3",
+    "mfa/io:format/2",
+    "mfa/lists:all/2",
+    "mfa/lists:any/2",
+    "mfa/lists:append/1",
+    "mfa/lists:append/2",
+    "mfa/lists:concat/1",
+    "mfa/lists:delete/2",
+    "mfa/lists:droplast/1",
+    "mfa/lists:dropwhile/2",
+    "mfa/lists:duplicate/2",
+    "mfa/lists:enumerate/1",
+    "mfa/lists:enumerate/2",
+    "mfa/lists:enumerate/3",
+    "mfa/lists:filter/2",
+    "mfa/lists:filtermap/2",
+    "mfa/lists:flatlength/1",
+    "mfa/lists:flatmap/2",
+    "mfa/lists:flatten/1",
+    "mfa/lists:flatten/2",
+    "mfa/lists:foldl/3",
+    "mfa/lists:foldr/3",
+    "mfa/lists:foreach/2",
+    "mfa/lists:join/2",
+    "mfa/lists:keydelete/3",
+    "mfa/lists:keyfind/3",
+    "mfa/lists:keymap/3",
+    "mfa/lists:keymember/3",
+    "mfa/lists:keymerge/3",
+    "mfa/lists:keyreplace/4",
+    "mfa/lists:keysearch/3",
+    "mfa/lists:keysort/2",
+    "mfa/lists:keystore/4",
+    "mfa/lists:keytake/3",
+    "mfa/lists:last/1",
+    "mfa/lists:map/2",
+    "mfa/lists:mapfoldl/3",
+    "mfa/lists:mapfoldr/3",
+    "mfa/lists:max/1",
+    "mfa/lists:member/2",
+    "mfa/lists:merge/1",
+    "mfa/lists:merge/2",
+    "mfa/lists:merge/3",
+    "mfa/lists:merge3/3",
+    "mfa/lists:min/1",
+    "mfa/lists:nth/2",
+    "mfa/lists:nthtail/2",
+    "mfa/lists:partition/2",
+    "mfa/lists:prefix/2",
+    "mfa/lists:reverse/1",
+    "mfa/lists:reverse/2",
+    "mfa/lists:rkeymerge/3",
+    "mfa/lists:rmerge/2",
+    "mfa/lists:rmerge/3",
+    "mfa/lists:rmerge3/3",
+    "mfa/lists:rukeymerge/3",
+    "mfa/lists:rumerge/2",
+    "mfa/lists:rumerge/3",
+    "mfa/lists:rumerge3/3",
+    "mfa/lists:search/2",
+    "mfa/lists:seq/2",
+    "mfa/lists:seq/3",
+    "mfa/lists:sort/1",
+    "mfa/lists:sort/2",
+    "mfa/lists:split/2",
+    "mfa/lists:splitwith/2",
+    "mfa/lists:sublist/2",
+    "mfa/lists:sublist/3",
+    "mfa/lists:subtract/2",
+    "mfa/lists:suffix/2",
+    "mfa/lists:sum/1",
+    "mfa/lists:takewhile/2",
+    "mfa/lists:ukeymerge/3",
+    "mfa/lists:ukeysort/2",
+    "mfa/lists:umerge/1",
+    "mfa/lists:umerge/2",
+    "mfa/lists:umerge/3",
+    "mfa/lists:umerge3/3",
+    "mfa/lists:uniq/1",
+    "mfa/lists:uniq/2",
+    "mfa/lists:unzip/1",
+    "mfa/lists:unzip3/1",
+    "mfa/lists:usort/1",
+    "mfa/lists:usort/2",
+    "mfa/lists:zf/2",
+    "mfa/lists:zip/2",
+    "mfa/lists:zip/3",
+    "mfa/lists:zip3/3",
+    "mfa/lists:zip3/4",
+    "mfa/lists:zipwith/3",
+    "mfa/lists:zipwith/4",
+    "mfa/lists:zipwith3/4",
+    "mfa/lists:zipwith3/5",
+    "mfa/logger:add_handler/3",
+    "mfa/logger:add_handler_filter/3",
+    "mfa/logger:add_primary_filter/2",
+    "mfa/logger:allow/2",
+    "mfa/logger:get_handler_config/0",
+    "mfa/logger:get_handler_config/1",
+    "mfa/logger:get_handler_ids/0"
+  ],
+  "Passed": 170,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "mfa/erlang:spawn_request/4",
+      "Status": "Passed",
+      "Milliseconds": 3295
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/5",
+      "Status": "Passed",
+      "Milliseconds": 242
+    },
+    {
+      "Name": "mfa/erlang:spawn_request_abandon/1",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "mfa/erlang:split_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "mfa/erlang:start_timer/3",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "mfa/erlang:start_timer/4",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "mfa/erlang:statistics/1",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "mfa/erlang:subtract/2",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/erlang:suspend_process/1",
+      "Status": "Passed",
+      "Milliseconds": 233
+    },
+    {
+      "Name": "mfa/erlang:suspend_process/2",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "mfa/erlang:system_flag/2",
+      "Status": "Passed",
+      "Milliseconds": 251
+    },
+    {
+      "Name": "mfa/erlang:system_info/1",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:system_monitor/0",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "mfa/erlang:system_monitor/1",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "mfa/erlang:system_monitor/2",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "mfa/erlang:system_profile/0",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "mfa/erlang:system_profile/2",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/erlang:system_time/0",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "mfa/erlang:system_time/1",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/erlang:term_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "mfa/erlang:term_to_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:term_to_iovec/1",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/erlang:term_to_iovec/2",
+      "Status": "Passed",
+      "Milliseconds": 424
+    },
+    {
+      "Name": "mfa/erlang:throw/1",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:time/0",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "mfa/erlang:time_offset/0",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/erlang:time_offset/1",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:timestamp/0",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "mfa/erlang:tl/1",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "mfa/erlang:trace/3",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "mfa/erlang:trace_delivered/1",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "mfa/erlang:trace_info/2",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "mfa/erlang:trace_pattern/2",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "mfa/erlang:trace_pattern/3",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "mfa/erlang:trunc/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:tuple_size/1",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/erlang:tuple_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:unalias/1",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "mfa/erlang:unique_integer/0",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "mfa/erlang:unique_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "mfa/erlang:universaltime/0",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "mfa/erlang:universaltime_to_localtime/1",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/erlang:universaltime_to_posixtime/1",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "mfa/erlang:unlink/1",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "mfa/erlang:unregister/1",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "mfa/erlang:whereis/1",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/erlang:xor/2",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "mfa/erlang:yield/0",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/erpc:call/4",
+      "Status": "Passed",
+      "Milliseconds": 406
+    },
+    {
+      "Name": "mfa/erpc:call/5",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "mfa/erpc:execute_call/4",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/error_logger:get_format_depth/0",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "mfa/error_logger:limit_term/1",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/erts_internal:abort_pending_connection/2",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/erts_internal:cmp_term/2",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erts_internal:cmp_term/4",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "mfa/erts_internal:get_creation/0",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/erts_internal:map_next/3",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/erts_internal:mc_iterator/1",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "mfa/erts_internal:mc_refill/1",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "mfa/erts_internal:new_connection/1",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/gen_server:call/2",
+      "Status": "Passed",
+      "Milliseconds": 279
+    },
+    {
+      "Name": "mfa/gen_server:call/3",
+      "Status": "Passed",
+      "Milliseconds": 151
+    },
+    {
+      "Name": "mfa/gen_server:cast/2",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "mfa/gen_server:reply/2",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "mfa/gen_server:start/3",
+      "Status": "Passed",
+      "Milliseconds": 266
+    },
+    {
+      "Name": "mfa/gen_server:start/4",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "mfa/gen_server:start_link/3",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "mfa/gen_server:start_link/4",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "mfa/gen_server:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "mfa/gen_server:stop/3",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "mfa/io:format/2",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/lists:all/2",
+      "Status": "Passed",
+      "Milliseconds": 211
+    },
+    {
+      "Name": "mfa/lists:any/2",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/lists:append/1",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/lists:append/2",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "mfa/lists:concat/1",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/lists:delete/2",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "mfa/lists:droplast/1",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/lists:dropwhile/2",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/lists:duplicate/2",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/lists:enumerate/1",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "mfa/lists:enumerate/2",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "mfa/lists:enumerate/3",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/lists:filter/2",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "mfa/lists:filtermap/2",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/lists:flatlength/1",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "mfa/lists:flatmap/2",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/lists:flatten/1",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/lists:flatten/2",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "mfa/lists:foldl/3",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "mfa/lists:foldr/3",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "mfa/lists:foreach/2",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "mfa/lists:join/2",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/lists:keydelete/3",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "mfa/lists:keyfind/3",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/lists:keymap/3",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/lists:keymember/3",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/lists:keymerge/3",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/lists:keyreplace/4",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "mfa/lists:keysearch/3",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/lists:keysort/2",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/lists:keystore/4",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "mfa/lists:keytake/3",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/lists:last/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/lists:map/2",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/lists:mapfoldl/3",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/lists:mapfoldr/3",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "mfa/lists:max/1",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "mfa/lists:member/2",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "mfa/lists:merge/1",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "mfa/lists:merge/2",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/lists:merge/3",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/lists:merge3/3",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "mfa/lists:min/1",
+      "Status": "Passed",
+      "Milliseconds": 253
+    },
+    {
+      "Name": "mfa/lists:nth/2",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "mfa/lists:nthtail/2",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "mfa/lists:partition/2",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "mfa/lists:prefix/2",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/lists:reverse/1",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "mfa/lists:reverse/2",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/lists:rkeymerge/3",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "mfa/lists:rmerge/2",
+      "Status": "Passed",
+      "Milliseconds": 182
+    },
+    {
+      "Name": "mfa/lists:rmerge/3",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/lists:rmerge3/3",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/lists:rukeymerge/3",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/lists:rumerge/2",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "mfa/lists:rumerge/3",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "mfa/lists:rumerge3/3",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "mfa/lists:search/2",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/lists:seq/2",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/lists:seq/3",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/lists:sort/1",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/lists:sort/2",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/lists:split/2",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mfa/lists:splitwith/2",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "mfa/lists:sublist/2",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/lists:sublist/3",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/lists:subtract/2",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "mfa/lists:suffix/2",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "mfa/lists:sum/1",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/lists:takewhile/2",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "mfa/lists:ukeymerge/3",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/lists:ukeysort/2",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "mfa/lists:umerge/1",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "mfa/lists:umerge/2",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "mfa/lists:umerge/3",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "mfa/lists:umerge3/3",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "mfa/lists:uniq/1",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "mfa/lists:uniq/2",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "mfa/lists:unzip/1",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/lists:unzip3/1",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/lists:usort/1",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "mfa/lists:usort/2",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "mfa/lists:zf/2",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "mfa/lists:zip/2",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "mfa/lists:zip/3",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/lists:zip3/3",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/lists:zip3/4",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "mfa/lists:zipwith/3",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "mfa/lists:zipwith/4",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "mfa/lists:zipwith3/4",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "mfa/lists:zipwith3/5",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "mfa/logger:add_handler/3",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "mfa/logger:add_handler_filter/3",
+      "Status": "Passed",
+      "Milliseconds": 231
+    },
+    {
+      "Name": "mfa/logger:add_primary_filter/2",
+      "Status": "Passed",
+      "Milliseconds": 243
+    },
+    {
+      "Name": "mfa/logger:allow/2",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "mfa/logger:get_handler_config/0",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "mfa/logger:get_handler_config/1",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "mfa/logger:get_handler_ids/0",
+      "Status": "Passed",
+      "Milliseconds": 176
+    }
+  ]
+}

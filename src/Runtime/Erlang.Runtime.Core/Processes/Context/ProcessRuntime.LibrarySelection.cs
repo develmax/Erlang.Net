@@ -100,6 +100,10 @@ public sealed partial class ProcessRuntime
                     registry.InstallManagedIoPrimitive();
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Io);
                 }
+                // Install explicitly requested bootstrap entries before the
+                // internal library fills missing primitives from its private image.
+                if (options.BootstrapFileSystem)
+                    RuntimeBootstrapFileSystem.Register(runtime, registry);
                 RuntimeModuleSelection? internalChoice = libraries.Modules.SingleOrDefault(choice => choice.Module == ErtsInternalContract.Module);
                 if (internalChoice is not null)
                 {
@@ -157,8 +161,6 @@ public sealed partial class ProcessRuntime
                 }
                 if (libraries.Modules.Any(choice => choice.Module == ErlCommentScan.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     ErlCommentScan.Register(registry);
-                if (options.BootstrapFileSystem)
-                    RuntimeBootstrapFileSystem.Register(runtime, registry);
                 observer?.Invoke(LibraryStartupObservationNames.SetupBeforePrepare, runtime, null);
                 cancellation.ThrowIfCancellationRequested();
             }).AsTask();

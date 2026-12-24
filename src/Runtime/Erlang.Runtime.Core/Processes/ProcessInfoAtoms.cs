@@ -14,5 +14,5 @@ internal static class ProcessInfoAtoms
         ProcessInfoNames.MessageQueueLength or ProcessInfoNames.Monitors or ProcessInfoNames.MonitoredBy or ProcessInfoNames.Status or
         ProcessSpawnResourceNames.MinimumHeap or ProcessSpawnResourceNames.MinimumBinaryHeap or ProcessSpawnResourceNames.MaximumHeap or
         ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize or ProcessInfoResourceNames.TotalHeapSize or
-        ProcessInfoResourceNames.GarbageCollection or ProcessInfoNames.CurrentFunction or ProcessInfoNames.CurrentStackTrace or ProcessInfoNames.PriorityMessages or ProcessAsyncDistributionNames.Flag or ProcessFullSweepNames.Flag or ProcessMessageQueueDataNames.Flag;
+        ProcessInfoResourceNames.GarbageCollectionInfo or ProcessInfoResourceNames.GarbageCollection or ProcessInfoNames.CurrentFunction or ProcessInfoNames.CurrentStackTrace or ProcessInfoNames.PriorityMessages or ProcessAsyncDistributionNames.Flag or ProcessFullSweepNames.Flag or ProcessMessageQueueDataNames.Flag;
 }

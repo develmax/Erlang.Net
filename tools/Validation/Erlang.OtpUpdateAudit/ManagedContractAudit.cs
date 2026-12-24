@@ -91,7 +91,9 @@ internal static class ManagedContractAudit
                 string id = name + "/" + backend;
                 try
                 {
+                    using var boot = name == "code" ? new CodeContractBoot() : null;
                     await using var engine = await start(Dependencies(name, original).Append(name), original ? name : null);
+                    if (boot is not null) await boot.Start(engine);
                     var selected = engine.LibrarySelection.Modules.Single(x => x.Module == name);
                     var actual = engine.Modules.Exports.Where(x => x.Module == name && x.Function != "module_info")
                         .Select(x => x.Function + "/" + x.Arity).Order(StringComparer.Ordinal).ToArray();
@@ -122,15 +124,27 @@ internal static class ManagedContractAudit
                             Term observed;
                             try
                             {
-                                if (name == "erlang" && function == "process_info" && arguments[0] is Atom { Name: "audit_self" })
+                                if (name == "erlang" && function is ("process_info" or "is_process_alive" or "node") && arguments.Length > 0 && arguments[0] is Atom { Name: "audit_self" })
                                     arguments[0] = caller.Self;
+                                bool wake = name == "erlang" && function == "hibernate" && arguments.Length == 0;
+                                if (wake) engine.Send(caller.Self, Term.A("audit_wake"));
                                 var result = await engine.Modules.Call(
                                     caller,
                                     name,
                                     function,
                                     arguments
                                 );
-                                if (name == "erlang" && function is ("spawn_opt" or "spawn_request") && arguments.Length == 4)
+                                if (name == "erlang" && function == "self")
+                                    result = Term.A(result.Equals(caller.Self) ? "true" : "false");
+                                if (wake)
+                                {
+                                    var message = await caller.ReceiveAsync(
+                                        item => item is Atom { Name: "audit_wake" } ? item : null,
+                                        TimeSpan.FromSeconds(1)
+                                    ) ?? throw new TimeoutException("hibernate consumed its wake message");
+                                    result = Term.Tuple(result, message);
+                                }
+                                if (name == "erlang" && function is ("spawn_opt" or "spawn_request"))
                                     result = await ChildPolicy(engine, caller, result);
                                 observed = Term.Tuple(Term.A("ok"), result);
                             }
@@ -156,7 +170,7 @@ internal static class ManagedContractAudit
                         || !passed || exit is not Atom { Name: "normal" } || probes.Count != cases[name].Count())
                         failures.Add(id);
                     results.Add(new { name, backend, hash, selected.InputSha256, selected.ManagedAssemblies,
-                        selected.RegistryImports, fixture = name == "error_logger" ? "ac_tab" : null,
+                        selected.RegistryImports, fixture = name == "code" ? "interactive" : name == "error_logger" ? "ac_tab" : null,
                         missing, extra, builtins, probes, exit = exit.ToString() });
                 }
                 catch (Exception error)
@@ -276,10 +290,13 @@ internal static class ManagedContractAudit
     private static string[] Dependencies(string name, bool original) => name switch
     {
         "error_logger" => ["application", "application_controller", "ets", "lists", "maps", "gen_server", "io_lib"],
-        "erlang" when original => ["timer", "erts_internal"],
+        "erlang" when original => ["timer", "erts_internal", "lists"],
         "erlang" => ["timer"],
         "erl_internal" when original => ["erl_parse", "lists"],
         "proplists" when original => ["sets", "maps"],
+        "gen_server" or "gen_statem" or "gen_event" => ["gen", "maps", "lists"],
+        "file" => ["erl_posix_msg"],
+        "code" => ["prim_file", "string"],
         "rpc" => ["erpc"],
         "logger" => ["logger_config"],
         _ => []

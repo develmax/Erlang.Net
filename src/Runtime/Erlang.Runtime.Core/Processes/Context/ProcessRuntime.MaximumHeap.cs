@@ -31,11 +31,7 @@ public sealed partial class ProcessRuntime
             if (limit.Log == true && !context.HeapWarningSent)
             {
                 context.HeapWarningSent = true;
-                var info = Term.List(
-                    Term.Tuple(Term.A(ProcessInfoResourceNames.HeapSize), new Integer(memory.Heap)),
-                    Term.Tuple(Term.A(ProcessInfoResourceNames.StackSize), new Integer(memory.Stack)),
-                    Term.Tuple(Term.A(ProcessInfoResourceNames.TotalHeapSize), new Integer(memory.Total))
-                );
+                var info = context.CollectionDetails().Details;
                 var args = Term.List(context.Self, new Integer(limit.Size), new Integer(total),
                     CoreModules.Boolean(limit.Kill == true), CoreModules.Boolean(true),
                     Term.I(context.Mailbox.Count), info, context.SnapshotCurrentStackTrace());

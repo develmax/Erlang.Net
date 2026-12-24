@@ -80,6 +80,7 @@ internal static class MinorHeapLimitChecks
                     await CheckCount(before[step - 1] - '0');
                     await runtime.Modules.Call(context, "erlang", "garbage_collect", context.Self, options);
                     await CheckCount(after[step - 1] - '0');
+                    await CollectionDetailsChecks.Check(context, words, step);
 
                     async Task CheckCount(int expected)
                     {

@@ -62,7 +62,7 @@ main([Directory]) ->
         {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
-    All = internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
+    All = table_cases() ++ scalar_cases() ++ text_cases() ++ internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,observe(M,F,A)} catch Class:Reason -> {Class,Reason} end]
             || {M,F,A} <- All ++ heap_cases()],
     Modules = lists:usort([M || {M,_,_} <- All]),
@@ -295,13 +295,36 @@ heap_cases() ->
              V <- [100,100000,#{size=>200000,kill=>false,error_logger=>false,include_shared_binaries=>true},
                    0,#{size=>0,include_shared_binaries=>true},#{size=>0,kill=>true}]],
     [{erlang,process_flag,[Max,V]} || V <- [100,100000,#{size=>200000,kill=>false},0,#{size=>0,kill=>true}]] ++
-    Query ++ Children ++ Changes ++ Flags ++ Query ++ Children ++ Extra ++
+    [{erlang,hibernate,[]},{erlang,self,[]},{erlang,is_alive,[]},{erlang,node,[]},
+     {erlang,node,[audit_self]},{erlang,node,[bad]},{erlang,is_process_alive,[audit_self]},
+     {erlang,is_process_alive,[bad]},{erlang,is_record,[{a,1}]},{erlang,is_record,[bad]},
+     {erlang,process_info,[bad]},{erlang,statistics,[otp_contract_invalid]},
+     {erlang,system_flag,[fullsweep_after,-1]},{erlang,system_flag,[fullsweep_after,65536]},
+     {erlang,system_flag,[fullsweep_after,65535]},{erlang,system_flag,[min_heap_size,233]},
+     {erlang,system_flag,[min_bin_vheap_size,46422]}] ++ Query ++ Children ++ spawn_forms() ++ Changes ++ Flags ++ Query ++ Children ++ Extra ++ spawn_forms() ++
         [{erlang,system_flag,[Max,#{size=>0,kill=>true,error_logger=>true}]}] ++
         [{erlang,process_info,[audit_self,[Min,Bin,max_heap_size]]},
          {erlang,system_flag,[Min,233]},{erlang,system_flag,[Bin,46422]}].
 
+spawn_forms() ->
+    Wait = fun erlang:hibernate/0,
+    Max = max_heap_size,
+    Policies = [[],[{min_heap_size,4096},{min_bin_vheap_size,50000},{fullsweep_after,7}],
+        [{Max,#{size=>100000,include_shared_binaries=>true,kill=>false}}],
+        [{Max,0},{Max,#{size=>200000,error_logger=>false}}],
+        [{Max,1}],[{Max,#{size=>0,kill=>invalid}}],[{min_heap_size,-1}],
+        [{min_bin_vheap_size,bad}],[{fullsweep_after,65536}]],
+    [{erlang,F,A} || F <- [spawn_opt,spawn_request], Opts <- Policies,
+        A <- [[Wait,Opts],[node(),Wait,Opts],[node(),timer,sleep,[10000],Opts]]].
+
+observe(erlang,self,[]) -> erlang:self() =:= self();
+observe(erlang,F,[audit_self]) when F == node; F == is_process_alive -> apply(erlang,F,[self()]);
+observe(erlang,hibernate,[]) ->
+    self() ! audit_wake,
+    Value = apply(erlang,hibernate,[]),
+    receive audit_wake -> {Value,audit_wake} after 1000 -> error(consumed_message) end;
 observe(erlang,process_info,[audit_self,Keys]) -> process_info(self(),Keys);
-observe(erlang,F,[timer,sleep,_,_]=A) when F == spawn_opt; F == spawn_request ->
+observe(erlang,F,A) when F == spawn_opt; F == spawn_request ->
     case apply(erlang,F,A) of
         P when is_pid(P) -> child_policy(P);
         Ref -> receive
@@ -314,3 +337,121 @@ observe(M,F,A) -> apply(M,F,A).
 child_policy(P) ->
     try process_info(P,[min_heap_size,min_bin_vheap_size,max_heap_size,fullsweep_after,garbage_collection])
     after exit(P,kill) end.
+
+text_cases() ->
+    Legacy = [{centre,["ab",5]},{centre,["ab",5,$.]},{chars,[$x,3]},{chars,[$x,2,"ab"]},
+        {chr,["abc",$b]},{concat,["ab","cd"]},{copies,["abc",2]},{cspan,["aab","b"]},
+        {join,[["ab","cd"],":"]},{left,["abc",2]},{left,["abc",5,$.]},{len,["abc"]},
+        {list_to_float,["-1.25tail"]},{list_to_integer,["+42!"]},{rchr,["abb",$b]},
+        {right,["abc",2]},{right,["abc",5,$.]},{rstr,["abab","ab"]},{span,["aba","ab"]},
+        {str,["abc","bc"]},{strip,["  a "]},{strip,["  a ",left]},{strip,["xaa",left,$x]},
+        {sub_string,["abcd",2]},{sub_string,["abcd",2,3]},{sub_word,["a b",2]},
+        {sub_word,["a,b",2,$,]},{substr,["abcd",2]},{substr,["abcd",2,2]},
+        {tokens,["a,,b",","]},{words,[" a b "]},{words,["a,b",$,]},
+        {to_lower,["ABC"]},{to_upper,["abc"]}],
+    Modern = [{F,[S]} || F <- [casefold,chomp,is_empty,length,lowercase,next_codepoint,
+                 next_grapheme,reverse,titlecase,trim,uppercase], S <- [[],<<"Abc">>,[101,769,223]]]
+        ++ [{F,[S,Arg]} || S <- ["ab ab",<<"ab ab">>],
+                {F,Arg} <- [{equal,"ab ab"},{find,"ab"},{lexemes," "},{pad,7},{prefix,"ab"},
+                            {slice,2},{split," "},{take,"ab"},{trim,both}]]
+        ++ [{equal,["a","A",true]},{equal,[[101,769],[233],false,nfc]},
+            {find,["abab","ab",trailing]},{jaro_similarity,["abcd","abdc"]},
+            {nth_lexeme,["ab cd",2," "]},{pad,["ab",4,both]},{pad,["ab",4,both,$.]},
+            {replace,["abc","ab","x"]},{replace,["abab","ab","x",all]},
+            {slice,["abcd",1,2]},{split,["a:b:c",":",all]},{take,["abc","a",true]},
+            {take,["abc","c",false,trailing]},{trim,["abc",leading,"a"]}],
+    Unicode = [{F,[S]} || F <- [characters_to_nfc_binary,characters_to_nfc_list,
+        characters_to_nfd_binary,characters_to_nfd_list,characters_to_nfkc_binary,
+        characters_to_nfkc_list,characters_to_nfkd_binary,characters_to_nfkd_list],
+        S <- [[],[101,769,16#fb01],<<195,169>>]]
+        ++ [{F,[C]} || F <- [category,is_id_continue,is_id_start,is_whitespace], C <- [32,65,769,128578]]
+        ++ [{F,[S,E]} || F <- [characters_to_binary,characters_to_binary_int,
+             characters_to_list,characters_to_list_int], {S,E} <- [{<<255>>,latin1},{<<195,169>>,utf8},{<<255>>,utf8}]]
+        ++ [{characters_to_binary,[[233],unicode,{utf16,little}]},
+            {bin_is_7bit,[<<"abc">>]},{bin_is_7bit,[<<255>>]},
+            {bom_to_encoding,[<<239,187,191,65>>]},{encoding_to_bom,[utf8]}],
+    [{string,F,A} || {F,A} <- Legacy ++ Modern] ++ [{unicode,F,A} || {F,A} <- Unicode]
+        ++ [{timer,hms,[1,2,3]},{timer,hours,[2]},{timer,minutes,[9]},
+            {timer,now_diff,[{2,0,1},{1,999999,999999}]},{timer,sleep,[0]}].
+
+scalar_cases() ->
+    Strings = [{string,to_integer,["-12x"]},{string,to_float,["3.5x"]},
+               {string,to_graphemes,[[101,769,97]]}],
+    U = [{unicode_util,F,[N]} || F <- [category,get_case,is_letter_not_pattern_syntax,
+          is_other_id_continue,is_other_id_start,is_whitespace,is_wide,lookup],
+          N <- [32,65,769,128578]]
+        ++ [{unicode_util,F,[S]} || F <- [casefold,cp,gc,lowercase,nfc,nfd,nfkc,nfkd,
+              titlecase,uppercase], S <- [[],[101,769,97],<<"abc">>]]
+        ++ [{unicode_util,pattern_whitespace,[]}],
+    P = [{F,[V]} || F <- [is_atom,is_binary,is_bitstring,is_boolean,is_float,is_function,
+                 is_integer,is_list,is_map,is_number,is_pid,is_port,is_reference,is_tuple],
+                 V <- [true,abc,42,1.0,[],[1|2],#{},<<1>>,{a}]],
+    A = [{F,[X,Y]} || F <- ['+','-','*','/','div','rem','band','bor','bxor','bsl','bsr',
+            '==','/=','=:=','=/=','<','>','=<','>='], {X,Y} <- [{17,3},{-17,0},{1.0,1},{bad,2}]]
+        ++ [{F,[X]} || F <- ['+','-','bnot',ceil,floor,round,trunc,float], X <- [-2.5,5,bad]]
+        ++ [{F,[X,Y]} || F <- ['and','or','xor'], {X,Y} <- [{true,false},{bad,true}]]
+        ++ [{'not',[true]},{'not',[bad]}],
+    T = [{F,[V]} || F <- [length,hd,tl,list_to_tuple,tuple_to_list,tuple_size,map_size,
+           byte_size,bit_size,size,iolist_size,iolist_to_binary,list_to_binary,list_to_bitstring],
+           V <- [[],[1,2],{x,y},#{x=>1},<<1,2>>,bad]]
+        ++ [{F,[[1,2],[2,3]]} || F <- ['++','--',append,subtract]]
+        ++ [{make_tuple,[3,x]},{make_tuple,[3,x,[{2,y}]]},{setelement,[1,{x,y},z]},
+            {append_element,[{x},y]},{insert_element,[1,{x},y]},{delete_element,[2,{x,y}]},
+            {is_map_key,[a,#{a=>1}]},{map_get,[a,#{a=>1}]},{is_record,[{a,1},a]},
+            {is_record,[{a,1},a,2]},{is_function,[bad,2]},{is_integer,[1,0,2]},
+            {binary_part,[<<1,2,3>>,{1,2}]},{binary_part,[<<1,2,3>>,2,-2]},
+            {split_binary,[<<1,2,3>>,1]},{bitstring_to_list,[<<1,2>>]},
+            {binary_to_list,[<<1,2>>]},{binary_to_list,[<<1,2,3>>,2,3]}],
+    C = [{F,[N,Base]} || F <- [integer_to_binary,integer_to_list], N <- [-100,0,1 bsl 80], Base <- [2,16,36,37]]
+        ++ [{F,[N]} || F <- [integer_to_binary,integer_to_list], N <- [42,-1,bad]]
+        ++ [{list_to_integer,["-42"]},{list_to_integer,["2a",16]},
+            {binary_to_integer,[<<"-42">>]},{binary_to_integer,[<<"2a">>,16]},
+            {binary_to_float,[<<"-1.25">>]},{list_to_float,["1.25"]},
+            {atom_to_binary,[ok]},{atom_to_binary,[ok,utf8]},{atom_to_list,[ok]},
+            {binary_to_atom,[<<"ok">>]},{binary_to_atom,[<<"ok">>,latin1]},
+            {binary_to_existing_atom,[<<"ok">>]},{binary_to_existing_atom,[<<"ok">>,utf8]},
+            {list_to_atom,["ok"]},{list_to_existing_atom,["ok"]},
+            {float_to_binary,[1.25]},{float_to_list,[1.25]},
+            {float_to_binary,[1.25,[{decimals,2}]]},{float_to_list,[1.25,[{decimals,2}]]},
+            {convert_time_unit,[-1,millisecond,second]},
+            {universaltime_to_posixtime,[{{1970,1,1},{0,0,0}}]},{posixtime_to_universaltime,[0]},
+            {term_to_binary,[{1,2}]},{term_to_binary,[[1,2],[deterministic]]},
+            {binary_to_term,[term_to_binary({1,2})]},{binary_to_term,[term_to_binary({1,2}),[safe]]},
+            {external_size,[{1,2}]},{external_size,[[1,2],[]]}],
+    Strings ++ U ++ [{erlang,F,Args} || {F,Args} <- P ++ A ++ T ++ C].
+
+table_cases() ->
+    T = otp_contract_ordered, R = otp_contract_renamed,
+    Objects = [{3,30},{1,10},{2,20}],
+    All = [{'_',[],['$_']}], Match = {'$1','$2'}, Yes = [{{'$1','$2'},[],[true]}],
+    Ops = [{whereis,[T]},{new,[T,[named_table,ordered_set,private]]},{insert,[T,Objects]},
+        {insert_new,[T,{2,200}]},{info,[T,size]},{info,[T,type]},{info,[T,keypos]},
+        {member,[T,2]},{lookup,[T,1]},{lookup,[T,5]},{lookup_element,[T,2,2]},
+        {lookup_element,[T,4,2,absent]},{first,[T]},{last,[T]},{next,[T,1]},{prev,[T,3]},
+        {first_lookup,[T]},{last_lookup,[T]},{next_lookup,[T,1]},{prev_lookup,[T,3]},
+        {match,[T,Match]},{match_object,[T,Match]},{select,[T,All]},{select_reverse,[T,All]},
+        {select_count,[T,Yes]},{tab2list,[T]},{slot,[T,0]},
+        {foldl,[fun erlang:max/2,{},T]},{foldr,[fun erlang:max/2,{},T]},
+        {update_counter,[T,1,3]},{update_counter,[T,4,2,{4,0}]},
+        {update_element,[T,1,{2,11}]},{update_element,[T,5,{2,55},{5,0}]},
+        {safe_fixtable,[T,true]},{safe_fixtable,[T,false]},{setopts,[T,{protection,protected}]},
+        {take,[T,5]},{delete_object,[T,{4,2}]},{delete,[T,3]},{match_delete,[T,{1,'_'}]},
+        {select_delete,[T,Yes]},{info,[T,size]},{insert,[T,Objects]},{delete_all_objects,[T]},
+        {rename,[T,R]},{delete,[R]},{whereis,[R]},{is_compiled_ms,[bad]},
+        {select,['$end_of_table']},{select_reverse,['$end_of_table']},
+        {match,['$end_of_table']},{match_object,['$end_of_table']}],
+    Requests = [{M,F,Args} || M <- [gen_server,gen_statem,erpc,gen_event],
+        {F,Args} <- [{reqids_new,[]},{reqids_size,[#{}]},{reqids_to_list,[#{}]},
+                      {reqids_size,[bad]},{reqids_to_list,[bad]}], M =/= erpc orelse F =/= reqids_new],
+    More = [{erl_comment_scan,scan_lines,["% first\na. % second\n"]},
+        {erl_comment_scan,join_lines,[[{2,1,0,"one"},{3,1,0,"two"}]]},
+        {sys,behaviour_info,[callbacks]},{sys,get_log,[[]]},{sys,get_debug,[log,[],none]},
+        {gen_server,abcast,[[],absent,hello]},{gen_server,multi_call,[[],absent,hello]},
+        {gen_server,multi_call,[[],absent,hello,0]},
+        {rpc,multicall,[[],erlang,node,[],100]},{rpc,abcast,[[],absent,hello]},
+        {erpc,multicall,[[],erlang,node,[]]},{erpc,multicall,[[],erlang,node,[],100]},
+        {erpc,multicast,[[],erlang,node,[]]},
+        {code,get_mode,[]},{code,which,[otp_contract_absent]},{code,is_loaded,[otp_contract_absent]},
+        {code,get_object_code,[otp_contract_absent]},{code,module_status,[otp_contract_absent]},
+        {file,format_error,[enoent]},{file,format_error,[eacces]}],
+    [{ets,F,A} || {F,A} <- Ops] ++ Requests ++ More.

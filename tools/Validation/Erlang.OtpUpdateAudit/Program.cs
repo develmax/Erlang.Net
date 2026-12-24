@@ -60,6 +60,15 @@ async Task<ProcessRuntime> Start(IEnumerable<string> requested, string? original
         choices.Add(RuntimeModuleSelection.BeamWithRegistryImports(name, Image(name), names));
     }
 
+    if (names.Contains("prim_file") && names.Contains("code"))
+        return await ProcessRuntime.CreateWithOptionsAsync(
+            new RuntimeLibrarySelection(choices),
+            new RuntimeLibraryStartupOptions(
+                RuntimeNativePrimitives.PersistentTermCore,
+                bootstrapFileSystem: true),
+            CancellationToken.None
+        );
+
     return await ProcessRuntime.CreateAsync(
         new RuntimeLibrarySelection(choices),
         names.Contains("persistent_term") && original is null

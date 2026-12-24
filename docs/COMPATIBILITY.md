@@ -1,6 +1,6 @@
 # Compatibility overview
 
-The opt-in registry includes 1,683 signatures, of which 983 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2712](validation/part-2712/README.md).
+The opt-in registry includes 1,683 signatures, of which 983 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2713](validation/part-2713/README.md).
 
 ## Part 2676 - Domain names and BEAM reader compatibility
 
