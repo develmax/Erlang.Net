@@ -406,21 +406,24 @@ jobs:
           dotnet nuget verify $package --all
           if ($LASTEXITCODE) { throw 'Cannot verify signed VS publisher package' }
           [IO.Compression.ZipFile]::ExtractToDirectory($package, $dir)
-          $tools = @(Get-ChildItem $dir -Filter VsixPublisher.exe -Recurse)
-          if (!$tools.Count) { throw 'VsixPublisher missing from BuildTools' }
-          # BuildTools ships multiple copies. Select the first as in publish-marketplace.
-          Write-Host "Using $($tools[0].FullName) from $($tools.Count) publisher binaries"
-          $tool = $tools[0].FullName
+          $tool = Join-Path $dir 'tools/VSSDK/bin/VsixPublisher.exe'
+          if (!(Test-Path -LiteralPath $tool -PathType Leaf)) { throw 'Missing pinned VsixPublisher' }
           # Align the private copy's MSAL binding with the assembly bundled by BuildTools.
-          $msal = Join-Path $tools[0].DirectoryName 'lib\Microsoft.Identity.Client.dll'
+          $msal = Join-Path (Split-Path $tool -Parent) 'lib\Microsoft.Identity.Client.dll'
           if (Test-Path $msal) {
             $assembly = [Reflection.AssemblyName]::GetAssemblyName($msal)
             $config = [xml](Get-Content "$tool.config" -Raw)
-            $binding = $config.configuration.runtime.assemblyBinding
-            $ns = 'urn:schemas-microsoft-com:asm.v1'
-            $node = $binding.SelectSingleNode("*[*[local-name()='assemblyIdentity' and @name='Microsoft.Identity.Client']]")
-            if (!$node) { $node = $binding.AppendChild($config.CreateElement('dependentAssembly', $ns)) }
-            $node.InnerXml = "<assemblyIdentity xmlns='$ns' name='Microsoft.Identity.Client' publicKeyToken='0a613f4dd989e8ae' culture='neutral'/><bindingRedirect xmlns='$ns' oldVersion='0.0.0.0-$($assembly.Version)' newVersion='$($assembly.Version)'/>"
+              $ns = 'urn:schemas-microsoft-com:asm.v1'
+            $manager = [Xml.XmlNamespaceManager]::new($config.NameTable)
+          $manager.AddNamespace('asm', $ns)
+          $binding = $config.SelectSingleNode('/configuration/runtime/asm:assemblyBinding', $manager)
+          if ($null -eq $binding) { throw 'Missing assembly binding section' }
+          $node = $binding.SelectSingleNode("*[*[local-name()='assemblyIdentity' and @name='Microsoft.Identity.Client']]")
+            if ($null -eq $node) {
+            $node = $config.CreateElement('dependentAssembly', $ns)
+            [void]$binding.AppendChild($node)
+          }
+            $node.psbase.InnerXml = "<assemblyIdentity xmlns='$ns' name='Microsoft.Identity.Client' publicKeyToken='0a613f4dd989e8ae' culture='neutral'/><bindingRedirect xmlns='$ns' oldVersion='0.0.0.0-$($assembly.Version)' newVersion='$($assembly.Version)'/>"
             $config.Save("$tool.config")
           }
           "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
