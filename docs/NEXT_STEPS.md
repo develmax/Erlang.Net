@@ -1,6 +1,6 @@
 # Next steps
 
-Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,308 selectable signatures and extend the module inventory beyond the 33 alternatives. See [Part 2701](validation/part-2701/README.md).
+Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,308 selectable signatures and extend the module inventory beyond the 35 alternatives. See [Part 2703](validation/part-2703/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

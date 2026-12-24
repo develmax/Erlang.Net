@@ -62,7 +62,7 @@ main([Directory]) ->
         {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
-    All = Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
+    All = annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,apply(M,F,A)} catch Class:Reason -> {Class,Reason} end] || {M,F,A} <- All],
     Modules = lists:usort([M || {M,_,_} <- All]),
     Catalog = maps:from_list([{M, image(M)} || M <- Modules]),
@@ -206,3 +206,40 @@ base64_cases() ->
         I <- [B,binary_to_list(B)]]
     ++ [{base64,F,[I]} || F <- Enc ++ Dec, I <- [[bad],[1|tail],<<1:1>>]]
     ++ [{base64,format_error,[Reason,[]]} || Reason <- [missing_padding,badarg]].
+
+annotation_cases() ->
+    Values = [0,42,{3,4},-8,[],bad,{1,0},[{location,1}],
+              [{text,"a\\nb"},{location,{3,2}}],[{location,7},{generated,true},{record,true}],
+              [{location,2},{text,"z\\n"},{end_location,{6,2}}],[{file,<<"a">>}],
+              [{location,{1,2}},{location,4}],[{location,8},{generated,false}],
+              [{location,4,extra}],[{location,2},{text,undefined}],
+              [{generated,true,extra}],[{location,5},{text,"x\ny\n"}],
+              [{location,{3,4}},{text,[16#1F642,13,10,9]}],1 bsl 100],
+    Updates = [{set_file,"demo.erl"},{set_file,<<"src">>},{set_file,bad},
+               {set_text,"hello"},{set_text,bad},{set_generated,true},{set_generated,false},
+               {set_record,true},{set_record,false},{set_line,7},{set_line,-1},
+               {set_location,{5,9}},{set_location,1},{set_end_location,{8,3}},{set_end_location,bad}],
+    [{erl_anno,F,[V]} || V <- Values, F <- [new,from_term,to_term,is_anno,location,
+                                            line,column,generated,text,record,file,end_location]]
+    ++ [{erl_anno,F,[A,V]} || V <- Values, {F,A} <- Updates].
+
+posix_cases() ->
+    Codes = [e2big,eacces,eaddrinuse,eaddrnotavail,eadv,eafnosupport,eagain,ealign,
+             ealready,ebade,ebadf,ebadfd,ebadmsg,ebadr,ebadrpc,ebadrqc,
+             ebadslt,ebfont,ebusy,echild,echrng,ecomm,econnaborted,econnrefused,
+             econnreset,edeadlk,edeadlock,edestaddrreq,edirty,edom,edotdot,edquot,
+             eduppkg,eexist,efault,efbig,eftype,ehostdown,ehostunreach,eidrm,
+             einit,einprogress,eintr,einval,eio,eisconn,eisdir,eisnam,
+             elbin,el2hlt,el2nsync,el3hlt,el3rst,elibacc,elibbad,elibexec,
+             elibmax,elibscn,elnrng,eloop,emfile,emlink,emsgsize,emultihop,
+             enametoolong,enavail,enet,enetdown,enetreset,enetunreach,enfile,enoano,
+             enobufs,enocsi,enodata,enodev,enoent,enoexec,enolck,enolink,
+             enomem,enomsg,enonet,enopkg,enoprotoopt,enospc,enosr,enostr,
+             enosym,enosys,enotblk,enotconn,enotdir,enotempty,enotnam,enotsock,
+             enotsup,enotty,enotuniq,enxio,eopnotsupp,eoverflow,eperm,epfnosupport,
+             epipe,eproclim,eprocunavail,eprogmismatch,eprogunavail,eproto,eprotonosupport,eprototype,
+             erange,erefused,eremchg,eremdev,eremote,eremoteio,eremoterelease,erofs,
+             erpcmismatch,erremote,eshutdown,esocktnosupport,espipe,esrch,esrmnt,estale,
+             esuccess,etime,etimedout,etoomanyrefs,etxtbsy,euclean,eunatch,eusers,
+             eversion,ewouldblock,exdev,exfull,nxdomain,exbadport,exbadseq],
+    [{erl_posix_msg,message,[Code]} || Code <- Codes ++ [unknown,'ошибка',1,[]]].

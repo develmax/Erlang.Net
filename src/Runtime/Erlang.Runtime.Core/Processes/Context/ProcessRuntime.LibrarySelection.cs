@@ -66,6 +66,10 @@ public sealed partial class ProcessRuntime
                     && choice.Backend == RuntimeModuleBackend.Managed))
                     primitives |= RuntimeNativePrimitives.PersistentTermCore;
                 RuntimeNativePrimitiveProviders.Register(runtime, registry, primitives);
+                if (libraries.Modules.Any(choice => choice.Module == ErlAnnoNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlAnno);
+                if (libraries.Modules.Any(choice => choice.Module == PosixMessageNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.PosixMessage);
                 if (libraries.Modules.Any(choice => choice.Module == Base64Names.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Base64);
                 if (libraries.Modules.Any(choice => choice.Module == OrddictNames.Module && choice.Backend == RuntimeModuleBackend.Managed))

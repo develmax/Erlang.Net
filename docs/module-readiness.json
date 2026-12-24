@@ -727,7 +727,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs",
-      "Sha256": "13EC2367DBD6309A5F59C537FCB7A16654B72E5F93030E43B4A1430184F6803F"
+      "Sha256": "248D164B044B3CD3A3E9C81E5727E24CF183EF65DA6887C97B433E6F97215D1F"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Support/LibraryFriends.cs",
@@ -2023,7 +2023,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibrarySelectionNames.cs",
-      "Sha256": "E0D251BA213A8F6128536C39521C1875907E65B257E5A183676A16580F93F111"
+      "Sha256": "039D3CB081BBA6E9C90FD43864E59AB002F8CEC1DB95A306E1484BDE551163AD"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibraryStartupObservationNames.cs",
@@ -2427,7 +2427,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryStage456.cs",
-      "Sha256": "C6C6AFF28C85B628290ED473CFCFCAEDA88B4DC3C210CAB2259E65CDE5693EE9"
+      "Sha256": "7FC16C5B8409E72936878AE90358130FDFF8BA25FE86B0FA4B50EBFB43177B57"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/SourceCodeLease.cs",
@@ -5595,7 +5595,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelection.cs",
-      "Sha256": "263291EEDB2EEBA9A9B484CBA9F22EB0047804FFABC50DFE601B399DB46F1A37"
+      "Sha256": "FAB6DD114CAD6C7D6878F9172C69FC970BD40FC24FE37D485AE52B05244A9849"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelectionObservation.cs",
@@ -35865,7 +35865,7 @@
       "Project": "src/Otp/Managed/Erlang.Otp.Stdlib",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
+        "Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
         "Part603: fixed managed DETS scans read retained FREE collections and reject an unknown status at a recorded collection address as bad_object. The public select continuation regression exercises deletion between chunks. This does not expand the registered MFA surface or whole-module compatibility.",
         "Part592: shared deletion result boundary with Windows and Linux/macOS POSIX implementations. Windows native OTP comparison and cross-ABI/path checks are focused evidence; Unix syscall execution and full bootstrap/DETS startup remain unverified. No canonical readiness refresh.",
         "Part591 DETS: all64 explicit exports with selectable C#/original Erlang backend and native v9 incremental storage. Focused backend/upstream/file interchange and connected GC/filesystem evidence is recorded separately; no whole-module or canonical readiness promotion.",

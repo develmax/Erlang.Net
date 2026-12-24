@@ -25,5 +25,7 @@ public enum RuntimeManagedLibraryStage456
     Erpc,
     Rpc,
     Orddict,
-    Base64
+    Base64,
+    ErlAnno,
+    PosixMessage
 }
