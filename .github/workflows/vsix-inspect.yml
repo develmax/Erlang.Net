@@ -18,7 +18,11 @@ jobs:
           gh release download v0.1.1 -R develmax/Erlang.Net -p Erlang.Net.VisualStudio-0.1.1.vsix -p SHA256SUMS
           if ($LASTEXITCODE -or !(Select-String SHA256SUMS -SimpleMatch -Pattern "$((Get-FileHash $file).Hash)  Erlang.Net.VisualStudio-0.1.1.vsix")) { throw 'checksum' }
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\stage")
-          Get-ChildItem "$vs\MSBuild" -Recurse -Filter Microsoft.VsSDK.targets | ForEach-Object { Select-String -Path $_.FullName -Pattern 'FileManifest|FilesManifest' | ForEach-Object { $_.Line } }
-          & $tool package -outputPath $file -sourceManifest "$pwd\stage\extension.vsixmanifest" -update -compressionLevel Normal -targetSdkVersion 18.0
+          & $tool package -outputPath $file -sourceManifest "$pwd\stage\extension.vsixmanifest" -update -compressionLevel Normal -targetSdkVersion 18.0 -is64BitBuild -setupProductArch amd64
           if ($LASTEXITCODE) {exit 1}
-          [IO.Compression.ZipFile]::OpenRead($file).Entries | Where-Object { $_.FullName -notmatch '/' } | Select-Object FullName,Length
+          $zip=[IO.Compression.ZipFile]::OpenRead($file)
+          $zip.Entries.Count
+          $zip.Entries | Where-Object { $_.FullName -notmatch '/' } | Select-Object FullName,Length
+          $zip.Dispose()
+          [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\result")
+          (Get-Content result/manifest.json -Raw).Substring(0,380)
