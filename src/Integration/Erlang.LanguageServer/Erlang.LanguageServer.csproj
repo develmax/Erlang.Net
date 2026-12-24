@@ -1,8 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <!-- The IDE extensions can also start on machines with only .NET 11. -->
-    <RollForward>Major</RollForward>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>

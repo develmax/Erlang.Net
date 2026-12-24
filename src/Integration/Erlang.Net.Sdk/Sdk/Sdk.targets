@@ -7,7 +7,7 @@
     <ErlangTestTimeoutSeconds Condition="'$(ErlangTestTimeoutSeconds)' == ''">30</ErlangTestTimeoutSeconds>
     <ErlangCompareOtp Condition="'$(ErlangCompareOtp)' == ''">false</ErlangCompareOtp>
     <ErlangTestSdkVersion Condition="'$(ErlangTestSdkVersion)' == ''">17.14.1</ErlangTestSdkVersion>
-    <VSTestTestAdapterPath>$(MSBuildThisFileDirectory)../tools/adapter/$(TargetFramework)</VSTestTestAdapterPath>
+    <VSTestTestAdapterPath>$(MSBuildThisFileDirectory)../tools/adapter</VSTestTestAdapterPath>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
     <ErlangSource Include="test/**/*.erl;tests/**/*.erl" Exclude="@(ErlangSource)" />
@@ -69,7 +69,7 @@
       <_ErlangSourceHeader Include="src/**/*.hrl" />
     </ItemGroup>
     <WriteLinesToFile File="$(_AnalysisDir)analysis.txt" Lines="Assets|$(ProjectAssetsFile)|$(TargetFramework);@(ErlangSource->'Own|%(FullPath)');@(ErlangSource->'%(FullPath)');@(ErlangHeader->'%(FullPath)');@(_ErlangSourceHeader->'%(FullPath)');@(ErlangAnalysisInput->'%(FullPath)')" Overwrite="true" Condition="'$(ErlangAnalysis)' != 'Off'" />
-    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/$(TargetFramework)/Erlang.LanguageServer.dll"
+    <Erlang.Build.Tasks.RunSdkTool AssemblyPath="$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.LanguageServer.dll"
       Arguments="--analyze;$(ErlangAnalysis);$(ErlangAnalysisReport);$(_AnalysisDir)analysis.txt" Condition="'$(ErlangAnalysis)' != 'Off'" />
   </Target>
   <Target Name="PackErlangAnalysis" DependsOnTargets="AnalyzeErlang" Condition="'$(OutputType)' == 'Library' And '$(ErlangAnalysis)' != 'Off'">
@@ -82,7 +82,7 @@
     <Error Condition="'$(ErlangHost)' != 'DotNet' And '$(ErlangHost)' != 'Otp' And '$(ErlangHost)' != 'Both'" Text="Expected DotNet, Otp or Both." />
     <PropertyGroup>
       <_ErlangDir>$(IntermediateOutputPath)erlang/</_ErlangDir>
-      <_ErlangTool>$(MSBuildThisFileDirectory)../tools/$(TargetFramework)/Erlang.Net.Sdk.dll</_ErlangTool>
+      <_ErlangTool>$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Net.Sdk.dll</_ErlangTool>
     </PropertyGroup>
     <MakeDir Directories="$(_ErlangDir)" />
     <ItemGroup>

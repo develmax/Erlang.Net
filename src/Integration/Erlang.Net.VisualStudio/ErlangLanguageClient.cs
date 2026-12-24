@@ -37,7 +37,7 @@ public sealed class ErlangLanguageClient : ILanguageClient
     public Task OnServerInitializedAsync() => Task.CompletedTask;
 
     public Task<InitializationFailureContext> OnServerInitializeFailedAsync(ILanguageClientInitializationInfo info)
-        => Task.FromResult(new InitializationFailureContext { FailureMessage = "Check the Erlang.Net server and .NET 10 or 11 installation." });
+        => Task.FromResult(new InitializationFailureContext { FailureMessage = "Check the Erlang.Net server and .NET 10 installation." });
 
     public Task<Connection> ActivateAsync(CancellationToken token)
     {

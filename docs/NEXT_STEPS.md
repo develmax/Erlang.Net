@@ -1,5 +1,7 @@
 # Next steps
 
+Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
+
 Before tagging, verify the publisher accounts, environment and policies in [release setup](handbook/Releases.md).
 
 Verify [tagged distribution](handbook/Releases.md) on a protected tag after the Windows build passes. Confirm package ownership and enable Pages and Wiki before deployment.

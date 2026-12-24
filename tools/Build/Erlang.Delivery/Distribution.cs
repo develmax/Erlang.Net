@@ -47,7 +47,11 @@ internal static class Distribution
 
     internal static void Stamp(string version, Action action)
     {
+        const string sdkProject = Integration + "Sdk/Erlang.Net.Sdk.csproj";
+        const string hybridProject = "src/Integration/Erlang.CSharp.MSBuild/Erlang.CSharp.MSBuild.csproj";
         string[] paths = [
+            sdkProject, hybridProject, Integration + "Sdk/Sdk/Release.targets",
+            .. Directory.GetFiles(Integration + "Templates/content", "template.json", SearchOption.AllDirectories),
             "tools/Build/marketplace.json",
             Integration + "Sdk/Sdk/Sdk.targets",
             Integration + "VSCode/package.json",
@@ -64,6 +68,32 @@ internal static class Distribution
             foreach (var (path, data) in originals)
             {
                 var text = Encoding.UTF8.GetString(data);
+                // Keep the reviewed .NET 10 project inputs intact outside the temporary release stamp.
+                if (Path.GetFileName(path) == "template.json")
+                {
+                    var config = System.Text.Json.Nodes.JsonNode.Parse(text)!.AsObject();
+                    config.Add("symbols", System.Text.Json.Nodes.JsonNode.Parse("""
+                        {"Framework":{"type":"parameter","datatype":"choice","defaultValue":"net10.0",
+                        "replaces":"net10.0","choices":[{"choice":"net10.0"},{"choice":"net11.0"}]}}
+                        """));
+                    File.WriteAllText(path, config.ToJsonString());
+                    continue;
+                }
+                if (path == Integration + "Sdk/Sdk/Release.targets")
+                {
+                    File.WriteAllText(path, text.Replace("tools/net10.0/", "tools/$(TargetFramework)/"));
+                    continue;
+                }
+                if (path is sdkProject or hybridProject)
+                {
+                    string tfm = Environment.GetEnvironmentVariable("ErlangBuildNet11") == "true" ? "net11.0" : "net10.0";
+                    text = text.Replace("net10.0", tfm).Replace("tools/adapter/", $"tools/adapter/{tfm}/");
+                    File.WriteAllText(path, text);
+                    continue;
+                }
+                if (path == Integration + "Sdk/Sdk/Sdk.targets")
+                    text = text.Replace("tools/net10.0/", "tools/$(TargetFramework)/")
+                        .Replace("tools/adapter</", "tools/adapter/$(TargetFramework)</");
                 if (!path.EndsWith("marketplace.json") && !text.Contains(DefaultVersion))
                     throw new InvalidDataException(DeliveryErrors.Stamp + path);
                 text = text.Replace(DefaultVersion, version);

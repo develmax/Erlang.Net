@@ -8,21 +8,5 @@
   "tags": {
     "language": "Erlang",
     "type": "project"
-  },
-  "symbols": {
-    "Framework": {
-      "type": "parameter",
-      "datatype": "choice",
-      "defaultValue": "net10.0",
-      "replaces": "net10.0",
-      "choices": [
-        {
-          "choice": "net10.0"
-        },
-        {
-          "choice": "net11.0"
-        }
-      ]
-    }
   }
 }

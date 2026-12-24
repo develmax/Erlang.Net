@@ -1,8 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <_ErlangPackageTfm>net10.0</_ErlangPackageTfm>
-    <_ErlangPackageTfm Condition="'$(ErlangBuildNet11)' == 'true'">net11.0</_ErlangPackageTfm>
-  </PropertyGroup>
   <Import Project="../../RuntimePackages.props" />
   <PropertyGroup>
     <PackageType>MSBuildSdk</PackageType>
@@ -19,18 +15,18 @@
     <None Include="../../../tools/Build/Erlang.Build.Tasks/*.targets" Pack="true" PackagePath="Sdk/" />
     <None Include="../../../licenses/OTP-LICENSE.txt" Pack="true" PackagePath="Sdk/" />
     <ProjectReference Include="../Erlang.TestAdapter/Erlang.TestAdapter.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <None Include="../Erlang.TestAdapter/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.TestAdapter.dll" Pack="true" PackagePath="tools/adapter/$(_ErlangPackageTfm)/" />
+    <None Include="../Erlang.TestAdapter/bin/$(Configuration)/net10.0/Erlang.TestAdapter.dll" Pack="true" PackagePath="tools/adapter/" />
     <None Include="../../Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/include/eunit.hrl" Pack="true" PackagePath="test-lib/eunit/include/" />
     <None Include="../../Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/include/assert.hrl" Pack="true" PackagePath="test-lib/stdlib/include/" />
     <None Update="Sdk/**/*" Pack="true" PackagePath="Sdk/%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="CollectSdkTools" BeforeTargets="_GetPackageFiles">
     <ItemGroup>
-      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.LanguageServer.*" Exclude="../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/*.exe;../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/*.pdb" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
-      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Analysis.dll" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
-      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/otp.behaviours.json" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
-      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/$(_ErlangPackageTfm)/headers/**/*.hrl" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/headers/" />
-      <None Include="$(TargetDir)*.dll;$(TargetDir)*.json" Exclude="$(TargetDir)Erlang.LanguageServer.*" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/Erlang.LanguageServer.*" Exclude="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/*.exe;../Erlang.LanguageServer/bin/$(Configuration)/net10.0/*.pdb" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/Erlang.Analysis.dll" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/otp.behaviours.json" Pack="true" PackagePath="tools/net10.0/" />
+      <None Include="../Erlang.LanguageServer/bin/$(Configuration)/net10.0/headers/**/*.hrl" Pack="true" PackagePath="tools/net10.0/headers/" />
+      <None Include="$(TargetDir)*.dll;$(TargetDir)*.json" Exclude="$(TargetDir)Erlang.LanguageServer.*" Pack="true" PackagePath="tools/net10.0/" />
     </ItemGroup>
   </Target>
 </Project>
