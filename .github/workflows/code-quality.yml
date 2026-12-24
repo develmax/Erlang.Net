@@ -1,0 +1,30 @@
+name: Code quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: code-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    name: .NET analyzers and C# source layout
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      DOTNET_PROCESSOR_COUNT: '4'
+      DOTNET_DefaultStackSize: '2000000'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Analyze the compiler, CLI and their project references
+        run: dotnet build tools/Build/Erlang.Tool -c Release -m:1 -p:EnableNETAnalyzers=true -p:RunAnalyzersDuringBuild=true -warnaserror
+      - name: Check C# layout across the repository
+        run: dotnet run --project tools/Build/Erlang.Style -- --check .

@@ -1,9 +1,9 @@
-<img src="docs/brand/erlang-net.png" alt="Erlang.Net" width="96" />
+<img src="docs/brand/erlang-net.svg" alt="Erlang.Net" width="96" />
 
 # Erlang.Net
 
 [![Build and test](https://img.shields.io/github/actions/workflow/status/develmax/Erlang.Net/validate.yml?branch=main&label=build%20and%20test&logo=github)](https://github.com/develmax/Erlang.Net/actions/workflows/validate.yml)
-[![BEAM SHA-256](https://img.shields.io/github/actions/workflow/status/develmax/Erlang.Net/beam-sha256.yml?branch=main&label=BEAM%20SHA-256&logo=github)](https://github.com/develmax/Erlang.Net/actions/workflows/beam-sha256.yml)
+[![Code quality](https://github.com/develmax/Erlang.Net/actions/workflows/code-quality.yml/badge.svg?branch=main)](https://github.com/develmax/Erlang.Net/actions/workflows/code-quality.yml)
 [![Latest release](https://img.shields.io/github/v/release/develmax/Erlang.Net?label=release)](https://github.com/develmax/Erlang.Net/releases/latest)
 [![NuGet SDK](https://img.shields.io/nuget/v/Erlang.Net.Sdk?label=NuGet&logo=nuget)](https://www.nuget.org/packages/Erlang.Net.Sdk)
 [![SDK downloads](https://img.shields.io/nuget/dt/Erlang.Net.Sdk?label=SDK%20downloads)](https://www.nuget.org/packages/Erlang.Net.Sdk#versions-body-tab)

@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <PackageIcon>erlang-net.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../docs/brand/erlang-net.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
