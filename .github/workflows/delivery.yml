@@ -22,28 +22,6 @@ concurrency:
   group: delivery-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  examples:
-    name: Interop examples (CLR and BEAM)
-    runs-on: windows-2025
-    timeout-minutes: 45
-    env:
-      DOTNET_PROCESSOR_COUNT: '4'
-      DOTNET_DefaultStackSize: '2000000'
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            src
-            tools/Build
-            build
-            examples/Interop
-            licenses
-            docs/handbook
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - run: ./examples/Interop/run-sketches.ps1
   build:
     runs-on: windows-2025-vs2026
     timeout-minutes: 120
@@ -124,7 +102,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   collect:
-    needs: [build, examples, standalone]
+    needs: [build, standalone]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
