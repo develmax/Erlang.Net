@@ -55,7 +55,13 @@ async Task<string> Verify(SchedulerStrategy mode, uint seed)
         var reason = await watched.Process.Completion.WaitAsync(deadline);
         var down = await parent.ReceiveAsync<TupleTerm>(t => t as TupleTerm, deadline);
         if (!Term.A("killed").Equals(reason) || down == null ||
-            !down.Equals(Term.Tuple(Term.A("DOWN"), watched.Reference, Term.A("process"), watched.Process.Pid, reason)))
+            !down.Equals(Term.Tuple(
+                Term.A("DOWN"),
+                watched.Reference,
+                Term.A("process"),
+                watched.Process.Pid,
+                reason
+            )))
             throw new InvalidOperationException("Invalid monitor notification");
 
         runtime.Send(parent.Self, Term.I(1));

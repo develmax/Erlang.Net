@@ -15,6 +15,26 @@ internal sealed partial class RuntimeActorDispatcher
         internal TaskCompletionSource Done { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
+    // Worker lifecycle probes activate this exact signature through reflection.
+    internal RuntimeActorDispatcher(
+        int capacity,
+        RuntimeUserCpuAccounting? userCpu,
+        RuntimeMicrostateAccounting? microstates,
+        bool deferNormalWorkerStart,
+        RuntimeWorkerCreationPolicy? creation
+    )
+        : this(
+            capacity,
+            userCpu,
+            microstates,
+            deferNormalWorkerStart,
+            creation,
+            SchedulerStrategy.CompatibleScheduler,
+            0
+        )
+    {
+    }
+
     internal SchedulerStrategy Strategy
     {
         get

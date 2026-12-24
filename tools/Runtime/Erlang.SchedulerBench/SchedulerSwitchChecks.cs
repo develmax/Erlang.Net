@@ -125,7 +125,13 @@ internal static class SchedulerSwitchChecks
     {
         var actor = runtime.Spawn(async context =>
         {
-            await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("scheduler"), Term.I(2));
+            await runtime.Modules.Call(
+                context,
+                "erlang",
+                "process_flag",
+                Term.A("scheduler"),
+                Term.I(2)
+            );
             bool rejected = false;
             try
             {
@@ -136,8 +142,20 @@ internal static class SchedulerSwitchChecks
                 rejected = true;
             }
             Require(rejected && runtime.Scheduler == Compatible && runtime.OnlineSchedulerCount == lanes);
-            await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("scheduler"), Term.I(0));
-            await runtime.Modules.Call(context, "erlang", "system_flag", Term.A("schedulers_online"), Term.I(lanes - 1));
+            await runtime.Modules.Call(
+                context,
+                "erlang",
+                "process_flag",
+                Term.A("scheduler"),
+                Term.I(0)
+            );
+            await runtime.Modules.Call(
+                context,
+                "erlang",
+                "system_flag",
+                Term.A("schedulers_online"),
+                Term.I(lanes - 1)
+            );
             await runtime.SwitchSchedulerAsync(Deterministic);
             await runtime.SwitchSchedulerAsync(Compatible);
             Require(runtime.OnlineSchedulerCount == lanes - 1);
