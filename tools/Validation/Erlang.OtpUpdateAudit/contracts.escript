@@ -62,10 +62,11 @@ main([Directory]) ->
         {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
-    All = table_cases() ++ scalar_cases() ++ text_cases() ++ internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
+    All = invalid_target_cases() ++ service_cases() ++ boundary_cases() ++ table_cases() ++ scalar_cases() ++ text_cases() ++ internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,observe(M,F,A)} catch Class:Reason -> {Class,Reason} end]
             || {M,F,A} <- All ++ heap_cases()],
     Modules = lists:usort([M || {M,_,_} <- All]),
+    [] = [{M,F,length(A)} || [M,F,A,_] <- Rows, not lists:member({F,length(A)},M:module_info(exports))],
     Catalog = maps:from_list([{M, image(M)} || M <- Modules]),
     Root = code:root_dir(),
     {ok, Version} = file:read_file(filename:join([Root,"releases",erlang:system_info(otp_release),"OTP_VERSION"])),
@@ -455,3 +456,101 @@ table_cases() ->
         {code,get_object_code,[otp_contract_absent]},{code,module_status,[otp_contract_absent]},
         {file,format_error,[enoent]},{file,format_error,[eacces]}],
     [{ets,F,A} || {F,A} <- Ops] ++ Requests ++ More.
+
+boundary_cases() ->
+    Key = {audit, dictionary, 17},
+    [{lists,flatten,[[[a],[],[b,[c]]],[d]]},{lists,zip3,[[a,b],[1,2],[true,false]]},
+     {erlang,element,[2,{a,b}]},{erlang,apply,[fun erlang:abs/1,[-13]]},
+     {erlang,get,[Key]},{erlang,put,[Key,[a,42]]},{erlang,get,[Key]},
+     {erlang,get_keys,[[a,42]]},{erlang,put,[Key,other]},{erlang,erase,[Key]},
+     {erlang,erase,[Key]},{erlang,get_keys,[[a,42]]},
+     {erlang,whereis,[otp_audit_absent]},{erlang,whereis,[17]},
+     {erlang,fun_info_mfa,[fun erlang:abs/1]},{erlang,fun_info,[fun erlang:abs/1,arity]},
+     {erlang,fun_info,[fun erlang:abs/1,type]},{erlang,fun_info,[fun erlang:abs/1,module]},
+     {erlang,function_exported,[erlang,abs,1]},{erlang,function_exported,[erlang,otp_audit_absent,1]},
+     {erlang,garbage_collect,[]},{erlang,garbage_collect,[bad]},
+     {erlang,garbage_collect,[bad,[]]},{erlang,iolist_to_iovec,[[1,<<2,3>>,4]]},
+     {erlang,iolist_to_iovec,[[256]]},{erlang,term_to_iovec,[{ok,42}]},
+     {erlang,term_to_iovec,[{ok,42},[]]},{erlang,term_to_iovec,[ok,[bad]]},
+     {erlang,adler32,[<<"123456789">>]},{erlang,adler32,[1,[1,2,3]]},
+     {erlang,adler32_combine,[1,1,0]},{erlang,crc32,[<<"123456789">>]},
+     {erlang,crc32,[0,[1,2,3]]},{erlang,crc32_combine,[0,0,0]},
+     {erlang,phash2,[{ok,42}]},{erlang,phash2,[[1,2],256]},
+     {erlang,phash2,[a,0]},{erlang,phash,[ok,256]},
+     {erlang,decode_packet,[1,<<2,1,2,3>>,[]]},{erlang,decode_packet,[2,<<0,3,1>>,[]]},
+     {erlang,decode_packet,[4,<<0,0,0,8>>,[{packet_size,4}]]},
+     {binary,at,[<<0,255>>,1]},{binary,at,[<<0>>,-1]},
+     {binary,bin_to_list,[bad]},{binary,bin_to_list,[<<1>>,{1,1}]},
+     {binary,bin_to_list,[<<1>>,0,-1]},{binary,copy,[bad]},{binary,copy,[<<1>>,-1]},
+     {binary,decode_unsigned,[bad]},{binary,decode_unsigned,[<<1>>,bad]},
+     {binary,encode_unsigned,[-1]},{binary,encode_unsigned,[17,bad]},
+     {binary,encode_hex,[bad]},{binary,encode_hex,[<<255>>,bad]},
+     {binary,first,[<<>>]},{binary,last,[<<>>]},{binary,join,[[<<>>,bad],<<>>]},
+     {binary,list_to_bin,[[256]]},{binary,longest_common_prefix,[[]]},
+     {binary,longest_common_suffix,[[]]},{binary,part,[<<1>>,{0,2}]},
+     {binary,part,[<<1>>,1,1]},{binary,referenced_byte_size,[bad]}]
+    ++ [{binary,F,A} || F <- [match,matches,split],
+          A <- [[<<1>>,<<>>],[<<1>>,<<1>>,[{scope,{0,2}}]]]]
+    ++ [{binary,replace,[<<1>>,<<>>,<<2>>]},{binary,replace,[<<1>>,<<1>>,<<2>>,[bad]]}].
+
+service_cases() ->
+    Absent = otp_audit_absent,
+    [{ets,F,[Absent,'_',1]} || F <- [match,match_object,select,select_reverse]]
+    ++ [{ets,select_replace,[Absent,[]]},{ets,match_spec_compile,[bad]},
+        {ets,match_spec_run,[[a,b],bad]},{ets,give_away,[Absent,invalid,none]},
+        {ets,init_table,[Absent,bad]},{ets,fun2ms,[bad]}]
+    ++ [{dets,F,[Absent]} || F <- [first,sync,delete_all_objects]]
+    ++ [{dets,F,[Absent,42]} || F <- [delete,delete_object,lookup,member,next,slot,insert,insert_new,
+                                      info,match,match_object,match_delete,select,select_delete]]
+    ++ [{dets,F,[Absent,'_',2]} || F <- [match,match_object,select]]
+    ++ [{dets,lookup_keys,[Absent,[a,b]]},{dets,update_counter,[Absent,key,1]},
+        {dets,safe_fixtable,[Absent,true]}]
+    ++ [{timer,F,Args} || F <- [apply_after,apply_interval,apply_repeatedly],
+                          Args <- [[-1,fun erlang:node/0],[-1,fun erlang:abs/1,[-1]],[-1,erlang,abs,[-1]]]]
+    ++ [{timer,F,Args} || F <- [send_after,send_interval,exit_after],
+                          Args <- [[-1,hello],[-1,Absent,hello]]]
+    ++ [{timer,kill_after,[-1]},{timer,kill_after,[-1,Absent]},{timer,cancel,[bad]}]
+    ++ [{M,F,A} || M <- [gen_server,gen_statem,gen_event,erpc],
+                   {F,A} <- [{reqids_add,[bad,label,#{}]},{check_response,[message,bad]},
+                             {check_response,[message,#{},true]},{wait_response,[#{},0,true]},
+                             {receive_response,[#{},0,true]}]]
+    ++ [{erlang,F,[bad]} || F <- [cancel_timer,read_timer,unalias,demonitor,link,unlink,
+         spawn_request_abandon,ref_to_list,pid_to_list,port_to_list,unregister,resume_process,suspend_process]]
+    ++ [{erlang,F,[bad,[]]} || F <- [cancel_timer,read_timer,demonitor,link,suspend_process]]
+    ++ [{erlang,F,[-1,Absent,hello]} || F <- [send_after,start_timer]]
+    ++ [{erlang,F,[-1,Absent,hello,[]]} || F <- [send_after,start_timer]]
+    ++ [{erlang,send,[42,msg]},{erlang,send,[42,msg,[]]},{erlang,send_nosuspend,[42,msg]},
+        {erlang,send_nosuspend,[42,msg,[]]},{erlang,'!',[42,msg]},{erlang,register,[Absent,42]},
+        {erlang,monitor,[bad,42]},{erlang,monitor,[bad,42,[]]},{erlang,alias,[[bad]]},
+        {erlang,load_nif,[42,[]]},{erlang,make_fun,[bad,bad,-1]}].
+
+invalid_target_cases() ->
+    Missing = otp_audit_absent,
+    [{erlang,F,Args} || F <- [spawn,spawn_link,spawn_monitor],
+                        Args <- [[42],[42,42],[42,42,42],[42,42,42,42]]]
+    ++ [{erlang,F,[42]} || F <- [spawn_request,port_close,port_info,check_old_code,
+          module_loaded,get_module_info,processes_next,has_prepared_code_on_load]]
+    ++ [{erlang,F,["bad"]} || F <- [list_to_pid,list_to_port,list_to_ref]]
+    ++ [{erlang,F,[bad]} || F <- [monotonic_time,system_time,time_offset,unique_integer,
+          memory,system_monitor]]
+    ++ [{erlang,F,[42,42]} || F <- [port_call,port_command,port_connect,port_info,open_port,
+          check_process_code,get_module_info,group_leader,monitor_node,process_display,
+          system_monitor,system_profile]]
+    ++ [{erlang,F,[42,42,[]]} || F <- [port_call,port_command,port_control,check_process_code,monitor_node]]
+    ++ [{erlang,process_flag,[42,trap_exit,true]},{erlang,fun_info,[42]},
+        {erlang,fun_to_list,[42]},{erlang,fun_info_mfa,[42]},
+        {erlang,fun_info,[42,arity]},{erlang,apply,[42,[]]},{erlang,apply,[42,42,[]]},
+        {erlang,raise,[invalid,bad,[]]},{erlang,raise,[error,bad,invalid]},
+        {erlang,nif_error,[missing]},{erlang,nif_error,[missing,[]]},
+        {erlang,error,[example]},{erlang,error,[example,[]]},{erlang,error,[example,[],[]]},
+        {erlang,nodes,[]},{erlang,nodes,[connected]},{erlang,nodes,[connected,#{}]},
+        {erlang,module_loaded,[Missing]},{erlang,check_old_code,[Missing]},
+        {erlang,md5,[<<"abc">>]},{erlang,md5_update,[bad,<<>>]},{erlang,md5_final,[bad]}]
+    ++ [{file,F,[42]} || F <- [close,datasync,read_line,sync,truncate]]
+    ++ [{file,F,[42,A]} || {F,A} <- [{position,bof},{pread,[]},{pwrite,[]},{read,1},{write,<<>>}]]
+    ++ [{file,F,[42,0,A]} || {F,A} <- [{allocate,1},{pread,1},{pwrite,<<>>}]]
+    ++ [{file,advise,[42,0,1,normal]}]
+    ++ [{logger,get_process_metadata,[]},{logger,set_process_metadata,[#{audit=>1}]},
+        {logger,get_process_metadata,[]},{logger,update_process_metadata,[#{other=>2}]},
+        {logger,get_process_metadata,[]},{logger,unset_process_metadata,[]},
+        {logger,get_process_metadata,[]}].
