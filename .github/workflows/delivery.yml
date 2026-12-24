@@ -1,487 +1,59 @@
-name: Build and release Erlang.Net
+name: Erlang.Net editor packages
 on:
-  pull_request:
   push:
-    tags: ['v*']
-  workflow_dispatch:
-    inputs:
-      component:
-        description: 'Use a version tag to publish. Choose check for a dry run.'
-        type: choice
-        options: [check, all, nuget, packages, vscode, visualstudio, github]
-        default: check
-      package:
-        description: 'Optional exact NuGet ID for nuget or packages'
-        type: string
-env:
-  VERSION_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.1' }}
-  MARKETPLACE_PUBLISHER: ${{ vars.MARKETPLACE_PUBLISHER }}
+    branches: [release/editors-012]
+    tags: ['v0.1.2-editors.*']
 permissions:
   contents: read
-concurrency:
-  group: delivery-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  MARKETPLACE_PUBLISHER: ${{ vars.MARKETPLACE_PUBLISHER }}
 jobs:
-  build:
-    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
-    name: Build .NET 10 and verify both package targets
-    needs: solution-net11
-    runs-on: windows-2025-vs2026
-    timeout-minutes: 120
-    env:
-      DOTNET_PROCESSOR_COUNT: '4'
-      DOTNET_DefaultStackSize: '2000000'
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '11.0.100'
-      - uses: actions/download-artifact@v7
-        with:
-          name: feed-net11
-          path: artifacts/feed-net11
-      - name: Check inputs and locate the editor
-        env:
-          COMPONENT: ${{ inputs.component }}
-          PACKAGE: ${{ inputs.package }}
-        run: |
-          if ($env:COMPONENT -and $env:COMPONENT -ne 'check' -and $env:GITHUB_REF_TYPE -ne 'tag') { throw 'Select a version tag' }
-          if ($env:PACKAGE -and $env:COMPONENT -notin 'nuget','packages') { throw 'Package selection requires nuget or packages' }
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
-          if (!$vs) { throw 'Visual Studio 2026 required' }
-          "VS_ROOT=$vs" >> $env:GITHUB_ENV
-      - run: dotnet run --project tools/Build/Erlang.Delivery -- test
-      - run: dotnet run --no-build --project tools/Build/Erlang.Delivery -- build $env:VERSION_TAG --separate-examples
-      - name: Rehearse publication without credentials
-        env:
-          PACKAGE: ${{ inputs.package }}
-        run: |
-          $selection = @()
-          if ($env:PACKAGE) { $selection += $env:PACKAGE }
-          $ids = dotnet run --no-build --project tools/Build/Erlang.Delivery -- verify $env:VERSION_TAG artifacts/delivery @selection
-          if ($LASTEXITCODE -or !$ids) { throw 'Invalid distribution' }
-          "## $env:VERSION_TAG publication plan" >> $env:GITHUB_STEP_SUMMARY
-          "NuGet packages in dependency order ($($ids.Count))" >> $env:GITHUB_STEP_SUMMARY
-          $ids | ForEach-Object { "- $_" >> $env:GITHUB_STEP_SUMMARY }
-          Get-ChildItem artifacts/delivery/*.vsix | ForEach-Object { "- $($_.Name)" >> $env:GITHUB_STEP_SUMMARY }
-      - uses: actions/upload-artifact@v6
-        with:
-          name: distribution
-          path: artifacts/delivery/
-          if-no-files-found: error
-  solution-net11:
-    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
-    name: Build solution (.NET 11)
-    runs-on: windows-2025-vs2026
-    timeout-minutes: 90
-    env:
-      DOTNET_PROCESSOR_COUNT: '4'
-      DOTNET_DefaultStackSize: '2000000'
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '11.0.100'
-      - name: Select SDK 11 in this isolated checkout
-        run: |
-          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
-          dotnet --version
-      - name: Build the solution and exercise the hybrid application
-        env:
-          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
-          ErlangBuildNet11: 'true'
-          AnalysisLevel: '10.0'
-        run: |
-          dotnet run --project tools/Build/Erlang.Delivery -- test
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet run --no-build --project tools/Build/Erlang.Delivery -- pack11 $env:VERSION_TAG
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v6
-        with:
-          name: feed-net11
-          path: artifacts/feed-net11/
-          if-no-files-found: error
-          retention-days: 3
-  standalone:
-    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
-    name: Compiler (${{ matrix.rid }})
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { rid: win-x64, runner: windows-2025 }
-          - { rid: linux-x64, runner: ubuntu-24.04 }
-          - { rid: osx-arm64, runner: macos-latest }
-          - { rid: osx-x64, runner: macos-15-intel }
-    env:
-      DOTNET_PROCESSOR_COUNT: '4'
-      DOTNET_DefaultStackSize: '2000000'
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            src
-            build
-            tools/Build
-            licenses
-            docs/handbook
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - name: Publish self-contained compiler and test extracted archive
-        shell: pwsh
-        run: dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '11.0.100'
-      - name: Publish and test the .NET 11 standalone compiler
-        shell: pwsh
-        env:
-          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
-          ErlangBuildNet11: 'true'
-          AnalysisLevel: '10.0'
-        run: |
-          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
-          dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
-      - uses: actions/upload-artifact@v6
-        with:
-          name: standalone-${{ matrix.rid }}
-          path: artifacts/standalone/
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 3
   collect:
-    if: "!(github.ref_type == 'tag' && contains(github.ref_name, '-vsretry.'))"
-    needs: [build, solution-net11, standalone]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            src
-            tools/Build
-            licenses
-            docs/handbook
-            docs/brand
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - name: Only publish commits reachable from main
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .merge_base_commit.sha)
-          test "$base" = "$GITHUB_SHA" || { echo 'Select a tag on main'; exit 1; }
-      - uses: actions/download-artifact@v7
-        with:
-          name: distribution
-          path: artifacts/delivery
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: standalone-*
-          merge-multiple: true
-          path: artifacts/standalone
-      - name: Verify and combine existing outputs
-        run: |
-          dotnet run --project tools/Build/Erlang.Delivery -- collect "$VERSION_TAG"
-          cd artifacts/release
-          sha256sum -c SHA256SUMS
-          unzip -q "Erlang.Net-${VERSION_TAG#v}.zip" -d ../expanded
-          (cd ../expanded && sha256sum -c SHA256SUMS)
-          unzip -q "Erlang.Net-NuGet-${VERSION_TAG#v}.zip" -d ../feed
-          unzip -q "Erlang.Net-Symbols-${VERSION_TAG#v}.zip" -d ../feed
-          diff -qr ../delivery/nuget ../feed
-          ls -lh >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v6
-        with:
-          name: release-assets
-          path: artifacts/release/
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 7
-  publish-nuget:
-    needs: collect
-    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'nuget')
-    runs-on: windows-2025
-    timeout-minutes: 45
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: distribution
-          path: dist
-      - name: Verify downloaded files
-        shell: bash
-        run: cd dist && sha256sum -c SHA256SUMS
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - name: Exchange GitHub identity for a temporary NuGet key
-        if: vars.NUGET_USER != ''
-        uses: NuGet/login@v1
-        id: nuget
-        with:
-          user: ${{ vars.NUGET_USER }}
-      - name: Push NuGet packages with adjacent symbols
-        env:
-          KEY: ${{ steps.nuget.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
-          PACKAGE: ${{ inputs.package }}
-        run: |
-          if (!$env:KEY) { throw 'Missing NuGet credential' }
-          $version = $env:GITHUB_REF_NAME.Substring(1)
-          $ids = Get-Content dist/publish-order.txt | Where-Object { !$env:PACKAGE -or $_ -eq $env:PACKAGE }
-          if (!$ids) { throw 'Unknown package ID' }
-          foreach ($id in $ids) {
-            dotnet nuget push "dist/nuget/$id.$version.nupkg" --api-key $env:KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
-            if ($LASTEXITCODE) { throw "Push failed for $id" }
-          }
-  publish-packages:
-    needs: collect
-    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'packages')
-    runs-on: windows-2025
-    timeout-minutes: 45
-    environment: release
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: distribution
-          path: dist
-      - name: Verify downloaded files
-        shell: bash
-        run: cd dist && sha256sum -c SHA256SUMS
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.400'
-      - name: Mirror the same nupkg files to GitHub Packages
-        env:
-          KEY: ${{ github.token }}
-          PACKAGE: ${{ inputs.package }}
-        run: |
-          $version = $env:GITHUB_REF_NAME.Substring(1)
-          $ids = Get-Content dist/publish-order.txt | Where-Object { !$env:PACKAGE -or $_ -eq $env:PACKAGE }
-          if (!$ids) { throw 'Unknown package ID' }
-          $source = "https://nuget.pkg.github.com/$env:GITHUB_REPOSITORY_OWNER/index.json"
-          $env:NuGetPackageSourceCredentials_mirror = "Username=$env:GITHUB_ACTOR;Password=$env:KEY"
-          dotnet nuget add source $source --name mirror
-          if ($LASTEXITCODE) { throw 'Could not configure the ephemeral runner feed' }
-          foreach ($id in $ids) {
-            dotnet nuget push "dist/nuget/$id.$version.nupkg" --source mirror --api-key $env:KEY --skip-duplicate --no-symbols
-            if ($LASTEXITCODE) { throw "GitHub Packages push failed for $id" }
-          }
-  publish-vscode:
-    needs: collect
-    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'vscode')
-    runs-on: windows-2025
-    timeout-minutes: 45
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: distribution
-          path: dist
-      - name: Verify downloaded files
-        shell: bash
-        run: cd dist && sha256sum -c SHA256SUMS
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-      - name: Prepare vsce
-        env:
-          HAS_CODE_TOKEN: ${{ secrets.VSCE_PAT != '' }}
-        run: |
-          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
-          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
-          $version = if ($env:HAS_CODE_TOKEN -eq 'true') { '3.6.2' } else { '4.1.0' }
-          npm install --prefix "$env:RUNNER_TEMP/vsce" --no-audit --no-fund "@vscode/vsce@$version"
-          if ($LASTEXITCODE) { throw 'Cannot install vsce' }
-          "CODE_PUBLISHER=$env:RUNNER_TEMP/vsce/node_modules/.bin/vsce.cmd" >> $env:GITHUB_ENV
-      - name: Publish VS Code
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          $file = (Get-Item dist/Erlang.Net.VSCode-*.vsix).FullName
-          $auth = @()
-          if (!$env:VSCE_PAT) { $auth += '--oidc' }
-          & $env:CODE_PUBLISHER publish --packagePath $file --skip-duplicate @auth
-  publish-visualstudio:
-    needs: collect
-    if: >-
-      !cancelled() && github.ref_type == 'tag' &&
-      ((needs.collect.result == 'success' && !contains(github.ref_name, '-vsretry.') &&
-        (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'visualstudio')) ||
-       (needs.collect.result == 'skipped' && github.event_name == 'push' && !github.event.deleted && contains(github.ref_name, '-vsretry.')))
     runs-on: windows-2025-vs2026
-    timeout-minutes: 45
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
     steps:
-      - name: Resolve original release on main
-        id: source
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = $env:GITHUB_REF_NAME
-          if ($tag -cmatch '^(v\d+\.\d+\.\d+)-vsretry\.[1-9]\d*$') {
-            $tag = $Matches[1]
-            $base = gh api "repos/$env:GITHUB_REPOSITORY/compare/${tag}...main" --jq .merge_base_commit.sha
-            if ($LASTEXITCODE -or $base -cnotmatch '^[0-9a-f]{40}$') { throw 'Missing base commit' }
-            $sha = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha
-            if ($LASTEXITCODE -or $base -cne $sha) { throw 'Original tag must be on main' }
-            "retry=true" >> $env:GITHUB_OUTPUT
-            "sha=$sha" >> $env:GITHUB_OUTPUT
-            gh release download $tag -R $env:GITHUB_REPOSITORY -D dist -p SHA256SUMS -p marketplace.json -p "Erlang.Net.VisualStudio-$($tag.Substring(1)).vsix"
-            if ($LASTEXITCODE) { throw 'Missing release assets' }
-          } elseif ($tag -cnotmatch '^v\d+\.\d+\.\d+$') { throw 'Invalid version tag' }
-          "VS_VERSION=$($tag.Substring(1))" >> $env:GITHUB_ENV
       - uses: actions/checkout@v6
         with:
-          ref: ${{ steps.source.outputs.sha || github.sha }}
-          path: source
           persist-credentials: false
-          sparse-checkout: |
-            tools/Build
-            docs/handbook
-      - uses: actions/download-artifact@v7
-        if: steps.source.outputs.retry != 'true'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.400'
+      - name: Build and verify editor packages
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version '[18.0,19.0)' -property installationPath
+          dotnet build src/Integration/Erlang.LanguageServer -c Release -m:2 -v:q
+          if ($LASTEXITCODE) {throw 'server'}
+          mkdir dist
+          foreach ($file in Get-ChildItem src/Integration/Erlang.Net.Templates/content -Filter *.erlproj -Recurse) {
+            (Get-Content $file.FullName -Raw).Replace('Erlang.Net.Sdk/0.1.0','Erlang.Net.Sdk/0.1.1') | Set-Content $file.FullName
+          }
+          (Get-Content tools/Build/marketplace.json -Raw).Replace('"publisher": "Erlang.Net"','"publisher": "erlang-net"') | Set-Content dist/marketplace.json
+          foreach ($editor in 'VSCode','VisualStudio') {
+            $root = "src/Integration/Erlang.Net.$editor"
+            foreach ($name in 'package.json','extension.vsixmanifest','Pack.proj') {
+              if (Test-Path "$root/$name") { (Get-Content "$root/$name" -Raw).Replace('0.1.0','0.1.2') | Set-Content "$root/$name" }
+            }
+            dotnet msbuild "$root/Pack.proj" "-p:VsRoot=$vs" "-p:Destination=$pwd/out/$editor" -v:minimal
+            if ($LASTEXITCODE) {throw $editor}
+            $path = "$pwd/dist/Erlang.Net.$editor-0.1.2.vsix"
+            Copy-Item "out/$editor/*.vsix" $path
+            [IO.Compression.ZipFile]::ExtractToDirectory($path,"$pwd/test/$editor")
+            $m = [xml](Get-Content "test/$editor/extension.vsixmanifest" -Raw)
+            if ($m.PackageManifest.Metadata.Identity.Version -ne '0.1.2') {throw 'version'}
+            if ($editor -eq 'VSCode') {
+              if ($m.PackageManifest.Metadata.GalleryFlags -ne 'Public' -or (Get-Content test/VSCode/extension/package.json -Raw | ConvertFrom-Json).version -ne '0.1.2') {throw 'VS Code metadata'}
+            } else {
+              $arch = $m.PackageManifest.Installation.InstallationTarget.ProductArchitecture
+              if ('amd64' -notin $arch -or 'arm64' -notin $arch) {throw 'architectures'}
+              Get-Content test/VisualStudio/catalog.json
+              foreach ($kind in 'console','lib','test') {
+                if ((Get-Content "test/VisualStudio/ProjectTemplates/Erlang/$kind/ErlangProject.erlproj" -Raw) -notmatch 'Erlang.Net.Sdk/0.1.1') {throw 'template SDK'}
+              }
+            }
+          }
+      - shell: bash
+        run: cd dist && sha256sum *.vsix marketplace.json > SHA256SUMS
+      - uses: actions/upload-artifact@v7
         with:
           name: distribution
           path: dist
-      - name: Verify downloaded files
-        shell: bash
-        run: |
-          cd dist
-          if [[ "${{ steps.source.outputs.retry }}" == true ]]; then
-            for file in marketplace.json "Erlang.Net.VisualStudio-$VS_VERSION.vsix"; do
-              awk -v f="$file" 'length($1)==64 && $2==f {print $1 "  " f; n++} END {exit n!=1}' SHA256SUMS | sha256sum -c -
-            done
-          else
-            sha256sum -c SHA256SUMS
-          fi
-      - name: Locate VsixPublisher
-        run: |
-          $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
-          if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
-          if ($manifest.identity.internalName -cne 'ErlangNet' -or $manifest.overview -cne '../../docs/handbook/Editors.md') { throw 'Unexpected listing' }
-          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist/Erlang.Net.VisualStudio-$env:VS_VERSION.vsix").Path)
-          try {
-            $xml = [xml]::new()
-            $xml.XmlResolver = $null
-            $xml.Load($zip.GetEntry('extension.vsixmanifest').Open())
-            $id = $xml.PackageManifest.Metadata.Identity
-            if ($id.Id -cne 'Erlang.Net.VisualStudio.42f7a964-05e4-42eb-a31f-81b93c5c5361' -or
-                $id.Version -cne $env:VS_VERSION -or $id.Publisher -cne 'Erlang.Net') { throw 'Unexpected VSIX identity' }
-          } finally { $zip.Dispose() }
-          # 18.13.1091 fails uploads with VS30063 even after a successful OIDC exchange.
-          # https://github.com/madskristensen/publish-marketplace/issues/4
-          $version = '18.12.1606'
-          $dir = Join-Path $env:RUNNER_TEMP 'publisher'
-          $package = "$dir.nupkg"
-          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.vssdk.buildtools/$version/microsoft.vssdk.buildtools.$version.nupkg" -OutFile $package
-          dotnet nuget verify $package --all
-          if ($LASTEXITCODE) { throw 'Cannot verify signed VS publisher package' }
-          [IO.Compression.ZipFile]::ExtractToDirectory($package, $dir)
-          $tool = Join-Path $dir 'tools/VSSDK/bin/VsixPublisher.exe'
-          if (!(Test-Path -LiteralPath $tool -PathType Leaf)) { throw 'Missing pinned VsixPublisher' }
-          # Align the private copy's MSAL binding with the assembly bundled by BuildTools.
-          $msal = Join-Path (Split-Path $tool -Parent) 'lib\Microsoft.Identity.Client.dll'
-          if (Test-Path $msal) {
-            $assembly = [Reflection.AssemblyName]::GetAssemblyName($msal)
-            $config = [xml](Get-Content "$tool.config" -Raw)
-              $ns = 'urn:schemas-microsoft-com:asm.v1'
-            $manager = [Xml.XmlNamespaceManager]::new($config.NameTable)
-          $manager.AddNamespace('asm', $ns)
-          $binding = $config.SelectSingleNode('/configuration/runtime/asm:assemblyBinding', $manager)
-          if ($null -eq $binding) { throw 'Missing assembly binding section' }
-          $node = $binding.SelectSingleNode("*[*[local-name()='assemblyIdentity' and @name='Microsoft.Identity.Client']]")
-            if ($null -eq $node) {
-            $node = $config.CreateElement('dependentAssembly', $ns)
-            [void]$binding.AppendChild($node)
-          }
-            $node.psbase.InnerXml = "<assemblyIdentity xmlns='$ns' name='Microsoft.Identity.Client' publicKeyToken='0a613f4dd989e8ae' culture='neutral'/><bindingRedirect xmlns='$ns' oldVersion='0.0.0.0-$($assembly.Version)' newVersion='$($assembly.Version)'/>"
-            $config.Save("$tool.config")
-          }
-          "VS_PUBLISHER=$tool" >> $env:GITHUB_ENV
-          Write-Host "VsixPublisher $((Get-Item $tool).VersionInfo.FileVersion)"
-          Copy-Item dist/marketplace.json source/tools/Build/marketplace.json
-      - name: Publish Visual Studio
-        env:
-          TOKEN: ${{ secrets.VS_MARKETPLACE_PAT }}
-        run: |
-          $file = (Get-Item dist/Erlang.Net.VisualStudio-*.vsix).FullName
-          # Use the same versioned Marketplace exchange as microsoft/vscode-vsce v4.1.0.
-          $credential = $env:TOKEN
-          if (!$credential) {
-            if (!$env:ACTIONS_ID_TOKEN_REQUEST_URL -or !$env:ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
-              throw 'GitHub OIDC unavailable. Check id-token: write.'
-            }
-            $uri = [UriBuilder]$env:ACTIONS_ID_TOKEN_REQUEST_URL
-            $uri.Query = ($uri.Query.TrimStart('?') + '&audience=marketplace.visualstudio.com').TrimStart('&')
-            $headers = @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" }
-            $jwt = (Invoke-RestMethod -Uri $uri.Uri -Headers $headers -MaximumRedirection 0 -ErrorAction Stop).value
-            if (!$jwt) { throw 'GitHub returned no OIDC token' }
-            Write-Host "::add-mask::$jwt"
-            $headers = @{ Authorization = "FederatedToken $jwt"; Accept = 'application/json' }
-            $body = @{ publisherName = $env:MARKETPLACE_PUBLISHER } | ConvertTo-Json -Compress
-            $endpoint = 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1'
-            $credential = (Invoke-RestMethod -Uri $endpoint -Method Post -Headers $headers -Body $body -ContentType 'application/json' -MaximumRedirection 0 -ErrorAction Stop).credential
-            if (!$credential) { throw 'Marketplace returned no publishing credential' }
-            Write-Host "::add-mask::$credential"
-          }
-          $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("OAuth:$credential"))
-          Write-Host "::add-mask::$basic"
-          $url = "https://marketplace.visualstudio.com/_apis/gallery/publishers/$env:MARKETPLACE_PUBLISHER/extensions/ErlangNet?api-version=7.2-preview.1"
-          $response = Invoke-WebRequest -Uri $url -Headers @{Authorization="Basic $basic";Accept='application/json'} -SkipHttpErrorCheck -MaximumRedirection 0
-          Write-Host "Gallery lookup HTTP $($response.StatusCode)"
-          if ($response.StatusCode -notin 200,404) { throw 'Cannot check Marketplace listing' }
-          if ($response.StatusCode -eq 200) {
-            $listing = $response.Content | ConvertFrom-Json
-            if ($listing.versions.version -contains $env:VS_VERSION) { throw 'Version already exists. Verify before retrying.' }
-          }
-          & $env:VS_PUBLISHER publish -payload $file -publishManifest source/tools/Build/marketplace.json -personalAccessToken $credential
-          if ($LASTEXITCODE) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
-  publish-github:
-    needs: collect
-    if: github.ref_type == 'tag' && !contains(github.ref_name, '-vsretry.') && (github.event_name == 'push' || inputs.component == 'all' || inputs.component == 'github')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    environment: release
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: release-assets
-          path: dist
-      - name: Verify downloaded files
-        shell: bash
-        run: cd dist && sha256sum -c SHA256SUMS
-      - name: Publish all archives with generated release notes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes dist/*
