@@ -407,7 +407,9 @@ jobs:
           if ($LASTEXITCODE) { throw 'Cannot verify signed VS publisher package' }
           [IO.Compression.ZipFile]::ExtractToDirectory($package, $dir)
           $tools = @(Get-ChildItem $dir -Filter VsixPublisher.exe -Recurse)
-          if ($tools.Count -ne 1) { throw 'Expected one VsixPublisher executable' }
+          if (!$tools.Count) { throw 'VsixPublisher missing from BuildTools' }
+          # BuildTools ships multiple copies. Select the first as in publish-marketplace.
+          Write-Host "Using $($tools[0].FullName) from $($tools.Count) publisher binaries"
           $tool = $tools[0].FullName
           # Align the private copy's MSAL binding with the assembly bundled by BuildTools.
           $msal = Join-Path $tools[0].DirectoryName 'lib\Microsoft.Identity.Client.dll'
