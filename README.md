@@ -1,4 +1,4 @@
-<img src="docs/brand/erlang-net.png" alt="Erlang.Net" width="96" />
+<img src="docs/brand/erlang-net.svg" alt="Erlang.Net" width="96" />
 
 # Erlang.Net
 

@@ -40,6 +40,7 @@
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"
          TargetType="Library" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
     <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="../../../docs/brand/erlang-net.png" DestinationFolder="$(ServerStage)" />
     <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)\Erlang.Net.VS2026.vsix" Overwrite="true" />
   </Target>
 </Project>

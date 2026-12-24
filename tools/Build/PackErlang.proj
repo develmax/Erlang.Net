@@ -23,6 +23,6 @@
   </ItemGroup>
   <Target Name="Pack">
     <MSBuild Projects="@(PackageProject)" Targets="Pack" BuildInParallel="false"
-             Properties="Configuration=$(Configuration);NoBuild=true;PackageOutputPath=$(PackageOutputPath);UseInstalledPackage=false" />
+             Properties="CustomAfterMicrosoftCommonTargets=$(MSBuildThisFileDirectory)PackageIcon.targets;Configuration=$(Configuration);NoBuild=true;PackageOutputPath=$(PackageOutputPath);UseInstalledPackage=false" />
   </Target>
 </Project>

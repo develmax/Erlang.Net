@@ -116,6 +116,7 @@ internal static class ReleasePlan
             string Field(string key) => meta.Elements().Single(x => x.Name.LocalName == key).Value;
             if (Field("id") != name || Field("version") != version)
                 throw new InvalidDataException(DeliveryErrors.Package + ": " + path);
+            VerifyIcon(zip, Field("icon"), "erlang-net.png");
             var deps = new Dictionary<string, string>();
             foreach (var node in meta.Descendants().Where(x => x.Name.LocalName == "dependency"))
             {
@@ -148,9 +149,14 @@ internal static class ReleasePlan
 
         Stream Read(string key) => zip.GetEntry(key)?.Open() ?? throw new InvalidDataException(DeliveryErrors.Extension + ": " + key);
         using var manifest = Read("extension.vsixmanifest");
-        var identity = XElement.Load(manifest).Descendants().Single(x => x.Name.LocalName == "Identity");
+        var document = XElement.Load(manifest);
+        var identity = document.Descendants().Single(x => x.Name.LocalName == "Identity");
         var publisher = identity.Attribute("Publisher")!.Value;
         if (identity.Attribute("Version")!.Value != version || publisher != Publisher())
+            throw new InvalidDataException(DeliveryErrors.Extension);
+        string icon = code ? "extension/erlang-net.png" : "erlang-net.png";
+        VerifyIcon(zip, document.Descendants().Single(x => x.Name.LocalName == "Icon").Value, icon);
+        if (!document.Descendants().Any(x => (string?)x.Attribute("Type") == "Microsoft.VisualStudio.Services.Icons.Default" && (string?)x.Attribute("Path") == icon))
             throw new InvalidDataException(DeliveryErrors.Extension);
         using var server = Read((code ? "extension/" : "") + "server/Erlang.LanguageServer.dll");
         if (code)
@@ -158,7 +164,8 @@ internal static class ReleasePlan
             using var data = Read("extension/package.json");
             using var json = JsonDocument.Parse(data);
             var meta = json.RootElement;
-            if (meta.GetProperty("version").GetString() != version || meta.GetProperty("publisher").GetString() != publisher ||
+            if (meta.GetProperty("icon").GetString() != "erlang-net.png" ||
+                meta.GetProperty("version").GetString() != version || meta.GetProperty("publisher").GetString() != publisher ||
                 meta.GetProperty("name").GetString() != identity.Attribute("Id")!.Value)
                 throw new InvalidDataException(DeliveryErrors.Extension);
         }
@@ -171,6 +178,16 @@ internal static class ReleasePlan
             foreach (string kind in new[] { "console", "lib", "test" })
                 Read($"ProjectTemplates/Erlang/{kind}.zip").Dispose();
         }
+    }
+
+    private static void VerifyIcon(ZipArchive zip, string actual, string expected)
+    {
+        if (actual != expected || zip.GetEntry(expected) is not { } entry)
+            throw new InvalidDataException("Missing icon " + expected);
+        using var stream = entry.Open();
+        using var source = File.OpenRead("docs/brand/erlang-net.png");
+        if (!SHA256.HashData(stream).SequenceEqual(SHA256.HashData(source)))
+            throw new InvalidDataException("Unexpected icon " + expected);
     }
 
     internal static void WriteChecksums(string root) =>
