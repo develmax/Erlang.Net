@@ -72,10 +72,13 @@ internal static class Distribution
                 if (Path.GetFileName(path) == "template.json")
                 {
                     var config = System.Text.Json.Nodes.JsonNode.Parse(text)!.AsObject();
-                    config.Add("symbols", System.Text.Json.Nodes.JsonNode.Parse("""
+                    config.Add(
+                        "symbols",
+                        System.Text.Json.Nodes.JsonNode.Parse("""
                         {"Framework":{"type":"parameter","datatype":"choice","defaultValue":"net10.0",
                         "replaces":"net10.0","choices":[{"choice":"net10.0"},{"choice":"net11.0"}]}}
-                        """));
+                        """)
+                    );
                     File.WriteAllText(path, config.ToJsonString());
                     continue;
                 }
@@ -124,8 +127,10 @@ internal static class Distribution
         var cache = Directory.CreateDirectory(Output + "-consumer-cache").FullName;
         try
         {
-            File.WriteAllText(Path.Combine(work.FullName, "global.json"),
-                System.Text.Json.JsonSerializer.Serialize(new { sdk = new { version = sdk, rollForward = "latestPatch" } }));
+            File.WriteAllText(
+                Path.Combine(work.FullName, "global.json"),
+                System.Text.Json.JsonSerializer.Serialize(new { sdk = new { version = sdk, rollForward = "latestPatch" } })
+            );
             foreach (string sample in new[] { "SdkOrders", "SdkPricing" })
             {
                 string source = "examples/" + sample;

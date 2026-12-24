@@ -12,14 +12,17 @@ internal static class DeliveryTests
         const string project = "src/Integration/Erlang.Net.Sdk/Erlang.Net.Sdk.csproj";
         var projectBytes = File.ReadAllBytes(project);
         var original = File.ReadAllBytes(sdk);
-        Reject<OperationCanceledException>(() => Distribution.Stamp("3.2.1", () =>
+        Reject<OperationCanceledException>(() => Distribution.Stamp(
+            "3.2.1",
+            () =>
         {
             Assert(File.ReadAllText(sdk).Contains("[3.2.1]"));
             Assert(File.ReadAllText(sdk).Contains("tools/$(TargetFramework)/Erlang.Net.Sdk.dll"));
             Assert(File.ReadAllText("src/Integration/Erlang.Net.Templates/content/console/.template.config/template.json").Contains("net11.0"));
             Assert(File.ReadAllText(project).Contains("tools/adapter/net"));
             throw new OperationCanceledException();
-        }));
+        }
+        ));
         Assert(projectBytes.SequenceEqual(File.ReadAllBytes(project)));
         Assert(original.SequenceEqual(File.ReadAllBytes(sdk)));
         var graph = new Dictionary<string, Dictionary<string, string>>

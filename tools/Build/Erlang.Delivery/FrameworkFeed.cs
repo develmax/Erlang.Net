@@ -43,13 +43,16 @@ internal static class FrameworkFeed
     private static XElement ReadSpec(ZipArchive zip)
     {
         using var stream = Spec(zip).Open();
+
         return XElement.Load(stream);
     }
 
     private static (string, string) Identity(XElement root)
     {
         var meta = root.Elements().Single(x => x.Name.LocalName == "metadata");
+
         string Field(string name) => meta.Elements().Single(x => x.Name.LocalName == name).Value;
+
         return (Field("id"), Field("version"));
     }
 

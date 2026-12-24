@@ -9,12 +9,15 @@ else if (args is ["build", _] or ["build", _, "--separate-examples"])
 else if (args is ["pack11", _])
 {
     string version = ReleasePlan.VersionOf(args[1]);
-    Distribution.Stamp(version, () =>
+    Distribution.Stamp(
+        version,
+        () =>
     {
         string[] flags = ["-m:1", "-p:Version=" + version, "-p:PackageVersion=" + version, "-p:AnalysisLevel=10.0"];
         Distribution.Run(["dotnet", "build", "Erlang.Net.slnx", "-c", "Release", .. flags]);
         Distribution.Run(["dotnet", "msbuild", "tools/Build/PackErlang.proj", "-p:PackageOutputPath=" + Path.GetFullPath("artifacts/feed-net11"), .. flags]);
-    });
+    }
+    );
 }
 else if (args is ["standalone", _, _])
 {

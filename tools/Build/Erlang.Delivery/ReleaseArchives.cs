@@ -83,11 +83,11 @@ internal static class ReleaseArchives
             throw new IOException(DeliveryErrors.Dirty + Assets);
         Directory.CreateDirectory(Assets);
         foreach (var suffix in new[] { "", "-net11.0" })
-        foreach (var rid in Targets)
-        {
-            string file = Archive(version, rid, suffix);
-            File.Copy(Path.Combine(StandaloneFolder, file), Path.Combine(Assets, file));
-        }
+            foreach (var rid in Targets)
+            {
+                string file = Archive(version, rid, suffix);
+                File.Copy(Path.Combine(StandaloneFolder, file), Path.Combine(Assets, file));
+            }
         foreach (string file in new[] { "packages.json", "publish-order.txt", "marketplace.json",
             $"Erlang.Net.VSCode-{version}.vsix", $"Erlang.Net.VisualStudio-{version}.vsix" })
             File.Copy(Path.Combine(DistributionFolder, file), Path.Combine(Assets, file));

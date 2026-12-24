@@ -1,6 +1,6 @@
 # Project progress
 
-[Dual-target delivery](handbook/Releases.md) builds .NET 10 and .NET 11 in separate checkouts and checks combined packages with both SDKs. See the [validation checkpoint](validation/part-2691/README.md).
+[Dual-target delivery](handbook/Releases.md) builds .NET 10 and .NET 11 in separate checkouts and checks combined packages with both SDKs. See the [validation checkpoint](validation/part-2692/README.md).
 
 [Release setup](handbook/Releases.md) now covers automated tag publication with GitHub OIDC, separate component retries and a C# distribution verifier.
 
