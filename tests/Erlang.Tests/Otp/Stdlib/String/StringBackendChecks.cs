@@ -40,9 +40,11 @@ internal static class StringBackendChecks
         if (!jaro)
             Require(rows.Cast<TupleTerm>().Select(row => (((Atom)row.Items[0]).Name, Cons.Items(row.Items[1]).Count())).Distinct().Count() == StringModule.Exports.Count);
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        // A single interpreted Jaro row can outlast the generic host smoke deadline.
+        TimeSpan deadline = jaro && !managed ? BeamJaroDeadline : RuntimeNodeFoundationHostActorParameters.Deadline;
         foreach (Term[] batch in rows.Chunk(jaro ? 1 : CasesPerActorCommand))
         {
-            await actor.InvokeAsync(async context =>
+            await actor.InvokeWithDeadline500Async(async context =>
             {
                 foreach (TupleTerm row in batch)
                 {
@@ -63,7 +65,7 @@ internal static class StringBackendChecks
                 }
 
                 return true;
-            });
+            }, deadline);
         }
         if (!jaro)
             await actor.InvokeAsync(async context =>
