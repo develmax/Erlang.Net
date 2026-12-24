@@ -161,6 +161,8 @@ internal static class ReleasePlan
         using var server = Read((code ? "extension/" : "") + "server/Erlang.LanguageServer.dll");
         if (code)
         {
+            if (!document.Descendants().Any(x => x.Name.LocalName == "GalleryFlags" && x.Value.Split(' ').Contains("Public")))
+                throw new InvalidDataException(DeliveryErrors.Extension);
             using var data = Read("extension/package.json");
             using var json = JsonDocument.Parse(data);
             var meta = json.RootElement;
@@ -173,6 +175,9 @@ internal static class ReleasePlan
         {
             using var config = JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(path)!, "marketplace.json")));
             if (config.RootElement.GetProperty("publisher").GetString() != Publisher())
+                throw new InvalidDataException(DeliveryErrors.Extension);
+            var architectures = document.Descendants().Where(x => x.Name.LocalName == "ProductArchitecture").Select(x => x.Value);
+            if (!architectures.ToHashSet().SetEquals(["amd64", "arm64"]))
                 throw new InvalidDataException(DeliveryErrors.Extension);
             using var library = Read("Erlang.Net.VisualStudio.dll");
             using var installer = Read("manifest.json");

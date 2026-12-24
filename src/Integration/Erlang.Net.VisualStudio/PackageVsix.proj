@@ -16,6 +16,6 @@
       <Output TaskParameter="ContentFiles" ItemName="Payload" />
     </ReadFileManifest>
     <GenerateFileManifest FileItems="@(Payload)" FileManifest="$(Stage).files.json" />
-    <Exec Command="&quot;$(VsRoot)\VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe&quot; package -outputPath &quot;$(PackageFile)&quot; -sourceManifest &quot;$(Stage)\extension.vsixmanifest&quot; -files &quot;$(Stage).files.json&quot; -compressionLevel Normal -targetSdkVersion 18.0 -is64BitBuild -setupProductArch amd64" />
+    <Exec Command="&quot;$(VsRoot)\VSSDK\VisualStudioIntegration\Tools\Bin\VsixUtil.exe&quot; package -outputPath &quot;$(PackageFile)&quot; -sourceManifest &quot;$(Stage)\extension.vsixmanifest&quot; -files &quot;$(Stage).files.json&quot; -compressionLevel Normal -targetSdkVersion 18.0 -is64BitBuild" />
   </Target>
 </Project>

@@ -326,7 +326,7 @@ jobs:
           $file = (Get-Item dist/Erlang.Net.VSCode-*.vsix).FullName
           $auth = @()
           if (!$env:VSCE_PAT) { $auth += '--oidc' }
-          & $env:CODE_PUBLISHER publish --packagePath $file --skip-duplicate @auth
+          & $env:CODE_PUBLISHER publish --packagePath $file @auth
   publish-visualstudio:
     needs: collect
     if: >-
@@ -387,7 +387,7 @@ jobs:
         run: |
           $manifest = Get-Content dist/marketplace.json -Raw | ConvertFrom-Json
           if (!$env:MARKETPLACE_PUBLISHER -or $manifest.publisher -cne $env:MARKETPLACE_PUBLISHER) { throw 'Publisher mismatch' }
-          if ($manifest.identity.internalName -cne 'ErlangNet' -or $manifest.overview -cne '../../docs/handbook/Editors.md') { throw 'Unexpected listing' }
+          if ($manifest.identity.internalName -cne 'ErlangNet' -or $manifest.overview -cne '../../docs/handbook/VisualStudio.md') { throw 'Unexpected listing' }
           $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist/Erlang.Net.VisualStudio-$env:VS_VERSION.vsix").Path)
           try {
             $xml = [xml]::new()
