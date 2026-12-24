@@ -1,7 +1,9 @@
 <Project>
   <PropertyGroup>
-    <ErlangToolPath Condition="'$(ErlangToolPath)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Tool.dll')">$(MSBuildThisFileDirectory)../tools/net10.0/Erlang.Tool.dll</ErlangToolPath>
-    <ErlangToolPath Condition="'$(ErlangToolPath)' == ''">$(MSBuildThisFileDirectory)../tools/Build/Erlang.Tool/bin/$(Configuration)/$(TargetFramework)/Erlang.Tool.dll</ErlangToolPath>
+    <_ErlangCliTfm>net10.0</_ErlangCliTfm>
+    <_ErlangCliTfm Condition="'$(ErlangBuildNet11)' == 'true' or '$(TargetFramework)' == 'net11.0'">net11.0</_ErlangCliTfm>
+    <ErlangToolPath Condition="'$(ErlangToolPath)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/$(_ErlangCliTfm)/Erlang.Tool.dll')">$(MSBuildThisFileDirectory)../tools/$(_ErlangCliTfm)/Erlang.Tool.dll</ErlangToolPath>
+    <ErlangToolPath Condition="'$(ErlangToolPath)' == ''">$(MSBuildThisFileDirectory)../tools/Build/Erlang.Tool/bin/$(Configuration)/$(_ErlangCliTfm)/Erlang.Tool.dll</ErlangToolPath>
     <ErlangPreprocessEnabled Condition="'$(ErlangPreprocessEnabled)' == ''">true</ErlangPreprocessEnabled>
   </PropertyGroup>
   <Target Name="ErlangCollect" Condition="'$(ErlangPreprocessEnabled)' == 'true'">

@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <_ErlangPackageTfm>net10.0</_ErlangPackageTfm>
+    <_ErlangPackageTfm Condition="'$(ErlangBuildNet11)' == 'true'">net11.0</_ErlangPackageTfm>
+  </PropertyGroup>
   <Import Project="../../../src/RuntimePackages.props" />
   <PropertyGroup>
     <IsPackable>true</IsPackable>
@@ -11,7 +15,7 @@
   <ItemGroup>
     <Reference Include="Microsoft.Build.Framework" HintPath="$(MSBuildBinPath)/Microsoft.Build.Framework.dll" Private="false" />
     <Reference Include="Microsoft.Build.Utilities.Core" HintPath="$(MSBuildBinPath)/Microsoft.Build.Utilities.Core.dll" Private="false" />
-    <None Include="bin/$(Configuration)/$(TargetFramework)/Erlang.Build.Tasks.dll" Pack="true" PackagePath="tools/net10.0/" />
+    <None Include="bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Build.Tasks.dll" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
     <None Update="Erlang.Build.Tasks.targets" Pack="true" PackagePath="build/" />
   </ItemGroup>
 </Project>

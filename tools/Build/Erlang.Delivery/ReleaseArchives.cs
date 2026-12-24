@@ -9,15 +9,20 @@ internal static class ReleaseArchives
     private const string DistributionFolder = "artifacts/delivery";
     private const string Assets = "artifacts/release";
 
-    private static string Archive(string version, string rid) =>
-        $"Erlang.Net.Tool-{version}-{rid}" + (rid.StartsWith("win-") ? ".zip" : ".tar.gz");
+    private static string Archive(string version, string rid, string suffix) =>
+        $"Erlang.Net.Tool-{version}{suffix}-{rid}" + (rid.StartsWith("win-") ? ".zip" : ".tar.gz");
 
     internal static void Standalone(string version, string rid)
     {
         if (!Targets.Contains(rid) || rid != RuntimeInformation.RuntimeIdentifier)
             throw new InvalidDataException(DeliveryErrors.Integrity + ": " + rid);
-        const string stage = "artifacts/compiler";
-        const string extracted = "artifacts/unpacked";
+#if NET11_0
+        const string suffix = "-net11.0";
+#else
+        const string suffix = "";
+#endif
+        const string stage = "artifacts/compiler" + suffix;
+        const string extracted = "artifacts/unpacked" + suffix;
         if (Directory.Exists(stage) || Directory.Exists(extracted))
             throw new IOException(DeliveryErrors.Dirty + stage);
         Directory.CreateDirectory(StandaloneFolder);
@@ -35,7 +40,7 @@ internal static class ReleaseArchives
         foreach (string notice in Directory.GetFiles("licenses", "*.txt"))
             if (!Path.GetFileName(notice).Equals("LICENSE.local.txt", StringComparison.OrdinalIgnoreCase))
                 File.Copy(notice, Path.Combine(stage, "licenses", Path.GetFileName(notice)));
-        string path = Path.Combine(StandaloneFolder, Archive(version, rid));
+        string path = Path.Combine(StandaloneFolder, Archive(version, rid, suffix));
         Directory.CreateDirectory(extracted);
         if (OperatingSystem.IsWindows())
         {
@@ -77,9 +82,10 @@ internal static class ReleaseArchives
         if (Directory.Exists(Assets))
             throw new IOException(DeliveryErrors.Dirty + Assets);
         Directory.CreateDirectory(Assets);
+        foreach (var suffix in new[] { "", "-net11.0" })
         foreach (var rid in Targets)
         {
-            string file = Archive(version, rid);
+            string file = Archive(version, rid, suffix);
             File.Copy(Path.Combine(StandaloneFolder, file), Path.Combine(Assets, file));
         }
         foreach (string file in new[] { "packages.json", "publish-order.txt", "marketplace.json",

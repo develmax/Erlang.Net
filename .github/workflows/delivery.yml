@@ -83,10 +83,21 @@ jobs:
           '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
           dotnet --version
       - name: Build the solution and exercise the hybrid application
+        env:
+          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
+          ErlangBuildNet11: 'true'
+          AnalysisLevel: '10.0'
         run: |
-          dotnet build Erlang.Net.slnx -c Release -m:1 -p:ErlangBuildNet11=true -p:AnalysisLevel=10.0
+          dotnet run --project tools/Build/Erlang.Delivery -- pack11 $env:VERSION_TAG
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: feed-net11
+          path: artifacts/feed-net11/
+          if-no-files-found: error
+          retention-days: 3
   standalone:
     name: Compiler (${{ matrix.rid }})
     runs-on: ${{ matrix.runner }}
@@ -108,6 +119,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             src
+            build
             tools/Build
             licenses
             docs/handbook
@@ -117,6 +129,18 @@ jobs:
       - name: Publish self-contained compiler and test extracted archive
         shell: pwsh
         run: dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Publish and test the .NET 11 standalone compiler
+        shell: pwsh
+        env:
+          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
+          ErlangBuildNet11: 'true'
+          AnalysisLevel: '10.0'
+        run: |
+          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+          dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
       - uses: actions/upload-artifact@v6
         with:
           name: standalone-${{ matrix.rid }}

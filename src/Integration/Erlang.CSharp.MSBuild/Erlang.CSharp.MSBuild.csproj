@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <_ErlangPackageTfm>net10.0</_ErlangPackageTfm>
+    <_ErlangPackageTfm Condition="'$(ErlangBuildNet11)' == 'true'">net11.0</_ErlangPackageTfm>
+  </PropertyGroup>
   <PropertyGroup><PackageId>Erlang.Net.CSharp</PackageId><Version>0.1.0</Version><PackageLicenseExpression>Apache-2.0</PackageLicenseExpression><Description>Erlang runtime, compiler and MSBuild preprocessor.</Description><IncludeBuildOutput>false</IncludeBuildOutput><ErlangBundleSymbols>true</ErlangBundleSymbols><PackageReadmeFile>README.md</PackageReadmeFile></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../tools/Build/Erlang.Tool/Erlang.Tool.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
@@ -14,14 +18,14 @@
     <None Include="../../../build/Erlang.Beam.Application.targets" Pack="true" PackagePath="buildTransitive/Erlang.Beam.Application.targets" />
     <None Include="../../../build/Erlang.Beam.Source.targets" Pack="true" PackagePath="buildTransitive/Erlang.Beam.Source.targets" />
     <None Include="../../../build/Erlang.Library.targets" Pack="true" PackagePath="buildTransitive/Erlang.Library.targets" />
-    <None Include="../../../tools/Build/Erlang.Tool/bin/$(Configuration)/net10.0/*.dll;../../../tools/Build/Erlang.Tool/bin/$(Configuration)/net10.0/*.json" Pack="true" PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/Build/Erlang.Tool/bin/$(Configuration)/$(_ErlangPackageTfm)/*.dll;../../../tools/Build/Erlang.Tool/bin/$(Configuration)/$(_ErlangPackageTfm)/*.json" Pack="true" PackagePath="tools/$(_ErlangPackageTfm)/" />
   </ItemGroup>
   <!-- Evaluate generated tool files after Build, including the first pack on a clean checkout. -->
   <Target Name="CollectBeamBuildPackageFiles" BeforeTargets="_GetPackageFiles">
-    <Error Condition="!Exists('../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/net10.0/Erlang.BeamBuild.dll') or !Exists('../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/net10.0/Erlang.BeamBuild.runtimeconfig.json')" Text="Build Erlang.BeamBuild before packing the source compiler integration." />
+    <Error Condition="!Exists('../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.BeamBuild.dll') or !Exists('../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.BeamBuild.runtimeconfig.json')" Text="Build Erlang.BeamBuild before packing the source compiler integration." />
     <ItemGroup>
-      <None Include="../../Runtime/Erlang.Terms/bin/$(Configuration)/net10.0/Erlang.Terms.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/net10.0/Erlang.Runtime.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/net10.0/Erlang.Runtime.Bundle.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/net10.0/Erlang.Beam.Format.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/net10.0/Erlang.Runtime.Beam.dll;../../Otp/Managed/Erlang.Otp.Stdlib/bin/$(Configuration)/net10.0/Erlang.Otp.Stdlib.dll;../../Otp/Managed/Erlang.Otp.Kernel/bin/$(Configuration)/net10.0/Erlang.Otp.Kernel.dll;../../Runtime/Erlang.Runtime.Clr/bin/$(Configuration)/net10.0/Erlang.Runtime.Clr.dll;../../Otp/Managed/Erlang.Otp.Behaviours/bin/$(Configuration)/net10.0/Erlang.Otp.Behaviours.dll;../../Runtime/Erlang.Serialization/bin/$(Configuration)/net10.0/Erlang.Serialization.dll" Pack="true" PackagePath="lib/net10.0/" />
-      <None Include="../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/net10.0/*.dll;../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/net10.0/*.json" Pack="true" PackagePath="tools/beam/net10.0/" />
+      <None Include="../../Runtime/Erlang.Terms/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Terms.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Runtime.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Runtime.Bundle.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Beam.Format.dll;../../Runtime/Erlang.Runtime/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Runtime.Beam.dll;../../Otp/Managed/Erlang.Otp.Stdlib/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Otp.Stdlib.dll;../../Otp/Managed/Erlang.Otp.Kernel/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Otp.Kernel.dll;../../Runtime/Erlang.Runtime.Clr/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Runtime.Clr.dll;../../Otp/Managed/Erlang.Otp.Behaviours/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Otp.Behaviours.dll;../../Runtime/Erlang.Serialization/bin/$(Configuration)/$(_ErlangPackageTfm)/Erlang.Serialization.dll" Pack="true" PackagePath="lib/$(_ErlangPackageTfm)/" />
+      <None Include="../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/$(_ErlangPackageTfm)/*.dll;../../../tools/Build/Erlang.BeamBuild/bin/$(Configuration)/$(_ErlangPackageTfm)/*.json" Pack="true" PackagePath="tools/beam/$(_ErlangPackageTfm)/" />
     </ItemGroup>
   </Target>
 </Project>
