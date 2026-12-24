@@ -18,3 +18,29 @@ assert.equal(blocks(source).length, 5);
 assert.equal(blocks('// erl {x}\n "erl {x}" /* erl {x} */').length, 0);
 assert.equal(blocks('erl { receive {x, Y} -> "}" % }\n end }')[0].tokens.filter(t => t.kind === 0).length, 2);
 console.log('PASS editor regions, capture references and stale map rejection');
+
+// Model a workspace where search ignores the entire obj directory.
+async function verifyExcludedMaps() {
+    const { bindingMaps } = require('../../src/Integration/Erlang.Net.VSCode/inline');
+    const uri = fsPath => ({ fsPath, path: fsPath });
+    const vscode = {
+        Uri: { joinPath: (base, ...parts) => uri(path.resolve(base.fsPath, ...parts)) },
+        FileType: { Directory: 2 },
+        workspace: {
+            fs: { readDirectory: async folder => fs.readdirSync(folder.fsPath, { withFileTypes: true })
+                .map(entry => [entry.name, entry.isDirectory() ? 2 : 1]) },
+            findFiles: async () => []
+        },
+        RelativePattern: class {}
+    };
+    const sourceUri = uri(path.join(root, 'Program.cs'));
+    for await (const file of bindingMaps(vscode, uri(path.dirname(root)), sourceUri)) {
+        if (maps.includes(file.fsPath)) {
+            console.log('PASS map discovery with obj excluded from workspace search');
+            return;
+        }
+    }
+    assert.fail('Missing map');
+}
+
+verifyExcludedMaps().catch(error => { console.error(error); process.exitCode = 1; });

@@ -19,8 +19,10 @@ exports.run = async () => {
         assert.ok(items.items.some(i => i.label === 'numbers'));
         log('PASS capture completion');
         const pos = doc.positionAt(start + 2);
+        log('Workspace trusted=' + vscode.workspace.isTrusted + ', dirty=' + doc.isDirty + ', source=' + doc.uri.fsPath);
         const defs = await exec('vscode.executeDefinitionProvider', uri, pos);
-        assert.ok(defs.some(d => doc.offsetAt(d.range.start) === text.indexOf('numbers')));
+        log('Definitions: ' + JSON.stringify(defs));
+        assert.ok(defs.some(d => doc.offsetAt((d.range ?? d.targetSelectionRange).start) === text.indexOf('numbers')));
         const refs = await exec('vscode.executeReferenceProvider', uri, pos);
         assert.equal(refs.length, 4);
         log('PASS definition and four references');

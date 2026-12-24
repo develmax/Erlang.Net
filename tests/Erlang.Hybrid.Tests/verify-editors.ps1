@@ -16,15 +16,20 @@ try {
         '--skip-welcome', '--skip-release-notes', '--disable-crash-reporter',
         '--disable-telemetry', '--verbose', "$PWD/examples/InlineErlang"
     )
-    $vsArgs = @('/NoSplash', '/RootSuffix', 'ErlangInline2701', '/Log', "$work/ActivityLog.xml",
-        '/Build', 'Debug', "$PWD/examples/InlineErlang/InlineErlang.csproj", '/Out', "$work/build.log")
+    $project = (Resolve-Path 'examples/InlineErlang/InlineErlang.csproj').Path
+    $vsArgs = @($project, '/Build', 'Debug', '/RootSuffix', 'ErlangInline2701',
+        '/Out', (Join-Path $work 'build.log'), '/Log', (Join-Path $work 'ActivityLog.xml'))
     $failures = @()
     foreach ($test in @(
         @{ Name='Code'; Exe=$Code; Arguments=$codeArgs },
         @{ Name='VS'; Exe="$Ide/devenv.com"; Arguments=$vsArgs }
     )) {
         try {
-            $arguments = $test.Arguments | ForEach-Object { '"' + $_ + '"' }
+            # devenv treats quoted switches as file names. Quote only paths containing spaces.
+            $arguments = $test.Arguments | ForEach-Object {
+                if ($_ -match '\s') { '"' + $_ + '"' } else { $_ }
+            }
+            Write-Host "$($test.Name) $($arguments -join ' ')"
             $process = Start-Process $test.Exe -ArgumentList $arguments -PassThru -WindowStyle Hidden `
                 -RedirectStandardOutput "$work/$($test.Name).log" -RedirectStandardError "$work/$($test.Name).err"
             if (!$process.WaitForExit(180000)) { throw "Timeout for PID $($process.Id)" }

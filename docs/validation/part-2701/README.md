@@ -27,6 +27,12 @@ pwsh -NoProfile -File tests/Erlang.Hybrid.Tests/verify-editors.ps1
 | VS Code desktop | Failed before host assertions. Repeated launches with new profiles and crash reporting disabled hit Mojo platform channel access denied (0x5), exit -2147483645 |
 | Visual Studio desktop | Failed before project build. A fresh root suffix and redirected writable profile directories still produced registry root hive initialization failure (0x80070005), exit -1 |
 
+## Desktop retry
+
+The first run from a regular user shell loaded C# in VS Code 1.133.0 and passed capture completion. Definition lookup returned no matching location despite a valid map on disk. The provider now checks project obj directories directly before falling back to workspace search. A Node regression test covers excluded build output. The host test logs trust, document state and returned locations.
+
+Visual Studio treated quoted command switches as file names. The runner now puts the project first, quotes only arguments containing spaces and puts /Log last. The Windows PowerShell argument check passed. Both desktop paths still require a fresh run.
+
 ## Remaining desktop checks
 
 The host script checks VS Code capture completion, definition, references and rename preview. The Visual Studio command checks a project build through devenv. It does not install a VSIX or exercise the UI.

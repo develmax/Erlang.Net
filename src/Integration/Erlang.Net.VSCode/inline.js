@@ -96,8 +96,8 @@ function register(vscode, context) {
         const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
         if (!folder) return;
         const version = doc.version;
-        const pattern = new vscode.RelativePattern(folder, '**/obj/*/*/inline/*/*.g.cs.map.json');
-        for (const file of await vscode.workspace.findFiles(pattern, null, 256)) {
+        // obj may be excluded by the workspace search provider.
+        for await (const file of bindingMaps(vscode, folder.uri, doc.uri)) {
             try {
                 const bytes = await vscode.workspace.fs.readFile(file);
                 const map = JSON.parse(Buffer.from(bytes).toString('utf8'));
@@ -111,6 +111,35 @@ function register(vscode, context) {
     }
 }
 
+async function* bindingMaps(vscode, root, source) {
+    const path = require('node:path');
+    const join = vscode.Uri.joinPath;
+    const filename = path.basename(source.fsPath, '.cs') + '.g.cs.map.json';
+    async function directories(parent) {
+        try {
+            const entries = await vscode.workspace.fs.readDirectory(parent);
+            return entries.filter(([, type]) => type === vscode.FileType.Directory)
+                .map(([name]) => join(parent, name));
+        } catch { return []; }
+    }
+    let current = join(source, '..');
+    while (true) {
+        for (const config of await directories(join(current, 'obj'))) {
+            for (const framework of await directories(config)) {
+                for (const dir of await directories(join(framework, 'inline'))) {
+                    yield join(dir, filename);
+                }
+            }
+        }
+        const parent = join(current, '..');
+        if (!path.relative(root.fsPath, current.fsPath) || parent.path === current.path) break;
+        current = parent;
+    }
+    // Linked files can belong to a project outside their source directory.
+    const pattern = new vscode.RelativePattern(root, '**/obj/*/*/inline/*/*.g.cs.map.json');
+    yield* await vscode.workspace.findFiles(pattern, null, 256);
+}
+
 function symbolAt(map, text, position) {
     const digest = require('node:crypto').createHash('sha256').update(text).digest('hex').toUpperCase();
     if (digest !== map.digest) return;
@@ -122,4 +151,4 @@ function symbolAt(map, text, position) {
     }
 }
 
-module.exports = { blocks, register, symbolAt };
+module.exports = { blocks, register, symbolAt, bindingMaps };
