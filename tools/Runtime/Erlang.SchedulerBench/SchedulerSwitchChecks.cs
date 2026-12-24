@@ -59,7 +59,8 @@ internal static class SchedulerSwitchChecks
         Require(finished == workers.Length);
         await runtime.SwitchSchedulerAsync(Compatible);
 
-        await Cancellation(runtime);
+        await Cancellation(runtime, delayCallback: false);
+        await Cancellation(runtime, delayCallback: true);
         if (lanes > 1)
             await Binding(runtime, lanes);
         await using var single = new ProcessRuntime(lanes, new ProcessRuntimeOptions { Scheduler = Deterministic });
@@ -67,7 +68,7 @@ internal static class SchedulerSwitchChecks
         Require(single.OnlineSchedulerCount == lanes);
     }
 
-    private static async Task Cancellation(ProcessRuntime runtime)
+    private static async Task Cancellation(ProcessRuntime runtime, bool delayCallback)
     {
         using var release = new ManualResetEventSlim();
         var running = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -84,15 +85,33 @@ internal static class SchedulerSwitchChecks
             using var source = new CancellationTokenSource();
             var pending = runtime.SwitchSchedulerAsync(Deterministic, cancellationToken: source.Token);
             Require(!pending.IsCompleted);
-            source.Cancel();
+            int online = runtime.OnlineSchedulerCount;
+            if (delayCallback)
+            {
+                // Cancellation callbacks run newest first. Keep the dispatcher's
+                // callback pending until the last turn ends and a new one runs.
+                var probe = runtime.Spawn(_ => ValueTask.FromResult<Term>(Nil.Value));
+                using var delay = source.Token.Register(() =>
+                {
+                    release.Set();
+                    Require(probe.Completion.Wait(TimeSpan.FromSeconds(10)));
+                });
+                source.Cancel();
+                await Normal(probe);
+            }
+            else
+            {
+                source.Cancel();
+            }
             try
             {
                 await pending;
-                Require(false);
+                throw new InvalidOperationException("A canceled scheduler switch committed.");
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException error)
             {
-                Require(runtime.Scheduler == Compatible);
+                Require(error.CancellationToken == source.Token);
+                Require(runtime.Scheduler == Compatible && runtime.OnlineSchedulerCount == online);
             }
         }
         finally

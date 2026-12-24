@@ -57,10 +57,16 @@ internal sealed partial class RuntimeActorDispatcher
         {
             if (!ReferenceEquals(pendingSwitch, request))
                 return;
-            pendingSwitch = null;
-            request.Done.TrySetCanceled(request.Cancellation);
+            CompleteCancellation(request);
             StartWorkers();
         }
+    }
+
+    // Called under gate. The caller is responsible for resuming dispatch.
+    private void CompleteCancellation(SwitchRequest request)
+    {
+        pendingSwitch = null;
+        request.Done.TrySetCanceled(request.Cancellation);
     }
 
     private void FailSwitch(Exception error)
@@ -87,6 +93,15 @@ internal sealed partial class RuntimeActorDispatcher
             members.Any(actor => actor.Owner.SchedulerBinding > ProcessSchedulerNames.First))
         {
             FailSwitch(new InvalidOperationException(ProcessSchedulerNames.BoundActor));
+
+            return;
+        }
+
+        // The token may be signaled before its callback can acquire gate.
+        // StartWorkers is already in progress here, so do not reenter it.
+        if (request.Cancellation.IsCancellationRequested)
+        {
+            CompleteCancellation(request);
 
             return;
         }
