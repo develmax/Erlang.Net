@@ -2,6 +2,10 @@ namespace Erlang;
 
 internal sealed partial class RuntimeActorDispatcher
 {
+    private bool optimized;
+    private uint scheduleState;
+    private int nextLane;
+
     private readonly object gate = new();
     private readonly RuntimeSchedulerLane[] lanes;
     private readonly TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -51,7 +55,9 @@ internal sealed partial class RuntimeActorDispatcher
         RuntimeUserCpuAccounting? userCpu,
         RuntimeMicrostateAccounting? microstates,
         bool deferNormalWorkerStart,
-        RuntimeWorkerCreationPolicy? creation
+        RuntimeWorkerCreationPolicy? creation,
+        SchedulerStrategy strategy = SchedulerStrategy.CompatibleScheduler,
+        uint seed = 0
     )
     {
         this.userCpu = userCpu;
@@ -59,6 +65,7 @@ internal sealed partial class RuntimeActorDispatcher
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
         lanes = Enumerable.Range(ProcessSchedulerNames.First, capacity).Select(identity => new RuntimeSchedulerLane(identity)).ToArray();
         OnlineCount = capacity;
+        SetStrategy(strategy, seed);
         normalWorkers = new RuntimeNormalWorker[lanes.Length];
         try
         {
@@ -92,6 +99,7 @@ internal sealed partial class RuntimeActorDispatcher
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(retiring, this);
+            ValidateDeterministicLane(owner.SchedulerBinding);
             var scheduler = new RuntimeProcessTaskScheduler(this, owner, role);
             scheduler.Lane = lanes[InitialLane(owner) - ProcessSchedulerNames.First];
             owner.ActorTaskScheduler = scheduler;
@@ -150,6 +158,13 @@ internal sealed partial class RuntimeActorDispatcher
             return owner.SchedulerBinding;
         if (multiSchedulingBlocked)
             return ProcessSchedulerNames.First;
+        if (optimized)
+        {
+            if (nextLane >= OnlineCount)
+                nextLane = 0;
+
+            return ProcessSchedulerNames.First + nextLane++;
+        }
         int actual = RuntimeActorExecutionTurn.IsRuntime(owner.Runtime) ? RuntimeActorExecutionTurn.LaneIdentity : ProcessSchedulerNames.Unbound;
 
         return actual >= ProcessSchedulerNames.First && actual <= OnlineCount ? actual : ProcessSchedulerNames.First;
@@ -202,6 +217,7 @@ internal sealed partial class RuntimeActorDispatcher
         lock (gate)
         {
             var scheduler = owner.ActorTaskScheduler ?? throw new ErlangException(ErlangErrorReasons.BadArgument);
+            ValidateDeterministicLane(binding);
             int previous = owner.SchedulerBinding;
             owner.SchedulerBinding = binding;
             if (scheduler.ReadyNode is { } node)
@@ -231,6 +247,7 @@ internal sealed partial class RuntimeActorDispatcher
         {
             owner.Cancellation.ThrowIfCancellationRequested();
             ObjectDisposedException.ThrowIf(retiring, this);
+            ValidateDeterministicLane(count);
             request.Node = onlineRequests.AddLast(request);
             GrantOnlineTurn();
         }
@@ -360,6 +377,28 @@ internal sealed partial class RuntimeActorDispatcher
             ? ProcessPriorityNames.LowRescheduleCount : 1;
         var queue = scheduler.Owner.Cancellation.IsCancellationRequested && (scheduler.Lane.Online || retiring)
             ? scheduler.Lane.Cleanup : scheduler.Lane.Queue(scheduler.Owner.DispatchPriority428);
+        // Only vary fresh normal admissions. Never split an executing reduction
+        // slice or move work ahead of a higher priority or cancellation.
+        // Bootstrap completion can race the first host spawn. Only guest pairs
+        // participate in seeded choices, so startup cannot consume the first draw.
+        if (scheduleState != 0 && scheduler.Role == RuntimeActorRole.Guest &&
+            scheduler.LastExecutedEpoch == 0 && !reprioritized &&
+            scheduler.Owner.DispatchPriority428 == ProcessSchedulingPriority.Normal &&
+            ReferenceEquals(queue, scheduler.Lane.Ordinary) &&
+            queue.Last is { } tail && tail.Value.Role == RuntimeActorRole.Guest &&
+            tail.Value.LastExecutedEpoch == 0 &&
+            tail.Value.Owner.DispatchPriority428 == ProcessSchedulingPriority.Normal)
+        {
+            scheduleState ^= scheduleState << 13;
+            scheduleState ^= scheduleState >> 17;
+            scheduleState ^= scheduleState << 5;
+            if ((scheduleState & 1) != 0)
+            {
+                scheduler.ReadyNode = queue.AddBefore(tail, scheduler);
+
+                return;
+            }
+        }
         scheduler.ReadyNode = sameTurn ? queue.AddFirst(scheduler) : queue.AddLast(scheduler);
     }
 
@@ -379,7 +418,7 @@ internal sealed partial class RuntimeActorDispatcher
     private RuntimeProcessTaskScheduler? Select(RuntimeSchedulerLane lane, RuntimeNormalWorkSelection selection)
     {
         if (normalBarrier696 is not null) return SelectBarrierRequester696(lane, selection);
-        if (!MultiSchedulingLaneMayRun(lane)) return null;
+        if (pendingSwitch is not null || !MultiSchedulingLaneMayRun(lane)) return null;
         LinkedList<RuntimeProcessTaskScheduler> queue;
         if (lane.Cleanup.Count != 0 && (lane.Online || retiring))
             queue = lane.Cleanup;
@@ -422,8 +461,12 @@ internal sealed partial class RuntimeActorDispatcher
             throw new InvalidOperationException(RuntimeWorkerStartupNames.NotReady);
         }
         AdvanceNormalBarrier696();
+        if (pendingSwitch is not null)
+            AdvanceSwitch();
         foreach (var lane in lanes)
         {
+            if (pendingSwitch is not null && lane.Auxiliary420.Count == 0)
+                continue;
             if (!NormalBarrierLaneMayStart696(lane)) continue;
             if (normalBarrier696 is null && !MultiSchedulingLaneMayRun(lane) && lane.Auxiliary420.Count == 0)
                 continue;
@@ -438,12 +481,15 @@ internal sealed partial class RuntimeActorDispatcher
 
     private void TrySteal(RuntimeSchedulerLane destination)
     {
-        if (!MultiSchedulingLaneMayRun(destination)) return;
+        if (pendingSwitch is not null || !MultiSchedulingLaneMayRun(destination)) return;
         foreach (var source in lanes)
         {
             if (ReferenceEquals(source, destination) || !source.Online)
                 continue;
-            foreach (var queue in new[] { source.Cleanup, source.Maximum, source.High, source.Ordinary })
+            if (optimized && source.Empty)
+                continue;
+            foreach (var queue in optimized ? source.StealOrder :
+                new[] { source.Cleanup, source.Maximum, source.High, source.Ordinary })
             {
                 for (var node = queue.First; node is not null; node = node.Next)
                 {
@@ -454,7 +500,8 @@ internal sealed partial class RuntimeActorDispatcher
                     scheduler.Lane = destination;
                     var destinationQueue = ReferenceEquals(queue, source.Cleanup)
                         ? destination.Cleanup : destination.Queue(scheduler.Owner.DispatchPriority428);
-                    scheduler.ReadyNode = destinationQueue.AddLast(scheduler);
+                    destinationQueue.AddLast(node);
+                    scheduler.ReadyNode = node;
 
                     return;
                 }
@@ -583,6 +630,7 @@ internal sealed partial class RuntimeActorDispatcher
             if (completion.Task.IsCompleted)
                 return completion.Task;
             retiring = true;
+            FailSwitch(new ObjectDisposedException(nameof(ProcessRuntime)));
             // Graceful retirement belongs to each real requesting actor. Its
             // token is canceled by the committed runtime shutdown immediately
             // after dispatcher retirement; do not borrow a foreign/global cause.

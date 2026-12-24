@@ -526,9 +526,21 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
       "HashMode": "TextLF",
-      "Bytes": 28373
+      "Bytes": 30538
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876",
+      "HashMode": "TextLF",
+      "Bytes": 129
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "Sha256": "FA42225E10553AA79DD4BE02CF74472AF492C4ECA2B1D424D171CA134257010D",
+      "HashMode": "TextLF",
+      "Bytes": 5222
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/AsyncGateControlNames.cs",

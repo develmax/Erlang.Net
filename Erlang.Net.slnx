@@ -14,6 +14,12 @@
     <Project Path="examples/InlineErlang/InlineErlang.csproj" />
     <Project Path="examples/InlineProcesses/InlineProcesses.csproj" />
   </Folder>
+  <Folder Name="/examples/Schedulers/">
+    <Project Path="examples/Schedulers/Inventory/Inventory.csproj" />
+    <Project Path="examples/Schedulers/LogAnalysis/LogAnalysis.csproj" />
+    <Project Path="examples/Schedulers/LastSeat/LastSeat.csproj" />
+    <Project Path="examples/Schedulers/LiveImport/LiveImport.csproj" />
+  </Folder>
   <Folder Name="/src/Compiler/">
     <Project Path="src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <Project Path="src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
@@ -117,6 +123,7 @@
     <Project Path="tools/Validation/Erlang.LoggerCompatibility/Erlang.LoggerCompatibility.csproj" />
     <Project Path="tools/Validation/Erlang.SysCompatibility/Erlang.SysCompatibility.csproj" />
     <Project Path="tools/Runtime/Erlang.HaltProbe/Erlang.HaltProbe.csproj" />
+    <Project Path="tools/Runtime/Erlang.SchedulerBench/Erlang.SchedulerBench.csproj" />
     <Project Path="tools/Native/Erlang.NifNativeBackend/Erlang.NifNativeBackend.csproj" />
     <Project Path="tools/Compiler/Erlang.BeamFixtures/BeamFixtureExport.csproj" />
     <Project Path="tools/Native/Erlang.PortProbe/Erlang.PortProbe.csproj" />
