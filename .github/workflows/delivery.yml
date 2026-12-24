@@ -23,6 +23,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
+    name: Build .NET 10 and verify both package targets
+    needs: solution-net11
     runs-on: windows-2025-vs2026
     timeout-minutes: 120
     env:
@@ -35,6 +37,13 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.400'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - uses: actions/download-artifact@v7
+        with:
+          name: feed-net11
+          path: artifacts/feed-net11
       - name: Check inputs and locate the editor
         env:
           COMPONENT: ${{ inputs.component }}
@@ -64,6 +73,42 @@ jobs:
           name: distribution
           path: artifacts/delivery/
           if-no-files-found: error
+  solution-net11:
+    name: Build solution (.NET 11)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    env:
+      DOTNET_PROCESSOR_COUNT: '4'
+      DOTNET_DefaultStackSize: '2000000'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Select SDK 11 in this isolated checkout
+        run: |
+          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+          dotnet --version
+      - name: Build the solution and exercise the hybrid application
+        env:
+          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
+          ErlangBuildNet11: 'true'
+          AnalysisLevel: '10.0'
+        run: |
+          dotnet run --project tools/Build/Erlang.Delivery -- test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --no-build --project tools/Build/Erlang.Delivery -- pack11 $env:VERSION_TAG
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet examples/HelloHybrid/bin/Release/net11.0/HelloHybrid.dll
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: feed-net11
+          path: artifacts/feed-net11/
+          if-no-files-found: error
+          retention-days: 3
   standalone:
     name: Compiler (${{ matrix.rid }})
     runs-on: ${{ matrix.runner }}
@@ -85,6 +130,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             src
+            build
             tools/Build
             licenses
             docs/handbook
@@ -94,6 +140,18 @@ jobs:
       - name: Publish self-contained compiler and test extracted archive
         shell: pwsh
         run: dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Publish and test the .NET 11 standalone compiler
+        shell: pwsh
+        env:
+          BeforeTargetFrameworkInferenceTargets: ${{ github.workspace }}/build/Net11.targets
+          ErlangBuildNet11: 'true'
+          AnalysisLevel: '10.0'
+        run: |
+          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+          dotnet run --project tools/Build/Erlang.Delivery -- standalone $env:VERSION_TAG ${{ matrix.rid }}
       - uses: actions/upload-artifact@v6
         with:
           name: standalone-${{ matrix.rid }}
@@ -102,7 +160,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   collect:
-    needs: [build, standalone]
+    needs: [build, solution-net11, standalone]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

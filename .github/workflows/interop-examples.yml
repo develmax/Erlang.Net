@@ -8,7 +8,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   examples:
-    name: Interop examples (CLR and BEAM)
+    name: Interop examples (CLR and BEAM, SDK ${{ matrix.sdk }})
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['10.0.400', '11.0.100']
     runs-on: windows-2025
     timeout-minutes: 45
     env:
@@ -27,5 +31,17 @@ jobs:
             docs/handbook
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.400'
+          dotnet-version: ${{ matrix.sdk }}
+      - name: Select .NET 11 for restore, build and execution
+        if: matrix.sdk == '11.0.100'
+        run: |
+          '{"sdk":{"version":"11.0.100","rollForward":"disable"}}' | Set-Content global.json
+          Copy-Item global.json examples/Interop/global.json -Force
+          "BeforeTargetFrameworkInferenceTargets=$env:GITHUB_WORKSPACE/build/Net11.targets" >> $env:GITHUB_ENV
+          "ErlangBuildNet11=true" >> $env:GITHUB_ENV
+      - name: Check the SDK from the example directory
+        working-directory: examples/Interop
+        run: |
+          $sdk = dotnet --version
+          if ($LASTEXITCODE -or $sdk.Split('.')[0] -ne '${{ matrix.sdk }}'.Split('.')[0]) { throw "Unexpected example SDK $sdk" }
       - run: ./examples/Interop/run-sketches.ps1

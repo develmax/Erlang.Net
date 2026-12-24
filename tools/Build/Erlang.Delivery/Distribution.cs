@@ -34,8 +34,10 @@ internal static class Distribution
             File.Copy("tools/Build/marketplace.json", Output + "/marketplace.json");
         }
         );
+        FrameworkFeed.Combine(Feed, "artifacts/feed-net11");
         ReleasePlan.Create(Output, version);
-        Consume(version);
+        Consume(version, "net10.0", "10.0.400");
+        Consume(version, "net11.0", "11.0.100");
         if (examples)
             Run(["pwsh", "-NoProfile", "-File", "examples/Interop/run-sketches.ps1"]);
         ZipFile.CreateFromDirectory(Feed, $"{Output}/Erlang.Net-feed-{version}.zip");
@@ -45,7 +47,11 @@ internal static class Distribution
 
     internal static void Stamp(string version, Action action)
     {
+        const string sdkProject = Integration + "Sdk/Erlang.Net.Sdk.csproj";
+        const string hybridProject = "src/Integration/Erlang.CSharp.MSBuild/Erlang.CSharp.MSBuild.csproj";
         string[] paths = [
+            sdkProject, hybridProject, Integration + "Sdk/Sdk/Release.targets",
+            .. Directory.GetFiles(Integration + "Templates/content", "template.json", SearchOption.AllDirectories),
             "tools/Build/marketplace.json",
             Integration + "Sdk/Sdk/Sdk.targets",
             Integration + "VSCode/package.json",
@@ -62,6 +68,35 @@ internal static class Distribution
             foreach (var (path, data) in originals)
             {
                 var text = Encoding.UTF8.GetString(data);
+                // Keep the reviewed .NET 10 project inputs intact outside the temporary release stamp.
+                if (Path.GetFileName(path) == "template.json")
+                {
+                    var config = System.Text.Json.Nodes.JsonNode.Parse(text)!.AsObject();
+                    config.Add(
+                        "symbols",
+                        System.Text.Json.Nodes.JsonNode.Parse("""
+                        {"Framework":{"type":"parameter","datatype":"choice","defaultValue":"net10.0",
+                        "replaces":"net10.0","choices":[{"choice":"net10.0"},{"choice":"net11.0"}]}}
+                        """)
+                    );
+                    File.WriteAllText(path, config.ToJsonString());
+                    continue;
+                }
+                if (path == Integration + "Sdk/Sdk/Release.targets")
+                {
+                    File.WriteAllText(path, text.Replace("tools/net10.0/", "tools/$(TargetFramework)/"));
+                    continue;
+                }
+                if (path is sdkProject or hybridProject)
+                {
+                    string tfm = Environment.GetEnvironmentVariable("ErlangBuildNet11") == "true" ? "net11.0" : "net10.0";
+                    text = text.Replace("net10.0", tfm).Replace("tools/adapter/", $"tools/adapter/{tfm}/");
+                    File.WriteAllText(path, text);
+                    continue;
+                }
+                if (path == Integration + "Sdk/Sdk/Sdk.targets")
+                    text = text.Replace("tools/net10.0/", "tools/$(TargetFramework)/")
+                        .Replace("tools/adapter</", "tools/adapter/$(TargetFramework)</");
                 if (!path.EndsWith("marketplace.json") && !text.Contains(DefaultVersion))
                     throw new InvalidDataException(DeliveryErrors.Stamp + path);
                 text = text.Replace(DefaultVersion, version);
@@ -86,12 +121,16 @@ internal static class Distribution
         }
     }
 
-    private static void Consume(string version)
+    private static void Consume(string version, string framework, string sdk)
     {
         var work = Directory.CreateTempSubdirectory();
         var cache = Directory.CreateDirectory(Output + "-consumer-cache").FullName;
         try
         {
+            File.WriteAllText(
+                Path.Combine(work.FullName, "global.json"),
+                System.Text.Json.JsonSerializer.Serialize(new { sdk = new { version = sdk, rollForward = "latestPatch" } })
+            );
             foreach (string sample in new[] { "SdkOrders", "SdkPricing" })
             {
                 string source = "examples/" + sample;
@@ -103,8 +142,11 @@ internal static class Distribution
                     File.Copy(path, target);
                 }
                 foreach (var project in Directory.GetFiles(source, "*.erlproj"))
-                    File.WriteAllText(Path.Combine(destination.FullName, Path.GetFileName(project)),
-                        File.ReadAllText(project).Replace(DefaultVersion, version));
+                {
+                    var xml = XElement.Parse(File.ReadAllText(project).Replace(DefaultVersion, version));
+                    xml.Add(new XElement("PropertyGroup", new XElement("TargetFramework", framework)));
+                    xml.Save(Path.Combine(destination.FullName, Path.GetFileName(project)));
+                }
             }
             var config = XElement.Parse("<configuration><packageSources><clear/></packageSources></configuration>");
             config.Element("packageSources")!.Add(new XElement("add", new XAttribute("key", "local"), new XAttribute("value", Path.GetFullPath(Feed))));
@@ -115,12 +157,15 @@ internal static class Distribution
                 work.FullName,
                 cache
             );
+            using var configJson = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(work.FullName, "out/Orders.runtimeconfig.json")));
+            if (configJson.RootElement.GetProperty("runtimeOptions").GetProperty("tfm").GetString() != framework)
+                throw new InvalidDataException("Wrong runtime for " + framework);
             foreach (string backend in new[] { "clr", "beam" })
             {
                 string result = Run(["dotnet", "out/Orders.dll", "--erlang-backend=" + backend, "customer"], work.FullName, cache);
                 if (result.Trim() != "42")
                     throw new InvalidDataException(DeliveryErrors.Consumer);
-                Console.WriteLine($"PASS Orders {backend}: 42");
+                Console.WriteLine($"PASS Orders {framework} {backend}: 42");
             }
         }
         finally
