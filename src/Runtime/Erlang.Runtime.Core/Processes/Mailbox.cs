@@ -92,9 +92,13 @@ public sealed partial class Mailbox
     {
         lock (gate)
         {
+            // Detached off-heap messages do not contribute to process_info.
+            // An on-heap frame already shares the process slab capacity.
+            if (MessageQueuePlacementMode == ProcessMessageQueueDataMode.OffHeap) return 0;
             long words = 0;
             foreach (var message in messages)
-                words += message.Custody593?.RecipientFragment?.CapacityWords ?? 0;
+                if (message.Custody593?.RecipientFragment is { OwnsHeap: true } fragment)
+                    words += fragment.CapacityWords;
 
             return words;
         }

@@ -49,6 +49,7 @@ internal static class ProcessInfoDefaultSubsetHostChecks
             finishForeign.TrySetResult();
         }
         await foreign.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+        await SharedBinaryHeapChecks.Run();
         var observer = first.Spawn(async context =>
         {
             await first.Modules.Call(context, ErlangModuleNames.Module, "system_flag", Term.A("system_logger"), context.Self);

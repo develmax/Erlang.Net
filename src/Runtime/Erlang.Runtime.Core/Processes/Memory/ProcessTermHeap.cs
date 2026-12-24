@@ -13,8 +13,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal ulong MinimumBinaryHeapWords { get; init; } = ResourcePolicyNames.InitialBinaryHeapWords;
     private long binaryPressureBytes;
 
+    internal ulong BinaryPressureWords => (ulong)Volatile.Read(ref binaryPressureBytes) / (ulong)IntPtr.Size;
+
     internal bool NurseryFull => (ulong)Volatile.Read(ref nurseryWords) >= Math.Max(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords)
-        || (ulong)Volatile.Read(ref binaryPressureBytes) / (ulong)IntPtr.Size >= MinimumBinaryHeapWords;
+        || BinaryPressureWords >= MinimumBinaryHeapWords;
 
     private readonly List<ProcessTermSlab> slabs = new();
     private readonly Dictionary<long, ProcessTermSequence> blocks = new();

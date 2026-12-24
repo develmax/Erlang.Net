@@ -94,7 +94,10 @@ public sealed partial class ProcessRuntime
         // Only after applying the instruction's Live operand. The ordinary
         // process collector owns all register, stack, message and native roots.
         if (context.MaximumHeap.Size != 0) CheckMaximumHeap(context);
-        if (CollectOnHeapPressure && context.VmStorageBackingEnabled && context.TermHeap506.NurseryFull
+        bool sharedLimit = context.MaximumHeap is { Size: > 0, Shared: true };
+        if ((CollectOnHeapPressure || sharedLimit) && context.VmStorageBackingEnabled
+            && (context.TermHeap506.NurseryFull || (sharedLimit &&
+                context.TermHeap506.BinaryPressureWords >= context.MaximumHeap.Size))
             && RuntimeActorExecutionTurn.IsOwnedBy(context) && !context.Mailbox.DeferredGateHeld
             && !System.Threading.Monitor.IsEntered(gate))
         {
@@ -109,7 +112,6 @@ public sealed partial class ProcessRuntime
             throw new InvalidOperationException(RuntimeActorControlNames.Foreign);
         target.Cancellation.ThrowIfCancellationRequested();
         ThrowIfHalted();
-        if (target.MaximumHeap.Size != 0) CheckMaximumHeap(target);
         target.CollectManagedGarbage(
             major,
             selectedMajor =>
@@ -127,6 +129,7 @@ public sealed partial class ProcessRuntime
                 CollectManagedHeap(selectedMajor); // existing opaque Host backing only
         }
         );
+        if (target.MaximumHeap.Size != 0) CheckMaximumHeap(target, afterCollection: true);
     }
 
     private void CompleteCollectionRequest(ProcessGarbageCollectionRequest request, bool result, bool sendReply)
