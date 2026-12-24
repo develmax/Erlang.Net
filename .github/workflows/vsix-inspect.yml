@@ -25,7 +25,7 @@ jobs:
               <ItemGroup>
                 <SourceFile Include="$(Stage)\**\*" Exclude="$(Stage)\extension.vsixmanifest;$(Stage)\[Content_Types].xml" />
                 <Payload Include="@(SourceFile)">
-                  <TargetPath>%(SourceFile.RecursiveDir)%(SourceFile.Filename)%(SourceFile.Extension)</TargetPath>
+                  <VSIXSubPath>%(SourceFile.RecursiveDir)</VSIXSubPath>
                 </Payload>
               </ItemGroup>
               <GenerateFileManifest FileItems="@(Payload)" FileManifest="$(Stage).files.json" />
@@ -39,7 +39,7 @@ jobs:
           [IO.Compression.ZipFile]::ExtractToDirectory($file,"$pwd\result")
           $m = Get-Content result/manifest.json -Raw | ConvertFrom-Json
           $m.files.Count
-          Get-Content result/catalog.json
-          Get-Content result/manifest.json -Raw | ConvertFrom-Json | Select-Object -ExcludeProperty files | ConvertTo-Json -Depth 10
+          Get-ChildItem result -Recurse -Filter console.zip | ForEach-Object FullName
+          $m.files.fileName | Select-Object -First 12
           & $tool createTemplateManifests -files stage.files.json -outputDirectory "$pwd\templates" -outputFileManifest "$pwd\templates.json"
           if (Test-Path templates.json) {(Get-Content templates.json -Raw) | ForEach-Object { $_.Substring(0,[Math]::Min(900,$_.Length)) } }
