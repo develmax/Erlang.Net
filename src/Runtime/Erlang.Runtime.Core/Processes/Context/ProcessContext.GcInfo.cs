@@ -14,21 +14,56 @@ public sealed partial class ProcessContext
         return (heap, stack, heap + Mailbox.FragmentCapacityWords());
     }
 
-    // A major copying GC budgets both the source and destination heap.
-    // Our collector is nonmoving. Keep the admission calculation separate
-    // from physical process_info and never allocate a dummy destination.
-    internal ulong MajorCollectionBudget()
-    {
-        var memory = PhysicalMemory();
-        var occupied = termHeap506?.AllocationSnapshot567 ?? default;
-        ulong minimum = HeapPolicy.MinimumHeapWords;
-        ulong fragments = (ulong)(memory.Total - memory.Heap);
-        ulong source = Math.Max(minimum, (ulong)memory.Heap) + fragments;
-        ulong used = (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords
-            + occupied.OldAllocationWords + memory.Stack) + fragments;
+    // The nonmoving collector does not allocate separate copying spaces.
+    // Track their policy sizes independently of physical process_info.
+    private ulong oldHeapBudget;
 
-        return source + Math.Max(minimum, ProcessRuntime.HeapClasses.Next(used));
+    internal (bool Major, ulong Peak, ulong NextOld) PlanCollection(bool requestedMajor)
+    {
+        var policy = GarbageCollectionPolicy.Snapshot;
+        bool major = requestedMajor || policy.MinorCollections >= policy.Threshold;
+        bool limited = MaximumHeap.Size != 0;
+        if (major && !limited) return (true, 0, 0);
+
+        var occupied = termHeap506?.AllocationSnapshot567 ?? default;
+        ulong mature = (ulong)occupied.SurvivorAllocationWords;
+        ulong old = (ulong)occupied.OldAllocationWords;
+        ulong young = (ulong)occupied.NurseryAllocationWords + mature;
+        ulong fragments = limited || (!major && oldHeapBudget == 0 && mature != 0)
+            ? (ulong)Mailbox.FragmentCapacityWords() : 0;
+        young += fragments;
+
+        // A minor pass needs a destination for objects below high water.
+        // The first such allocation uses the next larger class. Later passes
+        // reuse that space until promotion cannot fit or a full sweep runs.
+        ulong nextOld = oldHeapBudget;
+        if (!major)
+        {
+            if (nextOld == 0 && mature != 0)
+                nextOld = ProcessRuntime.HeapClasses.Next(young, oneClassLarger: true);
+            major = nextOld == 0 || old + mature > nextOld;
+        }
+        if (!limited) return (major, 0, major ? 0 : nextOld);
+
+        ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
+        ulong capacity = (ulong)(termHeap506?.CapacityWords ?? 0);
+        ulong minimum = HeapPolicy.MinimumHeapWords;
+        ulong source = Math.Max(minimum, capacity - Math.Min(old, capacity) + stack);
+        if (major)
+        {
+            ulong destination = Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + stack));
+
+            return (true, source + fragments + oldHeapBudget + destination, 0);
+        }
+
+        // The minor check charges used young words, the spare stack/heap
+        // gap in the destination class and the entire old heap reservation.
+        ulong destinationYoung = ProcessRuntime.HeapClasses.Next(source + fragments);
+
+        return (false, young + nextOld + destinationYoung, nextOld);
     }
+
+    internal void CommitCollectionBudget(ulong words) => oldHeapBudget = words;
 
     internal bool HeapWarningSent { get; set; }
     internal ulong SharedBinaryWords => termHeap506?.SharedBinaryWords() ?? 0;

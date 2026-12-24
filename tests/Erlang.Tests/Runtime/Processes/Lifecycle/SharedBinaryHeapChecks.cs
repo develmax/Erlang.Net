@@ -11,6 +11,8 @@ internal static class SharedBinaryHeapChecks
             .SetValue(options, true);
         await using var runtime = new ProcessRuntime(options);
         await CheckMajorBoundary();
+        await using (var isolated = new ProcessRuntime(options))
+            await MinorHeapLimitChecks.Run(isolated);
         var binary = new BitString(new byte[1048576]);
         // A slice above the heap-binary threshold retains the entire backing.
         // Sending a tuple with two occurrences creates two recipient BinRefs.

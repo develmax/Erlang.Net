@@ -4,7 +4,7 @@ public sealed partial class ProcessRuntime
 {
     // Check only from the running actor, outside signal and mailbox locks.
     // Never force a moving collection at a reduction checkpoint.
-    internal void CheckMaximumHeap(ProcessContext context, bool afterCollection = false, ulong majorBudget = 0)
+    internal void CheckMaximumHeap(ProcessContext context, bool afterCollection = false, ulong collectionBudget = 0)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate) || context.Terminated)
@@ -14,7 +14,7 @@ public sealed partial class ProcessRuntime
         // Mailbox import and dictionary insertion may temporarily hold two
         // BinRefs for one message. Only a committed sweep distinguishes a
         // discarded transport copy from two independently retained headers.
-        ulong total = Math.Max((ulong)memory.Total, majorBudget);
+        ulong total = Math.Max((ulong)memory.Total, collectionBudget);
         if (limit.Shared == true)
         {
             if (afterCollection) total += context.SharedBinaryWords;
