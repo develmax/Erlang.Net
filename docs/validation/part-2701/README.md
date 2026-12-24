@@ -31,7 +31,17 @@ pwsh -NoProfile -File tests/Erlang.Hybrid.Tests/verify-editors.ps1
 
 The first run from a regular user shell loaded C# in VS Code 1.133.0 and passed capture completion. Definition lookup returned no matching location despite a valid map on disk. The provider now checks project obj directories directly before falling back to workspace search. A Node regression test covers excluded build output. The host test logs trust, document state and returned locations.
 
-Visual Studio treated quoted command switches as file names. The runner now puts the project first, quotes only arguments containing spaces and puts /Log last. The Windows PowerShell argument check passed. Both desktop paths still require a fresh run.
+Visual Studio treated quoted command switches as file names. The runner now puts the project first, quotes only arguments containing spaces and puts /Log last. The Windows PowerShell argument check passed. The next run identified the actual VS Code blocker. The new profile reported an untrusted workspace and the provider declined symbol lookup before reading maps. The automated check now opens only a temporary copy of Program.cs and its matching map, with trust prompts disabled for that fixture. The extension retains its trust guard. Visual Studio accepted the arguments and started building the full repository solution, including missing projects in a sparse checkout. The script now creates a one-project solution and uses prebuilt dependencies. Both revised paths need a fresh desktop run.
+
+## Open interactive windows
+
+Run this from the repository root after staging the extension and building the sample.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/Erlang.Hybrid.Tests/verify-editors.ps1 -Interactive
+```
+
+The interactive mode opens the original project with normal trust prompts. VS Code uses the staged development extension. Visual Studio opens a separate ErlangInlineUI profile without installing the VSIX. Open Program.cs from Solution Explorer. This mode leaves the windows open and skips the automated assertions. Omit the switch for the background tests.
 
 ## Remaining desktop checks
 
