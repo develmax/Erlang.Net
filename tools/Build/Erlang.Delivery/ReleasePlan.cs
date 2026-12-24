@@ -183,11 +183,11 @@ internal static class ReleasePlan
     private static void VerifyIcon(ZipArchive zip, string actual, string expected)
     {
         if (actual != expected || zip.GetEntry(expected) is not { } entry)
-            throw new InvalidDataException("Missing icon " + expected);
+            throw new InvalidDataException(DeliveryErrors.MissingIcon + expected);
         using var stream = entry.Open();
         using var source = File.OpenRead("docs/brand/erlang-net.png");
         if (!SHA256.HashData(stream).SequenceEqual(SHA256.HashData(source)))
-            throw new InvalidDataException("Unexpected icon " + expected);
+            throw new InvalidDataException(DeliveryErrors.UnexpectedIcon + expected);
     }
 
     internal static void WriteChecksums(string root) =>

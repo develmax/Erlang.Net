@@ -8,3 +8,9 @@ Windows, .NET SDK 10.0.404, isolated source subset.
 - `dotnet run --project tools/Build/Erlang.Delivery -p:NuGetAudit=false -- test` passed. `dotnet run --project tools/Build/Erlang.Style -p:NuGetAudit=false -- --write .` changed zero files.
 
 No live publication or interactive editor tests. Full VSIX and package verification runs in CI.
+
+## Review follow-up
+
+[Windows packaging at a498b3a](https://github.com/develmax/Erlang.Net/actions/runs/51566478275/job/159378014492) built and verified both VSIX files and 52 NuGet packages, including their icon bytes. Orders returned 42 in all four framework/backend cases. The separate macOS arm64 job was cancelled and collection skipped on this run.
+
+Moved both validation messages to DeliveryErrors. Reran `dotnet run --project tools/Build/Erlang.Delivery --no-restore -- test` and `dotnet run --project tools/Build/Erlang.Style --no-build -- --check .` locally. Both passed.
