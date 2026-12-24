@@ -64,7 +64,9 @@ dotnet run --project examples/InlineProcesses
 
 Build Debug before opening the source in an editor. Use the managed .NET debugger on the console application. Set a breakpoint on the C# assignment or the line containing `io:format` in the receive clause. The debug build emits mapped call sites. At a call, inspect `__erlBindings` to see the Erlang variables in scope. Release omits this call instrumentation. The current mapping covers source statements and evaluator calls. It does not give every Erlang subexpression its own stepping location.
 
-The first line `// erlang: mixed` opts a file into mixed editing on open. Reopen the document after changing this marker. The extension recognizes `erl { ... }` and `erl(context) { ... }` and supplies lexical C# and Erlang colors. The mixed editor gives up standard Roslyn editor services for that document, including live C# diagnostics and full C# IntelliSense. Build the project to check C# errors. This marker does not change MSBuild or the generated assembly.
+Open a file containing `erl { ... }` or `erl(context) { ... }`. Both editors select mixed editing automatically on open. No marker comment is needed. Reopen the document after adding the first block or removing the last one. Keep the MSBuild item for compilation.
+
+In Visual Studio, the mixed editor asks Roslyn to classify a temporary copy of the document in its project. It replaces each embedded expression with a placeholder and preserves character positions and line endings. The Erlang classifier handles the original blocks. C# colors appear asynchronously and can be approximate for members whose type depends on a block result. The mixed editor still lacks full live C# diagnostics and IntelliSense. Build to check C# errors.
 
 Keep regular C# files such as [Calculator.cs](Calculator.cs) in C# mode. The extensions recognize Erlang expressions in `[Erlang("...")]`, including verbatim and triple-quoted strings. Other strings retain their normal color. The classifier works on source text, so complex escape sequences can differ from the decoded compiler input.
 

@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace Erlang.Net.VisualStudio;
 
-// Only opt-in source files use the mixed editor. Ordinary C# keeps Roslyn services.
+// Only files containing raw Erlang expressions use the mixed editor. Ordinary C# keeps Roslyn services.
 [Export(typeof(ITextViewCreationListener))]
 [ContentType("CSharp")]
 [TextViewRole(PredefinedTextViewRoles.Document)]
@@ -20,7 +20,7 @@ internal sealed class MixedView : ITextViewCreationListener
     {
         var buffer = textView.TextBuffer;
         var snapshot = buffer.CurrentSnapshot;
-        if (snapshot.GetLineFromLineNumber(0).GetText() == "// erlang: mixed")
+        if (InlineLanguage.HasBlock(snapshot))
             buffer.ChangeContentType(Registry.GetContentType("ErlangMixed"), this);
     }
 }

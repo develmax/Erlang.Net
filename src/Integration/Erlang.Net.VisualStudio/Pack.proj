@@ -35,6 +35,8 @@
       <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
       <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />
       <Dependencies Include="$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll;$(Ide)\CommonExtensions\Microsoft\LanguageServer\Microsoft.VisualStudio.LanguageServer.Client.dll" />
+      <RoslynDll Include="Microsoft.CodeAnalysis;Microsoft.CodeAnalysis.Workspaces;Microsoft.VisualStudio.LanguageServices" />
+      <Dependencies Include="@(RoslynDll->'$(Ide)\CommonExtensions\Microsoft\VBCSharp\LanguageServices\%(Identity).dll')" />
       <Source Include="*.cs" />
     </ItemGroup>
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"

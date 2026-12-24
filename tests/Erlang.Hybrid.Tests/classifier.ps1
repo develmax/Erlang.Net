@@ -43,6 +43,8 @@ try {
         $content = [Activator]::CreateInstance((Get-EditorClass ContentTypeImpl), 52, $null, [object[]]@($contentType,$contentType,[string[]]@()), $null)
         $tree = (Get-EditorClass StringRebuilder)::Create($source)
         $doc = $ctor.Invoke([object[]]@($content,$tree,$null,$guard,$false,$factory))
+        $detected = $type.GetMethod('HasBlock',40).Invoke($null,@($doc.CurrentSnapshot))
+        if ($detected -ne ($contentType -eq 'ErlangMixed')) { throw "Incorrect mode for $source" }
         $range = [Microsoft.VisualStudio.Text.SnapshotSpan]::new($doc.CurrentSnapshot,0,$source.Length)
         $lang.GetClassifier($doc).GetClassificationSpans($range) | ForEach-Object {
             $_.Span.GetText() + '=' + $_.ClassificationType.Classification
@@ -56,6 +58,10 @@ try {
         if ((Get-Highlight $source CSharp) -notcontains 'case=keyword') { throw "Missing keyword in $source" }
     }
     if (Get-Highlight 'var s = "lists:sum(X)"; // [Erlang("Y")]' CSharp) { throw 'Unrelated C# classified' }
+    foreach ($inputText in 'class erl { }', 'var data = new erl { };', '/* erl { ok } */', 'var s = "erl { ok }";') {
+        if (Get-Highlight $inputText CSharp) { throw "Unexpected mixed classification for $inputText" }
+    }
+    $null = Get-Highlight 'return erl(context) { receive {stop} -> ok end };' ErlangMixed
     $mixed = Get-Highlight $text ErlangMixed
     foreach ($expected in 'using=keyword','@numbers=Erlang variable','case=keyword','rem=keyword') {
         if ($mixed -notcontains $expected) { throw "Missing $expected in mixed file" }

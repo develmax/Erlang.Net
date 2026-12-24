@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Push-Location "$PSScriptRoot/../.."
 try {
-    foreach ($project in 'examples/InlineErlang', 'examples/InlineProcesses', 'tests/Erlang.Hybrid.Tests', 'examples/HybridBasics') {
+    foreach ($project in 'examples/InlineErlang', 'examples/InlineProcesses', 'tests/Erlang.Hybrid.Tests', 'tests/Erlang.Hybrid.Roslyn.Tests', 'examples/HybridBasics') {
         dotnet build $project -m:1 -v:q
         if ($LASTEXITCODE) { throw "Build failed for $project" }
         dotnet run --project $project --no-build

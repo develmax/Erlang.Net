@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { blocks, symbolAt } = require('../../src/Integration/Erlang.Net.VSCode/inline');
+const { blocks, symbolAt, hasBlock } = require('../../src/Integration/Erlang.Net.VSCode/inline');
 const root = path.resolve(__dirname, '../../examples/InlineErlang');
 const source = fs.readFileSync(path.join(root, 'Program.cs'), 'utf8');
 const dir = path.join(root, 'obj/Debug/net10.0/inline');
@@ -15,6 +15,10 @@ assert.equal(binding.offsets.length, 4);
 assert.equal(binding.offsets[0], source.indexOf('numbers'));
 assert.equal(symbolAt(position, source + ' ', offset), undefined);
 assert.equal(blocks(source).length, 5);
+assert.ok(hasBlock(source));
+assert.ok(hasBlock('return erl(context) { ok };'));
+for (const sample of ['class erl { }', 'var obj = new erl { };', '// erl { ok }', '/* erl { ok } */',
+    'var s = "erl { ok }";', '[Erlang("lists:sum(X)")]']) assert.equal(hasBlock(sample), false, sample);
 assert.equal(blocks('// erl {x}\n "erl {x}" /* erl {x} */').length, 0);
 assert.equal(blocks('erl { receive {x, Y} -> "}" % }\n end }')[0].tokens.filter(t => t.kind === 0).length, 3);
 const injection = require('../../src/Integration/Erlang.Net.VSCode/inline.tmLanguage.json');

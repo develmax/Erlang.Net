@@ -1,7 +1,7 @@
 'use strict';
 
 const keywords = ['receive', 'after', 'case', 'of', 'when', 'begin', 'end', 'fun', 'if', 'andalso', 'orelse', 'div', 'rem'];
-const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|(\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?("""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
+const host = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|(\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?("""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|(?:\b(?:class|new|struct|record|namespace|is)\s+|\.)erl\b|\berl\s*(?:\(\s*\w+\s*\)\s*)?\{/g;
 const guest = /%[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+|[=+*/<>!:\-|]+/g;
 
 function blocks(text) {
@@ -12,7 +12,7 @@ function blocks(text) {
         let depth = 1;
         const quote = m[1] && m[2].startsWith('"""') ? 3 : 1;
         const start = m[1] ? m.index + m[1].length + quote + Number(m[2][0] === '@') : host.lastIndex;
-        const block = { start, end: m[1] ? host.lastIndex - quote : text.length, tokens: [] };
+        const block = { raw: !m[1], start, end: m[1] ? host.lastIndex - quote : text.length, tokens: [] };
         if (!m[1]) block.tokens.push({ value: 'erl', kind: 0, start: m.index });
         guest.lastIndex = block.start;
         for (let token; (token = guest.exec(text));) {
@@ -34,11 +34,15 @@ function blocks(text) {
     return result;
 }
 
+function hasBlock(text) {
+    return text.length <= 1024 * 1024 && text.includes('erl') && blocks(text).some(b => b.raw);
+}
+
 function register(vscode, context) {
     const languages = vscode.languages;
     const selector = ['csharp', 'erlang-mixed'].map(language => ({ language, scheme: 'file' }));
     const selectMixed = doc => {
-        if (doc.languageId === 'csharp' && doc.uri.scheme === 'file' && doc.lineAt(0).text === '// erlang: mixed')
+        if (doc.languageId === 'csharp' && doc.uri.scheme === 'file' && hasBlock(doc.getText()))
             return languages.setTextDocumentLanguage(doc, 'erlang-mixed');
     };
     context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(selectMixed));
@@ -162,4 +166,4 @@ function symbolAt(map, text, position) {
     }
 }
 
-module.exports = { blocks, register, symbolAt, bindingMaps };
+module.exports = { blocks, hasBlock, register, symbolAt, bindingMaps };

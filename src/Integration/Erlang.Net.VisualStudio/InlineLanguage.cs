@@ -3,12 +3,20 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Threading;
 using Microsoft.VisualStudio.Language.Intellisense;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Utilities;
 
 namespace Erlang.Net.VisualStudio;
+
+internal interface IHostColors
+{
+    Task<List<HostToken>> ReadAsync(string file, string text, CancellationToken cancellation);
+}
 
 [Export(typeof(IClassifierProvider))]
 [Export(typeof(ICompletionSourceProvider))]
@@ -20,15 +28,33 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
     [Import]
     internal IClassificationTypeRegistryService Types { get; set; }
 
+    [Import(AllowDefault = true)]
+    internal Lazy<IHostColors> Colors { get; set; }
+
+    [Import]
+    internal ITextDocumentFactoryService Documents { get; set; }
+
     public IClassifier GetClassifier(ITextBuffer buffer) =>
-        buffer.Properties.GetOrCreateSingletonProperty(() => new Source(buffer, Types));
+        buffer.Properties.GetOrCreateSingletonProperty(() =>
+        {
+            string path = Documents != null && Documents.TryGetTextDocument(buffer, out var doc) ? doc.FilePath : null;
+
+            return new Source(
+                buffer,
+                Types,
+                Colors,
+                path
+            );
+        });
+
+    internal static bool HasBlock(ITextSnapshot snapshot) => Source.HasBlock(snapshot);
 
     public ICompletionSource TryCreateCompletionSource(ITextBuffer buffer) => new Source(buffer, Types);
 
     private sealed class Source : IClassifier, ICompletionSource
     {
         private static readonly Regex Host = Pattern(
-            """"//[^\n]*|/\*[\s\S]*?\*/|'(?:\\.|[^'\\])*'|(?<attr>\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?(?<literal>"""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|(?<block>\berl\s*(?:\(\s*\w+\s*\)\s*)?\{)|\w+""""
+            """"//[^\n]*|/\*[\s\S]*?\*/|'(?:\\.|[^'\\])*'|(?<attr>\[\s*(?:global::)?(?:Erlang\.)?Erlang(?:Attribute)?\s*\(\s*)?(?<literal>"""[\s\S]*?"""|@"(?:""|[^"])*"|"(?:\\.|[^"\\\r\n])*")|(?:\b(?:class|new|struct|record|namespace|is)\s+|\.)erl\b|(?<block>\berl\s*(?:\(\s*\w+\s*\)\s*)?\{)|\w+""""
         );
         private static readonly Regex Guest = Pattern(
             """%[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\\?.|[{}]|@?\w+|[=+*/<>!:\-|]+"""
@@ -47,15 +73,83 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
         private readonly List<ClassificationSpan> spans = new();
         private readonly List<Span> blocks = new();
 
-        internal Source(ITextBuffer buffer, IClassificationTypeRegistryService types)
+        private readonly Lazy<IHostColors> colors;
+        private readonly string file;
+        private CancellationTokenSource pending;
+        private readonly List<Span> excluded = new();
+        private readonly List<ClassificationSpan> hostSpans = new();
+
+        internal static bool HasBlock(ITextSnapshot snapshot)
+        {
+            if (snapshot.Length > 1024 * 1024) return false;
+            string text = snapshot.GetText();
+            if (!text.Contains("erl")) return false;
+            try
+            {
+                foreach (Match token in Host.Matches(text))
+                    if (token.Groups["block"].Success) return true;
+            }
+            catch (RegexMatchTimeoutException) { }
+
+            return false;
+        }
+
+        internal Source(
+            ITextBuffer buffer,
+            IClassificationTypeRegistryService types,
+            Lazy<IHostColors> colors = null,
+            string file = null
+        )
         {
             this.buffer = buffer;
             this.types = types;
+            this.colors = colors;
+            this.file = file;
         }
 
-        public event EventHandler<ClassificationChangedEventArgs> ClassificationChanged { add { } remove { } }
+        public event EventHandler<ClassificationChangedEventArgs> ClassificationChanged;
 
-        public void Dispose() { }
+        public void Dispose()
+        {
+            pending?.Cancel();
+            pending?.Dispose();
+            pending = null;
+        }
+
+        private async Task RefreshAsync(
+            ITextSnapshot snapshot,
+            string text,
+            Dispatcher dispatcher,
+            CancellationToken cancellation
+        )
+        {
+            var holes = excluded.ToArray();
+            try
+            {
+                await Task.Delay(80, cancellation).ConfigureAwait(false);
+                var masked = HostProjection.Mask(text, holes.Select(h => (h.Start, h.End)));
+                var tokens = await colors.Value.ReadAsync(file, masked, cancellation).ConfigureAwait(false);
+                if (tokens.Count == 0 || cancellation.IsCancellationRequested) return;
+                await dispatcher.InvokeAsync(() =>
+                {
+                    if (snapshot != cached || snapshot != buffer.CurrentSnapshot || cancellation.IsCancellationRequested) return;
+                    hostSpans.Clear();
+                    foreach (var token in tokens)
+                    {
+                        var span = new Span(token.Start, token.Length);
+                        if (holes.Any(h => h.OverlapsWith(span))) continue;
+                        var type = types.GetClassificationType(token.Kind);
+                        if (type != null) hostSpans.Add(new ClassificationSpan(new SnapshotSpan(snapshot, span), type));
+                    }
+                    ClassificationChanged?.Invoke(this, new ClassificationChangedEventArgs(new SnapshotSpan(snapshot, 0, snapshot.Length)));
+                });
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception error)
+            {
+                System.Diagnostics.Trace.TraceWarning("Erlang.Net host classification failed: " + error);
+            }
+        }
 
         private void Add(int start, int length, string kind)
         {
@@ -104,6 +198,9 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
         private void Scan(ITextSnapshot snapshot)
         {
             if (snapshot == cached) return;
+            Dispose();
+            hostSpans.Clear();
+            excluded.Clear();
             cached = snapshot;
             spans.Clear();
             blocks.Clear();
@@ -127,10 +224,12 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
                             text.Length,
                             true
                         );
+                        excluded.Add(Span.FromBounds(token.Index, cursor));
                     }
                     else if (token.Groups["attr"].Success)
                     {
                         var literal = token.Groups["literal"];
+                        excluded.Add(Span.FromBounds(literal.Index, cursor));
                         int quotes = literal.Value.StartsWith("\"\"\"", StringComparison.Ordinal) ? 3 : 1;
                         int start = literal.Index + quotes + (literal.Value[0] == '@' ? 1 : 0);
                         Erlang(
@@ -150,6 +249,16 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
                         else if (char.IsUpper(value[0])) Add(token.Index, token.Length, "identifier");
                     }
                 }
+                if (mixed && colors != null && file != null && System.Windows.Application.Current != null)
+                {
+                    pending = new CancellationTokenSource();
+                    _ = RefreshAsync(
+                        snapshot,
+                        text,
+                        System.Windows.Application.Current.Dispatcher,
+                        pending.Token
+                    );
+                }
             }
             catch (RegexMatchTimeoutException)
             {
@@ -162,7 +271,10 @@ internal sealed class InlineLanguage : IClassifierProvider, ICompletionSourcePro
         {
             Scan(span.Snapshot);
 
-            return spans.Where(item => item.Span.IntersectsWith(span)).ToList();
+            if (hostSpans.Count == 0) return spans.Where(item => item.Span.IntersectsWith(span)).ToList();
+
+            return hostSpans.Concat(spans.Where(item => excluded.Any(h => h.OverlapsWith(item.Span.Span))))
+                .Where(item => item.Span.IntersectsWith(span)).OrderBy(item => item.Span.Start.Position).ToList();
         }
 
         public void AugmentCompletionSession(ICompletionSession session, IList<CompletionSet> sets)

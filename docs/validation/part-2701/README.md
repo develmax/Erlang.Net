@@ -55,6 +55,12 @@ The initial manual launch had no VSIX. Copying the package subsequently populate
 
 The VS Code TextMate test used the installed C# grammar and tokenizer with the staged injection. Both source.cs and source.erlang-mixed classified the opening erl in plain and process blocks as keyword.control.erl.erlang. The attribute expression classified lists as a function and X as a variable. The Node checks also assert the semantic keyword token and ignore markers in ordinary strings.
 
+## C# coloring without a marker
+
+The desktop screenshots confirmed Erlang coloring in both IDEs but showed reduced C# classification in the Visual Studio mixed view. The updated editor detects raw blocks on open. Ordinary strings, comments, attribute-only files and a class named erl stay in C# mode. The packaged classifier probe tests these boundaries. The VS Code tests cover detection and map offsets with the marker removed.
+
+Run `dotnet run --project tests/Erlang.Hybrid.Roslyn.Tests` from the repository root. The test uses SDK Roslyn workspaces to classify a masked copy of the five-block sample. It checks types, methods, locals and a lambda parameter, plus unchanged offsets, line breaks and source document. It does not verify the active Visual Studio theme or MEF composition.
+
 ## Remaining desktop checks
 
 The host script checks VS Code capture completion, definition, references and rename preview. The Visual Studio command checks a project build through devenv. It does not install a VSIX or exercise the UI.
