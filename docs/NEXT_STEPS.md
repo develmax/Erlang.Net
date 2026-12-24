@@ -1,6 +1,6 @@
 # Next steps
 
-Verify max_heap_size at ERTS collection boundaries, including writable binaries, NIF roots and temporary copies. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,302 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2707](validation/part-2707/README.md).
+Verify max_heap_size at ERTS collection boundaries, including concurrent writable growth, additional magic providers and peak copying costs. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 1,302 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2708](validation/part-2708/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

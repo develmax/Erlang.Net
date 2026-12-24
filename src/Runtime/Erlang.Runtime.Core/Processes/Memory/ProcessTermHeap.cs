@@ -11,9 +11,18 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 
     internal ulong MinimumHeapWords { get; init; } = ResourcePolicyNames.InitialHeapWords;
     internal ulong MinimumBinaryHeapWords { get; init; } = ResourcePolicyNames.InitialBinaryHeapWords;
-    private long binaryPressureBytes;
+    private long binaryPressureWords;
 
-    internal ulong BinaryPressureWords => (ulong)Volatile.Read(ref binaryPressureBytes) / (ulong)IntPtr.Size;
+    internal ulong BinaryPressureWords => (ulong)Volatile.Read(ref binaryPressureWords);
+
+    // Called under Gate after all fallible publication work. Several views
+    // in the same graph can promote the very same BinRef.
+    internal void PublishOffheapHeader(NativeOffheapHeader header)
+    {
+        if (header.Published) return;
+        header.Published = true;
+        binaryPressureWords += header.InitialPressureWords;
+    }
 
     internal bool NurseryFull => (ulong)Volatile.Read(ref nurseryWords) >= Math.Max(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords)
         || BinaryPressureWords >= MinimumBinaryHeapWords;

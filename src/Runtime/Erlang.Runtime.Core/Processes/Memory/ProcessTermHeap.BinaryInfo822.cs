@@ -9,7 +9,10 @@ internal sealed partial class ProcessTermHeap
             ulong words = 0;
             foreach (var node in magicAddresses576.Values)
             {
-                if (node.Kind != NativeOffheapKind.BinaryReference) continue;
+                // ERTS also charges retained native resource magic references.
+                // They do not appear in process_info(binary).
+                if (!node.Published || (node.Kind != NativeOffheapKind.BinaryReference && !node.HasNativePayload))
+                    continue;
                 var row = node.OrdinaryBinary is { } ordinary
                     ? ordinary.ReadBinaryInfo822(node.Binary)
                     : node.Payload.ReadBinaryInfo822(node.Binary);

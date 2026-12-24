@@ -152,7 +152,50 @@ internal static class ResourceBinaryChecks
         await Task.CompletedTask;
     });
 
-    internal static Task SliceSharingAndGenerations() => Run(async fixture =>
+    internal static async Task SliceSharingAndGenerations()
+    {
+        await CheckSliceGenerations();
+        await Run(CheckResourceLimits, 1048576);
+    }
+
+    private static async Task CheckResourceLimits(Fixture fixture)
+    {
+        var runtime = fixture.Runtime;
+        var reference = (Term)Call(Get(runtime, "ReferenceResources"), "MakeNativeResource524", fixture.Payload)!;
+        var binary = (Term)Call(fixture.DomainObject, Binary, fixture.Payload, fixture.Address, (nuint)100)!;
+        foreach (var value in new[] { reference, binary })
+        foreach (var (shared, size) in new[] { (false, 10000), (true, 10000), (true, 200000) })
+        {
+            var actor = runtime.Spawn(async context =>
+            {
+                var policy = new MapTerm(new Dictionary<Term, Term>
+                {
+                    [Term.A("size")] = Term.I(size),
+                    [Term.A("include_shared_binaries")] = Term.A(shared ? "true" : "false"),
+                    [Term.A("error_logger")] = Term.A("false")
+                });
+                await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("max_heap_size"), policy);
+                var heap = Get(context, Heap);
+                using var frame = (IDisposable)Call(heap, Enter)!;
+                Call(frame, Adopt, Slot(frame), value);
+                Check((ulong)Get(heap, "BinaryPressureWords") == 131077);
+                await runtime.Modules.Call(context, "erlang", "garbage_collect");
+                Check((ulong)Call(heap, "SharedBinaryWords")! == 131077);
+                var info = (TupleTerm)await runtime.Modules.Call(context, "erlang", "process_info",
+                    context.Self, Term.A("binary"));
+                var rows = Cons.Items(info.Items[1]).Cast<TupleTerm>().ToArray();
+                Check(value == reference ? rows.Length == 0 :
+                    rows.Length == 1 && rows[0].Items[1].Equals(Term.I(1048616)));
+
+                return Nil.Value;
+            });
+            var reason = await actor.Completion.WaitAsync(Deadline);
+            if (!reason.Equals(Term.A(shared && size == 10000 ? "killed" : "normal")))
+                throw new InvalidOperationException($"Resource {value.GetType().Name}, shared={shared}, limit={size}, exit={reason}");
+        }
+    }
+
+    private static Task CheckSliceGenerations() => Run(async fixture =>
     {
         IDisposable roots = fixture.Frame();
         int sourceSlot = Slot(roots), recipeSlot = Slot(roots), sliceSlot = Slot(roots), independentSlot = Slot(roots), pairSlot = Slot(roots);
@@ -163,6 +206,9 @@ internal static class ResourceBinaryChecks
             sourceSlot,
             fixture.View
         )!;
+        ulong expected = (ulong)((long)Get(fixture.Payload, "ReferencedBytes527") / IntPtr.Size);
+        Check(expected > 0 && (ulong)Get(fixture.Heap, "BinaryPressureWords") == expected);
+        Check((ulong)Call(fixture.Heap, "SharedBinaryWords")! == expected);
         nuint originalBinRef = Origin(source);
         BitString recipe = source.SliceBits(8, 65 * 8);
         Check(PhysicalWords(fixture.Heap) == baseline + 8);
@@ -182,6 +228,8 @@ internal static class ResourceBinaryChecks
             recipe
         )!;
         Check(PhysicalWords(fixture.Heap) == baseline + 13 && Origin(slice) == originalBinRef);
+        Check((ulong)Get(fixture.Heap, "BinaryPressureWords") == 0);
+        Check((ulong)Call(fixture.Heap, "SharedBinaryWords")! == expected);
         var pair = (TupleTerm)Call(
             roots,
             Adopt,
@@ -204,6 +252,8 @@ internal static class ResourceBinaryChecks
             fixture.NewView()
         )!;
         Check(Origin(independent) != Origin(slice) && PhysicalWords(fixture.Heap) == baseline + 16);
+        Check((ulong)Get(fixture.Heap, "BinaryPressureWords") == expected);
+        Check((ulong)Call(fixture.Heap, "SharedBinaryWords")! == 2 * expected);
         Call(
             fixture.Heap,
             CollectGeneration,
@@ -297,8 +347,11 @@ internal static class ResourceBinaryChecks
                 true
             )!;
         Check(PhysicalWords(fixture.Heap) == baseline + 8 && unpublished.BitLength == Bytes * 8);
+        Check((ulong)Get(fixture.Heap, "BinaryPressureWords") == 0);
+        Check((ulong)Call(fixture.Heap, "SharedBinaryWords")! == 0);
         construction.Dispose();
         Check(PhysicalWords(fixture.Heap) == baseline);
+        Check((ulong)Get(fixture.Heap, "BinaryPressureWords") == 0);
         Expect<ObjectDisposedException>(() => _ = unpublished.BitLength);
         IDisposable roots = fixture.Frame();
         int slot = Slot(roots);
@@ -471,13 +524,13 @@ internal static class ResourceBinaryChecks
         if (failures.Count > 1) throw new AggregateException(CleanupFailure, failures);
     }
 
-    private static async Task Run(Func<Fixture, Task> body)
+    private static async Task Run(Func<Fixture, Task> body, int bytes = NativeResourceLifetimeNames.PayloadBytes)
     {
         var fixture = new Fixture();
         var failures = new List<Exception>();
         try
         {
-            await fixture.Initialize();
+            await fixture.Initialize(bytes);
             await body(fixture);
         }
         catch (Exception error)
@@ -510,7 +563,7 @@ internal static class ResourceBinaryChecks
         internal nint Address { get; private set; }
         internal byte[] Data { get; } = Enumerable.Range(0, NativeResourceLifetimeNames.PayloadBytes).Select(index => (byte)index).ToArray();
 
-        internal async Task Initialize()
+        internal async Task Initialize(int bytes)
         {
             actor = new RuntimeNodeFoundationHostActor(Runtime);
             ProcessContext context = await actor.Ready.WaitAsync(Deadline);
@@ -520,7 +573,7 @@ internal static class ResourceBinaryChecks
             InitialCount = Convert.ToInt64(Get(Call(DomainObject, DomainSnapshot)!, LiveCount));
             var provider = NativeResourceLifetimeAccess.Provider(Runtime);
             bindings = provider.Bindings;
-            Payload = NativeResourceLifetimeAccess.Allocate(Runtime, provider.Provider, 0);
+            Payload = NativeResourceLifetimeAccess.Allocate(Runtime, provider.Provider, 0, bytes);
             Address = (nint)Get(Payload, ResourceBinaryTestNames.Pointer);
             Marshal.Copy(
                 Data,

@@ -27,6 +27,8 @@ internal sealed class NativeOffheapHeader
     internal NativeOffheapKind Kind { get; }
     internal ResourceReferenceTerm? MagicTerm { get; set; }
     internal bool Published { get; set; }
+    internal long InitialPressureWords { get; }
+    internal bool HasNativePayload => payload is not null;
     private PhysicalNodeLease? externalNode;
     internal PhysicalNodeLease? ExternalNode => externalNode;
 
@@ -43,6 +45,7 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         this.payload = payload;
+        InitialPressureWords = payload.ReferencedBytes527 / IntPtr.Size;
         binarySnapshot = binary;
         Address = address;
         Kind = kind;
@@ -132,6 +135,9 @@ internal sealed class NativeOffheapHeader
         Owner = owner;
         Block = block;
         OrdinaryBinary = binary;
+        var state = binary.WritableState;
+        InitialPressureWords = (state.Flags & NativeWritableBinaryLayout.Writable) != 0
+            ? (long)state.Apparent / IntPtr.Size : state.Capacity / IntPtr.Size;
         binarySnapshot = binary.BinaryPointer;
         Address = address;
         Kind = NativeOffheapKind.BinaryReference;

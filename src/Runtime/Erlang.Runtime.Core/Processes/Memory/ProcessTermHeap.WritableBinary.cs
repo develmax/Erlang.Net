@@ -96,6 +96,8 @@ internal sealed partial class ProcessTermHeap
                 invocation.HoldGuestResult507(result);
                 cancellation.ThrowIfCancellationRequested();
                 owner.CommitMutation(mutation, binding);
+                // Charge newly visible whole words, excluding spare capacity.
+                binaryPressureWords += complete.Length / IntPtr.Size - (long)state.Apparent / IntPtr.Size;
                 original.Slab.Cells.WriteNumeric556(oldFlags, sourceOffset + ResourceBinaryNames.BaseWord);
                 block.Slab.Cells.WriteNumeric556(nextFlags, block.AllocationOffset526 + ResourceBinaryNames.BaseWord);
                 block.Slab.Cells.WriteNumeric556(nextEnd, block.AllocationOffset526 + ResourceBinaryNames.EndWord);
