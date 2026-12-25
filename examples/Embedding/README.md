@@ -73,7 +73,7 @@ Expect `4, 16`. Change the input, rebuild and run again. For more files, use a l
 
 ### 3. Pick the integration for your code
 
-**A partial method in an ordinary C# file.** Keep the inline import. Omit the `ErlangInline` item for files that only use attributes. Copy the class and `using Erlang;` from [PartialMethod](PartialMethod/Program.cs) into the project. Call `Calculator.SumEvenSquares(numbers)` to return 20. In a class library, make the class public and reference the library from the caller. The generator belongs in the project that declares the method.
+**A partial method in an ordinary C# file.** Keep the inline import. Omit the `ErlangInline` item for files that only use attributes. Copy [Calculator.cs](PartialMethod/Calculator.cs) into the project. Call `Calculator.SumEvenSquares(numbers)` to return 20. In a class library, make the class public and reference the library from the caller. The generator belongs in the project that declares the method.
 
 **A process inside an inline file.** Keep both entries from step 2 and add this item group before the import.
 
@@ -99,7 +99,7 @@ Replace the console code with [ExplicitProcess/Program.cs](ExplicitProcess/Progr
 <Import Project="$(ErlangNetRoot)/build/Erlang.Net.targets" />
 ```
 
-Copy [DirectReceive/Program.cs](DirectReceive/Program.cs), build and run. Expect `Hello World` followed by normal exit. The explicit-only property keeps unrelated C# files out of this preprocessor. For a smaller first step use [DirectExpression](DirectExpression).
+Copy [Program.cs](DirectReceive/Program.cs) and [GreetingProtocol.cs](DirectReceive/GreetingProtocol.cs) into the project. Register only Program.cs as ErlangHybrid, then build and run. Expect `Hello World` followed by normal exit. The explicit-only property keeps unrelated C# files out of this preprocessor. For a smaller first step use [DirectExpression](DirectExpression).
 
 ## Troubleshooting
 

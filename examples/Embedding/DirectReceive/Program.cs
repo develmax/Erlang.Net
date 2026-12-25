@@ -11,15 +11,15 @@ var worker = runtime.Spawn(async erlangProcess =>
             {hello, Name} -> io:format("Hello ~s~n", [Name]);
             {stop} -> stop
         end.
-        if (result.Equals(Term.A("stop")))
+        if (result.Equals(GreetingProtocol.Stop))
             return Term.A(IoResultAtoms.Ok);
 
         printed.TrySetResult();
     }
 });
-runtime.Send(worker.Pid, Term.Tuple(Term.A("hello"), Term.String("World")));
+runtime.Send(worker.Pid, Term.Tuple(GreetingProtocol.Hello, Term.String("World")));
 await printed.Task.WaitAsync(timeout);
-runtime.Send(worker.Pid, Term.Tuple(Term.A("stop")));
+runtime.Send(worker.Pid, Term.Tuple(GreetingProtocol.Stop));
 var reason = await worker.Completion.WaitAsync(timeout);
 if (!reason.Equals(Term.A(ProcessExitReasons.Normal)))
     throw new InvalidOperationException(reason.ToString());
