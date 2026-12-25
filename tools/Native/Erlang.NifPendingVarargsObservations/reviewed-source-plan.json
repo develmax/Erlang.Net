@@ -2014,6 +2014,12 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.InlineDebug.cs",
+      "Bytes": 1032,
+      "Sha256": "73241B6D76BC28B674514D9BBC726EE5B04B8949AA0B668DD0BC2A141B403CBF",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.InvocationLoop.cs",
       "Bytes": 6684,
       "Sha256": "BBD76B3BC6F7C348E26241410971272AEC5FA3132C6B78442D40072DCC84C524",
@@ -2027,8 +2033,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-      "Bytes": 51942,
-      "Sha256": "E241DD17498D493439AF9974D704AA70ED29D683AF0D3B6D7503CC5026D74D4E",
+      "Bytes": 52065,
+      "Sha256": "7B3CA6A2C7400175339FFD65B14EF61E3D244D4D77DE2EB338B6CAE3D18533EB",
       "HashMode": "TextLF"
     },
     {
@@ -2842,6 +2848,54 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Integration/Erlang.Hybrid/BindingMap.cs",
+      "Bytes": 1779,
+      "Sha256": "26B2ED4054676036AED431BF278DE0717119A1F531711F1A796C6618BC83D921",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/DebugSites.cs",
+      "Bytes": 2127,
+      "Sha256": "27073C78BFF631F5CDD584A05BC6DE9610BBBACFAD3C1164617DB8951ACE9EC8",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/Erlang.Hybrid.csproj",
+      "Bytes": 971,
+      "Sha256": "ADC8DFB46FA256C4D68357B4552D892F88676F2FEF339478FD3E5F153F211593",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/InlineGenerator.cs",
+      "Bytes": 7367,
+      "Sha256": "433D350F8F8C86ED8A84596F543A8155112A99826AAB5CA5D01139843A0F2A90",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/Island.cs",
+      "Bytes": 5157,
+      "Sha256": "1E8CEEB1923A1193260613ED44566838C29EC7484F72CB37C9EDFF136DEA4F78",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/NativeEmitter.cs",
+      "Bytes": 9684,
+      "Sha256": "F3AF95B7E2C94C315A7F2E8FBFA292F31BBA4D156F544D40CEC8D3CC096FFAB8",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/Program.cs",
+      "Bytes": 2905,
+      "Sha256": "0BD0E99253593AE023FA05DFED74E1821F510A8C483DB9BA09B768A40219DD36",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Hybrid/Translation.cs",
+      "Bytes": 2799,
+      "Sha256": "7391832ECE7D33E6F33DA329A984FCA41037C6FF4D1AB94ABF412B34B8B82D33",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Integration/Erlang.LanguageServer/AnalysisCommand.cs",
       "Bytes": 9716,
       "Sha256": "8B5A1EE70C7DA912C0DD3EDF22488A76D8D7A703084CE4B4F6E6F45562B9EE5C",
@@ -2897,8 +2951,14 @@
     },
     {
       "Path": "src/Integration/Erlang.LanguageServer/Erlang.LanguageServer.csproj",
-      "Bytes": 1055,
-      "Sha256": "18DA6963B08377BCB9566535696A16313FFD07F87AD9B67CD2F9898D9A2A4B60",
+      "Bytes": 1447,
+      "Sha256": "172D6EDAEC4FA76C20FE96DCCF39D3FEF87E896059A068EC3BA2A24DE3D58A7C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.LanguageServer/MixedRequests.cs",
+      "Bytes": 2446,
+      "Sha256": "7FEF7D6371237E06D34B6596556EA21CBDF851D69120709F5805319615EAB214",
       "HashMode": "TextLF"
     },
     {
@@ -2909,8 +2969,8 @@
     },
     {
       "Path": "src/Integration/Erlang.LanguageServer/Program.cs",
-      "Bytes": 8126,
-      "Sha256": "04D12DB5038E95B4625AD482553600FB3769875284C5CA06A0298A6EDAFA7A0F",
+      "Bytes": 8204,
+      "Sha256": "E0FA03AC65DC5D3FF1D13F7CFFC3235D96ABD2CAE117C0A932BB02257912F8E6",
       "HashMode": "TextLF"
     },
     {
@@ -3046,9 +3106,21 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Integration/Erlang.Net.VSCode/inline.tmLanguage.json",
+      "Bytes": 2481,
+      "Sha256": "96AB36BED585B07848810DBD4AB989B8154EDD85E59528BDBE1B3AE344220EB3",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VSCode/mixed.tmLanguage.json",
+      "Bytes": 103,
+      "Sha256": "91BAD4F09A2888283199847118A4D4DEFF8200C9438F4F14A6DB6C7F31D6B002",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Integration/Erlang.Net.VSCode/package.json",
-      "Bytes": 9412,
-      "Sha256": "29C067AFB9A3F9992A58D72B94D21CA9FEE08E64600F589867AF9E4E87970D87",
+      "Bytes": 9765,
+      "Sha256": "7DA47AA5732558FCEC19412B4AAF054997EDD40A81B75C28424E018C919C6C04",
       "HashMode": "TextLF"
     },
     {
@@ -3094,6 +3166,24 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/HostColors.cs",
+      "Bytes": 3088,
+      "Sha256": "7E4C9D4652EAD896982B10C2CAA62E9D1F73359D964A73DB6D2941EEF16E072C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/HostProjection.cs",
+      "Bytes": 2474,
+      "Sha256": "C11BB3851772BB42795142F917F843F965A19A99B77F47A0B3ADEC443E946782",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/InlineLanguage.cs",
+      "Bytes": 12785,
+      "Sha256": "1FA90C1A76FAE60BA46DFC2C782E17FC6695F9022D2A3765F70625DB17E4565C",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Integration/Erlang.Net.VisualStudio/LaunchProfile.cs",
       "Bytes": 3371,
       "Sha256": "6814320F007840D0DA3C7872F3F94C1A997834E41851AF3573EEACA26E8F4D7A",
@@ -3109,6 +3199,24 @@
       "Path": "src/Integration/Erlang.Net.VisualStudio/LocalStyle.cs",
       "Bytes": 1001,
       "Sha256": "FC44155ED6F8AF127FEE2FC3F49094D2522E2A10DC4E261F757245C9B69FE874",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/MixedCompletion.cs",
+      "Bytes": 6737,
+      "Sha256": "831EAAB6A795AC2F65143A2096BFCC9FB94552D64331631F89CB9F2B993B08AA",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/MixedSymbols.cs",
+      "Bytes": 6134,
+      "Sha256": "2B9BF1304817869510844D83019226229879FC306C1A8D69652E83D1620DBC71",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Integration/Erlang.Net.VisualStudio/MixedView.cs",
+      "Bytes": 932,
+      "Sha256": "E9D16C13A37309A32A94EAF9CFEC462D4EB982AF59D870C4BF40C970121FE514",
       "HashMode": "TextLF"
     },
     {
@@ -20033,14 +20141,14 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Bytes": 74927,
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA",
+      "Bytes": 76123,
+      "Sha256": "FE25A557C44AE7C5034338F2415D08D08DC99DBD288379B31FD1D68F93667EDB",
       "HashMode": "TextLF"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
-      "Bytes": 1263,
-      "Sha256": "705AC0C350D561CE43E00DC2EA9870113F51C73F5077DF46FD5C6EF97C9614D7",
+      "Bytes": 1510,
+      "Sha256": "A330834FC1BB9464F05E9169D691EC9684839EC5268858D173FC418EE42F7F48",
       "HashMode": "TextLF"
     },
     {
@@ -22529,8 +22637,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSchedulerNames.cs",
-      "Bytes": 558,
-      "Sha256": "0EB4AB42835F27166E591A65748E723F0396BE82ED9F688C3A10AA48A3559712",
+      "Bytes": 807,
+      "Sha256": "468BF48109548862AB496504DB0D318E1A703DAB05F43124F34283856F3A0E8E",
       "HashMode": "TextLF"
     },
     {
@@ -23284,6 +23392,12 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "Bytes": 5222,
+      "Sha256": "FA42225E10553AA79DD4BE02CF74472AF492C4ECA2B1D424D171CA134257010D",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.WallTime.cs",
       "Bytes": 2640,
       "Sha256": "7FA06D91DCF1CB88C455C71157833DA2B97E0608F46B7481F775FB147163EF05",
@@ -23303,8 +23417,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Bytes": 28373,
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Bytes": 30538,
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
       "HashMode": "TextLF"
     },
     {
@@ -23423,8 +23537,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeSchedulerLane.cs",
-      "Bytes": 1401,
-      "Sha256": "BCC8815C1D572F6A884473A28DD2A018904FE38B2CC783BF5C378244FA8F0C22",
+      "Bytes": 1598,
+      "Sha256": "2B0B3C6360D51D7F6161CE5FF2B9D2CA34580158BBE231E0F2FA5F43E9FAF193",
       "HashMode": "TextLF"
     },
     {
@@ -23461,6 +23575,12 @@
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeWorkerStartupNames.cs",
       "Bytes": 550,
       "Sha256": "BB8FF7BFE7F78784B3A018FE0EE0FE97B8B6B9BF6114BFE2EDDECF894B0AE166",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "Bytes": 129,
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876",
       "HashMode": "TextLF"
     },
     {
@@ -30906,7 +31026,7 @@
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
       "Bytes": 39556,
-      "Sha256": "F88024EA809D78127D2F9A6F14A0854E3C7D4BAA34B2388270A66F6774B7624E",
+      "Sha256": "B17369AC94EE480400F562925540796C8F272E871D3FC842830DA69A594D989F",
       "HashMode": "TextLF"
     },
     {
@@ -31007,8 +31127,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
-      "Bytes": 148622,
-      "Sha256": "6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB",
+      "Bytes": 149137,
+      "Sha256": "BD980B63E3223D27F3313324781BCAC484992A15A97437F555FDAF97780E83DD",
       "HashMode": "TextLF"
     },
     {
@@ -31025,8 +31145,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifMapMaterialized505Observations/source-plan.json",
-      "Bytes": 151936,
-      "Sha256": "E30162A09B17A9314BCFF4616C7C1F720B81267166807C5D2DB5EBA89C5A9E12",
+      "Bytes": 152451,
+      "Sha256": "127A19687BD681588C3724A7F775EBBF29D2A92A8F2C44FB5BBC2039DCE49648",
       "HashMode": "TextLF"
     },
     {
@@ -31037,8 +31157,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifMapReentry505Observations/source-plan.json",
-      "Bytes": 150435,
-      "Sha256": "E2A9B79B63268EDD574D5224A916DB5D5C9AAF677565ADEE796D6F0C26316E39",
+      "Bytes": 150950,
+      "Sha256": "DAE9C599D2A988491E11B016959A4AA9D229CF3298369B2A7C001DE686912DC6",
       "HashMode": "TextLF"
     },
     {
@@ -33317,8 +33437,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
-      "Bytes": 1040985,
-      "Sha256": "2BF3ECC768E7306A1FC81887EA4DC83035224F2853985D28E576FD727D2B17BF",
+      "Bytes": 1041605,
+      "Sha256": "68722E0C2C52219CE052DFE42999F926ACB936C698D888061486BB9F1C31402C",
       "HashMode": "TextLF"
     },
     {
@@ -33774,7 +33894,7 @@
     {
       "Path": "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
       "Bytes": 6182,
-      "Sha256": "7FFC2CA60AA5D11E8E78289F52EBC0AD3E5F2DA21E3290C495B05BA9F7919AC0",
+      "Sha256": "3D3E4EE77964D30A841A978EF2764AFFC91B02874D6AD3E2EAE07976A135945B",
       "HashMode": "TextLF"
     },
     {
@@ -33791,8 +33911,8 @@
     },
     {
       "Path": "tools/Runtime/Erlang.MonitorOriginalObservations/inputs.json",
-      "Bytes": 2869,
-      "Sha256": "0508FF9F6D5D692C2FE7A494B265A27E35F6183B9E99C191636CE81A974383E4",
+      "Bytes": 2880,
+      "Sha256": "FA920180928101A18F62AA38F0219FA950615D16E17ACD1651492974307D6680",
       "HashMode": "TextLF"
     },
     {
@@ -33917,8 +34037,8 @@
     },
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
-      "Bytes": 258282,
-      "Sha256": "21371482B7F9DD51C712E22FDE32F8410D1441D8ACEDF4A9BAF2D3A30E96EB18",
+      "Bytes": 258758,
+      "Sha256": "5F9C3BBB3CE60BB676DC716FA41546794531479A448229DB1FA60FEBC296A179",
       "HashMode": "TextLF"
     },
     {

@@ -58,8 +58,9 @@ The build limits CPU use, increases the .NET thread stack and skips analyzers fo
 
 - [Inline Erlang with Roslyn](examples/InlineErlang) · Use `erl { ... }`, capture C# variables or implement a partial method.
 - [Embedded Erlang in C# step by step](examples/HybridBasics) · Start with an expression, receive a message, then greet a caller and stop.
+- [Four runnable scheduler projects](examples/Schedulers) · Reserve inventory, analyze logs, replay a booking race and switch a live ledger between policies.
 - [Build and test](docs/project-guide.md#build-and-test) · [Hybrid application example](examples/HelloHybrid) · [Project layout](docs/project-layout.md)
-- [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Module readiness](docs/MODULE_READINESS.md)
+- [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Scheduler strategies and live switching](docs/scheduler-strategies.md) · [Module readiness](docs/MODULE_READINESS.md)
 - [Compatibility](docs/COMPATIBILITY.md) · [Semantic differences](docs/semantic-differences.md) · [Progress](docs/PROGRESS.md) · [Next steps](docs/NEXT_STEPS.md) · [Changelog](CHANGELOG.md)
 
 ## Support development

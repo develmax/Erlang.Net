@@ -1,7 +1,6 @@
 <Project>
   <PropertyGroup>
     <_InlineRoot>$(MSBuildThisFileDirectory)../src/Integration/Erlang.Hybrid</_InlineRoot>
-    <_InlineTool>$(_InlineRoot)/bin/$(Configuration)/net10.0/Erlang.Hybrid.dll</_InlineTool>
     <RoslynCompilerType>Core</RoslynCompilerType>
   </PropertyGroup>
   <ItemGroup>
@@ -9,6 +8,10 @@
   </ItemGroup>
   <Target Name="PrepareInlineErlang" BeforeTargets="_GenerateCompileDependencyCache;CoreCompile"
           DependsOnTargets="ResolveReferences" Condition="'$(ErlangPreprocessEnabled)' != 'false' and '@(ErlangInline)' != ''">
+    <!-- Net11.targets can change the framework after this project is imported. -->
+    <PropertyGroup>
+      <_InlineTool>$(_InlineRoot)/bin/$(Configuration)/$(TargetFramework)/Erlang.Hybrid.dll</_InlineTool>
+    </PropertyGroup>
     <ItemGroup>
       <_InlineContext Include="@(Compile)" Exclude="@(ErlangInline)" />
       <_InlineFile Include="@(ErlangInline)">
