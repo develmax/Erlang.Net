@@ -54,6 +54,8 @@ The build limits CPU use, increases the .NET thread stack and skips analyzers fo
 
 ## Explore the project
 
+- [Embed Erlang in C#](examples/Embedding) · Choose a syntax, run six independent examples or configure an existing .NET project.
+
 - [Inline Erlang with Roslyn](examples/InlineErlang) · Use `erl { ... }`, capture C# variables or implement a partial method.
 - [Embedded Erlang in C# step by step](examples/HybridBasics) · Start with an expression, receive a message, then greet a caller and stop.
 - [Four runnable scheduler projects](examples/Schedulers) · Reserve inventory, analyze logs, replay a booking race and switch a live ledger between policies.

@@ -1,0 +1,32 @@
+<Project DefaultTargets="Verify">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <SampleRoot>$(MSBuildThisFileDirectory)</SampleRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Sample Include="InlineList" Expected="4, 16" Runtime="false" />
+    <Sample Include="PartialMethod" Expected="20" Runtime="false" />
+    <Sample Include="ExplicitProcess" Expected="3" Runtime="true" />
+    <Sample Include="AutomaticProcess" Expected="Sum = 12, same process = True" Runtime="true" />
+    <Sample Include="DirectExpression" Expected="42" Runtime="true" />
+    <Sample Include="DirectReceive" Expected="Hello World" Runtime="true" />
+  </ItemGroup>
+  <Target Name="Verify">
+    <Error Condition="'$(ErlangPreprocessEnabled)' == 'false'" Text="Mixed sources require preprocessing." />
+    <MSBuild Projects="@(Sample->'%(Identity)/%(Identity).csproj')" Targets="Restore" />
+    <MSBuild Projects="@(Sample->'%(Identity)/%(Identity).csproj')" Targets="Build" />
+    <CallTarget Targets="CheckOutput" />
+  </Target>
+  <Target Name="CheckOutput" Outputs="%(Sample.Identity)">
+    <PropertyGroup>
+      <Bin>$(SampleRoot)%(Sample.Identity)/bin/$(Configuration)/net10.0</Bin>
+      <OutputFile>$(SampleRoot)%(Sample.Identity)/obj/$(Configuration)/net10.0/actual.txt</OutputFile>
+    </PropertyGroup>
+    <Error Condition="'%(Sample.Runtime)' == 'true' and !Exists('$(Bin)/Erlang.Runtime.dll')" Text="Missing runtime for %(Sample.Identity)." />
+    <Error Condition="'%(Sample.Runtime)' == 'false' and Exists('$(Bin)/Erlang.Runtime.dll')" Text="Unexpected runtime for %(Sample.Identity)." />
+    <Exec Command="dotnet &quot;$(Bin)/%(Sample.Identity).dll&quot; &gt; &quot;$(OutputFile)&quot;" Timeout="20000" />
+    <Error Condition="$([System.IO.File]::ReadAllText('$(OutputFile)').TrimEnd().Equals('%(Sample.Expected)')) != true"
+           Text="Expected %(Sample.Expected) from %(Sample.Identity). Inspect $(OutputFile)." />
+    <Message Importance="high" Text="PASS %(Sample.Identity) printed %(Sample.Expected)" />
+  </Target>
+</Project>

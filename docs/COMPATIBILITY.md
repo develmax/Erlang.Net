@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The [embedding guide](../examples/Embedding) targets SDK-style .NET 10 projects. Typed expressions use CLR semantics. Process examples require the managed runtime.
+
 [Inline Erlang](../examples/InlineErlang) is an opt-in host integration. Its typed CLR expressions have a restricted contract. The new examples do not change registered OTP exports or module readiness.
 
 ## Part 2676 - Domain names and BEAM reader compatibility

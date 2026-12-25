@@ -1,5 +1,7 @@
 # Next steps
 
+When changing the inline emitter or direct preprocessor, run the [embedding checks](../examples/Embedding#verification) and repeat the external project walkthrough.
+
 For embedded Erlang, repeat the [host tests](validation/part-2701/README.md) in isolated IDE profiles with desktop access. Exercise mixed-file parsing, call breakpoints, stepping, completion, rename and stale maps across edits. Expand the typed subset only with explicit CLR and OTP semantic tests.
 
 When changing hybrid preprocessing or process execution, run `dotnet build examples/HybridBasics -m:1 -t:VerifyFailures` alongside the larger HelloHybrid regression.
