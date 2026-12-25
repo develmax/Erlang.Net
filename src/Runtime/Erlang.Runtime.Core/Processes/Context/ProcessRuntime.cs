@@ -1125,7 +1125,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
                     ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
                     ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
-                    ProcessInfoResourceNames.StackSize => Term.I(memory.Stack),
+                    ProcessInfoResourceNames.StackSize => Term.I(memory.Stack + process.ManagedStackWords),
                     ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
                     ProcessInfoResourceNames.GarbageCollectionInfo => details!,
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,

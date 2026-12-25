@@ -4,6 +4,32 @@ public sealed partial class ProcessContext
 {
     internal ProcessHeapLimit MaximumHeap { get; set; } = ProcessHeapLimit.Default;
 
+    // Managed OTP continuations occupy logical stack slots in the process
+    // heap. They have no separate native arena to add to the GC budget.
+    private long managedStackWords;
+    internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
+
+    internal IDisposable EnterManagedFrame(int locals)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(locals);
+        long words = (long)locals + 1; // Saved continuation plus Y registers.
+        var frame = new ManagedFrame(this, words);
+        Interlocked.Add(ref managedStackWords, words);
+
+        return frame;
+    }
+
+    private sealed class ManagedFrame(ProcessContext context, long words) : IDisposable
+    {
+        private ProcessContext? owner = context;
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref owner, null) is { } process)
+                Interlocked.Add(ref process.managedStackWords, -words);
+        }
+    }
+
     // Only BeamLocalFrame allocates from OwnedWords504. Slabs and
     // mailbox fragments have separate backing, so count each arena once.
     internal (long Heap, long Stack, long Total) PhysicalMemory()

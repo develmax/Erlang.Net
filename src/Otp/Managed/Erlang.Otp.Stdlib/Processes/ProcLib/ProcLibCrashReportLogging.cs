@@ -10,8 +10,11 @@ internal static class ProcLibCrashReportLogging
         Term stackTrace
     )
     {
+        await context.ReduceAsync(); // crash_report
         if (IsSuppressed(exceptionClass, reason))
             return ProcLibAtoms.Ok;
+        // logger:allow, logger_config:allow, level lookup and comparison.
+        await context.ChargeAsync(4);
         Term allowed = await context.Runtime.Modules.Call(
             context,
             ProcLibCrashReportNames.Logger,
@@ -33,12 +36,17 @@ internal static class ProcLibCrashReportLogging
                 term
             )
         );
-        Term report = await builder.Build(
-            exceptionClass,
-            reason,
-            initialCall,
-            stackTrace
-        );
+        // crash_report trims three of its four Y registers after allow.
+        Term report;
+        using (context.EnterManagedFrame(1))
+        {
+            report = await builder.Build(
+                exceptionClass,
+                reason,
+                initialCall,
+                stackTrace
+            );
+        }
         Term message = Map(
             (ProcLibCrashReportNames.Label, Term.Tuple(ProcLibAtoms.Module, Term.A(ProcLibCrashReportNames.Crash))),
             (ProcLibCrashReportNames.Report, report)

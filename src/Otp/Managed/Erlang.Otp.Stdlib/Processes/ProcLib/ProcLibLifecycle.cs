@@ -27,11 +27,14 @@ internal static class ProcLibLifecycle
 
     internal static async ValueTask<Term> Initialize(ProcessContext context, IReadOnlyList<Term> arguments)
     {
+        await context.ReduceAsync(); // init_p
         FunctionTerm? callback = null;
         if (arguments.Count == 3)
             callback = arguments[2] as FunctionTerm ?? throw new ErlangException(ErlangErrorReasons.FunctionClause);
         else
             RequireMfa(arguments.Skip(2).ToArray());
+        // Two puts and either fun_info_mfa or trans_init.
+        await context.ChargeAsync(3);
         context.Dictionary[ProcLibAtoms.Ancestors] = new Cons(arguments[0], arguments[1]);
         context.Dictionary[ProcLibAtoms.InitialCall] = callback is not null
             ? await context.Runtime.Modules.Call(
@@ -68,11 +71,12 @@ internal static class ProcLibLifecycle
         );
     }
 
-    private static ValueTask<Term> Hibernate(ProcessContext context, IReadOnlyList<Term> arguments)
+    private static async ValueTask<Term> Hibernate(ProcessContext context, IReadOnlyList<Term> arguments)
     {
         RequireMfa(arguments);
 
-        return context.Runtime.Modules.Call(
+        await context.ReduceAsync();
+        return await context.Runtime.Modules.Call(
             context,
             ProcLibNames.Erlang,
             ProcLibLifecycleNames.Hibernate,
@@ -96,6 +100,11 @@ internal static class ProcLibLifecycle
         IReadOnlyList<Term> frameArguments
     )
     {
+        if (callback is null)
+            await context.ReduceAsync(); // init_p_do_apply or wake_up
+        // A badarity rejection never enters the target.
+        if (callback is null || callback.Arity == 0)
+            await context.ReduceAsync();
         using var frame = context.EnterSourceWrapperBody(
             ProcLibNames.Module,
             function,
@@ -123,6 +132,10 @@ internal static class ProcLibLifecycle
             // and its saved continuation at the same source position. Keep
             // them inside normal depth accounting, only during capture.
             Term trace = CaptureFailure(context, callback, error, frameArguments.Count);
+            await context.ReduceAsync(); // exit_p
+            // The entry continuation survives the tail call to exit_p.
+            using var entry = context.ManagedStackWords == 0 ? context.EnterManagedFrame(0) : null;
+            using var exit = context.EnterManagedFrame(3);
             Term initial = context.Dictionary.GetValueOrDefault(ProcLibAtoms.InitialCall, ProcessInfoAtoms.Undefined);
             Term start = Nil.Value;
             if (initial is TupleTerm { Items: [Atom module, Atom initialFunction, Integer arity] })

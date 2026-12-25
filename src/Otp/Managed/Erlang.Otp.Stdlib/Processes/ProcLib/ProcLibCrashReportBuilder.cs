@@ -39,6 +39,9 @@ internal sealed class ProcLibCrashReportBuilder(
         Term stackTrace
     )
     {
+        await context.ChargeAsync(2); // my_info and my_info_1
+        using var initial = initialCall is Nil ? null : context.EnterManagedFrame(1);
+        using var own = context.EnterManagedFrame(15);
         // Keep the exception graph live across process_info and the asynchronous
         // message and dictionary lookups, including direct wake_up calls.
         using var roots = context.TermHeap506.Enter();
@@ -221,6 +224,8 @@ internal sealed class ProcLibCrashReportBuilder(
 
     private async ValueTask<Term> Information(Term pid, Term item)
     {
+        await context.ChargeAsync(2); // get_process_info and proc_info
+        using var query = context.EnterManagedFrame(2);
         try
         {
             Term node = await context.Runtime.Modules.Call(
@@ -232,6 +237,8 @@ internal sealed class ProcLibCrashReportBuilder(
             Term result;
             if (node.Equals(context.Runtime.NodeAtom))
             {
+                // proc_info tail-dispatches to a BIF with a saved return address.
+                using var dispatch = context.EnterManagedFrame(0);
                 result = await context.Runtime.Modules.Call(
                     context,
                     ProcLibNames.Erlang,
