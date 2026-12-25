@@ -2,8 +2,11 @@ namespace Erlang.Otp;
 
 // Source positions in the pinned OTP 29.2.1 stdlib proc_lib.erl.
 // The validation macro and the subsequent spawn have distinct call sites.
-internal static class ProcLibOptionSites
+internal static class ProcLibSourceSites
 {
+    internal static readonly Term Callback = Location(317);
+    internal static readonly Term InitialApply = Location(333);
+    internal static readonly Term Wake = Location(344);
     internal static readonly Term Fun = Location(246);
     internal static readonly Term Mfa = Location(269);
     private static readonly Term[] Checks = [Location(435), Location(512), Location(578)];

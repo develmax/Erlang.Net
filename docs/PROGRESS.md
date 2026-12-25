@@ -1,6 +1,6 @@
 # Project progress
 
-Managed proc_lib matches 40 pinned malformed-option stacks across seven signatures. Managed selection covers 37 modules and 1,683 exports. The paired audit samples 906 signatures using 4,637 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2716](validation/part-2716/README.md).
+All 28 local exit reasons match, including explicit stacks and wake-up failures. Managed proc_lib matches 40 pinned malformed-option stacks across seven signatures. Managed selection covers 37 modules and 1,683 exports. The paired audit samples 906 signatures using 4,637 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2717](validation/part-2717/README.md).
 
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 

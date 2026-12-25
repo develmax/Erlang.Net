@@ -1,0 +1,732 @@
+{
+  "Partial": true,
+  "SelectedCount": 120,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "oracle/compiled-module/erlang-priority-permission-spawn-request-monitor",
+    "oracle/compiled-module/erlang-priority-permission-spawn-request-suppressed-success",
+    "oracle/compiled-module/erlang-seq-trace-spawn-opt-callback-payload",
+    "oracle/compiled-module/erlang-spawn-request-abandon-invalid",
+    "oracle/compiled-module/erlang-spawn-request-abandon-race",
+    "oracle/compiled-module/erlang-spawn-request-abandon-unknown",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-22",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-23",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-24",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-25",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-26",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-27",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-28",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-custom-tag",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-error-only",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-suppressed-no",
+    "oracle/compiled-module/erlang-spawn-request-bad-options-suppressed-success_only",
+    "oracle/compiled-module/erlang-spawn-request-child-error-after-success",
+    "oracle/compiled-module/erlang-spawn-request-improper-options-33",
+    "oracle/compiled-module/erlang-spawn-request-improper-options-34",
+    "oracle/compiled-module/erlang-spawn-request-improper-options-35",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-36",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-37",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-38",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-39",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-40",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-41",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-42",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-43",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-44",
+    "oracle/compiled-module/erlang-spawn-request-invalid-types-45",
+    "oracle/compiled-module/erlang-spawn-request-link-monitor",
+    "oracle/compiled-module/erlang-spawn-request-local-improper-after-invalid-control",
+    "oracle/compiled-module/erlang-spawn-request-monitor-alias-demonitor",
+    "oracle/compiled-module/erlang-spawn-request-monitor-alias-explicit_unalias",
+    "oracle/compiled-module/erlang-spawn-request-monitor-alias-reply_demonitor",
+    "oracle/compiled-module/erlang-spawn-request-monitor-custom-tag",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-10",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-11",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-12",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-13",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-8",
+    "oracle/compiled-module/erlang-spawn-request-monitor-order-9",
+    "oracle/compiled-module/erlang-spawn-request-node-fun-three",
+    "oracle/compiled-module/erlang-spawn-request-node-fun-two",
+    "oracle/compiled-module/erlang-spawn-request-node-mfa-four",
+    "oracle/compiled-module/erlang-spawn-request-pending-demonitor-and-no-duplicate",
+    "oracle/compiled-module/erlang-spawn-request-remote-error",
+    "oracle/compiled-module/erlang-spawn-request-remote-improper-after-invalid-control",
+    "oracle/compiled-module/erlang-spawn-request-remote-improper-options-metadata",
+    "oracle/compiled-module/erlang-spawn-request-remote-invalid-monitor-first-error",
+    "oracle/compiled-module/erlang-spawn-request-remote-invalid-reply-first-error",
+    "oracle/compiled-module/erlang-spawn-request-remote-reply-mask-before-invalid",
+    "oracle/compiled-module/erlang-spawn-request-remote-unknown-option-forwarding",
+    "oracle/compiled-module/erlang-spawn-request-reply-overwrite",
+    "oracle/compiled-module/erlang-spawn-request-reply-tag",
+    "oracle/compiled-module/erlang-spawn-request-seq-callback-protocol",
+    "oracle/compiled-module/erlang-spawn-request-seq-custom-tag-protocol",
+    "oracle/compiled-module/erlang-spawn-request-seq-error-preserves-on-receive",
+    "oracle/compiled-module/erlang-spawn-request-seq-monitor-reference",
+    "oracle/compiled-module/erlang-spawn-request-seq-pre-reply-clock",
+    "oracle/compiled-module/erlang-spawn-request-seq-receive-keeps-higher-clock",
+    "oracle/compiled-module/erlang-spawn-request-seq-suppressed-error-preserves-token",
+    "oracle/compiled-module/erlang-spawn-request-seq-suppressed-error_only",
+    "oracle/compiled-module/erlang-spawn-request-seq-suppressed-no",
+    "oracle/compiled-module/erlang-spawn-request-seq-unmatched-reply",
+    "oracle/compiled-module/erlang-spawn-request-success-success_only",
+    "oracle/compiled-module/erlang-spawn-request-success-suppressed-error_only",
+    "oracle/compiled-module/erlang-spawn-request-success-suppressed-no",
+    "oracle/compiled-module/erlang-spawn-request-success-yes",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-atom-third-four-argument-remote",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-atom-third-local-success",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-callback-three-drops-cause",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-callback-two-inherits-cause",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-five-argument-local-redispatch",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-five-argument-remote-badarg-original-frame",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-redispatch",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-success",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-improper-third-local-badarg-original-frame",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-integer-third-local-badarg-original-frame",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-callback-tagged-clock",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-explicit-serial-clock",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-small-boundary-wrap",
+    "oracle/compiled-module/proc-lib-local-ack-empty-ancestors-badmatch",
+    "oracle/compiled-module/proc-lib-local-ack-improper-ancestors-head",
+    "oracle/compiled-module/proc-lib-local-ack-missing-ancestors-badmatch",
+    "oracle/compiled-module/proc-lib-local-fun-spawn-ancestry-and-initial-call",
+    "oracle/compiled-module/proc-lib-local-fun-spawn-link-atomic-link",
+    "oracle/compiled-module/proc-lib-local-improper-parent-ancestors-retained",
+    "oracle/compiled-module/proc-lib-local-inherited-ancestors-only",
+    "oracle/compiled-module/proc-lib-local-init-ack-one-arbitrary-return",
+    "oracle/compiled-module/proc-lib-local-init-ack-two-arbitrary-return",
+    "oracle/compiled-module/proc-lib-local-mfa-spawn-ancestry-and-initial-call",
+    "oracle/compiled-module/proc-lib-local-mfa-spawn-link-atomic-link",
+    "oracle/compiled-module/proc-lib-local-missing-mfa-fails-in-child",
+    "oracle/compiled-module/proc-lib-local-native-initial-call-fun-wrapper",
+    "oracle/compiled-module/proc-lib-local-native-initial-call-mfa-wrapper",
+    "oracle/compiled-module/proc-lib-local-nonlist-arguments-function-clause",
+    "oracle/compiled-module/proc-lib-local-nonlist-parent-ancestors-reset",
+    "oracle/compiled-module/proc-lib-local-registered-parent-name",
+    "oracle/compiled-module/proc-lib-local-spawn-improper-arguments-child-badarg",
+    "oracle/compiled-module/proc-lib-local-spawn-invalid-fun-function-clause",
+    "oracle/compiled-module/proc-lib-local-spawn-invalid-module-function-clause",
+    "oracle/compiled-module/proc-lib-local-spawn-nonzero-arity-fails-in-child",
+    "oracle/compiled-module/proc-lib-startup-finite-timeout",
+    "oracle/compiled-module/proc-lib-startup-init-fail-three-nack-and-exit",
+    "oracle/compiled-module/proc-lib-startup-init-fail-two-nack-and-throw",
+    "oracle/compiled-module/proc-lib-startup-invalid-atom-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-linked-timeout-unlinks-before-kill",
+    "oracle/compiled-module/proc-lib-startup-negative-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-registered-parent-ack",
+    "oracle/compiled-module/proc-lib-startup-reject-error-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-reject-exit-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-reject-throw-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-start-four-infinity",
+    "oracle/compiled-module/proc-lib-startup-start-link-four-live-link",
+    "oracle/compiled-module/proc-lib-startup-start-link-three",
+    "oracle/compiled-module/proc-lib-startup-start-three-arbitrary-atom",
+    "oracle/compiled-module/proc-lib-startup-unrelated-ack-down-and-mail-preserved",
+    "oracle/compiled-module/proc-lib-startup-zero-timeout-monitor-cleanup"
+  ],
+  "Passed": 120,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-node-fun-two",
+      "Status": "Passed",
+      "Milliseconds": 3012
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-node-fun-three",
+      "Status": "Passed",
+      "Milliseconds": 175
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-node-mfa-four",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-8",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-9",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-10",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-11",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-12",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-order-13",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-child-error-after-success",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-reply-tag",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-reply-overwrite",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-success-yes",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-success-success_only",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-success-suppressed-no",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-success-suppressed-error_only",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-22",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-23",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-24",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-25",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-26",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-27",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-28",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-suppressed-no",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-suppressed-success_only",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-bad-options-error-only",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-improper-options-33",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-improper-options-34",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-improper-options-35",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-36",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-37",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-38",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-39",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-40",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-41",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-42",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-43",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-44",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-invalid-types-45",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-link-monitor",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-alias-explicit_unalias",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-alias-demonitor",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-monitor-alias-reply_demonitor",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-error",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-abandon-unknown",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-unknown-option-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-invalid-monitor-first-error",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-reply-mask-before-invalid",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-invalid-reply-first-error",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-abandon-invalid",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-pending-demonitor-and-no-duplicate",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-improper-options-metadata",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-remote-improper-after-invalid-control",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-local-improper-after-invalid-control",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-abandon-race",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-trace-spawn-opt-callback-payload",
+      "Status": "Passed",
+      "Milliseconds": 240
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-pre-reply-clock",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-unmatched-reply",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-receive-keeps-higher-clock",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-custom-tag-protocol",
+      "Status": "Passed",
+      "Milliseconds": 242
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-callback-protocol",
+      "Status": "Passed",
+      "Milliseconds": 227
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-monitor-reference",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-suppressed-no",
+      "Status": "Passed",
+      "Milliseconds": 310
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-suppressed-error_only",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-error-preserves-on-receive",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-seq-suppressed-error-preserves-token",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-atom-third-local-success",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-integer-third-local-badarg-original-frame",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-improper-third-local-badarg-original-frame",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-atom-third-four-argument-remote",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-success",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-five-argument-local-redispatch",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-five-argument-remote-badarg-original-frame",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-redispatch",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-callback-two-inherits-cause",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-callback-three-drops-cause",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-callback-tagged-clock",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-explicit-serial-clock",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-small-boundary-wrap",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-priority-permission-spawn-request-monitor",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-priority-permission-spawn-request-suppressed-success",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-mfa-spawn-ancestry-and-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-mfa-spawn-link-atomic-link",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-fun-spawn-ancestry-and-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-fun-spawn-link-atomic-link",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-init-ack-one-arbitrary-return",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-init-ack-two-arbitrary-return",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-registered-parent-name",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-inherited-ancestors-only",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-improper-parent-ancestors-retained",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-missing-ancestors-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-empty-ancestors-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-improper-ancestors-head",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-invalid-fun-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-invalid-module-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-improper-arguments-child-badarg",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-nonzero-arity-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-missing-mfa-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-native-initial-call-fun-wrapper",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-native-initial-call-mfa-wrapper",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-nonlist-parent-ancestors-reset",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-nonlist-arguments-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-three-arbitrary-atom",
+      "Status": "Passed",
+      "Milliseconds": 202
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-four-infinity",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-link-three",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-link-four-live-link",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-two-nack-and-throw",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-three-nack-and-exit",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-error-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 245
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-exit-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-throw-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-zero-timeout-monitor-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 274
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-linked-timeout-unlinks-before-kill",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-finite-timeout",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-unrelated-ack-down-and-mail-preserved",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-registered-parent-ack",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-invalid-atom-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 237
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-negative-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 160
+    }
+  ]
+}

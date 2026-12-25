@@ -52,7 +52,7 @@ internal static class ProcLibOptionStartup
         var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(arguments.Count - 1).ToArray(), false);
 
         using var site = context.EnterSourceCallSite(ProcLibNames.Module,
-            arguments.Count == 2 ? ProcLibOptionSites.Fun : ProcLibOptionSites.Mfa);
+            arguments.Count == 2 ? ProcLibSourceSites.Fun : ProcLibSourceSites.Mfa);
 
         return SpawnPrepared(context, initialization.Body, initialization.Description with { Options = arguments[^1] });
     }
@@ -89,7 +89,7 @@ internal static class ProcLibOptionStartup
         {
             options = arguments[4];
             using var validation = context.EnterSourceCallSite(ProcLibNames.Module,
-                ProcLibOptionSites.Validation(link, keepMonitor));
+                ProcLibSourceSites.Validation(link, keepMonitor));
             await VerifyNoMonitor(context, arguments, options);
         }
         options = new Cons(ProcLibStartupAtoms.Monitor, options);
@@ -100,9 +100,9 @@ internal static class ProcLibOptionStartup
         if (arguments.Count == 5)
         {
             using var caller = context.EnterSourceCallSite(ProcLibNames.Module,
-                ProcLibOptionSites.Start(link, keepMonitor));
+                ProcLibSourceSites.Start(link, keepMonitor));
             using var wrapper = context.EnterSourceWrapper(ProcLibNames.Module, ProcLibOptionNames.SpawnOpt, 4);
-            using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibOptionSites.Mfa);
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.Mfa);
             spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
         }
         else

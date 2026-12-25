@@ -12760,7 +12760,7 @@
       "Function": "init_p",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Missing physical process_info fields still flow into crash reports. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2717: managed exit reasons and report error_info match the captured local cases. Physical stack, heap and reduction counts still differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12793,7 +12793,7 @@
       "Function": "init_p",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Missing physical process_info fields still flow into crash reports. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2717: managed exit reasons and report error_info match the captured local cases. Physical stack, heap and reduction counts still differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12825,7 +12825,7 @@
       "Function": "wake_up",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Missing physical process_info fields still flow into crash reports. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2717: managed exit reasons and report error_info match the captured local cases. Physical stack, heap and reduction counts still differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12858,7 +12858,7 @@
       "Function": "hibernate",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Missing physical process_info fields still flow into crash reports. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2717: managed exit reasons and report error_info match the captured local cases. Physical stack, heap and reduction counts still differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -25784,7 +25784,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Processes/ProcLib/ProcLibLifecycle.cs",
-      "Sha256": "1A92BB8913ABB604BDDBE91877E11DEF244A20AF4C06DB83EE1A6DB1B442137B"
+      "Sha256": "E61CD797B3241448DE4AEF4B50A74193815392521B34893CE542FC05318BE451"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Processes/Registration/StdlibProcessModules.cs",

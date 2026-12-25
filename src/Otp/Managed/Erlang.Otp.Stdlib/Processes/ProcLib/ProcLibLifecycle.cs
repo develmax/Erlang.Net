@@ -101,6 +101,9 @@ internal static class ProcLibLifecycle
             function,
             frameArguments.Count
         );
+        var location = callback is not null ? ProcLibSourceSites.Callback
+            : function == ProcLibLifecycleNames.WakeUp ? ProcLibSourceSites.Wake : ProcLibSourceSites.InitialApply;
+        using var site = context.EnterSourceCallSite(ProcLibNames.Module, location);
         try
         {
             return callback is not null
@@ -116,11 +119,10 @@ internal static class ProcLibLifecycle
         }
         catch (ErlangException error)
         {
-            Term trace = error.ExplicitStackTrace || error.AutomaticStackTraceCaptured
-                ? error.StackTraceTerm
-                : Cons.From(Cons.Items(error.StackTraceTerm).Concat(
-                    Cons.Items(context.CaptureErrorStack(Term.I(frameArguments.Count), null))
-                ));
+            // A failed zero-argument fun dispatch has both the faulting call
+            // and its saved continuation at the same source position. Keep
+            // them inside normal depth accounting, only during capture.
+            Term trace = CaptureFailure(context, callback, error, frameArguments.Count);
             Term initial = context.Dictionary.GetValueOrDefault(ProcLibAtoms.InitialCall, ProcessInfoAtoms.Undefined);
             Term start = Nil.Value;
             if (initial is TupleTerm { Items: [Atom module, Atom initialFunction, Integer arity] })
@@ -148,5 +150,24 @@ internal static class ProcLibLifecycle
                 ExplicitStackTrace = true
             };
         }
+    }
+
+    private static Term CaptureFailure(
+        ProcessContext context,
+        FunctionTerm? callback,
+        ErlangException error,
+        int arity
+    )
+    {
+        if (error.ExplicitStackTrace || error.AutomaticStackTraceCaptured)
+            return error.StackTraceTerm;
+        bool rejected = callback is { Arity: not 0 } && error.Reason is TupleTerm
+            { Items: [Atom { Name: ErlangErrorReasons.BadArity }, _] };
+        using var call = rejected ? context.EnterSourceWrapper(ProcLibNames.Module, ProcLibNames.Initializer, arity) : null;
+        using var site = rejected ? context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.Callback) : null;
+
+        return Cons.From(Cons.Items(error.StackTraceTerm).Concat(
+            Cons.Items(context.CaptureErrorStack(Term.I(arity), null))
+        ));
     }
 }
