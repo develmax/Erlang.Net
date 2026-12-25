@@ -96,6 +96,12 @@ internal static class ErlangApplyDispatch
                 out dispatch
             );
         }
+        catch (ErlangException) when (dispatch == ModuleCallDispatchKind.ManagedMissingExport)
+        {
+            // Dynamic apply needs a dispatch step beyond an external fun call.
+            await context.ReduceAsync();
+            throw;
+        }
         catch (ErlangException exception) when (dispatch == ModuleCallDispatchKind.Direct && !exception.ExplicitStackTrace && exception.StackTraceTerm is Nil)
         {
             throw RuntimeExceptionCapture.Call(

@@ -12760,7 +12760,7 @@
       "Function": "init_p",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Part2719: local exits, error_info, heap_size and stack_size match. Missing-module reductions differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2720: local exit and report fields match, including modeled default lookup costs. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12793,7 +12793,7 @@
       "Function": "init_p",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part2719: local exits, error_info, heap_size and stack_size match. Missing-module reductions differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2720: local exit and report fields match, including modeled default lookup costs. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12825,7 +12825,7 @@
       "Function": "wake_up",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Part2719: local exits, error_info, heap_size and stack_size match. Missing-module reductions differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2720: local exit and report fields match, including modeled default lookup costs. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12858,7 +12858,7 @@
       "Function": "hibernate",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Part2719: local exits, error_info, heap_size and stack_size match. Missing-module reductions differ. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
+      "Scope": "Part2720: local exit and report fields match, including modeled default lookup costs. Complete distributed report/logger machinery and hibernate physical behavior remain separate from passing local lifecycle witnesses.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",

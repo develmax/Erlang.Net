@@ -322,6 +322,8 @@ public sealed partial class ModuleRegistry
         bool selectedNativeEntry = false;
         bool hostErrorHandler = false;
         OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque;
+        ErlangException? missing = null;
+        bool loaded = false;
         Atom selectedHandler = context.ErrorHandler;
         lock (gate)
         {
@@ -329,18 +331,32 @@ public sealed partial class ModuleRegistry
             if (body is null)
             {
                 if (!functions.TryGetValue((selectedHandler.Name, ProcessErrorHandlerNames.UndefinedFunction, ProcessErrorHandlerNames.Arity), out body))
-                    throw context.CaptureCallFailure(
+                {
+                    missing = context.CaptureCallFailure(
                         new ErlangException(ErlangErrorReasons.UndefinedFunction),
                         module,
                         function,
                         arguments
                     );
-                arguments = [Term.A(module), Term.A(function), Cons.From(arguments)];
-                module = selectedHandler.Name;
-                function = ProcessErrorHandlerNames.UndefinedFunction;
-                handler = true;
+                    if (!ManagedErrorHandlerAccounting || !selectedHandler.Equals(ProcessInfoLogicalAtoms.DefaultErrorHandler))
+                        throw missing;
+                    loaded = loadedModules.ContainsKey(module);
+                    dispatch = ModuleCallDispatchKind.ManagedMissingExport;
+                }
+                else
+                {
+                    arguments = [Term.A(module), Term.A(function), Cons.From(arguments)];
+                    module = selectedHandler.Name;
+                    function = ProcessErrorHandlerNames.UndefinedFunction;
+                    handler = true;
+                }
             }
-            if (handler)
+            if (missing is not null)
+            {
+                image = null;
+                code = null;
+            }
+            else if (handler)
             {
                 image = SelectErrorHandlerImage(module, function, body!);
                 code = image is null ? null : context.EnterSourceCode(image, body!);
@@ -368,6 +384,10 @@ public sealed partial class ModuleRegistry
             selectedNativeEntry = nativeCaller is not null && !handler
                 && IsNativeEntry(module, function, arguments.Length);
         }
+
+        // Scheduler checkpoints must run outside the registry lock.
+        if (missing is not null)
+            return FailManagedLookup(context, missing, loaded);
 
         if (sourceWrapperBoundary)
         {

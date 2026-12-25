@@ -10,7 +10,10 @@ public static class KernelModules
         });
 
     internal static void RegisterReportDependencies(ModuleRegistry registry)
-        => ProcLibCrashReportDependencies.Register(registry);
+    {
+        ProcLibCrashReportDependencies.Register(registry);
+        registry.ManagedErrorHandlerAccounting = true;
+    }
 
     internal static void RegisterRpc(ModuleRegistry registry)
     {
