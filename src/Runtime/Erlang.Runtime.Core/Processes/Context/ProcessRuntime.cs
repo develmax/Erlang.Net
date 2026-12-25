@@ -323,13 +323,13 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 ctx = new(
                     this,
                     new Pid(LocalIdentity, (ulong)++nextPid),
-                    description?.Mfa
+                    description?.Mfa,
+                    policy
                 )
                 {
                     IsSystemProcess = systemProcess
                 };
                 ctx.MaximumHeap = limit;
-                ctx.HeapPolicy = policy;
                 ctx.GarbageCollectionPolicy.ExchangeThreshold(initialFullSweepAfter ?? DefaultFullSweepAfter);
                 ctx.AsyncDistribution = initialAsyncDistribution;
                 ctx.Mailbox.ExchangeMessageQueueData411(initialMessageQueueData);

@@ -5,10 +5,14 @@ public sealed partial class ProcessContext : ITermExecutionContext
     internal ProcessContext(
         ProcessRuntime runtime,
         Pid pid,
-        Term? initialCall = null
+        Term? initialCall = null,
+        ProcessResourcePolicy? heapPolicy = null
     )
     {
         Runtime = runtime;
+        // ProcessDictionary opens the first term frame and captures both heap minima.
+        if (heapPolicy is { } policy)
+            HeapPolicy = policy;
         Dictionary = new(this);
         SequentialTrace = new(this);
         InitialCall = initialCall ?? ProcessInfoAtoms.Undefined;

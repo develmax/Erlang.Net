@@ -4,7 +4,7 @@ public sealed partial class ProcessContext
 {
     private ProcessTermHeap? termHeap506;
     private readonly AsyncLocal<OwnedTermInvocation?> currentOwned506 = new();
-    internal ProcessResourcePolicy HeapPolicy { get; set; } = new(
+    internal ProcessResourcePolicy HeapPolicy { get; } = new(
         ResourcePolicyNames.InitialHeapWords,
         ResourcePolicyNames.InitialBinaryHeapWords,
         ProcessFullSweepNames.DefaultThreshold

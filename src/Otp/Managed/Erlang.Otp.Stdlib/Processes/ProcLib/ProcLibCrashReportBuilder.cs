@@ -39,6 +39,13 @@ internal sealed class ProcLibCrashReportBuilder(
         Term stackTrace
     )
     {
+        // Keep the exception graph live across process_info and the asynchronous
+        // message and dictionary lookups, including direct wake_up calls.
+        using var roots = context.TermHeap506.Enter();
+        // Logger filters can retain the report after process teardown, so
+        // publish the original tuple, never the process-local heap copy.
+        Term errorInfo = Term.Tuple(Term.A(exceptionClass), reason, stackTrace);
+        roots.Retain(errorInfo);
         Term information = await Information(context.Self, ProcLibCrashReportAtoms.OwnKeys);
         Term dictionary = Find(ProcLibCrashReportAtoms.Dictionary, information);
         if (dictionary is not TupleTerm { Items: [_, var entries] })
@@ -53,7 +60,7 @@ internal sealed class ProcLibCrashReportBuilder(
                 ProcLibCrashReportNames.ProcessLabel,
                 context.Dictionary.GetValueOrDefault(ProcLibIntrospectionAtoms.ProcessLabel, ProcessInfoAtoms.Undefined)
             ),
-            Pair(ProcLibCrashReportNames.ErrorInfo, Term.Tuple(Term.A(exceptionClass), reason, stackTrace)),
+            Pair(ProcLibCrashReportNames.ErrorInfo, errorInfo),
             Pair(ProcLibCrashReportNames.Ancestors, ancestors),
             Find(ProcLibCrashReportNames.MessageQueueLength, information),
             Pair(ProcLibCrashReportNames.Messages, await limitTerm(await Messages())),
