@@ -31,6 +31,14 @@ internal static class DebugSharingSize
     }
 
     internal static ulong Shared(ProcessRuntime runtime, Term source)
+        => Shared(runtime, source, ulong.MaxValue);
+
+    // Stop visiting the graph as soon as a placement cannot fit. Exact
+    // erts_debug:size callers still traverse every reachable shared node.
+    internal static bool Exceeds(ProcessRuntime runtime, Term source, ulong available)
+        => Shared(runtime, source, available) > available;
+
+    private static ulong Shared(ProcessRuntime runtime, Term source, ulong available)
     {
         using var graph = new DebugSharingSizeGraph(runtime);
         var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
@@ -41,6 +49,7 @@ internal static class DebugSharingSize
         {
             if (!seen.Add(value) || runtime.IsSharingLiteral425(value)) continue;
             size = unchecked(size + graph.OwnWords(value, shared: true));
+            if (size > available) return size;
             foreach (Term child in graph.Children(value)) pending.Push(child);
         }
 

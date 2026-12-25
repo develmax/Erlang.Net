@@ -37,11 +37,14 @@ internal static class ProcLibCrashReportLogging
             )
         );
         // Keep the exception and initial call live during asynchronous lookups.
-        // The complete report takes ownership of both before dispatch.
+        // Only reason and trace are needed by exit_p after dispatch.
         var heap = context.TermHeap506;
         using var saved = heap.Enter();
-        saved.Retain(Term.Tuple(Term.A(exceptionClass), reason, stackTrace));
-        saved.Retain(initialCall);
+        saved.Retain(reason);
+        saved.Retain(stackTrace);
+        using var start = heap.Enter();
+        start.Retain(initialCall);
+        heap.EnsureManagedStackCapacity();
         long before = heap.CapacityWords;
         // crash_report trims three of its four Y registers after allow.
         Term report;
@@ -75,12 +78,19 @@ internal static class ProcLibCrashReportLogging
 
         // The previous call graph may now be garbage. Sweep before adding
         // slabs when another similarly sized graph would exhaust free space.
-        if (context.LastReportArgumentWords > heap.FreeWords)
-            await context.Runtime.CollectManagedPressure(context);
+        long free = heap.FreeWords;
+        if (context.LastReportArgumentWords > free ||
+            DebugSharingSize.Exceeds(context.Runtime, message, (ulong)free))
+            await context.Runtime.CollectManagedPressure(context, major: heap.AllocationSnapshot567.OldAllocationWords > 0);
         long occupied = heap.CapacityWords - heap.FreeWords;
         using var payload = heap.Enter();
         payload.Retain(message);
-        saved.Dispose();
+        start.Dispose();
+        // When the payload itself grew the heap, the preflight collection
+        // may have promoted the exit roots. Keep those across the next sweep.
+        bool payloadGrew = heap.CapacityWords > before;
+        if (!payloadGrew)
+            saved.Dispose();
 
         Term result;
         using (var arguments = heap.Enter())
@@ -100,8 +110,10 @@ internal static class ProcLibCrashReportLogging
                 metadata
             );
         }
-        // Retire the logger metadata first. The report still owns the trace
-        // needed by exit_p across this safe point, including scheduler yields.
+        // Release the redundant young copy when the saved roots are live.
+        // Otherwise the payload owns the trace across this safe point.
+        if (payloadGrew)
+            payload.Dispose();
         if (heap.CapacityWords > before)
             await context.Runtime.CollectManagedPressure(context);
 

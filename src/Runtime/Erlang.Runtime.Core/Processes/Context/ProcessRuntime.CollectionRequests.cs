@@ -118,13 +118,13 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal async ValueTask CollectManagedPressure(ProcessContext context)
+    internal async ValueTask CollectManagedPressure(ProcessContext context, bool major = false)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate))
             return;
 
-        CollectAtProcessSafePoint(context, false);
+        CollectAtProcessSafePoint(context, major);
         var live = context.TermHeap506.AllocationSnapshot567;
         // The owned collector scans live cells without relocating its slabs.
         // Use the ERTS live-word rate, with no resize-copy component.

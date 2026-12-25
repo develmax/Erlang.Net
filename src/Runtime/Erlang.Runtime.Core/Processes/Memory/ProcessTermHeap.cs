@@ -65,6 +65,38 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
+    // An all-immediate argument list can enter process_info without having
+    // allocated a single cell. Back the managed stack with the normal first slab.
+    internal void EnsureManagedStackCapacity()
+    {
+        lock (Gate)
+        {
+            ObjectDisposedException.ThrowIf(closing, this);
+            if (slabs.Count == 0 && ManagedStackWords > 0)
+                AddSlab(InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords));
+        }
+    }
+
+    private int InitialSlabSize(int requested)
+        => Math.Max(requested, (int)Math.Min(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords));
+
+    // Called under Gate.
+    private ProcessTermSlab AddSlab(int size)
+    {
+        var slab = new ProcessTermSlab(size);
+        try
+        {
+            slabs.Add(slab);
+            Interlocked.Add(ref capacityWords, size);
+            return slab;
+        }
+        catch
+        {
+            slab.Cells.Dispose();
+            throw;
+        }
+    }
+
     internal ProcessTermFrame Enter()
     {
         lock (Gate)
@@ -408,7 +440,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             // Keep individual allocations bounded. Larger process minima defer the
             // pressure collection across slabs instead of forcing a huge CLR array.
             if (slabs.Count == 0)
-                size = Math.Max(size, (int)Math.Min(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords));
+                size = InitialSlabSize(size);
             else if (ManagedStackWords > 0 && capacityWords < ProcessTermNames.LastFibonacciSlabWords)
             {
                 // Keep old addresses stable. Back just the gap to the next
@@ -418,17 +450,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                     size = checked((int)(target - (ulong)capacityWords));
             }
             selectedIndex = slabs.Count;
-            selected = new(size);
-            try
-            {
-                slabs.Add(selected);
-                Interlocked.Add(ref capacityWords, size);
-            }
-            catch
-            {
-                selected.Cells.Dispose();
-                throw;
-            }
+            selected = AddSlab(size);
             unchecked
             {
                 AllocationSlabVisits519++;

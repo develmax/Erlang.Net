@@ -25,6 +25,8 @@ project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 host = sys.argv[2] if len(sys.argv) > 2 else "dotnet"
 subprocess.run(["dotnet", "build", project.resolve(), "-c", "Release", "-p:NuGetAudit=false"], cwd=Path.cwd().parent, check=True)
 output = work / "bin/Release/net10.0"
-subprocess.run([host, "exec", "--runtimeconfig", output / "ReportProbe.runtimeconfig.json",
-                "--depsfile", release / "Erlang.Tests.deps.json", output / "ReportProbe.dll"], check=True)
-subprocess.run([sys.executable, source.parent / "part-2722/run.py", release, host, sys.argv[3]], check=True)
+command = [host, "exec", "--runtimeconfig", output / "ReportProbe.runtimeconfig.json",
+                "--depsfile", release / "Erlang.Tests.deps.json", output / "ReportProbe.dll"]
+subprocess.run(command, check=True)
+subprocess.run(command + ["--variable"], check=True)
+subprocess.run([sys.executable, source.parent / "part-2722/run.py", release, host, *sys.argv[3:]], check=True)
