@@ -36,6 +36,13 @@ internal static class ProcLibCrashReportLogging
                 term
             )
         );
+        // exit_p still needs the exception after logging. Keep those roots
+        // through any collection triggered by the temporary logger arguments.
+        var heap = context.TermHeap506;
+        using var saved = heap.Enter();
+        saved.Retain(Term.Tuple(Term.A(exceptionClass), reason, stackTrace));
+        saved.Retain(initialCall);
+        long before = heap.CapacityWords;
         // crash_report trims three of its four Y registers after allow.
         Term report;
         using (context.EnterManagedFrame(1))
@@ -66,17 +73,33 @@ internal static class ProcLibCrashReportLogging
             (ProcLibCrashReportNames.File, Term.String(ProcLibCrashReportNames.OriginalFile))
         );
 
-        // Tail transfer to macro_log. The backend charges its own filter path.
-        await context.ReduceAsync();
-        return await context.Runtime.Modules.Call(
-            context,
-            ProcLibCrashReportNames.Logger,
-            ProcLibCrashReportNames.MacroLog,
-            location,
-            ProcLibCrashReportAtoms.Error,
-            message,
-            metadata
-        );
+        // The previous call graph may now be garbage. Sweep before adding
+        // slabs when another similarly sized graph would exhaust free space.
+        if (context.LastReportArgumentWords > heap.FreeWords)
+            await context.Runtime.CollectManagedPressure(context);
+        Term result;
+        using (var arguments = heap.Enter())
+        {
+            // The process owns the call graph while filters run. Publish the
+            // portable values because a host filter may outlive this process.
+            long occupied = heap.CapacityWords - heap.FreeWords;
+            arguments.Retain(Term.Tuple(location, ProcLibCrashReportAtoms.Error, message, metadata));
+            context.LastReportArgumentWords = heap.CapacityWords - heap.FreeWords - occupied;
+            await context.ReduceAsync();
+            result = await context.Runtime.Modules.Call(
+                context,
+                ProcLibCrashReportNames.Logger,
+                ProcLibCrashReportNames.MacroLog,
+                location,
+                ProcLibCrashReportAtoms.Error,
+                message,
+                metadata
+            );
+        }
+        if (heap.CapacityWords > before)
+            await context.Runtime.CollectManagedPressure(context);
+
+        return result;
     }
 
     internal static bool IsSuppressed(string exceptionClass, Term reason)

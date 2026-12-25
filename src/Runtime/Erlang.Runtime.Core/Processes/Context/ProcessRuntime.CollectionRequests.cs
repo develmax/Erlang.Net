@@ -118,6 +118,20 @@ public sealed partial class ProcessRuntime
         }
     }
 
+    internal async ValueTask CollectManagedPressure(ProcessContext context)
+    {
+        if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
+            || System.Threading.Monitor.IsEntered(gate))
+            return;
+
+        CollectAtProcessSafePoint(context, false);
+        var live = context.TermHeap506.AllocationSnapshot567;
+        // The owned collector scans live cells without relocating its slabs.
+        // Use the ERTS live-word rate, with no resize-copy component.
+        long words = live.NurseryAllocationWords + live.SurvivorAllocationWords + live.OldAllocationWords;
+        await context.ChargeAsync((int)Math.Clamp(words / 10, 1, int.MaxValue));
+    }
+
     private void CollectAtProcessSafePoint(ProcessContext target, bool major)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)

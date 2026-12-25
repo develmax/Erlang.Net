@@ -51,5 +51,7 @@ for scenario in ("passive", "gc"):
         print(reference, row)
         if reference[:3] != row[:3]:
             raise SystemExit("Unexpected inner snapshot")
+        if reference[4] != row[4]:
+            raise SystemExit("Unexpected outer heap size")
         if scenario == "passive" and reference[0] in (610, 987) and reference != row:
             raise SystemExit("Mismatch in large-heap passive control")

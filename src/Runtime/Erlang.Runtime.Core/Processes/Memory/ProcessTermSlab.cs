@@ -6,6 +6,7 @@ internal sealed class ProcessTermSlab(int words) : IDisposable
     private readonly Dictionary<int, int> candidates519 = new();
     private int firstFree519;
     private int freeWords519 = words;
+    internal int FreeWords => freeWords519;
     internal NativeTermCellBuffer Cells { get; } = new(words);
 
     internal long ReservationCellVisits519 { get; private set; }

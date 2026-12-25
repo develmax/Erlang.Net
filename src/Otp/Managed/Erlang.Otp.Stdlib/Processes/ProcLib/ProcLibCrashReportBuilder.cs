@@ -55,13 +55,7 @@ internal sealed class ProcLibCrashReportBuilder(
         await context.ChargeAsync(OwnEntries); // my_info and my_info_1
         using var initial = initialCall is Nil ? null : context.EnterManagedFrame(1);
         using var own = context.EnterManagedFrame(15);
-        // Keep the exception graph live across process_info and the asynchronous
-        // message and dictionary lookups, including direct wake_up calls.
-        using var roots = context.TermHeap506.Enter();
-        // Logger filters can retain the report after process teardown, so
-        // publish the original tuple, never the process-local heap copy.
         Term errorInfo = Term.Tuple(Term.A(exceptionClass), reason, stackTrace);
-        roots.Retain(errorInfo);
         Term information = await Information(context.Self, ProcLibCrashReportAtoms.OwnKeys);
         // The snapshot precedes process_info return and the field lookups.
         // Part 2722 measures the fixed part separately from message and dictionary work.

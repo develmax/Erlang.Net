@@ -5,6 +5,19 @@ namespace Erlang;
 internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 {
     internal object Gate { get; } = new();
+    private long managedStackWords;
+    internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
+    internal void AdjustManagedStack(long delta) => Interlocked.Add(ref managedStackWords, delta);
+
+    internal long FreeWords
+    {
+        get
+        {
+            lock (Gate)
+                return slabs.Sum(slab => (long)slab.FreeWords);
+        }
+    }
+
     private long nurseryWords;
     private long capacityWords;
     internal long CapacityWords => Volatile.Read(ref capacityWords);
@@ -396,6 +409,14 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             // pressure collection across slabs instead of forcing a huge CLR array.
             if (slabs.Count == 0)
                 size = Math.Max(size, (int)Math.Min(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords));
+            else if (ManagedStackWords > 0 && capacityWords < ProcessTermNames.LastFibonacciSlabWords)
+            {
+                // Keep old addresses stable. Back just the gap to the next
+                // aggregate size class, provided the entire block fits.
+                ulong target = ProcessRuntime.HeapClasses.Next((ulong)(capacityWords + physicalWords));
+                if (target <= ProcessTermNames.LastFibonacciSlabWords)
+                    size = checked((int)(target - (ulong)capacityWords));
+            }
             selectedIndex = slabs.Count;
             selected = new(size);
             try

@@ -4,29 +4,33 @@ public sealed partial class ProcessContext
 {
     internal ProcessHeapLimit MaximumHeap { get; set; } = ProcessHeapLimit.Default;
 
+    // Actor-local hint for the next transient argument graph. It does not
+    // reserve capacity or count toward reported process memory.
+    internal long LastReportArgumentWords { get; set; }
+
     // Managed OTP continuations occupy logical stack slots in the process
     // heap. They have no separate native arena to add to the GC budget.
-    private long managedStackWords;
-    internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
+    internal long ManagedStackWords => termHeap506?.ManagedStackWords ?? 0;
 
     internal IDisposable EnterManagedFrame(int locals)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(locals);
         long words = (long)locals + 1; // Saved continuation plus Y registers.
-        var frame = new ManagedFrame(this, words);
-        Interlocked.Add(ref managedStackWords, words);
+        var heap = TermHeap506;
+        var frame = new ManagedFrame(heap, words);
+        heap.AdjustManagedStack(words);
 
         return frame;
     }
 
-    private sealed class ManagedFrame(ProcessContext context, long words) : IDisposable
+    private sealed class ManagedFrame(ProcessTermHeap heap, long words) : IDisposable
     {
-        private ProcessContext? owner = context;
+        private ProcessTermHeap? owner = heap;
 
         public void Dispose()
         {
             if (Interlocked.Exchange(ref owner, null) is { } process)
-                Interlocked.Add(ref process.managedStackWords, -words);
+                process.AdjustManagedStack(-words);
         }
     }
 
