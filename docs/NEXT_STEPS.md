@@ -1,5 +1,7 @@
 # Next steps
 
+Extend the [hibernate comparison](validation/part-2729/README.md) to live argument roots, heap compaction and minimum heap restoration on wake. Check hibernate/0 separately.
+
 Validate managed lookup costs against live code loading and concurrent replies. Extend nested allocation coverage to multiple sends, different exception graphs and larger envelopes. Check physical intermediate growth separately. Verify live roots at 376 even though the reduction counts match. Validate local send accounting during recipient exit. Extend remote coverage to disconnects and legacy dictionary queries. Verify max_heap_size at ERTS collection boundaries, including automatic collection across BEAM instructions, pre-sweep warning metadata, concurrent writable growth and pre-sweep root timing. Validate application_controller startup without ac_tab, confirm the full post-fix gate in one environment with named pipes available, and close the 24 remaining known default-ledger differences. Add paired cases for the other 777 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2717](validation/part-2717/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.

@@ -76,6 +76,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
     internal HashSet<ProcessInfoRequest> PendingInfoRequests { get; } = new();
     internal HashSet<ProcessDisplayRequest> PendingDisplayRequests { get; } = new();
     internal volatile bool WaitingForMessage;
+    internal volatile bool WaitingForHibernateTransfer;
     internal volatile bool ExecutionStarted;
     internal volatile bool Yielding;
     internal HashSet<ProcessSavedCallRequest> PendingSavedCallRequests { get; } = new();
@@ -254,6 +255,13 @@ public sealed partial class ProcessContext : ITermExecutionContext
     public int CurrentFunctionArity => executionFrame.Value?.Arity ?? 0;
 
     internal Term SnapshotCurrentFunction() => ProcessInfoFrames.Current(Volatile.Read(ref visibleExecutionFrame));
+
+    internal Term SnapshotCurrentLocation()
+    {
+        var frame = Volatile.Read(ref visibleExecutionFrame);
+        return frame is null ? ProcessInfoAtoms.Undefined : Term.Tuple(
+            Term.A(frame.Module), Term.A(frame.Function), Term.I(frame.Arity), frame.SourceLocation ?? Nil.Value);
+    }
 
     internal Term SnapshotCurrentStackTrace() => ProcessInfoFrames.Stack(Volatile.Read(ref visibleExecutionFrame), Runtime.BacktraceDepth);
 

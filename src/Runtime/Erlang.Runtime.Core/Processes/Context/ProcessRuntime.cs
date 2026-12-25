@@ -384,7 +384,17 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                                         transfer.Arguments,
                                         transfer.Origin641
                                     );
-                                    await ctx.Mailbox.WaitForMessage(ctx.Cancellation);
+                                    // hibernate/3 unwound the old frames. Keep the BIF visible
+                                    // to observers until the mailbox releases the transfer.
+                                    ctx.WaitingForHibernateTransfer = true;
+                                    try
+                                    {
+                                        await ctx.Mailbox.WaitForMessage(ctx.Cancellation);
+                                    }
+                                    finally
+                                    {
+                                        ctx.WaitingForHibernateTransfer = false;
+                                    }
                                 }
                             }
                         }
@@ -1109,6 +1119,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         {
             if (!processes.TryGetValue(pid, out var process) || !ReferenceEquals(process, observed) || process.Terminated)
                 return ProcessInfoAtoms.Undefined;
+            bool hibernating = process.WaitingForHibernateTransfer;
             var values = new List<Term>(keys.Count);
             IReadOnlyList<Term>? messages = keys.Any(key => key.Name is ProcessInfoNames.Messages or ProcessInfoNames.MessageQueueLength)
                 ? (captured.Messages = process.Mailbox.CaptureSnapshot601()).Values.ToArray() : null;
@@ -1125,7 +1136,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
                     ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
                     ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
-                    ProcessInfoResourceNames.StackSize => Term.I(memory.Stack + process.ManagedStackWords),
+                    ProcessInfoResourceNames.StackSize => Term.I(hibernating ? 1 : memory.Stack + process.ManagedStackWords),
                     ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
                     ProcessInfoResourceNames.GarbageCollectionInfo => details!,
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
@@ -1146,7 +1157,13 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoNames.MonitoredBy => Cons.From(monitors.Values.Where(monitor => monitor.Target?.Equals(process.Self) == true).Select(monitor => (Term)monitor.Observer)),
                     ProcessInfoNames.Status => Term.A(process.SuspensionRequested ? ProcessInfoStatusNames.Suspended : process.WaitingForMessage ? ProcessInfoStatusNames.Waiting :
                         !process.ExecutionStarted || process.Yielding ? ProcessInfoStatusNames.Runnable : ProcessInfoStatusNames.Running),
+                    ProcessInfoNames.CurrentFunction when hibernating => Term.Tuple(
+                        Term.A(ErlangModuleNames.Module), Term.A(ProcessHibernateNames.Function), Term.I(3)),
                     ProcessInfoNames.CurrentFunction => process.SnapshotCurrentFunction(),
+                    ProcessInfoNames.CurrentLocation when hibernating => Term.Tuple(
+                        Term.A(ErlangModuleNames.Module), Term.A(ProcessHibernateNames.Function), Term.I(3), Nil.Value),
+                    ProcessInfoNames.CurrentLocation => process.SnapshotCurrentLocation(),
+                    ProcessInfoNames.CurrentStackTrace when hibernating => Nil.Value,
                     ProcessInfoNames.CurrentStackTrace => process.SnapshotCurrentStackTrace(),
                     ProcessInfoNames.RegisteredName => names.FirstOrDefault(pair => pair.Value.Equals(pid)).Key is string name ? Term.A(name) : Nil.Value,
                     _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
