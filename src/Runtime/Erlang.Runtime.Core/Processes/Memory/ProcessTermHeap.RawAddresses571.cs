@@ -34,6 +34,7 @@ internal sealed partial class ProcessTermHeap
         if (relativeOffset > block.AllocationWords526 || words > block.AllocationWords526 - relativeOffset)
             throw new ArgumentOutOfRangeException(nameof(words));
 
+        block.PinAddress();
         return block.Slab.Cells.RawAddress571(checked(block.AllocationOffset526 + relativeOffset), words);
     }
 }

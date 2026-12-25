@@ -20,10 +20,13 @@ internal sealed partial class ProcessTermFrame : IDisposable
     internal IEnumerable<Term> CollectionRoots => recipientReleased ? Array.Empty<Term>() : Roots;
     internal bool IsDisposed => disposed;
 
+    internal ProcessTermSequence? BorrowedBlock { get; private set; }
+
     internal void InitializeBorrow506(Term value)
     {
         nextSlot = 1;
         PublishRoot512(0, value, false);
+        BorrowedBlock = ProcessTermHeap.Storage(value) as ProcessTermSequence;
     }
 
     internal int Reserve()

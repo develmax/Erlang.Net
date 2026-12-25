@@ -110,6 +110,38 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
         return result;
     }
 
+    // Both ranges are reserved by the collector under the same heap gate.
+    // Transfer each handle exactly once. No GCHandle allocation, callbacks
+    // or pointer publication can intervene in the commit loop.
+    internal void MoveTo(NativeTermCellBuffer destination, int source, int target, int length)
+    {
+        for (int i = 0; i < length; i++)
+        {
+            byte kind = kinds[source + i];
+            destination.pointer[target + i] = pointer[source + i];
+            destination.kinds[target + i] = kind;
+            pointer[source + i] = 0;
+            kinds[source + i] = CellStorageNames.EmptyKind;
+            switch (kind)
+            {
+                case CellStorageNames.TermKind:
+                    rooted--;
+                    destination.rooted++;
+                    break;
+                case CellStorageNames.HeaderKind:
+                    headers--;
+                    destination.headers++;
+                    break;
+                case CellStorageNames.NumericDataKind556:
+                    numericWords556--;
+                    destination.numericWords556++;
+                    break;
+            }
+        }
+        GC.KeepAlive(destination);
+        GC.KeepAlive(this);
+    }
+
     internal void Clear526(int offset, int length)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(offset);

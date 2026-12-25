@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2734](validation/part-2734/README.md) physically moves eligible live allocations during minor and major collections. Published native addresses and borrowed roots constrain evacuation.
+
 [Part 2733](validation/part-2733/README.md) separates active heap capacity from old-generation capacity. Dictionary entries own a tuple and share their existing local children.
 
 [Part 2732](validation/part-2732/README.md) adds explicit catchlevel queries and counts saved BEAM continuations. Sleep and wake heap sizes now agree for the measured tuple and list arguments at minima 233 and 610.

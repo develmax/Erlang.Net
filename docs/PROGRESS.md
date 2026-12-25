@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2734](validation/part-2734/README.md) enables physical copying of movable process cells and preserves shared object identity through stable sequence handles.
+
 [Part 2733](validation/part-2733/README.md) compares 28 generation snapshots, including promotion, mandatory full sweeps and removal of the last dictionary root.
 
 [Part 2732](validation/part-2732/README.md) compares 15 stack and handler observations and 16 compound hibernate transfers with OTP 29.2.1. All 24 known differences remain tracked by signature.

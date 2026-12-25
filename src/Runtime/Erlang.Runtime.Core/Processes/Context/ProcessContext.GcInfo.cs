@@ -58,7 +58,7 @@ public sealed partial class ProcessContext
         return (heap, stack, heap + Mailbox.FragmentCapacityWords());
     }
 
-    // The nonmoving collector does not allocate separate copying spaces.
+    // Temporary copying space is released before the process resumes.
     // The promotion reserve extends the shared arena for supported slab sizes.
     private ulong oldHeapBudget;
     internal bool HasOldGeneration => Volatile.Read(ref oldHeapBudget) != 0;

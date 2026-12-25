@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2734](validation/part-2734/README.md) supersedes earlier descriptions of a fully nonmoving heap. Pinned slabs, capacity retention and temporary copying costs still differ from ERTS.
+
 [Part 2733](validation/part-2733/README.md) adds a physical reserve for promotion. Live objects stay in place. Mixed slabs and promotions above the maximum single slab still differ from the OTP copying collector.
 
 [Part 2732](validation/part-2732/README.md) counts active handlers and saved continuations. Source optimizations can alter handler depth. Shared wake graphs, other term layouts and partially live slabs can still give different heap sizes.

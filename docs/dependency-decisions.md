@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2734](validation/part-2734/README.md) uses existing native slabs and GCHandle ownership with no additional dependencies.
+
 [Part 2733](validation/part-2733/README.md) reuses the existing process slabs and OTP 29.2.1 oracle. No new dependencies.
 
 [Part 2732](validation/part-2732/README.md) uses the existing process heap, .NET collections and installed OTP 29.2.1 tools. No new packages or imported OTP source.

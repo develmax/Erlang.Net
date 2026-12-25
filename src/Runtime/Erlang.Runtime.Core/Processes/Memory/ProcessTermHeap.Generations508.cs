@@ -37,11 +37,14 @@ internal sealed partial class ProcessTermHeap
         }
     }
 
-    // Nonmoving owned-slab collector. It scans every registered root and old
+    // Generational copying collector with pinned-slab fallback. It scans every registered root and old
     // block child, so no write barrier or unregistered CLR-stack root is assumed.
     // Only explicit safe points may call it; Allocate cannot collect while a
     // partially imported graph has unpublished intermediate payload blocks.
     internal ProcessTermCollection CollectGeneration508(bool requestedMajor, ushort fullSweepAfter)
+        => CollectWithPromotion(requestedMajor, fullSweepAfter, 0);
+
+    internal ProcessTermCollection CollectWithPromotion(bool requestedMajor, ushort fullSweepAfter, ulong nextOld)
     {
         if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
         int participant = runtime.CurrentGcParticipant();
@@ -90,6 +93,7 @@ internal sealed partial class ProcessTermHeap
             long totalReclaimed = checked(reclaimedPayloadWords508 + reclaimed);
             long totalReclaimedAllocation = checked(reclaimedAllocationWords567 + reclaimedAllocation);
             ushort nextMinor = major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
+            using var evacuation = PrepareEvacuation(major, marked, nextOld);
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
             nativeCollection?.Commit524();
@@ -107,6 +111,7 @@ internal sealed partial class ProcessTermHeap
                 oldBlocks508.Remove(id);
             }
             ForgetResourceBinaryBlocks577(dead);
+            evacuation?.Commit();
             if (major)
                 oldBlocks508.Clear();
             else

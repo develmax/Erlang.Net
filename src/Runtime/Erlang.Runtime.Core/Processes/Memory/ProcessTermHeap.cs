@@ -115,8 +115,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
-    // Old cells stay in place. Extend the shared arena by one old-generation
-    // block so promotion does not consume the young allocation allowance.
+    // Extend the arena so promotion does not consume the young allowance.
     internal void SetPromotionSpace(ulong words)
     {
         lock (Gate)
@@ -139,8 +138,8 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
-    // The collector is nonmoving. Never relocate a live sequence, even
-    // if only a single word in its slab is still referenced.
+    // The saved continuation reserves a cell outside the term graph.
+    // Keep its slab fixed until the actor resumes.
     internal ProcessTermSlab BeginHibernate(int argumentWords)
     {
         lock (Gate)

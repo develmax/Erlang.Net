@@ -1,5 +1,7 @@
 # Next steps
 
+Measure [copying GC](validation/part-2734/README.md) peak memory under max_heap_size and binary pressure. Exercise mixed pinned and movable slabs and repeated promotion into a partially occupied old generation.
+
 Extend the [generation tests](validation/part-2733/README.md) to mixed slabs and repeated promotion under binary pressure. Preserve root identity and resource lifetime before enabling relocation.
 
 Extend [Part 2732](validation/part-2732/README.md) to shared subtrees and retained slabs. Compare handler elimination in source expressions, then test remote logger overload and neighbour reports.

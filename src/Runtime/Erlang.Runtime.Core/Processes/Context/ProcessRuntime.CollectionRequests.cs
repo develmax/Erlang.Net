@@ -165,7 +165,7 @@ public sealed partial class ProcessRuntime
         {
             if (target.VmStorageBackingEnabled)
             {
-                target.CollectOwnedGeneration508(selectedMajor);
+                target.CollectWithPromotion(selectedMajor, plan.NextOld);
                 // Guest heap collection remains authoritative. Complete the
                 // lifetime of the separately managed legacy interop payloads
                 // only after its real register/frame roots have been swept.

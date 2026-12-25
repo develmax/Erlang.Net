@@ -68,8 +68,19 @@ internal sealed class ProcessTermSequence(
     internal bool SourceLocationMetadata { get; set; }
     public long Identity { get; } = identity;
     public int Count { get; } = length;
-    internal ProcessTermSlab Slab { get; } = slab;
-    internal int Offset { get; } = offset;
+    internal ProcessTermSlab Slab { get; private set; } = slab;
+    internal int Offset { get; private set; } = offset;
+    internal bool AddressPublished { get; private set; }
+    internal void PinAddress() => AddressPublished = true;
+
+    // Only the heap may redirect a sequence while holding Gate. Every term
+    // and every parent cell keeps the very same sequence and block identity.
+    internal void Relocate(ProcessTermSlab destination, int start)
+    {
+        Slab.Cells.MoveTo(destination.Cells, AllocationOffset526, start, AllocationWords526);
+        Slab = destination;
+        Offset = start + HeaderWords526 + RawPayloadWords556;
+    }
     internal int HeaderWords526 { get; } = headerWords526;
     internal int RawPayloadWords556 { get; } = rawPayloadWords556;
     internal int AllocationOffset526 => Offset - HeaderWords526 - RawPayloadWords556;
