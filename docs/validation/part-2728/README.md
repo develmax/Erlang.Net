@@ -15,9 +15,13 @@ Release build of 562e94618 with .NET runtime 10.0.11 and existing OTP 29.2.1 pro
 
 The original library390 refusal test treated orddict as BEAM-only. The runtime already registers its managed implementation on explicit selection. The updated test checks that selection on an isolated runtime, preserves the four BEAM-only refusals and still rejects an original orddict image with an unselected lists dependency. A separate Release rebuild passed all 11 library390 and orddict cases. These passes do not replace rows in the original full report.
 
-## Port blocker
+## Follow-up verification
 
-The [remaining 146 cases](ports.txt) exercise real port operations, including halt and profiling paths. A standalone .NET 10.0.11 probe successfully launched a process with redirected standard streams. Using the native Windows port flags, CreateNamedPipeW succeeded and CreateFileW on its write end failed with error 5 (access denied). WindowsPortChildProcess maps this setup failure to einval. The common environment failure prevents confirming each case independently.
+The [Windows port rerun](ports-rerun.json) passed all 146 unique tests. The executed names match ports.txt and exactly equal the original failures outside the orddict retest. All 147 original failures now have passing follow-up results. This accounts for all 10,746 tests across runs. A single uninterrupted post-fix run remains unverified.
+
+## Original port environment
+
+The [146 port cases](ports.txt) exercise real port operations, including halt and profiling paths. A standalone .NET 10.0.11 probe successfully launched a process with redirected standard streams. Using the native Windows port flags, CreateNamedPipeW succeeded and CreateFileW on its write end failed with error 5 (access denied). WindowsPortChildProcess maps this setup failure to einval. The separate Windows run confirmed all affected cases.
 
 From PowerShell in the checkout on a machine allowing local named pipes, run the following command. The defaults use the local pinned host and post-fix build. Supply -DotNet and -Tests for a different checkout with the same runtime, Release harness and Debug port probes.
 
