@@ -315,7 +315,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         bool systemProcess = false,
         ProcessMessageQueueDataMode initialMessageQueueData = ProcessMessageQueueData.Default,
         PreparedLocalSpawnTrace? preparedTrace641 = null,
-        ProcessSpawnOptions? heapOptions = null
+        ProcessSpawnOptions? heapOptions = null,
+        Pid? remoteParent = null
     )
     {
         using var spawnInput641 = RuntimeVmSpawnInput.PrepareBody641(this, body, !System.Threading.Monitor.IsEntered(gate));
@@ -354,6 +355,9 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     policy
                 )
                 {
+                    SpawnParent = parent?.Self ?? remoteParent,
+                    SpawnArgumentWords = description?.Mfa is TupleTerm { Items: [_, _, Integer arity] }
+                        ? 2 * (ulong)arity.Value : 0,
                     IsSystemProcess = systemProcess
                 };
                 ctx.MaximumHeap = limit;
@@ -1166,6 +1170,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoNames.PriorityMessages => Term.A(PriorityPermissionCount(process) != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
                     ProcessInfoNames.TrapExit => Term.A(process.TrapExits ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
                     ProcessInfoNames.GroupLeader => process.SnapshotGroupLeader(),
+                    ProcessInfoNames.Parent => (Term?)process.SpawnParent ?? ProcessInfoAtoms.Undefined,
+                    ProcessInfoNames.Label => process.Dictionary.ValueForProcessInfo611(captured, Term.A(ProcessInfoNames.LabelKey)),
                     ProcessInfoNames.LastCalls => process.SavedCalls.Snapshot(),
                     ProcessInfoNames.Dictionary when key.DictionaryKey is { } dictionaryKey => process.Dictionary.ValueForProcessInfo611(captured, dictionaryKey),
                     ProcessInfoNames.Dictionary => process.Dictionary.SnapshotForProcessInfo611(captured),

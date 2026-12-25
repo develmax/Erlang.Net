@@ -51,21 +51,44 @@ public sealed partial class ProcessContext
     // Track their policy sizes independently of physical process_info.
     private ulong oldHeapBudget;
 
-    internal (bool Major, ulong Peak, ulong NextOld, ulong MinorAttempt) PlanCollection(bool requestedMajor)
+    // ERTS copies the spawn argument list to the new process. Managed
+    // entry passes the items directly, so only the first copy budget needs
+    // the two cons words per argument. No physical slab is claimed here.
+    internal ulong SpawnArgumentWords { get; set; }
+
+    internal bool NeedsBeamCollection(ulong requested)
+    {
+        var heap = termHeap506;
+        ulong capacity = Math.Max(HeapPolicy.MinimumHeapWords, (ulong)(heap?.CapacityWords ?? 0));
+        ulong used = (ulong)OwnedWords504.Snapshot.ReservedWords + SpawnArgumentWords;
+        if (requested + used > capacity) return true;
+        if (heap is not null)
+        {
+            // Most instructions fit even including metadata. Avoid a block
+            // walk unless the request would cross the physical free space.
+            if (requested + used + (ulong)heap.CapacityWords <= capacity + (ulong)heap.FreeWords)
+                return false;
+            var occupied = heap.AllocationSnapshot(excludeLocations: true);
+            used += (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords + occupied.OldAllocationWords);
+        }
+        return requested + used > capacity;
+    }
+
+    internal (bool Major, ulong Peak, ulong NextOld, ulong MinorAttempt, ulong HeapBlocks, ulong OldBlocks, ulong AttemptBlocks) PlanCollection(bool requestedMajor, ulong requestedWords)
     {
         var policy = GarbageCollectionPolicy.Snapshot;
         bool major = requestedMajor || policy.MinorCollections >= policy.Threshold
             || termHeap506?.OldBinaryHeapFull == true;
         bool limited = MaximumHeap.Size != 0;
-        if (major && !limited) return (true, 0, 0, 0);
+        if (major && !limited) return (true, 0, 0, 0, 0, 0, 0);
 
-        var occupied = termHeap506?.AllocationSnapshot567 ?? default;
+        var occupied = termHeap506?.AllocationSnapshot(excludeLocations: limited) ?? default;
         ulong mature = (ulong)occupied.SurvivorAllocationWords;
         ulong old = (ulong)occupied.OldAllocationWords;
         ulong young = (ulong)occupied.NurseryAllocationWords + mature;
         ulong fragments = limited || (!major && oldHeapBudget == 0 && mature != 0)
             ? (ulong)Mailbox.FragmentCapacityWords() : 0;
-        young += fragments;
+        young += fragments + SpawnArgumentWords;
 
         // A minor pass needs a destination for objects below high water.
         // The first such allocation uses the next larger class. Later passes
@@ -78,7 +101,7 @@ public sealed partial class ProcessContext
                 nextOld = ProcessRuntime.HeapClasses.Next(young, oneClassLarger: true);
             major = nextOld == 0 || old + mature > nextOld;
         }
-        if (!limited) return (major, 0, major ? 0 : nextOld, 0);
+        if (!limited) return (major, 0, major ? 0 : nextOld, 0, 0, 0, 0);
 
         ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
         ulong capacity = (ulong)(termHeap506?.CapacityWords ?? 0);
@@ -86,18 +109,25 @@ public sealed partial class ProcessContext
         ulong source = Math.Max(minimum, capacity - Math.Min(old, capacity) + stack);
         // A failed minor attempt is checked before the full sweep. Preserve
         // both peaks for the logger even when kill is disabled.
-        ulong attempt = attemptMinor ? young + nextOld + ProcessRuntime.HeapClasses.Next(source + fragments) : 0;
+        ulong minorDestination = attemptMinor ? ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords) : 0;
+        ulong attempt = attemptMinor ? young + nextOld + minorDestination : 0;
         if (major)
         {
             ulong destination = Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + stack));
 
-            return (true, source + fragments + oldHeapBudget + destination, 0, attempt);
+            return (true, source + fragments + oldHeapBudget + destination, 0, attempt, source + destination, oldHeapBudget, source + minorDestination);
         }
 
-        return (false, attempt, nextOld, 0);
+        return (false, attempt, nextOld, 0, source + minorDestination, nextOld, 0);
     }
 
-    internal void CommitCollectionBudget(ulong words) => oldHeapBudget = words;
+    internal void CommitCollectionBudget(ulong words)
+    {
+        oldHeapBudget = words;
+        SpawnArgumentWords = 0;
+    }
+
+    internal ulong UnoccupiedSlabWords => (ulong)(termHeap506?.FreeWords ?? 0);
 
     internal bool BinaryCollectionPending => termHeap506?.YoungBinaryHeapFull == true;
 

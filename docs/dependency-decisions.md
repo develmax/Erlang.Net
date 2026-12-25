@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2731](validation/part-2731/README.md) reuses the existing Apache-2.0 process collector, BEAM interpreter and NIF loader. Windows drive-relative resolution uses System.IO.Path.GetFullPath in the existing .NET runtime. No additional package or third-party implementation was imported. The installed OTP 29.2.1 distribution served as the comparison oracle.
+
 The explicit proplists BEAM probe supplies the pinned sets image and maps provider. Both are existing dependencies. The managed orddict path reuses lists:ukeysort/2 and the runtime callback machinery. The managed base64 codec has no external dependencies. See [Part 2701](validation/part-2701/README.md).
 
 ## Release tooling and handbook rendering

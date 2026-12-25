@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2731](validation/part-2731/README.md) checks process creation, heap limits and Windows filename handling. The [24-entry audit](validation/part-2731/audit.json) records the remaining scope for each signature.
+
 [Part 2730](validation/part-2730/README.md) matches sleeping and resumed heap sizes for empty wake arguments through erlang and proc_lib. Nonempty graphs and partially occupied slabs remain open.
 
 [Part 2729](validation/part-2729/README.md) adds current_location and matches the observed hibernate/3 function, location, empty trace and one-word stack. Physical heap sizes remain open.

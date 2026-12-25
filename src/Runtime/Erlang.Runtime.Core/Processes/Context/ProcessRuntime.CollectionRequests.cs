@@ -97,11 +97,21 @@ public sealed partial class ProcessRuntime
             CollectAtProcessSafePoint(context, false);
     }
 
-    internal void CheckBeamHeap(ProcessContext context)
+    internal void CheckBeamHeap(ProcessContext context, ulong requestedWords)
     {
         // Only after applying the instruction's Live operand. The ordinary
         // process collector owns all register, stack, message and native roots.
-        if (context.MaximumHeap.Size != 0) CheckMaximumHeap(context);
+        if (context.MaximumHeap.Size != 0)
+        {
+            if (context.VmStorageBackingEnabled && RuntimeActorExecutionTurn.IsOwnedBy(context) &&
+                !context.Mailbox.DeferredGateHeld && !System.Threading.Monitor.IsEntered(gate) &&
+                context.NeedsBeamCollection(requestedWords))
+            {
+                CollectAtProcessSafePoint(context, false, requestedWords);
+                return;
+            }
+            CheckMaximumHeap(context);
+        }
         if (context.BinaryCollectionPending)
         {
             CheckBinaryHeap(context);
@@ -132,14 +142,23 @@ public sealed partial class ProcessRuntime
         await context.ChargeAsync((int)Math.Clamp(words / 10, 1, int.MaxValue));
     }
 
-    private void CollectAtProcessSafePoint(ProcessContext target, bool major)
+    private void CollectAtProcessSafePoint(ProcessContext target, bool major, ulong requestedWords = 0)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)
             || target.Mailbox.DeferredGateHeld)
             throw new InvalidOperationException(RuntimeActorControlNames.Foreign);
         target.Cancellation.ThrowIfCancellationRequested();
         ThrowIfHalted();
-        var plan = target.PlanCollection(major);
+        var plan = target.PlanCollection(major, requestedWords);
+        // Notices describe the roots before the sweep, including a failed
+        // minor attempt. Shared binary charges still require a committed sweep.
+        var limit = target.MaximumHeap;
+        Term? beforeSweep = limit is { Size: > 0, Log: true } &&
+            (limit.Shared == true || plan.Peak > limit.Size || plan.MinorAttempt > limit.Size ||
+                (ulong)target.PhysicalMemory().Total > limit.Size)
+            ? target.CollectionDetails(plan.HeapBlocks, plan.OldBlocks).Details : null;
+        Term? beforeMinor = beforeSweep is not null && plan.MinorAttempt != 0 && plan.AttemptBlocks != plan.HeapBlocks
+            ? target.CollectionDetails(plan.AttemptBlocks, plan.OldBlocks).Details : beforeSweep;
         bool swept = target.CollectManagedGarbage(
             plan.Major,
             selectedMajor =>
@@ -160,8 +179,8 @@ public sealed partial class ProcessRuntime
         target.CommitCollectionBudget(swept ? 0 : plan.NextOld);
         if (target.MaximumHeap.Size == 0) return;
         if (plan.MinorAttempt != 0)
-            CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.MinorAttempt);
-        CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.Peak);
+            CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.MinorAttempt, beforeSweep: beforeMinor);
+        CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.Peak, beforeSweep: beforeSweep);
     }
 
     private void CompleteCollectionRequest(ProcessGarbageCollectionRequest request, bool result, bool sendReply)

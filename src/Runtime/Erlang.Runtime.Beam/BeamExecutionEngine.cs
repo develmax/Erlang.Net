@@ -980,7 +980,8 @@ internal static partial class BeamExecutionEngine
                         case BeamLinkNames.Allocate:
                         case BeamLinkNames.AllocateHeap:
                             registers.ApplyLiveHint((int)operands[instruction.Definition.Name == BeamLinkNames.AllocateHeap ? 2 : 1].Value);
-                            context.Runtime.CheckBeamHeap(context);
+                            context.Runtime.CheckBeamHeap(context, (ulong)operands[0].Value + 1 +
+                                (instruction.Definition.Name == BeamLinkNames.AllocateHeap ? (ulong)operands[1].Value : 0));
                             continuations.TryPeek(out BeamCallContinuation? savedContinuation);
                             callFrames.Push(new(
                                 function.EntryLabel,
@@ -1311,7 +1312,7 @@ internal static partial class BeamExecutionEngine
                             break;
                         case BeamLinkNames.HeapTest:
                             registers.ApplyLiveHint((int)operands[1].Value);
-                            context.Runtime.CheckBeamHeap(context);
+                            context.Runtime.CheckBeamHeap(context, (ulong)operands[0].Value);
                             break;
                         case BeamLinkNames.PutList:
                             Term head = Read(code, registers, operands[0]);

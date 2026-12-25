@@ -45,6 +45,12 @@ internal static class HeapNoticeChecks
                         || !fields[3].Equals(Term.A("false")) || !fields[4].Equals(Term.A("true"))
                         || !CollectionDetailsChecks.HasLayout(fields[6]))
                         throw new InvalidOperationException("Invalid heap notice");
+                    var info = Cons.Items(fields[6]).Cast<TupleTerm>()
+                        .ToDictionary(pair => ((Atom)pair.Items[0]).Name, pair => pair.Items[1]);
+                    if (!info["heap_block_size"].Equals(Term.I(8370)) ||
+                        (count == 0 && limit == 4185 && (!info["recent_size"].Equals(Term.I(0)) ||
+                            !info["old_heap_size"].Equals(Term.I(0)))))
+                        throw new InvalidOperationException($"Expected pre-sweep heap notice, got {fields[6]}");
                     count++;
                 }
                 int expected = type == "major" || threshold == 0 ? (limit < 8370 ? 4 : 0)

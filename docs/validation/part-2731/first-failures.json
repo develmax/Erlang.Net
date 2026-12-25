@@ -1,0 +1,14 @@
+[
+  {
+    "Name": "runtime/intrinsic-hash-ambient-allocation-tracing-and-generation-contracts",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Intrinsic hash registration contract failed.\r\n   at Erlang.Tests.HashIntrinsicHostChecks.Measure(ProcessContext context, BitString binary, Int32 count)\r\n   at Erlang.Tests.HashIntrinsicHostChecks.<>c__DisplayClass1_0.<AmbientAndRollback>b__0(ProcessContext context)\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass8_0`1.<Invoke>b__0(ProcessContext context)\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext()\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command)\r\n   at Erlang.Tests.HashIntrinsicHostChecks.AmbientAndRollback()\r\n   at Erlang.Tests.HashIntrinsicHostChecks.AmbientAndRollback()\r\n   at Erlang.Tests.HashIntrinsicHostChecks.AmbientAndRollback()\r\n   at Erlang.Tests.HashIntrinsicHostChecks.Run()\r\n   at Program.<Main>$(String[] args)",
+    "Milliseconds": 98
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,badarg}\r\n   at Program.<<Main>$>g__Check|0_42(Boolean value, String message)\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b)\r\n   at Program.<>c__DisplayClass0_98.<<<Main>$>b__739>d.MoveNext()\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args)",
+    "Milliseconds": 149
+  }
+]

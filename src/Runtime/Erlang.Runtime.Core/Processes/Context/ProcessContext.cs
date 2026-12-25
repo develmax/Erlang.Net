@@ -435,6 +435,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
     {
         get;
     }
+    internal Pid? SpawnParent { get; init; }
     public Pid Self
     {
         get;

@@ -17,6 +17,26 @@ internal static class ProcessInfoDefaultSubsetHostChecks
         {
             var actor = first.Spawn(async context =>
             {
+                var label = Term.Tuple(Term.A("worker"), Term.I(17));
+                var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                var child = first.Spawn(async owner =>
+                {
+                    await first.Modules.Call(owner, "erlang", "put", Term.A("$process_label"), label);
+                    ready.SetResult();
+                    await owner.ReceiveAsync(term => term, ProcessInfoDefaultSubsetHostNames.Deadline);
+                    return Nil.Value;
+                }, context);
+                try
+                {
+                    await ready.Task.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
+                    Require((await QueryItem(context, child.Pid, "parent")).Equals(Term.Tuple(Term.A("parent"), context.Self)));
+                    Require((await QueryItem(context, child.Pid, "label")).Equals(Term.Tuple(Term.A("label"), label)));
+                }
+                finally
+                {
+                    first.Send(child.Pid, Term.A("stop"));
+                }
+                await child.Completion.WaitAsync(ProcessInfoDefaultSubsetHostNames.Deadline);
                 Term plain = await Query(context, context.Self);
                 Term[] fields = Cons.Items(plain).ToArray();
                 Require(Keys(fields).SequenceEqual(ProcessInfoDefaultHostNames.LogicalKeys.Skip(1)));

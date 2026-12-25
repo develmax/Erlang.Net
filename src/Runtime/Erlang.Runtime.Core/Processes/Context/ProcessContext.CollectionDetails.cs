@@ -2,12 +2,12 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    internal ((long Heap, long Stack, long Total) Memory, Term Details) CollectionDetails()
+    internal ((long Heap, long Stack, long Total) Memory, Term Details) CollectionDetails(ulong? heapBlocks = null, ulong? oldBlocks = null)
     {
         // Slabs can contain both generations. Attribute occupied old words
         // to old space and all remaining capacity to the active heap.
         // The copying budget is not a physical reservation in this collector.
-        var snapshot = termHeap506?.CollectionSnapshot() ?? default;
+        var snapshot = termHeap506?.CollectionSnapshot(excludeLocations: heapBlocks.HasValue) ?? default;
         long stack = OwnedWords504.Snapshot.ReservedWords;
         long fragments = Mailbox.FragmentCapacityWords();
         long heap = snapshot.Capacity + stack;
@@ -18,13 +18,14 @@ public sealed partial class ProcessContext
             => Term.Tuple(Term.A(name), new Integer(value));
 
         return ((heap, stack, heap + fragments), Term.List(
-            Item("old_heap_block_size", old),
-            Item("heap_block_size", heap - old),
+            Item("old_heap_block_size", oldBlocks ?? (ulong)old),
+            Item("heap_block_size", heapBlocks ?? (ulong)(heap - old)),
             Item("mbuf_size", fragments),
             Item("recent_size", recent),
             Item(ProcessInfoResourceNames.StackSize, WaitingForHibernateTransfer ? 1 : stack),
             Item("old_heap_size", old),
-            Item(ProcessInfoResourceNames.HeapSize, recent + snapshot.Occupied.NurseryAllocationWords),
+            Item(ProcessInfoResourceNames.HeapSize, recent + snapshot.Occupied.NurseryAllocationWords +
+                (heapBlocks.HasValue ? (long)SpawnArgumentWords : 0)),
             Item("bin_vheap_size", snapshot.Young),
             Item("bin_vheap_block_size", Math.Max(minimum, snapshot.YoungLimit)),
             Item("bin_old_vheap_size", snapshot.Old),

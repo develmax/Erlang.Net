@@ -57,7 +57,9 @@ public static class ConnectedProcLibNodeHostChecks
                 context.Self,
                 initial,
                 ancestors,
-                leader
+                leader,
+                await b.Runtime.Modules.Call(context, ConnectedSpawnHostNames.Erlang,
+                    "process_info", context.Self, Term.A("parent"))
             ));
             await context.ReceiveAsync(value => value.Equals(Term.A(ConnectedSpawnHostNames.Release)) ? value : null);
 
@@ -115,6 +117,8 @@ public static class ConnectedProcLibNodeHostChecks
             Require(snapshot.Items[1].Equals(Term.Tuple(Term.A(ConnectedProcLibNodeHostNames.Module), Term.A(ConnectedProcLibNodeHostNames.Child), Nil.Value)));
             Require(snapshot.Items[2].Equals(Term.List(Term.A(ConnectedProcLibNodeHostNames.Parent), Term.A(ConnectedProcLibNodeHostNames.Root))));
             Require(snapshot.Items[3].Equals(packet.Control.Items[DistributionSpawnLayout.GroupLeaderIndex]));
+            Require(snapshot.Items[4].Equals(Term.Tuple(Term.A("parent"),
+                packet.Control.Items[DistributionSpawnLayout.ParentIndex])));
             var localMonitor = (ReferenceTerm)await b.Controller.InvokeAsync(async context =>
                 await b.Runtime.Modules.Call(
                     context,

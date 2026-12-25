@@ -4,7 +4,7 @@ public sealed partial class ProcessRuntime
 {
     // Check only from the running actor, outside signal and mailbox locks.
     // Never force a moving collection at a reduction checkpoint.
-    internal void CheckMaximumHeap(ProcessContext context, bool afterCollection = false, ulong collectionBudget = 0)
+    internal void CheckMaximumHeap(ProcessContext context, bool afterCollection = false, ulong collectionBudget = 0, Term? beforeSweep = null)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate) || context.Terminated)
@@ -15,6 +15,11 @@ public sealed partial class ProcessRuntime
         // BinRefs for one message. Only a committed sweep distinguishes a
         // discarded transport copy from two independently retained headers.
         ulong total = Math.Max((ulong)memory.Total, collectionBudget);
+        // At a reduction checkpoint no copying space was requested. Spare
+        // cells in a nonmoving slab must not trigger a second kill after the
+        // allocation instruction already passed its GC budget check.
+        if (!afterCollection && total > limit.Size)
+            total -= Math.Min(total, context.UnoccupiedSlabWords);
         if (limit.Shared == true)
         {
             if (afterCollection) total += context.SharedBinaryWords;
@@ -22,7 +27,9 @@ public sealed partial class ProcessRuntime
         }
         if (total <= limit.Size)
         {
-            context.HeapWarningSent = false;
+            // A small intermediate allocation between a collection and its
+            // pending instruction does not start another warning interval.
+            if (afterCollection) context.HeapWarningSent = false;
 
             return;
         }
@@ -33,10 +40,13 @@ public sealed partial class ProcessRuntime
             if (limit.Log == true && (afterCollection || !context.HeapWarningSent))
             {
                 context.HeapWarningSent = true;
-                var info = context.CollectionDetails().Details;
+                var info = beforeSweep ?? context.CollectionDetails().Details;
+                // The asynchronous system logger may read the notice after
+                // the process and its BEAM line-table frame have retired.
+                var trace = OwnedTermDetachedCopy.Copy(this, context.SnapshotCurrentStackTrace());
                 var args = Term.List(context.Self, new Integer(limit.Size), new Integer(total),
                     CoreModules.Boolean(limit.Kill == true), CoreModules.Boolean(true),
-                    Term.I(context.Mailbox.Count), info, context.SnapshotCurrentStackTrace());
+                    Term.I(context.Mailbox.Count), info, trace);
                 DeliverVmNotice(context, Term.Tuple(
                     Term.A(DebugInternalNames.Log), Term.A(DebugInternalNames.Error),
                     Term.String(ProcessHeapLimit.WarningFormat), args, EmulatorMetadata(context, DebugInternalNames.Error)));

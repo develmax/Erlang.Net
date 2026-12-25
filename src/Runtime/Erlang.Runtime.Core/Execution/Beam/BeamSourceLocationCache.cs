@@ -71,6 +71,7 @@ internal sealed class BeamSourceLocationCache : IDisposable
 
                     return Frame154.Read(existing);
                 }
+                heap.MarkSourceLocation(owned);
                 Slots154.Add(incoming, slot);
 
                 return owned;

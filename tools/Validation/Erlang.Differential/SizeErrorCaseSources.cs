@@ -567,13 +567,18 @@ public static class SizeErrorCaseSources
             end.
 
         """;
-    public const string DefaultLoadNifAcceptedDomain = """
+    private static string AcceptedFilenames => OperatingSystem.IsWindows()
+        ? "<<255>>,\"D:absent_erlnet_2731\",\"/absent_erlnet_2731\"" : "<<0>>,<<255,0,254>>";
+    private static string InvalidFilenames => OperatingSystem.IsWindows()
+        ? "<<1:1>>,<<0>>,<<255,0,254>>,<<97,0>>" : "<<1:1>>";
+
+    public static readonly string DefaultLoadNifAcceptedDomain = $$$"""
         -module(default_load_nif_accepted_domain).
         -export([run/0,check/1]).
 
         run() ->
             [done = default_load_nif_accepted_domain:check(Value) ||
-                Value <- [[],[[],[97,[16#1f642]]],<<0>>,<<255,0,254>>]],
+                Value <- [[],[[],[97,[16#1f642]]],{{{AcceptedFilenames}}}]],
             done.
 
         check(Value) ->
@@ -583,13 +588,13 @@ public static class SizeErrorCaseSources
             end.
 
         """;
-    public const string DefaultLoadNifInvalidFilename = """
+    public static readonly string DefaultLoadNifInvalidFilename = $$$"""
         -module(default_load_nif_invalid_filename).
         -export([run/0,check/1]).
 
         run() ->
             [done = default_load_nif_invalid_filename:check(Value) ||
-                Value <- [42,invalid_atom,1.0,{},<<1:1>>,[0],[-1],[16#d800],[16#110000],
+                Value <- [42,invalid_atom,1.0,{},{{{InvalidFilenames}}},[0],[-1],[16#d800],[16#110000],
                           [97|invalid_tail],[<<"nested_binary">>]]],
             done.
 

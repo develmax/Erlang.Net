@@ -103,7 +103,8 @@ public sealed partial class ProcessRuntime
                 schedulerBinding: options.ResolveScheduler(ActorDispatchCapacity),
                 initialFullSweepAfter: options.FullSweepAfter,
                 initialMessageQueueData: options.MessageQueueData,
-                heapOptions: options
+                heapOptions: options,
+                remoteParent: parent
             );
             // The actor first takes this same gate; none of its guest body can run yet.
             var context = processes[handle.Pid];

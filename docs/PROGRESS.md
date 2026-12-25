@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2731](validation/part-2731/README.md) compared 15 local process creation forms and 22 BEAM allocation outcomes with OTP 29.2.1. It adds parent and label queries, pre-sweep warning snapshots and Windows NIF filename corrections.
+
 [Sleep and wake heap sizes](validation/part-2730/README.md) matched OTP 29.2.1 for two hibernate/3 paths at minima of 233 and 610 words. All 706 focused cases passed.
 
 [Hibernate snapshots](validation/part-2729/README.md) matched OTP 29.2.1 for erlang and proc_lib. All 198 focused cases passed.

@@ -65,6 +65,7 @@ internal sealed class ProcessTermSequence(
     internal bool HasImmutableReadonlyCaptureClosure138 { get; } = immutableReadonlyCaptureClosure138;
 
     public object Owner => owner;
+    internal bool SourceLocationMetadata { get; set; }
     public long Identity { get; } = identity;
     public int Count { get; } = length;
     internal ProcessTermSlab Slab { get; } = slab;
