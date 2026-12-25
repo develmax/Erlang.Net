@@ -1029,6 +1029,8 @@ public static partial class Execution
                 }
             case Expr.Call x:
                 {
+                    if (module is null && x.SourceLine > 0)
+                        VisitInlineCall(ctx, x.SourceLine, b);
                     string? targetModule = x.Module ?? (module?.Functions.Any(f => f.Name == x.Function && f.Arity == x.Arguments.Count) == true ? null : SourceCallResolution.ExternalModule(module, x.Function, x.Arguments.Count));
                     if (StaticApplySyntax.Lower(x, targetModule) is { } lowered)
                         return await Evaluate(

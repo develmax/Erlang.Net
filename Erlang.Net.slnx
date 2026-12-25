@@ -11,6 +11,8 @@
     <Project Path="examples/HelloOtpProcesses/HelloOtpProcesses.csproj" />
     <Project Path="examples/HelloOtpString/HelloOtpString.csproj" />
     <Project Path="examples/HybridBasics/HybridBasics.csproj" />
+    <Project Path="examples/InlineErlang/InlineErlang.csproj" />
+    <Project Path="examples/InlineProcesses/InlineProcesses.csproj" />
   </Folder>
   <Folder Name="/examples/Schedulers/">
     <Project Path="examples/Schedulers/Inventory/Inventory.csproj" />
@@ -23,6 +25,7 @@
     <Project Path="src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </Folder>
   <Folder Name="/src/Integration/">
+    <Project Path="src/Integration/Erlang.Hybrid/Erlang.Hybrid.csproj" />
     <Project Path="src/Integration/Erlang.Net.Templates/Erlang.Net.Templates.csproj" />
     <Project Path="src/Integration/Erlang.Net/Erlang.Net.csproj" />
     <Project Path="src/Integration/Erlang.Net.Sdk/Erlang.Net.Sdk.csproj" />
@@ -96,6 +99,7 @@
     <Project Path="src/Runtime/Erlang.Terms/Erlang.Terms.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Erlang.Hybrid.Tests/Erlang.Hybrid.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Library.Tests/Erlang.Otp.Library.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Kernel.Library.Tests/Erlang.Otp.Kernel.Library.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Boot.Library.Tests/Erlang.Otp.Boot.Library.Tests.csproj" />

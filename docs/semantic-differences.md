@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Inline CLR expressions](../examples/InlineErlang#scope) use checked CLR numeric types and generic CLR equality. Use an explicit process context for Erlang term semantics.
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 The monitor fixture and test host share the same source bytes. Their ten results were compared with OTP 29.2.1. No change to VM semantics is intended.

@@ -1,5 +1,9 @@
 # Dependency and compatibility decisions
 
+## Embedded C# expressions
+
+The inline project references the SDK Roslyn assemblies and the existing Erlang parser and evaluator. The existing Interop generator expects module-level functions and List inputs. The new emitter instead accepts inline expressions and typed IEnumerable inputs. No new third-party dependency or license. Editor providers use the existing VS Code and Visual Studio SDKs.
+
 ## Release tooling and handbook rendering
 
 The distribution tool uses the .NET 10 BCL for archive inspection, XML, JSON and process execution. The handbook renderer uses [Markdig 1.3.2](https://github.com/xoofx/markdig/tree/fc705234fa211d179ee1d5e7656b51ab99f70ca9) under BSD-2-Clause for fenced code and pipe tables with raw HTML disabled. The package metadata and net10.0 assets were inspected locally. This development-only dependency is outside PackErlang.proj and the published runtime.

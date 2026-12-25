@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ErlangInline Include="Program.cs" /></ItemGroup>
+  <Import Project="../../build/Erlang.Inline.targets" />
+</Project>
