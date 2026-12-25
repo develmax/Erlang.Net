@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2732](validation/part-2732/README.md) counts active handlers and saved continuations. Source optimizations can alter handler depth. Shared wake graphs, other term layouts and partially live slabs can still give different heap sizes.
+
 [Part 2731](validation/part-2731/README.md) fixes two observed allocation boundaries. The managed collector still uses nonmoving slabs and a separate estimate of copying space. Other instruction sequences, compound roots and binary pressure may produce different limits.
 
 All eight historical native ordsets layouts match after the shared ordering fixes. The 15 affected MFAs still require whole-domain verification. Map enumeration varies across ERTS launches. Only successful proplists:get_keys/1 and from_map/1 lists are compared as multisets in the paired audit. EqOnly sign and process resource differences remain open. See [Part 2701](validation/part-2701/README.md).

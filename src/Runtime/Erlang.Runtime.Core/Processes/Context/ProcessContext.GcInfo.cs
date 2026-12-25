@@ -11,8 +11,19 @@ public sealed partial class ProcessContext
     // reserve capacity or count toward reported process memory.
     internal long LastReportArgumentWords { get; set; }
 
+    private int catchLevel;
+    internal int CatchLevel => Volatile.Read(ref catchLevel);
+    internal void AdjustCatchLevel(int delta) => Interlocked.Add(ref catchLevel, delta);
+
     // Managed OTP continuations occupy logical stack slots in the process
     // heap. They have no separate native arena to add to the GC budget.
+    // BEAM stores the return address separately from the Y-register arena.
+    private int beamContinuations;
+    internal void PushBeamContinuation() => Interlocked.Increment(ref beamContinuations);
+    internal void PopBeamContinuation() => Interlocked.Decrement(ref beamContinuations);
+    internal long StackWords(long reserved) =>
+        reserved + Volatile.Read(ref beamContinuations) + ManagedStackWords;
+
     internal long ManagedStackWords => termHeap506?.ManagedStackWords ?? 0;
 
     internal IDisposable EnterManagedFrame(int locals)

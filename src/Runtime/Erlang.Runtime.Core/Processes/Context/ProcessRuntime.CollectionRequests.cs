@@ -156,9 +156,9 @@ public sealed partial class ProcessRuntime
         Term? beforeSweep = limit is { Size: > 0, Log: true } &&
             (limit.Shared == true || plan.Peak > limit.Size || plan.MinorAttempt > limit.Size ||
                 (ulong)target.PhysicalMemory().Total > limit.Size)
-            ? target.CollectionDetails(plan.HeapBlocks, plan.OldBlocks).Details : null;
+            ? target.CollectionDetails(plan.HeapBlocks, plan.OldBlocks, requestedWords != 0).Details : null;
         Term? beforeMinor = beforeSweep is not null && plan.MinorAttempt != 0 && plan.AttemptBlocks != plan.HeapBlocks
-            ? target.CollectionDetails(plan.AttemptBlocks, plan.OldBlocks).Details : beforeSweep;
+            ? target.CollectionDetails(plan.AttemptBlocks, plan.OldBlocks, requestedWords != 0).Details : beforeSweep;
         bool swept = target.CollectManagedGarbage(
             plan.Major,
             selectedMajor =>

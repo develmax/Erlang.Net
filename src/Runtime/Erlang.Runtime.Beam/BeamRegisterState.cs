@@ -75,6 +75,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
                 }
             }
             frames.Push(frame);
+            owningContext?.PushBeamContinuation();
         }
         catch (Exception primary)
         {
@@ -92,11 +93,18 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         }
     }
 
+    private BeamLocalFrame PopFrame()
+    {
+        var frame = frames.Pop();
+        owningContext?.PopBeamContinuation();
+        return frame;
+    }
+
     internal void Deallocate(int slots)
     {
         if (!frames.TryPeek(out BeamLocalFrame? frame) || frame.Slots != slots || frame.HasHandlers)
             throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
-        frames.Pop().Dispose();
+        PopFrame().Dispose();
     }
 
     internal Term ReadY(int index) => frames.Peek().Read(index);
@@ -112,7 +120,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         BeamLocalFrame trimmed = frame.Trim(removed, remaining);
         try
         {
-            frames.Pop().Dispose();
+            PopFrame().Dispose();
             PushOwnedFrame(trimmed);
         }
         catch
@@ -268,7 +276,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
             if (frame.HasHandlers)
                 throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
         while (!ReferenceEquals(frames.Peek(), target))
-            frames.Pop().Dispose();
+            PopFrame().Dispose();
     }
 
     public BeamRegisterState Clone()
@@ -344,8 +352,8 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
     {
         if (ownedRoots is null)
         {
-            while (frames.TryPop(out BeamLocalFrame? ordinary))
-                ordinary.Dispose();
+            while (frames.Count != 0)
+                PopFrame().Dispose();
             Array.Clear(values);
             ClearFloats();
 
@@ -356,10 +364,10 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
         int failureCount = 0;
         try
         {
-            while (frames.TryPop(out BeamLocalFrame? frame))
+            while (frames.Count != 0)
                 try
                 {
-                    frame.Dispose();
+                    PopFrame().Dispose();
                 }
                 catch (Exception failure)
                 {

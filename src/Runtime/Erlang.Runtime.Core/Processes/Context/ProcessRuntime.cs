@@ -263,17 +263,50 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         }
     }
 
+    // Only detached trees with known word layouts are copied into the
+    // compact sleep slab. Keep opaque values and shared graphs in custody.
+    private static int HibernateArgumentWords(IReadOnlyList<Term> arguments)
+    {
+        if (arguments.Count == 0) return 0;
+        long words = 2L * arguments.Count;
+        var pending = new Stack<Term>(arguments);
+        var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
+        while (pending.TryPop(out var term))
+        {
+            switch (term)
+            {
+                case Atom or Nil:
+                    break;
+                case Integer number when number.Value <= HeapClasses.MaximumNativeSmall &&
+                    number.Value >= -HeapClasses.MaximumNativeSmall - 1:
+                    break;
+                case Cons cell when seen.Add(cell):
+                    words += 2;
+                    pending.Push(cell.Tail);
+                    pending.Push(cell.Head);
+                    break;
+                case TupleTerm tuple when seen.Add(tuple):
+                    if (tuple.Items.Count != 0) words += 1L + tuple.Items.Count;
+                    foreach (var item in tuple.Items) pending.Push(item);
+                    break;
+                default:
+                    return 0;
+            }
+            if (words > ProcessTermNames.LastFibonacciSlabWords - 5) return 0;
+        }
+        return (int)words;
+    }
+
     private async ValueTask<IReadOnlyList<Term>> HibernateUntilMessage(
         ProcessContext context, IReadOnlyList<Term> arguments)
     {
         CollectAtProcessSafePoint(context, true);
         var heap = context.TermHeap506;
-        // Opaque callbacks and detached VM graphs keep their original custody.
-        // An immediate list can safely be reconstructed from a rooted spine.
-        bool rebuild = arguments.Count != 0 && arguments.All(arg => arg is Atom or Nil);
+        int argumentWords = HibernateArgumentWords(arguments);
+        bool rebuild = argumentWords != 0;
         using var roots = heap.Enter();
         int slot = rebuild ? roots.Reserve() : -1;
-        var sleep = heap.BeginHibernate(rebuild ? 2 * arguments.Count : 0);
+        var sleep = heap.BeginHibernate(argumentWords);
         bool resume = false;
         try
         {
@@ -281,7 +314,10 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             context.WaitingForHibernateTransfer = true;
             await context.Mailbox.WaitForMessage(context.Cancellation);
             resume = true;
-            return rebuild ? Cons.Items(roots.Read(slot)).ToArray() : arguments;
+            // The compact root belongs to the sleeping process. Callbacks
+            // and crash reports can outlive it, so keep the portable values
+            // supplied by the transfer instead of exposing borrowed cells.
+            return arguments;
         }
         finally
         {
@@ -1158,7 +1194,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
                     ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
                     ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
-                    ProcessInfoResourceNames.StackSize => Term.I(hibernating ? 1 : memory.Stack + process.ManagedStackWords),
+                    ProcessInfoResourceNames.StackSize => Term.I(hibernating ? 1 : process.StackWords(memory.Stack)),
                     ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
                     ProcessInfoResourceNames.GarbageCollectionInfo => details!,
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
@@ -1170,6 +1206,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoNames.PriorityMessages => Term.A(PriorityPermissionCount(process) != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
                     ProcessInfoNames.TrapExit => Term.A(process.TrapExits ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
                     ProcessInfoNames.GroupLeader => process.SnapshotGroupLeader(),
+                    ProcessInfoNames.CatchLevel => Term.I(process.CatchLevel),
                     ProcessInfoNames.Parent => (Term?)process.SpawnParent ?? ProcessInfoAtoms.Undefined,
                     ProcessInfoNames.Label => process.Dictionary.ValueForProcessInfo611(captured, Term.A(ProcessInfoNames.LabelKey)),
                     ProcessInfoNames.LastCalls => process.SavedCalls.Snapshot(),

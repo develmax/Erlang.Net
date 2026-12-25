@@ -99,7 +99,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 
     // The collector is nonmoving. Never relocate a live sequence, even
     // if only a single word in its slab is still referenced.
-    internal ProcessTermSlab BeginHibernate(int listWords)
+    internal ProcessTermSlab BeginHibernate(int argumentWords)
     {
         lock (Gate)
         {
@@ -114,7 +114,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             });
 
             // One saved continuation and four spare words for ERTS heap access.
-            var sleep = AddSlab(checked(5 + listWords));
+            var sleep = AddSlab(checked(5 + argumentWords));
             sleep.Reserve(1);
             return sleep;
         }
@@ -126,7 +126,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         {
             ReleaseAllocation519(sleep, 0, 1);
             if (!resume || closing) return;
-            long missing = InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords) - capacityWords;
+            long target = InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords);
+            if (sleep.Cells.Length > target)
+                target = (long)ProcessRuntime.HeapClasses.Next((ulong)sleep.Cells.Length);
+            long missing = target - capacityWords;
             if (missing > 0) AddSlab(checked((int)missing));
         }
     }

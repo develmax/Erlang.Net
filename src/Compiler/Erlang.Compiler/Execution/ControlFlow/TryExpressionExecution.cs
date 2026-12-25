@@ -8,7 +8,7 @@ internal static class TryExpressionExecution
 {
     public static async ValueTask<Term> Evaluate(
         Expr.Try expression,
-        ProcessRuntime runtime,
+        ProcessContext context,
         Dictionary<string, Term> bindings,
         Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate,
         Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluateTail,
@@ -17,11 +17,17 @@ internal static class TryExpressionExecution
     {
         var incoming = CompiledBindingScope.Copy(bindings);
         var bodyScope = CompiledBindingScope.Copy(incoming);
+        var runtime = context.Runtime;
         bool runAfter = true;
+        bool protectBody = expression.Catches.Count != 0 || expression.Clauses.Count != 0;
+        if (expression.After is not null)
+            context.AdjustCatchLevel(1);
         try
         {
             Term value;
             ErlangException? failure = null;
+            if (protectBody)
+                context.AdjustCatchLevel(1);
             try
             {
                 value = await evaluate(expression.Body, bodyScope);
@@ -30,6 +36,11 @@ internal static class TryExpressionExecution
             {
                 failure = exception;
                 value = Term.Tuple(Term.A(exception.ExceptionClass), exception.Reason, exception.StackTraceTerm);
+            }
+            finally
+            {
+                if (protectBody)
+                    context.AdjustCatchLevel(-1);
             }
             var clauses = failure is null ? expression.Clauses : expression.Catches;
             var parent = failure is null ? bodyScope : incoming;
@@ -70,6 +81,8 @@ internal static class TryExpressionExecution
         }
         finally
         {
+            if (expression.After is not null)
+                context.AdjustCatchLevel(-1);
             if (runAfter && runtime.Lifecycle is not (RuntimeLifecycleState.Stopping or RuntimeLifecycleState.Stopped) && expression.After is not null)
                 await evaluate(expression.After, CompiledBindingScope.Copy(incoming));
         }

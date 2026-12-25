@@ -1,0 +1,146 @@
+[
+  {
+    "mfa": "erlang:process_info/2",
+    "case": "mfa/erlang:process_info/2",
+    "checked": "Parent and label queries, 15 launch policies, remote parent transport and sleeping snapshots. Part 2732 compares stack_size and catchlevel in six BEAM waits and five source handler depths.",
+    "open": "Physical memory layout, memory selector, optimized source handlers and other frame shapes."
+  },
+  {
+    "mfa": "erlang:process_info/1",
+    "case": "mfa/erlang:process_info/1",
+    "checked": "Default heap and collection policy agree with explicit queries for 15 local launch forms.",
+    "open": "Physical memory layout, memory selector, optimized source handlers and other frame shapes."
+  },
+  {
+    "mfa": "erlang:spawn_opt/2",
+    "case": "mfa/erlang:spawn_opt/2",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_opt/3",
+    "case": "mfa/erlang:spawn_opt/3",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_opt/4",
+    "case": "mfa/erlang:spawn_opt/4",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched. Part 2732 checks warning stack words at two arities and two fullsweep policies.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_opt/5",
+    "case": "mfa/erlang:spawn_opt/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_request/2",
+    "case": "mfa/erlang:spawn_request/2",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_request/3",
+    "case": "mfa/erlang:spawn_request/3",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_request/4",
+    "case": "mfa/erlang:spawn_request/4",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:spawn_request/5",
+    "case": "mfa/erlang:spawn_request/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "erlang:system_flag/2",
+    "case": "mfa/erlang:system_flag/2",
+    "checked": "Minimum heap change and restoration return 233 and 376 respectively. Child-specific minimum overrides the lower default.",
+    "open": "Other VM controls and their concurrent interactions."
+  },
+  {
+    "mfa": "erlang:statistics/1",
+    "case": "mfa/erlang:statistics/1",
+    "checked": "garbage_collection count increases after an explicit collection, reclaimed words are monotonic and the third element stays zero.",
+    "open": "Cross-domain word totals and scheduler timing."
+  },
+  {
+    "mfa": "erlang:load_nif/2",
+    "case": "mfa/erlang:load_nif/2",
+    "checked": "Windows rejects binary NUL with badarg. Drive-relative and rooted missing names reach the loader.",
+    "open": "Other host ABIs, Unix execution, dirty callbacks, resources, threads and upgrades."
+  },
+  {
+    "mfa": "proc_lib:spawn_opt/3",
+    "case": "mfa/proc_lib:spawn_opt/3",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:spawn_opt/5",
+    "case": "mfa/proc_lib:spawn_opt/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:spawn_opt/2",
+    "case": "mfa/proc_lib:spawn_opt/2",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:spawn_opt/4",
+    "case": "mfa/proc_lib:spawn_opt/4",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:start/5",
+    "case": "mfa/proc_lib:start/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:start_link/5",
+    "case": "mfa/proc_lib:start_link/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:start_monitor/5",
+    "case": "mfa/proc_lib:start_monitor/5",
+    "checked": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched.",
+    "open": "Other root graphs, binary pressure and scheduler-dependent GC points. The separate BEAM allocation boundary test uses erlang:spawn_opt/4."
+  },
+  {
+    "mfa": "proc_lib:init_p/3",
+    "case": "mfa/proc_lib:init_p/3",
+    "checked": "Managed proc_lib child startup using a named function or MFA, labelled child and connected parent identity.",
+    "open": "Remote neighbour crash graphs, overload handling and physical crash fields."
+  },
+  {
+    "mfa": "proc_lib:init_p/5",
+    "case": "mfa/proc_lib:init_p/5",
+    "checked": "Managed proc_lib child startup using a named function or MFA, labelled child and connected parent identity.",
+    "open": "Remote neighbour crash graphs, overload handling and physical crash fields."
+  },
+  {
+    "mfa": "proc_lib:wake_up/3",
+    "case": "mfa/proc_lib:wake_up/3",
+    "checked": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610. Part 2732 checks tuple arguments containing 1, 120, 180 and 183 list cells across both minima.",
+    "open": "Shared or opaque wake graphs, partial slabs and remote logger behaviour."
+  },
+  {
+    "mfa": "proc_lib:hibernate/3",
+    "case": "mfa/proc_lib:hibernate/3",
+    "checked": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610. Part 2732 checks tuple arguments containing 1, 120, 180 and 183 list cells across both minima.",
+    "open": "Shared or opaque wake graphs, partial slabs and remote logger behaviour."
+  }
+]

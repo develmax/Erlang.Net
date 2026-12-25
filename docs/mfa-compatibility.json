@@ -7828,9 +7828,9 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
-          "Scope": "Parent and label queries, 15 launch policies, remote parent transport and sleeping snapshots."
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
+          "Scope": "Parent and label queries, 15 launch policies, remote parent transport and sleeping snapshots. Part 2732 compares stack_size and catchlevel in six BEAM waits and five source handler depths."
         },
         {
           "Kind": "SourceReview",
@@ -7877,8 +7877,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Default heap and collection policy agree with explicit queries for 15 local launch forms."
         },
         {
@@ -9116,8 +9116,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9196,8 +9196,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9276,9 +9276,9 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
-          "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
+          "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched. Part 2732 checks warning stack words at two arities and two fullsweep policies."
         },
         {
           "Kind": "CompatibilityAudit",
@@ -9356,8 +9356,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9448,8 +9448,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9498,8 +9498,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9548,8 +9548,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -9598,8 +9598,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -10087,8 +10087,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Minimum heap change and restoration return 233 and 376 respectively. Child-specific minimum overrides the lower default."
         },
         {
@@ -10268,8 +10268,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "garbage_collection count increases after an explicit collection, reclaimed words are monotonic and the third element stays zero."
         },
         {
@@ -10361,8 +10361,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Windows rejects binary NUL with badarg. Drive-relative and rooted missing names reach the loader."
         },
         {
@@ -12006,8 +12006,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12044,8 +12044,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12381,8 +12381,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12418,8 +12418,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12454,8 +12454,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12490,8 +12490,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12574,8 +12574,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Local child received rounded minimum 610, fullsweep_after 7 and max_heap_size 50000 with kill disabled. Parent and label matched."
         },
         {
@@ -12884,8 +12884,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Managed proc_lib child startup using a named function or MFA, labelled child and connected parent identity."
         },
         {
@@ -12923,8 +12923,8 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
           "Scope": "Managed proc_lib child startup using a named function or MFA, labelled child and connected parent identity."
         },
         {
@@ -12961,9 +12961,9 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
-          "Scope": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610."
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
+          "Scope": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610. Part 2732 checks tuple arguments containing 1, 120, 180 and 183 list cells across both minima."
         },
         {
           "Kind": "CompatibilityAudit",
@@ -13000,9 +13000,9 @@
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
-          "Path": "validation/part-2731/audit.json",
-          "Sha256": "E838F84B16C765249587D519593DA6B74894DDDC87A3E88A4B49DA965D6D76C5",
-          "Scope": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610."
+          "Path": "validation/part-2732/audit.json",
+          "Sha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
+          "Scope": "The empty-argument proc_lib transfer wakes on the original message. Heap and stack snapshots match at minima 233 and 610. Part 2732 checks tuple arguments containing 1, 120, 180 and 183 list cells across both minima."
         },
         {
           "Kind": "CompatibilityAudit",
@@ -25372,7 +25372,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-      "Sha256": "E241DD17498D493439AF9974D704AA70ED29D683AF0D3B6D7503CC5026D74D4E"
+      "Sha256": "A4E5B895752B1154819181873E7CECC8F4A13DE41CD5573987E8D0EB55459315"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/OwnedTrampolineCheckpoint.cs",
@@ -27036,7 +27036,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.cs",
-      "Sha256": "0E8673E78582D9AD0FD3BA8FAF874A1A5E2F9D15F31AE43E002D8749CC9AFA7F"
+      "Sha256": "2F327BA6850CFCC53C514F5A3562A2F20C93A0E612C6438FC1525DA5E5ECA433"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLambdaArityProof.cs",
@@ -31020,7 +31020,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "6530EE4B761D9E33A200084ED828D6BFD322C210828BFF87EC9213060666259F"
+      "Sha256": "C9037EB5DB642E3DBF0BBE7695EB9A4C134CF58BFB2F00B2021F0DB2AE13F701"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
@@ -31716,7 +31716,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
-      "Sha256": "B08021A0EC0417F44E374E5103B293A73E7519B25ADFF7C0743C5375545DC71E"
+      "Sha256": "95B092461AB95F085C01D5179F885C4A2F91AA6D85ACD2511B7289545B1DC406"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeapSnapshot.cs",
@@ -31876,7 +31876,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessInfoAtoms.cs",
-      "Sha256": "8CDBEE87F497D152C4F48DA3CEFD89510F446EF60B7933254A72B321C4CCE38D"
+      "Sha256": "EBD69E6D718400C51BF419C093CA45A38DF85AD3F81EC8CC915D274088049927"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessInfoDefaultRegistrations.cs",
@@ -34300,7 +34300,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs",
-      "Sha256": "48F89F1397EADCE9FDEFA0548D717AC1C93395BBDC0A523B568E439B6A6E1F16"
+      "Sha256": "12893FEF319D0BA055C80A5D856C5239066BDFAABB71EC4435377F3DC85570BD"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamEngineProvider.cs",

@@ -1,5 +1,7 @@
 # Next steps
 
+Extend [Part 2732](validation/part-2732/README.md) to shared subtrees and retained slabs. Compare handler elimination in source expressions, then test remote logger overload and neighbour reports.
+
 Expand the [Part 2731 matrix](validation/part-2731/README.md) to compound spawn arguments, larger line tables and retained binary views. Compare promoted survivors and fragment accounting on repeated minor attempts. Exercise remote neighbour crashes and logger overload, then run native filename and callback tests on Linux.
 
 Extend the [sleep heap comparison](validation/part-2730/README.md) to dynamic versus literal argument tails, compound terms, partially occupied slabs and large minima. Check hibernate/0 separately.

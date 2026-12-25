@@ -583,6 +583,7 @@ internal static partial class BeamExecutionEngine
                                 { IsCatch = instruction.Definition.Name == BeamCatchNames.Install }
                             );
                             handlers.Push(installed);
+                            context.AdjustCatchLevel(1);
                             break;
                         case BeamTryNames.Case:
                         case BeamTryNames.End:
@@ -609,6 +610,7 @@ internal static partial class BeamExecutionEngine
                                 throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
                             registers.RemoveHandlerY((int)operands[0].Value, active);
                             handlers.Pop();
+                            context.AdjustCatchLevel(-1);
                             break;
                         case BeamCatchNames.End:
                             BeamHandlerTag catchTag = registers.ReadHandlerY((int)operands[0].Value);
@@ -637,6 +639,7 @@ internal static partial class BeamExecutionEngine
                                 _ = registers.Read(0);
                             registers.RemoveHandlerY((int)operands[0].Value, catchTag);
                             handlers.Pop();
+                            context.AdjustCatchLevel(-1);
                             break;
                         case BeamTryNames.BuildStacktrace:
                             BeamSavedTrace cooked = registers.ReadSavedTrace(BeamTryParameters.CookedTraceRegister);
@@ -1383,6 +1386,8 @@ internal static partial class BeamExecutionEngine
         }
         finally
         {
+            if (handlers.Count != 0)
+                context.AdjustCatchLevel(-handlers.Count);
             if (registers.HasOwnedRoots)
                 DisposeOwnedFrames(registers, functionFrame, functionFrames);
             else
