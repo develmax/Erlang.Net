@@ -15,7 +15,7 @@ internal static class LibraryCollectionsNames
     internal const string BeamExtension = ".beam";
     internal const string Failure = "Original collection backend contract observation failed";
     internal static readonly string[] Modules = ["lists", "queue", "ordsets", "sets", "dict", "orddict", "gb_sets", "gb_trees", "maps", "proplists"];
-    internal static readonly string[] BeamOnly = ["sets", "dict", "orddict", "gb_sets", "gb_trees"];
+    internal static readonly string[] BeamOnly = ["sets", "dict", "gb_sets", "gb_trees"];
     internal static readonly IReadOnlyDictionary<string, string[]> Dependencies = new Dictionary<string, string[]>
     {
         ["lists"] = [],
