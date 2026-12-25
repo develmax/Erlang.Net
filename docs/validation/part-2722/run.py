@@ -26,8 +26,8 @@ project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 host = sys.argv[2] if len(sys.argv) > 2 else "dotnet"
 subprocess.run(["dotnet", "build", project.resolve(), "-c", "Release", "-p:NuGetAudit=false"], cwd=Path.cwd().parent, check=True)
 output = work / "bin/Release/net10.0"
-actual = subprocess.check_output([host, "exec", "--runtimeconfig", output / "ReportProbe.runtimeconfig.json",
-                "--depsfile", release / "Erlang.Tests.deps.json", output / "ReportProbe.dll"], text=True)
+command = [host, "exec", "--runtimeconfig", output / "ReportProbe.runtimeconfig.json",
+                "--depsfile", release / "Erlang.Tests.deps.json", output / "ReportProbe.dll"]
 escript = Path(sys.argv[3]).resolve()
 if (escript.parent.parent / "releases/29/OTP_VERSION").read_text().strip() != "29.2.1":
     raise SystemExit("Expected OTP 29.2.1")
@@ -42,16 +42,45 @@ def parse(text):
         raise SystemExit(text)
     return [tuple(map(int, row)) for row in rows]
 
-observed = parse(actual)
 for scenario in ("passive", "gc"):
+    actual = subprocess.check_output(command + (["send"] if scenario == "gc" else []), text=True)
+    observed = parse(actual)
+    if scenario == "gc":
+        expected = subprocess.check_output([escript, source / "send.escript"], text=True).splitlines()
+        copies = [line[5:] for line in actual.splitlines() if line.startswith("copy ")]
+        if not expected or copies != expected:
+            raise SystemExit(f"Send costs differ. OTP {expected}, managed {copies}")
+        print("Send costs matched", len(copies), "lengths for both ! and send/2")
     capture = subprocess.check_output([escript, source / (scenario + ".escript")], text=True)
     (work / (scenario + ".txt")).write_text(capture)
     print(scenario, "OTP and managed (minimum, inner reductions, heap, outer reductions, heap)")
-    for reference, row in zip(parse(capture), observed, strict=True):
-        print(reference, row)
+    traces = [line for line in capture.splitlines() if line.startswith("[")]
+    references = parse(capture)
+    for reference, row, trace in zip(references, observed, traces, strict=True):
+        print(reference, row, flush=True)
         if reference[:3] != row[:3]:
             raise SystemExit("Unexpected inner snapshot")
         if reference[4] != row[4]:
             raise SystemExit("Unexpected outer heap size")
-        if scenario == "passive" and reference[0] in (610, 987) and reference != row:
-            raise SystemExit("Mismatch in large-heap passive control")
+        if reference[0] in (610, 987) and reference != row:
+            raise SystemExit("Mismatch in large-heap control")
+
+        if reference[2] != reference[4]:
+            # Diagnostic for this increasing-size matrix only. Stop at the
+            # observed outer class. Later GC belongs to the second report.
+            moves = []
+            for young, capacity, old, reclaimed in re.findall(
+                r"gc_(?:major|minor)_end,\[(\d+),(\d+),(\d+),\d+,undefined,(\d+)\]", trace
+            ):
+                if int(reclaimed):
+                    moves.append(int(young) + int(old))
+                if int(capacity) == reference[4]:
+                    break
+            if not moves or int(capacity) != reference[4]:
+                raise SystemExit("Incomplete OTP growth trace")
+            # Subtract the large-heap interval to cancel the cold entry cost.
+            otp_extra = reference[3] - reference[1] - (references[-1][3] - references[-1][1])
+            managed_extra = row[3] - row[1] - (observed[-1][3] - observed[-1][1])
+            print("Growth live words", moves, "extra reductions OTP", otp_extra, "managed", managed_extra)
+            if otp_extra != sum(max(1, words // 10) for words in moves):
+                raise SystemExit("Unexplained OTP growth cost")

@@ -4,20 +4,56 @@ using Erlang.Otp;
 await using var runtime = new ProcessRuntime(2);
 OtpModules.Register(runtime.Modules);
 var rows = new List<Term>();
-var filter = new FunctionTerm(2, (_, args) =>
+bool send = args.Contains("send");
+Pid recipient = null!;
+int[] minima = [233, 233, 376, 610, 987];
+int sent = 0;
+int[] lengths = [0, 30, 31, 32, 33, 62, 63, 64, 65, 95, 96, 97, 1000];
+async Task CheckSend(ProcessContext c)
 {
-    if (args[0] is MapTerm map && map.TryGet(Term.A("msg"), out var msg)
+    async Task<long> Snapshot()
+    {
+        var info = (TupleTerm)await runtime.Modules.Call(c, "erlang", "process_info", c.Self, Term.A("reductions"));
+        return (long)((Integer)info.Items[1]).Value;
+    }
+    foreach (int length in lengths)
+    {
+        var message = Cons.From(Enumerable.Repeat<Term>(Term.A("hi"), length));
+        long start = await Snapshot();
+        long a = await Snapshot();
+        await runtime.Modules.Call(c, "erlang", "!", recipient, message);
+        long b = await Snapshot();
+        await runtime.Modules.Call(c, "erlang", "send", recipient, message);
+        long end = await Snapshot();
+        Console.WriteLine($"copy {length} {b - a - (a - start)} {end - b - (a - start)}");
+    }
+}
+
+var filter = new FunctionTerm(2, async (ctx, values) =>
+{
+    if (values[0] is MapTerm map && map.TryGet(Term.A("msg"), out var msg)
         && msg is TupleTerm { Items: [Atom { Name: "report" }, MapTerm body] }
         && body.TryGet(Term.A("report"), out var report) && report is Cons own)
-        rows.Add(own.Head);
-    return ValueTask.FromResult<Term>(Term.A("stop"));
+    {
+        if (send)
+        {
+            var c = (ProcessContext)ctx;
+            // Sample after both report snapshots, while the recipient is still alive.
+            if (++sent == 2 * minima.Length)
+                await CheckSend(c);
+            await runtime.Modules.Call(c, "erlang", "send", recipient, Term.Tuple(Term.A("report"), own.Head));
+        }
+        else
+            rows.Add(own.Head);
+    }
+    return Term.A("stop");
 });
 var timeout = TimeSpan.FromSeconds(10);
 var parent = runtime.Spawn(c => runtime.Modules.Call(c, "logger", "add_primary_filter",
     Term.A("audit"), Term.Tuple(filter, Term.A("none"))));
 if (!(await parent.Completion.WaitAsync(timeout)).Equals(Term.A("normal")))
     throw new InvalidOperationException("Cannot register logger filter");
-foreach (int size in new[] { 233, 233, 376, 610, 987 })
+foreach (int size in minima)
 {
     var configure = runtime.Spawn(async c =>
     {
@@ -27,10 +63,22 @@ foreach (int size in new[] { 233, 233, 376, 610, 987 })
     if (!(await configure.Completion.WaitAsync(timeout)).Equals(Term.A("normal")))
         throw new InvalidOperationException("Cannot configure heap");
     rows.Clear();
+    var observer = send ? runtime.Spawn(async c =>
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            var report = await c.ReceiveAsync(t => t is TupleTerm { Items: [Atom { Name: "report" }, var row] } ? row : null, timeout);
+            rows.Add(report ?? throw new TimeoutException("Missing report"));
+        }
+        return Term.A("normal");
+    }) : parent;
+    recipient = observer.Pid;
     var child = runtime.Spawn(c => runtime.Modules.Call(c, "proc_lib", "init_p",
-        parent.Pid, Nil.Value, Term.A("proc_lib"), Term.A("wake_up"),
+        recipient, Nil.Value, Term.A("proc_lib"), Term.A("wake_up"),
         Term.List(Term.A("erlang"), Term.A("exit"), Term.List(Term.A("boom")))));
     var reason = await child.Completion.WaitAsync(timeout);
+    if (!(await observer.Completion.WaitAsync(timeout)).Equals(Term.A("normal")))
+        throw new InvalidOperationException("Observer failed");
     if (!reason.Equals(Term.A("boom")) || rows.Count != 2)
         throw new InvalidOperationException($"Unexpected {reason}, {rows.Count} reports");
     Term Field(Term row, string name) => Cons.Items(row).Cast<TupleTerm>()
