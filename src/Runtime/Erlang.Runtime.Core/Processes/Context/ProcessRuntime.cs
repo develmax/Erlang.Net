@@ -499,6 +499,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ProcessContext parent,
         Func<ProcessContext, ValueTask<Term>> body,
         ProcessSpawnOptions options,
+        IReadOnlyList<Term> builtinArguments,
         SequenceSpawnDescription? description = null
     )
     {
@@ -521,6 +522,12 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     RequireAlive(parent.Self);
                     if (trace641 is not null && !trace641.IsCurrent())
                         continue;
+                    // Validate the effective policy under the spawn lock, before
+                    // reserving a monitor and while the original BIF arguments
+                    // are available for the badopt frame.
+                    var limit = options.MaximumHeap?.Resolve(maximumHeap) ?? maximumHeap;
+                    if (limit.Size != 0 && limit.Size < options.ResolveHeapPolicy(heapDefaults.Snapshot).MinimumHeapWords)
+                        throw ProcessSpawnOptionRegistrations.Invalid(parent, builtinArguments, true);
                     ReferenceTerm? reference = options.Monitor ? ReserveMonitorReference(parent, monitorOptions641) : null;
                     var process = SpawnTraced(
                         body,

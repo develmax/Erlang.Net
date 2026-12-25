@@ -103,6 +103,7 @@ internal static class ProcessSpawnOptionRegistrations
             context,
             body,
             options,
+            arguments,
             node == context.Runtime.Node ? description : null
         );
     }
@@ -119,7 +120,7 @@ internal static class ProcessSpawnOptionRegistrations
         }
     }
 
-    private static ErlangException Invalid(
+    internal static ErlangException Invalid(
         ProcessContext context,
         IReadOnlyList<Term> arguments,
         bool badOption = false,

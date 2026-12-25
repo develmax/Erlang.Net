@@ -11924,7 +11924,7 @@
       "Function": "spawn_opt",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -11956,7 +11956,7 @@
       "Function": "spawn_opt",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12287,7 +12287,7 @@
       "Function": "spawn_opt",
       "Arity": 2,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12318,7 +12318,7 @@
       "Function": "spawn_opt",
       "Arity": 4,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12348,7 +12348,7 @@
       "Function": "start",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12378,7 +12378,7 @@
       "Function": "start_link",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -12456,7 +12456,7 @@
       "Function": "start_monitor",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -30876,7 +30876,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "C4D6110AC20D6D1451575952D5D67F7AB9EECC6F82BE7EEEF98BEACB3FC6F0A2"
+      "Sha256": "ED7186E1F2D73FAEF15D777B36703CC5DDD4D068F147B72BD44D26E8BD192F34"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
@@ -31812,7 +31812,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptionRegistrations.cs",
-      "Sha256": "BFB96F658506529A54340CE707606FA6034A6959C58EAB50E1D6FF1A8757AD85"
+      "Sha256": "083D2AB25CD85C42C0737CFA0C6F39F68DD6B58D7C2F43F28BA8FC0EAEA839AE"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptions.cs",

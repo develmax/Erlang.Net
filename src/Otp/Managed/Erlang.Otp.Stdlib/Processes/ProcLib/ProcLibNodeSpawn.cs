@@ -44,6 +44,8 @@ internal static class ProcLibNodeSpawn
             ? [arguments[0], ProcLibAtoms.Module, ProcLibAtoms.Initializer, initialization.Description.Arguments, arguments[^1]]
             : [arguments[0], ProcLibAtoms.Module, ProcLibAtoms.Initializer, initialization.Description.Arguments];
 
+        using var tail = options ? context.EnterSourceCallSite(ProcLibNames.Module, null) : null;
+
         return await context.Runtime.Modules.Call(
             context,
             ProcLibNames.Erlang,

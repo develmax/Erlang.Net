@@ -51,6 +51,9 @@ internal static class ProcLibOptionStartup
     {
         var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(arguments.Count - 1).ToArray(), false);
 
+        using var site = context.EnterSourceCallSite(ProcLibNames.Module,
+            arguments.Count == 2 ? ProcLibOptionSites.Fun : ProcLibOptionSites.Mfa);
+
         return SpawnPrepared(context, initialization.Body, initialization.Description with { Options = arguments[^1] });
     }
 
@@ -67,6 +70,7 @@ internal static class ProcLibOptionStartup
             context,
             body,
             options,
+            builtinArguments,
             description
         );
     }
@@ -84,13 +88,25 @@ internal static class ProcLibOptionStartup
         if (arguments.Count == 5)
         {
             options = arguments[4];
+            using var validation = context.EnterSourceCallSite(ProcLibNames.Module,
+                ProcLibOptionSites.Validation(link, keepMonitor));
             await VerifyNoMonitor(context, arguments, options);
         }
         options = new Cons(ProcLibStartupAtoms.Monitor, options);
         if (link)
             options = new Cons(ProcLibStartupAtoms.Link, options);
         var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(3).ToArray(), link);
-        var spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
+        TupleTerm spawned;
+        if (arguments.Count == 5)
+        {
+            using var caller = context.EnterSourceCallSite(ProcLibNames.Module,
+                ProcLibOptionSites.Start(link, keepMonitor));
+            using var wrapper = context.EnterSourceWrapper(ProcLibNames.Module, ProcLibOptionNames.SpawnOpt, 4);
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibOptionSites.Mfa);
+            spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
+        }
+        else
+            spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
         var child = (Pid)spawned.Items[0];
         var reference = (ReferenceTerm)spawned.Items[1];
         Term timeout = arguments.Count >= 4 ? arguments[3] : ProcLibStartupAtoms.Infinity;

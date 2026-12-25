@@ -1,6 +1,6 @@
 # Next steps
 
-Verify max_heap_size at ERTS collection boundaries, including automatic collection across BEAM instructions, pre-sweep warning metadata, concurrent writable growth and pre-sweep root timing. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 777 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2715](validation/part-2715/README.md).
+Extend proc_lib comparisons to unregistered callers, remote nodes and nested crash reports. Verify max_heap_size at ERTS collection boundaries, including automatic collection across BEAM instructions, pre-sweep warning metadata, concurrent writable growth and pre-sweep root timing. Validate application_controller startup without ac_tab, repeat the full suite with the official OTP metadata and updated Jaro harness, and close the 24 remaining known default-ledger differences. Add paired cases for the other 777 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2716](validation/part-2716/README.md).
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

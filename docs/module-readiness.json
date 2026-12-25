@@ -5807,7 +5807,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "C4D6110AC20D6D1451575952D5D67F7AB9EECC6F82BE7EEEF98BEACB3FC6F0A2"
+      "Sha256": "ED7186E1F2D73FAEF15D777B36703CC5DDD4D068F147B72BD44D26E8BD192F34"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
@@ -6743,7 +6743,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptionRegistrations.cs",
-      "Sha256": "BFB96F658506529A54340CE707606FA6034A6959C58EAB50E1D6FF1A8757AD85"
+      "Sha256": "083D2AB25CD85C42C0737CFA0C6F39F68DD6B58D7C2F43F28BA8FC0EAEA839AE"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptions.cs",
@@ -33615,7 +33615,7 @@
       "Function": "spawn_opt",
       "Arity": 3,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -33648,7 +33648,7 @@
       "Function": "spawn_opt",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -33992,7 +33992,7 @@
       "Function": "spawn_opt",
       "Arity": 2,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -34024,7 +34024,7 @@
       "Function": "spawn_opt",
       "Arity": 4,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -34055,7 +34055,7 @@
       "Function": "start",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -34086,7 +34086,7 @@
       "Function": "start_link",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -34167,7 +34167,7 @@
       "Function": "start_monitor",
       "Arity": 5,
       "Status": "Known differences",
-      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. The legacy C# proc_lib backend still differs in frame metadata. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. the whole API remains a known difference.",
+      "Scope": "Part520: original proc_lib BEAM above our native runtime matches the selected named-target malformed-option cases and complete stacks in both profiles. Part2716: managed wrappers match the pinned named-parent malformed-option stacks with native metadata. Other frame partitions remain open. Minimum sizes and initial GC policy are wired to the shared spawn path. Full heap limits and collector parity remain incomplete. The whole API remains a known difference.",
       "Evidence": [
         {
           "Kind": "CompatibilityAudit",
@@ -35865,7 +35865,7 @@
       "Project": "src/Otp/Managed/Erlang.Otp.Stdlib",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part2715: 906 signatures sampled, 777 unsampled. No ledger promotion. Part2714: repeated nonfatal warnings checked for 32 forced collection scenarios. Physical peaks and pre-sweep metadata remain open. Part2713: 698 selectable signatures sampled across 37 modules. Explicit GC details include binary generations. Original hibernate/0 no longer recursively dispatches its static wait. Full physical and lifecycle contracts remain open. Part2712: automatic young binary pressure checks at rooted calls and BEAM heap checks. Fourteen owned actor sequences exercise 168 minor counts. Other allocation points remain open. Part2711: promoted binary pressure can force a full sweep. Nine explicit request sequences cover 54 observed counts. Automatic collection timing remains open. Part2710: actor minor requests account for promotion space and full sweep fallback. The 64 retained-list scenarios match OTP. Exact heap geometry and binary pressure timing remain open. Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
+        "Part2716: managed proc_lib option stacks match 40 OTP failures with native metadata. Full lifecycle and heap parity remain open. Part2715: 906 signatures sampled, 777 unsampled. No ledger promotion. Part2714: repeated nonfatal warnings checked for 32 forced collection scenarios. Physical peaks and pre-sweep metadata remain open. Part2713: 698 selectable signatures sampled across 37 modules. Explicit GC details include binary generations. Original hibernate/0 no longer recursively dispatches its static wait. Full physical and lifecycle contracts remain open. Part2712: automatic young binary pressure checks at rooted calls and BEAM heap checks. Fourteen owned actor sequences exercise 168 minor counts. Other allocation points remain open. Part2711: promoted binary pressure can force a full sweep. Nine explicit request sequences cover 54 observed counts. Automatic collection timing remains open. Part2710: actor minor requests account for promotion space and full sweep fallback. The 64 retained-list scenarios match OTP. Exact heap geometry and binary pressure timing remain open. Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
         "Part603: fixed managed DETS scans read retained FREE collections and reject an unknown status at a recorded collection address as bad_object. The public select continuation regression exercises deletion between chunks. This does not expand the registered MFA surface or whole-module compatibility.",
         "Part592: shared deletion result boundary with Windows and Linux/macOS POSIX implementations. Windows native OTP comparison and cross-ABI/path checks are focused evidence; Unix syscall execution and full bootstrap/DETS startup remain unverified. No canonical readiness refresh.",
         "Part591 DETS: all64 explicit exports with selectable C#/original Erlang backend and native v9 incremental storage. Focused backend/upstream/file interchange and connected GC/filesystem evidence is recorded separately; no whole-module or canonical readiness promotion.",
