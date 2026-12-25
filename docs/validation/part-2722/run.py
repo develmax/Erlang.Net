@@ -43,7 +43,13 @@ def parse(text):
     return [tuple(map(int, row)) for row in rows]
 
 for scenario in ("passive", "gc"):
-    actual = subprocess.check_output(command + (["send"] if scenario == "gc" else []), text=True)
+    options = ["send"] if scenario == "gc" else []
+    if "--heap" in sys.argv[4:]:
+        options.append("--heap")
+    actual = subprocess.check_output(command + options, text=True)
+    for line in actual.splitlines():
+        if line.startswith("heap "):
+            print(scenario, line)
     observed = parse(actual)
     if scenario == "gc":
         expected = subprocess.check_output([escript, source / "send.escript"], text=True).splitlines()
@@ -62,8 +68,8 @@ for scenario in ("passive", "gc"):
             raise SystemExit("Unexpected inner snapshot")
         if reference[4] != row[4]:
             raise SystemExit("Unexpected outer heap size")
-        if reference[0] in (610, 987) and reference != row:
-            raise SystemExit("Mismatch in large-heap control")
+        if reference[0] in (376, 610, 987) and reference != row:
+            raise SystemExit("Unexpected outer reductions")
 
         if reference[2] != reference[4]:
             # Diagnostic for this increasing-size matrix only. Stop at the

@@ -36,8 +36,8 @@ internal static class ProcLibCrashReportLogging
                 term
             )
         );
-        // exit_p still needs the exception after logging. Keep those roots
-        // through any collection triggered by the temporary logger arguments.
+        // Keep the exception and initial call live during asynchronous lookups.
+        // The complete report takes ownership of both before dispatch.
         var heap = context.TermHeap506;
         using var saved = heap.Enter();
         saved.Retain(Term.Tuple(Term.A(exceptionClass), reason, stackTrace));
@@ -77,13 +77,17 @@ internal static class ProcLibCrashReportLogging
         // slabs when another similarly sized graph would exhaust free space.
         if (context.LastReportArgumentWords > heap.FreeWords)
             await context.Runtime.CollectManagedPressure(context);
+        long occupied = heap.CapacityWords - heap.FreeWords;
+        using var payload = heap.Enter();
+        payload.Retain(message);
+        saved.Dispose();
+
         Term result;
         using (var arguments = heap.Enter())
         {
             // The process owns the call graph while filters run. Publish the
             // portable values because a host filter may outlive this process.
-            long occupied = heap.CapacityWords - heap.FreeWords;
-            arguments.Retain(Term.Tuple(location, ProcLibCrashReportAtoms.Error, message, metadata));
+            arguments.Retain(Term.Tuple(location, ProcLibCrashReportAtoms.Error, metadata));
             context.LastReportArgumentWords = heap.CapacityWords - heap.FreeWords - occupied;
             await context.ReduceAsync();
             result = await context.Runtime.Modules.Call(
@@ -96,6 +100,8 @@ internal static class ProcLibCrashReportLogging
                 metadata
             );
         }
+        // Retire the logger metadata first. The report still owns the trace
+        // needed by exit_p across this safe point, including scheduler yields.
         if (heap.CapacityWords > before)
             await context.Runtime.CollectManagedPressure(context);
 

@@ -5,6 +5,8 @@ await using var runtime = new ProcessRuntime(2);
 OtpModules.Register(runtime.Modules);
 var rows = new List<Term>();
 bool send = args.Contains("send");
+bool diagnostics = args.Contains("--heap");
+var samples = new List<string>();
 Pid recipient = null!;
 int[] minima = [233, 233, 376, 610, 987];
 int sent = 0;
@@ -35,6 +37,18 @@ var filter = new FunctionTerm(2, async (ctx, values) =>
         && msg is TupleTerm { Items: [Atom { Name: "report" }, MapTerm body] }
         && body.TryGet(Term.A("report"), out var report) && report is Cons own)
     {
+        if (diagnostics)
+        {
+            // An extra process_info call would itself change the reductions.
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance
+                | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            object Read(object source, string name)
+                => source.GetType().GetProperty(name, flags)?.GetValue(source)
+                    ?? throw new MissingMemberException(source.GetType().FullName, name);
+            var heap = Read(ctx, "TermHeap506");
+            var snapshot = Read(heap, "AllocationSnapshot567");
+            samples.Add($"{Read(heap, "CapacityWords")}/{Read(snapshot, "SurvivorAllocationWords")}/{Read(snapshot, "OldAllocationWords")}");
+        }
         if (send)
         {
             var c = (ProcessContext)ctx;
@@ -63,6 +77,7 @@ foreach (int size in minima)
     if (!(await configure.Completion.WaitAsync(timeout)).Equals(Term.A("normal")))
         throw new InvalidOperationException("Cannot configure heap");
     rows.Clear();
+    samples.Clear();
     var observer = send ? runtime.Spawn(async c =>
     {
         for (int i = 0; i < 2; i++)
@@ -83,7 +98,19 @@ foreach (int size in minima)
         throw new InvalidOperationException($"Unexpected {reason}, {rows.Count} reports");
     Term Field(Term row, string name) => Cons.Items(row).Cast<TupleTerm>()
         .Single(pair => pair.Items[0].Equals(Term.A(name))).Items[1];
+    // Inspect the nested trace after both the sender and observer have exited.
+    // A filter may keep the portable report beyond the lifetime of either heap.
+    foreach (var row in rows)
+    {
+        if (Field(row, "error_info") is not TupleTerm
+            { Items: [Atom { Name: "exit" }, Atom { Name: "boom" }, Cons trace] }
+            || !Cons.Items(trace).Any(frame => frame is TupleTerm
+                { Items: [Atom { Name: "proc_lib" }, Atom { Name: "wake_up" }, _, Cons] }))
+            throw new InvalidOperationException("Lost nested exception or source location");
+    }
     if (!Field(rows[0], "stack_size").Equals(Term.I(32)) || !Field(rows[1], "stack_size").Equals(Term.I(29)))
         throw new InvalidOperationException("Nested stack mismatch");
+    if (diagnostics)
+        Console.WriteLine($"heap {size} capacity/survivor/old {string.Join(" ", samples)}");
     Console.WriteLine($"{size} [{{{Field(rows[0],"reductions")},{Field(rows[0],"heap_size")}}},{{{Field(rows[1],"reductions")},{Field(rows[1],"heap_size")}}}]");
 }
