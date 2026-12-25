@@ -42,6 +42,11 @@ def parse(text):
         raise SystemExit(text)
     return [tuple(map(int, row)) for row in rows]
 
+if "--envelopes" in sys.argv[4:]:
+    import runpy
+    sweep = runpy.run_path(str(source.parent / "part-2727/envelopes.py"))
+    sweep["compare"](escript, source, work, command, parse)
+
 for scenario in ("passive", "gc"):
     options = ["send"] if scenario == "gc" else []
     if "--heap" in sys.argv[4:]:
@@ -68,10 +73,7 @@ for scenario in ("passive", "gc"):
             raise SystemExit("Unexpected inner snapshot")
         if reference[4] != row[4]:
             raise SystemExit("Unexpected outer heap size")
-        # Allow only the documented residual at the two-collection boundary.
-        excess = row[3] - reference[3]
-        tolerance = (1 if scenario == "gc" else 2) if reference[0] == 233 else 0
-        if not 0 <= excess <= tolerance:
+        if reference != row:
             raise SystemExit("Unexpected outer reductions")
 
         if reference[2] != reference[4]:

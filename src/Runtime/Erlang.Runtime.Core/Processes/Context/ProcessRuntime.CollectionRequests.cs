@@ -118,7 +118,7 @@ public sealed partial class ProcessRuntime
         }
     }
 
-    internal async ValueTask CollectManagedPressure(ProcessContext context, bool major = false)
+    internal async ValueTask CollectManagedPressure(ProcessContext context, bool major = false, long? copyWords = null)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate))
@@ -126,9 +126,9 @@ public sealed partial class ProcessRuntime
 
         CollectAtProcessSafePoint(context, major);
         var live = context.TermHeap506.AllocationSnapshot567;
-        // The owned collector scans live cells without relocating its slabs.
-        // Use the ERTS live-word rate, with no resize-copy component.
-        long words = live.NurseryAllocationWords + live.SurvivorAllocationWords + live.OldAllocationWords;
+        // A managed continuation may know the guest roots at an OTP copy
+        // boundary. This affects reductions only. Heap limits use the real sweep.
+        long words = copyWords ?? (live.NurseryAllocationWords + live.SurvivorAllocationWords + live.OldAllocationWords);
         await context.ChargeAsync((int)Math.Clamp(words / 10, 1, int.MaxValue));
     }
 

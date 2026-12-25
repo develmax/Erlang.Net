@@ -15,6 +15,8 @@ internal sealed class ProcLibCrashReportBuilder(
     private const int DictionaryBaseCost = 12;
     private const int InitialDictionaryEntries = 2;
 
+    internal Term OwnSnapshot { get; private set; } = Nil.Value;
+
     public async ValueTask<Term> Build(
         string exceptionClass,
         Term reason,
@@ -57,6 +59,7 @@ internal sealed class ProcLibCrashReportBuilder(
         using var own = context.EnterManagedFrame(15);
         Term errorInfo = Term.Tuple(Term.A(exceptionClass), reason, stackTrace);
         Term information = await Information(context.Self, ProcLibCrashReportAtoms.OwnKeys);
+        OwnSnapshot = information;
         // The snapshot precedes process_info return and the field lookups.
         // Part 2722 measures the fixed part separately from message and dictionary work.
         const int snapshotAndFields = OwnReportCost - OwnEntries - QueryEntries

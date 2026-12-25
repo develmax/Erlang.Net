@@ -5,6 +5,7 @@ await using var runtime = new ProcessRuntime(2);
 OtpModules.Register(runtime.Modules);
 var rows = new List<Term>();
 bool send = args.Contains("send");
+int width = args.Contains("--width") ? int.Parse(args[Array.IndexOf(args, "--width") + 1]) : 2;
 bool diagnostics = args.Contains("--heap");
 var samples = new List<string>();
 Pid recipient = null!;
@@ -55,7 +56,13 @@ var filter = new FunctionTerm(2, async (ctx, values) =>
             // Sample after both report snapshots, while the recipient is still alive.
             if (++sent == 2 * minima.Length)
                 await CheckSend(c);
-            await runtime.Modules.Call(c, "erlang", "send", recipient, Term.Tuple(Term.A("report"), own.Head));
+            Term outgoing = width switch
+            {
+                0 => own.Head,
+                2 => Term.Tuple(Term.A("report"), own.Head),
+                _ => new TupleTerm(new[] { own.Head }.Concat(Enumerable.Repeat<Term>(Term.A("ok"), width - 1)))
+            };
+            await runtime.Modules.Call(c, "erlang", "send", recipient, outgoing);
         }
         else
             rows.Add(own.Head);
@@ -82,7 +89,13 @@ foreach (int size in minima)
     {
         for (int i = 0; i < 2; i++)
         {
-            var report = await c.ReceiveAsync(t => t is TupleTerm { Items: [Atom { Name: "report" }, var row] } ? row : null, timeout);
+            var report = await c.ReceiveAsync(t => t switch
+            {
+                Cons { Head: TupleTerm } list when width == 0 => list,
+                TupleTerm { Items: [Atom { Name: "report" }, var row] } when width == 2 => row,
+                TupleTerm tuple when tuple.Items.Count == width && tuple.Items[0] is Cons => tuple.Items[0],
+                _ => null
+            }, timeout);
             rows.Add(report ?? throw new TimeoutException("Missing report"));
         }
         return Term.A("normal");

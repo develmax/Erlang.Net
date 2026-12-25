@@ -7,7 +7,8 @@ internal static class ProcLibCrashReportLogging
         string exceptionClass,
         Term reason,
         Term initialCall,
-        Term stackTrace
+        Term stackTrace,
+        bool nested
     )
     {
         await context.ReduceAsync(); // crash_report
@@ -79,9 +80,20 @@ internal static class ProcLibCrashReportLogging
         // The previous call graph may now be garbage. Sweep before adding
         // slabs when another similarly sized graph would exhaust free space.
         long free = heap.FreeWords;
-        if (context.LastReportArgumentWords > free ||
-            DebugSharingSize.Exceeds(context.Runtime, message, (ulong)free))
-            await context.Runtime.CollectManagedPressure(context, major: heap.AllocationSnapshot567.OldAllocationWords > 0);
+        ProcLibReportCopyCost? copies = null;
+        bool pressure = context.LastReportArgumentWords > free ||
+            DebugSharingSize.Exceeds(context.Runtime, message, (ulong)free);
+        if (nested && initialCall is TupleTerm { Items: [_, _, Cons args] }
+            && Cons.Items(args).Count() == 3
+            && report is Cons { Head: var own, Tail: Cons { Head: Nil } })
+            copies = new(context, reason, stackTrace, initialCall, pressure ? builder.OwnSnapshot : null, own);
+
+        if (pressure)
+        {
+            await context.Runtime.CollectManagedPressure(context,
+                major: heap.AllocationSnapshot567.OldAllocationWords > 0,
+                copyWords: copies?.SnapshotWords);
+        }
         long occupied = heap.CapacityWords - heap.FreeWords;
         using var payload = heap.Enter();
         payload.Retain(message);
@@ -100,22 +112,31 @@ internal static class ProcLibCrashReportLogging
             arguments.Retain(Term.Tuple(location, ProcLibCrashReportAtoms.Error, metadata));
             context.LastReportArgumentWords = heap.CapacityWords - heap.FreeWords - occupied;
             await context.ReduceAsync();
-            result = await context.Runtime.Modules.Call(
-                context,
-                ProcLibCrashReportNames.Logger,
-                ProcLibCrashReportNames.MacroLog,
-                location,
-                ProcLibCrashReportAtoms.Error,
-                message,
-                metadata
-            );
+            var previous = context.ManagedSendObserver;
+            try
+            {
+                context.ManagedSendObserver = copies is null ? null : copies.ObserveSend;
+                result = await context.Runtime.Modules.Call(
+                    context,
+                    ProcLibCrashReportNames.Logger,
+                    ProcLibCrashReportNames.MacroLog,
+                    location,
+                    ProcLibCrashReportAtoms.Error,
+                    message,
+                    metadata
+                );
+            }
+            finally
+            {
+                context.ManagedSendObserver = previous;
+            }
         }
         // Release the redundant young copy when the saved roots are live.
         // Otherwise the payload owns the trace across this safe point.
         if (payloadGrew)
             payload.Dispose();
         if (heap.CapacityWords > before)
-            await context.Runtime.CollectManagedPressure(context);
+            await context.Runtime.CollectManagedPressure(context, copyWords: payloadGrew ? copies?.ExitWords() : null);
 
         return result;
     }

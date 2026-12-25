@@ -148,7 +148,8 @@ internal static class ProcLibLifecycle
                 error.ExceptionClass,
                 error.Reason,
                 start,
-                trace
+                trace,
+                nested: entry is null
             );
             // Exit reason translation, raise and transfer to the enclosing catch.
             await context.ChargeAsync(4);

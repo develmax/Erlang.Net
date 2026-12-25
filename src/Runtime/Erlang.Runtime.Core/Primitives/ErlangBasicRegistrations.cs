@@ -102,6 +102,8 @@ internal static class ErlangBasicRegistrations
                         // OTP 29.2.1 erts_send_message charges only above the first full block.
                         const ulong wordsPerReduction = 64;
                         ulong words = DebugSharingSize.Flat(context.Runtime, arguments[1]);
+                        ulong literals = context.ManagedSendObserver?.Invoke(arguments[1]) ?? 0;
+                        words -= Math.Min(words, literals);
                         if (words > wordsPerReduction)
                             cost += (int)Math.Min(words / wordsPerReduction, (ulong)DebugInternalNames.NativeContextReductions);
                     }

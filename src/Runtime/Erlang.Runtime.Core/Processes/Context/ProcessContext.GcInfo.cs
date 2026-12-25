@@ -4,6 +4,9 @@ public sealed partial class ProcessContext
 {
     internal ProcessHeapLimit MaximumHeap { get; set; } = ProcessHeapLimit.Default;
 
+    // A managed wrapper can identify module literals shared with a local receiver.
+    internal Func<Term, ulong>? ManagedSendObserver { get; set; }
+
     // Actor-local hint for the next transient argument graph. It does not
     // reserve capacity or count toward reported process memory.
     internal long LastReportArgumentWords { get; set; }
