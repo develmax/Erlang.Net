@@ -1,5 +1,7 @@
 # Project progress
 
+[Sleep and wake heap sizes](validation/part-2730/README.md) matched OTP 29.2.1 for two hibernate/3 paths at minima of 233 and 610 words. All 706 focused cases passed.
+
 [Hibernate snapshots](validation/part-2729/README.md) matched OTP 29.2.1 for erlang and proc_lib. All 198 focused cases passed.
 
 [Full Windows regression](validation/part-2728/README.md) covered all 10,746 cases. The initial run passed 10,599. The stale orddict refusal was fixed and verified separately. All 146 port cases passed in a separate Windows run. Every original failure has a passing retest.

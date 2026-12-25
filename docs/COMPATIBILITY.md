@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2730](validation/part-2730/README.md) matches sleeping and resumed heap sizes for empty wake arguments through erlang and proc_lib. Nonempty graphs and partially occupied slabs remain open.
+
 [Part 2729](validation/part-2729/README.md) adds current_location and matches the observed hibernate/3 function, location, empty trace and one-word stack. Physical heap sizes remain open.
 
 The opt-in registry includes 1,683 signatures, of which 983 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2720](validation/part-2720/README.md) and [nested report limitations](validation/part-2727/README.md).

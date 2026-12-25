@@ -263,6 +263,33 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         }
     }
 
+    private async ValueTask<IReadOnlyList<Term>> HibernateUntilMessage(
+        ProcessContext context, IReadOnlyList<Term> arguments)
+    {
+        CollectAtProcessSafePoint(context, true);
+        var heap = context.TermHeap506;
+        // Opaque callbacks and detached VM graphs keep their original custody.
+        // An immediate list can safely be reconstructed from a rooted spine.
+        bool rebuild = arguments.Count != 0 && arguments.All(arg => arg is Atom or Nil);
+        using var roots = heap.Enter();
+        int slot = rebuild ? roots.Reserve() : -1;
+        var sleep = heap.BeginHibernate(rebuild ? 2 * arguments.Count : 0);
+        bool resume = false;
+        try
+        {
+            if (rebuild) roots.Set(slot, Cons.From(arguments));
+            context.WaitingForHibernateTransfer = true;
+            await context.Mailbox.WaitForMessage(context.Cancellation);
+            resume = true;
+            return rebuild ? Cons.Items(roots.Read(slot)).ToArray() : arguments;
+        }
+        finally
+        {
+            context.WaitingForHibernateTransfer = false;
+            heap.EndHibernate(sleep, resume);
+        }
+    }
+
     public ProcessHandle Spawn(Func<ProcessContext, ValueTask<Term>> body, ProcessContext? parent = null, bool link = false)
     {
         return SpawnTraced(
@@ -377,24 +404,15 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                                         sourceTeardown641 = teardown641;
                                         throw teardown641;
                                     }
+                                    current = null!; // Drop the previous invocation before sleeping.
+                                    var arguments = await HibernateUntilMessage(ctx, transfer.Arguments);
                                     current = child => child.Runtime.Modules.CallVmMfaRoot641(
                                         child,
                                         transfer.Module,
                                         transfer.Function,
-                                        transfer.Arguments,
+                                        arguments,
                                         transfer.Origin641
                                     );
-                                    // hibernate/3 unwound the old frames. Keep the BIF visible
-                                    // to observers until the mailbox releases the transfer.
-                                    ctx.WaitingForHibernateTransfer = true;
-                                    try
-                                    {
-                                        await ctx.Mailbox.WaitForMessage(ctx.Cancellation);
-                                    }
-                                    finally
-                                    {
-                                        ctx.WaitingForHibernateTransfer = false;
-                                    }
                                 }
                             }
                         }

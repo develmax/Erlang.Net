@@ -22,7 +22,7 @@ public sealed partial class ProcessContext
             Item("heap_block_size", heap - old),
             Item("mbuf_size", fragments),
             Item("recent_size", recent),
-            Item(ProcessInfoResourceNames.StackSize, stack),
+            Item(ProcessInfoResourceNames.StackSize, WaitingForHibernateTransfer ? 1 : stack),
             Item("old_heap_size", old),
             Item(ProcessInfoResourceNames.HeapSize, recent + snapshot.Occupied.NurseryAllocationWords),
             Item("bin_vheap_size", snapshot.Young),
