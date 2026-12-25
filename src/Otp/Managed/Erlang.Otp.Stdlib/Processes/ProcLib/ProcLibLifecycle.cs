@@ -113,8 +113,13 @@ internal static class ProcLibLifecycle
         var location = callback is not null ? ProcLibSourceSites.Callback
             : function == ProcLibLifecycleNames.WakeUp ? ProcLibSourceSites.Wake : ProcLibSourceSites.InitialApply;
         using var site = context.EnterSourceCallSite(ProcLibNames.Module, location);
+        // The process entry continuation survives the tail call to exit_p.
+        using var entry = context.ManagedStackWords == 0 ? context.EnterManagedFrame(0) : null;
         try
         {
+            // The protected call saves two Y registers. A nested report sees
+            // them until the exception unwinds this invocation.
+            using var invocation = context.EnterManagedFrame(2);
             return callback is not null
                 ? await callback.Invoke(context, [])
                 : await context.Runtime.Modules.Call(
@@ -133,8 +138,6 @@ internal static class ProcLibLifecycle
             // them inside normal depth accounting, only during capture.
             Term trace = CaptureFailure(context, callback, error, frameArguments.Count);
             await context.ReduceAsync(); // exit_p
-            // The entry continuation survives the tail call to exit_p.
-            using var entry = context.ManagedStackWords == 0 ? context.EnterManagedFrame(0) : null;
             using var exit = context.EnterManagedFrame(3);
             Term initial = context.Dictionary.GetValueOrDefault(ProcLibAtoms.InitialCall, ProcessInfoAtoms.Undefined);
             Term start = Nil.Value;
