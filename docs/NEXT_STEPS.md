@@ -1,5 +1,7 @@
 # Next steps
 
+Extend the [generation tests](validation/part-2733/README.md) to mixed slabs and repeated promotion under binary pressure. Preserve root identity and resource lifetime before enabling relocation.
+
 Extend [Part 2732](validation/part-2732/README.md) to shared subtrees and retained slabs. Compare handler elimination in source expressions, then test remote logger overload and neighbour reports.
 
 Expand the [Part 2731 matrix](validation/part-2731/README.md) to compound spawn arguments, larger line tables and retained binary views. Compare promoted survivors and fragment accounting on repeated minor attempts. Exercise remote neighbour crashes and logger overload, then run native filename and callback tests on Linux.

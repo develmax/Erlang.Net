@@ -35,7 +35,9 @@ internal static class TrustedGuestNames
         allocation(X) -> V={X,[X]}, put(anchor,V),
           W=trusted_probe507:words(),
           undefined=put(k,V), V=get(k), V=erase(k),
-          W=trusted_probe507:words(),
+          % Only the two payload cells of {k,V} are new. V stays shared.
+          PairWords=W+2, PairWords=trusted_probe507:words(),
+          trusted_probe507:collect(), W=trusted_probe507:words(),
           R=trusted_probe507:root_ids(),
           churn(64,V), R=trusted_probe507:root_ids(), erase(anchor), true.
         churn(0,V) -> V;

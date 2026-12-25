@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2733](validation/part-2733/README.md) adds a physical reserve for promotion. Live objects stay in place. Mixed slabs and promotions above the maximum single slab still differ from the OTP copying collector.
+
 [Part 2732](validation/part-2732/README.md) counts active handlers and saved continuations. Source optimizations can alter handler depth. Shared wake graphs, other term layouts and partially live slabs can still give different heap sizes.
 
 [Part 2731](validation/part-2731/README.md) fixes two observed allocation boundaries. The managed collector still uses nonmoving slabs and a separate estimate of copying space. Other instruction sequences, compound roots and binary pressure may produce different limits.

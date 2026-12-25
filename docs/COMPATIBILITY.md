@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2733](validation/part-2733/README.md) separates active heap capacity from old-generation capacity. Dictionary entries own a tuple and share their existing local children.
+
 [Part 2732](validation/part-2732/README.md) adds explicit catchlevel queries and counts saved BEAM continuations. Sleep and wake heap sizes now agree for the measured tuple and list arguments at minima 233 and 610.
 
 [Part 2731](validation/part-2731/README.md) checks process creation, heap limits and Windows filename handling. The [24-entry audit](validation/part-2731/audit.json) records the remaining scope for each signature.

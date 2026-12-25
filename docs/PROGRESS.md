@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2733](validation/part-2733/README.md) compares 28 generation snapshots, including promotion, mandatory full sweeps and removal of the last dictionary root.
+
 [Part 2732](validation/part-2732/README.md) compares 15 stack and handler observations and 16 compound hibernate transfers with OTP 29.2.1. All 24 known differences remain tracked by signature.
 
 [Part 2731](validation/part-2731/README.md) compared 15 local process creation forms and 22 BEAM allocation outcomes with OTP 29.2.1. It adds parent and label queries, pre-sweep warning snapshots and Windows NIF filename corrections.

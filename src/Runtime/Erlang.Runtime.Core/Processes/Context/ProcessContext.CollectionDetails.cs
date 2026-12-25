@@ -4,9 +4,8 @@ public sealed partial class ProcessContext
 {
     internal ((long Heap, long Stack, long Total) Memory, Term Details) CollectionDetails(ulong? heapBlocks = null, ulong? oldBlocks = null, bool beamAllocation = false)
     {
-        // Slabs can contain both generations. Attribute occupied old words
-        // to old space and all remaining capacity to the active heap.
-        // The copying budget is not a physical reservation in this collector.
+        // Slabs can contain both generations. Separate reserved capacity
+        // from occupied old words in the shared arena.
         var snapshot = termHeap506?.CollectionSnapshot(excludeLocations: heapBlocks.HasValue) ?? default;
         long stack = OwnedWords504.Snapshot.ReservedWords;
         // OTP 29.2.1 x64 reports a two-word temporary frame during an
@@ -16,13 +15,15 @@ public sealed partial class ProcessContext
         long heap = snapshot.Capacity + stack;
         long old = snapshot.Occupied.OldAllocationWords;
         long recent = snapshot.Occupied.SurvivorAllocationWords;
+        long oldCapacity = Math.Max(old, Math.Min(snapshot.PromotionCapacity,
+            snapshot.Capacity - recent - snapshot.Occupied.NurseryAllocationWords));
         ulong minimum = HeapPolicy.MinimumBinaryHeapWords;
         static Term Item(string name, System.Numerics.BigInteger value)
             => Term.Tuple(Term.A(name), new Integer(value));
 
-        return ((heap, stack, heap + fragments), Term.List(
-            Item("old_heap_block_size", oldBlocks ?? (ulong)old),
-            Item("heap_block_size", heapBlocks ?? (ulong)(heap - old)),
+        return ((heap - oldCapacity, stack, heap + fragments), Term.List(
+            Item("old_heap_block_size", oldBlocks ?? (ulong)oldCapacity),
+            Item("heap_block_size", heapBlocks ?? (ulong)(heap - oldCapacity)),
             Item("mbuf_size", fragments),
             Item("recent_size", recent),
             Item(ProcessInfoResourceNames.StackSize, WaitingForHibernateTransfer ? 1 : reportedStack),

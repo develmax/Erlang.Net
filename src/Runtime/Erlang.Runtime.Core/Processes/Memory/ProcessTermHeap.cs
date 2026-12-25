@@ -97,6 +97,48 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
+    private ProcessTermSlab? promotionSpace;
+
+    internal long YoungCapacityWords
+    {
+        get
+        {
+            lock (Gate) return CapacityWords - (promotionSpace?.Cells.Length ?? 0);
+        }
+    }
+
+    internal long YoungFreeWords
+    {
+        get
+        {
+            lock (Gate) return Math.Max(0, FreeWords - (promotionSpace?.Cells.Length ?? 0));
+        }
+    }
+
+    // Old cells stay in place. Extend the shared arena by one old-generation
+    // block so promotion does not consume the young allocation allowance.
+    internal void SetPromotionSpace(ulong words)
+    {
+        lock (Gate)
+        {
+            if (promotionSpace is { } prior)
+            {
+                if ((ulong)prior.Cells.Length == words) return;
+                if (prior.FreeWords == prior.Cells.Length)
+                {
+                    allocationCandidates519.Clear();
+                    slabs.Remove(prior);
+                    Interlocked.Add(ref capacityWords, -prior.Cells.Length);
+                    prior.Dispose();
+                }
+                // A mixed slab with live allocations remains a regular slab.
+                promotionSpace = null;
+            }
+            if (words != 0 && words <= ProcessTermNames.LastFibonacciSlabWords)
+                promotionSpace = AddSlab((int)words);
+        }
+    }
+
     // The collector is nonmoving. Never relocate a live sequence, even
     // if only a single word in its slab is still referenced.
     internal ProcessTermSlab BeginHibernate(int argumentWords)
@@ -105,6 +147,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         {
             ObjectDisposedException.ThrowIf(closing, this);
             allocationCandidates519.Clear();
+            promotionSpace = null;
             slabs.RemoveAll(slab =>
             {
                 if (slab.FreeWords != slab.Cells.Length) return false;

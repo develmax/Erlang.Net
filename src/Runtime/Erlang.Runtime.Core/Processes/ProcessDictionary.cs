@@ -46,7 +46,9 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                     selected.SetPrepared(keySlot, pair.Key);
                     selected.SetPrepared(valueSlot, pair.Value);
                     Term key = selected.Read(keySlot);
-                    copied.Add(key, selected.Read(valueSlot));
+                    Term value = selected.Read(valueSlot);
+                    selected.CreateTupleInto507(valueSlot, new Term[] { key, value });
+                    copied.Add(key, value);
                     copiedSlots.Add(key, (keySlot, valueSlot));
                 }
                 lock (gate)
@@ -214,8 +216,8 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 }
                 if (slots.TryGetValue(portableKey, out var existing))
                 {
-                    target.SetLocalGraph507(existing.Value, valueImport!.Value);
-                    data[portableKey] = target.Read(existing.Value);
+                    target.CreateTupleInto507(existing.Value, new Term[] { target.Read(existing.Key), valueImport!.Value });
+                    data[portableKey] = valueImport.Value;
 
                     return true;
                 }
@@ -223,9 +225,10 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 try
                 {
                     target.SetLocalGraph507(keySlot, keyImport!.Value);
-                    target.SetLocalGraph507(valueSlot, valueImport!.Value);
                     Term storedKey = target.Read(keySlot);
-                    data.Add(storedKey, target.Read(valueSlot));
+                    // The process dictionary owns a two-element tuple per entry.
+                    target.CreateTupleInto507(valueSlot, new Term[] { storedKey, valueImport!.Value });
+                    data.Add(storedKey, valueImport.Value);
                     try
                     {
                         slots.Add(storedKey, (keySlot, valueSlot));

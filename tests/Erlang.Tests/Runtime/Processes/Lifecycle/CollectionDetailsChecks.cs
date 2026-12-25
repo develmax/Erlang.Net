@@ -48,7 +48,7 @@ internal static class CollectionDetailsChecks
         var values = Cons.Items(info[0].Items[1]).Cast<TupleTerm>()
             .Select(pair => ((Integer)pair.Items[1]).Value).ToArray();
         var heap = values[0] + values[1];
-        if (!info[1].Items[1].Equals(new Integer(heap)) || !info[2].Items[1].Equals(new Integer(values[4]))
+        if (!info[1].Items[1].Equals(new Integer(values[1])) || !info[2].Items[1].Equals(new Integer(values[4]))
             || !info[3].Items[1].Equals(new Integer(heap + values[2]))
             || values[5] > values[0] || values[6] + values[4] > values[1] || values[3] > values[6])
             throw new InvalidOperationException("Inconsistent generation accounting");

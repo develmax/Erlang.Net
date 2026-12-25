@@ -46,7 +46,7 @@ internal static class ProcLibCrashReportLogging
         using var start = heap.Enter();
         start.Retain(initialCall);
         heap.EnsureManagedStackCapacity();
-        long before = heap.CapacityWords;
+        long before = heap.YoungCapacityWords;
         // crash_report trims three of its four Y registers after allow.
         Term report;
         using (context.EnterManagedFrame(1))
@@ -79,7 +79,7 @@ internal static class ProcLibCrashReportLogging
 
         // The previous call graph may now be garbage. Sweep before adding
         // slabs when another similarly sized graph would exhaust free space.
-        long free = heap.FreeWords;
+        long free = heap.YoungFreeWords;
         ProcLibReportCopyCost? copies = null;
         bool pressure = context.LastReportArgumentWords > free ||
             DebugSharingSize.Exceeds(context.Runtime, message, (ulong)free);
@@ -100,7 +100,7 @@ internal static class ProcLibCrashReportLogging
         start.Dispose();
         // When the payload itself grew the heap, the preflight collection
         // may have promoted the exit roots. Keep those across the next sweep.
-        bool payloadGrew = heap.CapacityWords > before;
+        bool payloadGrew = heap.YoungCapacityWords > before;
         if (!payloadGrew)
             saved.Dispose();
 
@@ -135,8 +135,8 @@ internal static class ProcLibCrashReportLogging
         // Otherwise the payload owns the trace across this safe point.
         if (payloadGrew)
             payload.Dispose();
-        if (heap.CapacityWords > before)
-            await context.Runtime.CollectManagedPressure(context, copyWords: payloadGrew ? copies?.ExitWords() : null);
+        if (heap.YoungCapacityWords > before)
+            await context.Runtime.CollectManagedPressure(context, copyWords: copies?.ExitWords());
 
         return result;
     }

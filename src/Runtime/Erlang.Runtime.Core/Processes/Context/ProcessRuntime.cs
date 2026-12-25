@@ -1161,7 +1161,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         // Do not hold the runtime gate while waiting for a collection to commit.
         var memory = default((long Heap, long Stack, long Total));
         Term? details = null;
-        if (keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollectionInfo))
+        if (keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollectionInfo ||
+            (key.Name == ProcessInfoResourceNames.HeapSize && observed.HasOldGeneration)))
             (memory, details) = observed.CollectionDetails();
         else if (keys.Any(key => key.Name is ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize
             or ProcessInfoResourceNames.TotalHeapSize))

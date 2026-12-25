@@ -59,8 +59,9 @@ public sealed partial class ProcessContext
     }
 
     // The nonmoving collector does not allocate separate copying spaces.
-    // Track their policy sizes independently of physical process_info.
+    // The promotion reserve extends the shared arena for supported slab sizes.
     private ulong oldHeapBudget;
+    internal bool HasOldGeneration => Volatile.Read(ref oldHeapBudget) != 0;
 
     // ERTS copies the spawn argument list to the new process. Managed
     // entry passes the items directly, so only the first copy budget needs
@@ -77,10 +78,11 @@ public sealed partial class ProcessContext
         {
             // Most instructions fit even including metadata. Avoid a block
             // walk unless the request would cross the physical free space.
-            if (requested + used + (ulong)heap.CapacityWords <= capacity + (ulong)heap.FreeWords)
+            if (requested + used + oldHeapBudget + (ulong)heap.CapacityWords <= capacity + (ulong)heap.FreeWords)
                 return false;
             var occupied = heap.AllocationSnapshot(excludeLocations: true);
-            used += (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords + occupied.OldAllocationWords);
+            used += (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords)
+                + Math.Max(oldHeapBudget, (ulong)occupied.OldAllocationWords);
         }
         return requested + used > capacity;
     }
@@ -117,7 +119,7 @@ public sealed partial class ProcessContext
         ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
         ulong capacity = (ulong)(termHeap506?.CapacityWords ?? 0);
         ulong minimum = HeapPolicy.MinimumHeapWords;
-        ulong source = Math.Max(minimum, capacity - Math.Min(old, capacity) + stack);
+        ulong source = Math.Max(minimum, capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity) + stack);
         // A failed minor attempt is checked before the full sweep. Preserve
         // both peaks for the logger even when kill is disabled.
         ulong minorDestination = attemptMinor ? ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords) : 0;
@@ -134,6 +136,7 @@ public sealed partial class ProcessContext
 
     internal void CommitCollectionBudget(ulong words)
     {
+        termHeap506?.SetPromotionSpace(words);
         oldHeapBudget = words;
         SpawnArgumentWords = 0;
     }

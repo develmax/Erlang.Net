@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2733](validation/part-2733/README.md) reuses the existing process slabs and OTP 29.2.1 oracle. No new dependencies.
+
 [Part 2732](validation/part-2732/README.md) uses the existing process heap, .NET collections and installed OTP 29.2.1 tools. No new packages or imported OTP source.
 
 [Part 2731](validation/part-2731/README.md) reuses the existing Apache-2.0 process collector, BEAM interpreter and NIF loader. Windows drive-relative resolution uses System.IO.Path.GetFullPath in the existing .NET runtime. No additional package or third-party implementation was imported. The installed OTP 29.2.1 distribution served as the comparison oracle.

@@ -73,7 +73,7 @@ public sealed partial class ProcessDictionary
             previous = invocation.HoldGuestResult507(data.TryGetValue(key, out Term? found) ? found : undefined);
             if (slots.TryGetValue(key, out var existing))
             {
-                ownedFrame.SetLocalGraph507(existing.Value, value);
+                ownedFrame.CreateTupleInto507(existing.Value, new Term[] { ownedFrame.Read(existing.Key), value });
                 data[key] = value;
 
                 return true;
@@ -84,7 +84,7 @@ public sealed partial class ProcessDictionary
             try
             {
                 ownedFrame.SetLocalGraph507(keySlot, key);
-                ownedFrame.SetLocalGraph507(valueSlot, value);
+                ownedFrame.CreateTupleInto507(valueSlot, new Term[] { key, value });
                 data.Add(key, value);
                 try
                 {
