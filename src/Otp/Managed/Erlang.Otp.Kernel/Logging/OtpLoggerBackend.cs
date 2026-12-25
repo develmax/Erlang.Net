@@ -95,6 +95,10 @@ internal static class OtpLoggerBackend
             (OtpLoggerNames.Msg, wrappedMessage),
             (OtpLoggerNames.Meta, meta)
         );
+        // Part 2722 isolates the logger path with a passive filter. The
+        // callback entry and any work it performs are charged separately.
+        const int dispatchToPrimaryFilters = 40;
+        await context.ChargeAsync(dispatchToPrimaryFilters);
         var allowed = await Filter(
             context,
             state,
@@ -166,6 +170,7 @@ internal static class OtpLoggerBackend
             var entry = (TupleTerm)filter;
             var callback = (TupleTerm)entry.Items[1];
             Term result;
+            await context.ReduceAsync();
             try
             {
                 result = await ((FunctionTerm)callback.Items[0]).Invoke(context, [log, callback.Items[1]]);

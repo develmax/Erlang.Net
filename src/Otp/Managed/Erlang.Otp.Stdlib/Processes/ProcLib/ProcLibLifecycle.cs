@@ -102,8 +102,8 @@ internal static class ProcLibLifecycle
     {
         if (callback is null)
             await context.ReduceAsync(); // init_p_do_apply or wake_up
-        // A badarity rejection never enters the target.
-        if (callback is null || callback.Arity == 0)
+        // A lifecycle target charges its own entry. A rejected fun never enters.
+        if (callback is null ? !ChargesEntry(context.Runtime.Modules, arguments) : callback.Arity == 0)
             await context.ReduceAsync();
         using var frame = context.EnterSourceWrapperBody(
             ProcLibNames.Module,
@@ -150,6 +150,8 @@ internal static class ProcLibLifecycle
                 start,
                 trace
             );
+            // Exit reason translation, raise and transfer to the enclosing catch.
+            await context.ChargeAsync(4);
             Term reason = error.ExceptionClass switch
             {
                 ErlangExceptionClasses.Error => Term.Tuple(error.Reason, trace),
@@ -166,6 +168,31 @@ internal static class ProcLibLifecycle
                 ExplicitStackTrace = true
             };
         }
+    }
+
+    private static bool ChargesEntry(ModuleRegistry registry, IReadOnlyList<Term> arguments)
+    {
+        if (!arguments[0].Equals(ProcLibAtoms.Module) || arguments[1] is not Atom function)
+            return false;
+        ErlangFunction? implementation = function.Name switch
+        {
+            ProcLibNames.Initializer => Initialize,
+            ProcLibLifecycleNames.WakeUp => WakeUp,
+            ProcLibLifecycleNames.Hibernate => Hibernate,
+            _ => null
+        };
+        if (implementation is null)
+            return false;
+
+        Term tail = arguments[2];
+        int arity = 0;
+        while (tail is Cons item && arity < 5)
+        {
+            tail = item.Tail;
+            arity++;
+        }
+
+        return tail is Nil && registry.HasImplementation(ProcLibNames.Module, function.Name, arity, implementation);
     }
 
     private static Term CaptureFailure(

@@ -656,6 +656,12 @@ public sealed partial class ModuleRegistry
             return functions.ContainsKey((module, function, arity));
     }
 
+    internal bool HasImplementation(string module, string function, int arity, ErlangFunction implementation)
+    {
+        lock (gate)
+            return functions.TryGetValue((module, function, arity), out var body) && body == implementation;
+    }
+
     public void PublishModule(string module)
     {
         using var atomScope = owningRuntime is null ? null : new AtomNameScope(owningRuntime.AtomNames);

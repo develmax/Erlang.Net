@@ -6,6 +6,15 @@ internal sealed class ProcLibCrashReportBuilder(
     Func<Term, ValueTask<Term>> limitTerm
 )
 {
+    // OTP 29.2.1 isolated call deltas, excluding collection and observer work.
+    // See the independent phase and heap-size probes in Part 2722.
+    private const int QueryEntries = 2;
+    private const int OwnEntries = 2;
+    private const int OwnReportCost = 66;
+    private const int UnlimitedMessagesCost = 23;
+    private const int DictionaryBaseCost = 12;
+    private const int InitialDictionaryEntries = 2;
+
     public async ValueTask<Term> Build(
         string exceptionClass,
         Term reason,
@@ -19,6 +28,10 @@ internal sealed class ProcLibCrashReportBuilder(
             initialCall,
             stackTrace
         );
+        // The measured linked_info baseline includes the two query entries
+        // charged in Information. Traversal and each neighbour are additional.
+        const int linkedInfo = 16;
+        await context.ChargeAsync(linkedInfo - QueryEntries);
         var (_, neighbours) = await Visit(await Adjacent(context.Self), ProcLibCrashReportNames.MaximumNeighbours, [context.Self]);
         var linked = new List<Term>();
         foreach (Term pid in neighbours.Where(pid => !pid.Equals(context.Self)))
@@ -39,7 +52,7 @@ internal sealed class ProcLibCrashReportBuilder(
         Term stackTrace
     )
     {
-        await context.ChargeAsync(2); // my_info and my_info_1
+        await context.ChargeAsync(OwnEntries); // my_info and my_info_1
         using var initial = initialCall is Nil ? null : context.EnterManagedFrame(1);
         using var own = context.EnterManagedFrame(15);
         // Keep the exception graph live across process_info and the asynchronous
@@ -50,6 +63,11 @@ internal sealed class ProcLibCrashReportBuilder(
         Term errorInfo = Term.Tuple(Term.A(exceptionClass), reason, stackTrace);
         roots.Retain(errorInfo);
         Term information = await Information(context.Self, ProcLibCrashReportAtoms.OwnKeys);
+        // The snapshot precedes process_info return and the field lookups.
+        // Part 2722 measures the fixed part separately from message and dictionary work.
+        const int snapshotAndFields = OwnReportCost - OwnEntries - QueryEntries
+            - UnlimitedMessagesCost - DictionaryBaseCost - InitialDictionaryEntries;
+        await context.ChargeAsync(snapshotAndFields);
         Term dictionary = Find(ProcLibCrashReportAtoms.Dictionary, information);
         if (dictionary is not TupleTerm { Items: [_, var entries] })
             throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), dictionary));
@@ -68,7 +86,7 @@ internal sealed class ProcLibCrashReportBuilder(
             Find(ProcLibCrashReportNames.MessageQueueLength, information),
             Pair(ProcLibCrashReportNames.Messages, await limitTerm(await Messages())),
             Find(ProcLibCrashReportNames.Links, information),
-            Pair(ProcLibCrashReportNames.Dictionary, await limitTerm(CleanDictionary(entries))),
+            Pair(ProcLibCrashReportNames.Dictionary, await limitTerm(await CleanDictionary(entries))),
             Find(ProcLibCrashReportNames.TrapExit, information),
             Find(ProcLibCrashReportNames.Status, information),
             Find(ProcLibCrashReportNames.HeapSize, information),
@@ -82,10 +100,14 @@ internal sealed class ProcLibCrashReportBuilder(
 
     private async ValueTask<Term> Messages()
     {
+        // get_messages, get_process_messages, format depth and limit_term.
+        const int queryReturn = 3;
+        await context.ChargeAsync(UnlimitedMessagesCost - QueryEntries - queryReturn);
         Term depth = await getFormatDepth();
         if (depth.Equals(ProcLibCrashReportAtoms.Unlimited))
         {
             Term information = await Information(context.Self, Term.A(ProcLibCrashReportNames.Messages));
+            await context.ChargeAsync(queryReturn);
             if (information is TupleTerm { Items: [_, var messages] })
                 return messages;
 
@@ -106,11 +128,14 @@ internal sealed class ProcLibCrashReportBuilder(
         return Cons.From(result);
     }
 
-    private static Term CleanDictionary(Term dictionary)
+    private async ValueTask<Term> CleanDictionary(Term dictionary)
     {
+        // Wrapper, clean_dict base case and the unlimited limit_term path.
+        await context.ChargeAsync(DictionaryBaseCost);
         var result = new List<Term>();
         foreach (Term entry in Cons.Items(dictionary))
         {
+            await context.ReduceAsync();
             if (entry is TupleTerm { Items: [var key, _] } &&
                 (key.Equals(ProcLibAtoms.Ancestors) || key.Equals(ProcLibAtoms.InitialCall) || key.Equals(ProcLibIntrospectionAtoms.ProcessLabel)))
                 continue;
@@ -224,7 +249,7 @@ internal sealed class ProcLibCrashReportBuilder(
 
     private async ValueTask<Term> Information(Term pid, Term item)
     {
-        await context.ChargeAsync(2); // get_process_info and proc_info
+        await context.ChargeAsync(QueryEntries); // get_process_info and proc_info
         using var query = context.EnterManagedFrame(2);
         try
         {

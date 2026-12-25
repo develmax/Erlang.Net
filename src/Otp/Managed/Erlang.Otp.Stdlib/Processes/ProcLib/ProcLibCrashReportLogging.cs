@@ -66,6 +66,8 @@ internal static class ProcLibCrashReportLogging
             (ProcLibCrashReportNames.File, Term.String(ProcLibCrashReportNames.OriginalFile))
         );
 
+        // Tail transfer to macro_log. The backend charges its own filter path.
+        await context.ReduceAsync();
         return await context.Runtime.Modules.Call(
             context,
             ProcLibCrashReportNames.Logger,
