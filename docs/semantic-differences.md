@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2736](validation/part-2736/README.md) tests native staging and stationary pinned objects. The Windows NIF control correction leaves all 24 classifications open.
+
 [Part 2735](validation/part-2735/README.md) can sweep in place under a tight heap budget. Movement and CLR memory usage remain implementation-specific. All 24 classifications remain open.
 
 [Part 2734](validation/part-2734/README.md) supersedes earlier descriptions of a fully nonmoving heap. Pinned slabs, capacity retention and temporary copying costs still differ from ERTS.

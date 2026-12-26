@@ -1,0 +1,647 @@
+{
+  "runtime": "736f50f2f",
+  "platform": "Windows x64",
+  "sdk": "10.0.405",
+  "initialPassed": 10596,
+  "total": 10746,
+  "blocks": {
+    "compiler": {
+      "passed": 4717,
+      "total": 4823
+    },
+    "native": {
+      "passed": 183,
+      "total": 183
+    },
+    "otp": {
+      "passed": 1295,
+      "total": 1295
+    },
+    "ports-distribution": {
+      "passed": 175,
+      "total": 194
+    },
+    "processes": {
+      "passed": 1357,
+      "total": 1366
+    },
+    "terms": {
+      "passed": 1687,
+      "total": 1696
+    },
+    "tooling": {
+      "passed": 1182,
+      "total": 1189
+    }
+  },
+  "isolated": {
+    "runtime/native-filename-binary-prefix-unicode-and-platform-suffix": "Passed",
+    "runtime/string/managed-jaro-indexed-resource-contract": "Passed",
+    "oracle/compiled-module/debug-dirty424-all948-full-typed-raw": "Passed",
+    "runtime/monitor-roles/original-public-role-whole-outcomes": "Passed",
+    "runtime/halt-foundation-transfer-admission-and-independent-runtime": "Failed",
+    "runtime/system-profile-real-shared-state-isolation-death-and-validation": "Failed"
+  },
+  "initialFailures": [
+    [
+      "runtime/string/managed-jaro-indexed-resource-contract",
+      "System.TimeoutException: The operation has timed out."
+    ],
+    [
+      "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+      "System.TimeoutException: The operation has timed out."
+    ],
+    [
+      "oracle/compiled-module/erlang-port-lifecycle",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-command-flags",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-data",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-info",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-driver-callbacks",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-registered",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-reconnect",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-4",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-exit-status",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-eof",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-closed-errors",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-protocol-command",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-protocol-badsig",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-unlink-link",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-name-uniqueness",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-protocol-info-barrier",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-1-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-2-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-3-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-4-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-5-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-32-list",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-echo-crlf",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-explicit-close-discards-partial",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-close-down",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-named",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-qualified-name",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-closed",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-multiple",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-custom-tag",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-alias-explicit_unalias",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-normal-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-normal-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-shutdown-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-shutdown-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-kill-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-kill-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-_custom_42_-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit-_custom_42_-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-normal-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-normal-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-shutdown-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-shutdown-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-kill-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-kill-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-_custom_42_-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-exit_signal-_custom_42_-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-priority-link",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-priority-link-reset",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-dead-link-trapped",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-dead-link-untrapped",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-dead-exit",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-owner-death",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,no_port}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-observer-death",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-other-normal-exit",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-invalid-exit-options-preserve",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-maximum-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-too-large-1-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-too-large-1-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-protocol-too-large-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-empty-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-invalid-iodata-preserves-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-maximum-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-too-large-2-two",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-too-large-2-three",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-protocol-too-large-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-empty-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-packet-boundary-invalid-iodata-preserves-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-setting-0",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-setting-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-setting-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-setting-3",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-setting-4",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-default-line",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-option-0",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-option-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-option-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-decline-12",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-decline-13",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-decline-14",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-large-message-15",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-large-message-16",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-message-pressure-large-message-17",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-echo-0",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-echo-1",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-echo-2",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-echo-3",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-echo-4",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-shared-streams-5",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-shared-streams-6",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-shared-streams-7",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-shell-shared-streams",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-arg0-9",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-arg0-10",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-arg0-11",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-arg0-preserved-by-args",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-auxiliary-19",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-auxiliary-20",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-auxiliary-21",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-input-only-eof",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-input-only-output-fails",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-native-option-output-only-no-data",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "runtime/ports-real-executable-ownership-and-resource-cleanup",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/port-protocol-close-drains-pending-bytes",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "mfa/erlang:open_port/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_call/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_call/3",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_close/1",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_command/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_command/3",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_connect/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_control/3",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_get_data/1",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_info/1",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_info/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:port_set_data/2",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "mfa/erlang:ports/0",
+      "System.InvalidOperationException: {error,error,einval}"
+    ],
+    [
+      "runtime/port-command-cancellation-before-prior-protocol-command-completes",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/port-info-one-argument-cancellation-before-prior-command",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/port-info-two-argument-cancellation-before-prior-command",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/port-close-caller-cancellation-preserves-accepted-close",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-demonitor-active",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-monitored-by",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-alias-demonitor",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-alias-reply_demonitor",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-observer-priority-monitor",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-suspend-resume-true",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-pressure-suspend-resume-false",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "runtime/system-monitor-real-busy-port-wait-notification",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/monitor-roles/original-public-role-whole-outcomes",
+      "System.TimeoutException: The operation has timed out."
+    ],
+    [
+      "oracle/compiled-module/erlang-port-binary-echo",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-list-echo",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-1-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-2-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-3-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-4-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-5-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "oracle/compiled-module/erlang-port-line-capacity-32-binary",
+      "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}"
+    ],
+    [
+      "runtime/native-filename-binary-prefix-unicode-and-platform-suffix",
+      "Erlang.ErlangException: badarg"
+    ],
+    [
+      "runtime/internal-ports416/real-open-command-connect-info-close-and-child-exit",
+      "System.InvalidCastException: Unable to cast object of type 'Erlang.Atom' to type 'Erlang.PortTerm'."
+    ],
+    [
+      "HOST/internal-ports416/bad-flags-before-real-blocked-command-queue",
+      "System.AggregateException: One or more errors occurred. (Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.)"
+    ],
+    [
+      "HOST/internal-ports416/connect-after-real-queued-close-and-invalid-target-order",
+      "System.AggregateException: One or more errors occurred. (Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.)"
+    ],
+    [
+      "runtime/library399/original-port-windows6-whole-terms",
+      "System.InvalidOperationException: Original dependency-library full-term comparison failed"
+    ],
+    [
+      "runtime/halt-foundation-transfer-admission-and-independent-runtime",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/halt-live-port-drain-immediate-timeout-and-profile-ownership",
+      "Erlang.ErlangException: einval"
+    ],
+    [
+      "runtime/system-profile-real-shared-state-isolation-death-and-validation",
+      "System.InvalidOperationException: System profiler control contract failed."
+    ]
+  ]
+}

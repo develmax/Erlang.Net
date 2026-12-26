@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2736](validation/part-2736/README.md) lists outstanding port scenarios. Recheck them on a Windows host that permits redirected process streams.
+
 [Part 2735](validation/part-2735/README.md) covers transient process arena budgets. Next measure native peak usage across pinned and fragmented heaps and run the complete suite.
 
 Measure [copying GC](validation/part-2734/README.md) peak memory under max_heap_size and binary pressure. Exercise mixed pinned and movable slabs and repeated promotion into a partially occupied old generation.

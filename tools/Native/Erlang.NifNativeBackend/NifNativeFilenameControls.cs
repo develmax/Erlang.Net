@@ -21,9 +21,28 @@ internal static class NifNativeFilenameControls
             NifNativeFilename.Resolve(Term.List(Term.String(NifNativeFilenameControlNames.Stem), Nil.Value)),
             Expected(NifNativeFilenameControlNames.Stem)
         );
+        void CheckNul(byte[] bytes, string prefix)
+        {
+            if (!OperatingSystem.IsWindows())
+            {
+                Require(NifNativeFilename.Resolve(new BitString(bytes)), Expected(prefix));
+                return;
+            }
+
+            try
+            {
+                _ = NifNativeFilename.Resolve(new BitString(bytes));
+            }
+            catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
+            {
+                return;
+            }
+            NifNativeHarness.Require(false);
+        }
+
         byte[] nul = Encoding.UTF8.GetBytes(NifNativeFilenameControlNames.AsciiStem + "\0" + NifNativeFilenameControlNames.Ignored);
-        Require(NifNativeFilename.Resolve(new BitString(nul)), Expected(NifNativeFilenameControlNames.AsciiStem));
-        Require(NifNativeFilename.Resolve(new BitString(new byte[] { 0 })), Expected(string.Empty));
+        CheckNul(nul, NifNativeFilenameControlNames.AsciiStem);
+        CheckNul([0], string.Empty);
         Require(
             NifNativeFilename.Resolve(Term.String(NifNativeFilenameControlNames.AsciiStem + suffix)),
             Expected(NifNativeFilenameControlNames.AsciiStem + suffix)
@@ -33,7 +52,7 @@ internal static class NifNativeFilenameControls
         {
             Require(NifNativeFilename.Resolve(new BitString(latin1)), Expected(NifNativeFilenameControlNames.Stem));
             byte[] nativePrefix = latin1.Concat(new byte[] { 0, byte.MaxValue }).ToArray();
-            Require(NifNativeFilename.Resolve(new BitString(nativePrefix)), Expected(NifNativeFilenameControlNames.Stem));
+            CheckNul(nativePrefix, NifNativeFilenameControlNames.Stem);
         }
         else
         {

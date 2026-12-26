@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2736](validation/part-2736/README.md) measures copying space under fragmentation and pinning. The complete local catalog ran with 146 unresolved cases after isolated checks.
+
 [Part 2735](validation/part-2735/README.md) traces physical cells and record definitions across registered roots and retained old blocks. Four shared BEAM cases and 20 limit observations matched OTP.
 
 [Part 2734](validation/part-2734/README.md) enables physical copying of movable process cells and preserves shared object identity through stable sequence handles.
