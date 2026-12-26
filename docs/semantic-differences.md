@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2740](validation/part-2740/README.md) measured per-worker scratch retention separately from actor lifetimes. All 24 classifications remain open.
+
 [Part 2739](validation/part-2739/README.md) retains bounded working storage per collecting thread outside guest heap accounting. All 24 classifications remain open.
 
 [Part 2738](validation/part-2738/README.md) measures the native arena requirement independently of guest kill policy and host RSS. All 24 classifications remain open.

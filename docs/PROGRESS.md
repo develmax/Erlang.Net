@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2740](validation/part-2740/README.md) checked 32,768 process lifetimes, native buffer disposal and scratch retention on 16 threads.
+
 [Part 2739](validation/part-2739/README.md) reuses mark sets and relocation lists. Churn allocations dropped about 88 percent on 10,000 cells. Latency varied by warmup.
 
 [Part 2738](validation/part-2738/README.md) budgets unique destinations before copying. The mixed 858-slab probe required 274,940 words instead of the previous 399,828-word upper bound.

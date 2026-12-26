@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2740](validation/part-2740/README.md) uses the existing .NET runtime and reflection for validation only. No new dependencies were introduced.
+
 [Part 2739](validation/part-2739/README.md) uses standard thread-local storage and existing .NET collections. Temporary stopwatch probes are excluded from production builds.
 
 [Part 2738](validation/part-2738/README.md) plans packed offsets with managed index storage and reuses existing native slabs and allocation APIs.

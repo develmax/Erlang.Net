@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2740](validation/part-2740/README.md) verified normal and explicit process retirement in focused Windows x64 tests.
+
 [Part 2739](validation/part-2739/README.md) preserves the tested guest copying thresholds with reusable marking storage.
 
 [Part 2738](validation/part-2738/README.md) budgets native cell buffers after compaction planning. All 20 guest heap-limit comparisons still match OTP 29.2.1.
