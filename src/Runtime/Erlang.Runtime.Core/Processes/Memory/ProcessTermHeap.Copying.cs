@@ -15,19 +15,21 @@ internal sealed partial class ProcessTermHeap
     // multiple parents, dictionary entries, mailbox roots or borrowed views.
     // Keep external addresses and non-term reservations (hibernate) stable.
     private Evacuation? PrepareEvacuation(bool major, HashSet<long> marked, ulong nextOld)
-        => PrepareBudgetedEvacuation(major, marked, nextOld, ulong.MaxValue);
+        => PrepareBudgetedEvacuation(major, marked, nextOld, ulong.MaxValue, new List<Move>());
 
     private Evacuation? PrepareBudgetedEvacuation(
         bool major,
         HashSet<long> marked,
         ulong nextOld,
-        ulong arenaLimit)
+        ulong arenaLimit,
+        List<Move> moves)
     {
         if (closing || (marked.Count == 0 && (!major || slabs.Count < 2))) return null;
-        var plan = new Evacuation(this, marked.Count);
+        moves.EnsureCapacity(Math.Min(marked.Count, 16384));
+        var plan = new Evacuation(this, moves);
         try
         {
-            var occupied = new Dictionary<ProcessTermSlab, long>();
+            var occupied = new Dictionary<ProcessTermSlab, (long Total, int Live)>(slabs.Count);
             var fixedSlabs = new HashSet<ProcessTermSlab>();
             foreach (var frame in frames)
                 if (frame.BorrowedBlock is { } borrowed && ReferenceEquals(borrowed.Owner, this))
@@ -35,21 +37,30 @@ internal sealed partial class ProcessTermHeap
             foreach (var block in blocks.Values)
             {
                 var slab = block.Slab;
-                occupied[slab] = occupied.GetValueOrDefault(slab) + block.AllocationWords526;
+                ref var words = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(
+                    occupied, slab, out _);
+                words.Total += block.AllocationWords526;
+                if (major && marked.Contains(block.Identity))
+                    words.Live += block.AllocationWords526;
                 if (block.AddressPublished || (!major && oldBlocks508.Contains(block.Identity)))
                     fixedSlabs.Add(slab);
             }
 
-            var indices = new Dictionary<ProcessTermSlab, int>();
+            var indices = new Dictionary<ProcessTermSlab, int>(slabs.Count);
+            long used = ManagedStackWords;
             for (int i = 0; i < slabs.Count; i++)
             {
                 var slab = slabs[i];
-                if (!fixedSlabs.Contains(slab) && occupied.GetValueOrDefault(slab) == slab.Cells.Length - slab.FreeWords)
+                var words = occupied.GetValueOrDefault(slab);
+                long allocated = slab.Cells.Length - slab.FreeWords;
+                // Keep non-term reservations in the capacity floor.
+                used += allocated - words.Total + words.Live;
+                if (!fixedSlabs.Contains(slab) && words.Total == allocated)
                     indices.Add(slab, i);
             }
 
             if (major && slabs.Count > 1 && indices.Count != 0)
-                plan.Compact(indices, marked);
+                plan.Compact(indices, occupied, used);
 
             // When the old reserve is first created, copy high-water
             // survivors directly into it. Later minor passes leave it fixed.
@@ -83,29 +94,19 @@ internal sealed partial class ProcessTermHeap
         }
     }
 
-    private sealed class Evacuation(ProcessTermHeap heap, int live) : IDisposable
+    private sealed class Evacuation(ProcessTermHeap heap, List<Move> moves) : IDisposable
     {
         private readonly Dictionary<int, ProcessTermSlab> destinations = new();
-        private readonly List<(ProcessTermSequence Block, int Index, int Start)> moves = new(Math.Min(live, 16384));
         private HashSet<int>? retired;
         private bool committed;
 
         // Group whole survivor sets before reserving destinations. Each set
         // fits its original slab, so the plan never needs overflow buffers.
-        internal void Compact(Dictionary<ProcessTermSlab, int> indices, HashSet<long> marked)
+        internal void Compact(
+            Dictionary<ProcessTermSlab, int> indices,
+            Dictionary<ProcessTermSlab, (long Total, int Live)> occupied,
+            long used)
         {
-            var liveWords = new int[heap.slabs.Count];
-            long used = heap.ManagedStackWords;
-            foreach (var slab in heap.slabs)
-                used += slab.Cells.Length - slab.FreeWords;
-            foreach (var block in heap.blocks.Values)
-            {
-                if (!marked.Contains(block.Identity))
-                    used -= block.AllocationWords526;
-                else if (indices.TryGetValue(block.Slab, out int index))
-                    liveWords[index] += block.AllocationWords526;
-            }
-
             long floor = Math.Max(used, heap.InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords));
             long removable = heap.YoungCapacityWords - floor;
             if (removable <= 0) return;
@@ -115,7 +116,8 @@ internal sealed partial class ProcessTermHeap
             {
                 var slab = heap.slabs[index];
                 if (slab == heap.promotionSpace || !indices.ContainsKey(slab)) continue;
-                if (liveWords[index] == 0)
+                int live = occupied.GetValueOrDefault(slab).Live;
+                if (live == 0)
                 {
                     // An empty source needs no destination. Remove it from
                     // the old-generation merge choices before staging.
@@ -124,8 +126,8 @@ internal sealed partial class ProcessTermHeap
                     indices.Remove(slab);
                     removable -= slab.Cells.Length;
                 }
-                else if (liveWords[index] < slab.Cells.Length)
-                    candidates.Add((liveWords[index], index));
+                else if (live < slab.Cells.Length)
+                    candidates.Add((live, index));
             }
             candidates.Sort();
             int first = 0;
@@ -213,7 +215,7 @@ internal sealed partial class ProcessTermHeap
             reservations[index] = Math.Max(1, reservations[index]);
             if (promote && promotionWords - promotionUsed >= words)
             {
-                moves.Add((block, -1, promotionUsed));
+                moves.Add(new Move(block, -1, promotionUsed));
                 promotionUsed += words;
                 return;
             }
@@ -223,7 +225,7 @@ internal sealed partial class ProcessTermHeap
             if (heap.slabs[index].Cells.Length - offset < words)
                 throw new InvalidOperationException(nameof(Evacuation));
             reservations[index] = checked(offset + words + 1);
-            moves.Add((block, index, offset));
+            moves.Add(new Move(block, index, offset));
         }
 
         internal void Commit()

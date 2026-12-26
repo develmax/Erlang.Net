@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2739](validation/part-2739/README.md) preserves the tested guest copying thresholds with reusable marking storage.
+
 [Part 2738](validation/part-2738/README.md) budgets native cell buffers after compaction planning. All 20 guest heap-limit comparisons still match OTP 29.2.1.
 
 [Part 2737](validation/part-2737/README.md) consolidates movable slabs during major collection and preserves pinned addresses and shared identities.

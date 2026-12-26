@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2739](validation/part-2739/README.md) reuses mark sets and relocation lists. Churn allocations dropped about 88 percent on 10,000 cells. Latency varied by warmup.
+
 [Part 2738](validation/part-2738/README.md) budgets unique destinations before copying. The mixed 858-slab probe required 274,940 words instead of the previous 399,828-word upper bound.
 
 [Part 2737](validation/part-2737/README.md) reduced 858 fragmented slabs to 429 on the unpinned workload. All 1,108 distinct selected cases passed.

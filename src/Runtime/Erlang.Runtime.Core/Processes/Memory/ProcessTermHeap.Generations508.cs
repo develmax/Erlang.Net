@@ -56,9 +56,9 @@ internal sealed partial class ProcessTermHeap
         lock (Gate)
         {
             bool major = requestedMajor || minorCollections508 >= fullSweepAfter;
-            int estimate = Math.Min(blocks.Count, 16384);
-            var seen = new HashSet<Term>(estimate, ReferenceEqualityComparer.Instance);
-            var marked = new HashSet<long>(estimate);
+            using var scratch = CollectionScratch.Rent(blocks.Count);
+            var seen = scratch.Seen;
+            var marked = scratch.Marked;
             TraceRoots(major, seen, marked);
             MarkResourceBinaryNodes577(seen, major, marked);
             ProcessNativeCollection? nativeCollection = PrepareNativeCollection524(seen, major, marked);
@@ -75,7 +75,7 @@ internal sealed partial class ProcessTermHeap
             // The guest budget still decides warnings and kills. If the native
             // copy would exceed the available words, sweep in place instead.
             using var evacuation = CanCopy(major, dead.Length)
-                ? PrepareBudgetedEvacuation(major, marked, nextOld, arenaLimit) : null;
+                ? PrepareBudgetedEvacuation(major, marked, nextOld, arenaLimit, scratch.Moves) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
             nativeCollection?.Commit524();

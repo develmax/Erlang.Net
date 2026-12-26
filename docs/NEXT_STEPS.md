@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2739](validation/part-2739/README.md) shows warmup-sensitive timings. Measure cold starts and retained scratch storage across many workers.
+
 [Part 2738](validation/part-2738/README.md) shows mixed timing results. Profile the planning and commit phases and repeat the outstanding port checks on a suitable Windows host.
 
 [Part 2737](validation/part-2737/README.md) keeps a conservative staging threshold. Evaluate budgeting against actual planned destinations and outstanding port scenarios.

@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2739](validation/part-2739/README.md) retains bounded working storage per collecting thread outside guest heap accounting. All 24 classifications remain open.
+
 [Part 2738](validation/part-2738/README.md) measures the native arena requirement independently of guest kill policy and host RSS. All 24 classifications remain open.
 
 [Part 2737](validation/part-2737/README.md) uses greedy grouping of whole survivor sets. The 24 known differences remain open.
