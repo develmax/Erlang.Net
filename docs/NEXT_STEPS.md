@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2741](validation/part-2741/README.md) covers queues filled before termination. Next race concurrent senders with kill and monitor removal.
+
 [Part 2740](validation/part-2740/README.md) covers normal and explicit exits. Next test external termination while messages and shared binaries remain queued.
 
 [Part 2739](validation/part-2739/README.md) shows warmup-sensitive timings. Measure cold starts and retained scratch storage across many workers.

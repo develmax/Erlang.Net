@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2741](validation/part-2741/README.md) checks observable exit behavior separately from native reference counts. All 24 classifications remain open.
+
 [Part 2740](validation/part-2740/README.md) measured per-worker scratch retention separately from actor lifetimes. All 24 classifications remain open.
 
 [Part 2739](validation/part-2739/README.md) retains bounded working storage per collecting thread outside guest heap accounting. All 24 classifications remain open.

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2741](validation/part-2741/README.md) matched OTP 29.2.1 on killed reasons and monitor notifications for both mailbox modes.
+
 [Part 2740](validation/part-2740/README.md) verified normal and explicit process retirement in focused Windows x64 tests.
 
 [Part 2739](validation/part-2739/README.md) preserves the tested guest copying thresholds with reusable marking storage.

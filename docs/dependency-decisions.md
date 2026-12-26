@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2741](validation/part-2741/README.md) uses the existing runtime and OTP escript for validation without new dependencies.
+
 [Part 2740](validation/part-2740/README.md) uses the existing .NET runtime and reflection for validation only. No new dependencies were introduced.
 
 [Part 2739](validation/part-2739/README.md) uses standard thread-local storage and existing .NET collections. Temporary stopwatch probes are excluded from production builds.
