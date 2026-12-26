@@ -74,8 +74,8 @@ internal sealed partial class ProcessTermHeap
             ushort nextMinor = major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
             // The guest budget still decides warnings and kills. If the native
             // copy would exceed the available words, sweep in place instead.
-            using var evacuation = CanCopy(major, dead.Length, nextOld, arenaLimit)
-                ? PrepareEvacuation(major, marked, nextOld) : null;
+            using var evacuation = CanCopy(major, dead.Length)
+                ? PrepareBudgetedEvacuation(major, marked, nextOld, arenaLimit) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
             nativeCollection?.Commit524();

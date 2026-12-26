@@ -2,17 +2,8 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
-    private bool CanCopy(bool major, int deadCount, ulong nextOld, ulong arenaLimit)
+    private bool CanCopy(bool major, int deadCount)
     {
-        ulong capacity = (ulong)CapacityWords;
-        if (arenaLimit != ulong.MaxValue)
-        {
-            // Every source slab can have at most one equal-sized destination.
-            // Reserve space for a new old generation before any native allocation.
-            ulong extra = !major && promotionSpace is null ? nextOld : 0;
-            if (capacity > arenaLimit / 2 || extra > arenaLimit - 2 * capacity)
-                return false;
-        }
         if (!major || deadCount != 0 || promotionSpace is not null) return true;
         // No holes and no dead cells: another copy cannot compact this heap.
         foreach (var slab in slabs)
@@ -24,6 +15,13 @@ internal sealed partial class ProcessTermHeap
     // multiple parents, dictionary entries, mailbox roots or borrowed views.
     // Keep external addresses and non-term reservations (hibernate) stable.
     private Evacuation? PrepareEvacuation(bool major, HashSet<long> marked, ulong nextOld)
+        => PrepareBudgetedEvacuation(major, marked, nextOld, ulong.MaxValue);
+
+    private Evacuation? PrepareBudgetedEvacuation(
+        bool major,
+        HashSet<long> marked,
+        ulong nextOld,
+        ulong arenaLimit)
     {
         if (closing || (marked.Count == 0 && (!major || slabs.Count < 2))) return null;
         var plan = new Evacuation(this, marked.Count);
@@ -73,7 +71,10 @@ internal sealed partial class ProcessTermHeap
                     if (ReferenceEquals(block.Slab, promotionSpace) && marked.Contains(block.Identity))
                         plan.Stage(oldIndex, block, false, mergeIndex);
             }
-            return plan;
+            if (plan.Materialize(arenaLimit)) return plan;
+            plan.Dispose();
+
+            return null;
         }
         catch
         {
@@ -85,7 +86,7 @@ internal sealed partial class ProcessTermHeap
     private sealed class Evacuation(ProcessTermHeap heap, int live) : IDisposable
     {
         private readonly Dictionary<int, ProcessTermSlab> destinations = new();
-        private readonly List<(ProcessTermSequence Block, ProcessTermSlab Slab, int Start)> moves = new(Math.Min(live, 16384));
+        private readonly List<(ProcessTermSequence Block, int Index, int Start)> moves = new(Math.Min(live, 16384));
         private HashSet<int>? retired;
         private bool committed;
 
@@ -146,22 +147,46 @@ internal sealed partial class ProcessTermHeap
         }
 
         private ProcessTermSlab? promotion;
+        private int promotionWords;
+        private int promotionUsed;
+        // Zero denotes an unused destination. A reserved empty replacement
+        // has value one, so it is charged even if all its cells promote.
+        private readonly int[] reservations = new int[heap.slabs.Count];
 
-        internal void PreparePromotion(int words)
-        {
-            heap.slabs.EnsureCapacity(checked(heap.slabs.Count + 1));
-            promotion = new ProcessTermSlab(words);
-        }
+        internal void PreparePromotion(int words) => promotionWords = words;
 
-        private ProcessTermSlab Destination(int index)
+        private int Used(int index) => Math.Max(0, reservations[index] - 1);
+
+        internal bool Materialize(ulong limit)
         {
-            if (!destinations.TryGetValue(index, out var destination))
+            if (moves.Count == 0) return true;
+            ulong required = (ulong)heap.CapacityWords + (ulong)promotionWords;
+            int count = 0;
+            for (int i = 0; i < reservations.Length; i++)
             {
-                destinations.EnsureCapacity(destinations.Count + 1);
-                destination = new ProcessTermSlab(heap.slabs[index].Cells.Length);
-                destinations.Add(index, destination);
+                if (reservations[i] == 0) continue;
+                required += (ulong)heap.slabs[i].Cells.Length;
+                count++;
             }
-            return destination;
+            if (required > limit) return false;
+
+            // Allocate only after the entire source + destination peak fits.
+            destinations.EnsureCapacity(count);
+            if (promotionWords > 0)
+            {
+                heap.slabs.EnsureCapacity(checked(heap.slabs.Count + 1));
+                promotion = new ProcessTermSlab(promotionWords);
+                if (promotionUsed > 0) promotion.ReservePacked(promotionUsed);
+            }
+            for (int i = 0; i < reservations.Length; i++)
+            {
+                if (reservations[i] == 0) continue;
+                var slab = new ProcessTermSlab(heap.slabs[i].Cells.Length);
+                destinations.Add(i, slab);
+                if (Used(i) > 0) slab.ReservePacked(Used(i));
+            }
+
+            return true;
         }
 
         internal int LargestYoungSpace(IEnumerable<int> indices, int oldIndex)
@@ -170,8 +195,7 @@ internal sealed partial class ProcessTermHeap
             foreach (int index in indices)
             {
                 if (index == oldIndex) continue;
-                int free = destinations.TryGetValue(index, out var slab)
-                    ? slab.FreeWords : heap.slabs[index].Cells.Length;
+                int free = heap.slabs[index].Cells.Length - Used(index);
                 if (free <= available) continue;
                 largest = index;
                 available = free;
@@ -181,18 +205,25 @@ internal sealed partial class ProcessTermHeap
 
         internal void Stage(int index, ProcessTermSequence block, bool promote, int mergeIndex = -1)
         {
-            var destination = Destination(index);
-            if (promote && promotion is not null && promotion.FreeWords >= block.AllocationWords526)
-                destination = promotion;
-            if (mergeIndex >= 0 && Destination(mergeIndex).FreeWords >= block.AllocationWords526)
-                destination = Destination(mergeIndex);
             if (block.AllocationOffset526 < 0 ||
                 block.AllocationWords526 > block.Slab.Cells.Length - block.AllocationOffset526 ||
                 block.Slab.Cells.Disposed526)
                 throw new InvalidOperationException(nameof(Evacuation));
-            int offset = destination.ReservePacked(block.AllocationWords526);
-            if (offset < 0) throw new InvalidOperationException(nameof(Evacuation));
-            moves.Add((block, destination, offset));
+            int words = block.AllocationWords526;
+            reservations[index] = Math.Max(1, reservations[index]);
+            if (promote && promotionWords - promotionUsed >= words)
+            {
+                moves.Add((block, -1, promotionUsed));
+                promotionUsed += words;
+                return;
+            }
+            if (mergeIndex >= 0 && heap.slabs[mergeIndex].Cells.Length - Used(mergeIndex) >= words)
+                index = mergeIndex;
+            int offset = Used(index);
+            if (heap.slabs[index].Cells.Length - offset < words)
+                throw new InvalidOperationException(nameof(Evacuation));
+            reservations[index] = checked(offset + words + 1);
+            moves.Add((block, index, offset));
         }
 
         internal void Commit()
@@ -200,7 +231,7 @@ internal sealed partial class ProcessTermHeap
             if (moves.Count == 0 && retired is null) return;
             heap.allocationCandidates519.Clear();
             foreach (var move in moves)
-                move.Block.Relocate(move.Slab, move.Start);
+                move.Block.Relocate(move.Index < 0 ? promotion! : destinations[move.Index], move.Start);
             foreach (var entry in destinations)
             {
                 var source = heap.slabs[entry.Key];

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2738](validation/part-2738/README.md) plans packed offsets with managed index storage and reuses existing native slabs and allocation APIs.
+
 [Part 2737](validation/part-2737/README.md) uses the existing allocator and collection gate for cross-slab compaction without new dependencies.
 
 [Part 2736](validation/part-2736/README.md) uses the existing test host and process memory counters without adding dependencies.

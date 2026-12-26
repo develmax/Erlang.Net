@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2738](validation/part-2738/README.md) budgets unique destinations before copying. The mixed 858-slab probe required 274,940 words instead of the previous 399,828-word upper bound.
+
 [Part 2737](validation/part-2737/README.md) reduced 858 fragmented slabs to 429 on the unpinned workload. All 1,108 distinct selected cases passed.
 
 [Part 2736](validation/part-2736/README.md) measures copying space under fragmentation and pinning. The complete local catalog ran with 146 unresolved cases after isolated checks.
