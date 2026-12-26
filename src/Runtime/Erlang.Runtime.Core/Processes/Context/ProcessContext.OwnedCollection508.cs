@@ -13,7 +13,14 @@ public sealed partial class ProcessContext
             throw new InvalidOperationException(ResourcePolicyNames.PilotRequired);
 
         Runtime.MaterializePendingSequenceTraceToken(this);
-        var result = TermHeap506.CollectWithPromotion(requestedMajor, GarbageCollectionPolicy.Threshold, nextOld);
+        ulong arenaLimit = ulong.MaxValue;
+        if (MaximumHeap is { Size: > 0 } limit)
+        {
+            ulong outside = (ulong)(OwnedWords504.Snapshot.ReservedWords + Mailbox.FragmentCapacityWords());
+            if (limit.Shared == true) outside += SharedBinaryWords;
+            arenaLimit = limit.Size - Math.Min(limit.Size, outside);
+        }
+        var result = TermHeap506.CollectBudgeted(requestedMajor, GarbageCollectionPolicy.Threshold, nextOld, arenaLimit);
         Runtime.ImportOnHeapMessagesAfterCollection(this);
 
         return result;

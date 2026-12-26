@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2735](validation/part-2735/README.md) checks copying space before staging. The tested major and minor heap limits match OTP 29.2.1 with both kill settings.
+
 [Part 2734](validation/part-2734/README.md) physically moves eligible live allocations during minor and major collections. Published native addresses and borrowed roots constrain evacuation.
 
 [Part 2733](validation/part-2733/README.md) separates active heap capacity from old-generation capacity. Dictionary entries own a tuple and share their existing local children.

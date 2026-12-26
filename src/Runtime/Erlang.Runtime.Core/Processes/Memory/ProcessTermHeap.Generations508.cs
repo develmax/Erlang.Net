@@ -45,6 +45,10 @@ internal sealed partial class ProcessTermHeap
         => CollectWithPromotion(requestedMajor, fullSweepAfter, 0);
 
     internal ProcessTermCollection CollectWithPromotion(bool requestedMajor, ushort fullSweepAfter, ulong nextOld)
+        => CollectBudgeted(requestedMajor, fullSweepAfter, nextOld, ulong.MaxValue);
+
+    internal ProcessTermCollection CollectBudgeted(bool requestedMajor, ushort fullSweepAfter,
+        ulong nextOld, ulong arenaLimit)
     {
         if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
         int participant = runtime.CurrentGcParticipant();
@@ -52,35 +56,10 @@ internal sealed partial class ProcessTermHeap
         lock (Gate)
         {
             bool major = requestedMajor || minorCollections508 >= fullSweepAfter;
-            var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
-            var marked = new HashSet<long>();
-            var pending = new Stack<Term>(frames.SelectMany(frame => frame.CollectionRoots));
-            if (!major)
-            {
-                // Even an unreachable old object is retained by a minor pass.
-                // Keep any younger children valid until a full collection can
-                // retire that whole unreachable old graph.
-                foreach (long id in oldBlocks508)
-                {
-                    ProcessTermSequence block = blocks[id];
-                    if (recordDefinitions.TryGetValue(id, out var recordDefinition)) pending.Push(recordDefinition);
-                    for (int index = 0; index < block.Count; index++)
-                        pending.Push(block.Slab.Cells[block.Offset + index]!);
-                }
-            }
-            while (pending.TryPop(out Term? term))
-            {
-                if (IsAuthenticatedLiteral801(term)) continue;
-                if (!seen.Add(term))
-                    continue;
-                if (Storage(term) is { } block)
-                {
-                    _ = IsOwnedLocal(term);
-                    marked.Add(block.Identity);
-                }
-                foreach (Term child in NativeMapOwnedRoots.Children(term))
-                    pending.Push(child);
-            }
+            int estimate = Math.Min(blocks.Count, 16384);
+            var seen = new HashSet<Term>(estimate, ReferenceEqualityComparer.Instance);
+            var marked = new HashSet<long>(estimate);
+            TraceRoots(major, seen, marked);
             MarkResourceBinaryNodes577(seen, major, marked);
             ProcessNativeCollection? nativeCollection = PrepareNativeCollection524(seen, major, marked);
             MagicReferenceSweep? magicCollection = PrepareMagicCollection576(marked, major);
@@ -93,7 +72,10 @@ internal sealed partial class ProcessTermHeap
             long totalReclaimed = checked(reclaimedPayloadWords508 + reclaimed);
             long totalReclaimedAllocation = checked(reclaimedAllocationWords567 + reclaimedAllocation);
             ushort nextMinor = major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
-            using var evacuation = PrepareEvacuation(major, marked, nextOld);
+            // The guest budget still decides warnings and kills. If the native
+            // copy would exceed the available words, sweep in place instead.
+            using var evacuation = CanCopy(major, dead.Length, nextOld, arenaLimit)
+                ? PrepareEvacuation(major, marked, nextOld) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
             nativeCollection?.Commit524();

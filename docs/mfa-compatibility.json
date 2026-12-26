@@ -30468,7 +30468,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedCollection508.cs",
-      "Sha256": "B8F4378C859A107D6C5F22817C1CE56D34F863C95E10DE3634260CC2B9A62B8C"
+      "Sha256": "8D4F324886381B108149AB55A32DFA7F13F2E7B715F14859ECA6FBBE4316F627"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedTermHeap504.cs",
@@ -31648,7 +31648,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Copying.cs",
-      "Sha256": "1B24E0152D0B6B4789B799874551B0998CFE814854E76F99AE4DC8F8995FFC5D"
+      "Sha256": "3A6079F9C705E06539E972F2B9055ADCE867BCBE0609EF35C9395078E2B0438B"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Counters596.cs",
@@ -31664,7 +31664,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
-      "Sha256": "16354C069072089D3D4634992570A9887EFBFF3C171BF68BB9EB2581BBB43730"
+      "Sha256": "18D31524785587437807F187A4DB30E7857CDF4BCA421B6B47F2EDFC5143C6B3"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -31715,6 +31715,10 @@
       "Sha256": "3971E34092FE78EAA45A68D1FCFE394ECA9EB39B39FF5317C974093AA38E283C"
     },
     {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Roots.cs",
+      "Sha256": "CC8BDF3BE0011A6B80D860C65A77E995D01737DEBB96BD4EF006B6587F8FE483"
+    },
+    {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.SharedHamt526.cs",
       "Sha256": "BE8145C56F1D901689FC9C8C36F63243461CDE9D0E7ECD8E99AEB09DD514CC05"
     },
@@ -31736,7 +31740,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab.cs",
-      "Sha256": "74D5346821F8BDD6AF6F7F331D265052FAE308392F57AAC9EC4C5A708794800D"
+      "Sha256": "FB77303164621A4A26D4F72B38A54046A20BDA78C6307285CB25584201A28AB4"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessWordExecution.cs",

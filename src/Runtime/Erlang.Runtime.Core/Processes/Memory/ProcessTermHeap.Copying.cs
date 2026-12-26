@@ -2,13 +2,31 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
+    private bool CanCopy(bool major, int deadCount, ulong nextOld, ulong arenaLimit)
+    {
+        ulong capacity = (ulong)CapacityWords;
+        if (arenaLimit != ulong.MaxValue)
+        {
+            // Every source slab can have at most one equal-sized destination.
+            // Reserve space for a new old generation before any native allocation.
+            ulong extra = !major && promotionSpace is null ? nextOld : 0;
+            if (capacity > arenaLimit / 2 || extra > arenaLimit - 2 * capacity)
+                return false;
+        }
+        if (!major || deadCount != 0 || promotionSpace is not null) return true;
+        // No holes and no dead cells: another copy cannot compact this heap.
+        foreach (var slab in slabs)
+            if (!slab.Packed || slab.FreeWords > slab.Cells.Length / 5) return true;
+        return false;
+    }
+
     // Each live allocation appears exactly once in blocks even if it has
     // multiple parents, dictionary entries, mailbox roots or borrowed views.
     // Keep external addresses and non-term reservations (hibernate) stable.
     private Evacuation? PrepareEvacuation(bool major, HashSet<long> marked, ulong nextOld)
     {
         if (marked.Count == 0 || closing) return null;
-        var plan = new Evacuation(this);
+        var plan = new Evacuation(this, marked.Count);
         try
         {
             var occupied = new Dictionary<ProcessTermSlab, long>();
@@ -61,10 +79,10 @@ internal sealed partial class ProcessTermHeap
         }
     }
 
-    private sealed class Evacuation(ProcessTermHeap heap) : IDisposable
+    private sealed class Evacuation(ProcessTermHeap heap, int live) : IDisposable
     {
         private readonly Dictionary<int, ProcessTermSlab> destinations = new();
-        private readonly List<(ProcessTermSequence Block, ProcessTermSlab Slab, int Start)> moves = new();
+        private readonly List<(ProcessTermSequence Block, ProcessTermSlab Slab, int Start)> moves = new(Math.Min(live, 16384));
         private bool committed;
 
         private ProcessTermSlab? promotion;
@@ -112,7 +130,7 @@ internal sealed partial class ProcessTermHeap
                 block.AllocationWords526 > block.Slab.Cells.Length - block.AllocationOffset526 ||
                 block.Slab.Cells.Disposed526)
                 throw new InvalidOperationException(nameof(Evacuation));
-            int offset = destination.Reserve(block.AllocationWords526);
+            int offset = destination.ReservePacked(block.AllocationWords526);
             if (offset < 0) throw new InvalidOperationException(nameof(Evacuation));
             moves.Add((block, destination, offset));
         }

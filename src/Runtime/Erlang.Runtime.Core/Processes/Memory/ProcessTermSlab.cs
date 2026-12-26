@@ -7,6 +7,18 @@ internal sealed class ProcessTermSlab(int words) : IDisposable
     private int firstFree519;
     private int freeWords519 = words;
     internal int FreeWords => freeWords519;
+    internal bool Packed => firstFree519 == used.Length - freeWords519;
+
+    // Only for a fresh to-space slab populated in increasing address order.
+    internal int ReservePacked(int length)
+    {
+        if (!Packed || length <= 0 || length > freeWords519) return -1;
+        int start = firstFree519;
+        Array.Fill(used, true, start, length);
+        firstFree519 += length;
+        freeWords519 -= length;
+        return start;
+    }
     internal NativeTermCellBuffer Cells { get; } = new(words);
 
     internal long ReservationCellVisits519 { get; private set; }

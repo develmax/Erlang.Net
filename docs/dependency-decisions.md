@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2735](validation/part-2735/README.md) uses existing cell buffers, bounded initial collection capacities and packed destination reservations. No new dependency is required.
+
 [Part 2734](validation/part-2734/README.md) uses existing native slabs and GCHandle ownership with no additional dependencies.
 
 [Part 2733](validation/part-2733/README.md) reuses the existing process slabs and OTP 29.2.1 oracle. No new dependencies.
