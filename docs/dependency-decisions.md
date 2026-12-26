@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2737](validation/part-2737/README.md) uses the existing allocator and collection gate for cross-slab compaction without new dependencies.
+
 [Part 2736](validation/part-2736/README.md) uses the existing test host and process memory counters without adding dependencies.
 
 [Part 2735](validation/part-2735/README.md) uses existing cell buffers, bounded initial collection capacities and packed destination reservations. No new dependency is required.

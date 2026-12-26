@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2737](validation/part-2737/README.md) reduced 858 fragmented slabs to 429 on the unpinned workload. All 1,108 distinct selected cases passed.
+
 [Part 2736](validation/part-2736/README.md) measures copying space under fragmentation and pinning. The complete local catalog ran with 146 unresolved cases after isolated checks.
 
 [Part 2735](validation/part-2735/README.md) traces physical cells and record definitions across registered roots and retained old blocks. Four shared BEAM cases and 20 limit observations matched OTP.

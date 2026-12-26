@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2737](validation/part-2737/README.md) consolidates movable slabs during major collection and preserves pinned addresses and shared identities.
+
 [Part 2736](validation/part-2736/README.md) confirms Windows OTP 29.2.1 rejects embedded NUL bytes in binary NIF filenames. The validation control now checks badarg.
 
 [Part 2735](validation/part-2735/README.md) checks copying space before staging. The tested major and minor heap limits match OTP 29.2.1 with both kill settings.

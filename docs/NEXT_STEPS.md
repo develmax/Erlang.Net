@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2737](validation/part-2737/README.md) keeps a conservative staging threshold. Evaluate budgeting against actual planned destinations and outstanding port scenarios.
+
 [Part 2736](validation/part-2736/README.md) lists outstanding port scenarios. Recheck them on a Windows host that permits redirected process streams.
 
 [Part 2735](validation/part-2735/README.md) covers transient process arena budgets. Next measure native peak usage across pinned and fragmented heaps and run the complete suite.
