@@ -465,8 +465,13 @@ internal static class LiteralCaptureChecks
             // Import the COMPLETE input graph, including the actual Nil tail.
             // Its genuine construction transaction creates and roots this Cons
             // itself; do not manufacture a new child outside the input custody.
-            using var import = (IDisposable)Call(frame, PrepareImport441,
-                new Cons(new BitString(bytes), Nil.Value))!;
+            using var import = (IDisposable)Call(
+                heap,
+                PrepareImport441,
+                frame,
+                new Cons(new BitString(bytes), Nil.Value),
+                false
+            )!;
             Term uncommitted = (Term)Property(import, Value441);
             var binary = (BitString)((Cons)uncommitted).Head;
             lock (Property(heap, Gate))

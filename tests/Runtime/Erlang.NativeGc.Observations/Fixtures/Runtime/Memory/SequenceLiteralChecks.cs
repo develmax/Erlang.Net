@@ -209,7 +209,8 @@ internal static class SequenceLiteralChecks
                         context,
                         stale,
                         token,
-                        false
+                        false,
+                        (long)Get(context.Mailbox, ResetRevision)
                     );
                 }
                 catch (ObjectDisposedException error) when (new System.Diagnostics.StackTrace(error).GetFrames().Any(frame =>

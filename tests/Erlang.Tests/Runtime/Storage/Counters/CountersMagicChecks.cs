@@ -39,7 +39,9 @@ internal static class CountersMagicChecks
             first
         );
         var alias = (ReferenceTerm)Call(frame, Read, aliasSlot)!;
-        const ulong words = 393220;
+        // Three physical copies. Binary.orig_size includes the magic payload and the debug ulen word.
+        const ulong words = 3UL * 131072
+            + (CountersPrefixNames.CellsOffset - CountersPrefixNames.DestructorOffset) / sizeof(long);
         Require((ulong)Property(heap, "BinaryPressureWords") == 2 * words);
         Require((ulong)Call(heap, "SharedBinaryWords")! == 2 * words);
         await MagicHeapLimitChecks.Run(f.Runtime, f.Reference, words);

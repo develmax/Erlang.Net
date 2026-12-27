@@ -77,6 +77,7 @@ internal static class SequenceLiteralNames
     internal const string Snapshot456 = "Snapshot";
     internal const string RootFrames456 = "RootFrames";
     internal const string Received456 = "Received";
+    internal const string ResetRevision = "SequenceResetRevision";
     internal const string OutputOwner456 = "Erlang.RuntimeMailboxRootOwner";
     internal const string OutputPreparation456 = "PrepareSequenceTraceOutputAsync";
 }

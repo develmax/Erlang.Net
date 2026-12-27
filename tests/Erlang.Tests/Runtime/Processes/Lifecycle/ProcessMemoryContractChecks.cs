@@ -89,9 +89,34 @@ internal static partial class ProcessMemoryContractChecks
                     key
                 )
                 : await direct.Invoke(context, Run, key));
-            Require(actual.Equals(pair.Items[1]));
+            Term expected = pair.Items[1];
+            if (name == Magic && key is Atom { Name: ConcurrentCounter })
+            {
+                // magic_case runs with two schedulers and seven cells. OTP's debug CountersRef
+                // contains a further UWord ulen before the three cache lines. Check the original
+                // five release snapshots before deriving the build-specific absolute byte count.
+                Require(expected.Equals(ConcurrentSnapshots(224)));
+                const int bytes = CountersPrefixNames.CellsOffset - CountersPrefixNames.DestructorOffset
+                    + 3 * CountersPrefixNames.CacheLineBytes;
+                expected = ConcurrentSnapshots(bytes);
+            }
+            Require(actual.Equals(expected));
         }
         Require(seen.Count == count);
+    }
+
+    private static Term ConcurrentSnapshots(int bytes)
+    {
+        var empty = Tuple(Nil.Value, Nil.Value);
+        var live = Tuple(List(Tuple(I(bytes), I(1))), Nil.Value);
+
+        return Tuple(
+            empty,
+            live,
+            live,
+            live,
+            empty
+        );
     }
 
     internal static Task Copy() => Snapshots(Get);

@@ -27,7 +27,7 @@ internal static class LiteralCaptureNames
     internal const int Large = 128;
     internal const int Warmup = 4;
     internal const int Repeats = 8;
-    internal const string PrepareImport441 = "PrepareImport";
+    internal const string PrepareImport441 = "PrepareHeapImport";
     internal const string Value441 = "Value";
     internal const string Roots441 = "roots";
     internal const string Custody441 = "constructionCustody514";
