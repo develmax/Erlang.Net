@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2743](validation/part-2743/README.md) reuses the Part 2742 .NET 10 probe design and OTP escript without adding packages or license obligations.
+
 [Part 2742](validation/part-2742/README.md) uses the existing disposal and target recheck path without new packages or licensing changes.
 
 [Part 2741](validation/part-2741/README.md) uses the existing runtime and OTP escript for validation without new dependencies.

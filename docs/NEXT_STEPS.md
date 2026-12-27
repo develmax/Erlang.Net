@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2743](validation/part-2743/README.md) covered normal sender exit. Next interrupt the sender externally while the receiver retains a queued prefix.
+
 [Part 2742](validation/part-2742/README.md) covered local termination during send. Next test concurrent sender teardown and recipient exit.
 
 [Part 2741](validation/part-2741/README.md) covers queues filled before termination. Next race concurrent senders with kill and monitor removal.

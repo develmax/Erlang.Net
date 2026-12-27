@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2743](validation/part-2743/README.md) verified shared binary retention after sender exit and retirement after both processes terminate.
+
 [Part 2742](validation/part-2742/README.md) fixed binary staging during concurrent recipient exit and checked monitor delivery and shared storage retirement.
 
 [Part 2741](validation/part-2741/README.md) verified external kill and shared binary retirement with 32,768 unread messages across four scenarios.

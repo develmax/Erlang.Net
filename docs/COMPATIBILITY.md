@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2743](validation/part-2743/README.md) matched OTP 29.2.1 across 804 local process pairs for sender exit, ordered drain and receiver kill.
+
 [Part 2742](validation/part-2742/README.md) verified 804 local send/kill trials per engine against OTP 29.2.1 in both mailbox modes combined.
 
 [Part 2741](validation/part-2741/README.md) matched OTP 29.2.1 on killed reasons and monitor notifications for both mailbox modes.
