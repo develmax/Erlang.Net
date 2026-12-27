@@ -36,7 +36,7 @@ internal sealed partial class RuntimeKnownNodes(
             while (pending.TryPop(out var value))
             {
                 // A live, constructor-certified local list or tuple of small
-                // integers and nil has no names for this VM to register.
+                // integers, nil and inline bits has no names to register.
                 if (value is Cons or TupleTerm && ProcessTermHeap.Storage(value) is ProcessTermSequence
                     { HasNoIncomingNames: true, Owner: ProcessTermHeap heap } block
                     && heap.CanSkipNameDiscovery(value, block, this))

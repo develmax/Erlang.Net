@@ -116,11 +116,24 @@ internal sealed partial class ProcessTermHeap
             promote: true
         )) return false;
         Interlocked.Add(ref capacityWords, (int)oldReserve - previous);
-        // The shrunken source still owns all handles even if acquiring the
-        // young slab fails. Retirement will release it as an ordinary slab.
-        AddSlab((int)MinimumHeapWords);
-        promotionSpace = source;
+        FinishResumedPromotion(source);
 
         return true;
+    }
+
+    private void FinishResumedPromotion(ProcessTermSlab old)
+    {
+        // The old slab already owns all live cells. If acquiring the new
+        // young arena fails, it remains an ordinary slab for retirement.
+        try
+        {
+            AddSlab((int)MinimumHeapWords);
+        }
+        catch
+        {
+            old.Cells.ReturnToHeap();
+            throw;
+        }
+        promotionSpace = old;
     }
 }

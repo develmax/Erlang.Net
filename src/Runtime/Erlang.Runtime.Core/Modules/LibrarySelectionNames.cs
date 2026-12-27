@@ -61,7 +61,6 @@ internal static class LibrarySelectionNames
         LocalFileNames.Deflate,
         LocalFileNames.Inflate,
         LocalFileNames.Server,
-        NetKernelNativeNames.Module,
         CodeLibraryDependencies.Loader,
         ReNames.Module,
         ZlibNames.Module,

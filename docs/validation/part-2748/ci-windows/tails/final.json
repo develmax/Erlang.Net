@@ -1,0 +1,38 @@
+{
+  "assemblies": {
+    "Erlang.Beam.Format.dll": "19c440a83851585fb202c6812f9abc6ded8ba5d9fe46c02bd530fa6c8020823b",
+    "Erlang.Otp.Kernel.dll": "c4ab76ca56e7911d5ddf5bfe133ea8a9824f30bf1197dedf66d31d9c4112783e",
+    "Erlang.Otp.Stdlib.dll": "2fb115346d213aec3747b2babd2e589f3191820f939d6c7e115b4f076875f929",
+    "Erlang.Runtime.dll": "d6970f9ee02da9e41fb9a4f897f020981c4e2bbe00b18b09597f3a4403225160",
+    "Erlang.Serialization.dll": "dd5274b33aa616377554856256f6ca1d3956c58c94e5feba6a2e47f122abfb59",
+    "Erlang.Terms.dll": "1b623f3cd3cee5a1e1ce57ec292225b7d04f663384e2a226cba2dd81be36862b"
+  },
+  "driver": "1c8a7343342b760ef509a1a936337a0f6c3137df6313115f344bc1abe66d8a52",
+  "observations": [
+    {
+      "depth": 1,
+      "resourceSize": 96,
+      "rejected": true,
+      "stale": true,
+      "retired": true,
+      "liveDelta": 0
+    },
+    {
+      "depth": 32,
+      "resourceSize": 96,
+      "rejected": true,
+      "stale": true,
+      "retired": true,
+      "liveDelta": 0
+    },
+    {
+      "depth": 257,
+      "resourceSize": 96,
+      "rejected": true,
+      "stale": true,
+      "retired": true,
+      "liveDelta": 0
+    }
+  ],
+  "support": "d97e0e60e6c9dbb3fd2fbe3ff1cf6c03e4b667715f9d0b3a4a8f6420a3525fff"
+}

@@ -172,6 +172,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                     prior.Dispose();
                 }
                 // A mixed slab with live allocations remains a regular slab.
+                else prior.Cells.ReturnToHeap();
                 promotionSpace = null;
             }
             if (words != 0 && words <= ProcessTermNames.LastFibonacciSlabWords)
@@ -213,6 +214,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         lock (Gate)
         {
             ObjectDisposedException.ThrowIf(closing, this);
+            promotionSpace?.Cells.ReturnToHeap();
             promotionSpace = null;
             RemoveEmptyHibernateSlabs(keepFrames);
             if (limited && !keepFrames)
@@ -451,6 +453,11 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             if (!seen.Add(current))
                 continue;
             if (TryValidateLocalClosure483(current)) continue;
+            if (TryInlineRemainder(current, out var rest))
+            {
+                pending.Push(rest);
+                continue;
+            }
             // Apply the same terminal proof as for a standalone root.
             // Every possible owner or stale storage stays in the normal walk.
             foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current))
@@ -476,14 +483,57 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             immutableNativePublishedClosure441: children.All(IsImmutableNativePublishedClosure441)
         ));
 
-    // No portable Tuple/list, map, float, boxed integer, identifier, function,
-    // binary, resource or foreign/stale child can acquire this certificate.
-    // Each physical child link is immutable after AllocateEncoded526 publishes.
+    // An inline binary has no atoms, node names or nested terms. Accept
+    // only a physically validated block from this heap. Keep wrappers,
+    // resource binaries and foreign or stale cells on the normal path.
     private bool HasNoIncomingNames(Term value)
         => value is Nil || value is Integer && Storage(value) is null && IsImmediateInteger559(value)
+            || value is BitString { OwnedHeapBits: not null } && IsImmutableNoBackingClosure192(value)
             || value is Cons or TupleTerm
             && Storage(value) is ProcessTermSequence { HasNoIncomingNames: true } block
             && ReferenceEquals(block.Owner, this) && IsOwnedLocal(value) && CanUseImmutableClosure293(value, block);
+
+    // For a local, immutable, name-free graph with no external backing,
+    // require a direct bitstring or an actual witness from a child block.
+    private static bool ContainsInlineBits(Term[] children)
+    {
+        foreach (var child in children)
+        {
+            if (child is BitString { OwnedHeapBits: not null } || child is Cons or TupleTerm
+                && Storage(child) is ProcessTermSequence { ContainsInlineBits: true })
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool HasInlineHead(Term value)
+        => value is TupleTerm or Cons
+            && Storage(value) is ProcessTermSequence { ContainsInlineBits: true, HasImmutableNativePublishedClosure441: true } block
+            && ReferenceEquals(block.Owner, this) && IsOwnedLocal(value) && CanUseImmutableClosure293(value, block);
+
+    private long InlineEnd(Term tail, long id)
+        => tail is Cons && Storage(tail) is ProcessTermSequence { InlinePrefixEnd: > 0 } next
+            && ReferenceEquals(next.Owner, this) && IsOwnedLocal(tail) && CanUseImmutableClosure293(tail, next)
+            ? next.InlinePrefixEnd : id;
+
+    // Only metadata walks under the heap gate. The collector always reads
+    // both cells of every cons. The first uncovered tail can contain any
+    // term, including native resources, and goes back to the normal walker.
+    internal bool TryInlineRemainder(Term value, out Term rest)
+    {
+        if (value is Cons && Storage(value) is ProcessTermSequence { InlinePrefixEnd: > 0 } first
+            && ReferenceEquals(first.Owner, this) && IsOwnedLocal(value) && CanUseImmutableClosure293(value, first)
+            && blocks.TryGetValue(first.InlinePrefixEnd, out var last))
+        {
+            rest = last[1];
+
+            return true;
+        }
+        rest = value;
+
+        return false;
+    }
 
     internal bool CanSkipNameDiscovery(Term value, ProcessTermSequence block, RuntimeKnownNodes nodes)
     {
@@ -535,6 +585,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             [],
             fragment: fragment,
             immediateConsClosure: immediateClosure,
+            inlinePrefix: HasInlineHead(head),
             noIncomingNames: HasNoIncomingNames(head) && HasNoIncomingNames(tail),
             immutablePlainClosure550: IsImmutablePlainClosure550(head) && IsImmutablePlainClosure550(tail),
             immutableLiteralOnlyClosure132: IsImmutableLiteralOnlyClosure132(head) && IsImmutableLiteralOnlyClosure132(tail),
@@ -560,6 +611,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         bool immutableLiteralEdges397 = false,
         bool immutableNativePublishedClosure441 = false,
         bool noIncomingNames = false,
+        bool inlinePrefix = false,
         bool dictionaryPair = false,
         ProcessTermSlab? fragment = null
     )
@@ -672,7 +724,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 dictionaryPair
             )
             {
-                HasNoIncomingNames = noIncomingNames
+                HasNoIncomingNames = noIncomingNames,
+                ContainsInlineBits = noIncomingNames && immutableNoBackingClosure192 && !immutableNoBinaryClosure192
+                    && !mutableSequenceToken814 && ContainsInlineBits(children),
+                InlinePrefixEnd = inlinePrefix && !noIncomingNames ? InlineEnd(children[1], id) : 0
             };
             selected.Cells.WriteHeaders526(headers, offset);
             selected.Cells.WriteNumeric556(numeric, checked(offset + headers.Length));

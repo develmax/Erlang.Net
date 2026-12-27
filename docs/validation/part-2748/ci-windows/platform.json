@@ -1,0 +1,88 @@
+{
+  "commitBeforeChanges": "bb733c63bc11169ee519e3896cd4de8f8d10c068",
+  "releaseSourceTree": "a2f30386a372845ca69f6fe356af952137ce9650",
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "cursor": [
+    "raw_zero {{ok,<<>>},3,eof,3,eof,3,{ok,[eof,<<255>>,eof]},3}",
+    "raw {3,1,1,2,{ok,<<255>>},3}",
+    "server_zero {{ok,<<>>},3,{ok,<<>>},1,{ok,<<>>},8,{ok,[<<>>,<<255>>,<<>>]},8}",
+    "server {3,1,8,2,{ok,<<255>>},3}"
+  ],
+  "cursorDriver": "9897f0f37ffabc4a33c1758cc0d262715d1eef50a9d33072709452af1613a7f4",
+  "priorPosixFastPath": [
+    "0 => {ok,<<>>}",
+    "1 => {ok,<<>>}",
+    "8 => {ok,<<>>}"
+  ],
+  "posixScope": "The original helper returned before any OS call. No POSIX execution on this host.",
+  "ramFile": {
+    "before": [
+      "Runtime A2A69556C44D1C32B8A8B37D3A3929D6E7BEBC050162BF8A3100A3B301C16125 heapLimit=536870912 cpu=1 baseline=True",
+      "Observed System.OverflowException Arithmetic operation resulted in an overflow.",
+      "at Erlang.BitString..ctor(Byte[] ownedBytes, Boolean takeOwnership)",
+      "at Erlang.BitString.FromOwnedBytes(Byte[] bytes)",
+      "at Erlang.RamFilePortProcess.Data(Byte[] payload)",
+      "at Erlang.RamFilePortProcess.Command(ReadOnlySpan`1 command)"
+    ],
+    "driver": "874c5c16ba5184d8cb8c1126758feaff038b25206cdeb6621bbaaf3932e1f1c8",
+    "otpClippedEtf": "fbe08285385295b4af5c3b573f3fb25445b6b932881b33a01c7f6cc4c5adf81a",
+    "otpClipped": "A 268435456-byte request with one available byte. The oracle did not return a 256 MiB binary.",
+    "binaryReplyLimitBytes": 268435455,
+    "managedLargeReply": "enomem"
+  },
+  "debug": {
+    "elapsedSeconds": 253.425,
+    "affinity": 84,
+    "cpuSecondsLowerBound": 261.516,
+    "exit": 0,
+    "portableDelete": true,
+    "checks": {
+      "managed": {
+        "summary": {
+          "Backend": "Managed",
+          "Cases": "123",
+          "Passed": true,
+          "OS": "Microsoft Windows 10.0.19045",
+          "RuntimeSha256": "BF2541ABE7AE695DE7419AB0E87F774874DAECA5697C589F1385D884EA3E56F8"
+        },
+        "receipt": {
+          "Passed": true,
+          "WholePrimaryScenarios": 21,
+          "CompleteErrorStacksEqual": true
+        }
+      },
+      "original": {
+        "summary": {
+          "Backend": "OriginalBeam",
+          "Cases": "124",
+          "Passed": true,
+          "OS": "Microsoft Windows 10.0.19045",
+          "RuntimeSha256": "BF2541ABE7AE695DE7419AB0E87F774874DAECA5697C589F1385D884EA3E56F8"
+        },
+        "receipt": {
+          "Passed": true,
+          "WholePrimaryScenarios": 21,
+          "CompleteErrorStacksEqual": true
+        }
+      }
+    },
+    "transfer": [
+      {
+        "Type": "set",
+        "Sha256": "855DADED31A7E105FD294758A0F6AF1EAD70A911D7935E5A8AECB1FB6AD4624E",
+        "Passed": true
+      },
+      {
+        "Type": "bag",
+        "Sha256": "C151D8618356BE85BF4201C265A244615D3AF1DF8CA1F2D80E953B856D79465C",
+        "Passed": true
+      },
+      {
+        "Type": "duplicate_bag",
+        "Sha256": "E20A84946190601CA79599CFC073C4F06A6B2B9ED696385F708E27BFFC32A0F5",
+        "Passed": true
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "Base": "381868fee71e09c31bf14a21c7dc401e254c466c",
-  "ExpectedProductionSourceTree": "73a551692421fa886f317fdfa59e8f86c1ccaab4",
+  "ExpectedProductionSourceTree": "a2f30386a372845ca69f6fe356af952137ce9650",
   "Inputs": [
     {
       "Path": ".github/workflows/descriptor-poll-validation.yml",
@@ -124,8 +124,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeAllocationArena.cs",
-      "Bytes": 4044,
-      "Sha256": "BEAC3B832921C11F8ABEAE15710F71F41C8A502F3DFE2564E1B2BA3246516FD4"
+      "Bytes": 4610,
+      "Sha256": "5094BD1B9FAA138D16265C2E79477B21FAA99E659AF7CFEDF1AEE25DF10513BD"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeBlockPool.cs",
@@ -225,7 +225,7 @@
     {
       "Path": "tools/Validation/Erlang.DescriptorPollFdValidation/source-plan.json",
       "Bytes": 10660,
-      "Sha256": "0B40A6DD2A0CD7F30CF10C0A04CAB1F51A598CB34D497CAFDC5C632D455E3FE6"
+      "Sha256": "7DFA694D358A0CE3877889346FE3251379290429D6395B7036D72A219AC786F8"
     },
     {
       "Path": "tools/Validation/Erlang.DescriptorPollIntegratedValidation/ADAPTATION.md",

@@ -12,6 +12,8 @@ internal static class RamFileBackendChecks
     private const string Original = Prefix + "linked";
     private const string Owner = Prefix + "managed-owner";
     private const string OriginalOwner = Prefix + "linked-owner";
+    private const string Sparse = Prefix + "managed-sparse";
+    private const string OriginalSparse = Prefix + "linked-sparse";
 
     internal static void Register(Action<string, Func<Task>> test)
     {
@@ -20,6 +22,8 @@ internal static class RamFileBackendChecks
         test(Original, () => RamFileContract.Replay(Read(Fixture), Image()));
         test(Owner, () => RamFileContract.Lifetime(Read(RamFileContract.LifecycleFixture), null));
         test(OriginalOwner, () => RamFileContract.Lifetime(Read(RamFileContract.LifecycleFixture), Image()));
+        test(Sparse, () => RamFileContract.SparseReplies(null));
+        test(OriginalSparse, () => RamFileContract.SparseReplies(Image()));
     }
 
     private static byte[] Read(string suffix)

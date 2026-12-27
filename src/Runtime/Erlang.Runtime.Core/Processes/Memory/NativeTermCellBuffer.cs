@@ -38,6 +38,12 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
 
     ~NativeTermCellBuffer() => DisposeCore526();
 
+    internal void ReturnToHeap()
+    {
+        storage?.ReturnToHeap((nint)pointer, checked((nuint)Length * (nuint)IntPtr.Size));
+        GC.KeepAlive(this);
+    }
+
     internal Term? this[int index]
     {
         get

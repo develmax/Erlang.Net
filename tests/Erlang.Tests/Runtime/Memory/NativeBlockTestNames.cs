@@ -27,6 +27,9 @@ internal static class NativeBlockTestNames
     internal const string Writable = "IsWritable";
     internal const int BinaryPrefixWords = 4;
     internal const string ShrinkCells = "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour";
+    internal const string Repromotion = "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion";
+    internal const string Sweep = "CollectAtProcessSafePoint";
+    internal const string ChangeMaximum = "ChangeMaximumHeap";
     internal const string BufferType = "Erlang.NativeTermCellBuffer";
     internal const string WriteTerms = "WriteTerms526";
     internal const string ReadTerm = "get_Item";

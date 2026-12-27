@@ -1,0 +1,119 @@
+{
+  "parent": "bb733c63bc11169ee519e3896cd4de8f8d10c068",
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "cursor": [
+    "raw {3,1,1,2,{ok,<<255>>},3}",
+    "server {3,1,8,2,{ok,<<255>>},3}"
+  ],
+  "firstFailure": "DETS platform contract: pread preserves cursor",
+  "traceConditions": "Windows x64 Release with tiered compilation disabled. Two 25-second intervals with different rates of progress. Both profiled workers hit the deadline.",
+  "profiles": {
+    "profile-opt": {
+      "interval": {
+        "startMs": 68295.9592,
+        "stopMs": 93297.4429,
+        "endMs": 95783.0633,
+        "bytes": 15779778
+      },
+      "samples": 92101,
+      "allocationTicks": 23246,
+      "lost": 0,
+      "allocatedEstimate": 2750964632,
+      "leaves": {
+        "ProcessBinaryRegistry.Retain512": 750010984,
+        "RuntimeKnownNodes.Observe": 675813840,
+        "ModuleLiteralRoots.Capture801": 144387704,
+        "DebugDirtyCopyFrame.ReadChildren": 104674504
+      },
+      "worker": {
+        "elapsedMs": 350059.4028,
+        "cpuMs": 333468.75,
+        "ExitCode": 1
+      }
+    },
+    "profile-inline1": {
+      "interval": {
+        "startMs": 68548.111,
+        "stopMs": 93560.9849,
+        "endMs": 93706.6056,
+        "bytes": 21334890
+      },
+      "samples": 92326,
+      "allocationTicks": 28335,
+      "lost": 0,
+      "allocatedEstimate": 3068013688,
+      "leaves": {
+        "ProcessBinaryRegistry.Retain512": 562950216,
+        "RuntimeKnownNodes.Observe": 76526592,
+        "ModuleLiteralRoots.Capture801": 231044768,
+        "DebugDirtyCopyFrame.ReadChildren": 105170224
+      },
+      "worker": {
+        "elapsedMs": 352600.9486,
+        "cpuMs": 334843.75,
+        "ExitCode": 1
+      }
+    }
+  },
+  "debugConditions": "Same Windows host and .NET 10.0.11, same five-minute worker limit, same cursor assertions. Logical processors 2, 4 and 6. The revised trial ran first.",
+  "prior": {
+    "elapsedSeconds": 340.058,
+    "sampledCpuSecondsLowerBound": 325.484,
+    "debugRuntimeSha256": "3B701D7EBF14B869B0443EEBCDE18E27F416D606A007FDDF9C1D9E92F21A461D",
+    "exit": 1,
+    "passed": false,
+    "managed": {
+      "Backend": "Managed",
+      "Cases": "107",
+      "Passed": true,
+      "OS": "Microsoft Windows 10.0.19045",
+      "RuntimeSha256": "3B701D7EBF14B869B0443EEBCDE18E27F416D606A007FDDF9C1D9E92F21A461D"
+    },
+    "original": null,
+    "diagnostic": "System.TimeoutException during original corpus",
+    "receipts": {
+      "managed": {
+        "Passed": true,
+        "WholePrimaryScenarios": 21,
+        "CompleteErrorStacksEqual": true
+      }
+    }
+  },
+  "after": {
+    "elapsedSeconds": 321.83,
+    "sampledCpuSecondsLowerBound": 299.969,
+    "debugRuntimeSha256": "7257043B13DAA63EE50DF639A58533D5333195384B6B2EFFC7EB1C9CC5BECF16",
+    "exit": 0,
+    "passed": true,
+    "managed": {
+      "Backend": "Managed",
+      "Cases": "107",
+      "Passed": true,
+      "OS": "Microsoft Windows 10.0.19045",
+      "RuntimeSha256": "7257043B13DAA63EE50DF639A58533D5333195384B6B2EFFC7EB1C9CC5BECF16"
+    },
+    "original": {
+      "Backend": "OriginalBeam",
+      "Cases": "108",
+      "Passed": true,
+      "OS": "Microsoft Windows 10.0.19045",
+      "RuntimeSha256": "7257043B13DAA63EE50DF639A58533D5333195384B6B2EFFC7EB1C9CC5BECF16"
+    },
+    "diagnostic": null,
+    "receipts": {
+      "managed": {
+        "Passed": true,
+        "WholePrimaryScenarios": 21,
+        "CompleteErrorStacksEqual": true
+      },
+      "original": {
+        "Passed": true,
+        "WholePrimaryScenarios": 21,
+        "CompleteErrorStacksEqual": true
+      }
+    }
+  },
+  "parallelTrial": "The same revised Debug DLL reached the original corpus but timed out with other builds running.",
+  "parallelRuntime": "7257043B13DAA63EE50DF639A58533D5333195384B6B2EFFC7EB1C9CC5BECF16"
+}

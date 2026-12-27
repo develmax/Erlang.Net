@@ -208,10 +208,7 @@ internal sealed partial class ProcessTermHeap
             heap.slabs[0] = old;
             Interlocked.Add(ref heap.capacityWords, (int)oldReserve - previous);
             plan.source.Dispose();
-            // If the following allocation fails, retirement still owns a
-            // valid old slab and a fully repaired chain of native leases.
-            heap.AddSlab((int)minimum);
-            heap.promotionSpace = old;
+            heap.FinishResumedPromotion(old);
 
             return true;
         }

@@ -24,7 +24,7 @@ $otp = (Resolve-Path -LiteralPath $OtpCheckout).ProviderPath
 $oracle = (Resolve-Path -LiteralPath $OracleBin).ProviderPath
 $escript = (Get-Command (Join-Path $oracle 'escript') -CommandType Application).Source
 $sdk = (Get-Command $DotNet -CommandType Application | Select-Object -First 1).Source
-$run = [IO.Path]::GetFullPath($Output)
+$run = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 if (Test-Path -LiteralPath $run) { throw "Use a fresh output directory. Already exists at $run" }
 [IO.Directory]::CreateDirectory($run) | Out-Null
 $common = @('-m:1','-c','Release','-p:UseSharedCompilation=false','-p:NuGetAudit=false')
@@ -556,7 +556,7 @@ try {
     }
     $files.Name | Sort-Object | Set-Content "$run/isolated-assemblies.txt"
     if ($WithTests -or $GeneratorTests) {
-        $tests = 'tests/Erlang.Tests'
+        $tests = (Resolve-Path -LiteralPath 'tests/Erlang.Tests').ProviderPath
         & $sdk build $tests @common --artifacts-path "$run/ordinary" > "$run/host.log"
         if ($LASTEXITCODE) { throw "Host build failed. See $run/host.log" }
         $parameters = @('--report',"$run/host.json")

@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 11132,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/binary-owned512/native-reference-retains-storage-through-owner-release",
+    "runtime/binary-owned512/real-shared-backing-roots-and-host-message-survival",
+    "runtime/binary-owned512/source-publication-and-rollback-root-provider",
+    "runtime/known-nodes/immutable-local-name-discovery",
+    "runtime/queue/core/shared-payload-and-tails-after-collection",
+    "runtime/resource514/construction-custody-rejects-new-backing-rollback",
+    "runtime/resource514/construction-hidden-physical-map-custody",
+    "runtime/resource514/construction-nested-empty-tuples",
+    "runtime/resource514/inline-bit-tree-shared-leases-and-collection",
+    "runtime/resource514/linear-construction-binary-visits-and-leases"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/queue/core/shared-payload-and-tails-after-collection",
+      "Status": "Passed",
+      "Milliseconds": 8132
+    },
+    {
+      "Name": "runtime/known-nodes/immutable-local-name-discovery",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "runtime/resource514/linear-construction-binary-visits-and-leases",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "runtime/resource514/inline-bit-tree-shared-leases-and-collection",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "runtime/resource514/construction-nested-empty-tuples",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "runtime/resource514/construction-hidden-physical-map-custody",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "runtime/resource514/construction-custody-rejects-new-backing-rollback",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/binary-owned512/real-shared-backing-roots-and-host-message-survival",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "runtime/binary-owned512/source-publication-and-rollback-root-provider",
+      "Status": "Passed",
+      "Milliseconds": 235
+    },
+    {
+      "Name": "runtime/binary-owned512/native-reference-retains-storage-through-owner-release",
+      "Status": "Passed",
+      "Milliseconds": 4
+    }
+  ]
+}

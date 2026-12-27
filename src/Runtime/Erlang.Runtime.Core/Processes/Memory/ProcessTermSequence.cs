@@ -39,6 +39,14 @@ internal sealed class ProcessTermSequence(
     // tree containing neither atoms nor distributed identifiers.
     internal bool HasNoIncomingNames { get; init; }
 
+    // Only for immutable cons/tuple trees with a real inline bitstring,
+    // local integers and nil. A missing exclusion proof is not a witness.
+    internal bool ContainsInlineBits { get; init; }
+
+    // Stable identity of the last cons with a proved inline head in a
+    // non-empty prefix. No guest pointer, copied tail or retained payload.
+    internal long InlinePrefixEnd { get; init; }
+
     // Immutable same-heap numeric/inline-heap-binary closure. This metadata-only
     // proof does not skip binary handle discovery or physical collector edges.
     internal bool HasImmutableNoBackingClosure192 { get; } = immutableNoBackingClosure192;

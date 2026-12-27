@@ -25,6 +25,11 @@ internal sealed partial class ProcessTermHeap
             if (IsAuthenticatedLiteral801(value)) continue;
             if (CanSkipNativePublication441(value)) continue;
             if (!seen.Add(value)) continue;
+            if (TryInlineRemainder(value, out var rest))
+            {
+                pending.Push(rest);
+                continue;
+            }
             // An ENV certificate never hides this function's own dispatch
             // promotion. Unpublished entries are staged before any self skip.
             if (value is FunctionTerm { OwnedFunctionStorage: ProcessTermSequence functionBlock })

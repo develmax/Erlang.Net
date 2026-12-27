@@ -238,7 +238,8 @@ internal static class PrimFilePosixOperations
         long offset = 0
     )
     {
-        if (count == 0) return Ok(new BitString(Array.Empty<byte>()));
+        // prim_file:read/2 handles an empty buffered request first.
+        // pread_nif still checks the descriptor and returns eof for zero bytes.
         byte[] buffer = new byte[count];
         int error = PrimFilePosixNative.Read(
             fd,

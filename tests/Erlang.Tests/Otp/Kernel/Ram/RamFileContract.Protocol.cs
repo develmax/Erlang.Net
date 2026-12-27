@@ -19,6 +19,70 @@ internal sealed partial class RamFileContract
     private const int DataReply = 2;
     private const int HeaderWidth = 5;
 
+    private const string Pread = "pread";
+    private const string Pwrite = "pwrite";
+    private const string Error = "error";
+    private const int FirstOversizedBinary = 1 << 28;
+
+    internal static Task SparseReplies(byte[]? image)
+        => Run(image, vm => OsContract.Exercise(vm, CheckSparseReplies));
+
+    private static async Task CheckSparseReplies(ProcessContext caller)
+    {
+        var vm = caller.Runtime;
+        var opened = await vm.Modules.Call(
+            caller,
+            Module,
+            Open,
+            new BitString([1, 2]),
+            Term.List(Term.A(Read), Term.A(Write), Term.A(Binary))
+        );
+        Require(opened is TupleTerm { Items: [Atom { Name: Ok }, _] });
+        var handle = ((TupleTerm)opened).Items[1];
+
+        ValueTask<Term> Invoke(string function, params Term[] args)
+            => vm.Modules.Call(
+                caller,
+                Module,
+                function,
+                [handle, .. args]
+            );
+
+        static Term Success(Term item) => Term.Tuple(Term.A(Ok), item);
+        var large = Term.I(FirstOversizedBinary);
+        var last = Term.I(FirstOversizedBinary - 1);
+        var start = Success(Term.I(0));
+        var second = Success(new BitString([2]));
+        var tail = new BitString([3]);
+        try
+        {
+            // OTP clips the requested count at EOF before allocating.
+            Require((await Invoke(Position, Term.I(1))).Equals(Success(Term.I(1))));
+            Require((await Invoke(Pread, Term.I(1), large)).Equals(second));
+            Require((await Invoke(Position, Term.A(Current))).Equals(Success(Term.I(1))));
+            Require((await Invoke(Read, large)).Equals(second));
+            Require((await Invoke(Position, Term.A(Current))).Equals(Success(Term.I(2))));
+            Require((await Invoke(Position, Term.I(0))).Equals(start));
+
+            // Keep the file sparse. A binary whose bit length cannot fit
+            // in the runtime must fail without advancing the read cursor.
+            Require(await Invoke(Pwrite, last, tail) is Atom { Name: Ok });
+            Require((await Invoke(Query)).Equals(Success(large)));
+            var refused = Term.Tuple(Term.A(Error), Term.A(NoMemory));
+            Require((await Invoke(GetFile)).Equals(refused));
+            Require((await Invoke(Pread, Term.I(0), large)).Equals(refused));
+            Require((await Invoke(Read, large)).Equals(refused));
+            Require((await Invoke(Position, Term.A(Current))).Equals(start));
+            Require((await Invoke(Pread, last, large)).Equals(Success(tail)));
+            Require((await Invoke(Read, Term.I(2))).Equals(Success(new BitString([1, 2]))));
+            Require((await Invoke(Position, Term.A(Current))).Equals(Success(Term.I(2))));
+        }
+        finally
+        {
+            Require(await Invoke(Close) is Atom { Name: Ok });
+        }
+    }
+
     private static async Task<Term> Retry(ProcessContext caller)
     {
         var vm = caller.Runtime;

@@ -4,6 +4,7 @@ internal static class LinearConstructionNames
 {
     internal const string Observation = "Construction514 N={0}, actual visits={1}, actual retains={2}, actual peak references={3}";
     internal const string EmptyTest = "runtime/resource514/construction-nested-empty-tuples";
+    internal const string InlineTest = "runtime/resource514/inline-bit-tree-shared-leases-and-collection";
     internal const string ScalingTest = "runtime/resource514/linear-construction-binary-visits-and-leases";
     internal const string HiddenTest = "runtime/resource514/construction-hidden-physical-map-custody";
     internal const string RollbackTest = "runtime/resource514/construction-custody-rejects-new-backing-rollback";

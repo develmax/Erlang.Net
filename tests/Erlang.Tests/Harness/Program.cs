@@ -15260,6 +15260,7 @@ Test(Erlang.Tests.NativeBlockTestNames.RealArrays, Erlang.Tests.NativeBlockCheck
 Test(Erlang.Tests.NativeBlockTestNames.Nif, Erlang.Tests.NativeBlockChecks.Nif);
 Test(Erlang.Tests.NativeBlockTestNames.Heap, Erlang.Tests.NativeBlockChecks.Heap);
 Test(Erlang.Tests.NativeBlockTestNames.ShrinkCells, Erlang.Tests.NativeBlockChecks.ShrinkCells);
+Test(Erlang.Tests.NativeBlockTestNames.Repromotion, Erlang.Tests.NativeBlockChecks.Repromotion);
 Test(Erlang.Tests.NativeBlockTestNames.Binary, Erlang.Tests.NativeBlockChecks.Binary);
 Test(Erlang.Tests.NativeBlockTestNames.SearchStorage, Erlang.Tests.NativeBlockChecks.SearchStorage);
 Test(Erlang.Tests.NativeBlockTestNames.Timer, Erlang.Tests.NativeBlockChecks.Timer);
@@ -17491,6 +17492,8 @@ try
     Test(Erlang.Tests.NifEnvironmentRootsNames.OrdinaryTest, Erlang.Tests.NifEnvironmentRootsChecks.OrdinaryProfile);
 
     Test(Erlang.Tests.LinearConstructionNames.ScalingTest, Erlang.Tests.LinearConstructionChecks.Scaling);
+
+    Test(Erlang.Tests.LinearConstructionNames.InlineTest, Erlang.Tests.LinearConstructionChecks.InlinePayloads);
 
     Test(Erlang.Tests.LinearConstructionNames.EmptyTest, Erlang.Tests.LinearConstructionChecks.NestedEmptyTuples);
 

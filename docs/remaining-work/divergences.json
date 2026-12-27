@@ -838,7 +838,13 @@
       "source": "erts/emulator/beam/erl_gc.c",
       "fixStatus": "Open",
       "verification": "Part 2748. Ten assertion sets pass, including all hibernating actor observations. Eight of ten complete captures match. See validation/part-2748/process/results/inline.json.",
-      "acceptance": "Require whole observations for the data and both profiles, checked code replacement, resource pressure and unannotated frame controls."
+      "acceptance": "Require whole observations for the data and both profiles, checked code replacement, resource pressure and unannotated frame controls.",
+      "slabFollowUp": {
+        "observation": "A nonmoving major sweep kept a former promotion slab with the old_heap label. Both actor entry points now complete eight of eight real message controls.",
+        "probe": "validation/part-2748/ci-windows/repromotion/actual/Program.cs",
+        "regression": "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+        "evidence": "validation/part-2748/ci-windows/repromotion/comparison.json"
+      }
     },
     {
       "module": "erlang",
@@ -853,7 +859,13 @@
       "source": "erts/emulator/beam/beam_common.c",
       "fixStatus": "Open",
       "verification": "Part 2748. Five original callbacks match and min_heap_size returns ok. Physical receipts and raw word observations are in validation/part-2748/process/results/. See process/procqueue/compare.escript, process/results/procqueue.json and process/results/long-cycles.json. The timeout remains a separate performance observation.",
-      "acceptance": "Check the full sleeping and awake observables and preserve raw ETF, queue state, failure and release controls."
+      "acceptance": "Check the full sleeping and awake observables and preserve raw ETF, queue state, failure and release controls.",
+      "slabFollowUp": {
+        "observation": "A nonmoving major sweep kept a former promotion slab with the old_heap label. Both actor entry points now complete eight of eight real message controls.",
+        "probe": "validation/part-2748/ci-windows/repromotion/actual/Program.cs",
+        "regression": "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+        "evidence": "validation/part-2748/ci-windows/repromotion/comparison.json"
+      }
     },
     {
       "module": "lists",
@@ -929,6 +941,54 @@
       "fixStatus": "Open",
       "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match.",
       "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls."
+    },
+    {
+      "module": "ram_file",
+      "function": "get_file",
+      "arity": 1,
+      "otp": "On Windows x64 OTP 29.2.1 returns a 268435456-byte binary with first bytes 1 and 2, last byte 3, and final cursor 0.",
+      "erlangNet": "The previous driver let a CLR OverflowException escape. The bounded binary reply now returns {error,enomem} and preserves the cursor at 0. A short response to the same request is allowed.",
+      "causeOrUnverifiedBoundary": "A signed 32-bit bit count cannot describe 2147483648 bits. Sparse file length and the size of one representable binary have different limits.",
+      "requiredChange": "Support large binary bit counts consistently across stores, views, received values, serialization, GC ownership and observations before allowing this payload.",
+      "regression": "otp/ram-file-managed-sparse",
+      "linkedRegression": "otp/ram-file-linked-sparse",
+      "probe": "validation/part-2748/ci-windows/large.escript",
+      "source": "erts/emulator/drivers/common/ram_file_drv.c",
+      "fixStatus": "Open",
+      "verification": "The large OTP result and the smaller clipped control are recorded in validation/part-2748/ci-windows/large.json. Both .NET tests check bounded refusal and recovery only.",
+      "acceptance": "Require the actual payload size, sampled contents and position from both .NET backends, then compare full data, ownership, pressure and subsequent file operations."
+    },
+    {
+      "module": "ram_file",
+      "function": "pread",
+      "arity": 3,
+      "otp": "On Windows x64 OTP 29.2.1 returns a 268435456-byte binary with first bytes 1 and 2, last byte 3, and final cursor 0.",
+      "erlangNet": "The previous driver let a CLR OverflowException escape. The bounded binary reply now returns {error,enomem} and preserves the cursor at 0. A short response to the same request is allowed.",
+      "causeOrUnverifiedBoundary": "A signed 32-bit bit count cannot describe 2147483648 bits. Sparse file length and the size of one representable binary have different limits.",
+      "requiredChange": "Support large binary bit counts consistently across stores, views, received values, serialization, GC ownership and observations before allowing this payload.",
+      "regression": "otp/ram-file-managed-sparse",
+      "linkedRegression": "otp/ram-file-linked-sparse",
+      "probe": "validation/part-2748/ci-windows/large.escript",
+      "source": "erts/emulator/drivers/common/ram_file_drv.c",
+      "fixStatus": "Open",
+      "verification": "The large OTP result and the smaller clipped control are recorded in validation/part-2748/ci-windows/large.json. Both .NET tests check bounded refusal and recovery only.",
+      "acceptance": "Require the actual payload size, sampled contents and position from both .NET backends, then compare full data, ownership, pressure and subsequent file operations."
+    },
+    {
+      "module": "ram_file",
+      "function": "read",
+      "arity": 2,
+      "otp": "On Windows x64 OTP 29.2.1 returns a 268435456-byte binary with first bytes 1 and 2, last byte 3, and final cursor 268435456.",
+      "erlangNet": "The previous driver let a CLR OverflowException escape. The bounded binary reply now returns {error,enomem} and preserves the cursor at 0. A short response to the same request is allowed.",
+      "causeOrUnverifiedBoundary": "A signed 32-bit bit count cannot describe 2147483648 bits. Sparse file length and the size of one representable binary have different limits.",
+      "requiredChange": "Support large binary bit counts consistently across stores, views, received values, serialization, GC ownership and observations before allowing this payload.",
+      "regression": "otp/ram-file-managed-sparse",
+      "linkedRegression": "otp/ram-file-linked-sparse",
+      "probe": "validation/part-2748/ci-windows/large.escript",
+      "source": "erts/emulator/drivers/common/ram_file_drv.c",
+      "fixStatus": "Open",
+      "verification": "The large OTP result and the smaller clipped control are recorded in validation/part-2748/ci-windows/large.json. Both .NET tests check bounded refusal and recovery only.",
+      "acceptance": "Require the actual payload size, sampled contents and position from both .NET backends, then compare full data, ownership, pressure and subsequent file operations."
     }
   ],
   "observations": [
@@ -1225,6 +1285,24 @@
         "Isolated": 5
       },
       "acceptance": "Compare unmodified caller results with equivalent preconditions. Do not sort outputs to make them equal."
+    }
+  ],
+  "platformChecks": [
+    {
+      "module": "file",
+      "function": "pread",
+      "arities": [
+        2,
+        3
+      ],
+      "source": "erts/emulator/nifs/common/prim_file_nif.c",
+      "probe": "validation/part-2748/ci-windows/cursor.escript",
+      "regression": "tools/Validation/Erlang.DetsPlatform/DetsPlatformRunner.cs",
+      "otp": "A raw zero-length pread returns eof. A server request first seeks and returns an empty binary. A successful Windows raw read advances the cursor. An unsuccessful raw read leaves it in place.",
+      "erlangNet": "The original CI check assumed raw Windows reads preserved position. The former POSIX zero-count shortcut returned an empty binary before the descriptor operation.",
+      "change": "Use platform-specific checks. Let the POSIX read result distinguish an OS error from EOF. Keep the sequential buffered zero-byte case.",
+      "verification": "Windows oracle and both .NET DETS backends agree on scalar and vector cases. Unix execution is a separate CI check.",
+      "evidence": "validation/part-2748/ci-windows/platform.json"
     }
   ]
 }

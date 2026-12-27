@@ -7,6 +7,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+$Root = (Resolve-Path -LiteralPath $Root).ProviderPath
+$Output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 $manifest = 'tools/Compiler/Erlang.CompilerPasses/DirectOtp/manifest.json'
 $baseline = Join-Path $PSScriptRoot 'previous-111.json'
 $expected = Get-Content -Raw -LiteralPath $baseline | ConvertFrom-Json

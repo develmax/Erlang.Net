@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <Support>$(MSBuildThisFileDirectory)../../../../../tests/Erlang.Tests</Support>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="$(Support)/Runtime/Execution/RuntimeNodeFoundationHostActor*.cs" />
+    <Compile Include="$(Support)/Runtime/Memory/OwnedGuestRuntimeFactory.cs" />
+    <Compile Include="$(Support)/Runtime/Memory/OwnedGuestNames.cs" />
+    <Compile Include="$(Support)/Runtime/Memory/LinearConstructionNames.cs" />
+    <Compile Include="$(Support)/Compiler/Integration/QueueCustodyNames.cs" />
+    <Reference Include="Erlang.Runtime"><HintPath>$(RuntimeAssemblies)/Erlang.Runtime.dll</HintPath></Reference>
+    <Reference Include="Erlang.Terms"><HintPath>$(RuntimeAssemblies)/Erlang.Terms.dll</HintPath></Reference>
+    <Reference Include="Erlang.Serialization"><HintPath>$(RuntimeAssemblies)/Erlang.Serialization.dll</HintPath></Reference>
+    <Reference Include="Erlang.Beam.Format"><HintPath>$(RuntimeAssemblies)/Erlang.Beam.Format.dll</HintPath></Reference>
+    <Reference Include="Erlang.Otp.Stdlib"><HintPath>$(RuntimeAssemblies)/Erlang.Otp.Stdlib.dll</HintPath></Reference>
+    <Reference Include="Erlang.Otp.Kernel"><HintPath>$(RuntimeAssemblies)/Erlang.Otp.Kernel.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

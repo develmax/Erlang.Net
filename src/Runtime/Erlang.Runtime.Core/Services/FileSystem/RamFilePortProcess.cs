@@ -70,7 +70,7 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
                             return Error(Invalid);
                         }
                         int size = offset >= contents.Length ? 0 : (int)Math.Min(count, contents.Length - offset);
-                        if (size > Array.MaxLength) return Error(NoMemory);
+                        if (!FitsReply(size)) return Error(NoMemory);
                         Term reply = Data(contents.Read(offset, size));
                         if (operation == Read)
                         {
@@ -138,7 +138,7 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
 
                     return Header(OkResponse);
                 case Get:
-                    return contents.Length > Array.MaxLength ? Error(NoMemory)
+                    return !FitsReply(contents.Length) ? Error(NoMemory)
                         : Data(contents.Read(0, (int)contents.Length));
                 case Size: return Number(contents.Length);
                 default: return null;
@@ -170,6 +170,11 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
 
         return Cons.From(header.Select(value => Term.I(value)));
     }
+
+    // Sparse length can exceed the signed bit count used by BitString.
+    // Check the actual reply before materializing its pages.
+    private bool FitsReply(long bytes)
+        => bytes <= (binary ? int.MaxValue / BitStringLayout.BitsPerByte : Array.MaxLength);
 
     private Term Data(byte[] payload)
     {

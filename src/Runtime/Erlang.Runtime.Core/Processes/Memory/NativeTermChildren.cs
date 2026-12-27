@@ -1,7 +1,7 @@
 namespace Erlang;
 
-// A two-edge Cons snapshot avoids a temporary Term[2]. Other term families
-// keep the exact existing eagerly materialized children array and ordering.
+// Snapshot both children of a cons or a tuple pair before iteration.
+// The other shapes retain their materialized children and original order.
 internal readonly struct NativeTermChildren
 {
     private readonly Term? head;

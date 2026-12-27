@@ -1,0 +1,312 @@
+{
+  "Partial": true,
+  "SelectedCount": 50,
+  "TotalCount": 11135,
+  "Blocks": [],
+  "ExactCases": [
+    "otp/local-file-managed",
+    "otp/local-file-original",
+    "otp/local-file-owner-managed",
+    "otp/local-file-owner-original",
+    "otp/local-file-relative-managed",
+    "otp/local-file-relative-original",
+    "otp/local-file-selection-and-access",
+    "otp/ram-file-linked",
+    "otp/ram-file-linked-owner",
+    "otp/ram-file-linked-sparse",
+    "otp/ram-file-managed",
+    "otp/ram-file-managed-owner",
+    "otp/ram-file-managed-sparse",
+    "otp/ram-file-selection",
+    "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+    "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+    "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+    "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+    "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+    "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+    "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+    "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+    "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+    "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+    "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+    "runtime/allocator-control/typed-request-and-backend-capability",
+    "runtime/binary-owned512/native-reference-retains-storage-through-owner-release",
+    "runtime/binary-owned512/real-shared-backing-roots-and-host-message-survival",
+    "runtime/binary-owned512/source-publication-and-rollback-root-provider",
+    "runtime/known-nodes/immutable-local-name-discovery",
+    "runtime/ordinary-binary-move/alias-chain-promotion-and-sweep",
+    "runtime/ordinary-binary-move/borrow-and-published-address",
+    "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+    "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+    "runtime/ordinary-binary-move/nif-resource-chain-address-and-retirement",
+    "runtime/ordinary-binary-move/portable-return-isolation-across-actors",
+    "runtime/ordinary-binary-move/portable-return-slice-copy-and-retirement",
+    "runtime/proc-lib-hibernate-bounded-sweep-then-resume-budget",
+    "runtime/proc-lib-hibernate-live-argument-arena-and-resume",
+    "runtime/proc-lib-hibernate-owned-guest-under-managed-root",
+    "runtime/proc-lib-hibernate-preserves-queued-messages-and-minor-count",
+    "runtime/proc-lib-hibernate-readonly-binary-limits-logger-and-retirement",
+    "runtime/proc-lib-hibernate-resume-reuses-owned-x-arguments",
+    "runtime/proc-lib-hibernate-warning-relocation-and-release",
+    "runtime/queue/core/shared-payload-and-tails-after-collection",
+    "runtime/resource514/construction-custody-rejects-new-backing-rollback",
+    "runtime/resource514/construction-hidden-physical-map-custody",
+    "runtime/resource514/construction-nested-empty-tuples",
+    "runtime/resource514/inline-bit-tree-shared-leases-and-collection",
+    "runtime/resource514/linear-construction-binary-visits-and-leases"
+  ],
+  "Passed": 50,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/ordinary-binary-move/alias-chain-promotion-and-sweep",
+      "Status": "Passed",
+      "Milliseconds": 526
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/portable-return-slice-copy-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/portable-return-isolation-across-actors",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/borrow-and-published-address",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/nif-resource-chain-address-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "otp/local-file-selection-and-access",
+      "Status": "Passed",
+      "Milliseconds": 368
+    },
+    {
+      "Name": "otp/local-file-managed",
+      "Status": "Passed",
+      "Milliseconds": 1613
+    },
+    {
+      "Name": "otp/local-file-original",
+      "Status": "Passed",
+      "Milliseconds": 8655
+    },
+    {
+      "Name": "otp/local-file-owner-managed",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "otp/local-file-owner-original",
+      "Status": "Passed",
+      "Milliseconds": 268
+    },
+    {
+      "Name": "otp/local-file-relative-managed",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "otp/local-file-relative-original",
+      "Status": "Passed",
+      "Milliseconds": 1017
+    },
+    {
+      "Name": "otp/ram-file-selection",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "otp/ram-file-managed",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "otp/ram-file-linked",
+      "Status": "Passed",
+      "Milliseconds": 291
+    },
+    {
+      "Name": "otp/ram-file-managed-owner",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "otp/ram-file-linked-owner",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "otp/ram-file-managed-sparse",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "otp/ram-file-linked-sparse",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-owned-guest-under-managed-root",
+      "Status": "Passed",
+      "Milliseconds": 1671
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-live-argument-arena-and-resume",
+      "Status": "Passed",
+      "Milliseconds": 562
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-preserves-queued-messages-and-minor-count",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-bounded-sweep-then-resume-budget",
+      "Status": "Passed",
+      "Milliseconds": 398
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-resume-reuses-owned-x-arguments",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-warning-relocation-and-release",
+      "Status": "Passed",
+      "Milliseconds": 1540
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-readonly-binary-limits-logger-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 522
+    },
+    {
+      "Name": "runtime/allocator-control/typed-request-and-backend-capability",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "runtime/queue/core/shared-payload-and-tails-after-collection",
+      "Status": "Passed",
+      "Milliseconds": 215
+    },
+    {
+      "Name": "runtime/known-nodes/immutable-local-name-discovery",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/resource514/linear-construction-binary-visits-and-leases",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/resource514/inline-bit-tree-shared-leases-and-collection",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "runtime/resource514/construction-nested-empty-tuples",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "runtime/resource514/construction-hidden-physical-map-custody",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/resource514/construction-custody-rejects-new-backing-rollback",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "runtime/binary-owned512/real-shared-backing-roots-and-host-message-survival",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "runtime/binary-owned512/source-publication-and-rollback-root-provider",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "runtime/binary-owned512/native-reference-retains-storage-through-owner-release",
+      "Status": "Passed",
+      "Milliseconds": 2
+    }
+  ]
+}

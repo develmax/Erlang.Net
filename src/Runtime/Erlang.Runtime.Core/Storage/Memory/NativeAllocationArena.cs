@@ -50,6 +50,19 @@ internal sealed class NativeAllocationArena(string allocator)
         }
     }
 
+    // A nonmoving full sweep can keep a live old slab as ordinary
+    // storage. Change its owner without freeing or resizing its cells.
+    internal void ReturnToHeap(nint address, nuint bytes)
+    {
+        lock (gate)
+        {
+            if (!spans.TryGetValue(address, out Entry span) || span.Bytes != bytes ||
+                span.Type != AllocatorGatherNames.OldHeapType)
+                throw new InvalidOperationException(AllocatorGatherNames.Membership);
+            spans[address] = span with { Type = AllocatorGatherNames.HeapType };
+        }
+    }
+
     internal unsafe nint Shrink(nint address, nuint bytes, bool promote)
     {
         lock (gate)
