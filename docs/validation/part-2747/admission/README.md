@@ -26,3 +26,20 @@ py -3 -B tools/Validation/Erlang.DescriptorPollVmValidation/verify-ci.py --expec
 Run the second check against a clean Git checkout of this commit using the checkout scope in the descriptor poll workflow. It reads the committed tree. The [local census](census.json) also bound the staged input list to real file contents before commit. The [raw bindings](bindings.json), [nested plans](plans.json) and [resource audit](resource.json) cover different scopes. These checks assess source identity. Guest behavior needs the separate [runtime comparisons](../INTEGRATION.md).
 
 The remote jobs on the parent and the local checks on the candidate are distinct. Check the current PR head and individual workflow results before integration.
+
+## Async plan caller
+
+The Windows [catalog job](https://github.com/develmax/Erlang.Net/actions/runs/52138606429/job/161221981515) reached the CI policy checks on `b8f9b0f0`. The positive integrated dependency test raised `PowerShell async source-plan pin differs`. That earlier failure also masked the expected ENV709 rejection. The [caller](../../../../tools/validate-async-microstates.ps1) still supplied the digest from the main snapshot at `3f59e389`. The [current plan](../../../../tools/Validation/Erlang.AsyncMicrostateValidation/source-plan.json) had different bytes.
+
+| Snapshot | SHA-256 of the raw plan |
+| --- | --- |
+| Main at integration | `429820CF7ED028A9FD05781BDE69B5AF234A15C7E85DE3C27A1509A0C3D6F19B` |
+| Feature branch | `357D8478F4FEE91A1F75EB8AF5EF07AB749F5DF26BDB607782C0DA7377D90FB4` |
+
+Checked all 100 entries, including lengths and each declared raw or LF-normalized digest, before changing the single literal. The guard continues to reject a stale or missing value. Use a clean checkout with the original directory structure.
+
+```powershell
+py -3 -B -m unittest discover -s tools/Validation/Erlang.CiReuse -p 'test_*.py' -v
+```
+
+The isolated reproduction had one failure and one error among 26 cases. After updating the caller, all 26 passed. The local harness ran the source-binding cases first because environment restoration by another test can drop empty Git configuration values from a Windows child process. An initial sparse checkout also omitted historical files under `docs/validation/native-gc825`. The full input set was present for the successful validation. This passive check did not launch the async observer or a native fixture. Remote workflow conclusions remain separate.
