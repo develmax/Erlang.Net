@@ -30,5 +30,8 @@ public sealed partial class ProcessRuntime
     internal bool OwnsVmConstantPool357(VmConstantPool pool)
         => ReferenceEquals(Volatile.Read(ref vmConstants357), pool);
 
+    internal Term OwnSpawnTail(ProcessContext context, int slot)
+        => VmConstants357.SpawnTail(context, slot);
+
     internal Task[] CloseVmConstants357() => Volatile.Read(ref vmConstants357)?.Close() ?? [];
 }

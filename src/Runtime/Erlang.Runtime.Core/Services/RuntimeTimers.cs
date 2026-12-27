@@ -311,6 +311,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
     private void Close()
     {
         disposed = true;
+        StopClockCorrection();
         foreach (RuntimeTimerEntry entry in timers.Values)
             RetireEntry(entry);
         timers.Clear();

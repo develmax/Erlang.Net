@@ -3,6 +3,12 @@ namespace Erlang;
 internal sealed partial class RuntimeAtomicsOwner
 {
     private readonly object gate = new();
+    private volatile NativeBlockPool? blocks;
+
+    internal NativeBlockPool? Blocks
+    {
+        set => blocks = value;
+    }
     private readonly Dictionary<AtomicsArray, LinkedListNode<AtomicsArray>> arrays = new();
     private readonly LinkedList<AtomicsArray> order = new();
     private int active;
@@ -51,7 +57,7 @@ internal sealed partial class RuntimeAtomicsOwner
     internal AtomicsArray Create(ulong length, bool signed)
     {
         // Caller already owns a full invocation lease, so runtime Close joins allocation/publication rollback too.
-        var array = new AtomicsArray(length, signed);
+        var array = new AtomicsArray(length, signed, blocks);
         try
         {
             var link = new LinkedListNode<AtomicsArray>(array);

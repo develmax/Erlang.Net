@@ -26,7 +26,12 @@ internal static class ProcLibStartup
 
     private static async ValueTask<Term> Start(ProcessContext context, IReadOnlyList<Term> arguments, bool link)
     {
-        var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(3).ToArray(), link);
+        var initialization = await ProcLib.PrepareSpawn(
+            context,
+            arguments.Take(3).ToArray(),
+            link,
+            arguments
+        );
         Term options = link ? Term.List(ProcLibStartupAtoms.Link, ProcLibStartupAtoms.Monitor) : Term.List(ProcLibStartupAtoms.Monitor);
         var spawned = context.Runtime.SpawnMonitorTraced(
             context,

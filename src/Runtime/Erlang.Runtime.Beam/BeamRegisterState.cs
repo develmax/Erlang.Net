@@ -97,6 +97,7 @@ internal sealed partial class BeamRegisterState : IDisposable, IMessageSendSourc
     {
         var frame = frames.Pop();
         owningContext?.PopBeamContinuation();
+
         return frame;
     }
 

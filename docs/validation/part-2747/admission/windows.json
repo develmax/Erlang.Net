@@ -1,0 +1,25 @@
+{
+  "baseline": "e401c60b11f43d1ed8fa7118d5b95e1f017ea0ef",
+  "job": 161135319653,
+  "artifact": 17976463236,
+  "failures": 39,
+  "reproduced": 39,
+  "files": [
+    {
+      "path": "docs/validation/part-2701/ordsets.json",
+      "rows": 15,
+      "historicalGitBlob": "53b6605fd55e957c4f2e38d289414dadc4037fc1",
+      "rawSha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02",
+      "initialCiAndCrlfSha256": "4D289B5705FF4BE84DCABC05D6236A168DF9A2B051590B42466CEE4A1408A4FA",
+      "newWindowsCheckoutSha256": "E04F0837575CC1651D6013BD025106740ACFBBEEBC73DA777F3D25CCCCCAFB02"
+    },
+    {
+      "path": "docs/validation/part-2732/audit.json",
+      "rows": 24,
+      "historicalGitBlob": "1651a99fcf8cd345fe1c17bf1c238f6f795cbaab",
+      "rawSha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE",
+      "initialCiAndCrlfSha256": "FEEE7332AB0BB2CAE6AA8E22B9456A1400A2C312FF12F4332C9972B7365C8CB4",
+      "newWindowsCheckoutSha256": "F7C056C1A0D846A78CAFED568CE4758625E3D8EE60F8D4A4D4686737495BF3FE"
+    }
+  ]
+}

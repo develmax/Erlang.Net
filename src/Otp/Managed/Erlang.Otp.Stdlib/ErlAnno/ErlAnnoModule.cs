@@ -20,13 +20,38 @@ internal static class ErlAnnoModule
                     );
             }
 
-            Add(1, New, FromTerm, ToTerm);
-            Add(1, IsAnno, Location, Line);
-            Add(1, Column, Generated, Text);
-            Add(1, Record, ErlAnnoNames.File, EndLocation);
+            Add(
+                1,
+                New,
+                FromTerm,
+                ToTerm
+            );
+            Add(
+                1,
+                IsAnno,
+                Location,
+                Line
+            );
+            Add(
+                1,
+                Column,
+                Generated,
+                Text
+            );
+            Add(
+                1,
+                Record,
+                ErlAnnoNames.File,
+                EndLocation
+            );
             Add(2, SetLine, SetLocation);
             Add(2, SetEndLocation, SetFile);
-            Add(2, SetGenerated, SetRecord, SetText);
+            Add(
+                2,
+                SetGenerated,
+                SetRecord,
+                SetText
+            );
         });
 
     private static bool ValidLocation(Term value) => value switch
@@ -75,7 +100,12 @@ internal static class ErlAnnoModule
         if (ValidLocation(anno))
             return key == Location ? anno : fallback;
 
-        return await Find(context, anno, key, fallback);
+        return await Find(
+            context,
+            anno,
+            key,
+            fallback
+        );
     }
 
     private static async ValueTask<Term> Find(

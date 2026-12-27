@@ -9,6 +9,7 @@ internal sealed class RuntimeNormalBarrierRequest : IDisposable
     internal LinkedListNode<RuntimeNormalBarrierRequest> Node696 { get; }
     internal TaskCompletionSource Ready696 { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal bool Granted696 { get; set; }
+    internal bool RetainReductionTurn { get; init; }
 
     internal RuntimeNormalBarrierRequest(RuntimeActorDispatcher dispatcher, RuntimeProcessTaskScheduler scheduler)
     {

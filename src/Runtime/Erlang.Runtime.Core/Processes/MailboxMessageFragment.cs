@@ -6,6 +6,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     private readonly object closeGate = new();
     private readonly ProcessTermHeap heap;
     private readonly bool ownsHeap;
+    private readonly int sequenceSlot;
     private ProcessTermFrame? frame;
     private Task? closing;
     internal ProcessTermHeap HeapOwner => heap;
@@ -19,6 +20,12 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         if (!ownsHeap) Volatile.Read(ref frame)?.ReleaseRecipientRoots();
     }
 
+    internal void ReleaseSequenceRoot()
+    {
+        if (!ownsHeap && sequenceSlot >= 0)
+            Volatile.Read(ref frame)?.ReleaseRecipientSequenceRoot(sequenceSlot);
+    }
+
     internal ProcessTermHeapSnapshot StorageSnapshot => heap.Snapshot;
 
     private MailboxMessageFragment(
@@ -26,7 +33,8 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         ProcessTermFrame frame,
         Term value,
         bool ownsHeap,
-        SequenceTraceToken? token = null
+        SequenceTraceToken? token = null,
+        int sequenceSlot = -1
     )
     {
         this.heap = heap;
@@ -34,6 +42,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         this.frame = frame;
         Value = value;
         Token = token;
+        this.sequenceSlot = sequenceSlot;
     }
 
     internal static async ValueTask<MailboxMessageFragment> RetainSameHeapAsync(ProcessContext context, Term source)
@@ -145,7 +154,8 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
                 frame,
                 frame.Read(valueSlot),
                 ownsHeap,
-                token
+                token,
+                tokenSlot
             );
         }
         catch (Exception original)

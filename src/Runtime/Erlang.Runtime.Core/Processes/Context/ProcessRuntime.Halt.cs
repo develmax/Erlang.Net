@@ -107,7 +107,6 @@ public sealed partial class ProcessRuntime
             names.Clear();
             aliases.Clear();
             ClearMonitors641();
-            spawnRequests.Clear();
             foreach (ProcessContext process in stopped)
             {
                 processSlots.Remove(process.Self);

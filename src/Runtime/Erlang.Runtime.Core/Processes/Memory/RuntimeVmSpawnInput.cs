@@ -8,17 +8,20 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
     private RuntimeProcessPayload? prepared;
     private int preparation, claimed, closed;
     private readonly bool connected;
+    private long sequenceResetRevision;
 
     private RuntimeVmSpawnInput(
         string? module,
         string? function,
         Term callback,
-        IReadOnlyList<Term> arguments
+        Term arguments
     )
     {
         this.module = module;
         this.function = function;
-        source = Term.Tuple(callback, Cons.From(arguments));
+        // Retain the actual spine until the ordinary payload capture. A
+        // reconstructed list would have lost its literal tail and lease.
+        source = Term.Tuple(callback, arguments);
     }
 
     private RuntimeVmSpawnInput(string module, string function, RuntimeProcessPayload source641)
@@ -36,7 +39,7 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
         RuntimeProcessPayload source641
     ) => new RuntimeVmSpawnInput(module, function, source641).Invoke641;
 
-    internal static Func<ProcessContext, ValueTask<Term>> Mfa641(string module, string function, IReadOnlyList<Term> arguments)
+    internal static Func<ProcessContext, ValueTask<Term>> Mfa641(string module, string function, Term arguments)
         => new RuntimeVmSpawnInput(
             module,
             function,
@@ -49,7 +52,7 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
             null,
             null,
             callback,
-            arguments
+            Cons.From(arguments)
         ).Invoke641;
 
     internal static IDisposable? PrepareBody641(ProcessRuntime runtime, Func<ProcessContext, ValueTask<Term>> body, bool outsideGate)
@@ -89,6 +92,7 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
             bridge = RuntimeProcessPayload.Reserve641(context.Runtime, context);
             bridge.CloseAfter641(original.Completion641);
             prepared = adopted;
+            sequenceResetRevision = context.Mailbox.SequenceResetRevision;
             context.VmSpawnInput641 = this;
             Volatile.Write(ref claimed, 1);
             original.Close641();
@@ -118,7 +122,8 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
                         child,
                         values.Items[1],
                         token,
-                        false
+                        false,
+                        sequenceResetRevision
                     );
             }
         }
@@ -135,7 +140,8 @@ internal sealed class RuntimeVmSpawnInput : IDisposable
                 module,
                 function!,
                 arguments,
-                input
+                input,
+                values.Items[1]
             );
     }
 

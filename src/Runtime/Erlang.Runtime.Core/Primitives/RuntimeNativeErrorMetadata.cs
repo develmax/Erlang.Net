@@ -47,23 +47,28 @@ internal static class RuntimeNativeErrorMetadata
             Shape.ErrorInfo
         );
 
-    // Narrow observed partition: only failures of the native option operation
-    // inside a source-proven wrapper try clause. Other partitions remain open.
+    // Prefer an explicitly admitted original image. A managed VM has the
+    // source locations of the corresponding OTP 29.2.1 wrapper clauses.
     internal static Term? SpawnOptionLocation(ProcessContext context, IReadOnlyList<Term> arguments, bool badOption)
     {
         RuntimeNativeMetadataImage? image = context.Runtime.NativeMetadataImage527;
-        if (image is null || !badOption) return null;
+        // Direct BIF failures carry only the error_info tuple.
+        if (arguments.Count == 4) return null;
         bool inherited = arguments.Count switch
         {
             2 => arguments[0] is FunctionTerm,
-            3 => arguments[0] is Atom node && (node.Name == context.Runtime.Node || arguments[1] is FunctionTerm { Arity: 0 }),
+            3 => arguments[0].Equals(Term.A(context.Runtime.Node)) || arguments[1] is FunctionTerm { Arity: 0 },
             5 => arguments[0] is Atom node && node.Name == context.Runtime.Node && arguments[1] is Atom && arguments[2] is Atom
                 && (arguments[3] is Cons or Nil) && (arguments[4] is Cons or Nil),
             _ => false
         };
 
-        return inherited ? image.InheritedErrorLocation545 : null;
+        if (inherited) return image?.InheritedErrorLocation545 ?? ErlangErrorHelperMetadata.InheritedInfo;
+        if (arguments.Count == 5 && arguments[0] is Atom remote && remote.Name != context.Runtime.Node
+            && arguments[1] is Atom && arguments[2] is Atom && badOption)
+            return image?.BadargCauseLocation545 ?? PortErrorSourceLocations.BadArgumentWithCause;
 
+        return image?.BadargInfoLocation545 ?? ErlangErrorHelperMetadata.BadArgumentWithInfo;
     }
 
     private enum Shape

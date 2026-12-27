@@ -3,6 +3,12 @@ namespace Erlang;
 internal sealed partial class RuntimeCountersOwner
 {
     private readonly object gate = new();
+    private volatile NativeBlockPool? blocks;
+
+    internal NativeBlockPool? Blocks
+    {
+        set => blocks = value;
+    }
     private readonly Dictionary<CountersArray, LinkedListNode<CountersArray>> arrays = new();
     private readonly LinkedList<CountersArray> order = new();
     private int active;
@@ -51,7 +57,7 @@ internal sealed partial class RuntimeCountersOwner
     internal CountersArray Create(ulong length, int lanes)
     {
         // Caller already owns a full invocation lease, so runtime Close joins allocation/publication rollback too.
-        var array = new CountersArray(length, lanes);
+        var array = new CountersArray(length, lanes, blocks);
         try
         {
             var link = new LinkedListNode<CountersArray>(array);

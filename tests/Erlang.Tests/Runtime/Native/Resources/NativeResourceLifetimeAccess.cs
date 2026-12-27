@@ -63,7 +63,12 @@ internal static class NativeResourceLifetimeAccess
         return (provider, bindings, owner);
     }
 
-    internal static object Allocate(ProcessRuntime runtime, object provider, nint destructor, int bytes = PayloadBytes)
+    internal static object Allocate(
+        ProcessRuntime runtime,
+        object provider,
+        nint destructor,
+        int bytes = PayloadBytes
+    )
     {
         object domain = Property(runtime, Domain);
         object type = Call(

@@ -1,6 +1,8 @@
 # Project progress
 
-[PR 175 integration](validation/merge-pr-175/README.md) includes main through `3f59e3890b6fe0e9a06315b6a41ffa6d06175837`. The [catalog](validation/merge-pr-175/full.json) passed 10,794 tests. Registration remains at 2,034 direct exports in 51 modules. The [handoff](remaining-work/AUTONOMOUS_PROGRESS.md) separates the isolated work for Part 2747.
+[Part 2747](validation/part-2747/README.md) adds erl_tracer, scheduler and seq_trace. Direct coverage rises by 19 exports to 2,053 of 43,369 in 54 modules across five libraries. The [Release catalog](validation/part-2747/full.json) passes 10,924 cases on a single set of binaries. The [run history](validation/part-2747/development.json) retains the failed attempts. The [checkpoint](remaining-work/AUTONOMOUS_PROGRESS.md) lists remaining physical allocation, tracing and lifecycle work.
+
+[PR 175 integration](validation/merge-pr-175/README.md) includes main through `3f59e3890b6fe0e9a06315b6a41ffa6d06175837`. The [catalog](validation/merge-pr-175/full.json) passed 10,794 tests. Registration remains at 2,034 direct exports in 51 modules.
 
 [Part 2746](validation/part-2746/README.md) brings direct registration to 2,034 of 43,369 API entries in 51 modules. The eight additions cover 255 exports across collections, calendar and ETS graphs. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) tracks standalone acceptance separately. The change also corrects the measured Windows local time and ETS iteration differences and reduces allocations in BEAM source locations and two-child construction.
 

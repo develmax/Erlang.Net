@@ -12,12 +12,33 @@ internal sealed partial class ProcessTermFrame : IDisposable
 
     internal IEnumerable<Term> Roots => values.Values;
     private volatile bool recipientReleased;
+    private volatile int retiredSequenceSlot = -1;
 
     // The last queue/selector lease can expire under a mailbox monitor.
     // No heap lock, disposal or native callback is allowed there. Physical
     // cleanup stays with the existing retirement worker.
     internal void ReleaseRecipientRoots() => recipientReleased = true;
-    internal IEnumerable<Term> CollectionRoots => recipientReleased ? Array.Empty<Term>() : Roots;
+
+    internal void ReleaseRecipientSequenceRoot(int slot) => retiredSequenceSlot = slot;
+
+    internal IEnumerable<Term> CollectionRoots
+    {
+        get
+        {
+            if (recipientReleased) return Array.Empty<Term>();
+            int retired = retiredSequenceSlot;
+
+            return retired < 0 ? Roots : RemainingRoots(retired);
+        }
+    }
+
+    private IEnumerable<Term> RemainingRoots(int retired)
+    {
+        foreach (var pair in values)
+            if (pair.Key != retired)
+                yield return pair.Value;
+    }
+
     internal bool IsDisposed => disposed;
 
     internal ProcessTermSequence? BorrowedBlock { get; private set; }
@@ -119,7 +140,8 @@ internal sealed partial class ProcessTermFrame : IDisposable
         SetLocalGraph507(slot, imported.Value);
     }
 
-    internal PreparedHeapImport PrepareImport(Term portable) => owner.PrepareHeapImport(this, portable);
+    internal PreparedHeapImport PrepareDictionaryImport(Term portable, bool reuseExport)
+        => owner.PrepareHeapImport(this, portable, reuseExport);
 
     private void ValidateSlot(int slot)
     {

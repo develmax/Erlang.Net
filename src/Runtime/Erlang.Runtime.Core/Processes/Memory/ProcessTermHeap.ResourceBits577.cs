@@ -100,7 +100,7 @@ internal sealed partial class ProcessTermHeap
             NativeOffheapHeader binRef = RequireNativeOffheapHeader576(descriptor.BinRef.Block, NativeOffheapKind.BinaryReference);
             int offset = block.AllocationOffset526;
             nuint origin = block.Slab.Cells.ReadNumeric556(offset + ResourceBinaryNames.OriginWord);
-            if (origin != ((nuint)ReadNativeOffheapAddress576(binRef.Block, NativeOffheapKind.BinaryReference) | ResourceBinaryNames.BoxedTag))
+            if (origin != ((nuint)binRef.Address | ResourceBinaryNames.BoxedTag))
                 throw new InvalidOperationException(ResourceBinaryNames.Invalid);
             nuint baseFlags = block.Slab.Cells.ReadNumeric556(offset + ResourceBinaryNames.BaseWord);
             nuint start = block.Slab.Cells.ReadNumeric556(offset + ResourceBinaryNames.StartWord);

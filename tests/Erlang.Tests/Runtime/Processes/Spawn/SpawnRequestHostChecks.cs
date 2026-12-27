@@ -17,6 +17,7 @@ internal static class SpawnRequestHostChecks
         {
             try
             {
+                context.TrapExits = true;
                 for (int index = 0; index < SpawnRequestHostParameters.RaceAttempts; index++)
                 {
                     var ready = new TaskCompletionSource<ProcessContext>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -43,13 +44,16 @@ internal static class SpawnRequestHostChecks
                         Cons.From([Term.A(ProcessSpawnOptionNames.Link), Term.A(ProcessSpawnOptionNames.Monitor)])
                     );
                     ProcessContext childContext = await ready.Task.WaitAsync(SpawnRequestHostParameters.Timeout);
+                    // Local creation is complete as the BIF returns, even
+                    // before the first mailbox read. The pending distributed
+                    // case is covered by PendingSpawnRequestChecks.
                     Require((await runtime.Modules.Call(
                         context,
                         ErlangModuleNames.Module,
                         ErlangModuleNames.Demonitor,
                         reference,
                         Cons.From([Term.A(SpawnRequestHostParameters.MonitorInfoOption)])
-                    )).Equals(Term.A(ErlangBooleanAtoms.False)));
+                    )).Equals(Term.A(ErlangBooleanAtoms.True)));
                     var foreignResult = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
                     var foreign = runtime.Spawn(async other =>
                     {
@@ -68,15 +72,25 @@ internal static class SpawnRequestHostChecks
                         ErlangModuleNames.Module,
                         ProcessSpawnRequestNames.AbandonFunction,
                         reference
-                    )).Equals(Term.A(ErlangBooleanAtoms.True)));
+                    )).Equals(Term.A(ErlangBooleanAtoms.False)));
                     Require((await runtime.Modules.Call(
                         context,
                         ErlangModuleNames.Module,
                         ProcessSpawnRequestNames.AbandonFunction,
                         reference
                     )).Equals(Term.A(ErlangBooleanAtoms.False)));
+                    var reply = await context.ReceiveAsync<Term>(item => item, SpawnRequestHostParameters.Timeout);
+                    Require(Term.Tuple(
+                        Term.A(ProcessSpawnRequestNames.DefaultTag),
+                        reference,
+                        Term.A(ProcessSpawnRequestNames.Success),
+                        childContext.Self
+                    ).Equals(reply));
+                    runtime.Send(childContext.Self, Term.A(SpawnRequestHostParameters.Release));
                     release.SetResult();
-                    Require((await observed.Task.WaitAsync(SpawnRequestHostParameters.Timeout))!.Equals(Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), context.Self, Term.A(ProcessSpawnRequestNames.Abandoned))));
+                    Require(Term.A(SpawnRequestHostParameters.Release).Equals(await observed.Task.WaitAsync(SpawnRequestHostParameters.Timeout)));
+                    var exit = await context.ReceiveAsync<Term>(item => item, SpawnRequestHostParameters.Timeout);
+                    Require(Term.Tuple(Term.A(ProcessMessageTags.LinkedExit), childContext.Self, Term.A(ProcessExitReasons.Normal)).Equals(exit));
                     await WaitForDeath(runtime, childContext.Self).WaitAsync(SpawnRequestHostParameters.Timeout);
                     Require(context.Mailbox.Count == 0);
                     Require(!runtime.IsAlive(childContext.Self));

@@ -14,6 +14,7 @@ public sealed partial class ProcessRuntime
         {
             ObjectDisposedException.ThrowIf(ownedTermOwnersClosing506, this);
             ownedTermOwners506.Add(context, context.TermHeap506);
+            context.TermHeap506.EnsureInitialCapacity();
         }
     }
 

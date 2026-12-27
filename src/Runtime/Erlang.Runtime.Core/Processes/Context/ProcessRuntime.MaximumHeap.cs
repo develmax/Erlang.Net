@@ -4,7 +4,12 @@ public sealed partial class ProcessRuntime
 {
     // Check only from the running actor, outside signal and mailbox locks.
     // Never force a moving collection at a reduction checkpoint.
-    internal void CheckMaximumHeap(ProcessContext context, bool afterCollection = false, ulong collectionBudget = 0, Term? beforeSweep = null)
+    internal void CheckMaximumHeap(
+        ProcessContext context,
+        bool afterCollection = false,
+        ulong collectionBudget = 0,
+        Term? beforeSweep = null
+    )
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate) || context.Terminated)
@@ -44,12 +49,26 @@ public sealed partial class ProcessRuntime
                 // The asynchronous system logger may read the notice after
                 // the process and its BEAM line-table frame have retired.
                 var trace = OwnedTermDetachedCopy.Copy(this, context.SnapshotCurrentStackTrace());
-                var args = Term.List(context.Self, new Integer(limit.Size), new Integer(total),
-                    CoreModules.Boolean(limit.Kill == true), CoreModules.Boolean(true),
-                    Term.I(context.Mailbox.Count), info, trace);
-                DeliverVmNotice(context, Term.Tuple(
-                    Term.A(DebugInternalNames.Log), Term.A(DebugInternalNames.Error),
-                    Term.String(ProcessHeapLimit.WarningFormat), args, EmulatorMetadata(context, DebugInternalNames.Error)));
+                var args = Term.List(
+                    context.Self,
+                    new Integer(limit.Size),
+                    new Integer(total),
+                    CoreModules.Boolean(limit.Kill == true),
+                    CoreModules.Boolean(true),
+                    Term.I(context.Mailbox.Count),
+                    info,
+                    trace
+                );
+                DeliverVmNotice(
+                    context,
+                    Term.Tuple(
+                        Term.A(DebugInternalNames.Log),
+                        Term.A(DebugInternalNames.Error),
+                        Term.String(ProcessHeapLimit.WarningFormat),
+                        args,
+                        EmulatorMetadata(context, DebugInternalNames.Error)
+                    )
+                );
             }
         }
         finally

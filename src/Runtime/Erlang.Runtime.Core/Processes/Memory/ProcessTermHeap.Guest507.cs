@@ -18,12 +18,28 @@ internal sealed partial class ProcessTermHeap
         null
     );
 
+    internal Term AdoptFormatter(
+        Term source,
+        ProcessTermConstruction construction,
+        PreparedMapGraph maps,
+        PreparedMapGraphUse admitted,
+        ProcessTermSlab fragment
+    ) => AdoptGuestCore800(
+        source,
+        construction,
+        maps,
+        admitted,
+        null,
+        fragment
+    );
+
     private Term AdoptGuestCore800(
         Term source,
         ProcessTermConstruction? construction,
         PreparedMapGraph? maps,
         PreparedMapGraphUse? admitted,
-        Dictionary<Term, Term>? literalCopies800
+        Dictionary<Term, Term>? literalCopies800,
+        ProcessTermSlab? formatterFragment = null
     )
     {
         if (literalCopies800 is not null && LiteralDomain800 is not { IsSealed800: false })
@@ -111,7 +127,8 @@ internal sealed partial class ProcessTermHeap
                     mapPlan,
                     construction ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan),
                     frame.Built,
-                    admitted?.For(mapPlan) ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan)
+                    admitted?.For(mapPlan) ?? throw new InvalidOperationException(MapRoutingNames.MissingPlan),
+                    formatterFragment
                 )
                 : frame.Source is BitString binary
                 ? CanOwnHeapBitString(binary)
@@ -147,7 +164,7 @@ internal sealed partial class ProcessTermHeap
                 ? CreatePidReference775(pidReference, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
                 : frame.Source is ReferenceTerm reference
                 ? CreateReference562(reference, construction ?? throw new InvalidOperationException(ProcessTermConstructionNames.InvalidCustody))
-                : frame.Source is Cons ? CreateCons(frame.Built[0], frame.Built[1]) : CreateTuple(frame.Built);
+                : frame.Source is Cons ? CreateCons(frame.Built[0], frame.Built[1]) : CreateTupleOn(frame.Built, formatterFragment);
             if (frame.MapPlan is null && frame.NodePlan526 is null && frame.BitmapPlan785 is null && frame.Source is not (FloatTerm or Integer or BitString)
                 && !IsLocalPidReference775(frame.Source) && !IsOrdinaryLocalReference562(frame.Source) && !IsNativeMagicReference576(frame.Source))
                 construction?.Publish(built);

@@ -2,13 +2,18 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
-    private ulong youngBinaryLimit;
-    private ulong oldBinaryLimit;
+    private ulong youngBinaryLimit = ResourcePolicyNames.InitialBinaryHeapWords;
+    private ulong oldBinaryLimit = ResourcePolicyNames.InitialBinaryHeapWords;
     private ulong retainedYoungBinaryWords;
     private ulong retainedOldBinaryWords;
 
     private ulong YoungBinaryWords => retainedYoungBinaryWords + BinaryPressureWords;
-    internal bool OldBinaryHeapFull => retainedOldBinaryWords >= Math.Max(MinimumBinaryHeapWords, oldBinaryLimit);
+    internal bool OldBinaryHeapFull => retainedOldBinaryWords >= oldBinaryLimit;
+
+    // Writable BinRefs and external identifiers also use this header table.
+    private bool HasOffHeapHeaders()
+        => YoungBinaryWords != 0 || retainedOldBinaryWords != 0 ||
+            magicAddresses576.Values.Any(static header => header.Published);
 
     // A full sweep resizes the old virtual heap from the young pressure
     // before sweeping. Minor promotion changes occupancy but not that limit.
@@ -33,7 +38,7 @@ internal sealed partial class ProcessTermHeap
 
     private ulong NextBinaryLimit(ulong used, ulong previous)
     {
-        ulong size = Math.Max(previous, MinimumBinaryHeapWords);
+        ulong size = previous;
         if (used < size / 4) return Math.Max(MinimumBinaryHeapWords, size / 2);
         // Preserve the integer divisions at the growth boundary.
         while (used / 3 > size / 4)
@@ -43,6 +48,6 @@ internal sealed partial class ProcessTermHeap
             size = next;
         }
 
-        return size;
+        return Math.Max(MinimumBinaryHeapWords, size);
     }
 }

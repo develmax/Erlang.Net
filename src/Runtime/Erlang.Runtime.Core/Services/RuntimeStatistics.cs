@@ -13,7 +13,9 @@ internal sealed partial class RuntimeStatistics
     private BigInteger previousWallClock;
     private BigInteger previousUserCpu;
 
-    internal void RecordReductions(int count) => reductions.Record(count);
+    internal void CommitProcessReductions(long count, bool dirty) => reductions.Commit(count, dirty);
+
+    internal void CommitNormalReductions(ref long pending) => reductions.CommitNormal(ref pending);
 
     public Term Sample(string key)
     {

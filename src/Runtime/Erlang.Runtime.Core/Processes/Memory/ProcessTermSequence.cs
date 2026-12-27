@@ -19,7 +19,8 @@ internal sealed class ProcessTermSequence(
     bool immutableNoBinaryClosure192 = false,
     bool emptyLiteralCapture200 = false,
     bool immutableLiteralEdges397 = false,
-    bool immutableNativePublishedClosure441 = false
+    bool immutableNativePublishedClosure441 = false,
+    bool dictionaryPair = false
 ) : IOwnedFloatStorage, IOwnedIntegerStorage, IOwnedReferenceStorage, IOwnedResourceBitsStorage, IOwnedHeapBitStringStorage, IOwnedFunctionStorage, IOwnedExternalIdentifierStorage, IOwnedNativeRecordStorage
 {
     // Immutable construction certificate for Cons-only/immediate-leaf chains.
@@ -59,6 +60,7 @@ internal sealed class ProcessTermSequence(
     // Set only by the typed token allocator. An uncertified ordinary tuple
     // is not a mutable state capability merely because its shape matches.
     internal bool IsMutableSequenceToken814 { get; } = mutableSequenceToken814;
+    internal bool IsPrivateDictionaryPair { get; } = dictionaryPair;
 
     // Constructor proof for EMPTY native-header/binary descendant discovery
     // only. Literal custody, validation and real collectors still walk edges.
@@ -69,7 +71,7 @@ internal sealed class ProcessTermSequence(
     internal bool HasImmutableReadonlyCaptureClosure138 { get; } = immutableReadonlyCaptureClosure138;
 
     public object Owner => owner;
-    internal bool SourceLocationMetadata { get; set; }
+    internal bool SourceLocationMetadata => Slab.SourceLocations;
     public long Identity { get; } = identity;
     public int Count { get; } = length;
     internal ProcessTermSlab Slab { get; private set; } = slab;

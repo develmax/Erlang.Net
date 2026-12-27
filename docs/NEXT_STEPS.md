@@ -1,6 +1,8 @@
 # Next steps
 
-After [integration with main](validation/merge-pr-175/README.md), replay the isolated copying, runtime flag, scheduler binding and process lifecycle changes against this tree. Check both backend selections, existing physical limits and the signed and unsigned allocator thresholds before updating the [register](remaining-work/divergences.json).
+Continue from [Part 2747](validation/part-2747/README.md). Bind the remaining six allocator selections to physical storage, test retirement under failure and replay the 48 threshold rows in both profiles. Trace process ownership through hibernation, startup, local exit and handoff. Check original atom order and costs at the same call boundary. Integrate sofs, Core Erlang and filesystem modules, then remeasure generated C# against its manifest and the stripped build before publishing any counts. Keep [each open signature](remaining-work/divergences.json) tied to its full acceptance criteria.
+
+## Earlier plans
 
 Continue from [Part 2746](validation/part-2746/README.md). Check the process memory and reduction changes against identical entry paths in OTP and Erlang.Net. Include exception and dictionary fragments, minor promotion, heap minima, signal delivery, process info and scheduler observations. Keep [all inherited cases](remaining-work/divergences.json) and raw failed comparisons. Then integrate sets of sets, compiler syntax trees and filesystem dependencies as described in the [backlog](remaining-work/AUTONOMOUS_PROGRESS.md).
 

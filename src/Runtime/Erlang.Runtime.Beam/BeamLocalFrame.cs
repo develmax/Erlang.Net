@@ -56,7 +56,11 @@ internal sealed partial class BeamLocalFrame : IDisposable
         try
         {
             if (context is not null && context.OwnedExecutionEnabled683)
+            {
+                if (frameStorage is not null && slots != 0)
+                    context.TermHeap506.EnsureBeamStackCapacity();
                 ownedRoots = new(context, slots);
+            }
         }
         catch
         {

@@ -162,37 +162,59 @@ internal static class ResourceBinaryChecks
     {
         var runtime = fixture.Runtime;
         var reference = (Term)Call(Get(runtime, "ReferenceResources"), "MakeNativeResource524", fixture.Payload)!;
-        var binary = (Term)Call(fixture.DomainObject, Binary, fixture.Payload, fixture.Address, (nuint)100)!;
+        var binary = (Term)Call(
+            fixture.DomainObject,
+            Binary,
+            fixture.Payload,
+            fixture.Address,
+            (nuint)100
+        )!;
         foreach (var value in new[] { reference, binary })
-        foreach (var (shared, size) in new[] { (false, 10000), (true, 10000), (true, 200000) })
-        {
-            var actor = runtime.Spawn(async context =>
+            foreach (var (shared, size) in new[] { (false, 10000), (true, 10000), (true, 200000) })
             {
-                var policy = new MapTerm(new Dictionary<Term, Term>
+                var actor = runtime.Spawn(async context =>
                 {
-                    [Term.A("size")] = Term.I(size),
-                    [Term.A("include_shared_binaries")] = Term.A(shared ? "true" : "false"),
-                    [Term.A("error_logger")] = Term.A("false")
-                });
-                await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("max_heap_size"), policy);
-                var heap = Get(context, Heap);
-                using var frame = (IDisposable)Call(heap, Enter)!;
-                Call(frame, Adopt, Slot(frame), value);
-                Check((ulong)Get(heap, "BinaryPressureWords") == 131077);
-                await runtime.Modules.Call(context, "erlang", "garbage_collect");
-                Check((ulong)Call(heap, "SharedBinaryWords")! == 131077);
-                var info = (TupleTerm)await runtime.Modules.Call(context, "erlang", "process_info",
-                    context.Self, Term.A("binary"));
-                var rows = Cons.Items(info.Items[1]).Cast<TupleTerm>().ToArray();
-                Check(value == reference ? rows.Length == 0 :
-                    rows.Length == 1 && rows[0].Items[1].Equals(Term.I(1048616)));
+                    var policy = new MapTerm(new Dictionary<Term, Term>
+                    {
+                        [Term.A("size")] = Term.I(size),
+                        [Term.A("include_shared_binaries")] = Term.A(shared ? "true" : "false"),
+                        [Term.A("error_logger")] = Term.A("false")
+                    });
+                    await runtime.Modules.Call(
+                        context,
+                        "erlang",
+                        "process_flag",
+                        Term.A("max_heap_size"),
+                        policy
+                    );
+                    var heap = Get(context, Heap);
+                    using var frame = (IDisposable)Call(heap, Enter)!;
+                    Call(
+                        frame,
+                        Adopt,
+                        Slot(frame),
+                        value
+                    );
+                    Check((ulong)Get(heap, "BinaryPressureWords") == 131077);
+                    await runtime.Modules.Call(context, "erlang", "garbage_collect");
+                    Check((ulong)Call(heap, "SharedBinaryWords")! == 131077);
+                    var info = (TupleTerm)await runtime.Modules.Call(
+                        context,
+                        "erlang",
+                        "process_info",
+                        context.Self,
+                        Term.A("binary")
+                    );
+                    var rows = Cons.Items(info.Items[1]).Cast<TupleTerm>().ToArray();
+                    Check(value == reference ? rows.Length == 0 :
+                        rows.Length == 1 && rows[0].Items[1].Equals(Term.I(1048616)));
 
-                return Nil.Value;
-            });
-            var reason = await actor.Completion.WaitAsync(Deadline);
-            if (!reason.Equals(Term.A(shared && size == 10000 ? "killed" : "normal")))
-                throw new InvalidOperationException($"Resource {value.GetType().Name}, shared={shared}, limit={size}, exit={reason}");
-        }
+                    return Nil.Value;
+                });
+                var reason = await actor.Completion.WaitAsync(Deadline);
+                if (!reason.Equals(Term.A(shared && size == 10000 ? "killed" : "normal")))
+                    throw new InvalidOperationException($"Resource {value.GetType().Name}, shared={shared}, limit={size}, exit={reason}");
+            }
     }
 
     private static Task CheckSliceGenerations() => Run(async fixture =>
@@ -573,7 +595,12 @@ internal static class ResourceBinaryChecks
             InitialCount = Convert.ToInt64(Get(Call(DomainObject, DomainSnapshot)!, LiveCount));
             var provider = NativeResourceLifetimeAccess.Provider(Runtime);
             bindings = provider.Bindings;
-            Payload = NativeResourceLifetimeAccess.Allocate(Runtime, provider.Provider, 0, bytes);
+            Payload = NativeResourceLifetimeAccess.Allocate(
+                Runtime,
+                provider.Provider,
+                0,
+                bytes
+            );
             Address = (nint)Get(Payload, ResourceBinaryTestNames.Pointer);
             Marshal.Copy(
                 Data,

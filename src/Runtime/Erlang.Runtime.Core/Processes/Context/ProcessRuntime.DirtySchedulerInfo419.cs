@@ -2,6 +2,24 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
+    internal Term ChangeDirtyCpuOnline(ProcessContext context, Term value)
+    {
+        int count = ProcessSchedulerValues.Parse(value, dirtyCpuSchedulerCount);
+        DirtyNativeOwner owner;
+        lock (gate)
+        {
+            RequireEtsFoundationActor(context);
+            context.Cancellation.ThrowIfCancellationRequested();
+            owner = GetDirtyNativeOwner419();
+        }
+
+        return Term.I(actorDispatcher.ChangeDirtyCpuOnline(owner, count));
+    }
+
+    // The dispatcher holds the scheduler lock, so this must not take the runtime gate.
+    internal void ScaleDirtyCpuOnline(int previous, int requested)
+        => dirtyNative419!.ScaleCpuOnline(ActorDispatchCapacity, previous, requested);
+
     internal bool TryDirtySchedulerInfo419(ProcessContext context, Term query, out Term result)
     {
         result = Nil.Value;
@@ -25,8 +43,12 @@ public sealed partial class ProcessRuntime
         // Queries admit the configured physical lanes too. Counts therefore
         // never borrow normal dispatcher capacity or claim nonexistent lanes.
         owner.EnsureStarted();
-        result = Term.I(atom.Name == DirtyNativeSchedulerNames.Io
-            ? owner.IoWorkerCount522 : DirtyNativeSchedulerNames.WorkersPerKind);
+        result = Term.I(atom.Name switch
+        {
+            DirtyNativeSchedulerNames.Io => owner.IoWorkerCount522,
+            DirtyNativeSchedulerNames.CpuOnline => owner.CpuWorkersOnline,
+            _ => owner.CpuWorkerCount
+        });
 
         return true;
     }

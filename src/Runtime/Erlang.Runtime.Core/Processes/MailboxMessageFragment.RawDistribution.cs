@@ -42,7 +42,8 @@ internal sealed partial class MailboxMessageFragment
                 frame,
                 frame.Read(valueSlot),
                 ownsHeap,
-                token
+                token,
+                rawSlot
             );
         }
         catch (Exception primary)

@@ -42,7 +42,13 @@ internal static class Base64Module
         bool mime = name is MimeDecode or MimeDecodeToString;
         bool encode = name is Encode or EncodeToString;
         var output = new List<byte>();
-        var decoder = new Decoder(output, alphabet, padding, mime, asList);
+        var decoder = new Decoder(
+            output,
+            alphabet,
+            padding,
+            mime,
+            asList
+        );
         int bits = 0;
         int pending = 0;
 
@@ -51,6 +57,7 @@ internal static class Base64Module
             if (!encode)
             {
                 decoder.Accept(value);
+
                 return;
             }
 
@@ -101,7 +108,13 @@ internal static class Base64Module
         return asList ? Cons.From(output.Select(value => (Term)Term.I(value))) : new BitString(output.ToArray());
     }
 
-    private sealed class Decoder(List<byte> output, string alphabet, bool padding, bool mime, bool asList)
+    private sealed class Decoder(
+        List<byte> output,
+        string alphabet,
+        bool padding,
+        bool mime,
+        bool asList
+    )
     {
         private const int Equal = -2;
         private readonly int[] digits = new int[4];
@@ -120,6 +133,7 @@ internal static class Base64Module
                 {
                     if (digit == Equal && count >= 2)
                         ended = true;
+
                     return;
                 }
                 ended = false;

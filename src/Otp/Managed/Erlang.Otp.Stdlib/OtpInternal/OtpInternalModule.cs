@@ -37,7 +37,10 @@ internal static partial class OtpInternalModule
             (Obsolete, "crypto", "stop", 0) => Term.Tuple(Term.A("deprecated"), Term.String("use application:stop(crypto) instead")),
             (Obsolete, "dbg", "stop_clear", 0) => Term.Tuple(Term.A("deprecated"), Term.String("use dbg:stop/0 instead"), Term.String("OTP 27")),
             (Obsolete, "disk_log", "inc_wrap_file", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use disk_log:next_file/1 instead"), Term.String("OTP 28")),
-            (Obsolete, "erlang", "now", 0) => Term.Tuple(Term.A("deprecated"), Term.String("see the \"Time and Time Correction in Erlang\" chapter of the ERTS User's Guide for more information")),
+            (Obsolete, "erlang", "now", 0) => Term.Tuple(
+                Term.A("deprecated"),
+                Term.String("see the \"Time and Time Correction in Erlang\" chapter of the ERTS User's Guide for more information")
+            ),
             (Obsolete, "erlang", "phash", 2) => Term.Tuple(Term.A("deprecated"), Term.String("use erlang:phash2/2 instead")),
             (Obsolete, "http_uri", "decode", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use uri_string:unquote function instead")),
             (Obsolete, "http_uri", "encode", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use uri_string:quote function instead")),
@@ -49,8 +52,14 @@ internal static partial class OtpInternalModule
             (Obsolete, "net", "ping", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use net_adm:ping/1 instead")),
             (Obsolete, "net", "sleep", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use 'receive after T -> ok end' instead")),
             (Obsolete, "queue", "lait", 1) => Term.Tuple(Term.A("deprecated"), Term.String("use queue:liat/1 instead")),
-            (Obsolete, "ssl", "prf", 5) => Term.Tuple(Term.A("deprecated"), Term.String("Use export_key_materials/4 instead. Note that in OTP 28 the 'testing' way of calling this function will no longer be supported.")),
-            (Obsolete, "sys", "get_debug", 3) => Term.Tuple(Term.A("deprecated"), Term.String("incorrectly documented and only for internal use. Can often be replaced with sys:get_log/1")),
+            (Obsolete, "ssl", "prf", 5) => Term.Tuple(
+                Term.A("deprecated"),
+                Term.String("Use export_key_materials/4 instead. Note that in OTP 28 the 'testing' way of calling this function will no longer be supported.")
+            ),
+            (Obsolete, "sys", "get_debug", 3) => Term.Tuple(
+                Term.A("deprecated"),
+                Term.String("incorrectly documented and only for internal use. Can often be replaced with sys:get_log/1")
+            ),
             (Obsolete, "wxCalendarCtrl", "enableYearChange", 1) => Term.Tuple(Term.A("deprecated"), Term.String("not available in wxWidgets-2.9 and later")),
             (Obsolete, "wxCalendarCtrl", "enableYearChange", 2) => Term.Tuple(Term.A("deprecated"), Term.String("not available in wxWidgets-2.9 and later")),
             (Obsolete, "code", "is_module_native", 1) => Term.Tuple(Term.A("removed"), Term.String("HiPE has been removed")),
@@ -60,10 +69,22 @@ internal static partial class OtpInternalModule
             (Obsolete, "core_lib", "is_literal_list", 1) => Term.Tuple(Term.A("removed"), Term.String("use cerl:is_literal_list/1 instead")),
             (Obsolete, "core_lib", "literal_value", 1) => Term.Tuple(Term.A("removed"), Term.String("use cerl:concrete/1 instead")),
             (Obsolete, "core_lib", "set_anno", 2) => Term.Tuple(Term.A("removed"), Term.String("use cerl:set_ann/2 instead")),
-            (Obsolete, "crypto", "block_decrypt", 3) => Term.Tuple(Term.A("removed"), Term.String("use crypto:crypto_one_time/4 or crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 instead")),
-            (Obsolete, "crypto", "block_decrypt", 4) => Term.Tuple(Term.A("removed"), Term.String("use crypto:crypto_one_time/5, crypto:crypto_one_time_aead/6,7 or crypto:crypto_init + crypto:crypto_update + crypto:crypto_final instead")),
-            (Obsolete, "crypto", "block_encrypt", 3) => Term.Tuple(Term.A("removed"), Term.String("use crypto:crypto_one_time/4 or crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 instead")),
-            (Obsolete, "crypto", "block_encrypt", 4) => Term.Tuple(Term.A("removed"), Term.String("use crypto:crypto_one_time/5, crypto:crypto_one_time_aead/6,7 or crypto:crypto_init + crypto:crypto_update + crypto:crypto_final instead")),
+            (Obsolete, "crypto", "block_decrypt", 3) => Term.Tuple(
+                Term.A("removed"),
+                Term.String("use crypto:crypto_one_time/4 or crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 instead")
+            ),
+            (Obsolete, "crypto", "block_decrypt", 4) => Term.Tuple(
+                Term.A("removed"),
+                Term.String("use crypto:crypto_one_time/5, crypto:crypto_one_time_aead/6,7 or crypto:crypto_init + crypto:crypto_update + crypto:crypto_final instead")
+            ),
+            (Obsolete, "crypto", "block_encrypt", 3) => Term.Tuple(
+                Term.A("removed"),
+                Term.String("use crypto:crypto_one_time/4 or crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 instead")
+            ),
+            (Obsolete, "crypto", "block_encrypt", 4) => Term.Tuple(
+                Term.A("removed"),
+                Term.String("use crypto:crypto_one_time/5, crypto:crypto_one_time_aead/6,7 or crypto:crypto_init + crypto:crypto_update + crypto:crypto_final instead")
+            ),
             (Obsolete, "crypto", "cmac", 3) => Term.Tuple(Term.A("removed"), Term.String("use crypto:mac/4 instead")),
             (Obsolete, "crypto", "cmac", 4) => Term.Tuple(Term.A("removed"), Term.String("use crypto:macN/5 instead")),
             (Obsolete, "crypto", "crypto_dyn_iv_init", 3) => Term.Tuple(Term.A("removed"), Term.String("not supported, use crypto:crypto_init/4")),
@@ -148,7 +169,10 @@ internal static partial class OtpInternalModule
             (Obsolete, "asn1ct", "decode", _) => Term.Tuple(Term.A("removed"), Term.String("use Mod:decode/2 instead")),
             (Obsolete, "asn1ct", "encode", _) => Term.Tuple(Term.A("removed"), Term.String("use Mod:encode/2 instead")),
             (Obsolete, "crypto", "next_iv", _) => Term.Tuple(Term.A("removed"), Term.String("see the 'New and Old API' chapter of the CRYPTO User's guide")),
-            (Obsolete, "crypto", "stream_init", _) => Term.Tuple(Term.A("removed"), Term.String("use crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 or crypto:crypto_one_time/4 instead")),
+            (Obsolete, "crypto", "stream_init", _) => Term.Tuple(
+                Term.A("removed"),
+                Term.String("use crypto:crypto_init/3 + crypto:crypto_update/2 + crypto:crypto_final/1 or crypto:crypto_one_time/4 instead")
+            ),
             (Obsolete, "erl_scan", "attributes_info", _) => Term.Tuple(Term.A("removed"), Term.String("use erl_anno:{column,line,location,text}/1 instead")),
             (Obsolete, "erl_scan", "token_info", _) => Term.Tuple(Term.A("removed"), Term.String("use erl_scan:{category,column,line,location,symbol,text}/1 instead")),
             (Obsolete, "filename", "find_src", _) => Term.Tuple(Term.A("removed"), Term.String("use filelib:find_source/1,3 instead")),
@@ -162,11 +186,19 @@ internal static partial class OtpInternalModule
             (Obsolete, "socket", "open", _) => Term.Tuple(Term.A("unsafe"), Term.A("possibly")),
             (Obsolete, "ct_ftp", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("Legacy protocol support will be dropped in OTP-30"), Term.String("OTP 30")),
             (Obsolete, "ct_slave", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use ?CT_PEER(), or the 'peer' module instead"), Term.String("OTP 31")),
-            (Obsolete, "ftp", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("Legacy protocol support will be dropped in OTP-30, use more modern approach for file transfer as for instance SFTP (SSH File Transfer Protocol)."), Term.String("OTP 30")),
+            (Obsolete, "ftp", _, _) => Term.Tuple(
+                Term.A("deprecated"),
+                Term.String("Legacy protocol support will be dropped in OTP-30, use more modern approach for file transfer as for instance SFTP (SSH File Transfer Protocol)."),
+                Term.String("OTP 30")
+            ),
             (Obsolete, "gen_fsm", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use the 'gen_statem' module instead")),
             (Obsolete, "mod_actions", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use 'mod_esi' for dynamic page generation"), Term.String("OTP 30")),
             (Obsolete, "mod_cgi", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use 'mod_esi' for dynamic page generation"), Term.String("OTP 30")),
-            (Obsolete, "odbc", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("Legacy protocol support will be dropped in OTP-30, does not really provide backend transparency and known usage is low."), Term.String("OTP 30")),
+            (Obsolete, "odbc", _, _) => Term.Tuple(
+                Term.A("deprecated"),
+                Term.String("Legacy protocol support will be dropped in OTP-30, does not really provide backend transparency and known usage is low."),
+                Term.String("OTP 30")
+            ),
             (Obsolete, "random", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use the 'rand' module instead")),
             (Obsolete, "slave", _, _) => Term.Tuple(Term.A("deprecated"), Term.String("use the 'peer' module instead"), Term.String("OTP 31")),
             (Obsolete, "erts_alloc_config", _, _) => Term.Tuple(Term.A("removed"), Term.String("this module has as of OTP 26.0 been removed")),

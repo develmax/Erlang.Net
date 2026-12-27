@@ -44,6 +44,7 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
                 GenModule.RegisterModule(r);
                 break;
             case RuntimeManagedLibraryStage456.GenServer: GenServerModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Scheduler: SchedulerModule.Register(r); break;
             default: throw new ArgumentOutOfRangeException(nameof(stage));
         }
     }

@@ -4,6 +4,8 @@ namespace Erlang;
 internal sealed unsafe partial class CountersArray
 {
     private readonly object gate = new();
+    private readonly NativeBlockCarrier? carrier;
+    private readonly int carrierOffset;
     private nint memory;
     private int active;
     private bool closed;
@@ -14,7 +16,11 @@ internal sealed unsafe partial class CountersArray
 
     private readonly int lanes;
 
-    internal CountersArray(ulong length, int lanes)
+    internal CountersArray(ulong length, int lanes) : this(length, lanes, null)
+    {
+    }
+
+    internal CountersArray(ulong length, int lanes, NativeBlockPool? blocks)
     {
         if (!NativeWordLayout.Supported) throw new PlatformNotSupportedException(CountersNames.Architecture);
         if (lanes < 1) throw new ArgumentOutOfRangeException(nameof(lanes));
@@ -26,10 +32,15 @@ internal sealed unsafe partial class CountersArray
         if (cellsBytes > (ulong)nint.MaxValue - (ulong)sizeof(CountersMagicHeader))
             throw new ErlangException(ErlangErrorReasons.SystemLimit);
         AllocatedBytes = checked((ulong)sizeof(CountersMagicHeader) + cellsBytes);
-        void* pointer = NativeMemory.AllocZeroed((nuint)AllocatedBytes);
-        if (pointer == null) throw new OutOfMemoryException();
+        void* pointer = (void*)NativeBlockPool.Allocate(
+            blocks,
+            AllocatedBytes,
+            out carrier,
+            counters: true
+        );
         this.lanes = lanes;
         memory = (nint)pointer;
+        carrierOffset = carrier?.Offset(memory) ?? 0;
         var header = (CountersMagicHeader*)pointer;
         header->Flags = NativeResourceMagic.Magic;
         header->ApparentSize = checked((nuint)(AllocatedBytes - CountersLayoutNames.MagicDataOffset));

@@ -86,7 +86,14 @@ internal static class ProcLibCrashReportLogging
         if (nested && initialCall is TupleTerm { Items: [_, _, Cons args] }
             && Cons.Items(args).Count() == 3
             && report is Cons { Head: var own, Tail: Cons { Head: Nil } })
-            copies = new(context, reason, stackTrace, initialCall, pressure ? builder.OwnSnapshot : null, own);
+            copies = new(
+                context,
+                reason,
+                stackTrace,
+                initialCall,
+                pressure ? builder.OwnSnapshot : null,
+                own
+            );
 
         if (pressure)
         {

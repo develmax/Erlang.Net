@@ -23,9 +23,20 @@ internal static class ProcLibExitStackChecks
                 var function = ((Atom)row[0]).Name;
                 var arguments = Cons.Items(row[1]).ToArray();
                 var (child, reference) = runtime.SpawnMonitor(context,
-                    actor => runtime.Modules.Call(actor, "proc_lib", function, arguments));
+                    actor => runtime.Modules.Call(
+                        actor,
+                        "proc_lib",
+                        function,
+                        arguments
+                    ));
                 if (function == "hibernate") runtime.Send(child.Pid, Term.A("wake"));
-                var expected = Term.Tuple(Term.A("DOWN"), reference, Term.A("process"), child.Pid, row[2]);
+                var expected = Term.Tuple(
+                    Term.A("DOWN"),
+                    reference,
+                    Term.A("process"),
+                    child.Pid,
+                    row[2]
+                );
                 var down = await context.ReceiveAsync(message => message, deadline);
                 var reason = await child.Completion.WaitAsync(deadline);
                 if (!expected.Equals(down) || !row[2].Equals(reason))

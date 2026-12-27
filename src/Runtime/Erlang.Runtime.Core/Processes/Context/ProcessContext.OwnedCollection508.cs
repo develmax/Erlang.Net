@@ -8,6 +8,9 @@ public sealed partial class ProcessContext
         => CollectWithPromotion(requestedMajor, 0);
 
     internal ProcessTermCollection CollectWithPromotion(bool requestedMajor, ulong nextOld)
+        => CollectProcessHeap(requestedMajor, nextOld, 0);
+
+    internal ProcessTermCollection CollectProcessHeap(bool requestedMajor, ulong nextOld, ulong requestedWords)
     {
         if (!VmStorageBackingEnabled || !RuntimeActorExecutionTurn.IsOwnedBy(this))
             throw new InvalidOperationException(ResourcePolicyNames.PilotRequired);
@@ -20,7 +23,13 @@ public sealed partial class ProcessContext
             if (limit.Shared == true) outside += SharedBinaryWords;
             arenaLimit = limit.Size - Math.Min(limit.Size, outside);
         }
-        var result = TermHeap506.CollectBudgeted(requestedMajor, GarbageCollectionPolicy.Threshold, nextOld, arenaLimit);
+        var result = TermHeap506.CollectArena(
+            requestedMajor,
+            GarbageCollectionPolicy.Threshold,
+            nextOld,
+            arenaLimit,
+            (requestedWords, Volatile.Read(ref beamContinuations))
+        );
         Runtime.ImportOnHeapMessagesAfterCollection(this);
 
         return result;

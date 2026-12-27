@@ -17,4 +17,5 @@ internal static class AllocatorBackendNames
     internal const string Mseg = "mseg_alloc";
     internal const string Mapped = "erts_mmap";
     internal const string Utility = "alloc_util";
+    internal const string SingleBlockThreshold = "sbct";
 }

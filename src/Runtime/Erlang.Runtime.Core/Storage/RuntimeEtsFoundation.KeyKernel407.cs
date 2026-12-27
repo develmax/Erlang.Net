@@ -218,6 +218,12 @@ internal sealed partial class RuntimeEtsFoundation
                 compressed: metadata.Compressed,
                 keyPosition: metadata.KeyPosition
             ));
+            RuntimeEtsStoredObject.PackStagedRows(
+                staged,
+                Volatile.Read(ref singleBlockThreshold),
+                metadata.Compressed,
+                context.Cancellation
+            );
             lock (gate)
             {
                 var table = CoreResolve407(context, identifier, true);

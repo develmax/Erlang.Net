@@ -19,6 +19,8 @@ internal static class QueueMemberHostChecks
                 (Count: QueueMemberHostNames.BeforeBoundary, Committed: 0),
                 (Count: QueueMemberHostNames.AtBoundary, Committed: 0),
                 (Count: QueueMemberHostNames.AfterBoundary, Committed: QueueMemberHostNames.FirstCommitted),
+                (Count: QueueMemberHostNames.FormerBoundary, Committed: QueueMemberHostNames.FirstCommitted),
+                (Count: QueueMemberHostNames.AtSecondBoundary, Committed: QueueMemberHostNames.FirstCommitted),
                 (Count: QueueMemberHostNames.AfterSecondBoundary, Committed: QueueMemberHostNames.SecondCommitted)
             })
             {

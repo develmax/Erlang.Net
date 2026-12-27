@@ -27,6 +27,7 @@ public sealed partial class ProcessRuntime
             if (sourceTeardown641 is not null) failures.Add(sourceTeardown641);
             processSlots.Remove(ctx.Self);
             ctx.Terminated = true;
+            ctx.CommitNormalReductions();
             if (!ctx.ExecutionStarted) ctx.VmSpawnInput641?.CloseClaimed641();
             ctx.ExitReason = reason;
             CleanupStep(() => RetireObserverMonitors641(ctx));
@@ -139,8 +140,6 @@ public sealed partial class ProcessRuntime
         CleanupStep(() => Timers.RecipientTerminated(ctx.Self));
         CleanupStep(() => Suspensions.Terminated(ctx));
         CleanupStep(ctx.Mailbox.DiscardPending);
-        foreach (var request in spawnRequests.Where(pair => pair.Value.Owner.Equals(ctx.Self)).Select(pair => pair.Key).ToArray())
-            spawnRequests.Remove(request);
         foreach (var alias in aliases.Where(pair => pair.Value.Owner.Equals(ctx.Self)).Select(pair => pair.Key).ToArray())
             aliases.Remove(alias);
         CleanupStep(() => Ports.OwnerTerminated641(ctx, reason, reason641));

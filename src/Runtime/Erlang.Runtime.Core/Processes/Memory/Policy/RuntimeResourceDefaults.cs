@@ -15,24 +15,17 @@ internal sealed class RuntimeResourceDefaults(PinnedHeapSizeClasses classes, Pro
     }
 
     internal ProcessResourcePolicy ExchangeMinimumHeap(Term value)
-    {
-        ulong next = classes.Next(classes.NonnegativeSmall(value));
-        lock (gate)
-        {
-            var previous = current;
-            current = current with { MinimumHeapWords = next };
-
-            return previous;
-        }
-    }
+        => ExchangeRoundedMinimum(classes.Next(classes.NonnegativeSmall(value)), binary: false);
 
     internal ProcessResourcePolicy ExchangeMinimumBinaryHeap(Term value)
+        => ExchangeRoundedMinimum(classes.Next(classes.NonnegativeSmall(value)), binary: true);
+
+    internal ProcessResourcePolicy ExchangeRoundedMinimum(ulong next, bool binary)
     {
-        ulong next = classes.Next(classes.NonnegativeSmall(value));
         lock (gate)
         {
             var previous = current;
-            current = current with { MinimumBinaryHeapWords = next };
+            current = binary ? current with { MinimumBinaryHeapWords = next } : current with { MinimumHeapWords = next };
 
             return previous;
         }

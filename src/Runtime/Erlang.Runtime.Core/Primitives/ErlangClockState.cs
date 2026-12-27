@@ -3,19 +3,71 @@ using System.Numerics;
 
 namespace Erlang;
 
-internal static class ErlangClockState
+internal sealed class ErlangClockState
 {
     private static readonly long started = Stopwatch.GetTimestamp();
-    private static readonly BigInteger initialSystemNanoseconds = (new BigInteger(DateTimeOffset.UtcNow.Ticks) - DateTimeOffset.UnixEpoch.Ticks) * ErlangClockParameters.NanosecondsPerTick;
     private static readonly object counterGate = new();
     private static BigInteger unique = -1;
-    private static BigInteger previousNow;
+    private readonly object nowGate = new();
+    private BigInteger previousNow;
+    private RuntimeTimeOffset offset;
+    internal string Mode { get; }
+    internal string Status => Volatile.Read(ref offset).Status;
+
+    internal ErlangClockState(RuntimeTimeWarpMode mode)
+    {
+        var (name, status) = mode switch
+        {
+            RuntimeTimeWarpMode.MultiTimeWarp => (ErlangClockNames.MultiTimeWarp, ErlangClockNames.VolatileOffset),
+            RuntimeTimeWarpMode.SingleTimeWarp => (ErlangClockNames.SingleTimeWarp, ErlangClockNames.Preliminary),
+            RuntimeTimeWarpMode.NoTimeWarp => (ErlangClockNames.NoTimeWarp, ErlangClockNames.Final),
+            _ => throw new ArgumentOutOfRangeException(nameof(mode))
+        };
+        Mode = name;
+        offset = new(MeasureOffset(), status);
+    }
 
     public static BigInteger MonotonicNanoseconds => ErlangClockParameters.InitialMonotonicNanoseconds + new BigInteger(Stopwatch.GetTimestamp() - started) * ErlangClockParameters.NanosecondsPerSecond / Stopwatch.Frequency;
 
-    public static BigInteger OffsetNanoseconds => initialSystemNanoseconds - ErlangClockParameters.InitialMonotonicNanoseconds;
+    public BigInteger OffsetNanoseconds => Volatile.Read(ref offset).Nanoseconds;
 
-    public static BigInteger SystemNanoseconds => MonotonicNanoseconds + OffsetNanoseconds;
+    public BigInteger SystemNanoseconds => MonotonicNanoseconds + OffsetNanoseconds;
+
+    internal static BigInteger MeasureOffset()
+    {
+        // Choose the narrowest wall-clock sample to avoid turning a host preemption into a warp.
+        BigInteger width = -1;
+        BigInteger measured = 0;
+        for (int sample = 0; sample < ErlangClockParameters.OffsetSampleCount; sample++)
+        {
+            BigInteger before = MonotonicNanoseconds;
+            BigInteger utc = (new BigInteger(DateTimeOffset.UtcNow.Ticks) - DateTimeOffset.UnixEpoch.Ticks) * ErlangClockParameters.NanosecondsPerTick;
+            BigInteger elapsed = MonotonicNanoseconds - before;
+            if (width.Sign >= 0 && elapsed >= width)
+                continue;
+            width = elapsed;
+            measured = utc - before - elapsed / 2;
+        }
+
+        return Floor(measured, ErlangClockParameters.NanosecondsPerMicrosecond) * ErlangClockParameters.NanosecondsPerMicrosecond;
+    }
+
+    // Writers hold the runtime gate. Publish the value and its one-way status together.
+    internal void FinalizeSingleOffset() => Volatile.Write(ref offset, new(MeasureOffset(), ErlangClockNames.Final));
+
+    internal bool CorrectMultiOffset(BigInteger measured)
+    {
+        // erl_time_sup.c changes the offset when the difference exceeds twice small_diff.
+        long threshold = Math.Max(
+            ErlangClockParameters.MinimumCorrectionMicroseconds * ErlangClockParameters.NanosecondsPerMicrosecond,
+            ErlangClockParameters.NanosecondsPerSecond * ErlangClockParameters.ResolutionMultiplier / Stopwatch.Frequency
+        ) / ErlangClockParameters.OffsetThresholdDivisor;
+        if (Mode != ErlangClockNames.MultiTimeWarp || BigInteger.Abs(measured - OffsetNanoseconds) <= threshold)
+            return false;
+        Volatile.Write(ref offset, new(measured, ErlangClockNames.VolatileOffset));
+
+        return true;
+    }
 
     public static BigInteger Unit(Term value) => value switch
     {
@@ -46,7 +98,7 @@ internal static class ErlangClockState
         return new Integer(Floor(time.Value * to, from));
     }
 
-    public static Term Clock(string name, IReadOnlyList<Term> arguments)
+    public Term Clock(string name, IReadOnlyList<Term> arguments)
     {
         BigInteger unit = arguments.Count == 0 ? ErlangClockUnits.NativeFrequency : Unit(arguments[0]);
         BigInteger time = name switch
@@ -60,12 +112,12 @@ internal static class ErlangClockState
         return new Integer(Floor(time * unit, ErlangClockParameters.NanosecondsPerSecond));
     }
 
-    public static Term Timestamp(bool strictlyIncreasing)
+    public Term Timestamp(bool strictlyIncreasing)
     {
         BigInteger time = Floor(SystemNanoseconds, ErlangClockParameters.NanosecondsPerSecond / ErlangClockParameters.MicrosecondsPerSecond);
         if (strictlyIncreasing)
         {
-            lock (counterGate)
+            lock (nowGate)
             {
                 if (time <= previousNow)
                     time = previousNow + 1;

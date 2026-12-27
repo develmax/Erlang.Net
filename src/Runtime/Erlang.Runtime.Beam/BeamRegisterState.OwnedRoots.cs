@@ -4,6 +4,33 @@ internal sealed partial class BeamRegisterState
 {
     public bool HasOwnedRoots => ownedRoots is not null;
 
+    // A nested guest invocation publishes its result into the caller's
+    // transient slot before it retires. After the register owns the same
+    // term that slot must not extend its lifetime past the next live cut.
+    internal void WriteReturned(Term result)
+    {
+        Write(0, result);
+        if (ownedRoots?.KeepsPublishedTerm(0, result) == true)
+            RetireTransfer(result);
+    }
+
+    internal void WriteReturned(BeamOperand destination, Term result)
+    {
+        Write(destination, result);
+        if (ownedRoots is not null && ReferenceEquals(ReadSlot(destination).ReadTerm(), result))
+            RetireTransfer(result);
+    }
+
+    private void RetireTransfer(Term result)
+    {
+        var context = owningContext!;
+        if (context.CurrentOwned506 is { IsDisposed: false } invocation
+            && ReferenceEquals(OwnedTermInvocation.Active, invocation)
+            && invocation.OwnsContext507(context) && RuntimeActorExecutionTurn.IsOwnedBy(context)
+            && invocation.Frame.KeepsLiveRoot(invocation.ResultSlot507, result))
+            invocation.Frame.Clear(invocation.ResultSlot507);
+    }
+
     internal ValueTask ReceiveCheckpoint(string phase)
         => ownedRoots?.ReceiveCheckpoint(phase) ?? ValueTask.CompletedTask;
 

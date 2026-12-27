@@ -478,11 +478,11 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                 {
                     Term? response = ram.Command(bytes);
                     port.OutputBytes += bytes.Length;
-                    runtime.Statistics.RecordOutputBytes(bytes.LongLength);
+                    runtime.RecordOutputBytes(bytes.LongLength);
                     if (response is not null)
                     {
                         port.InputBytes += ram.ResponseBytes;
-                        runtime.Statistics.RecordInputBytes(ram.ResponseBytes);
+                        runtime.RecordInputBytes(ram.ResponseBytes);
                         runtime.SendPortNotification(port.Connected, Term.Tuple(port.Identity, Term.Tuple(Term.A(PortNames.Data), response)));
                     }
 
@@ -492,7 +492,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                 {
                     int width = port.Options.PacketBytes;
                     port.OutputBytes += bytes.Length;
-                    runtime.Statistics.RecordOutputBytes(bytes.LongLength);
+                    runtime.RecordOutputBytes(bytes.LongLength);
                     if (width != 0 && (ulong)bytes.Length >= (1UL << (width * PortParameters.ByteBits)))
                     {
                         Close(port, Term.A(PortNames.InvalidValue));
@@ -643,7 +643,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                     if (port.Closed)
                         return;
                     port.InputBytes += payload.Length;
-                    runtime.Statistics.RecordInputBytes(payload.LongLength);
+                    runtime.RecordInputBytes(payload.LongLength);
                     if (port.Lines is null)
                         Deliver(port, payload, null);
                     else
@@ -821,6 +821,85 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
         }
     }
 
+    internal async ValueTask SendTracerMessage(ProcessContext caller, PortTerm target, Term message)
+    {
+        if (!runtime.IsLiveTracer(target)) return;
+        var data = new BitString(ExternalTermFormat.Encode(message));
+        lock (gate)
+        {
+            if (ports.TryGetValue(target, out var port))
+            {
+                EnqueueCommand(port, data);
+
+                return;
+            }
+            if (runtime.DriverFrontendForPort422(target) is null) return;
+        }
+
+        runtime.RequireMixedExecution(ManagedOnlyDiagnostics.ExternalDriver);
+        try
+        {
+            await Command(
+                target,
+                data,
+                Nil.Value,
+                caller
+            );
+        }
+        catch (ErlangException) when (!runtime.IsLiveTracer(target))
+        {
+            // A port may disappear between enabled/3 and delivery.
+        }
+    }
+
+    private void EnqueueCommand(RuntimePort port, Term data)
+    {
+        ulong size = 0;
+        try
+        {
+            size = (ulong)ErlangIoData.Flatten(data, false, false).BitLength / PortParameters.ByteBits;
+        }
+        catch (ErlangException) { }
+        port.MessageBytes += size;
+        if (port.MessageBytes > port.Options.MessageHighWatermark)
+            port.MessagesBusy = true;
+        Task previous = port.Commands;
+        port.Commands = Task.Run(async () =>
+        {
+            await previous;
+            try
+            {
+                await CommandCore(
+                    port.Identity,
+                    data,
+                    Nil.Value,
+                    accepted: true
+                );
+            }
+            catch (ErlangException)
+            {
+                lock (gate)
+                    if (!port.Closed)
+                        runtime.PortBadSignal(port);
+            }
+            finally
+            {
+                lock (gate)
+                {
+                    port.MessageBytes -= size;
+                    if (port.MessagesBusy && port.MessageBytes < port.Options.MessageLowWatermark)
+                    {
+                        port.MessagesBusy = false;
+                        TaskCompletionSource ready = port.MessageWritable;
+                        port.MessageWritable = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                        ready.TrySetResult();
+                    }
+                }
+            }
+        });
+        Track(port.Commands);
+    }
+
     public Term Send(Term identity, Term message, ProcessContext? caller = null)
     {
         if (runtime.DriverFrontendForPort422(identity) is not null)
@@ -870,50 +949,7 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
             }
             else if (operation is TupleTerm { Items.Count: 2 } command && command.Items[0] is Atom { Name: PortNames.ProtocolCommand })
             {
-                ulong size = 0;
-                try
-                {
-                    size = (ulong)ErlangIoData.Flatten(command.Items[1], false, false).BitLength / PortParameters.ByteBits;
-                }
-                catch (ErlangException) { }
-                port.MessageBytes += size;
-                if (port.MessageBytes > port.Options.MessageHighWatermark)
-                    port.MessagesBusy = true;
-                Task previous = port.Commands;
-                port.Commands = Task.Run(async () =>
-                {
-                    await previous;
-                    try
-                    {
-                        await CommandCore(
-                            port.Identity,
-                            command.Items[1],
-                            Nil.Value,
-                            accepted: true
-                        );
-                    }
-                    catch (ErlangException)
-                    {
-                        lock (gate)
-                            if (!port.Closed)
-                                runtime.PortBadSignal(port);
-                    }
-                    finally
-                    {
-                        lock (gate)
-                        {
-                            port.MessageBytes -= size;
-                            if (port.MessagesBusy && port.MessageBytes < port.Options.MessageLowWatermark)
-                            {
-                                port.MessagesBusy = false;
-                                TaskCompletionSource ready = port.MessageWritable;
-                                port.MessageWritable = new(TaskCreationOptions.RunContinuationsAsynchronously);
-                                ready.TrySetResult();
-                            }
-                        }
-                    }
-                });
-                Track(port.Commands);
+                EnqueueCommand(port, command.Items[1]);
             }
             else if (operation is TupleTerm { Items.Count: 2 } connect && connect.Items[0] is Atom { Name: PortNames.ProtocolConnect } && connect.Items[1] is Pid destination)
             {

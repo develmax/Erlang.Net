@@ -42,6 +42,12 @@ public sealed partial class Mailbox
 
     // Request callbacks have ALL physically settled before this protocol-only cleanup.
     internal void RemoveStatisticsTrapReplies(ReferenceTerm reference)
+        => RemoveStatisticsReplies(reference, io: false);
+
+    internal void RemoveIoStatisticsReplies(ReferenceTerm reference)
+        => RemoveStatisticsReplies(reference, io: true);
+
+    private void RemoveStatisticsReplies(ReferenceTerm reference, bool io)
     {
         List<Exception>? failures = null;
         lock (gate)
@@ -53,9 +59,11 @@ public sealed partial class Mailbox
             {
                 var next = node.Next;
                 Term value = node.Value.Value;
-                bool matches = value is ReferenceTerm bare && bare.Equals(reference)
-                    || value is TupleTerm { Items.Count: 2 } pair
-                        && pair.Items[0] is ReferenceTerm first && first.Equals(reference);
+                bool matches = io
+                    ? value is TupleTerm { Items: [ReferenceTerm tag, Integer, Integer, Integer] } && tag.Equals(reference)
+                    : value is ReferenceTerm bare && bare.Equals(reference)
+                        || value is TupleTerm { Items.Count: 2 } pair
+                            && pair.Items[0] is ReferenceTerm first && first.Equals(reference);
                 if (!node.Value.Control && node.Value.Admission is null && matches)
                     try
                     {

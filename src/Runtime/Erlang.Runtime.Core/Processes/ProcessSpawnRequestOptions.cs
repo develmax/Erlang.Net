@@ -74,6 +74,7 @@ internal sealed class ProcessSpawnRequestOptions
         {
             result.BadOptions = true;
         }
+
         return result;
     }
 }

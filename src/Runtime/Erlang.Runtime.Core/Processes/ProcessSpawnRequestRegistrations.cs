@@ -58,17 +58,16 @@ internal static class ProcessSpawnRequestRegistrations
                 throw Invalid(context, arguments);
             if (remote)
                 node = normalized[0] is Atom address ? address.Name : throw Invalid(context, arguments);
-            Term[] values;
             try
             {
-                values = Cons.Items(normalized[offset + 2]).ToArray();
+                _ = Cons.Items(normalized[offset + 2]).Count();
             }
             catch (ErlangException)
             {
                 throw Invalid(context, arguments);
             }
             options = normalized[^1];
-            body = RuntimeVmSpawnInput.Mfa641(module.Name, function.Name, values);
+            body = RuntimeVmSpawnInput.Mfa641(module.Name, function.Name, normalized[offset + 2]);
             description = SequenceSpawnDescription.Module(
                 module,
                 function,

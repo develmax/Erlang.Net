@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CacheRoot Condition="'$(CacheRoot)'==''">$(UserProfile)/.nuget/packages</CacheRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RaceTrace.cs" />
+    <Reference Include="$(CacheRoot)/microsoft.diagnostics.netcore.client/0.2.661903/lib/net8.0/Microsoft.Diagnostics.NETCore.Client.dll" />
+    <Reference Include="$(CacheRoot)/microsoft.extensions.logging.abstractions/8.0.3/lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll" />
+    <Reference Include="$(CacheRoot)/microsoft.diagnostics.tracing.traceevent/3.1.21/lib/netstandard2.0/Microsoft.Diagnostics.Tracing.TraceEvent.dll" />
+    <Reference Include="$(CacheRoot)/microsoft.diagnostics.tracing.traceevent/3.1.21/lib/netstandard2.0/Microsoft.Diagnostics.FastSerialization.dll" />
+  </ItemGroup>
+</Project>

@@ -403,12 +403,19 @@ public sealed partial class ModuleRegistry
         else if (nativeErrorBoundary)
         {
             ErlangFunction selected = body!;
+            // The target may need independent portable copies. The saved
+            // argument registers still belong to the live calling frame.
+            // Retain their aliasing and code literals in automatic traces.
+            Term[]? callerArguments = OwnedTermInvocation.Active is { CanBorrow507: true, IsDisposed: false } owner
+                && owner.OwnsContext507(context) && ReferenceEquals(owner.Arguments, arguments)
+                && RuntimeActorExecutionTurn.IsOwnedBy(context) ? arguments : null;
             body = (caller, values) => RuntimeExceptionCapture.InvokeNative(
                 caller,
                 selected,
                 module,
                 function,
-                values
+                values,
+                callerArguments
             );
         }
 
@@ -520,6 +527,13 @@ public sealed partial class ModuleRegistry
             owned = context.EnterOwnedInvocation506(arguments)!;
             bool borrow507 = owned.CanBorrow507 && ownedKind507 != OwnedBindingKind.Opaque;
             owned.BindingKind507 = borrow507 ? ownedKind507 : OwnedBindingKind.Opaque;
+            if (owned.BindingKind507 == OwnedBindingKind.PreparedGuest)
+                owned.TrackPublicEntry(
+                    body,
+                    module,
+                    function,
+                    arguments
+                );
             Term[] portable = borrow507 ? owned.Arguments : owned.Arguments.Select(owned.Export).ToArray();
             coreOwnsCode = true;
             Term result = await InvokeSelectedCore506(
@@ -656,7 +670,12 @@ public sealed partial class ModuleRegistry
             return functions.ContainsKey((module, function, arity));
     }
 
-    internal bool HasImplementation(string module, string function, int arity, ErlangFunction implementation)
+    internal bool HasImplementation(
+        string module,
+        string function,
+        int arity,
+        ErlangFunction implementation
+    )
     {
         lock (gate)
             return functions.TryGetValue((module, function, arity), out var body) && body == implementation;

@@ -76,6 +76,7 @@ internal static class ProcLibLifecycle
         RequireMfa(arguments);
 
         await context.ReduceAsync();
+
         return await context.Runtime.Modules.Call(
             context,
             ProcLibNames.Erlang,
@@ -120,6 +121,7 @@ internal static class ProcLibLifecycle
             // The protected call saves two Y registers. A nested report sees
             // them until the exception unwinds this invocation.
             using var invocation = context.EnterManagedFrame(2);
+
             return callback is not null
                 ? await callback.Invoke(context, [])
                 : await context.Runtime.Modules.Call(
@@ -136,7 +138,12 @@ internal static class ProcLibLifecycle
             // A failed zero-argument fun dispatch has both the faulting call
             // and its saved continuation at the same source position. Keep
             // them inside normal depth accounting, only during capture.
-            Term trace = CaptureFailure(context, callback, error, frameArguments.Count);
+            Term trace = CaptureFailure(
+                context,
+                callback,
+                error,
+                frameArguments.Count
+            );
             await context.ReduceAsync(); // exit_p
             using var exit = context.EnterManagedFrame(3);
             Term initial = context.Dictionary.GetValueOrDefault(ProcLibAtoms.InitialCall, ProcessInfoAtoms.Undefined);
@@ -193,7 +200,12 @@ internal static class ProcLibLifecycle
             arity++;
         }
 
-        return tail is Nil && registry.HasImplementation(ProcLibNames.Module, function.Name, arity, implementation);
+        return tail is Nil && registry.HasImplementation(
+            ProcLibNames.Module,
+            function.Name,
+            arity,
+            implementation
+        );
     }
 
     private static Term CaptureFailure(
@@ -206,7 +218,7 @@ internal static class ProcLibLifecycle
         if (error.ExplicitStackTrace || error.AutomaticStackTraceCaptured)
             return error.StackTraceTerm;
         bool rejected = callback is { Arity: not 0 } && error.Reason is TupleTerm
-            { Items: [Atom { Name: ErlangErrorReasons.BadArity }, _] };
+        { Items: [Atom { Name: ErlangErrorReasons.BadArity }, _] };
         using var call = rejected ? context.EnterSourceWrapper(ProcLibNames.Module, ProcLibNames.Initializer, arity) : null;
         using var site = rejected ? context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.Callback) : null;
 

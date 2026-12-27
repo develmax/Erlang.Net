@@ -8,7 +8,12 @@ internal static class MagicHeapLimitChecks
     {
         // Each fixture owns its runtime. Match the reference min_heap_size
         // and apply the same rounded minimum to all three new actors.
-        Call(runtime, "ChangeHeapDefault", Term.A("min_heap_size"), Term.I(4096));
+        Call(
+            runtime,
+            "ChangeHeapDefault",
+            Term.A("min_heap_size"),
+            Term.I(4096)
+        );
         foreach (var (shared, limit) in new[] { (false, 10000), (true, 10000), (true, 1000000) })
         {
             var child = runtime.Spawn(async context =>
@@ -19,14 +24,31 @@ internal static class MagicHeapLimitChecks
                     [Term.A("include_shared_binaries")] = Term.A(shared ? "true" : "false"),
                     [Term.A("error_logger")] = Term.A("false")
                 });
-                await runtime.Modules.Call(context, "erlang", "process_flag", Term.A("max_heap_size"), policy);
+                await runtime.Modules.Call(
+                    context,
+                    "erlang",
+                    "process_flag",
+                    Term.A("max_heap_size"),
+                    policy
+                );
                 var heap = Property(context, "TermHeap506");
                 using var frame = (IDisposable)Call(heap, "Enter")!;
-                Call(frame, "Set", (int)Call(frame, "Reserve")!, reference);
+                Call(
+                    frame,
+                    "Set",
+                    (int)Call(frame, "Reserve")!,
+                    reference
+                );
                 NativeResourceLifetimeAccess.Check((ulong)Property(heap, "BinaryPressureWords") == words);
                 await runtime.Modules.Call(context, "erlang", "garbage_collect");
                 NativeResourceLifetimeAccess.Check((ulong)Call(heap, "SharedBinaryWords")! == words);
-                var info = await runtime.Modules.Call(context, "erlang", "process_info", context.Self, Term.A("binary"));
+                var info = await runtime.Modules.Call(
+                    context,
+                    "erlang",
+                    "process_info",
+                    context.Self,
+                    Term.A("binary")
+                );
                 NativeResourceLifetimeAccess.Check(info.Equals(Term.Tuple(Term.A("binary"), Nil.Value)));
 
                 return Nil.Value;

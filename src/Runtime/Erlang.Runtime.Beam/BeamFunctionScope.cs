@@ -47,10 +47,18 @@ internal sealed class BeamFunctionScope : IDisposable
         }
     }
 
-    internal IReadOnlyList<Term> Arguments { get; private set; }
+    internal IReadOnlyList<Term>? Arguments { get; private set; }
 
     internal void SetContinuation(BeamLinkedCode code, int instructionIndex)
     {
+        // A non-tail call has committed the clause. A later function_clause
+        // belongs to the callee or to an explicit error in the body. Keep
+        // the caller's actual live values in X and Y, not its entry snapshot.
+        if (ownedRoots is not null && Arguments is not null)
+        {
+            Arguments = null;
+            ownedRoots.Clear(0);
+        }
         ClearContinuation();
         continuation = context.EnterBeamContinuation(code.ContinuationIdentities.GetOrAdd(instructionIndex, _ => new object()));
     }

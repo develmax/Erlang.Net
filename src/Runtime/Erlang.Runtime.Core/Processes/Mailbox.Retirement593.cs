@@ -75,7 +75,8 @@ public sealed partial class Mailbox
             ClearReceiveMarkersForHalt();
             ClearPendingSignals428();
             beamSave = null;
-            pending = deferredPending = admittedCount = 0;
+            pending = deferredPending = admittedCount = fetchedMessages = 0;
+            maybeSelfSignals = false;
             lastPriority = null;
             mutationRevision++;
             precedenceRevision++;

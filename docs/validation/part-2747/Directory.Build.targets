@@ -1,0 +1,22 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../../../Directory.Build.targets" />
+
+  <!-- The optional series runner supplies two independently built Release directories.
+       A direct invocation of an individual probe keeps its project references. -->
+  <PropertyGroup Condition="'$(ErlangValidation2747)' == 'true' And '$(Configuration)' == 'Release' And ('$(MSBuildProjectName)' == 'Probe' Or '$(MSBuildProjectName)' == 'LimitProbe')">
+    <_ValidationRuntime Condition="'$(AllowBeam)' == 'true'">$(ErlangValidationMixed)</_ValidationRuntime>
+    <_ValidationRuntime Condition="'$(AllowBeam)' != 'true' And '$(CustomAfterMicrosoftCommonTargets)' != ''">$(ErlangValidationStripped)</_ValidationRuntime>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_ValidationRuntime)' != ''">
+    <ProjectReference Remove="@(ProjectReference)" />
+    <Reference Include="$(_ValidationRuntime)/Erlang.Runtime.dll;$(_ValidationRuntime)/Erlang.Terms.dll;$(_ValidationRuntime)/Erlang.Serialization.dll;$(_ValidationRuntime)/Erlang.Beam.Format.dll" />
+    <Reference Include="$(_ValidationRuntime)/Erlang.Otp.Kernel.dll;$(_ValidationRuntime)/Erlang.Otp.Stdlib.dll" />
+    <Reference Include="$(_ValidationRuntime)/Erlang.Runtime.Beam.dll" Condition="'$(AllowBeam)' == 'true'" />
+    <None Include="$(_ValidationRuntime)/Erlang.Nif.WindowsVariadic.dll" CopyToOutputDirectory="PreserveNewest" Link="Erlang.Nif.WindowsVariadic.dll" Condition="Exists('$(_ValidationRuntime)/Erlang.Nif.WindowsVariadic.dll')" />
+  </ItemGroup>
+  <Target Name="RequireSeparateRuntime" BeforeTargets="ResolveReferences" Condition="'$(_ValidationRuntime)' != ''">
+    <Error Condition="!Exists('$(_ValidationRuntime)/Erlang.Runtime.dll')" Text="Missing validation runtime" />
+    <Error Condition="'$(AllowBeam)' == 'true' And !Exists('$(_ValidationRuntime)/Erlang.Runtime.Beam.dll')" Text="Missing BEAM engine in mixed build" />
+    <Error Condition="'$(AllowBeam)' != 'true' And Exists('$(_ValidationRuntime)/Erlang.Runtime.Beam.dll')" Text="Unexpected BEAM engine in stripped build" />
+  </Target>
+</Project>

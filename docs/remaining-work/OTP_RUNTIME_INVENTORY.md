@@ -9,13 +9,13 @@ The installed distribution has **36 library directories**, 35 application descri
 | Measure | Count |
 | --- | ---: |
 | Complete C# ports with separate standalone acceptance | 0 |
-| Partially managed modules with direct C# registrations | 51 |
-| Complete nonempty registration sets within those modules | 48 |
+| Partially managed modules with direct C# registrations | 54 |
+| Complete nonempty registration sets within those modules | 51 |
 | Generated C# modules selected by the measured profiles | 0 |
-| BEAM-only at the public module boundary | 1270 |
+| BEAM-only at the public module boundary | 1267 |
 | Primary modules missing both direct registration and packaged image | 0 |
-| Direct registered MFA union across separate profiles | 2034 |
-| Primary MFA without a direct registration | 41335 |
+| Direct registered MFA union across separate profiles | 2053 |
+| Primary MFA without a direct registration | 41316 |
 | Verified compatible in the readiness ledger | 180 |
 | Known divergence in the readiness ledger | 24 |
 | Unverified, excluding known divergences | 43165 |
@@ -25,7 +25,7 @@ The installed distribution has **36 library directories**, 35 application descri
 | NotSupportedException markers in managed library sources | 6 |
 | Exhaustive functional stub count | Unknown |
 
-The 4 libraries with direct registrations have no standalone certification in this report. The 4 modules with only generated metadata remain in the primary total. The 541 pending ledger entries and 42624 exports outside the ledger make up the unverified set.
+The 5 libraries with direct registrations have no standalone certification in this report. The 4 modules with only generated metadata remain in the primary total. The 541 pending ledger entries and 42624 exports outside the ledger make up the unverified set.
 
 Every API has a verified entry in the [readiness ledger](../mfa-compatibility.json) for `binary`, `proplists`, `queue`. This records historical decisions for that registry. 119 ledger scope strings explicitly mention OTP 29.1.1. Review their applicability to the current target before relying on them. No ledger status changes or new compatibility claims follow from registration or image preparation.
 
@@ -51,13 +51,13 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 | edoc | 1.5 | 21 | 21 | 168 | 0 | 0 | 21 | 0 | 0 |
 | eldap | 1.4 | 2 | 2 | 158 | 0 | 0 | 2 | 0 | 0 |
 | erl_interface | 5.8.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| erts | 17.1.4 | 19 | 22 | 775 | 457 | 3 | 19 | 83 | 13 |
+| erts | 17.1.4 | 19 | 22 | 775 | 461 | 4 | 18 | 83 | 13 |
 | et | 1.8 | 6 | 6 | 62 | 0 | 0 | 6 | 0 | 0 |
 | eunit | 2.11 | 13 | 13 | 115 | 0 | 0 | 13 | 0 | 0 |
 | ftp | 1.2.6 | 6 | 6 | 99 | 0 | 0 | 6 | 0 | 0 |
 | inets | 9.8.3 | 63 | 63 | 552 | 0 | 0 | 63 | 0 | 0 |
 | jinterface | 1.16 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kernel | 11.0.6 | 104 | 104 | 1997 | 378 | 11 | 93 | 0 | 0 |
+| kernel | 11.0.6 | 104 | 104 | 1997 | 387 | 12 | 92 | 0 | 0 |
 | megaco | 4.9.2 | 65 | 65 | 2049 | 0 | 0 | 65 | 0 | 0 |
 | mnesia | 4.28 | 31 | 31 | 844 | 0 | 0 | 31 | 0 | 0 |
 | observer | 2.19 | 44 | 44 | 405 | 0 | 0 | 44 | 0 | 0 |
@@ -66,7 +66,7 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 | parsetools | 2.8 | 4 | 4 | 22 | 0 | 0 | 4 | 0 | 0 |
 | public_key | 1.21.10 | 42 | 42 | 2820 | 0 | 0 | 42 | 0 | 0 |
 | reltool | 1.1 | 9 | 9 | 146 | 0 | 0 | 9 | 0 | 0 |
-| runtime_tools | 2.5.1 | 13 | 13 | 210 | 0 | 0 | 13 | 0 | 0 |
+| runtime_tools | 2.5.1 | 13 | 13 | 210 | 6 | 1 | 12 | 0 | 0 |
 | sasl | 4.4 | 17 | 17 | 168 | 0 | 0 | 17 | 0 | 0 |
 | snmp | 5.20.7 | 90 | 90 | 1540 | 0 | 0 | 90 | 0 | 0 |
 | ssh | 6.1.1 | 43 | 43 | 597 | 0 | 0 | 43 | 0 | 0 |
@@ -100,6 +100,7 @@ Each column describes a separately measured profile. The union counts each MFA o
 | erl_ddll | 18 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | erl_internal | 14 | 0 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
 | erl_posix_msg | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| erl_tracer | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 0 | 0 |
 | erlang | 351 | 351 | 351 | 351 | 0 | 0 | 351 | 83 | 13 |
 | erpc | 33 | 0 | 3 | 33 | 0 | 0 | 33 | 0 | 0 |
 | error_logger | 29 | 0 | 2 | 29 | 0 | 0 | 29 | 0 | 0 |
@@ -128,6 +129,8 @@ Each column describes a separately measured profile. The union counts each MFA o
 | queue | 38 | 38 | 38 | 38 | 0 | 0 | 38 | 38 | 0 |
 | records | 8 | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
 | rpc | 35 | 0 | 2 | 35 | 0 | 0 | 35 | 0 | 0 |
+| scheduler | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| seq_trace | 9 | 0 | 0 | 9 | 0 | 0 | 9 | 0 | 0 |
 | sets | 23 | 0 | 0 | 23 | 0 | 0 | 23 | 0 | 0 |
 | string | 71 | 1 | 1 | 71 | 0 | 0 | 71 | 0 | 0 |
 | supervisor | 24 | 0 | 14 | 24 | 0 | 0 | 24 | 0 | 0 |
@@ -136,9 +139,9 @@ Each column describes a separately measured profile. The union counts each MFA o
 | unicode | 22 | 0 | 0 | 22 | 0 | 0 | 22 | 0 | 0 |
 | unicode_util | 20 | 0 | 0 | 20 | 0 | 0 | 20 | 0 | 0 |
 
-Managed startup accepted 45 of 48 recognized choices together. The runtime assembly contains 2 BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.
+Managed startup accepted 48 of 51 recognized choices together. The runtime assembly contains 2 BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.
 
-Strict Managed-only startup selected 45 modules with no recorded violation through startup. No export invocation is implied.
+Strict Managed-only startup selected 48 modules with no recorded violation through startup. No export invocation is implied.
 
 - `code` needs selections for `beam_lib`, `code_server`, `erl_features`, `erl_prim_loader`, `filename`, `init`, `io`, `io_lib`, `os`, `zlib`.
 - `dets` needs selections for `dets_server`, `dets_sup`, `io`, `io_lib`, `qlc`.
@@ -153,23 +156,23 @@ Strict Managed-only startup selected 45 modules with no recorded violation throu
 
 ## Dependencies
 
-The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1269 modules with registration gaps into 950 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
+The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1266 modules with registration gaps into 947 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
 
 | Missing dependency | Callers | Missing direct MFA | Prerequisite modules | Group |
 | --- | ---: | ---: | ---: | ---: |
-| io_lib | 358 | 68 | 5 | 96 |
-| wxe_util | 238 | 33 | 6 | 97 |
-| filename | 195 | 19 | 2 | 96 |
-| os | 114 | 20 | 1 | 96 |
-| wxWindow | 105 | 201 | 2 | 98 |
-| wxEvtHandler | 88 | 7 | 1 | 97 |
-| inet | 77 | 99 | 12 | 96 |
-| filelib | 74 | 24 | 4 | 96 |
+| io_lib | 358 | 68 | 5 | 95 |
+| wxe_util | 238 | 33 | 6 | 96 |
+| filename | 195 | 19 | 2 | 95 |
+| os | 114 | 20 | 1 | 95 |
+| wxWindow | 105 | 201 | 2 | 97 |
+| wxEvtHandler | 88 | 7 | 1 | 96 |
+| inet | 77 | 99 | 12 | 95 |
+| filelib | 74 | 24 | 4 | 95 |
 | re | 69 | 15 | 0 | 1 |
-| erl_scan | 64 | 16 | 2 | 96 |
-| erl_parse | 61 | 24 | 4 | 96 |
-| init | 59 | 23 | 8 | 96 |
-| wxEvent | 58 | 10 | 1 | 97 |
-| wx | 52 | 23 | 4 | 97 |
-| snmp_misc | 45 | 46 | 6 | 334 |
-| wxControl | 43 | 184 | 3 | 99 |
+| erl_scan | 64 | 16 | 2 | 95 |
+| erl_parse | 61 | 24 | 4 | 95 |
+| init | 59 | 23 | 8 | 95 |
+| wxEvent | 58 | 10 | 1 | 96 |
+| wx | 52 | 23 | 4 | 96 |
+| snmp_misc | 45 | 46 | 6 | 332 |
+| wxControl | 43 | 184 | 3 | 98 |

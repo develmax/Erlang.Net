@@ -70,6 +70,13 @@ internal sealed class MailboxSelectionAdmission
         => protocolMatcher601 is null ? context.ResumeExecution()
             : new(ValueTask.CompletedTask, null, ProcessExecutionAdmission.Continuation);
 
+    internal bool IsBeam => anchor is not null && sourceOwner is null && protocolMatcher601 is null;
+
+    internal ValueTask ChargeBeamSkip()
+        => IsBeam && context.InBeamExecution
+            ? context.ChargeAsync(context.Mailbox.SkipBeamMessage())
+            : ValueTask.CompletedTask;
+
     internal MailboxGuestCandidate Prepare(Term value, MailboxGraphSnapshot? graph601 = null)
     {
         if (protocolMatcher601 is not null)

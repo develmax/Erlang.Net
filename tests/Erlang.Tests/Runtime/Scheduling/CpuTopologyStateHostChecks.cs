@@ -20,21 +20,39 @@ public static class CpuTopologyStateHostChecks
         Require(CpuTopologyConversion.ToInternal(input).Equals(expected));
         await using var first = new ProcessRuntime();
         await using var second = new ProcessRuntime();
+        await using var observer = new RuntimeNodeFoundationHostActor(first);
+
+        Task<Term> Read(string selector) => observer.InvokeAsync(async context => await first.Modules.Call(
+            context,
+            ErlangModuleNames.Module,
+            CpuTopologyStateNames.SystemInfo,
+            Term.Tuple(Term.A(CpuTopologyStateNames.Internal), Term.A(selector))
+        ));
+
+        // erts_set_cpu_topology captures the topology in use before the
+        // atomic exchange. An undefined override may have a detected value.
+        Term initial = await Read(CpuTopologyStateNames.Used);
+        Require(initial.Equals(await Read(CpuTopologyStateNames.Detected)));
+        Require((await Read(CpuTopologyStateNames.Defined)).Equals(Term.A(ProcessRegistryAtoms.Undefined)));
+        var replacements = Enumerable.Range(0, CpuTopologyStateHostParameters.Exchanges + 1)
+            .Select(index => Term.List(Term.Tuple(
+                Term.A(CpuTopologyNames.Cpu),
+                Term.I(-1),
+                Term.I(index),
+                Term.I(-1),
+                Term.I(0),
+                Term.I(0),
+                Term.I(index)
+            )))
+            .Where(row => !row.Equals(initial))
+            .Take(CpuTopologyStateHostParameters.Exchanges)
+            .ToArray();
         var prior = new System.Collections.Concurrent.ConcurrentBag<Term>();
         Exception? failure = null;
-        var processes = Enumerable.Range(0, CpuTopologyStateHostParameters.Exchanges).Select(index => first.Spawn(async context =>
+        var processes = replacements.Select(row => first.Spawn(async context =>
         {
             try
             {
-                Term row = Term.List(Term.Tuple(
-                    Term.A(CpuTopologyNames.Cpu),
-                    Term.I(-1),
-                    Term.I(index),
-                    Term.I(-1),
-                    Term.I(0),
-                    Term.I(0),
-                    Term.I(index)
-                ));
                 prior.Add(await first.Modules.Call(
                     context,
                     ErlangModuleNames.Module,
@@ -56,7 +74,11 @@ public static class CpuTopologyStateHostChecks
             throw failure;
         Require(prior.Count == CpuTopologyStateHostParameters.Exchanges);
         Require(prior.Distinct().Count() == CpuTopologyStateHostParameters.Exchanges);
-        Require(prior.Count(value => value.Equals(Term.A(ProcessRegistryAtoms.Undefined))) == 1);
+        Require(prior.Count(value => value.Equals(initial)) == 1);
+        Term current = await Read(CpuTopologyStateNames.Defined);
+        Require(current.Equals(await Read(CpuTopologyStateNames.Used)));
+        Require(!prior.Contains(current));
+        Require(prior.Append(current).ToHashSet().SetEquals(replacements.Cast<Term>().Append(initial)));
         var isolated = second.Spawn(async context =>
         {
             try

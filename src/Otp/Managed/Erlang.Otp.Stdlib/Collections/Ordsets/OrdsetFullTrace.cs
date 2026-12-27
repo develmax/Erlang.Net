@@ -64,16 +64,20 @@ internal static class OrdsetFullTrace
         FunctionTerm callback,
         IReadOnlyList<Term> arguments,
         OrdsetFullFrame frame,
-        IReadOnlyList<OrdsetFullFrame> pending
+        IReadOnlyList<OrdsetFullFrame> pending,
+        bool singleAccumulator = false
     )
     {
         using var scope = new OrdsetFullScope(context, pending);
         using var current = Enter(context, frame);
         try
         {
-            return await (arguments.Count == callback.Arity
+            if (arguments.Count != callback.Arity)
+                return await callback.Invoke(context, arguments);
+
+            return await (singleAccumulator
                 ? context.InvokeGuestFunction507(callback, arguments)
-                : callback.Invoke(context, arguments));
+                : context.InvokeLibraryCallback(callback, arguments));
         }
         catch (ErlangException error)
         {

@@ -10,6 +10,8 @@ internal static class QueueHigherCooperativeHostNames
     internal const int CallbackArity = 1;
     internal const int FirstRearMatchCallbacks = 1;
     internal const int Cells = 80017;
+    internal const int FullSliceJoinCells = 160017;
+    internal const int HalfSlice = 2000;
     internal const int SplitPoint = Cells / 2;
     internal const int MinimumObservedReductions = 1024;
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(20);

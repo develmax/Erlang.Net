@@ -2,18 +2,52 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
-    // A BEAM line table belongs to code in ERTS. Its managed frame mirror
-    // still needs physical custody, but it isn't a guest copy-space request.
-    internal void MarkSourceLocation(Term location)
+    // Code line tables belong to the module in ERTS. Keep their owned mirrors
+    // in segregated native slabs and charge all of them to evacuation peaks.
+    // Only the callback-free final adoption runs with this flag under Gate.
+    private bool allocatingSourceLocation;
+    private long sourceLocationCapacity;
+    private long PhysicalCapacityWords => CapacityWords + sourceLocationCapacity;
+
+    // The decoded location path uses the same segregated slabs. It
+    // materializes only immutable data and cannot call back into the VM.
+    internal Term MaterializeLocation(BeamLineRecipe recipe)
     {
-        var pending = new Stack<Term>();
-        pending.Push(location);
-        while (pending.TryPop(out var item))
+        if (!Monitor.IsEntered(Gate) || allocatingSourceLocation)
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
+        allocatingSourceLocation = true;
+        try
         {
-            if (Storage(item) is not ProcessTermSequence block || !ReferenceEquals(block.Owner, this)
-                || block.SourceLocationMetadata) continue;
-            block.SourceLocationMetadata = true;
-            for (int i = 0; i < block.Count; i++) pending.Push(block[i]);
+            return recipe.Materialize(this);
+        }
+        finally
+        {
+            allocatingSourceLocation = false;
+        }
+    }
+
+    internal Term AdoptSourceLocation(
+        Term value,
+        ProcessTermConstruction custody,
+        PreparedMapGraph maps,
+        PreparedMapGraphUse admitted
+    )
+    {
+        if (!Monitor.IsEntered(Gate) || allocatingSourceLocation)
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
+        allocatingSourceLocation = true;
+        try
+        {
+            return AdoptGuest507(
+                value,
+                custody,
+                maps,
+                admitted
+            );
+        }
+        finally
+        {
+            allocatingSourceLocation = false;
         }
     }
 

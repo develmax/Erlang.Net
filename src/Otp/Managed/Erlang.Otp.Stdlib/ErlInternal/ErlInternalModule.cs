@@ -22,8 +22,22 @@ internal static partial class ErlInternalModule
 
             Add(1, N.AddPredefinedFunctions);
             Add(2, N.Bif, N.GuardBif);
-            Add(2, N.NewTypeTest, N.OldTypeTest, N.TypeTest, N.IsType);
-            Add(2, N.ArithOp, N.BoolOp, N.CompOp, N.ListOp, N.SendOp, N.OpType);
+            Add(
+                2,
+                N.NewTypeTest,
+                N.OldTypeTest,
+                N.TypeTest,
+                N.IsType
+            );
+            Add(
+                2,
+                N.ArithOp,
+                N.BoolOp,
+                N.CompOp,
+                N.ListOp,
+                N.SendOp,
+                N.OpType
+            );
             Add(3, N.Bif);
         });
 
@@ -136,6 +150,7 @@ internal static partial class ErlInternalModule
 
         var exports = new List<Term>();
         int offset = result.Count;
+
         void Define(string name, int arity, params Term[] clauses)
         {
             exports.Add(Term.Tuple(Term.A(name), Term.I(arity)));

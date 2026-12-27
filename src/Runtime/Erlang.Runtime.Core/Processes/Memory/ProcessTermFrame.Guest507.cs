@@ -40,7 +40,7 @@ internal sealed partial class ProcessTermFrame
         lock (owner.Gate)
         {
             ValidateSlot(slot);
-            var location = recipe.Materialize(owner);
+            var location = owner.MaterializeLocation(recipe);
             PublishRoot512(slot, location);
 
             return location;
@@ -48,6 +48,25 @@ internal sealed partial class ProcessTermFrame
     }
 
     internal Term CreateTupleInto507(int slot, IReadOnlyList<Term> children)
+        => CreatePairOrTuple(slot, children, false);
+
+    internal Term CreateDictionaryPair(int slot, Term key, Term value)
+        => CreatePairOrTuple(slot, new Term[] { key, value }, true);
+
+    internal Term CreateSnapshotTuple(int slot, Term[] children, ProcessTermSlab? fragment)
+        => CreatePairOrTuple(
+            slot,
+            children,
+            false,
+            fragment
+        );
+
+    private Term CreatePairOrTuple(
+        int slot,
+        IReadOnlyList<Term> children,
+        bool dictionaryPair,
+        ProcessTermSlab? fragment = null
+    )
     {
         if (children is not Term[] input)
             throw new ArgumentException(OwnedBoundaryNames.ArraySnapshotRequired, nameof(children));
@@ -60,7 +79,7 @@ internal sealed partial class ProcessTermFrame
             ValidateSlot(slot);
             foreach (Term child in copied)
                 owner.ValidateGuestGraph507(child);
-            Term value = owner.CreateTuple(copied);
+            Term value = dictionaryPair ? owner.CreatePrivateDictionaryPair(copied) : owner.CreateTupleOn(copied, fragment);
             PublishRoot512(slot, value);
 
             return value;
@@ -68,6 +87,19 @@ internal sealed partial class ProcessTermFrame
     }
 
     internal Term CreateConsInto507(int slot, Term head, Term tail)
+        => CreateSnapshotCons(
+            slot,
+            head,
+            tail,
+            null
+        );
+
+    internal Term CreateSnapshotCons(
+        int slot,
+        Term head,
+        Term tail,
+        ProcessTermSlab? fragment
+    )
     {
         lock (owner.Gate) ValidateSlot(slot);
         using ModuleLiteralRoots? literalRoots = ModuleLiteralRoots.Capture801(owner, new TupleTerm([head, tail]));
@@ -77,7 +109,7 @@ internal sealed partial class ProcessTermFrame
             ValidateSlot(slot);
             owner.ValidateGuestGraph507(head);
             owner.ValidateGuestGraph507(tail);
-            Term value = owner.CreateCons(head, tail);
+            Term value = owner.CreateConsOn(head, tail, fragment);
             PublishRoot512(slot, value);
 
             return value;
@@ -85,6 +117,25 @@ internal sealed partial class ProcessTermFrame
     }
 
     internal Term AdoptGuestInto507(int slot, Term value)
+        => AdoptInto(slot, value, false);
+
+    internal Term AdoptSourceLocation(int slot, Term value)
+        => AdoptInto(slot, value, true);
+
+    internal Term AdoptFormatter(int slot, MapTerm value, ProcessTermSlab? fragment)
+        => AdoptInto(
+            slot,
+            value,
+            false,
+            fragment
+        );
+
+    private Term AdoptInto(
+        int slot,
+        Term value,
+        bool sourceLocation,
+        ProcessTermSlab? formatterFragment = null
+    )
     {
         lock (owner.Gate) ValidateSlot(slot);
         value = owner.CanonicalizeEmptyTuple803(value);
@@ -128,12 +179,27 @@ internal sealed partial class ProcessTermFrame
             {
                 using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
                 ValidateSlot(slot);
-                adopted = owner.AdoptGuest507(
-                    value,
-                    custody,
-                    maps,
-                    admitted
-                );
+                adopted = formatterFragment is not null
+                    ? owner.AdoptFormatter(
+                        value,
+                        custody,
+                        maps,
+                        admitted,
+                        formatterFragment
+                    )
+                    : sourceLocation
+                    ? owner.AdoptSourceLocation(
+                        value,
+                        custody,
+                        maps,
+                        admitted
+                    )
+                    : owner.AdoptGuest507(
+                        value,
+                        custody,
+                        maps,
+                        admitted
+                    );
                 if (adopted is not FunctionTerm || owner.IsOwnedLocal(adopted))
                 {
                     PublishRoot512(slot, adopted);

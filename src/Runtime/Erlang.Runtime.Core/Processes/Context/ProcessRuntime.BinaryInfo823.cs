@@ -2,12 +2,12 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
-    private Term? CaptureLiveBinaryInfo823(ProcessContext observed)
+    private ProcessInfoOwnerData? CaptureLiveOwnerData(ProcessContext observed, IReadOnlyList<ProcessInfoItem> keys, bool self)
     {
         if (!Live()) return null;
         try
         {
-            return observed.CaptureBinaryInfo823();
+            return observed.CaptureOwnerData(keys, self);
         }
         catch (ObjectDisposedException)
         {
@@ -53,13 +53,13 @@ public sealed partial class ProcessRuntime
                 throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission);
             if (!Current()) return null;
         }
-        Term? binary = null;
+        ProcessInfoOwnerData? ownerData = null;
         Exception? failure = null;
         try
         {
-            // Only local scalar data escapes H. No request snapshot/graph is
+            // Only projected values escape H. No request snapshot/graph is
             // touched while cancellation or termination can win under R.
-            binary = owner.CaptureBinaryInfo823();
+            ownerData = owner.CaptureOwnerData(request.Keys, false);
         }
         catch (Exception error)
         {
@@ -75,8 +75,9 @@ public sealed partial class ProcessRuntime
                 owner.Self,
                 request.Keys,
                 request.Singleton,
-                binary
+                ownerData
             );
+            owner.ChargeProcessInfoSignal();
             PublishProcessInfoReply601(request, owner.Self);
         }
 

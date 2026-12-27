@@ -45,14 +45,15 @@ internal sealed partial class NativeDriverPortRegistry
             await previous.ConfigureAwait(false);
         }
         catch (ErlangException) { /* A source refusal is not a transport failure. */ }
-        await runtime.DispatchDriverPort422(
+        await runtime.DispatchRegisteredPortTask(
             dispatcher,
             async () =>
         {
-            var turn = new DriverPortTurn();
+            DriverPortTurn turn;
             lock (gate)
             {
                 if (row.Turn is not null) throw new InvalidDataException(DriverParentWireNames.Invalid);
+                turn = new DriverPortTurn(runtime, ref row.PreviousStatisticsLane);
                 row.Turn = turn;
             }
             try
@@ -66,7 +67,6 @@ internal sealed partial class NativeDriverPortRegistry
                     if (!ReferenceEquals(row.Turn, turn)) throw new InvalidDataException(DriverParentWireNames.Invalid);
                     row.Turn = null;
                 }
-                runtime.Statistics.RecordReductions(turn.Charged);
             }
         }
         ).ConfigureAwait(false);

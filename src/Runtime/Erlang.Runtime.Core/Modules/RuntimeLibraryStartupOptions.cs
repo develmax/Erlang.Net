@@ -5,6 +5,13 @@ public sealed class RuntimeLibraryStartupOptions
     /// <summary>Require managed startup and enforce the same restriction for the VM lifetime.</summary>
     public bool ManagedOnly { get; init; }
 
+    public RuntimeTimeWarpMode TimeWarpMode { get; init; } = RuntimeTimeWarpMode.MultiTimeWarp;
+
+    /// <summary>Physical dirty CPU workers, initially online. Must fit the normal scheduler capacity.</summary>
+    public int DirtyCpuSchedulerCount { get; init; } = DirtyNativePoolParameters.DefaultCpuWorkers;
+
+    public int DirtyIoSchedulerCount { get; init; } = DirtyNativePoolParameters.DefaultIoWorkers;
+
     public RuntimeLibraryStartupOptions(
         RuntimeNativePrimitives nativePrimitives = RuntimeNativePrimitives.None,
         bool bootstrapFileSystem = false,

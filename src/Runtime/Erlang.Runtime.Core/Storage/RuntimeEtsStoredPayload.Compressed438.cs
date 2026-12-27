@@ -29,7 +29,7 @@ internal sealed partial class RuntimeEtsStoredPayload
                 transaction
             );
         }
-        var owned = Volatile.Read(ref nodes) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredPayload));
+        var owned = OwnedNodes();
         if (owned[0].Kind != RuntimeEtsStoredKind.Tuple || owned[0].Children is not { } fields
             || position < 1 || position > fields.Length) throw new InvalidDataException(EtsCompressedNames.Invalid);
 

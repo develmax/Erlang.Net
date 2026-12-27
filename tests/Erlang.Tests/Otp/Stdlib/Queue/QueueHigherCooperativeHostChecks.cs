@@ -12,7 +12,27 @@ internal static class QueueHigherCooperativeHostChecks
             {
                 try
                 {
-                    await Boundary(scenario, input, cancel);
+                    int warm = scenario == QueueHigherCooperativeScenario.Join ? QueueHigherCooperativeHostNames.HalfSlice : 0;
+                    await Boundary(
+                        scenario,
+                        input,
+                        cancel,
+                        QueueHigherCooperativeHostNames.Cells,
+                        warm
+                    );
+                    if (scenario == QueueHigherCooperativeScenario.Join)
+                    {
+                        const int large = QueueHigherCooperativeHostNames.FullSliceJoinCells;
+                        Term entire = Cons.From(Enumerable.Repeat<Term>(Nil.Value, large));
+                        await Boundary(
+                            scenario,
+                            entire,
+                            cancel,
+                            large,
+                            0
+                        );
+                        Require(Cons.Items(entire).Count() == large);
+                    }
                 }
                 catch (Exception failure)
                 {
@@ -25,7 +45,13 @@ internal static class QueueHigherCooperativeHostChecks
             throw new AggregateException(QueueHigherCooperativeHostNames.Failure, failures);
     }
 
-    private static async Task Boundary(QueueHigherCooperativeScenario scenario, Term input, bool cancel)
+    private static async Task Boundary(
+        QueueHigherCooperativeScenario scenario,
+        Term input,
+        bool cancel,
+        int inputCells,
+        int warm
+    )
     {
         await using var runtime = new ProcessRuntime();
         await using var observer = new RuntimeNodeFoundationHostActor(runtime);
@@ -84,6 +110,7 @@ internal static class QueueHigherCooperativeHostChecks
         {
             try
             {
+                for (int i = 0; i < warm; i++) await context.ReduceAsync();
                 Task<Term> operation;
                 SynchronizationContext? previous = SynchronizationContext.Current;
                 SynchronizationContext.SetSynchronizationContext(continuations);
@@ -156,7 +183,8 @@ internal static class QueueHigherCooperativeHostChecks
                         scenario,
                         queue,
                         result,
-                        Volatile.Read(ref callbacks)
+                        Volatile.Read(ref callbacks),
+                        inputCells
                     );
 
                     return true;
@@ -190,7 +218,8 @@ internal static class QueueHigherCooperativeHostChecks
         QueueHigherCooperativeScenario scenario,
         Term original,
         Term result,
-        int callbacks
+        int callbacks,
+        int inputCells
     )
     {
         async Task Count(Term queue, int expected)
@@ -208,24 +237,24 @@ internal static class QueueHigherCooperativeHostChecks
             Require(callbacks == 0 && result is TupleTerm { Items.Count: 2 });
             var pair = (TupleTerm)result;
             await Count(pair.Items[0], QueueHigherCooperativeHostNames.SplitPoint);
-            await Count(pair.Items[1], QueueHigherCooperativeHostNames.Cells - QueueHigherCooperativeHostNames.SplitPoint);
+            await Count(pair.Items[1], inputCells - QueueHigherCooperativeHostNames.SplitPoint);
         }
         else if (scenario == QueueHigherCooperativeScenario.Join)
         {
             Require(callbacks == 0);
-            await Count(result, QueueHigherCooperativeHostNames.Cells * 2);
+            await Count(result, inputCells * 2);
         }
         else
         {
             int expectedCallbacks = scenario == QueueHigherCooperativeScenario.DeleteRearRebuild
-                ? QueueHigherCooperativeHostNames.FirstRearMatchCallbacks : QueueHigherCooperativeHostNames.Cells;
+                ? QueueHigherCooperativeHostNames.FirstRearMatchCallbacks : inputCells;
             Require(callbacks == expectedCallbacks);
             bool deleted = scenario is QueueHigherCooperativeScenario.DeleteFrontRebuild or QueueHigherCooperativeScenario.DeleteRearRebuild;
-            await Count(result, QueueHigherCooperativeHostNames.Cells - (deleted ? 1 : 0));
+            await Count(result, inputCells - (deleted ? 1 : 0));
             if (scenario is QueueHigherCooperativeScenario.DeleteFrontNoMatch or QueueHigherCooperativeScenario.DeleteRearNoMatch)
                 Require(ReferenceEquals(result, original));
         }
-        await Count(original, QueueHigherCooperativeHostNames.Cells);
+        await Count(original, inputCells);
     }
 
     private static void Require(bool condition)

@@ -216,6 +216,17 @@ internal sealed class ReMagicBacking : IThreadPoolWorkItem
         }
     }
 
+    internal unsafe NativeBinaryInfoRow ReadMagicInfo(ReMagicLease lease)
+    {
+        lock (gate)
+        {
+            RequireLease597(lease);
+            var header = (ReMagicHeader*)memory;
+
+            return new((ulong)(nuint)memory, (ulong)header->OriginalSize, header->RefCount);
+        }
+    }
+
     internal unsafe IReadOnlyList<uint> Numbers597(ReMagicLease lease)
     {
         lock (gate)

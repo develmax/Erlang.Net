@@ -45,7 +45,8 @@ internal sealed partial class ProcessTermHeap
     private ProcessTermSequence AllocateMap517(
         Term[] cells,
         OwnedMapHeader header,
-        List<ProcessTermSequence> transaction
+        List<ProcessTermSequence> transaction,
+        ProcessTermSlab? fragment = null
     )
     {
         if (cells.Length == 0 || header.PayloadArity != cells.Length)
@@ -55,6 +56,7 @@ internal sealed partial class ProcessTermHeap
         var payload = AllocateEncoded526(
             cells,
             EncodedMapHeader.Words(header),
+            fragment: fragment,
             immutableLiteralOnlyClosure132: cells.All(IsImmutableMapLiteralCell302),
             immutableReadonlyCaptureClosure138: cells.All(IsImmutableMapReadonlyCell302),
             immutableNoBackingClosure192: cells.All(IsImmutableMapNoBackingCell302),
@@ -101,7 +103,8 @@ internal sealed partial class ProcessTermHeap
         PreparedOwnedMap prepared,
         ProcessTermConstruction construction,
         Term[] copiedChildren,
-        PreparedOwnedMapUse admission
+        PreparedOwnedMapUse admission,
+        ProcessTermSlab? fragment = null
     )
     {
         // Caller acquired this before entering every enclosing heap gate.
@@ -148,13 +151,17 @@ internal sealed partial class ProcessTermHeap
                     body[0] = flatKeys;
                     for (int index = 0; index < prepared.Physical.Length; index++)
                         body[index + 1] = copied[index + 1];
-                    rootPayload = AllocateMap517(body,
+                    rootPayload = AllocateMap517(
+                        body,
                         new(
                             OwnedMapHeaderKind.FlatMap,
                             body.Length,
                             prepared.Count,
                             0
-                        ), allocated);
+                        ),
+                        allocated,
+                        fragment
+                    );
                     for (int index = 0; index < prepared.Physical.Length; index++)
                         rows[prepared.Physical[index]] = new(
                             keysPayload,

@@ -113,7 +113,12 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
     // Both ranges are reserved by the collector under the same heap gate.
     // Transfer each handle exactly once. No GCHandle allocation, callbacks
     // or pointer publication can intervene in the commit loop.
-    internal void MoveTo(NativeTermCellBuffer destination, int source, int target, int length)
+    internal void MoveTo(
+        NativeTermCellBuffer destination,
+        int source,
+        int target,
+        int length
+    )
     {
         for (int i = 0; i < length; i++)
         {

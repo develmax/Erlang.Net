@@ -27,6 +27,7 @@ internal sealed class NativeDriverPortRow(
     internal ulong MessageLow = options.MessageLowWatermark;
     internal ulong MessageHigh = options.MessageHighWatermark;
     internal DriverPortTurn? Turn;
+    internal int PreviousStatisticsLane;
     internal Task NativeTurns = Task.CompletedTask;
     internal NativeDistributionBinding? Distribution457;
     internal bool Closing;

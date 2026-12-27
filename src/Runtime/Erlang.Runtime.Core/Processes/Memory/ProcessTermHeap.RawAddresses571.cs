@@ -19,6 +19,19 @@ internal sealed partial class ProcessTermHeap
     }
 
     internal nint ReadRawAddress571(ProcessTermSequence block, int relativeOffset, int words)
+        => ReadCheckedAddress(
+            block,
+            relativeOffset,
+            words,
+            publish: true
+        );
+
+    private nint ReadCheckedAddress(
+        ProcessTermSequence block,
+        int relativeOffset,
+        int words,
+        bool publish
+    )
     {
         if (!Monitor.IsEntered(Gate))
             throw new InvalidOperationException(CellStorageNames.GateRequired);
@@ -34,7 +47,8 @@ internal sealed partial class ProcessTermHeap
         if (relativeOffset > block.AllocationWords526 || words > block.AllocationWords526 - relativeOffset)
             throw new ArgumentOutOfRangeException(nameof(words));
 
-        block.PinAddress();
+        if (publish) block.PinAddress();
+
         return block.Slab.Cells.RawAddress571(checked(block.AllocationOffset526 + relativeOffset), words);
     }
 }

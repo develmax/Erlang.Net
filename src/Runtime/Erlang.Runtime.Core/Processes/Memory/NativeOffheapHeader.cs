@@ -23,7 +23,13 @@ internal sealed class NativeOffheapHeader
     internal NativeResourcePayload Payload => payload ?? throw new InvalidOperationException(MagicReferenceNames.Invalid);
     private readonly nint binarySnapshot;
     internal nint Binary => OrdinaryBinary?.BinaryPointer ?? binarySnapshot;
-    internal nint Address { get; }
+    internal nint Address { get; private set; }
+
+    // Called by an admitted ordinary binary move under the heap gate,
+    // after MoveTo transferred every validated raw cell to its new range.
+    internal void RefreshBinaryAddress()
+        => Address = Block.Slab.Cells.RawAddress571(Block.AllocationOffset526, NativeOffheapNames.Words);
+
     internal NativeOffheapKind Kind { get; }
     internal ResourceReferenceTerm? MagicTerm { get; set; }
     internal bool Published { get; set; }
@@ -181,6 +187,25 @@ internal sealed class NativeOffheapHeader
         Address = address;
         Kind = NativeOffheapKind.MagicReference;
         preparedRetained807 = lease;
+    }
+
+    internal NativeBinaryInfoRow ReadMagicInfo()
+    {
+        if (Kind != NativeOffheapKind.MagicReference || !Monitor.IsEntered(Owner.Gate))
+            throw new InvalidOperationException(MagicReferenceNames.Invalid);
+        var row = Prepared807 is { } prepared ? prepared.ReadMagicInfo(Require(preparedRetained807))
+            : Binary598 is { } binary ? binary.ReadMagicInfo(Require(binaryRetained598))
+            : Regex597 is { } regex ? regex.ReadMagicInfo(Require(regexRetained597))
+            : Atomics586 is { } atomics ? atomics.Array.ReadMagicInfo(Require(atomicsRetained586))
+            : Counters596 is { } counters ? counters.Array.ReadMagicInfo(Require(countersRetained596))
+            : Payload.ReadBinaryInfo822(Binary);
+        if (row.Identifier != (ulong)(nuint)Binary || row.References < 1)
+            throw new InvalidOperationException(MagicReferenceNames.Invalid);
+
+        return row;
+
+        static T Require<T>(T? lease) where T : class
+            => lease ?? throw new ObjectDisposedException(nameof(NativeOffheapHeader));
     }
 
     internal IReadOnlyList<uint> ReadNumbers586()

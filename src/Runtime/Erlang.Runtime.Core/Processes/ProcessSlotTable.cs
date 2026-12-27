@@ -11,6 +11,7 @@ internal sealed partial class ProcessSlotTable
     private int nextSlot;
 
     public int Capacity { get; }
+    internal bool IsFull => identities.Count == Capacity;
 
     public ProcessSlotTable(int capacity)
     {
@@ -21,7 +22,7 @@ internal sealed partial class ProcessSlotTable
 
     public void RequireCapacity()
     {
-        if (identities.Count == Capacity)
+        if (IsFull)
             throw new ErlangException(ErlangErrorReasons.SystemLimit);
     }
 

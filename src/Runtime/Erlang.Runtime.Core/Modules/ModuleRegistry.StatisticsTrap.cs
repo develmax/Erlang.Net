@@ -22,6 +22,7 @@ public sealed partial class ModuleRegistry
         bool allowed = (function, arity) is (StatisticsTrapNames.AwaitMicrostates, 3)
             or (StatisticsTrapNames.GatherMicrostates, 2)
             or (StatisticsTrapNames.AwaitWallTime, 2)
+            or (ErtsInternalFunctions.GatherIoBytes, 2)
             or (StatisticsTrapNames.GatherWallTime, 1);
         if (!allowed) throw new InvalidOperationException(StatisticsTrapNames.InvalidImage);
     }

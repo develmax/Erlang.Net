@@ -283,7 +283,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         {
             if (runtime.IsHaltRequested)
                 return;
-            if (traceSend)
+            if (traceSend && !sender.Sensitive)
             {
                 MatchSpecResult result = Run(
                     sendPattern,
@@ -342,7 +342,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         {
             if (runtime.IsHaltRequested)
                 return;
-            if (traceReceive)
+            if (traceReceive && !receiver.Sensitive)
             {
                 Term source = from ?? Term.A(ProcessTraceNames.System);
                 Term node = source is Pid sender ? Term.A(sender.Node) : source;
@@ -419,7 +419,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         lock (gate)
         {
             runtime.ThrowIfHalted();
-            if (!patterns.TryGetValue((module, function, arguments.Count), out ProcessTracePattern? pattern))
+            if (context.Sensitive || !patterns.TryGetValue((module, function, arguments.Count), out ProcessTracePattern? pattern))
                 return null;
             ProcessTraceSettings? current = Current(context.Self);
             if (current is null || (current.Flags & ProcessTraceFlags.Call) == 0)
@@ -573,7 +573,8 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
     )
     {
         ProcessTraceSettings? current = Current(tracee);
-        if (current is null || (current.Flags & flag) == 0 || current.Tracer.Equals(tracee))
+        if (current is null || (current.Flags & flag) == 0 || current.Tracer.Equals(tracee)
+            || (processes.TryGetValue(tracee, out var actor) && actor.Sensitive))
             return;
         if (ReadonlyTraceOutputScope.TryPublish(
             this,
@@ -588,7 +589,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
             fields.Add(matchValue);
         Term? timestamp = null;
         if ((current.Flags & ProcessTraceFlags.Timestamp) != 0)
-            timestamp = ErlangClockState.Timestamp(false);
+            timestamp = runtime.Clock.Timestamp(false);
         else if ((current.Flags & ProcessTraceFlags.StrictMonotonicTimestamp) != 0)
             timestamp = Term.Tuple(
                 new Integer(ErlangClockState.MonotonicNanoseconds),

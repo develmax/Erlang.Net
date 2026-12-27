@@ -40,8 +40,19 @@ internal static class CollectionDetailsChecks
     internal static async Task Check(ProcessContext context, int words, int step)
     {
         Term key = Term.A("garbage_collection_info");
-        var result = await context.Runtime.Modules.Call(context, "erlang", "process_info", context.Self,
-            Term.List(key, Term.A("heap_size"), Term.A("stack_size"), Term.A("total_heap_size"), key));
+        var result = await context.Runtime.Modules.Call(
+            context,
+            "erlang",
+            "process_info",
+            context.Self,
+            Term.List(
+                key,
+                Term.A("heap_size"),
+                Term.A("stack_size"),
+                Term.A("total_heap_size"),
+                key
+            )
+        );
         var info = Cons.Items(result).Cast<TupleTerm>().ToArray();
         if (info.Length != 5 || !info[0].Equals(info[4]) || !HasLayout(info[0].Items[1]))
             throw new InvalidOperationException("Invalid GC detail keys or duplicate snapshot");

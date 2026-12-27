@@ -44,6 +44,8 @@ public sealed partial class Mailbox
                 || !ReferenceEquals(node.List, messages) || !node.Value.PendingBacking
                 || !ReferenceEquals(node.Value.Admission, claim.Original.Admission)
                 || !ReferenceEquals(node.Value.Custody593, claim.Original.Custody593)
+                || !ReferenceEquals(node.Value.TraceToken, claim.Original.TraceToken)
+                || !ReferenceEquals(node.Value.DistributionTraceToken, claim.Original.DistributionTraceToken)
                 || !ReferenceEquals(node.Value.Value, claim.Original.Value))
                 return false;
             if (prepared is null)

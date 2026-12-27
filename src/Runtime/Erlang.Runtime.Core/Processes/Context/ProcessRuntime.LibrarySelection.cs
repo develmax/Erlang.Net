@@ -53,7 +53,13 @@ public sealed partial class ProcessRuntime
                 throw new ManagedOnlyViolationException(ManagedOnlyDiagnostics.ExternalDriver);
         }
         var observer = libraryStartupObserver.Value;
-        var runtime = new ProcessRuntime(new ProcessRuntimeOptions { ManagedOnly = managedOnly });
+        var runtime = new ProcessRuntime(new ProcessRuntimeOptions
+        {
+            ManagedOnly = managedOnly,
+            TimeWarpMode = options.TimeWarpMode,
+            DirtyCpuSchedulerCount = options.DirtyCpuSchedulerCount,
+            DirtyIoSchedulerCount = options.DirtyIoSchedulerCount
+        });
         Task? setup = null;
         RuntimeLibraryPreparedSelection? plan = null;
         try
@@ -186,6 +192,12 @@ public sealed partial class ProcessRuntime
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.GenServer);
                 if (libraries.Modules.Any(choice => choice.Module == ErtsInternalProtocol.KernelRefc && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.KernelRefc);
+                if (libraries.Modules.Any(choice => choice.Module == SequenceTraceNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.SeqTrace);
+                if (libraries.Modules.Any(choice => choice.Module == SchedulerLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Scheduler);
+                if (libraries.Modules.Any(choice => choice.Module == ErlTracerModule.Name && choice.Backend == RuntimeModuleBackend.Managed))
+                    ErlTracerModule.Register(registry);
                 if (libraries.Modules.Any(choice => choice.Module == SupervisorLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Supervisor);
                 if (libraries.Modules.Any(choice => choice.Module == ErpcLibraryModuleNames.Module && choice.Backend == RuntimeModuleBackend.Managed))

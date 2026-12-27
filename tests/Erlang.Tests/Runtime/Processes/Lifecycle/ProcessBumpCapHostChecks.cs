@@ -24,7 +24,13 @@ internal static class ProcessBumpCapHostChecks
                 long oversizedBefore = await Count(context);
                 Require((await Bump(context, Term.I(ProcessBumpCapHostNames.MaximumNativeSmall))).Equals(Term.A(ErlangBooleanAtoms.True)));
                 Require(await Count(context) - oversizedBefore == ProcessBumpCapHostNames.LogicalSlice - ProcessBumpCapHostNames.Small);
-                foreach (Term invalid in new Term[] { Term.I(-ProcessBumpCapHostNames.Small), Nil.Value, Term.I(ProcessBumpCapHostNames.NativeTooLarge) })
+                foreach (Term invalid in new Term[]
+                {
+                    Term.I(-ProcessBumpCapHostNames.Small),
+                    Nil.Value,
+                    Term.I(ProcessBumpCapHostNames.MaximumNativeSmall + ProcessBumpCapHostNames.Small),
+                    Term.I(ProcessBumpCapHostNames.NativeTooLarge)
+                })
                 {
                     long rejectedBefore = await Count(context);
                     try

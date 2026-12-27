@@ -4,6 +4,8 @@ internal sealed class RuntimeSchedulerAuxiliary
 {
     private readonly Action<int> body;
     internal ProcessRuntime? ResourceRuntime536 { get; }
+    internal bool IsDriverTurn422 { get; init; }
+    internal bool IsPortTask { get; init; }
     private readonly TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal LinkedListNode<RuntimeSchedulerAuxiliary> Node { get; }
     internal Task Completion => completion.Task;

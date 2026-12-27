@@ -13,7 +13,7 @@ internal sealed partial class RuntimeEtsStoredPayload
         }
         var owned = Volatile.Read(ref nodes) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredPayload));
         census.Array(owned);
-        foreach (var node in owned)
+        foreach (var node in owned.AsSpan(nodeOffset, nodeCount))
         {
             census.Array(node.Bytes);
             census.Array(node.Children);

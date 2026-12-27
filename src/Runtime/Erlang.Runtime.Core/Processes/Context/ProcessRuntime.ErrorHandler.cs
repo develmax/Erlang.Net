@@ -14,6 +14,7 @@ public sealed partial class ProcessRuntime
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             Atom previous = context.ErrorHandler;
             context.ErrorHandler = selected;
+            context.HasSpecificData |= !selected.Equals(ProcessInfoLogicalAtoms.DefaultErrorHandler);
 
             return previous;
         }

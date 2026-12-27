@@ -4,6 +4,8 @@ namespace Erlang;
 internal sealed unsafe partial class AtomicsArray
 {
     private readonly object gate = new();
+    private readonly NativeBlockCarrier? carrier;
+    private readonly int carrierOffset;
     private nint memory;
     private int active;
     private bool closed;
@@ -12,7 +14,11 @@ internal sealed unsafe partial class AtomicsArray
     internal ulong AllocatedBytes { get; }
     private static nint DestructorAddress => (nint)(delegate* unmanaged<nint, int>)&Destroy;
 
-    internal AtomicsArray(ulong length, bool signed)
+    internal AtomicsArray(ulong length, bool signed) : this(length, signed, null)
+    {
+    }
+
+    internal AtomicsArray(ulong length, bool signed, NativeBlockPool? blocks)
     {
         if (!NativeWordLayout.Supported) throw new PlatformNotSupportedException(AtomicsNames.Architecture);
         // Source rejects counts exceeding UWord/atomic size. Also reject overflow of our actual owned region.
@@ -20,9 +26,9 @@ internal sealed unsafe partial class AtomicsArray
             || length > ((ulong)nint.MaxValue - (ulong)sizeof(AtomicsMagicHeader)) / sizeof(long))
             throw new ErlangException(ErlangErrorReasons.SystemLimit);
         AllocatedBytes = checked((ulong)sizeof(AtomicsMagicHeader) + length * sizeof(long));
-        void* pointer = NativeMemory.AllocZeroed((nuint)AllocatedBytes);
-        if (pointer == null) throw new OutOfMemoryException();
+        void* pointer = (void*)NativeBlockPool.Allocate(blocks, AllocatedBytes, out carrier);
         memory = (nint)pointer;
+        carrierOffset = carrier?.Offset(memory) ?? 0;
         var header = (AtomicsMagicHeader*)pointer;
         header->Flags = NativeResourceMagic.Magic;
         header->ApparentSize = checked((nuint)(AllocatedBytes - (ulong)NativeMagicLayout.AlignedDataOffset));

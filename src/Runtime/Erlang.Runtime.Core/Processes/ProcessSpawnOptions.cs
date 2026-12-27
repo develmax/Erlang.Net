@@ -5,9 +5,16 @@ internal sealed class ProcessSpawnOptions
     internal ProcessHeapLimit? MaximumHeap { get; private set; }
     private ulong minimumHeap;
     private ulong minimumBinaryHeap;
+    private bool prioritySpecified;
+
+    // OTP 29.2.1 erl_process.h SPO_USE_ARGS. A minimum virtual heap
+    // option is validated even when the child will use the VM defaults.
+    // Explicit normal priority and scheduler zero both activate the mask.
+    private bool UsesSpawnArguments => minimumHeap != 0 || prioritySpecified || FullSweepAfter.HasValue
+        || MaximumHeap is not null || SchedulerOptions.Count != 0;
 
     internal ProcessResourcePolicy ResolveHeapPolicy(ProcessResourcePolicy defaults)
-        => defaults with
+        => !UsesSpawnArguments ? defaults : defaults with
         {
             MinimumHeapWords = Math.Max(defaults.MinimumHeapWords, minimumHeap),
             MinimumBinaryHeapWords = Math.Max(defaults.MinimumBinaryHeapWords, minimumBinaryHeap)
@@ -97,7 +104,10 @@ internal sealed class ProcessSpawnOptions
             if (option is TupleTerm { Items: [Atom { Name: ProcessAsyncDistributionNames.Flag }, _] })
                 result.AsyncDistribution = current.AsyncDistribution;
             if (option is TupleTerm { Items: [Atom { Name: ProcessPriorityNames.Flag }, _] })
+            {
+                result.prioritySpecified = true;
                 result.Priority = current.Priority;
+            }
             if (option is TupleTerm { Items: [Atom { Name: ProcessFullSweepNames.Flag }, _] })
                 result.FullSweepAfter = current.FullSweepAfter;
             if (option is TupleTerm { Items: [Atom { Name: ProcessMessageQueueDataNames.Flag }, _] })
@@ -155,6 +165,7 @@ internal sealed class ProcessSpawnOptions
                     break;
                 case TupleTerm { Items: [Atom { Name: ProcessPriorityNames.Flag }, var priorityValue] }:
                     result.Priority = ProcessPriorityValues.Parse(priorityValue);
+                    result.prioritySpecified = true;
                     break;
                 case Atom { Name: ProcessSpawnOptionNames.Link }:
                     result.Link = true;

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <ProjectReference Include="$(RepositoryRoot)/src/Otp/Managed/Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />
+    <ProjectReference Condition="'$(AllowBeam)' == 'true'" Include="$(RepositoryRoot)/src/Runtime/Erlang.Runtime.Beam/Erlang.Runtime.Beam.csproj" />
+  </ItemGroup>
+</Project>

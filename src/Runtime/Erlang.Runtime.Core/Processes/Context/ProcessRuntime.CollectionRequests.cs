@@ -89,6 +89,38 @@ public sealed partial class ProcessRuntime
 
     internal bool CollectOnHeapPressure { get; init; }
 
+    internal void FinishBifAllocation(ProcessContext context, (long Limit, long Epoch) before, bool light)
+    {
+        if (before.Limit == 0 || !RuntimeActorExecutionTurn.IsOwnedBy(context)
+            || context.Mailbox.DeferredGateHeld || System.Threading.Monitor.IsEntered(gate))
+            return;
+        // The x64 light BIF fragment is still on the native Erlang stack.
+        // Its aligned return address survives the check and any collection,
+        // then disappears before the caller handles a result or exception.
+        if (!context.TermHeap506.OverflowedBifAllocation(before, context.StackWords(light ? 1 : 0))) return;
+        if (light) context.PushBeamContinuation();
+        try
+        {
+            CollectAtProcessSafePoint(context, false);
+        }
+        finally
+        {
+            if (light) context.PopBeamContinuation();
+        }
+    }
+
+    // erl_process.c scheduler_gc_proc tests ERTS_IS_GC_DESIRED in words.
+    // Recheck after a suspended receive has installed its selected registers.
+    internal void CheckResumedFragments(ProcessContext context)
+    {
+        if (!context.VmStorageBackingEnabled || !RuntimeActorExecutionTurn.IsOwnedBy(context)
+            || context.Mailbox.DeferredGateHeld || System.Threading.Monitor.IsEntered(gate))
+            return;
+        var heap = context.TermHeap506;
+        if (heap.BifFragmentCapacity > 0 && heap.FragmentPressure(context.StackWords(0)))
+            CollectAtProcessSafePoint(context, false);
+    }
+
     internal void CheckBinaryHeap(ProcessContext context)
     {
         if (context.BinaryCollectionPending && context.VmStorageBackingEnabled
@@ -97,24 +129,58 @@ public sealed partial class ProcessRuntime
             CollectAtProcessSafePoint(context, false);
     }
 
-    internal void CheckBeamHeap(ProcessContext context, ulong requestedWords)
+    internal void CheckDictionaryHeap(ProcessContext context, int requestedWords)
     {
+        if (requestedWords == 0 || !context.VmStorageBackingEnabled || !RuntimeActorExecutionTurn.IsOwnedBy(context)
+            || context.Mailbox.DeferredGateHeld || System.Threading.Monitor.IsEntered(gate))
+            return;
+        long extra = context.StackWords(0) + ProcessMemoryLayout.ReservedHeapWords;
+        if (context.TermHeap506.YoungFreeWords < requestedWords + extra)
+        {
+            // HeapWordsLeft uses S_REDZONE. The JIT has also pushed the
+            // BIF return address. Count it during the collection itself.
+            using var call = context.EnterManagedFrame(0);
+            CollectAtProcessSafePoint(context, false, (ulong)requestedWords);
+        }
+    }
+
+    internal void CheckBeamHeap(ProcessContext context, ulong requestedWords, bool implicitContinuation = true)
+    {
+        // In the native stack layout a bare callee already has its return
+        // address. Once allocate executes, the saved Y frame accounts for it.
+        ulong checkWords = requestedWords + (implicitContinuation ? 1UL : 0UL);
         // Only after applying the instruction's Live operand. The ordinary
         // process collector owns all register, stack, message and native roots.
         if (context.MaximumHeap.Size != 0)
         {
             if (context.VmStorageBackingEnabled && RuntimeActorExecutionTurn.IsOwnedBy(context) &&
                 !context.Mailbox.DeferredGateHeld && !System.Threading.Monitor.IsEntered(gate) &&
-                context.NeedsBeamCollection(requestedWords))
+                context.NeedsBeamCollection(checkWords))
             {
-                CollectAtProcessSafePoint(context, false, requestedWords);
+                CollectInstructionHeap(context, requestedWords, implicitContinuation);
+
                 return;
             }
             CheckMaximumHeap(context);
         }
+        else if (context.VmStorageBackingEnabled && RuntimeActorExecutionTurn.IsOwnedBy(context)
+            && !context.Mailbox.DeferredGateHeld && !System.Threading.Monitor.IsEntered(gate))
+        {
+            var heap = context.TermHeap506;
+            heap.EnsureInitialCapacity();
+            // Native Y reservations are already charged to the young arena.
+            ulong needed = checkWords + (ulong)context.StackWords(0) + ProcessMemoryLayout.ReservedHeapWords;
+            if (needed > (ulong)heap.YoungFreeWords)
+            {
+                CollectInstructionHeap(context, requestedWords, implicitContinuation);
+
+                return;
+            }
+        }
         if (context.BinaryCollectionPending)
         {
             CheckBinaryHeap(context);
+
             return;
         }
         bool sharedLimit = context.MaximumHeap is { Size: > 0, Shared: true };
@@ -128,13 +194,21 @@ public sealed partial class ProcessRuntime
         }
     }
 
+    private void CollectInstructionHeap(ProcessContext context, ulong requestedWords, bool implicitContinuation)
+    {
+        // The call to the JIT collection fragment also pushes its own return
+        // address. Only the requested allocation goes into the need argument.
+        using var call = context.EnterManagedFrame(implicitContinuation ? 1 : 0);
+        CollectAtProcessSafePoint(context, false, requestedWords);
+    }
+
     internal async ValueTask CollectManagedPressure(ProcessContext context, bool major = false, long? copyWords = null)
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(context) || context.Mailbox.DeferredGateHeld
             || System.Threading.Monitor.IsEntered(gate))
             return;
 
-        CollectAtProcessSafePoint(context, major);
+        CollectAtProcessSafePoint(context, major, chargeBeam: false);
         var live = context.TermHeap506.AllocationSnapshot567;
         // A managed continuation may know the guest roots at an OTP copy
         // boundary. This affects reductions only. Heap limits use the real sweep.
@@ -142,7 +216,12 @@ public sealed partial class ProcessRuntime
         await context.ChargeAsync((int)Math.Clamp(words / 10, 1, int.MaxValue));
     }
 
-    private void CollectAtProcessSafePoint(ProcessContext target, bool major, ulong requestedWords = 0)
+    private void CollectAtProcessSafePoint(
+        ProcessContext target,
+        bool major,
+        ulong requestedWords = 0,
+        bool chargeBeam = true
+    )
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)
             || target.Mailbox.DeferredGateHeld)
@@ -165,7 +244,9 @@ public sealed partial class ProcessRuntime
         {
             if (target.VmStorageBackingEnabled)
             {
-                target.CollectWithPromotion(selectedMajor, plan.NextOld);
+                var result = target.CollectProcessHeap(selectedMajor, plan.NextOld, requestedWords);
+                if (chargeBeam && target.InBeamExecution)
+                    target.BumpBeamReductions(result.CollectionReductions);
                 // Guest heap collection remains authoritative. Complete the
                 // lifetime of the separately managed legacy interop payloads
                 // only after its real register/frame roots have been swept.
@@ -179,8 +260,18 @@ public sealed partial class ProcessRuntime
         target.CommitCollectionBudget(swept ? 0 : plan.NextOld);
         if (target.MaximumHeap.Size == 0) return;
         if (plan.MinorAttempt != 0)
-            CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.MinorAttempt, beforeSweep: beforeMinor);
-        CheckMaximumHeap(target, afterCollection: true, collectionBudget: plan.Peak, beforeSweep: beforeSweep);
+            CheckMaximumHeap(
+                target,
+                afterCollection: true,
+                collectionBudget: plan.MinorAttempt,
+                beforeSweep: beforeMinor
+            );
+        CheckMaximumHeap(
+            target,
+            afterCollection: true,
+            collectionBudget: plan.Peak,
+            beforeSweep: beforeSweep
+        );
     }
 
     private void CompleteCollectionRequest(ProcessGarbageCollectionRequest request, bool result, bool sendReply)

@@ -29,7 +29,6 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     }
     private readonly Dictionary<ReferenceTerm, ProcessMonitorEntry> monitors = new();
     private readonly Dictionary<ReferenceTerm, ProcessAliasEntry> aliases = new();
-    private readonly Dictionary<ReferenceTerm, ProcessSpawnRequestEntry> spawnRequests = new();
     private long nextPid, nextRef;
     private readonly object referenceGate = new();
     private uint referenceDomain;
@@ -228,6 +227,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     {
         workerCreation = creation;
         ArgumentNullException.ThrowIfNull(options);
+        Clock = new ErlangClockState(options.TimeWarpMode);
         ArgumentOutOfRangeException.ThrowIfLessThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MinimumIoWorkers, nameof(options.DirtyIoSchedulerCount));
         ArgumentOutOfRangeException.ThrowIfGreaterThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MaximumIoWorkers, nameof(options.DirtyIoSchedulerCount));
         dirtyIoSchedulerCount522 = options.DirtyIoSchedulerCount;
@@ -243,6 +243,13 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         if (!Enum.IsDefined(options.Scheduler))
             throw new ArgumentOutOfRangeException(nameof(options.Scheduler));
 
+        ArgumentOutOfRangeException.ThrowIfLessThan(options.DirtyCpuSchedulerCount, DirtyNativePoolParameters.MinimumCpuWorkers, nameof(options.DirtyCpuSchedulerCount));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(
+            options.DirtyCpuSchedulerCount,
+            Math.Min(maximumActorConcurrency, DirtyNativePoolParameters.MaximumCpuWorkers),
+            nameof(options.DirtyCpuSchedulerCount)
+        );
+        dirtyCpuSchedulerCount = options.DirtyCpuSchedulerCount;
         gcParticipantCounters = new(maximumActorConcurrency);
         processSlots = new(maximumProcesses);
         OsEnvironment = OperatingSystem.IsWindows() ? RuntimeOsEnvironment.CaptureWindows() : null;
@@ -259,6 +266,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 options.Scheduler,
                 options.SchedulerSeed
             );
+            CpuTopology.Attach(actorDispatcher);
             workerCreation?.ConstructorCheckpoint(RuntimeWorkerCreationNames.BeforeAtoms, this);
             AtomNameRegistry.Observe(node);
             ConfiguredNode = node;
@@ -290,6 +298,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             workerCreation?.ConstructorCheckpoint(RuntimeWorkerCreationNames.BeforeInitializer, this);
             initializer.Start();
             workerCreation?.ConstructorCheckpoint(RuntimeWorkerCreationNames.BeforeClrRegistration, this);
+            Timers.StartClockCorrection();
             ClrMemorySources.Register(this);
         }
         catch (Exception startup)
@@ -636,6 +645,14 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     var limit = options.MaximumHeap?.Resolve(maximumHeap) ?? maximumHeap;
                     if (limit.Size != 0 && limit.Size < options.ResolveHeapPolicy(heapDefaults.Snapshot).MinimumHeapWords)
                         throw ProcessSpawnOptionRegistrations.Invalid(parent, builtinArguments, true);
+                    // As in erl_create_process, malformed options win over
+                    // table exhaustion. Check before publishing an alias.
+                    if (processSlots.IsFull)
+                        throw ProcessSpawnOptionRegistrations.Invalid(
+                            parent,
+                            builtinArguments,
+                            reason: Term.A(ErlangErrorReasons.SystemLimit)
+                        );
                     ReferenceTerm? reference = options.Monitor ? ReserveMonitorReference(parent, monitorOptions641) : null;
                     var process = SpawnTraced(
                         body,
@@ -836,24 +853,20 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     SequenceTraceToken? replyToken = processes[child.Pid].SequentialTrace.Token;
                     if (options.Spawn.PriorityLink)
                         owner.PriorityLinks.Add(child.Pid);
-                    spawnRequests.Add(reference, new(owner.Self, child.Pid, options));
-                    owner.Mailbox.SendPending(
-                        Term.Tuple(
-                            options.Tag,
-                            reference,
-                            Term.A(ProcessSpawnRequestNames.Success),
-                            child.Pid
-                        ),
-                        () =>
-                        {
-                            if (!spawnRequests.Remove(reference, out var request))
-                                return null;
-
-                            return request.Options.SuccessReply ? request.Options.Spawn.MonitorOptions.Priority : null;
-                        },
-                        replyToken,
-                        from: child.Pid
-                    );
+                    // OTP 29.2.1 erl_process.c erts_send_local_spawn_reply
+                    // queues an ordinary message before the child can exit.
+                    // The local monitor is already active when the BIF returns.
+                    if (options.SuccessReply)
+                        owner.Mailbox.SendTraced(
+                            Term.Tuple(
+                                options.Tag,
+                                reference,
+                                Term.A(ProcessSpawnRequestNames.Success),
+                                child.Pid
+                            ),
+                            replyToken,
+                            from: child.Pid
+                        );
 
                     return reference;
                 }
@@ -871,35 +884,10 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         lock (gate)
         {
             RequireAlive(owner.Self);
-            if (!spawnRequests.TryGetValue(reference, out var request) || !request.Owner.Equals(owner.Self))
-                return distributionPending?.AbandonConnectedSpawnRequest(owner, reference) ?? false;
-            spawnRequests.Remove(reference);
-            RemoveMonitor641(reference);
-            aliases.Remove(reference);
-            if (request.Options.Spawn.Link)
-            {
-                owner.Links.Remove(request.Child);
-                owner.LinkIdentities.Remove(request.Child);
-                owner.PriorityLinks.Remove(request.Child);
-                if (processes.TryGetValue(request.Child, out var child))
-                {
-                    child.Links.Remove(owner.Self);
-                    child.LinkIdentities.Remove(owner.Self);
-                    child.PriorityLinks.Remove(owner.Self);
-                    QueueExit(
-                        child,
-                        owner.Self,
-                        Term.A(ProcessSpawnRequestNames.Abandoned),
-                        false,
-                        false,
-                        false,
-                        null,
-                        false
-                    );
-                }
-            }
 
-            return true;
+            // bif.c spawn_request_abandon_1 requires SPAWN_PENDING on
+            // the caller's monitor. Only a distributed request can have it.
+            return distributionPending?.AbandonConnectedSpawnRequest(owner, reference) ?? false;
         }
     }
 
@@ -908,7 +896,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ObserveIncomingTerm(message);
         if (Volatile.Read(ref haltResult) is not null)
             throw new ObjectDisposedException(nameof(ProcessRuntime));
-        if (TrySendBackedLocalAsync(target, message).GetAwaiter().GetResult()) return message;
+        if (TrySendCallbackMessage(target, message)) return message;
         lock (gate)
         {
             if (processes.TryGetValue(target, out var p))
@@ -971,6 +959,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 [ordinary.Words[0], ordinary.Words[1] | ProcessAliasLayout.PidMarker, ordinary.Words[2], (uint)pid, (uint)(pid >> ReferenceIdentityLayout.WordBits)]
             );
             aliases.Add(reference, new(owner.Self, reply, priority));
+            owner.HasSpecificData |= priority;
 
             return reference;
         }
@@ -1146,9 +1135,16 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
     internal Term ProcessInfo(Pid pid, IReadOnlyList<ProcessInfoItem> keys, bool singleton)
         => CaptureProcessInfoSnapshot601(pid, keys, singleton).CompleteAndDispose(this, null);
 
-    private ProcessInfoSnapshot CaptureProcessInfoSnapshot601(Pid pid, IReadOnlyList<ProcessInfoItem> keys, bool singleton)
+    private ProcessInfoSnapshot CaptureProcessInfoSnapshot601(
+        Pid pid,
+        IReadOnlyList<ProcessInfoItem> keys,
+        bool singleton,
+        ProcessContext? self = null
+    )
     {
-        var captured = new ProcessInfoSnapshot();
+        var captured = new ProcessInfoSnapshot { SelfQuery = self is not null };
+        if (self is not null && keys.Any(k => k.DictionaryKey is not null || k.Name == ProcessInfoNames.Label))
+            captured.PrepareLocalLookups(this, self);
         FillProcessInfoSnapshot601(
             captured,
             pid,
@@ -1164,7 +1160,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         Pid pid,
         IReadOnlyList<ProcessInfoItem> keys,
         bool singleton,
-        Term? binary823 = null
+        ProcessInfoOwnerData? ownerData = null
     )
     {
         try
@@ -1174,7 +1170,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 keys,
                 singleton,
                 captured,
-                binary823
+                ownerData
             );
         }
         catch (Exception error)
@@ -1188,7 +1184,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         IReadOnlyList<ProcessInfoItem> keys,
         bool singleton,
         ProcessInfoSnapshot captured,
-        Term? binary823
+        ProcessInfoOwnerData? ownerData
     )
     {
         ProcessContext observed;
@@ -1207,44 +1203,63 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             (key.Name == ProcessInfoResourceNames.HeapSize && observed.HasOldGeneration)))
             (memory, details) = observed.CollectionDetails();
         else if (keys.Any(key => key.Name is ProcessInfoResourceNames.HeapSize or ProcessInfoResourceNames.StackSize
-            or ProcessInfoResourceNames.TotalHeapSize))
+            or ProcessInfoResourceNames.TotalHeapSize or ProcessInfoResourceNames.Memory))
             memory = observed.PhysicalMemory();
+        var minima = observed.HeapPolicy;
         Term? collectionInfo = keys.Any(key => key.Name == ProcessInfoResourceNames.GarbageCollection)
-            ? observed.CollectionInfo() : null;
-        if (binary823 is null && keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
+            ? observed.CollectionInfo(minima) : null;
+        if (ownerData is null && keys.Any(key => key.RequiresDeferredSnapshot))
         {
-            binary823 = CaptureLiveBinaryInfo823(observed);
-            if (binary823 is null) return ProcessInfoAtoms.Undefined;
+            ownerData = CaptureLiveOwnerData(observed, keys, captured.SelfQuery);
+            if (ownerData is null) return ProcessInfoAtoms.Undefined;
         }
         lock (gate)
         {
             if (!processes.TryGetValue(pid, out var process) || !ReferenceEquals(process, observed) || process.Terminated)
                 return ProcessInfoAtoms.Undefined;
             bool hibernating = process.WaitingForHibernateTransfer;
+            Term? memoryBytes = null;
+            Term? sequenceToken = null;
             var values = new List<Term>(keys.Count);
-            IReadOnlyList<Term>? messages = keys.Any(key => key.Name is ProcessInfoNames.Messages or ProcessInfoNames.MessageQueueLength)
+            Dictionary<string, Term>? parts = keys.Count > 1 ? new(StringComparer.Ordinal) : null;
+            bool hiddenMessages = process.Sensitive && keys.Any(key => key.Name == ProcessInfoNames.Messages);
+            IReadOnlyList<Term>? messages = hiddenMessages ? [] : keys.Any(key => key.Name is ProcessInfoNames.Messages or ProcessInfoNames.MessageQueueLength)
                 ? (captured.Messages = process.Mailbox.CaptureSnapshot601()).Values.ToArray() : null;
             foreach (ProcessInfoItem key in keys)
             {
+                // ERTS reuses each plain selector's entire pair. Dictionary
+                // lookups carry their own key term and are evaluated separately.
+                if (parts is not null && key.DictionaryKey is null && parts.TryGetValue(key.Name, out var prior))
+                {
+                    values.Add(prior);
+                    captured.RepeatedFields = true;
+                    continue;
+                }
                 Term value = key.Name switch
                 {
-                    ProcessBinaryInfoNames.Binary => binary823 ?? throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission),
+                    ProcessBinaryInfoNames.Binary => ownerData?.Binary ?? throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission),
+                    ProcessInfoResourceNames.MagicReference => ownerData?.Magic ?? throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission),
+                    ProcessDisplayNames.Backtrace when process.Sensitive => BitString.FromOwnedBytes([]),
+                    ProcessDisplayNames.Backtrace => ownerData?.Backtrace ?? throw new InvalidOperationException(ProcessBinaryInfoNames.InvalidAdmission),
                     ProcessInfoLogicalNames.Suspending => Suspensions.SnapshotOwned(process.Self),
                     ProcessInfoLogicalNames.InitialCall => process.InitialCall,
                     ProcessInfoLogicalNames.ErrorHandler => process.ErrorHandler,
                     ProcessInfoLogicalNames.Priority => process.SchedulingPriority,
-                    ResourcePolicyNames.MinimumHeap => new Integer(process.HeapPolicy.MinimumHeapWords),
-                    ResourcePolicyNames.MinimumBinaryHeap => new Integer(process.HeapPolicy.MinimumBinaryHeapWords),
+                    ResourcePolicyNames.MinimumHeap => new Integer(minima.MinimumHeapWords),
+                    ResourcePolicyNames.MinimumBinaryHeap => new Integer(minima.MinimumBinaryHeapWords),
                     ProcessSpawnResourceNames.MaximumHeap => process.MaximumHeap.ToTerm(),
                     ProcessInfoResourceNames.HeapSize => Term.I(memory.Heap),
                     ProcessInfoResourceNames.StackSize => Term.I(hibernating ? 1 : process.StackWords(memory.Stack)),
                     ProcessInfoResourceNames.TotalHeapSize => Term.I(memory.Total),
+                    ProcessInfoResourceNames.Memory => memoryBytes ??= Term.I(ProcessMemoryBytes(process, memory.Total, captured)),
+                    ProcessInfoResourceNames.Trace => Term.I(process.Sensitive ? 0 : ProcessTracing.ProcessInfoFlags(pid)),
+                    ProcessInfoResourceNames.SequentialTraceToken => sequenceToken ??= SequenceTokenInfo(process, captured),
                     ProcessInfoResourceNames.GarbageCollectionInfo => details!,
                     ProcessInfoResourceNames.GarbageCollection => collectionInfo!,
                     ProcessFullSweepNames.Flag => Term.I(process.GarbageCollectionPolicy.Threshold),
                     ProcessAsyncDistributionNames.Flag => CoreModules.Boolean(process.AsyncDistribution),
                     ProcessMessageQueueDataNames.Flag => ProcessMessageQueueData.Atom(process.Mailbox.MessageQueueData411),
-                    ProcessInfoLogicalNames.Reductions => Term.I(process.CumulativeReductions),
+                    ProcessInfoLogicalNames.Reductions => Term.I(captured.ReductionCount ?? process.CumulativeReductions),
                     ProcessInfoNames.Links => Cons.From(process.Links.Cast<Term>().Concat(process.PortLinks)),
                     ProcessInfoNames.PriorityMessages => Term.A(PriorityPermissionCount(process) != 0 ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
                     ProcessInfoNames.TrapExit => Term.A(process.TrapExits ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False),
@@ -1253,6 +1268,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     ProcessInfoNames.Parent => (Term?)process.SpawnParent ?? ProcessInfoAtoms.Undefined,
                     ProcessInfoNames.Label => process.Dictionary.ValueForProcessInfo611(captured, Term.A(ProcessInfoNames.LabelKey)),
                     ProcessInfoNames.LastCalls => process.SavedCalls.Snapshot(),
+                    ProcessInfoNames.Dictionary when process.Sensitive => key.DictionaryKey is null ? Nil.Value : ProcessInfoAtoms.Undefined,
                     ProcessInfoNames.Dictionary when key.DictionaryKey is { } dictionaryKey => process.Dictionary.ValueForProcessInfo611(captured, dictionaryKey),
                     ProcessInfoNames.Dictionary => process.Dictionary.SnapshotForProcessInfo611(captured),
                     ProcessInfoNames.Messages => Cons.From(messages!),
@@ -1278,7 +1294,11 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                 };
                 if (singleton && key.Name == ProcessInfoNames.RegisteredName && value is Nil)
                     return Nil.Value;
-                values.Add(Term.Tuple(key.Key, value));
+                var pair = Term.Tuple(key.Key, value);
+                if (captured.SelfQuery && process.InBeamExecution)
+                    captured.ChargeSelector(process, key, value);
+                values.Add(pair);
+                if (key.DictionaryKey is null) parts?.Add(key.Name, pair);
             }
 
             return singleton ? values[0] : Cons.From(values);
@@ -1742,8 +1762,8 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             if (reference.Node != Node)
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
             monitors.TryGetValue(reference, out var monitor);
-            bool removed = !spawnRequests.ContainsKey(reference) &&
-                distributionPending?.IsPendingConnectedSpawn(observer, reference) != true && monitor is not null && monitor.Observer.Equals(observer.Self);
+            bool removed = distributionPending?.IsPendingConnectedSpawn(observer, reference) != true &&
+                monitor is not null && monitor.Observer.Equals(observer.Self);
             if (removed)
             {
                 RemoveMonitor641(reference);

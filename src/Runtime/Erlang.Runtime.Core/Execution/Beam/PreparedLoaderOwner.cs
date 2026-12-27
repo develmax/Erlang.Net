@@ -155,6 +155,17 @@ internal sealed class PreparedLoaderOwner : IThreadPoolWorkItem
         }
     }
 
+    internal unsafe NativeBinaryInfoRow ReadMagicInfo(PreparedLoaderLease lease)
+    {
+        lock (gate)
+        {
+            RequireLease807(lease);
+            var header = (NativeResourceMagicHeader*)allocation;
+
+            return new((ulong)(nuint)allocation, (ulong)header->OriginalSize, header->RefCount);
+        }
+    }
+
     internal unsafe IReadOnlyList<uint> ReadNumbers807(PreparedLoaderLease lease)
     {
         lock (gate)

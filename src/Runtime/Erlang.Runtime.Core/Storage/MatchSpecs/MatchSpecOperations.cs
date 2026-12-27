@@ -52,13 +52,14 @@ public static class MatchSpecOperations
         ["enable_trace"] = new HashSet<int> { 1, 2 },
         ["disable_trace"] = new HashSet<int> { 1, 2 },
         ["trace"] = new HashSet<int> { 2, 3 },
-        ["get_tcw"] = new HashSet<int> { 0 },
-        ["set_tcw"] = new HashSet<int> { 1 }
+        [ControlWordGet] = new HashSet<int> { 0 },
+        [ControlWordSet] = new HashSet<int> { 1 }
     };
 
     public static bool IsBoolean(string name) => name is And or Or or AndAlso or OrElse or AndThen;
 
     public static bool IsPure(string name, int arity) => Pure.Contains((name, arity)) || arity == 1 && Unary.Contains(name) || arity == 2 && Binary.Contains(name);
 
-    public static bool TestSupports(string name) => name is MatchSpecNames.Message or MatchSpecNames.ReturnTrace or MatchSpecNames.ExceptionTrace or MatchSpecNames.Caller;
+    public static bool TestSupports(string name) => name is MatchSpecNames.Message or MatchSpecNames.ReturnTrace or MatchSpecNames.ExceptionTrace or MatchSpecNames.Caller
+        or ControlWordGet or ControlWordSet;
 }

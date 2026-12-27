@@ -21,9 +21,34 @@ internal static class OrddictModule
             }
 
             Add(0, New);
-            Add(1, ToList, FromList, Size, IsEmpty, FetchKeys);
-            Add(2, IsKey, Fetch, Find, Erase, Take, Map, Filter);
-            Add(3, Store, Append, AppendList, Update, UpdateCounter, Fold, Merge);
+            Add(
+                1,
+                ToList,
+                FromList,
+                Size,
+                IsEmpty,
+                FetchKeys
+            );
+            Add(
+                2,
+                IsKey,
+                Fetch,
+                Find,
+                Erase,
+                Take,
+                Map,
+                Filter
+            );
+            Add(
+                3,
+                Store,
+                Append,
+                AppendList,
+                Update,
+                UpdateCounter,
+                Fold,
+                Merge
+            );
             Add(4, Update);
         });
 
@@ -55,25 +80,25 @@ internal static class OrddictModule
                     list
                 );
             case FromList:
-            {
-                Term reversed = Nil.Value;
-                while (list is Cons cell)
                 {
-                    await context.ReduceAsync();
-                    reversed = new Cons(Entry(cell), reversed);
-                    list = cell.Tail;
-                }
-                if (list is not Nil)
-                    throw Clause();
+                    Term reversed = Nil.Value;
+                    while (list is Cons cell)
+                    {
+                        await context.ReduceAsync();
+                        reversed = new Cons(Entry(cell), reversed);
+                        list = cell.Tail;
+                    }
+                    if (list is not Nil)
+                        throw Clause();
 
-                return await context.Runtime.Modules.Call(
-                    context,
-                    ListModuleNames.Module,
-                    ListModuleNames.UniqueKeySort,
-                    Term.I(1),
-                    reversed
-                );
-            }
+                    return await context.Runtime.Modules.Call(
+                        context,
+                        ListModuleNames.Module,
+                        ListModuleNames.UniqueKeySort,
+                        Term.I(1),
+                        reversed
+                    );
+                }
             case Merge:
                 return await MergeLists(context, args);
             case Fold or Map or Filter or FetchKeys:

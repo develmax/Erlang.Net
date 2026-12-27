@@ -81,6 +81,16 @@ internal sealed class BinaryProgramBacking : IThreadPoolWorkItem
         }
     }
 
+    internal NativeBinaryInfoRow ReadMagicInfo(BinaryProgramLease lease)
+    {
+        lock (gate)
+        {
+            RequireLease598(lease);
+
+            return Arena598.ReadMagicInfo();
+        }
+    }
+
     internal IReadOnlyList<uint> Numbers598(BinaryProgramLease lease)
     {
         lock (gate)

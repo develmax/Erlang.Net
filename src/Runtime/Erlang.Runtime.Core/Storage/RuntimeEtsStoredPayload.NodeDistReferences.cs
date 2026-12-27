@@ -14,7 +14,7 @@ internal sealed partial class RuntimeEtsStoredPayload
         }
         else
         {
-            foreach (var node in Volatile.Read(ref nodes) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredPayload)))
+            foreach (var node in OwnedNodes())
                 if (node.Identity is { } identity) identities.Add(identity);
         }
         foreach (var identity in identities)

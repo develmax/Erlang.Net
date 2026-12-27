@@ -13,10 +13,17 @@ internal sealed class ProcLibReportCopyCost
 
     internal long SnapshotWords { get; }
 
-    internal ProcLibReportCopyCost(ProcessContext context, Term reason, Term trace,
-        Term initial, Term? information, Term own)
+    internal ProcLibReportCopyCost(
+        ProcessContext context,
+        Term reason,
+        Term trace,
+        Term initial,
+        Term? information,
+        Term own
+    )
     {
         this.own = own;
+
         long Size(Term term) => (long)DebugSharingSize.Shared(context.Runtime, term);
 
         // Source filenames are module literals on BEAM. Only exclude the
@@ -61,6 +68,7 @@ internal sealed class ProcLibReportCopyCost
         if (ReferenceEquals(message, own))
         {
             reportSends++;
+
             return literalWords;
         }
         if (message is not TupleTerm tuple) return 0;
@@ -68,6 +76,7 @@ internal sealed class ProcLibReportCopyCost
         if (occurrences == 0) return 0;
         reportSends += occurrences;
         envelopeWords += tuple.Items.Count + 1;
+
         return literalWords * (ulong)occurrences;
     }
 
@@ -79,11 +88,11 @@ internal sealed class ProcLibReportCopyCost
     internal long? ExitWords() => SnapshotWords == 0
         ? (reportSends <= 1 && envelopeWords <= 10 ? singleSweepWords + 3 * reportSends : null)
         : envelopeWords switch
-    {
-        <= 2 => exitRoots,
-        <= 4 => exitRoots + 6,
-        <= 8 => exitRoots + 24,
-        <= 10 => exitRoots + 4,
-        _ => null
-    };
+        {
+            <= 2 => exitRoots,
+            <= 4 => exitRoots + 6,
+            <= 8 => exitRoots + 24,
+            <= 10 => exitRoots + 4,
+            _ => null
+        };
 }

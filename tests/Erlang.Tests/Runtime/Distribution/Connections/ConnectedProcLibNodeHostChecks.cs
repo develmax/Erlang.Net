@@ -58,8 +58,13 @@ public static class ConnectedProcLibNodeHostChecks
                 initial,
                 ancestors,
                 leader,
-                await b.Runtime.Modules.Call(context, ConnectedSpawnHostNames.Erlang,
-                    "process_info", context.Self, Term.A("parent"))
+                await b.Runtime.Modules.Call(
+                    context,
+                    ConnectedSpawnHostNames.Erlang,
+                    "process_info",
+                    context.Self,
+                    Term.A("parent")
+                )
             ));
             await context.ReceiveAsync(value => value.Equals(Term.A(ConnectedSpawnHostNames.Release)) ? value : null);
 

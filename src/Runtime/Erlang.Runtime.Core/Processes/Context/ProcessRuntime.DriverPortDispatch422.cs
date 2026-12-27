@@ -6,4 +6,12 @@ public sealed partial class ProcessRuntime
 
     internal Task DispatchDriverPort422(DriverDispatcherLease owner, Func<Task> callback)
         => actorDispatcher.DispatchDriverPort422(this, owner, callback);
+
+    internal Task DispatchRegisteredPortTask(DriverDispatcherLease owner, Func<Task> callback)
+        => actorDispatcher.DispatchDriverPort422(
+            this,
+            owner,
+            callback,
+            portTask: true
+        );
 }

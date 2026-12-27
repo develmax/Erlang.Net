@@ -18,7 +18,13 @@ internal static class ProcLibOptionStackChecks
         var errors = new List<string>();
         var actor = runtime.Spawn(async context =>
         {
-            await runtime.Modules.Call(context, "erlang", "register", Term.A("otp_option_parent"), context.Self);
+            await runtime.Modules.Call(
+                context,
+                "erlang",
+                "register",
+                Term.A("otp_option_parent"),
+                context.Self
+            );
             foreach (var item in Cons.Items(capture.Term))
             {
                 var row = Cons.Items(item).ToArray();
@@ -26,7 +32,12 @@ internal static class ProcLibOptionStackChecks
                 var arguments = Cons.Items(row[1]).ToArray();
                 try
                 {
-                    await runtime.Modules.Call(context, "proc_lib", function, arguments);
+                    await runtime.Modules.Call(
+                        context,
+                        "proc_lib",
+                        function,
+                        arguments
+                    );
                     errors.Add($"Unexpected success for {function} {row[1]}");
                 }
                 catch (ErlangException error)

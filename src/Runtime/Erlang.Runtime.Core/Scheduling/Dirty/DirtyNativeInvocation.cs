@@ -60,6 +60,7 @@ internal sealed class DirtyNativeInvocation
                 Volatile.Write(ref physicallyExecuting423, 1);
                 try
                 {
+                    Owner.Runtime.Statistics.RecordSelectedDirtyProcessDispatch(Owner);
                     using var cpu = Owner.Runtime.Statistics.UserCpu.Enter();
                     using var mapComparison = RuntimeNumericMapComparison.EnterThread(Owner.Runtime);
                     using var scheduled = Owner.EnterScheduledNativeSource419(site);
@@ -83,9 +84,16 @@ internal sealed class DirtyNativeInvocation
                 }
                 finally
                 {
-                    Volatile.Write(ref physicallyExecuting423, 0);
-                    DirtyNativeThread.Owner = previous;
-                    DirtyNativeThread.Kind = previousKind;
+                    try
+                    {
+                        DirtyNativeThread.CommitReductions();
+                    }
+                    finally
+                    {
+                        Volatile.Write(ref physicallyExecuting423, 0);
+                        DirtyNativeThread.Owner = previous;
+                        DirtyNativeThread.Kind = previousKind;
+                    }
                 }
             },
                 null

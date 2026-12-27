@@ -2,6 +2,14 @@ namespace Erlang;
 
 internal sealed partial class RuntimeActorDispatcher
 {
+    internal Task<long> ObserveReductions(ProcessContext target)
+    {
+        lock (gate)
+            return target.ActorTaskScheduler is { } scheduler
+                ? scheduler.ObserveReductions(RetainsReductionTurn(scheduler))
+                : Task.FromResult(target.CumulativeReductions);
+    }
+
     internal long[] QueueLengths(bool includeRunning)
     {
         lock (gate)
@@ -14,7 +22,12 @@ internal sealed partial class RuntimeActorDispatcher
                     foreach (var scheduler in queue)
                         if (scheduler.Role == RuntimeActorRole.Guest)
                             count++;
-                if (includeRunning && lane.Running is { Role: RuntimeActorRole.Guest })
+                // OTP erl_port_task.c increments the shared run queue length
+                // on port enqueue and decrements it on selection.
+                foreach (var auxiliary in lane.Auxiliary420)
+                    if (auxiliary.IsPortTask)
+                        count++;
+                if (includeRunning && (lane.Running is { Role: RuntimeActorRole.Guest } || lane.PortTaskRunning))
                     count++;
                 result[lane.Identity - ProcessSchedulerNames.First] = count;
             }

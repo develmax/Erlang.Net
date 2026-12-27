@@ -12,7 +12,9 @@ internal static class QueueMemberHostNames
     internal const int BeforeBoundary = 15;
     internal const int AtBoundary = 16;
     internal const int AfterBoundary = 17;
-    internal const int AfterSecondBoundary = 32017;
+    internal const int FormerBoundary = 32017;
+    internal const int AtSecondBoundary = 64016;
+    internal const int AfterSecondBoundary = 64017;
     internal const int FirstCommitted = 16;
-    internal const int SecondCommitted = 32016;
+    internal const int SecondCommitted = 64016;
 }

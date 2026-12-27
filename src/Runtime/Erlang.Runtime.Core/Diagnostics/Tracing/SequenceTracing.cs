@@ -10,11 +10,23 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
         {
             tracer = null;
             foreach (ProcessContext context in contexts)
+                context.SequentialTrace.Reset();
+        }
+    }
+
+    internal Term Reset()
+    {
+        lock (gate)
+        {
+            runtime.ThrowIfHalted();
+            // OTP clears labels and serial clocks, including queued signals, without changing the tracer.
+            foreach (ProcessContext context in processes.Values)
             {
-                context.SequentialTrace.Token = null;
-                context.SequentialTrace.Clock = 0;
-                context.SequentialTrace.LastCount = 0;
+                context.SequentialTrace.Reset();
+                context.Mailbox.ResetSequenceTrace();
             }
+
+            return CoreModules.Boolean(true);
         }
     }
 
@@ -164,10 +176,18 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
         lock (gate)
         {
             runtime.ThrowIfHalted();
-            Pid? next = value is Atom { Name: ErlangBooleanAtoms.False } ? null : value as Pid;
-            if (next is null && value is not Atom { Name: ErlangBooleanAtoms.False } || next is not null && (next.Node != runtime.Node || !processes.ContainsKey(next)))
+            Pid? next = value switch
+            {
+                Atom { Name: ErlangBooleanAtoms.False } => null,
+                Pid target => target,
+                TupleTerm { Items: [Atom { Name: SequenceTraceNames.DefaultTracer }, Pid target] } => target,
+                _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
+            };
+            if (next is not null && (next.Node != runtime.Node || !processes.ContainsKey(next)))
                 throw new ErlangException(ErlangErrorReasons.BadArgument);
-            Term old = Tracer();
+            // erl_trace.c validates the new tracer only. A read checks and
+            // removes a dead tracer, an exchange returns the previous state.
+            Term old = tracer ?? (Term)Term.A(ErlangBooleanAtoms.False);
             tracer = next;
 
             return old;
@@ -242,13 +262,13 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
         ProcessContext receiver,
         Term message,
         SequenceTraceToken? token,
-        bool preserve
+        bool preserve,
+        long resetRevision
     )
     {
-        if (preserve) return;
+        if (preserve || resetRevision != receiver.Mailbox.SequenceResetRevision) return;
         runtime.AssertSequenceTracePreparation();
-        using PreparedSequenceTraceTransport? transport = token is null ? null
-            : PreparedSequenceTraceTransport.Capture(runtime, token);
+        using PreparedSequenceTraceTransport? transport = token is null ? null : CaptureReceived(receiver, token, resetRevision);
         while (true)
         {
             SequenceTraceStorage? prepared = transport is null ? null
@@ -261,7 +281,7 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
                     : PrepareOutputAsync([prepared.Token.Label, prepared.Token.Sender, message], receiver.Self).GetAwaiter().GetResult();
                 lock (gate)
                 {
-                    if (runtime.IsHaltRequested) return;
+                    if (runtime.IsHaltRequested || resetRevision != receiver.Mailbox.SequenceResetRevision) return;
                     if (prepared is not null && !IsCurrentOutputPlanOrSuppressed(
                         plan,
                         prepared.Token,
@@ -303,6 +323,28 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
                 DisposeReceivedPreparation456(prepared, plan, primary);
             }
         }
+    }
+
+    private PreparedSequenceTraceTransport? CaptureReceived(ProcessContext receiver, SequenceTraceToken token, long resetRevision)
+    {
+        ProcessTermBorrow? borrow = null;
+        lock (gate)
+        {
+            if (runtime.IsHaltRequested || resetRevision != receiver.Mailbox.SequenceResetRevision) return null;
+            // Ordinary fragments are protected by the receive operation. Legacy self/trace sends can
+            // still refer directly to a live process token. Keep its physical tuple rooted across reset.
+            if (token.PhysicalTuple is { } tuple)
+            {
+                if (token.Sender is Pid source && processes.TryGetValue(source, out var sender)
+                    && ReferenceEquals(sender.SequentialTrace.Token?.PhysicalTuple, tuple))
+                    borrow = sender.SequentialTrace.BorrowPhysical();
+                else if (tracer is not null && processes.TryGetValue(tracer, out var traceProcess)
+                    && ReferenceEquals(traceProcess.SequentialTrace.Token?.PhysicalTuple, tuple))
+                    borrow = traceProcess.SequentialTrace.BorrowPhysical();
+            }
+        }
+        using (borrow)
+            return PreparedSequenceTraceTransport.Capture(runtime, token);
     }
 
     private static void DisposeReceivedPreparation456(
@@ -470,7 +512,8 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
         Term message
     )
     {
-        if (token is null || (token.Flags & kind) == 0 || Tracer() is not Pid recipient || recipient.Equals(tracee))
+        if (token is null || (token.Flags & kind) == 0 || Tracer() is not Pid recipient || recipient.Equals(tracee)
+            || SensitiveTracee(tracee))
             return;
         string type = kind switch
         {
@@ -491,7 +534,7 @@ internal sealed partial class SequenceTracing(ProcessRuntime runtime, object gat
                 Term.A(SequenceTraceNames.Message),
                 token.Label,
                 details,
-                ErlangClockState.Timestamp(false)
+                runtime.Clock.Timestamp(false)
             );
         else if ((token.Flags & SequenceTraceFlags.StrictMonotonicTimestamp) != 0)
             notification = Term.Tuple(

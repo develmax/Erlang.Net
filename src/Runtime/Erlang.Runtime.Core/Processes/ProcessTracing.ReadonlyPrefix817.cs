@@ -6,7 +6,7 @@ internal sealed partial class ProcessTracing
     // require their own per-view preparation and are not claimed here.
     internal ProcessContext? CaptureReadonlyReceiveRoute817(ProcessContext tracee)
     {
-        if (LiveTraceViews425().Length != 0 || !traceReceive || receivePattern is not null) return null;
+        if (tracee.Sensitive || LiveTraceViews425().Length != 0 || !traceReceive || receivePattern is not null) return null;
         if (!System.Threading.Monitor.IsEntered(gate)) throw new InvalidOperationException(ReadonlyTraceNames.Invalid);
         settings.TryGetValue(tracee.Self, out ProcessTraceSettings? current);
         if (current is null || !processes.ContainsKey(current.Tracer) || (current.Flags & ProcessTraceFlags.Receive) == 0

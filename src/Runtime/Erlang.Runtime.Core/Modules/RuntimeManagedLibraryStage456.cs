@@ -40,5 +40,7 @@ public enum RuntimeManagedLibraryStage456
     Calendar,
     Array,
     Digraph,
-    DigraphUtils
+    DigraphUtils,
+    SeqTrace,
+    Scheduler
 }

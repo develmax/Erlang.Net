@@ -55,7 +55,7 @@ internal sealed class CollectionFrame(
         try
         {
             if (function is FunctionTerm callback && callback.Arity == arguments.Count)
-                return await context.InvokeGuestFunction507(callback, arguments);
+                return await context.InvokeLibraryCallback(callback, arguments);
 
             return await ListCallback.Invoke(context, function, arguments);
         }

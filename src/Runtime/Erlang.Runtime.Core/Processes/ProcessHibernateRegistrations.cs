@@ -4,7 +4,12 @@ internal static class ProcessHibernateRegistrations
 {
     public static void Register(ModuleRegistry registry)
     {
-        registry.Register(ErlangModuleNames.Module, ProcessHibernateNames.Function, 0, (context, _) => Wait(context));
+        registry.Register(
+            ErlangModuleNames.Module,
+            ProcessHibernateNames.Function,
+            0,
+            (context, _) => Wait(context)
+        );
         registry.RegisterCanonicalRuntimeRead535(
             ErlangModuleNames.Module,
             ProcessHibernateNames.Function,

@@ -7,7 +7,8 @@ public sealed partial class ModuleRegistry
         string module,
         string function,
         IReadOnlyList<Term> arguments,
-        RuntimeProcessPayload? resumedArguments641 = null
+        RuntimeProcessPayload? resumedArguments641 = null,
+        Term? spawnList = null
     )
     {
         bool genuine;
@@ -44,7 +45,8 @@ public sealed partial class ModuleRegistry
                 function,
                 rootedArguments.ToArray()
             ),
-            null
+            null,
+            spawnList is null ? null : (module, function, spawnList)
         );
     }
 
@@ -146,7 +148,8 @@ public sealed partial class ModuleRegistry
         IReadOnlyList<Term> arguments,
         RuntimeProcessPayload? resumed,
         Func<IReadOnlyList<Term>, FunctionTerm?, ValueTask<Term>> body,
-        FunctionTerm? callable
+        FunctionTerm? callable,
+        (string Module, string Function, Term List)? spawn = null
     )
     {
         RuntimeProcessPayload? payload = null;
@@ -170,11 +173,21 @@ public sealed partial class ModuleRegistry
                 ? root.HoldGuestResult507(callable)
                 : root.HoldGuestResultWithLiteral801(callable, resumed.Graph641?.LiteralRoots801));
             // New real frame owns resumed inputs before the old producer ends.
+            if (rootedCallable is { Arity: 0 } && arguments.Count == 0 && resumed is not null)
+                rootedCallable = root.PrepareSpawnCallback(rootedCallable);
+            if (spawn is { } entry)
+                root.PrepareSpawnMfa(
+                    entry.Module,
+                    entry.Function,
+                    entry.List,
+                    resumed?.Graph641?.LiteralRoots801
+                );
             resumed?.Close641();
             resumed = null;
             context.VmSourceRoot641 = true;
             try
             {
+                if (root.HasSpawnCallback) await context.ReduceAsync();
                 _ = await body(root.Arguments, rootedCallable).ConfigureAwait(false);
             }
             catch (ErlangException error)

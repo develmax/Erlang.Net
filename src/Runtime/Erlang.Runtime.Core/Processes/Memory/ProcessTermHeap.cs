@@ -7,6 +7,9 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal object Gate { get; } = new();
     private long managedStackWords;
     internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
+    internal ProcessOwnedWordArena? BeamStack { get; init; }
+    private long occupiedWords;
+    private long BeamStackWords => BeamStack?.ReservedWords ?? 0;
 
     internal void AdjustManagedStack(long delta) => Interlocked.Add(ref managedStackWords, delta);
 
@@ -15,16 +18,17 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         get
         {
             lock (Gate)
-                return slabs.Sum(slab => (long)slab.FreeWords);
+                return Math.Max(0, capacityWords - occupiedWords - BeamStackWords - fragmentFreeWords);
         }
     }
 
     private long nurseryWords;
+    // Only for private message fragments, which never collect or allocate
+    // again after publication. Includes headers but excludes slab slack.
+    internal long UncollectedFragmentWords => Volatile.Read(ref nurseryWords);
     private long capacityWords;
     internal long CapacityWords => Volatile.Read(ref capacityWords);
 
-    internal ulong MinimumHeapWords { get; init; } = ResourcePolicyNames.InitialHeapWords;
-    internal ulong MinimumBinaryHeapWords { get; init; } = ResourcePolicyNames.InitialBinaryHeapWords;
     private long binaryPressureWords;
 
     internal ulong BinaryPressureWords => (ulong)Volatile.Read(ref binaryPressureWords);
@@ -41,7 +45,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal bool NurseryFull => (ulong)Volatile.Read(ref nurseryWords) >= Math.Max(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords)
         || YoungBinaryHeapFull;
 
-    internal bool YoungBinaryHeapFull => YoungBinaryWords > Math.Max(MinimumBinaryHeapWords, youngBinaryLimit);
+    internal bool YoungBinaryHeapFull => YoungBinaryWords > youngBinaryLimit;
 
     private readonly List<ProcessTermSlab> slabs = new();
     private readonly Dictionary<long, ProcessTermSequence> blocks = new();
@@ -66,15 +70,38 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
-    // An all-immediate argument list can enter process_info without having
-    // allocated a single cell. Back the managed stack with the normal first slab.
-    internal void EnsureManagedStackCapacity()
+    // Each process starts with real young storage, even if the entry arguments
+    // are immediate. Detached message heaps still allocate on first use.
+    internal void EnsureInitialCapacity()
     {
         lock (Gate)
         {
             ObjectDisposedException.ThrowIf(closing, this);
-            if (slabs.Count == 0 && ManagedStackWords > 0)
+            if (capacityWords == 0)
                 AddSlab(InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords));
+        }
+    }
+
+    internal void EnsureManagedStackCapacity()
+    {
+        if (ManagedStackWords > 0)
+            EnsureInitialCapacity();
+    }
+
+    // ERTS reserves Y slots inside the heap block. Our native arena owns
+    // their handles separately, but guest allocations must leave room for
+    // the live words and copying peaks must include both native allocations.
+    internal void EnsureBeamStackCapacity()
+    {
+        lock (Gate)
+        {
+            ObjectDisposedException.ThrowIf(closing, this);
+            long needed = checked(occupiedWords + BeamStackWords - PromotedWords - FragmentUsedWords);
+            long capacity = YoungCapacityWords;
+            if (needed <= capacity)
+                return;
+            long target = (long)ProcessRuntime.HeapClasses.Next((ulong)needed);
+            AddSlab(checked((int)(target - capacity)));
         }
     }
 
@@ -84,11 +111,14 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     // Called under Gate.
     private ProcessTermSlab AddSlab(int size)
     {
-        var slab = new ProcessTermSlab(size);
+        var slab = new ProcessTermSlab(size) { SourceLocations = allocatingSourceLocation };
         try
         {
             slabs.Add(slab);
-            Interlocked.Add(ref capacityWords, size);
+            if (slab.SourceLocations)
+                sourceLocationCapacity += size;
+            else
+                Interlocked.Add(ref capacityWords, size);
 
             return slab;
         }
@@ -100,12 +130,13 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     }
 
     private ProcessTermSlab? promotionSpace;
+    private long PromotedWords => promotionSpace is { } old ? old.Cells.Length - old.FreeWords : 0;
 
     internal long YoungCapacityWords
     {
         get
         {
-            lock (Gate) return CapacityWords - (promotionSpace?.Cells.Length ?? 0);
+            lock (Gate) return CapacityWords - (promotionSpace?.Cells.Length ?? 0) - fragmentCapacity;
         }
     }
 
@@ -113,7 +144,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     {
         get
         {
-            lock (Gate) return Math.Max(0, FreeWords - (promotionSpace?.Cells.Length ?? 0));
+            lock (Gate) return Math.Max(0, FreeWords - (promotionSpace?.FreeWords ?? 0));
         }
     }
 
@@ -152,15 +183,20 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             slabs.RemoveAll(slab =>
             {
                 if (slab.FreeWords != slab.Cells.Length) return false;
-                Interlocked.Add(ref capacityWords, -slab.Cells.Length);
+                if (slab.SourceLocations)
+                    sourceLocationCapacity -= slab.Cells.Length;
+                else
+                    Interlocked.Add(ref capacityWords, -slab.Cells.Length);
                 slab.Dispose();
 
                 return true;
             });
+            RefreshFragmentStorage();
 
             // One saved continuation and four spare words for ERTS heap access.
             var sleep = AddSlab(checked(5 + argumentWords));
             sleep.Reserve(1);
+            occupiedWords++;
 
             return sleep;
         }
@@ -397,18 +433,22 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         }
     }
 
-    internal Term CreateTuple(Term[] children) => children.Length == 0 ? CanonicalEmptyTuple803 : new TupleTerm(AllocateEncoded526(
-        children,
-        [EncodedMapHeader.Tuple(children.Length)],
-        noIncomingNames: children.All(HasNoIncomingNames),
-        immutablePlainClosure550: children.All(IsImmutablePlainClosure550),
-        immutableLiteralOnlyClosure132: children.All(IsImmutableLiteralOnlyClosure132),
-        immutableReadonlyCaptureClosure138: children.All(IsImmutableReadonlyCaptureClosure138),
-        immutableNoBackingClosure192: children.All(IsImmutableNoBackingClosure192),
-        immutableNoBinaryClosure192: children.All(IsImmutableNoBinaryClosure192),
-        immutableLiteralEdges397: children.All(IsImmutableLiteralEdges397),
-        immutableNativePublishedClosure441: children.All(IsImmutableNativePublishedClosure441)
-    ));
+    internal Term CreateTuple(Term[] children) => CreateTupleOn(children, null);
+
+    internal Term CreateTupleOn(Term[] children, ProcessTermSlab? fragment)
+        => children.Length == 0 ? CanonicalEmptyTuple803 : new TupleTerm(AllocateEncoded526(
+            children,
+            [EncodedMapHeader.Tuple(children.Length)],
+            fragment: fragment,
+            noIncomingNames: children.All(HasNoIncomingNames),
+            immutablePlainClosure550: children.All(IsImmutablePlainClosure550),
+            immutableLiteralOnlyClosure132: children.All(IsImmutableLiteralOnlyClosure132),
+            immutableReadonlyCaptureClosure138: children.All(IsImmutableReadonlyCaptureClosure138),
+            immutableNoBackingClosure192: children.All(IsImmutableNoBackingClosure192),
+            immutableNoBinaryClosure192: children.All(IsImmutableNoBinaryClosure192),
+            immutableLiteralEdges397: children.All(IsImmutableLiteralEdges397),
+            immutableNativePublishedClosure441: children.All(IsImmutableNativePublishedClosure441)
+        ));
 
     // No portable Tuple/list, map, float, boxed integer, identifier, function,
     // binary, resource or foreign/stale child can acquire this certificate.
@@ -451,7 +491,9 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             && block.HasImmutableLiteralOnlyClosure132 && CanUseImmutableClosure293(value, block);
     }
 
-    internal Term CreateCons(Term head, Term tail)
+    internal Term CreateCons(Term head, Term tail) => CreateConsOn(head, tail, null);
+
+    internal Term CreateConsOn(Term head, Term tail, ProcessTermSlab? fragment)
     {
         // Only this fresh immutable Cons allocation may certify the closure.
         // No boxed head, portable tail, foreign/stale block or mutable tuple is
@@ -465,6 +507,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         return new Cons(AllocateEncoded526(
             [head, tail],
             [],
+            fragment: fragment,
             immediateConsClosure: immediateClosure,
             noIncomingNames: HasNoIncomingNames(head) && HasNoIncomingNames(tail),
             immutablePlainClosure550: IsImmutablePlainClosure550(head) && IsImmutablePlainClosure550(tail),
@@ -490,7 +533,9 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         bool immutableNoBinaryClosure192 = false,
         bool immutableLiteralEdges397 = false,
         bool immutableNativePublishedClosure441 = false,
-        bool noIncomingNames = false
+        bool noIncomingNames = false,
+        bool dictionaryPair = false,
+        ProcessTermSlab? fragment = null
     )
     {
         if (!Monitor.IsEntered(Gate))
@@ -506,11 +551,26 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         // Caller holds Gate throughout complete graph import + root publication.
         ProcessTermSlab? selected = null;
         int offset = -1;
-        int selectedIndex = allocationCandidates519.TryGetValue(physicalWords, out int candidate)
+        int allocationClass = allocatingSourceLocation ? -physicalWords : physicalWords;
+        int selectedIndex = allocationCandidates519.TryGetValue(allocationClass, out int candidate)
             ? candidate : 0;
+        if (fragment is not null)
+        {
+            if (!ReferenceEquals(fragment.FragmentOwner, this) || fragment.Cells.Disposed526 || allocatingSourceLocation)
+                throw new InvalidOperationException(nameof(fragment));
+            offset = fragment.ReservePacked(physicalWords);
+            if (offset < 0) throw new InvalidOperationException(nameof(fragment));
+            selected = fragment;
+            fragmentFreeWords -= physicalWords;
+            selectedIndex = slabs.Count;
+        }
+        else if (!allocatingSourceLocation && occupiedWords + physicalWords + BeamStackWords + fragmentFreeWords + (promotionSpace?.FreeWords ?? 0) > capacityWords)
+            selectedIndex = slabs.Count;
         for (; selectedIndex < slabs.Count; selectedIndex++)
         {
             ProcessTermSlab slab = slabs[selectedIndex];
+            if (slab.BifFragment || slab.SourceLocations != allocatingSourceLocation || ReferenceEquals(slab, promotionSpace))
+                continue;
             unchecked
             {
                 AllocationSlabVisits519++;
@@ -518,7 +578,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             offset = slab.Reserve(physicalWords);
             if (offset < 0)
             {
-                allocationCandidates519[physicalWords] = selectedIndex + 1;
+                allocationCandidates519[allocationClass] = selectedIndex + 1;
                 continue;
             }
             selected = slab;
@@ -538,15 +598,15 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             }
             // Keep individual allocations bounded. Larger process minima defer the
             // pressure collection across slabs instead of forcing a huge CLR array.
-            if (slabs.Count == 0)
+            if (!allocatingSourceLocation && capacityWords == 0)
                 size = InitialSlabSize(size);
-            else if (ManagedStackWords > 0 && capacityWords < ProcessTermNames.LastFibonacciSlabWords)
+            else if (!allocatingSourceLocation && (ManagedStackWords > 0 || BeamStackWords > 0) && YoungCapacityWords < ProcessTermNames.LastFibonacciSlabWords)
             {
                 // Keep old addresses stable. Back just the gap to the next
                 // aggregate size class, provided the entire block fits.
-                ulong target = ProcessRuntime.HeapClasses.Next((ulong)(capacityWords + physicalWords));
+                ulong target = ProcessRuntime.HeapClasses.Next((ulong)(YoungCapacityWords + physicalWords));
                 if (target <= ProcessTermNames.LastFibonacciSlabWords)
-                    size = checked((int)(target - (ulong)capacityWords));
+                    size = checked((int)(target - (ulong)YoungCapacityWords));
             }
             selectedIndex = slabs.Count;
             selected = AddSlab(size);
@@ -556,10 +616,13 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             }
             offset = selected.Reserve(physicalWords);
         }
+        if (!selected.SourceLocations)
+            occupiedWords += physicalWords;
         try
         {
             // This insertion can allocate. It is inside the reservation rollback.
-            allocationCandidates519[physicalWords] = selectedIndex;
+            if (fragment is null)
+                allocationCandidates519[allocationClass] = selectedIndex;
             long id = checked(identity + 1);
             var block = new ProcessTermSequence(
                 this,
@@ -579,7 +642,8 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 literalChildren is null && !mutableSequenceToken814
                     && (immutableReadonlyCaptureClosure138 || immutableNoBackingClosure192 || immutableLiteralEdges397),
                 immutableLiteralEdges397,
-                immutableNativePublishedClosure441
+                immutableNativePublishedClosure441,
+                dictionaryPair
             )
             {
                 HasNoIncomingNames = noIncomingNames
@@ -601,7 +665,8 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 throw;
             }
             identity = id;
-            nurseryWords += physicalWords;
+            if (!selected.SourceLocations)
+                nurseryWords += physicalWords;
 
             return block;
         }
@@ -615,6 +680,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     private void ReleaseAllocation519(ProcessTermSlab slab, int offset, int length)
     {
         slab.Release(offset, length);
+        if (slab.BifFragment)
+            fragmentFreeWords += length;
+        if (!slab.SourceLocations)
+            occupiedWords -= length;
         allocationCandidates519.Clear();
     }
 
@@ -680,6 +749,9 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         oldBlocks508.Clear();
         slabs.Clear();
         Volatile.Write(ref capacityWords, 0);
+        occupiedWords = 0;
+        fragmentCapacity = fragmentFreeWords = 0;
+        sourceLocationCapacity = 0;
         allocationCandidates519.Clear();
         drained.TrySetResult();
     }

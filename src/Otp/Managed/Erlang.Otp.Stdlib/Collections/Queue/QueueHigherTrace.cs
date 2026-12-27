@@ -59,7 +59,7 @@ internal static class QueueHigherTrace
         try
         {
             return guest507
-                ? await context.InvokeGuestFunction507(callback, arguments)
+                ? await context.InvokeLibraryCallback(callback, arguments)
                 : await callback.Invoke(context, arguments);
         }
         catch (ErlangException error)

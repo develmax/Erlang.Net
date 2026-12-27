@@ -2,6 +2,9 @@ namespace Erlang;
 
 internal sealed class ProcessTermSlab(int words) : IDisposable
 {
+    internal bool SourceLocations { get; init; }
+    internal ProcessTermHeap? FragmentOwner { get; init; }
+    internal bool BifFragment => FragmentOwner is not null;
     private readonly bool[] used = new bool[words];
     private readonly Dictionary<int, int> candidates519 = new();
     private int firstFree519;
@@ -14,11 +17,18 @@ internal sealed class ProcessTermSlab(int words) : IDisposable
     {
         if (!Packed || length <= 0 || length > freeWords519) return -1;
         int start = firstFree519;
-        Array.Fill(used, true, start, length);
+        Array.Fill(
+            used,
+            true,
+            start,
+            length
+        );
         firstFree519 += length;
         freeWords519 -= length;
+
         return start;
     }
+
     internal NativeTermCellBuffer Cells { get; } = new(words);
 
     internal long ReservationCellVisits519 { get; private set; }

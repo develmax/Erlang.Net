@@ -17,6 +17,10 @@ public sealed partial class ProcessDictionary
         }
         using (borrow)
         {
+            // A process_info(self(), {dictionary, K}) read can point directly
+            // to the existing value. Root it until its caller owns the result.
+            if (origin.LocalFrame is { } target)
+                return target.AdoptGuestInto507(target.Reserve(), borrow.Value);
             AtomicsHostCopyTransaction copies = origin.CreateDictionaryHostCopies611();
 
             return OwnedTermDetachedCopy.CopyAtomics586(
@@ -39,7 +43,7 @@ public sealed partial class ProcessDictionary
             if (frame is null)
                 return Cons.From(data.Select(pair => Term.Tuple(pair.Key, pair.Value)));
             borrow = context.TermHeap506.Borrow(frame,
-                Term.Tuple(data.SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray()));
+                Term.Tuple(DictionaryOrder().SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray()));
         }
         using (borrow)
         {

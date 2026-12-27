@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10924,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/message-queue411/invalid-immediate-and-remote-parser",
+    "oracle/compiled-module/erlang-seq-exit-repair-dying-self-tracer-two-linked-token-copies",
+    "oracle/compiled-module/erlang-seq-exit-repair-label-exchange",
+    "oracle/compiled-module/erlang-seq-exit-repair-label-read-before-exchange",
+    "oracle/compiled-module/erlang-seq-exit-repair-live-self-tracer-send-print-suppression-then-death-advance",
+    "oracle/compiled-module/erlang-seq-exit-repair-send-exchange",
+    "oracle/compiled-module/erlang-seq-exit-repair-send-read-before-exchange",
+    "oracle/compiled-module/erlang-seq-exit-repair-untagged-exchange",
+    "oracle/compiled-module/erlang-seq-exit-repair-untagged-read-before-exchange",
+    "runtime/spawn-policy/options-before-mfa-and-wrapper-locations"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/spawn-policy/options-before-mfa-and-wrapper-locations",
+      "Status": "Passed",
+      "Milliseconds": 836
+    },
+    {
+      "Name": "HOST/message-queue411/invalid-immediate-and-remote-parser",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-dying-self-tracer-two-linked-token-copies",
+      "Status": "Passed",
+      "Milliseconds": 3768
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-live-self-tracer-send-print-suppression-then-death-advance",
+      "Status": "Passed",
+      "Milliseconds": 341
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-untagged-exchange",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-untagged-read-before-exchange",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-label-exchange",
+      "Status": "Passed",
+      "Milliseconds": 204
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-label-read-before-exchange",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-send-exchange",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-seq-exit-repair-send-read-before-exchange",
+      "Status": "Passed",
+      "Milliseconds": 146
+    }
+  ]
+}

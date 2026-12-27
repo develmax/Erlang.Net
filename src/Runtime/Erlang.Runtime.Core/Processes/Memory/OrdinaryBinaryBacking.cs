@@ -144,7 +144,11 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
         ResourceBitsRead read = source.CaptureResourceBits577();
         byte[] bytes = ((INativeBinaryStorage)this).Bytes524.ToArray();
 
-        return BitString.FromPersistentBacking416(new BinaryBacking(bytes, true), read.BitOffset, read.BitLength);
+        var portable = new BinaryBacking(bytes, true);
+        if (source.OwnedStorage577 is ProcessTermSequence { Owner: ProcessTermHeap heap } origin)
+            heap.RememberBinaryExport(portable, origin);
+
+        return BitString.FromPersistentBacking416(portable, read.BitOffset, read.BitLength);
     }
 
     object INativeBinaryStorage.ResourceIdentity524 => this;

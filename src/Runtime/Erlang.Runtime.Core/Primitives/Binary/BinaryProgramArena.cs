@@ -18,14 +18,16 @@ internal sealed unsafe class BinaryProgramArena
 
     // OTP 29.2.1 x64 charges the AC counter and root pointer, without
     // our inline SIMD root-byte cache. The physical arena still owns it.
-    internal long HeapPressureWords
+    internal long HeapPressureWords => OtpOriginalSize / IntPtr.Size;
+
+    private long OtpOriginalSize
     {
         get
         {
             int localBytes = Kind598 == BinaryArenaKind.AhoCorasick
                 ? BinaryArenaNames.AcTrieBytes - BinaryArenaNames.AcRootByteCountOffset : 0;
 
-            return checked((long)allocationBytes - BinaryArenaNames.BinaryBytesOffset - localBytes) / IntPtr.Size;
+            return checked((long)allocationBytes - BinaryArenaNames.BinaryBytesOffset - localBytes);
         }
     }
     internal nint Binary598
@@ -285,6 +287,14 @@ internal sealed unsafe class BinaryProgramArena
             || h->ApparentSize != allocationBytes - BinaryArenaNames.PrefixBytes
             || h->Destructor != (Kind598 == BinaryArenaKind.BoyerMoore ? BmDestructor598 : AcDestructor598))
             throw new InvalidOperationException(BinaryArenaNames.Invalid);
+    }
+
+    internal NativeBinaryInfoRow ReadMagicInfo()
+    {
+        RequireLive598();
+        var header = (NativeResourceMagicHeader*)memory;
+
+        return new((ulong)(nuint)memory, checked((ulong)OtpOriginalSize), header->RefCount);
     }
 
     internal void BindNumbers598(IReadOnlyList<uint> words)

@@ -76,7 +76,6 @@ internal static class InternalSpawnRequestHostChecks
         ));
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         var body = InternalSpawnRequestHostAccess.Body(runtime);
-        ProcessContext owner = await actor.Ready;
         ReferenceTerm reference = (ReferenceTerm)await actor.InvokeAsync(async context => await body(
             context,
             InternalSpawnRequestHostAccess.Arguments(
@@ -91,25 +90,40 @@ internal static class InternalSpawnRequestHostChecks
                 ProcessSpawnRequestNames.AbandonFunction,
                 reference
             );
-            InternalSpawnRequestHostAccess.Require(result.Equals(Term.A(ErlangBooleanAtoms.True)));
+            InternalSpawnRequestHostAccess.Require(result.Equals(Term.A(ErlangBooleanAtoms.False)));
             InternalSpawnRequestHostAccess.Require((await runtime.Modules.Call(
                 context,
                 ErlangModuleNames.Module,
                 ProcessSpawnRequestNames.AbandonFunction,
                 reference
             )).Equals(Term.A(ErlangBooleanAtoms.False)));
+            Term? reply = await context.ReceiveAsync<Term>(item => item, InternalSpawnRequestHostNames.Deadline);
+            InternalSpawnRequestHostAccess.Require(Term.Tuple(
+                Term.A(InternalSpawnRequestHostNames.Reply),
+                reference,
+                Term.A(InternalSpawnRequestHostNames.Ok),
+                child.Self
+            ).Equals(reply));
 
             return true;
         });
+        runtime.Send(child.Self, Term.A(SpawnRequestHostParameters.Release));
         release.TrySetResult();
-        InternalSpawnRequestHostAccess.Require((await observed.Task.WaitAsync(InternalSpawnRequestHostNames.Deadline)).Equals(Term.Tuple(
-            Term.A(InternalSpawnRequestHostNames.Exit), owner.Self, Term.A(InternalSpawnRequestHostNames.Abandoned))));
-        await actor.Invoke(context =>
-{
-    InternalSpawnRequestHostAccess.Require(context.Mailbox.Count == 0);
+        InternalSpawnRequestHostAccess.Require(Term.A(SpawnRequestHostParameters.Release).Equals(await observed.Task.WaitAsync(InternalSpawnRequestHostNames.Deadline)));
+        await actor.InvokeAsync(async context =>
+        {
+            var down = await context.ReceiveAsync<Term>(item => item, InternalSpawnRequestHostNames.Deadline);
+            InternalSpawnRequestHostAccess.Require(Term.Tuple(
+                Term.A(ConnectedSpawnHostNames.Down),
+                reference,
+                Term.A(ProcessMonitorKinds.Process),
+                child.Self,
+                Term.A(ProcessExitReasons.Normal)
+            ).Equals(down));
+            InternalSpawnRequestHostAccess.Require(context.Mailbox.Count == 0);
 
-    return true;
-});
+            return true;
+        });
     }
 
     internal static async Task OwnerDeath()

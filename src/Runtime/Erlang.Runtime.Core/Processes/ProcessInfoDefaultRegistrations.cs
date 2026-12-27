@@ -1,7 +1,6 @@
 namespace Erlang;
 
-// The default debugging query supports the existing genuine logical subset.
-// Native heap/stack/GC fields remain absent; process_info/2 support is unchanged.
+// Preserve the OTP default key order and the omission of an unregistered name.
 internal static class ProcessInfoDefaultRegistrations
 {
     internal static void Register(ModuleRegistry registry) => registry.RegisterCanonicalRuntimeRead535(

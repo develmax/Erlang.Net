@@ -8,6 +8,11 @@ public sealed partial class ProcessRuntime
         string message = DebugInternalNames.ProcessPrefix + DebugInternalTermFormatting.Text(this, context.Self) + DebugInternalNames.Space;
         if (IsDistributionAlive) message += DebugInternalNames.NodePrefix + DebugInternalTermFormatting.Text(this, NodeAtom) + DebugInternalNames.Space;
         message += DebugInternalNames.EnableMessage;
+        SendEmulatorWarning(context, message);
+    }
+
+    internal void SendEmulatorWarning(ProcessContext context, string message)
+    {
         Term level = WarningMapNative.Value(WarningMapping);
         string tag = WarningMapping switch
         {
@@ -71,9 +76,10 @@ public sealed partial class ProcessRuntime
     private static Term EmulatorMetadata(ProcessContext context, string tag)
     {
         var origin = new MapTerm([new(Term.A(DebugInternalNames.Emulator), Term.A(ErlangBooleanAtoms.True)), new(Term.A(DebugInternalNames.Tag), Term.A(tag))]);
+
         return new MapTerm([new(Term.A(DebugInternalNames.ErrorLogger),origin),new(Term.A(DebugInternalNames.GroupLeader),context.GroupLeader),new(Term.A(DebugInternalNames.Pid),context.Self),new(
             Term.A(DebugInternalNames.Time),
-            new Integer(ErlangClockState.SystemNanoseconds/(ErlangClockParameters.NanosecondsPerSecond/ErlangClockParameters.MicrosecondsPerSecond))
+            new Integer(context.Runtime.Clock.SystemNanoseconds / ErlangClockParameters.NanosecondsPerMicrosecond)
         )]);
     }
 }

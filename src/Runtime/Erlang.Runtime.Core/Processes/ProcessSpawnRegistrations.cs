@@ -27,9 +27,9 @@ internal static class ProcessSpawnRegistrations
             {
                 string module = CoreModules.AtomName(arguments[0]);
                 string function = CoreModules.AtomName(arguments[1]);
-                Term[] values = Cons.Items(arguments[2]).ToArray();
+                _ = Cons.Items(arguments[2]).Count();
 
-                Func<ProcessContext, ValueTask<Term>> Body = RuntimeVmSpawnInput.Mfa641(module, function, values);
+                Func<ProcessContext, ValueTask<Term>> Body = RuntimeVmSpawnInput.Mfa641(module, function, arguments[2]);
                 if (name == ErlangModuleNames.SpawnMonitor)
                 {
                     var monitored = context.Runtime.SpawnMonitorTraced(

@@ -42,7 +42,7 @@ internal sealed partial class SequenceTracing
                         lock (gate)
                         {
                             runtime.ThrowIfHalted();
-                            if (!ReferenceEquals(previous, context.SequentialTrace.Token)) continue;
+                            if (!ReferenceEquals(previous, context.SequentialTrace.Token) || last != context.SequentialTrace.LastCount) continue;
                             context.SequentialTrace.InstallPrepared(prepared);
                             prepared = null;
 

@@ -1,10 +1,12 @@
-using System.Runtime.InteropServices;
 namespace Erlang;
 
 internal sealed unsafe partial class AtomicsArray
 {
     private readonly object allocationWindowGate434 = new();
     private bool allocationWindowLive434 = true;
+    internal NativeBlockCarrier? Carrier434 => carrier;
+    internal int CarrierOffset434 => carrierOffset;
+
     internal bool IsAllocated434
     {
         get
@@ -17,7 +19,7 @@ internal sealed unsafe partial class AtomicsArray
     {
         lock (allocationWindowGate434)
         {
-            NativeMemory.Free(pointer);
+            NativeBlockPool.Free((nint)pointer, AllocatedBytes, carrier);
             allocationWindowLive434 = false;
         }
     }

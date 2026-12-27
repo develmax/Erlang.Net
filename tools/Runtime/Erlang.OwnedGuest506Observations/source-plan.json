@@ -644,22 +644,29 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamFunctionScope.cs",
       "HashMode": "Raw",
-      "Sha256": "E61C67669BB4EC0A23A7CA16641E374CA36EF4078CB57EDB1DE05F4B59DD0B01",
-      "SealedBytes": 5438
+      "Sha256": "5D546E6E8A3319F1E277EA193C34C789B604A9AA9D2F8170E60E1947122EC14D",
+      "SealedBytes": 5734
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamLocalFrame.cs",
       "HashMode": "Raw",
-      "Sha256": "4AFA15FFAE8ADCD14D8E15FAD26B94803CFE9F0EF68A34A6EDAC590E79BC0403",
-      "SealedBytes": 8412
+      "Sha256": "2AE5F8DD7812B9E44A383778D9EC1E32EA1695E14C82D0C61595A6292BA3BAA0",
+      "SealedBytes": 8609
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.cs",
       "HashMode": "Raw",
-      "Sha256": "2F327BA6850CFCC53C514F5A3562A2F20C93A0E612C6438FC1525DA5E5ECA433",
-      "SealedBytes": 14921
+      "Sha256": "E1DCEB24C32E76C0C713F7561A9152958B022551A05D0DB4955EA65FCC637CDC",
+      "SealedBytes": 14922
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.Backtrace.cs",
+      "HashMode": "Raw",
+      "Sha256": "04E3046BC4599FF850B0371F0E7C2CB265DE2EE7FA24C17325B6113D4D829057",
+      "SealedBytes": 2570
     },
     {
       "Scope": "Repository",
@@ -714,8 +721,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.GuestFunctions507.cs",
       "HashMode": "Raw",
-      "Sha256": "DDAAE94B58EDD68B1078C69163D61D73456791646933EDE307690CF7CFDCD6EC",
-      "SealedBytes": 2003
+      "Sha256": "52A89AD18071BF63D7B0AD6F7E2FC43169BF102BA4B7052991FEC7C997E2D7E1",
+      "SealedBytes": 2610
     },
     {
       "Scope": "Repository",
@@ -728,15 +735,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedCollection508.cs",
       "HashMode": "Raw",
-      "Sha256": "8D4F324886381B108149AB55A32DFA7F13F2E7B715F14859ECA6FBBE4316F627",
-      "SealedBytes": 1257
+      "Sha256": "401477380DB962F472A69E3EE5FC7C8FAA28007023B08D114AE68E8E049AE97C",
+      "SealedBytes": 1552
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedTermPilot506.cs",
       "HashMode": "Raw",
-      "Sha256": "CA3DE8EEA8591BD4E9E7D545E2FD8F535CE293E5DFD770B87A2FA431F2B7BBD0",
-      "SealedBytes": 3392
+      "Sha256": "DE32C87A6E962817E9B24D2FEC4F32AA63859A2B071E8D24A9E2AB0B7AE5C8D1",
+      "SealedBytes": 3489
     },
     {
       "Scope": "Repository",
@@ -763,8 +770,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.OwnedTermRetirement506.cs",
       "HashMode": "Raw",
-      "Sha256": "0E4ABC3C00FF1A9657B8C8ABAA834F52585BFE99455405B207BE84C202710714",
-      "SealedBytes": 3010
+      "Sha256": "D1D37F14038D7BA2A9CFD58CDE332B319B926357E8F064BF6ACAC7CB5F602D70",
+      "SealedBytes": 3052
     },
     {
       "Scope": "Repository",
@@ -1015,15 +1022,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Binary/BinaryProgramArena.cs",
       "HashMode": "Raw",
-      "Sha256": "183BBF2DC628487FD4F2BC95C6C739DB2F2F2E37894541C1E00EC24AB7CCD6DB",
-      "SealedBytes": 13927
+      "Sha256": "2F37316F7DF051BE7C1EBEF9D10FAC4BC2A0DACACA54F010323A00A6D2FF06B5",
+      "SealedBytes": 14220
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Binary/BinaryProgramBacking.cs",
       "HashMode": "Raw",
-      "Sha256": "D8D2A4C621C54A72B242D4D9C4675751A38BD8379BF9215110B6F833B4AA4DD2",
-      "SealedBytes": 8007
+      "Sha256": "5C6D97907BB127D04BDF85D94B78CBE193E6B1564359D7D76C60BEA44E01B5ED",
+      "SealedBytes": 8125
     },
     {
       "Scope": "Repository",
@@ -1197,15 +1204,15 @@
       "Scope": "Repository",
       "Path": "tests/Erlang.Tests/Otp/Stdlib/Binary/BinarySearchCooperativeHostChecks.cs",
       "HashMode": "Raw",
-      "Sha256": "672C510F927ED5EE37AF9D7C77D1EB60DD36657C5E1CEE7B1755B54C9572E36A",
-      "SealedBytes": 6809
+      "Sha256": "2C712776110ED79AA275EBBE5AFB6D72172909AC71AF757ABC3DCA53C845EECE",
+      "SealedBytes": 7789
     },
     {
       "Scope": "Repository",
       "Path": "tests/Erlang.Tests/Otp/Stdlib/Binary/BinaryWorkloadNames.cs",
       "HashMode": "Raw",
-      "Sha256": "927878E46BCCFF60AD90329EC55C25C2C02917418F1125946248A1E2A12F2197",
-      "SealedBytes": 333
+      "Sha256": "EB4CCA7E784833BEA8C822CBDF41B131B1A75268D0D55F0D7EEE71EF874097F2",
+      "SealedBytes": 368
     },
     {
       "Scope": "Repository",
@@ -1267,8 +1274,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Regex/ReMagicBacking.cs",
       "HashMode": "Raw",
-      "Sha256": "2A3622087A008B87B2F596FDE72B211E512BB7DF594910E5F124276B7A97DF01",
-      "SealedBytes": 12449
+      "Sha256": "B401E3085AA467A85DEDAE55E11197A4507B25A1A9B9A2B589DE4B57C1A97C73",
+      "SealedBytes": 12557
     },
     {
       "Scope": "Repository",
@@ -1470,8 +1477,8 @@
       "Scope": "Repository",
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
       "HashMode": "TextLF",
-      "Sha256": "80FD4A9C07DA94BD45CC13EF75605273F13722411B61E74E103962CC5965B11E",
-      "SealedBytes": 79603
+      "Sha256": "27A9C3EDD9496F39A2176ADF19B7E2ED9FC9D010109658DFB388AA964700CD11",
+      "SealedBytes": 79772
     },
     {
       "Scope": "Repository",
@@ -1596,8 +1603,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.ProcessInfo611.cs",
       "HashMode": "Raw",
-      "Sha256": "7F91292611185890E415340AA9F93CC8D406C3D7502A1F2178660EB38BBB891F",
-      "SealedBytes": 2300
+      "Sha256": "755ACD6A0991501695A800F8655631919ABEFBBC2A84D5207EA66E78800FC60E",
+      "SealedBytes": 2578
     },
     {
       "Scope": "Repository",
@@ -1722,8 +1729,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Counters421.cs",
       "HashMode": "Raw",
-      "Sha256": "FDBFE937ECB538009BA483BDA5F5ED5188BD9ABD158E714C62416A6D80B014AB",
-      "SealedBytes": 3398
+      "Sha256": "13219A27A11F3C3DFB651C9899169707CAC633EDA78C8519D671EA1B5BBDAE57",
+      "SealedBytes": 3405
     },
     {
       "Scope": "Repository",
@@ -1750,8 +1757,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeCountersOwner.cs",
       "HashMode": "Raw",
-      "Sha256": "12A0FF981BEC19D4A405F4786D4FD22894E4640FFC00D37A3459C598452A89DC",
-      "SealedBytes": 6042
+      "Sha256": "2E755BEAF06E4E03B3880C834CB7DA663B8848B8AB023896098BA06AC407BD60",
+      "SealedBytes": 6135
     },
     {
       "Scope": "Repository",
@@ -1771,15 +1778,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Counters/CountersArray.Ownership596.cs",
       "HashMode": "Raw",
-      "Sha256": "60AB8A9CD6E8031165BD7E73412C57BDAD621C180AE7D4FE6BC286DD6E0023E8",
-      "SealedBytes": 5887
+      "Sha256": "35EBAADA84EA00CE07C4BC0D9B06BCC5F3727E6261F58AE45EC3CE5F78F0BCF8",
+      "SealedBytes": 6058
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Counters/CountersArray.cs",
       "HashMode": "Raw",
-      "Sha256": "406421FDBA9D4495A336553B17CCCEDDC7CA88430CDF0A1D5AF338230166D809",
-      "SealedBytes": 6456
+      "Sha256": "C146865818606CBC0A6E51DC59075DA74A72673C19142D89E067CE9002A02489",
+      "SealedBytes": 6648
     },
     {
       "Scope": "Repository",
@@ -2261,8 +2268,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.ProcessInfo601.cs",
       "HashMode": "Raw",
-      "Sha256": "E6B1B31802E8557C3346CCBA6B4619A2AF5C8868B41714649A4AB8938AB4543A",
-      "SealedBytes": 3067
+      "Sha256": "EC168D1E3609A97D6342B05122DEB5443BA5165E22559EFA8BCA6C0CF4A6385E",
+      "SealedBytes": 3049
     },
     {
       "Scope": "Repository",
@@ -2275,22 +2282,43 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.cs",
       "HashMode": "Raw",
-      "Sha256": "39362158EAC91D008549BF4C5F04CF57FA9AC6379B064A1F3657414291B95419",
-      "SealedBytes": 21922
+      "Sha256": "4511913B00FAEF6C6048E9534A2FEA0D86D14A62328E83524DDA0E6015B1FB4C",
+      "SealedBytes": 24090
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.Backtrace.cs",
+      "HashMode": "Raw",
+      "Sha256": "E409BDA4877B31E6D7713A6B97BEB3A6F61836AB04459021D919CCECCE23C8E0",
+      "SealedBytes": 2071
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.MinimumHeap.cs",
+      "HashMode": "Raw",
+      "Sha256": "42476B90CF2357EDFB83B99762C8B39D1B76E5004A673F6F4F03FEDCCA7A05CA",
+      "SealedBytes": 1146
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.ReductionStatistics.cs",
+      "HashMode": "Raw",
+      "Sha256": "34B0592A7967B8600E3FC9E1860C04F3F453A1B45F55D7B226F320FA33D4A554",
+      "SealedBytes": 852
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.CollectionDetails.cs",
       "HashMode": "Raw",
-      "Sha256": "4B903261291C396F59B3FC20A5B2387A6A0EA3F4AE450F3B929D54A2D1B502A7",
-      "SealedBytes": 2259
+      "Sha256": "89F6DD5CC56CDD0FDDFC4B397AF634815F1EEBCD5F4F0BEE0B43FA240D248FB3",
+      "SealedBytes": 2435
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.GcInfo.cs",
       "HashMode": "Raw",
-      "Sha256": "57AF7B12442D485018B8D9703ED8A0F60FB08674E219BD715CFBCA0CC95475B9",
-      "SealedBytes": 8080
+      "Sha256": "4D640CEA250DE4C890B9B8F5F878D0871FB5117F18089A967DD936B59B5B7F4F",
+      "SealedBytes": 8037
     },
     {
       "Scope": "Repository",
@@ -2303,8 +2331,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Halt.cs",
       "HashMode": "Raw",
-      "Sha256": "B2AC07505C0AD3E93C1057395A37E6BC29C180CA84A9EBFCD51532FA7D20079B",
-      "SealedBytes": 15314
+      "Sha256": "1996C80108D4B7F82BBB55973B669365F0D2FE4B51BAED868902E5B5A9F9F7A0",
+      "SealedBytes": 15279
     },
     {
       "Scope": "Repository",
@@ -2331,8 +2359,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ProcessInfo.cs",
       "HashMode": "Raw",
-      "Sha256": "4BA428E83C35EA00B0055B82F5DE7869DC8F92C675B63174A1C94767367D8B5D",
-      "SealedBytes": 5967
+      "Sha256": "10DAEF409046271C75FDE9182569B5C8FE878F1D5F1005C9A2850CD4537B5309",
+      "SealedBytes": 7465
     },
     {
       "Scope": "Repository",
@@ -2373,8 +2401,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.BeamSaveCursor.cs",
       "HashMode": "Raw",
-      "Sha256": "3EA396AFC1655D6DE5BC87B9F4CB52E67B81A8D0AE0BD656181E335DFACE4D60",
-      "SealedBytes": 14832
+      "Sha256": "EFF7D8AC40E4EBC3D9A6DEC6F4C724DF10351F503D4666C6AF00A55F131A5A74",
+      "SealedBytes": 15403
     },
     {
       "Scope": "Repository",
@@ -2401,8 +2429,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.Retirement593.cs",
       "HashMode": "Raw",
-      "Sha256": "FD1987F4B15FE40460F07CB712A3F07C60318FD270645324973F637FE504D383",
-      "SealedBytes": 4900
+      "Sha256": "E40D36305CC4E3670BE32D7DF7738757347D6A4DCF2F627BFF32EB327B170389",
+      "SealedBytes": 4956
     },
     {
       "Scope": "Repository",
@@ -2422,8 +2450,29 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.cs",
       "HashMode": "Raw",
-      "Sha256": "88BA1AF0DDEE10CB0073B3F2D598E3B5E35E6454052EADED1604C818FAD12A06",
-      "SealedBytes": 35204
+      "Sha256": "BA76ACC026757AB90D24A0D3E7F60E24E89E3FAB6E43BA228660EC78C834649A",
+      "SealedBytes": 36438
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.BeamReductions.cs",
+      "HashMode": "Raw",
+      "Sha256": "346DFFAB7C48FA6692B0F90C1174273F1F4FD8FA88444DA81F99305BDD4A0400",
+      "SealedBytes": 1438
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.ProcessMemory.cs",
+      "HashMode": "Raw",
+      "Sha256": "8735A85C94863E08D54BECCAB86184734C0801FEC27001AD97BD607A1009905A",
+      "SealedBytes": 853
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.SequenceTraceReset.cs",
+      "HashMode": "Raw",
+      "Sha256": "7F5786278C8B8242FBF3F654527EC365D119B521D7EADA4ED306583EE2AFDD0B",
+      "SealedBytes": 1091
     },
     {
       "Scope": "Repository",
@@ -2436,8 +2485,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/MailboxEntryCustody.cs",
       "HashMode": "Raw",
-      "Sha256": "35142388CAE8CBE8D4E06354153F911046725A0D7C8F663AAFA2E75DDF221893",
-      "SealedBytes": 1855
+      "Sha256": "820979A01018F29F36E193566CC8763A59D1301E19B83DB0BB8DBDE2F2B261BD",
+      "SealedBytes": 1889
     },
     {
       "Scope": "Repository",
@@ -2464,8 +2513,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/MailboxPayloadLease.cs",
       "HashMode": "Raw",
-      "Sha256": "8DDD84BC52CD078CB55D0188828EB35C7CF85A33BC21A77C2159FFFB63C69AA2",
-      "SealedBytes": 11669
+      "Sha256": "30DE5E65A82DFD583E7A5E07D61CBB7DAB926CCE903F765115F402C02E89A60C",
+      "SealedBytes": 12323
     },
     {
       "Scope": "Repository",
@@ -2499,8 +2548,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/MailboxSelectionAdmission.cs",
       "HashMode": "Raw",
-      "Sha256": "7D7EFEC1AF980D68204AA69CC88651B110540CC0F78EEB0A6D5E24E7D26A91DB",
-      "SealedBytes": 4004
+      "Sha256": "4AFABB0AA1E5226E964FF8D0157701071925E89278F94620012647FDC8802689",
+      "SealedBytes": 4225
     },
     {
       "Scope": "Repository",
@@ -2520,8 +2569,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessInfoDefaultRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "69E90AAA03768D0BA8E243281F2F0B35C9FD23CC7B715A09DC0DFCD7565AAFF4",
-      "SealedBytes": 793
+      "Sha256": "276523D6A7E53B8A974D608FA3545D4DCF6548FA143DAEC968ED646CCD7FFF7C",
+      "SealedBytes": 713
     },
     {
       "Scope": "Repository",
@@ -2541,8 +2590,29 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessInfoSnapshot.cs",
       "HashMode": "Raw",
-      "Sha256": "87FA5FA2F549A93174560E3AEDE7B4906413B5E0494F858290A8A87A4DD65CE2",
-      "SealedBytes": 6652
+      "Sha256": "CF029328EA2A132DC3F86A8826770169F8F30DF7E989994CA13BE0A73C8A4F71",
+      "SealedBytes": 10142
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessInfoOwnerData.cs",
+      "HashMode": "Raw",
+      "Sha256": "BE83811A28A208DDF80D6CCAECBE666C5595A1CA70809D7DD35DB705319FB270",
+      "SealedBytes": 114
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessMemoryLayout.cs",
+      "HashMode": "Raw",
+      "Sha256": "358BE6F28F7F6958F220A87820D329EE864A541544744AF8D696645A24867FA8",
+      "SealedBytes": 1046
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessStackDump.cs",
+      "HashMode": "Raw",
+      "Sha256": "AB365AF566AD7E50A1363D19DCF793F246A22002928BDD72127E35695BCA89BF",
+      "SealedBytes": 2855
     },
     {
       "Scope": "Repository",
@@ -2555,8 +2625,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.cs",
       "HashMode": "Raw",
-      "Sha256": "883C1B5390AF6237B689C81873BB1CB539DCB398322EE13DC1A48B40235CB722",
-      "SealedBytes": 25809
+      "Sha256": "3DA03038638B5BA0AEA4F9CAFECCCF7A493B7960961B99826EB8905661314506",
+      "SealedBytes": 25928
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.ProcessInfo.cs",
+      "HashMode": "Raw",
+      "Sha256": "F1FF25FAC23D51BC496C0E3E9858DA21E8F4BC231E1F6BC83B1AAECC370D3927",
+      "SealedBytes": 1682
     },
     {
       "Scope": "Repository",
@@ -2847,6 +2924,13 @@
     },
     {
       "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/RuntimeEtsStoredObject.Carriers.cs",
+      "HashMode": "Raw",
+      "Sha256": "33ED9D182F82F7630B49BA0DF59A6DD7DD25E7850CDFEAC6302E41963B2AB625",
+      "SealedBytes": 1720
+    },
+    {
+      "Scope": "Repository",
       "Path": "tests/Erlang.Tests/Runtime/Storage/Atomics/AtomicsAggregateChecks.cs",
       "HashMode": "Raw",
       "Sha256": "D917B617F68966813BFD99B39F77541322ED61BF973D6E39D73A6DE24A316BE5",
@@ -2933,8 +3017,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/PersistentArenaStore.cs",
       "HashMode": "Raw",
-      "Sha256": "5180E7B64122C36E796391204781F87DF424BD2F74A6F42D13E7A26637F945BC",
-      "SealedBytes": 11514
+      "Sha256": "B47BA9B73B69F3FCBDB96BDB538D0DB5BBDEC06730A4BD2CBECF2D340031828B",
+      "SealedBytes": 11430
     },
     {
       "Scope": "Repository",
@@ -2954,8 +3038,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/RuntimeEtsStoredPayload.cs",
       "HashMode": "Raw",
-      "Sha256": "2F6145E96E9381EC1EF87EED588F7575AC046424DD4CD258B02CF81D3BA060E6",
-      "SealedBytes": 11643
+      "Sha256": "D57BD0494F4598A66CDBDAD20C6BC2323E5EE5F5CD745807E09342CC12D42DF3",
+      "SealedBytes": 11708
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/RuntimeEtsStoredPayload.Carriers.cs",
+      "HashMode": "Raw",
+      "Sha256": "FDE1E73874906655CE09CEA2FAFDD21825BBA4D0D03929B53E265D206FB879EE",
+      "SealedBytes": 1288
     },
     {
       "Scope": "Repository",
@@ -3206,8 +3297,29 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.cs",
       "HashMode": "Raw",
-      "Sha256": "B91C7340B7B85A63C700EDD033FAC18866D72C991EDBC1C927A3B0A9F893F018",
-      "SealedBytes": 11734
+      "Sha256": "B3165935C62465AD16046F8095A3C3CEFC8D52F2C1131ABFDFB65C339919B187",
+      "SealedBytes": 13310
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.Buckets.cs",
+      "HashMode": "Raw",
+      "Sha256": "5DC5C1B1D3484A45E8800973443167EE6F9675BE505D02FF4F74774971F80CBD",
+      "SealedBytes": 4944
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.Pressure.cs",
+      "HashMode": "Raw",
+      "Sha256": "4E5C6ECEB1386BA3036F14A49C856D98CEC5EB1C783A9502D20198537122DC9B",
+      "SealedBytes": 1831
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.Storage.cs",
+      "HashMode": "Raw",
+      "Sha256": "53C8C70B190B47B62800635C6EA715EB3C72407D0EF753D50926FA0C6020ECE6",
+      "SealedBytes": 5491
     },
     {
       "Scope": "Repository",
@@ -3360,15 +3472,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/AtomicsArray.Ownership586.cs",
       "HashMode": "Raw",
-      "Sha256": "D32B7C0FF56EFD38F47526EC2F8EE5820FBC66BD848BA6F19A920596BC01FC5B",
-      "SealedBytes": 5854
+      "Sha256": "5811FB34B6EF1021567A7DEEAEAAA2EB1AE7503AD53B49E31008EFB7252B1DA2",
+      "SealedBytes": 6024
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/AtomicsArray.cs",
       "HashMode": "Raw",
-      "Sha256": "4B54319A14312C894BA8146CAE79F1BF953CC32B0FF8D2E0865259B8CB737D0C",
-      "SealedBytes": 6102
+      "Sha256": "55EB65DDBED9DCDA284F6CD7FE28EBD952704CAD9D195BE086A41E7FFD3CCD20",
+      "SealedBytes": 6240
     },
     {
       "Scope": "Repository",
@@ -3381,15 +3493,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Magic576.cs",
       "HashMode": "Raw",
-      "Sha256": "B32E53035ABED9B0FDD8512037C889663C54E6C15E5D37616AE13719FAF6615C",
-      "SealedBytes": 14949
+      "Sha256": "BFBDCAA3DF60A221EA86AF9A0793E0FD56AF4469CC365C518FE92F1D6061E105",
+      "SealedBytes": 14870
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeOffheapHeader.cs",
       "HashMode": "Raw",
-      "Sha256": "B013A21B736AB0637F0CCF9BAD1E4E5C0F15FF81FE5299DBBCB2B9102E87DCF2",
-      "SealedBytes": 8279
+      "Sha256": "9EC1E493C1C4529CD34ECE528E4277BB24E5D03F179DBB1A5C7F7D6551AA80D0",
+      "SealedBytes": 9657
     },
     {
       "Scope": "Repository",
@@ -3402,8 +3514,36 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/RuntimeAtomicsOwner.cs",
       "HashMode": "Raw",
-      "Sha256": "2D4326AC2BA0C8C260A916A9B777BCCE443733A76E7EC8FA6859F8351776B82A",
-      "SealedBytes": 6030
+      "Sha256": "680C1989D8098E23D17388E012887BD9760ECB83EEEDE263AC2D5B7BC4D1C1F3",
+      "SealedBytes": 6123
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeBlockCarrier.cs",
+      "HashMode": "Raw",
+      "Sha256": "C73C5B32C213D2B160C67D18381142E6EFCC86D41B70732E3AF7E54B170D65E6",
+      "SealedBytes": 2409
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeBlockPool.cs",
+      "HashMode": "Raw",
+      "Sha256": "C689D5DE433E9899C3D195C7DD1D123B5EE95B3D8E056C711B9C6C71B6EA260D",
+      "SealedBytes": 2819
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeCarrierLayout.cs",
+      "HashMode": "Raw",
+      "Sha256": "2E93BE80487A1D36648A8A5E644BF6BEBB42D4A5E7ABEC8850CBA5D616CD90EC",
+      "SealedBytes": 565
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/SingleBlockThreshold.cs",
+      "HashMode": "Raw",
+      "Sha256": "EDC1BD72FAB2A7A2A8F2995058852939AE05FBB6943CAF297DC41EC1D95AEC69",
+      "SealedBytes": 198
     },
     {
       "Scope": "Repository",
@@ -3542,22 +3682,22 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermCollection.cs",
       "HashMode": "Raw",
-      "Sha256": "97D55D3C47351458506D6287A0F258C3EB1F8CE09DD8C0410CC1BFB8434E4E60",
-      "SealedBytes": 426
+      "Sha256": "B2C56287F93AE59936D76764D8FE64224D1B7480C5DC6081F1639E32251285E0",
+      "SealedBytes": 476
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Allocation567.cs",
       "HashMode": "Raw",
-      "Sha256": "E985D8BE7B9A884EF749A52FCB663BA4CD41E4E633814F42EA4ADB2BE735B010",
-      "SealedBytes": 1665
+      "Sha256": "41772FA11E8337FBB7EDE2775757369F28F21DB63B76BF90CEB4975324FB76E0",
+      "SealedBytes": 2620
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
       "HashMode": "Raw",
-      "Sha256": "BD0545EEE8D94D0F26022BE9520A63F3AE22BCA88D4EF30A123DC105FB5A03E5",
-      "SealedBytes": 5741
+      "Sha256": "869B215C1ED6B326838DB784E87C6F2C6C1E090302A284445280B28F31B7C7F9",
+      "SealedBytes": 8693
     },
     {
       "Scope": "Repository",
@@ -3570,8 +3710,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MapPayload517.cs",
       "HashMode": "Raw",
-      "Sha256": "EBE1AD22A4022B7EE36C66E992469DDA58FF8E2FC8E94DF3E8D78710D4DE2424",
-      "SealedBytes": 9853
+      "Sha256": "0BD0F97A0678AF0FD31B5A93458E8F7262FCBF6D3096112BEEFBA88B25EFCC28",
+      "SealedBytes": 9941
     },
     {
       "Scope": "Repository",
@@ -3633,15 +3773,71 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
       "HashMode": "Raw",
-      "Sha256": "D3AE59B90E616046A60A23F2BB8279374B9E76FD356F83FB429011A23ECC22F3",
-      "SealedBytes": 83320
+      "Sha256": "E155AEF932A54FDBC3FADCA0C1A6031B1C003C9749D86A5EFC40B20FA7E34673",
+      "SealedBytes": 85540
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.CallbackDelivery.cs",
+      "HashMode": "Raw",
+      "Sha256": "BE29A52804DFF2B2EEF267936115B8D76AAB1E12E2C32D384A7B9E79269E9C39",
+      "SealedBytes": 2682
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.Clock.cs",
+      "HashMode": "Raw",
+      "Sha256": "1C2CCB855A29A985A682F69D94A8E2C3828536A3F9050FD50B65D9A272D669B6",
+      "SealedBytes": 1654
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.IoStatistics.cs",
+      "HashMode": "Raw",
+      "Sha256": "D777A26D5675AB977900A0E089432321FAA5E9AF15AD677F5282A17E7F88ED5D",
+      "SealedBytes": 1547
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.NativeCarriers.cs",
+      "HashMode": "Raw",
+      "Sha256": "5CE3C5EC3FCC43839589907A971C3A21F83BEFB71481B06EC29E0238BE9AE8D1",
+      "SealedBytes": 1691
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ProcessMemory.cs",
+      "HashMode": "Raw",
+      "Sha256": "B02EF38ADFB28345724FF73862A571B73C59459B886DA0B66D57DB6900ED0CD2",
+      "SealedBytes": 2326
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ReductionSnapshot.cs",
+      "HashMode": "Raw",
+      "Sha256": "C65AE88600FEDAAEECBFB5BD79005C523D60D603D726BB7294ACFA7F2887E69E",
+      "SealedBytes": 1747
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.TraceControlWord.cs",
+      "HashMode": "Raw",
+      "Sha256": "0A1E06385B46951D1DE3A08221A05750C396223F803239B127AC83C6D5D42DF9",
+      "SealedBytes": 684
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.TracerMessages.cs",
+      "HashMode": "Raw",
+      "Sha256": "C2AB3F1DA84673C04A7B20A9D026CF9CE4A3E60956E0B1A1748E20EA79C60103",
+      "SealedBytes": 1949
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.HeapPolicy.cs",
       "HashMode": "Raw",
-      "Sha256": "BA17B41E1E1869F98EC4A325C00FE246FBF631D11DF0F76B57EC7EA7873E2F09",
-      "SealedBytes": 1901
+      "Sha256": "11431E34FEBE8A218C490B24BFBE85D1557636CB68AAA1F09192F024429DAE59",
+      "SealedBytes": 2352
     },
     {
       "Scope": "Repository",
@@ -3654,8 +3850,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.MaximumHeap.cs",
       "HashMode": "Raw",
-      "Sha256": "9CE300C719331007C691C97A17828C1582D85226DE927413231402BD2C3F5E63",
-      "SealedBytes": 3191
+      "Sha256": "C8DF3B9DB1A11D656055DE0E89E2F9985865387AF6DD019D1A010337E55D2E0F",
+      "SealedBytes": 3526
     },
     {
       "Scope": "Repository",
@@ -3668,36 +3864,85 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs",
       "HashMode": "Raw",
-      "Sha256": "1904C382B97D762304B082322B82F52B8FB9C96997535B2F29B7958054399445",
-      "SealedBytes": 6946
+      "Sha256": "9EED235730C3B2C1563749A685E587B8932CF951B89786658D6D78592CE53CB1",
+      "SealedBytes": 7059
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
       "HashMode": "Raw",
-      "Sha256": "B2118F34C624481E5B0182918CC7F3C3C02EFBC50C6CC231F592D44807778867",
-      "SealedBytes": 28660
+      "Sha256": "9243B36ECD32D9EB047AEA725F9A720317642FBAD90BB097DAFEE9466DE8EBE4",
+      "SealedBytes": 32101
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.BinaryMove.cs",
+      "HashMode": "Raw",
+      "Sha256": "1F0CF23073019E3425F77E94042F35654D6E72B3F43CE9C038A5910FEA4E4695",
+      "SealedBytes": 3368
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Dictionary.cs",
+      "HashMode": "Raw",
+      "Sha256": "5B3243850D28C5DCACC08F1A91950F609AD8EF43FD339B14D994D518B89EEDF6",
+      "SealedBytes": 1130
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Fragments.cs",
+      "HashMode": "Raw",
+      "Sha256": "B1F92877D990C681EEA1624364F64521D0C8D7A5BABD21E257AD45E77727772D",
+      "SealedBytes": 2863
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MinimumHeap.cs",
+      "HashMode": "Raw",
+      "Sha256": "6B84EAAB8C9C64139F8A000BFE5CD8132E6776B9C5318AD00737CF5E9B21D9CD",
+      "SealedBytes": 1714
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.MinorPacking.cs",
+      "HashMode": "Raw",
+      "Sha256": "EF8E148C340252A2C6179FFAB843D6B0602A8D1A9A487352A568F12CBDC3EF51",
+      "SealedBytes": 3191
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Packing.cs",
+      "HashMode": "Raw",
+      "Sha256": "3EC55CE454BE051EEF4B2A3DBA8CEC5D5518151772C3E91057BD0379CF2CDFE7",
+      "SealedBytes": 3086
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.PortableBinary.cs",
+      "HashMode": "Raw",
+      "Sha256": "2B6EFF52DEB3F3A16E3AFCF64D7E1EF8C86E2EBA21620ABF5460BF679DD29270",
+      "SealedBytes": 2036
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.BinaryGenerations.cs",
       "HashMode": "Raw",
-      "Sha256": "C7DCA55F634D2F0ED6F290421ED13E70CCE67372055717CF536703D84C2AC140",
-      "SealedBytes": 1789
+      "Sha256": "1697A72B7C9B164E2274E93BDF8ADF3D8FD666DA8E2191435D99FFEBAE6E1062",
+      "SealedBytes": 2104
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.CollectionDetails.cs",
       "HashMode": "Raw",
-      "Sha256": "AD0F4ABE1B8EAF3C68234B122636BCF72CD0F71B4CDE89F484D88AB7AC435355",
-      "SealedBytes": 595
+      "Sha256": "CA8CF8F70FD04FAFDB6A8EE2B2ABF4C613DBF94CF25164D90E2E0443CBF08784",
+      "SealedBytes": 590
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Copying.cs",
       "HashMode": "Raw",
-      "Sha256": "C568B5CA7BBD501A2875F027ECB7E6A04FB6F079AE662A580532F81C9E85DC81",
-      "SealedBytes": 12154
+      "Sha256": "2C08C1F6050B18E39F258C1AF1DC32CC9857C01417D0A4B63342180E74701C97",
+      "SealedBytes": 15581
     },
     {
       "Scope": "Repository",
@@ -3731,15 +3976,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
       "HashMode": "Raw",
-      "Sha256": "BBD0DD4F581190D5520558AA5C69F68A43CBA4DB9A7DFAE9C5B9384689B67929",
-      "SealedBytes": 6588
+      "Sha256": "B8544B918DB6568860205DC3AE8294EF7BDF33C52D630BD16D33E21D8BC9B9B4",
+      "SealedBytes": 8541
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
       "HashMode": "Raw",
-      "Sha256": "68553ECC9759491B5A2A8BCEC55D8C32DEB8574C8CF7C77DD52BB9906FF8C7EE",
-      "SealedBytes": 9237
+      "Sha256": "AACDEF457FCE91BC61CF475C98DCDD980930E5666A8D643323EB10778A5407E3",
+      "SealedBytes": 9604
     },
     {
       "Scope": "Repository",
@@ -3927,8 +4172,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs",
       "HashMode": "Raw",
-      "Sha256": "33B538681A34F59196A3DB2598C662E5FA0032972B4C4DBD19CC590A6BC3658F",
-      "SealedBytes": 6440
+      "Sha256": "B8B7F367A685DDA2A6A5654EA25FD3905910B44902B774BD3A7C5E55200F2870",
+      "SealedBytes": 6478
     },
     {
       "Scope": "Repository",
@@ -4039,8 +4284,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.OwnedRoots.cs",
       "HashMode": "Raw",
-      "Sha256": "5B0474B116412EA81CF20D5A1A0B351DD7425BCD92093C98E933551B3B733CDB",
-      "SealedBytes": 7018
+      "Sha256": "0075D6AC64A4A9B5F0F92F47F8EBA9ADB34FCC024A699EF291E6936895D1AD73",
+      "SealedBytes": 8117
     },
     {
       "Scope": "Repository",
@@ -4067,8 +4312,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRequestOptions.cs",
       "HashMode": "Raw",
-      "Sha256": "83DD18EC293D993556D5583AE82987E4B1ADC0D7913D6A60C43235DCA7141D62",
-      "SealedBytes": 3518
+      "Sha256": "BD8B7E35A6C8C93FA66044F0CF215E44C83B1E9545147951D92506DA726C1DFE",
+      "SealedBytes": 3519
     },
     {
       "Scope": "Repository",
@@ -4081,8 +4326,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/RuntimeNativeErrorMetadata.cs",
       "HashMode": "Raw",
-      "Sha256": "598641DEA5791B120031A8431A017803F2C910A4F2E537AF18FCC5C919671788",
-      "SealedBytes": 9266
+      "Sha256": "CAB064DC80A92BDC0246AFA7FA6D4A250249B0789A4549D478AAF28C068F5A1A",
+      "SealedBytes": 9634
     },
     {
       "Scope": "Repository",
@@ -4095,15 +4340,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRequestRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "E5A7F37DB4DC285DA91107BC4F28E6F58C2A45B4EB849E95D7860966EA17B29E",
-      "SealedBytes": 6437
+      "Sha256": "6A6981AE74F6CCEBFF2BC59B8DE73AA8782DC3B39B984CF51C4EF8D0481BF582",
+      "SealedBytes": 6410
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRequestErrorMetadata.cs",
       "HashMode": "Raw",
-      "Sha256": "B2E19CFFD5FE944D06E1B449554A6E94378B7A2F022D03332FA3B1090ADA37A3",
-      "SealedBytes": 1730
+      "Sha256": "B5F298FE1F8C405A50D4F1815659892E87DEA0DF4E9C0C85EA8B13C9A92A77C9",
+      "SealedBytes": 1628
     },
     {
       "Scope": "Repository",
@@ -4186,22 +4431,22 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Internal/InternalSpawnRequestNative.cs",
       "HashMode": "Raw",
-      "Sha256": "38AC7EEA22C52AAFD24114C7B0371246E8F5C6702C375E3EF2221397DE40A854",
-      "SealedBytes": 2927
+      "Sha256": "C08EE72CDE178490C3D3391F02EF1AE680A1BE6E1818E3205BFEC7047D9629DF",
+      "SealedBytes": 2818
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptionRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "083D2AB25CD85C42C0737CFA0C6F39F68DD6B58D7C2F43F28BA8FC0EAEA839AE",
-      "SealedBytes": 5261
+      "Sha256": "742A73281F006CCE49D32217E01F91E6E2FABB1B38F3C3329BD4ABFA04A53D31",
+      "SealedBytes": 7123
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptions.cs",
       "HashMode": "Raw",
-      "Sha256": "53672EAE90168D953AD1B3E25A0DC04363D972E15EAF674C8A5F90214AE74BA8",
-      "SealedBytes": 9101
+      "Sha256": "5465CB66CD3B5946DC1CFA31C0AB790EC3AC8E516F2CFFAA7032B57744685574",
+      "SealedBytes": 9689
     },
     {
       "Scope": "Repository",
@@ -4242,8 +4487,8 @@
       "Scope": "Repository",
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
       "HashMode": "Raw",
-      "Sha256": "F869B3EAC3A77F5DBBB285226128C45A5287A55D8F70BCEBD66925FDC5E63D11",
-      "SealedBytes": 526016
+      "Sha256": "9EF28377373AF306DB7A4419F868259588C3108BFEDD77AAF277E0590414AC43",
+      "SealedBytes": 531824
     },
     {
       "Scope": "Repository",
@@ -4424,8 +4669,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/CoreModules.cs",
       "HashMode": "Raw",
-      "Sha256": "ACB1EA767E44EF1315F92B76CDBEA07D66C79EB383CBBB79021A99E248D76378",
-      "SealedBytes": 20251
+      "Sha256": "5011CF5A4F82AF2DE8370363557FD5032273CAA84B5B560EEBDA0AD1936BD07B",
+      "SealedBytes": 20697
     },
     {
       "Scope": "Repository",
@@ -4466,15 +4711,22 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.Keys605.cs",
       "HashMode": "Raw",
-      "Sha256": "1E503E7FF89AF88100F3E480DA13DCB27BF3DC01B65164C783FEA79E28CA9A0A",
-      "SealedBytes": 1733
+      "Sha256": "74302BA51101F2B6BE6E56BAD87A57CBC233FA9F8112668D9DAFD75AD7AB9BC0",
+      "SealedBytes": 1740
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeTimers.cs",
       "HashMode": "Raw",
-      "Sha256": "515804387C67230431A0D1661C933F482B6FBC27AEF4B08BC9A99D93FB88BEB7",
-      "SealedBytes": 11681
+      "Sha256": "344385C170DCB7D463CEE4F086DA0FC580574633559F61BEF4570E315EB9F9CC",
+      "SealedBytes": 11661
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeTimers.Clock.cs",
+      "HashMode": "Raw",
+      "Sha256": "2469029A57C6EB0B979C04D6602F20FE0E90AB76D978A6E337BDE692103D545A",
+      "SealedBytes": 1593
     },
     {
       "Scope": "Repository",
@@ -4753,8 +5005,8 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "1620F8754076EC0507294B13A87B94E70CDBD4D72F764DFD6ECA1F3D58E1118C",
-      "SealedBytes": 6760
+      "Sha256": "7FA2BAE2E59F33408D5A2F894CAFAA8A89EFD4BF77471B713E8CD050D146D12E",
+      "SealedBytes": 9590
     },
     {
       "Scope": "Repository",
@@ -4851,7 +5103,7 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "C71B87C44394BB61B334FB0694712214442B14CCA147C36B374991DF70CEB8FD",
+      "Sha256": "39D2B51558E5E1ED33E1364EE3F8D15E5632ADA6362F06CF511D1E18558E5A88",
       "SealedBytes": 24505
     },
     {
@@ -4872,15 +5124,50 @@
       "Scope": "Repository",
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs",
       "HashMode": "Raw",
-      "Sha256": "EC0412562D3BD47D8B46E25E25BE3A75FAF910801077D93F9A992D8AB7AAF717",
-      "SealedBytes": 17317
+      "Sha256": "3E815F2119731711700C78ABB1B207F12CC744230D996B99AF2EB18CD7F8FA62",
+      "SealedBytes": 17411
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/RuntimeTools/Scheduler/SchedulerFunctionNames.cs",
+      "HashMode": "Raw",
+      "Sha256": "9C9D7D4D8D9AF29AE8622C7A73546FC773CE65D048B26F327A15B13A11E75D49",
+      "SealedBytes": 794
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/RuntimeTools/Scheduler/SchedulerModule.Sampling.cs",
+      "HashMode": "Raw",
+      "Sha256": "DADE9E5360546B15FF50EFADD40B8589CF40FC4A58B7B6AF157E7A07610F88B0",
+      "SealedBytes": 5422
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/RuntimeTools/Scheduler/SchedulerModule.Utilization.cs",
+      "HashMode": "Raw",
+      "Sha256": "60BE240379247B61A0E25A4554181DDAC270D545C219C9BB804F41E42F550BBF",
+      "SealedBytes": 11074
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/RuntimeTools/Scheduler/SchedulerModule.cs",
+      "HashMode": "Raw",
+      "Sha256": "3B25AAB050241A2175F421493E497907AA491D319CA148B7A7C7FFE6FB97743F",
+      "SealedBytes": 2899
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/RuntimeTools/Scheduler/SchedulerSource.cs",
+      "HashMode": "Raw",
+      "Sha256": "B09AC8BD42C50AC469C9D05F6EE08B07A92FF088D3B4C9784F60F4F2EAAB16AC",
+      "SealedBytes": 3150
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeBootstrapFileSystem.cs",
       "HashMode": "Raw",
-      "Sha256": "D034403F64B363A3432AC457899BC276345CF613510F176C65C78E45E7BC9F06",
-      "SealedBytes": 2484
+      "Sha256": "3B547225BF97602FF3299BF3711ECFD4405952504D54CC8580FA096302678FC4",
+      "SealedBytes": 2487
     },
     {
       "Scope": "Repository",
@@ -4893,8 +5180,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Distribution/NodeSpawnRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "C29A6A8C6552ECC32F4C4AD9E162EDA466299FDD9601BD41E501E2EB4106272F",
-      "SealedBytes": 4726
+      "Sha256": "8717CF4A83CD28F52A1DB13C203DE7D1FEB67EEA43100852444D51FEF737C216",
+      "SealedBytes": 4692
     },
     {
       "Scope": "Repository",
@@ -4949,8 +5236,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.VmProcessRoot641.cs",
       "HashMode": "Raw",
-      "Sha256": "EBF396BCD32C575D1990835BA809447A4D1CD1B2D164DF54288CEBCD9246FA6A",
-      "SealedBytes": 8322
+      "Sha256": "BFAE6BEC6610D4C81ED312EB5DA5B4391251CAAA27189CF28A42DC91D074B8D9",
+      "SealedBytes": 8930
     },
     {
       "Scope": "Repository",
@@ -4984,15 +5271,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/NativeDriverPortRegistry.cs",
       "HashMode": "Raw",
-      "Sha256": "EE4C3F1C89B6435310DB8E6DF06C68231FA9F58E6481DDE8B3EE8F6878564A3E",
-      "SealedBytes": 6705
+      "Sha256": "9463F5DA43D8736E80AEA99F71557769D680A8B0CC6F07A78AD980B54F50F5D5",
+      "SealedBytes": 6590
     },
     {
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/NativeDriverPortRow.cs",
       "HashMode": "Raw",
-      "Sha256": "6A5714D56BD4C43B5F2039EA3457C559DDF0FF1C6EF3D8ED86DE62EB217AACC4",
-      "SealedBytes": 3537
+      "Sha256": "89A96154CB85B860C9185B641104375CDBD90D2F9A8A2B86C78516028A7AC2F6",
+      "SealedBytes": 3534
     },
     {
       "Scope": "Repository",
@@ -5012,8 +5299,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangErrorRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "95C64CBE118BCA45938213DF20D03D0D1069F47AD5982A841D72B3881C296094",
-      "SealedBytes": 2328
+      "Sha256": "67CBF5FFC5CFD431A1729D7CFD744227B3F2E8D94DFF5816C033D43AE6CF8B55",
+      "SealedBytes": 2362
     },
     {
       "Scope": "Repository",
@@ -5159,8 +5446,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/RuntimeVmSpawnInput.cs",
       "HashMode": "Raw",
-      "Sha256": "43FC2A47AE1C0F53470CB2D0B53DD8DFA2FE81DC3BE10CC4E1C61377AA8221DB",
-      "SealedBytes": 5338
+      "Sha256": "434F8A9F29505D34626F178BB01D71117A35B347AA50A333EBB3692CCDCC4F11",
+      "SealedBytes": 5590
     },
     {
       "Scope": "Repository",
@@ -5180,8 +5467,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessHibernateRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "199A7C33D88FB4A5DF5FCE27D70FAA34A1B8BA0E866A974A76D5644E7FB59F05",
-      "SealedBytes": 1650
+      "Sha256": "53B5C9B00C20B93A0AD1CF44AD8D153A80052C9732A854907CA193F045C0698D",
+      "SealedBytes": 1708
     },
     {
       "Scope": "Repository",
@@ -5215,8 +5502,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRegistrations.cs",
       "HashMode": "Raw",
-      "Sha256": "455EB533E443DFF6628DA3992FA03D9E5DB94B8B1B6F2E17073CBBAD66EC5969",
-      "SealedBytes": 3152
+      "Sha256": "5C7BD250927568925A8B57AAFA0F9FF0F2CD7482D0410D05EF3B47EC84780717",
+      "SealedBytes": 3138
     },
     {
       "Scope": "Repository",
@@ -5229,8 +5516,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimePorts.cs",
       "HashMode": "Raw",
-      "Sha256": "6A09AFA1D2DECCA90E0C00760D95CFEF3A8EE0646EF7D30CD609815B568F02DA",
-      "SealedBytes": 34798
+      "Sha256": "540B7A387E4B105386DFE6F61D0F5B351801F81FD73337E925B7D956D87BAFF0",
+      "SealedBytes": 35417
     },
     {
       "Scope": "Repository",
@@ -5334,8 +5621,8 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.MonitorOriginalObservations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "502B297DB6CD83E9F63417D9C2666825C67183190D473B41F95E0F2C00B8AAB1",
-      "SealedBytes": 2872
+      "Sha256": "3B1C64FEC21E96174CC7A4F9AD3CB731166B36CA1E570D2F14DB2B1C8E26678B",
+      "SealedBytes": 2869
     },
     {
       "Scope": "Repository",
@@ -5376,8 +5663,8 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.cs",
       "HashMode": "Raw",
-      "Sha256": "3169976BC96403EEF7DB28ECC3545874673D6356F280A199E9079D3D74241B6E",
-      "SealedBytes": 37417
+      "Sha256": "BBFFB23099DE4148802B81450296D34408869AA5500ED68EF982BEC617C7C7BA",
+      "SealedBytes": 38253
     },
     {
       "Scope": "Repository",
@@ -5537,7 +5824,7 @@
       "Scope": "Repository",
       "Path": "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json",
       "HashMode": "TextLF",
-      "Sha256": "22DBA8DA0763F57D2E798AAFA4239902288D4C7076FC82C2A9610033E965DDD5",
+      "Sha256": "46802F3EE69ECFA7EED3EC2E4766965F0F4137F7399228932B1198903C161814",
       "SealedBytes": 7316
     },
     {
@@ -5642,7 +5929,7 @@
       "Scope": "Repository",
       "Path": ".github/workflows/validate.yml",
       "HashMode": "TextLF",
-      "Sha256": "8F8DA76B61D5B3271A8833EBBBE8FB3010495C20EB80B5B3158379860B353DFC",
+      "Sha256": "4DBDD685CE92897074E0C38CE4EB7FF15B3498CFAA293A729C53EE9B2F00B314",
       "SealedBytes": 104365
     },
     {
@@ -6148,7 +6435,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.NormalBarrier696.cs",
-      "Sha256": "EA3648939BA56DDBE61AB06C81D25CDBC1A039D87D5A3619AD4895D71F6F5019",
+      "Sha256": "030315BC93DE6FE709072E64415F4B994C0CEDE42203E45C198ED3B3A0686414",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6166,7 +6453,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.NormalBarrier696.cs",
-      "Sha256": "D05C61B614E40E1F1926020B35A094A5878BA9E0487864E905B29BBEB2C1A8F6",
+      "Sha256": "4A3CAFF791D100DD3B7CAB53FCA4D5AC728A06E2D5CD1AE7B6F8C4F1AC8FC80C",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6178,7 +6465,19 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
+      "Sha256": "0A1848C46C441AD7EA8EB02519565F56012772371D3D302E7452CD8DA3E8065A",
+      "Scope": "Repository",
+      "HashMode": "Raw"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.CpuBinding.cs",
+      "Sha256": "2287260AD943F0E8BE6EA6107833F2CE845A9D65C0E9925B0A3957A76589715E",
+      "Scope": "Repository",
+      "HashMode": "Raw"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.IoStatistics.cs",
+      "Sha256": "F5AD8901DE2A9BA475C821420752203D3445723CCFE7612995908316FF5DD1D6",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6208,7 +6507,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeNormalBarrierRequest.cs",
-      "Sha256": "95B135DD2055711F9446F3382B82A6BB96ED2248085C2C14BEA82CA5D11D62B1",
+      "Sha256": "30CC994DBCFD78D99D3A6482ADCA2442D31367809B91D65430AE3790409463D2",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6448,7 +6747,7 @@
     },
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
-      "Sha256": "1988213BAC6FE7E3554DD94302859B4BB4F188CC65CC7C2A223F6D2F0BE2631F",
+      "Sha256": "3C473F6C4B219A7F6E78796281D1DAEDDE6E1D9C8B77488C0BADDF0B2E666798",
       "Scope": "Repository",
       "HashMode": "Raw"
     },
@@ -6934,8 +7233,15 @@
       "Scope": "Repository",
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs",
       "HashMode": "Raw",
-      "Sha256": "E78780928EB33223106687F61FDAC95CAA045D2B0E53D90B77752D6EAE1D8DFC",
-      "SealedBytes": 86099
+      "Sha256": "4F7C47F9085C1A9718FBB64770D357AFE16DEE2C912676BCB0CE7041878B49FE",
+      "SealedBytes": 91790
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.Reductions.cs",
+      "HashMode": "Raw",
+      "Sha256": "85EAB7A3224CB6263495C4CF56268562D126776AF822B53D476DB450FD95F54A",
+      "SealedBytes": 1067
     },
     {
       "Scope": "Repository",

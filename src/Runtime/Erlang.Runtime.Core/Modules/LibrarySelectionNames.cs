@@ -53,7 +53,10 @@ internal static class LibrarySelectionNames
         GenServerLibraryNames.Module,
         SysLibraryNames.Module,
         ApplicationLibraryNames.Module,
-        ErtsInternalProtocol.KernelRefc
+        ErtsInternalProtocol.KernelRefc,
+        SequenceTraceNames.Module,
+        SchedulerLibraryNames.Module,
+        ErlTracerModule.Name
     ];
     internal static readonly string[] KernelRefcDependencies = [ErtsInternalContract.Module, GenServerLibraryNames.Module, MapModuleNames.Module];
     internal static readonly string[] StringDependencies = [ListModuleNames.Module, UnicodeNativeNames.Module, LibrarySelectionNames.UnicodeUtilityModule];

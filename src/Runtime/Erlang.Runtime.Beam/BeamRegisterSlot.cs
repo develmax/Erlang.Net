@@ -11,7 +11,7 @@ internal readonly struct BeamRegisterSlot
     internal Term RootGraph() => Kind switch
     {
         BeamRegisterSlotKind.Term => ReadTerm(),
-        BeamRegisterSlotKind.SavedTrace => Term.Tuple(ReadSavedTrace().Reason, ReadSavedTrace().StackTraceTerm),
+        BeamRegisterSlotKind.SavedTrace => ReadSavedTrace().RootGraph(),
         BeamRegisterSlotKind.BinaryMatchContext => ReadBinaryMatchContext().Source,
         BeamRegisterSlotKind.BinaryMatchPosition => ReadBinaryPosition().Source,
         // Handler checkpoints contain code/depth metadata, not hidden Terms.

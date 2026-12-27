@@ -53,19 +53,24 @@ internal static class ProcLib
         ).Pid;
     }
 
-    internal static async ValueTask<(Func<ProcessContext, ValueTask<Term>> Body, SequenceSpawnDescription Description)> PrepareSpawn(ProcessContext context, IReadOnlyList<Term> arguments, bool link)
+    internal static async ValueTask<(Func<ProcessContext, ValueTask<Term>> Body, SequenceSpawnDescription Description)> PrepareSpawn(
+        ProcessContext context,
+        IReadOnlyList<Term> arguments,
+        bool link,
+        IReadOnlyList<Term>? sourceArguments = null
+    )
     {
         FunctionTerm? callback = null;
         Atom? module = null;
         Atom? function = null;
         if (arguments.Count == 1)
         {
-            callback = arguments[0] as FunctionTerm ?? throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            callback = arguments[0] as FunctionTerm ?? throw ProcLibSourceSites.FunctionClause(context, sourceArguments ?? arguments);
         }
         else
         {
             if (arguments[0] is not Atom requestedModule || arguments[1] is not Atom requestedFunction || arguments[2] is not Cons and not Nil)
-                throw new ErlangException(ErlangErrorReasons.FunctionClause);
+                throw ProcLibSourceSites.FunctionClause(context, sourceArguments ?? arguments);
             module = requestedModule;
             function = requestedFunction;
         }

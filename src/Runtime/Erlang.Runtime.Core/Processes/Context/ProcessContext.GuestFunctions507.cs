@@ -3,14 +3,23 @@ namespace Erlang;
 public sealed partial class ProcessContext
 {
     internal ValueTask<Term> InvokeGuestFunction507(FunctionTerm function, IReadOnlyList<Term> arguments)
+        => InvokeCallable507(function, arguments, false);
+
+    // A library may keep several callback results in CLR locals. The
+    // caller's single return register is overwritten by the next call.
+    // Detach the result from the still-rooted callee before releasing it.
+    internal ValueTask<Term> InvokeLibraryCallback(FunctionTerm function, IReadOnlyList<Term> arguments)
+        => InvokeCallable507(function, arguments, true);
+
+    private ValueTask<Term> InvokeCallable507(FunctionTerm function, IReadOnlyList<Term> arguments, bool portable)
         => !OwnedExecutionEnabled683 || !RuntimeActorExecutionTurn.IsOwnedBy(this)
             || CurrentOwned506 is not { IsDisposed: false }
             // The optimized external/canonical paths bypass FunctionTerm.Invoke.
             // Keep its declared-arity failure before any external MFA lookup.
             || function.Arity != arguments.Count
-            ? function.Invoke(this, arguments) : AwaitGuestFunction507(function, arguments);
+            ? function.Invoke(this, arguments) : AwaitGuestFunction507(function, arguments, portable);
 
-    private async ValueTask<Term> AwaitGuestFunction507(FunctionTerm function, IReadOnlyList<Term> arguments)
+    private async ValueTask<Term> AwaitGuestFunction507(FunctionTerm function, IReadOnlyList<Term> arguments, bool portable)
     {
         bool external = Runtime.Functions.IsExternalEntry(function);
         bool canonical = RuntimeStoredFunctionRecipes.TryCaptureTransfer506(Runtime, function, out var recipe)
@@ -31,7 +40,7 @@ public sealed partial class ProcessContext
                 )
                 : await function.InvokeDirect506(this, owned.Arguments);
 
-            return owned.CompleteGuest507(result);
+            return portable ? owned.Export(result) : owned.CompleteGuest507(result);
         }
         catch (ErlangException error)
         {

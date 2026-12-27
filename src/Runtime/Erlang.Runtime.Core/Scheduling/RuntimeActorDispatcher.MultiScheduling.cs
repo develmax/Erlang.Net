@@ -26,6 +26,7 @@ internal sealed partial class RuntimeActorDispatcher
                 scheduler.ReadyNode = null;
                 Ready(scheduler);
             }
+            NotifySchedulerBindings();
             StartWorkers();
         }
     }

@@ -105,6 +105,16 @@ internal sealed unsafe partial class CountersArray
         }
     }
 
+    internal NativeBinaryInfoRow ReadMagicInfo(CountersBackingLease lease)
+    {
+        lock (gate)
+        {
+            RequireBackingRead596(lease);
+
+            return new((ulong)(nuint)memory, (ulong)Header->OriginalSize, Header->ReferenceCount);
+        }
+    }
+
     internal IReadOnlyList<uint> ReadMagicNumbers596(CountersBackingLease lease)
     {
         lock (gate)

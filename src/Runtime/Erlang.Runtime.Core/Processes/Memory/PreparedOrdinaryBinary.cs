@@ -5,12 +5,18 @@ internal sealed class PreparedOrdinaryBinary : IDisposable
     internal OrdinaryBinaryBacking Owner { get; }
     internal BinaryBacking Backing { get; }
     internal bool CurrentWriter { get; }
+    internal NativeOffheapHeader? ReturnHeader { get; }
     private IDisposable? interest;
 
     internal PreparedOrdinaryBinary(ProcessRuntime runtime, BinaryBacking source)
         : this(runtime, BitString.FromPersistentBacking416(source, 0, checked(source.Length524 * BitStringLayout.BitsPerByte)), null) { }
 
-    internal PreparedOrdinaryBinary(ProcessRuntime runtime, BitString value, ProcessTermHeap? destination)
+    internal PreparedOrdinaryBinary(
+        ProcessRuntime runtime,
+        BitString value,
+        ProcessTermHeap? destination,
+        bool reuseExport = false
+    )
     {
         BinaryBacking source = value.ResourceBacking577;
         if (source.NativeStorage524 is OrdinaryBinaryBacking existing)
@@ -23,6 +29,13 @@ internal sealed class PreparedOrdinaryBinary : IDisposable
             interest = existing.Retain();
             Owner = existing;
             Backing = source;
+        }
+        else if (reuseExport && destination?.RetainBinaryReturn(source) is { } returned)
+        {
+            interest = returned.Lease;
+            ReturnHeader = returned.View.BinRef;
+            Backing = returned.View.Backing;
+            Owner = ReturnHeader.OrdinaryBinary!;
         }
         else
         {

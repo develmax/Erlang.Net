@@ -2,7 +2,12 @@ namespace Erlang;
 
 // Unspecified flags come from the creating VM, not the parent or an earlier
 // occurrence of the option. No guest terms escape into a child or VM default.
-internal sealed record ProcessHeapLimit(ulong Size, bool? Kill, bool? Log, bool? Shared)
+internal sealed record ProcessHeapLimit(
+    ulong Size,
+    bool? Kill,
+    bool? Log,
+    bool? Shared
+)
 {
     internal const string WarningFormat =
         "     Process:            ~p ~n     Context:            maximum heap size reached~n" +
@@ -10,7 +15,12 @@ internal sealed record ProcessHeapLimit(ulong Size, bool? Kill, bool? Log, bool?
         "     Error Logger:       ~p~n     Message Queue Len:  ~p~n     GC Info:            ~p~n" +
         "     Stacktrace:         ~p~n";
 
-    internal static readonly ProcessHeapLimit Default = new(0, true, true, false);
+    internal static readonly ProcessHeapLimit Default = new(
+        0,
+        true,
+        true,
+        false
+    );
 
     internal static ProcessHeapLimit Parse(Term value)
     {
@@ -42,7 +52,8 @@ internal sealed record ProcessHeapLimit(ulong Size, bool? Kill, bool? Log, bool?
             classes.NonnegativeSmall(raw),
             Read(ProcessSpawnResourceNames.Kill),
             Read(ProcessSpawnResourceNames.ErrorLogger),
-            Read(ProcessSpawnResourceNames.IncludeSharedBinaries));
+            Read(ProcessSpawnResourceNames.IncludeSharedBinaries)
+        );
     }
 
     internal ProcessHeapLimit Resolve(ProcessHeapLimit defaults)

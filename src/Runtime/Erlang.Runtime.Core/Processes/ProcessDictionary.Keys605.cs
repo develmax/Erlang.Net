@@ -18,7 +18,7 @@ public sealed partial class ProcessDictionary
         lock (gate)
         {
             CheckOpen();
-            captured = data.ToArray();
+            captured = DictionaryOrder().ToArray();
             // This is registered guest custody, with no detached Host outputs.
             // Its independent frame protects both keys and values while exact
             // comparison and selected result construction run outside D.

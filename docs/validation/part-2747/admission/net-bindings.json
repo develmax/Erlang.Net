@@ -1,0 +1,293 @@
+{
+  "parent": "e401c60b11f43d1ed8fa7118d5b95e1f017ea0ef",
+  "productionSourceTree": "280222072b673ec1f8d861ccb5cf07cc86930e65",
+  "note": "Counts compare occurrences of Path and Sha256 under the same hash mode from parent to candidate. Scalar pins, workflow digests and renamed paths are separate. Changed length and digest columns may overlap. No reclassification.",
+  "files": {
+    ".github/validation/descriptor-poll-admission.json": {
+      "previousSha256": "b0821c38b9e0e1ff67c10a1b9963cb6682915a59821ffc1fecc3d31ae53eaab5",
+      "currentSha256": "573af6dc8aaddf20a52a2fd571556a562da55db41ba4d68fa91f465ac807aaa8",
+      "bindings": {}
+    },
+    ".github/workflows/nif-pending-native.yml": {
+      "previousSha256": "cc2191ded4b096b09258ba10f3dbf16455af66d4099910bde7af6fe9ec1d9c41",
+      "currentSha256": "208253fe725f46a355b992ded07259c4d99b111a9fd880269f3be32e8469a810"
+    },
+    ".github/workflows/nif-reallocation-native.yml": {
+      "previousSha256": "93a1dc5573e1c64af7073596df3e7029d332b7a9a09dc9f07245b8076b078241",
+      "currentSha256": "b4ba4ca94705a8c05816dd0d8b26cbd1de7ceecac144085c916b13bb84806e53"
+    },
+    ".github/workflows/nif-upgrade-integrated.yml": {
+      "previousSha256": "ada62f305e201d6b004b2a657de32a8c533852b2d8159325c4c6d0f39d6ab777",
+      "currentSha256": "66fd26270b78a28eee5b3dd9b91c4cd70fe93b6b7024b4601dd1ead19e8a5d9f"
+    },
+    ".github/workflows/validate.yml": {
+      "previousSha256": "816a9a00c2a945809dbbb9f9fe82341c7aa5b5d5e0cfcabb1df3f582c4c8c14e",
+      "currentSha256": "f32e1d6848404252b3514fc8b0de605ec3800a9ae58c7104e43a990ba27f113f"
+    },
+    "docs/mfa-compatibility.json": {
+      "previousSha256": "36f2f1190ae326d986d647452f56f8a01aa7c5c0bf804452aff37e31f4cd2fdd",
+      "currentSha256": "0fd909669b364411aa7f276bd03b793735aa9fbefb44c1ba85fe7f5002722c28",
+      "bindings": {
+        "previous": 5123,
+        "current": 5123,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 152,
+        "lengthChanged": 0
+      }
+    },
+    "docs/native-infrastructure.json": {
+      "previousSha256": "bdfb0d81686b420685db8c3664d48357a340796170ed850aba0205d37e6a3c77",
+      "currentSha256": "8d832540bb17a974cf794459ebc4985411e8334a6bef77bba7038cf4bfded5e0",
+      "bindings": {
+        "previous": 367,
+        "current": 367,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 23,
+        "lengthChanged": 0
+      }
+    },
+    "docs/validation/part-2747/monitor-current-source.json": {
+      "previousSha256": "6352b7077493c8ab1cb1da348f5c85f087aae727104f759c78a98a3c1d642123",
+      "currentSha256": "6f97e836815258dcfa7ffa4cff8c3aa51be2630c356a5fd385731c04266f6183",
+      "previousPath": "docs/validation/merge-pr-175/monitor-current-source.json",
+      "bindings": {
+        "previous": 499,
+        "current": 538,
+        "added": 39,
+        "removed": 0,
+        "hashChanged": 48,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+      "previousSha256": "1988213bac6fe7e3554dd94302859b4bb4f188cc65cc7c2a223f6d2f0be2631f",
+      "currentSha256": "3c473f6c4b219a7f6e78796281d1daedde6e1d9c8b77488c0baddf0b2e666798",
+      "bindings": {
+        "previous": 195,
+        "current": 195,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 4,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json": {
+      "previousSha256": "30eaef8326e784884347344155fae60be6cdcfed66a48481769e79f2a364775e",
+      "currentSha256": "0471ae7f9357f4ec229a7987f3974eae654c2aecf404cff547c542bc39968b82",
+      "bindings": {
+        "previous": 582,
+        "current": 629,
+        "added": 47,
+        "removed": 0,
+        "hashChanged": 82,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifMapMaterialized505Observations/source-plan.json": {
+      "previousSha256": "59ad68f3ed813d22058bb9a0812a3bad676f8e03fbb7f7edb13f96ccd4d84987",
+      "currentSha256": "2cca5db1c9326ed208f3e16019861c9f5ddf6204e285f4dd914a9b8e9631c45d",
+      "bindings": {
+        "previous": 595,
+        "current": 642,
+        "added": 47,
+        "removed": 0,
+        "hashChanged": 82,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifMapReentry505Observations/source-plan.json": {
+      "previousSha256": "c1ba462da7822ab674e95490740d20dfaf2093ef105078adae8eb3888e1b0344",
+      "currentSha256": "eca76ad7819bd70d19f5a1035926d69dc57a1339ea5152abadd0c748d9fae6a4",
+      "bindings": {
+        "previous": 589,
+        "current": 636,
+        "added": 47,
+        "removed": 0,
+        "hashChanged": 82,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+      "previousSha256": "e8db4243d9faa6563d0dc20f77deb90e8f35a4f64421035c8c8429a94a6c662d",
+      "currentSha256": "53c44d1454386d4b0e6cea37314594d90c31dcedb72b8e5e33bff74f0026d419",
+      "bindings": {
+        "previous": 5691,
+        "current": 5765,
+        "added": 75,
+        "removed": 1,
+        "hashChanged": 236,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+      "previousSha256": "a2f4aa567b8cb71f55506ed4cfe24011a25817f626f333bc4d7ca1dfa0a85c5e",
+      "currentSha256": "d6b90cdc5ce585de64f91f1adfcc1c50096186550a46374e260b56dc470ba786",
+      "bindings": {
+        "previous": 3276,
+        "current": 3342,
+        "added": 67,
+        "removed": 1,
+        "hashChanged": 154,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+      "previousSha256": "c4c59d0a8e94f02614d3c14caad373f2f7a273fbefbc23ee2663678743632919",
+      "currentSha256": "ef16c099b0de2bb3a848fcf2e6c8f3ab66e745627e627fee4cdb9843e8298647",
+      "bindings": {
+        "previous": 3763,
+        "current": 3837,
+        "added": 75,
+        "removed": 1,
+        "hashChanged": 169,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+      "previousSha256": "42119300aa4954884f03ed6f203e3bbfaab04684b48b3fb4c9192faaca09a624",
+      "currentSha256": "a571c23826e6fdbe875e3b80416776dbd6ad4a495929ff47cbf6b02a35ac5d6c",
+      "bindings": {
+        "previous": 4929,
+        "current": 5003,
+        "added": 75,
+        "removed": 1,
+        "hashChanged": 221,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Native/Erlang.NifVariadic526Observations/source-plan.json": {
+      "previousSha256": "0cbcc2e3a11f887d51c79030d2455d05840bcdab764df0dd85153bc90030ecd1",
+      "currentSha256": "db70f8f4c9a005d3de3b63c7d8fc8d1381df6792428ed7a8addd32e40d57dbf4",
+      "bindings": {
+        "previous": 949,
+        "current": 996,
+        "added": 47,
+        "removed": 0,
+        "hashChanged": 58,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json": {
+      "previousSha256": "22dba8da0763f57d2e798aafa4239902288d4c7076fc82c2a9610033e965ddd5",
+      "currentSha256": "46802f3ee69ecfa7eed3ec2e4766965f0f4137f7399228932b1198903c161814",
+      "bindings": {
+        "previous": 38,
+        "current": 38,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 3,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json": {
+      "previousSha256": "c71b87c44394bb61b334fb0694712214442b14cca147c36b374991df70ceb8fd",
+      "currentSha256": "39d2b51558e5e1ed33e1364ee3f8d15e5632ada6362f06cf511d1e18558e5a88",
+      "bindings": {
+        "previous": 130,
+        "current": 130,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 2,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json": {
+      "previousSha256": "1620f8754076ec0507294b13a87b94e70cdbd4d72f764dfd6eca1f3d58e1118c",
+      "currentSha256": "7fa2bae2e59f33408d5a2f894cafaa8a89efd4bf77471b713e8cd050d146d12e",
+      "bindings": {
+        "previous": 34,
+        "current": 49,
+        "added": 15,
+        "removed": 0,
+        "hashChanged": 8,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Runtime/Erlang.MonitorOriginalObservations/inputs.json": {
+      "previousSha256": "502b297db6cd83e9f63417d9c2666825c67183190d473b41f95e0f2c00b8aab1",
+      "currentSha256": "3b1c64fec21e96174cc7a4f9ad3cb731166b36ca1e570d2f14db2b1c8e26678b",
+      "bindings": {
+        "previous": 13,
+        "current": 13,
+        "added": 0,
+        "removed": 0,
+        "hashChanged": 1,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+      "previousSha256": "98d247c15784d5029bfe37171df64417cf4e543beb11654a4ef4ac6133840bcb",
+      "currentSha256": "2f6767e9319ecabec93c6e67de8b31e0362f760a6009b7d5bca15c738aff3a19",
+      "bindings": {
+        "previous": 1024,
+        "current": 1068,
+        "added": 44,
+        "removed": 0,
+        "hashChanged": 91,
+        "lengthChanged": 83
+      }
+    },
+    "tools/Validation/Erlang.AsyncMicrostateValidation/source-plan.json": {
+      "previousSha256": "6bdacebb6b09685c00536291d939699a70963ff432d1c8d9e1c856ee076a1c38",
+      "currentSha256": "357d8478f4fee91a1f75eb8af5ef07ab749f5df26bdb607782c0da7377d90fb4",
+      "bindings": {
+        "previous": 95,
+        "current": 100,
+        "added": 5,
+        "removed": 0,
+        "hashChanged": 7,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Validation/Erlang.DescriptorPollFdValidation/source-plan.json": {
+      "previousSha256": "829cafc8b236fe3afd3b36ed392abd375aa3cbd48c14eca8479a94ed4f86a6e5",
+      "currentSha256": "2790fcbfbcdb777efd3437ad550ea0d748d551772cd454540a6d0bb9b84d2bb0",
+      "bindings": {
+        "previous": 32,
+        "current": 46,
+        "added": 14,
+        "removed": 0,
+        "hashChanged": 6,
+        "lengthChanged": 0
+      }
+    },
+    "tools/Validation/Erlang.DescriptorPollVmValidation/source-plan.json": {
+      "previousSha256": "49f0220e801159310dee8c0e35d7fe07ca43e6266c9acc5efe79392e11a4e92a",
+      "currentSha256": "2dda03e62338528e1fbaf3beec688d5c897ee45aa6ee9cc07195dbaf01de6b93",
+      "bindings": {
+        "previous": 59,
+        "current": 73,
+        "added": 14,
+        "removed": 0,
+        "hashChanged": 11,
+        "lengthChanged": 0
+      }
+    }
+  },
+  "total": {
+    "previous": 27983,
+    "current": 28590,
+    "added": 611,
+    "removed": 4,
+    "hashChanged": 1440,
+    "lengthChanged": 83
+  },
+  "retirement": {
+    "previousAdmission": "106064be8b24d90e651bd15582630f79f43384d7",
+    "descriptorInputs": [
+      ".gitattributes",
+      "CHANGELOG.md",
+      "README.md",
+      "Erlang.Net.slnx"
+    ],
+    "retiredDeclaration": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRequestEntry.cs",
+    "retiredDeclarationPlans": [
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json",
+      "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  }
+}

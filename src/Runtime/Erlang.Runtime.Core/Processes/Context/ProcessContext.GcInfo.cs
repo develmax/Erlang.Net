@@ -3,6 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessContext
 {
     internal ProcessHeapLimit MaximumHeap { get; set; } = ProcessHeapLimit.Default;
+    internal bool HasSpecificData { get; set; }
 
     // A managed wrapper can identify module literals shared with a local receiver.
     internal Func<Term, ulong>? ManagedSendObserver { get; set; }
@@ -13,14 +14,18 @@ public sealed partial class ProcessContext
 
     private int catchLevel;
     internal int CatchLevel => Volatile.Read(ref catchLevel);
+
     internal void AdjustCatchLevel(int delta) => Interlocked.Add(ref catchLevel, delta);
 
     // Managed OTP continuations occupy logical stack slots in the process
     // heap. They have no separate native arena to add to the GC budget.
     // BEAM stores the return address separately from the Y-register arena.
     private int beamContinuations;
+
     internal void PushBeamContinuation() => Interlocked.Increment(ref beamContinuations);
+
     internal void PopBeamContinuation() => Interlocked.Decrement(ref beamContinuations);
+
     internal long StackWords(long reserved) =>
         reserved + Volatile.Read(ref beamContinuations) + ManagedStackWords;
 
@@ -48,14 +53,14 @@ public sealed partial class ProcessContext
         }
     }
 
-    // Only BeamLocalFrame allocates from OwnedWords504. Slabs and
-    // mailbox fragments have separate backing, so count each arena once.
+    // BeamLocalFrame reserves its Y words against the heap capacity.
+    // Pending on-heap fragments still occupy their own space.
     internal (long Heap, long Stack, long Total) PhysicalMemory()
     {
         long stack = OwnedWords504.Snapshot.ReservedWords;
-        long heap = (termHeap506?.CapacityWords ?? 0) + stack;
+        long heap = termHeap506?.CapacityWords ?? 0;
 
-        return (heap, stack, heap + Mailbox.FragmentCapacityWords());
+        return (heap - (termHeap506?.BifFragmentCapacity ?? 0), stack, heap + Mailbox.FragmentCapacityWords());
     }
 
     // Temporary copying space is released before the process resumes.
@@ -63,27 +68,27 @@ public sealed partial class ProcessContext
     private ulong oldHeapBudget;
     internal bool HasOldGeneration => Volatile.Read(ref oldHeapBudget) != 0;
 
-    // ERTS copies the spawn argument list to the new process. Managed
-    // entry passes the items directly, so only the first copy budget needs
-    // the two cons words per argument. No physical slab is claimed here.
+    // Admission reserve until actual guest argument-list publication.
+    // Opaque host calls retain only the first-copy budget.
     internal ulong SpawnArgumentWords { get; set; }
 
     internal bool NeedsBeamCollection(ulong requested)
     {
         var heap = termHeap506;
-        ulong capacity = Math.Max(HeapPolicy.MinimumHeapWords, (ulong)(heap?.CapacityWords ?? 0));
+        ulong capacity = SourceCapacity(heap);
         ulong used = (ulong)OwnedWords504.Snapshot.ReservedWords + SpawnArgumentWords;
         if (requested + used > capacity) return true;
         if (heap is not null)
         {
             // Most instructions fit even including metadata. Avoid a block
             // walk unless the request would cross the physical free space.
-            if (requested + used + oldHeapBudget + (ulong)heap.CapacityWords <= capacity + (ulong)heap.FreeWords)
+            if (requested + SpawnArgumentWords + oldHeapBudget + (ulong)heap.CapacityWords <= capacity + (ulong)heap.FreeWords)
                 return false;
             var occupied = heap.AllocationSnapshot(excludeLocations: true);
             used += (ulong)(occupied.NurseryAllocationWords + occupied.SurvivorAllocationWords)
                 + Math.Max(oldHeapBudget, (ulong)occupied.OldAllocationWords);
         }
+
         return requested + used > capacity;
     }
 
@@ -95,7 +100,7 @@ public sealed partial class ProcessContext
         bool limited = MaximumHeap.Size != 0;
         if (major && !limited) return (true, 0, 0, 0, 0, 0, 0);
 
-        var occupied = termHeap506?.AllocationSnapshot(excludeLocations: limited) ?? default;
+        var occupied = termHeap506?.AllocationSnapshot(excludeLocations: true) ?? default;
         ulong mature = (ulong)occupied.SurvivorAllocationWords;
         ulong old = (ulong)occupied.OldAllocationWords;
         ulong young = (ulong)occupied.NurseryAllocationWords + mature;
@@ -117,12 +122,13 @@ public sealed partial class ProcessContext
         if (!limited) return (major, 0, major ? 0 : nextOld, 0, 0, 0, 0);
 
         ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
-        ulong capacity = (ulong)(termHeap506?.CapacityWords ?? 0);
+        ulong capacity = SourceCapacity(termHeap506);
         ulong minimum = HeapPolicy.MinimumHeapWords;
-        ulong source = Math.Max(minimum, capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity) + stack);
+        ulong source = capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity);
         // A failed minor attempt is checked before the full sweep. Preserve
         // both peaks for the logger even when kill is disabled.
-        ulong minorDestination = attemptMinor ? ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords) : 0;
+        ulong minorDestination = attemptMinor
+            ? Math.Max(minimum, ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords)) : 0;
         ulong attempt = attemptMinor ? young + nextOld + minorDestination : 0;
         if (major)
         {
@@ -160,14 +166,14 @@ public sealed partial class ProcessContext
         return previous.ToTerm();
     }
 
-    internal Term CollectionInfo()
+    internal Term CollectionInfo(ProcessResourcePolicy minima)
     {
         var policy = GarbageCollectionPolicy.Snapshot;
 
         return Term.List(
             Term.Tuple(Term.A(ProcessSpawnResourceNames.MaximumHeap), MaximumHeap.ToTerm()),
-            Term.Tuple(Term.A(ResourcePolicyNames.MinimumBinaryHeap), new Integer(HeapPolicy.MinimumBinaryHeapWords)),
-            Term.Tuple(Term.A(ResourcePolicyNames.MinimumHeap), new Integer(HeapPolicy.MinimumHeapWords)),
+            Term.Tuple(Term.A(ResourcePolicyNames.MinimumBinaryHeap), new Integer(minima.MinimumBinaryHeapWords)),
+            Term.Tuple(Term.A(ResourcePolicyNames.MinimumHeap), new Integer(minima.MinimumHeapWords)),
             Term.Tuple(Term.A(ProcessFullSweepNames.Flag), Term.I(policy.Threshold)),
             Term.Tuple(Term.A(ResourcePolicyNames.MinorCollections), Term.I(policy.MinorCollections))
         );

@@ -65,7 +65,7 @@ internal sealed class BeamSourceLocationCache : IDisposable
             // outside H and keeps its full admission checks.
             Term owned = BeamLineRecipe.Find(incoming) is { } recipe
                 ? Frame154.CreateBeamLocation(slot, recipe)
-                : Frame154.AdoptGuestInto507(slot, incoming);
+                : Frame154.AdoptSourceLocation(slot, incoming);
             lock (heap.Gate)
             {
                 RequireActive154();
@@ -75,7 +75,6 @@ internal sealed class BeamSourceLocationCache : IDisposable
 
                     return Frame154.Read(existing);
                 }
-                heap.MarkSourceLocation(owned);
                 Slots154.Add(incoming, slot);
 
                 return owned;

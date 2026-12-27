@@ -117,19 +117,11 @@ public sealed class MatchSpecProgram
             }
             if (!accepted)
                 continue;
-            state.CatchBodyOperations = Dialect == MatchSpecDialect.Table;
+            // Both dialects substitute 'EXIT' at the failing body expression, including inside message/1.
+            state.CatchBodyOperations = true;
             Term value = Term.A(ErlangBooleanAtoms.True);
             foreach (Term body in Cons.Items(clause.Items[2]))
-            {
-                try
-                {
-                    value = Evaluate(body, state, 0);
-                }
-                catch (ErlangException)
-                {
-                    value = Term.A(MatchSpecNames.Exit);
-                }
-            }
+                value = Evaluate(body, state, 0);
 
             return new(
                 true,
@@ -333,7 +325,13 @@ public sealed class MatchSpecProgram
             if (state.Mode == MatchSpecRunMode.Production)
                 result = state.Actions!.Execute(state.Context, name, arguments);
             else
-                result = name == MatchSpecNames.Caller ? Term.A(MatchSpecNames.Undefined) : Term.A(ErlangBooleanAtoms.True);
+                result = name switch
+                {
+                    MatchSpecOperations.ControlWordGet => state.Context.Runtime.ReadTraceControlWord(),
+                    MatchSpecOperations.ControlWordSet => state.Context.Runtime.ExchangeTraceControlWord(arguments[0], testOnly: true),
+                    MatchSpecNames.Caller => Term.A(MatchSpecNames.Undefined),
+                    _ => Term.A(ErlangBooleanAtoms.True)
+                };
             if (name == MatchSpecNames.Message)
                 state.TraceValue = arguments[0];
             else if (name == MatchSpecNames.ReturnTrace)

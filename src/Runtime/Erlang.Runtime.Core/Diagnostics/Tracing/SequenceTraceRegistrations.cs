@@ -34,6 +34,17 @@ internal static class SequenceTraceRegistrations
             2,
             (context, arguments) => RuntimeSystemFlag.TrySet(arguments[0], out Term flagResult)
             ? ValueTask.FromResult(flagResult)
+            : arguments[0] is Atom { Name: RuntimeSystemFlagNames.Allocator }
+            ? ValueTask.FromResult(AllocatorControl.Set(context.Runtime, arguments[1]))
+            : arguments[0] is Atom { Name: RuntimeSystemFlagNames.TraceControlWord }
+            ? ValueTask.FromResult(context.Runtime.ExchangeTraceControlWord(arguments[1]))
+            : arguments[0] is Atom { Name: RuntimeSystemFlagNames.ResetSequentialTrace }
+            ? ValueTask.FromResult(context.Runtime.SequenceTracing.Reset())
+            : arguments[0] is Atom { Name: RuntimeSystemFlagNames.SchedulingStatistics }
+            ? ValueTask.FromResult(context.Runtime.Statistics.ChangeSchedulingStatistics(arguments[1]))
+            : arguments[0] is Atom { Name: ErlangClockNames.TimeOffset }
+                && arguments[1] is Atom { Name: RuntimeSystemFlagNames.FinalizeTimeOffset }
+            ? ValueTask.FromResult(context.Runtime.FinalizeTimeOffset(context))
             : arguments[0] is Atom { Name: RuntimeMultiSchedulingNames.Flag }
             ? context.Runtime.ChangeMultiScheduling(context, arguments[1])
             : arguments[0] is Atom { Name: SequenceTraceNames.SystemTracer }
@@ -54,6 +65,8 @@ internal static class SequenceTraceRegistrations
             ? context.Runtime.SetPublicSchedulerWallTime(context, arguments[1])
             : arguments[0] is Atom { Name: ProcessSchedulerNames.Online }
             ? context.Runtime.ChangeSchedulersOnline(context, arguments[1])
+            : arguments[0] is Atom { Name: DirtyNativeSchedulerNames.CpuOnline }
+            ? ValueTask.FromResult(context.Runtime.ChangeDirtyCpuOnline(context, arguments[1]))
             : arguments[0] is Atom { Name: CodePurgerNames.Outstanding }
             ? ValueTask.FromResult(context.Runtime.ExchangeSystemRequestWindow432(context, arguments[1]))
             : CpuTopologyStateRegistrations.TrySystemFlag(
@@ -63,13 +76,21 @@ internal static class SequenceTraceRegistrations
                 out Term result
             )
             ? ValueTask.FromResult(result)
-            : throw new ErlangException(ErlangErrorReasons.BadArgument)
+            : throw RuntimeSystemFlag.Invalid(context, arguments)
         );
         registry.Register(
             ErlangModuleNames.Module,
             SequenceTraceNames.SystemInfo,
             1,
-            (context, arguments) => arguments[0] is Atom { Name: SequenceTraceNames.SystemTracer }
+            (context, arguments) => arguments[0] is Atom { Name: RuntimeSystemFlagNames.TraceControlWord }
+            ? ValueTask.FromResult(context.Runtime.ReadTraceControlWord())
+            : arguments[0] is Atom { Name: RuntimeSystemFlagNames.SchedulingStatistics or RuntimeSchedulingStatisticsNames.Total } scheduling
+            ? ValueTask.FromResult(context.Runtime.Statistics.ReadSchedulingStatistics(scheduling.Name == RuntimeSchedulingStatisticsNames.Total))
+            : arguments[0] is Atom { Name: ErlangClockNames.TimeOffset }
+            ? ValueTask.FromResult<Term>(Term.A(context.Runtime.Clock.Status))
+            : arguments[0] is Atom { Name: ErlangClockNames.TimeWarpMode }
+            ? ValueTask.FromResult<Term>(Term.A(context.Runtime.Clock.Mode))
+            : arguments[0] is Atom { Name: SequenceTraceNames.SystemTracer }
             ? ValueTask.FromResult<Term>(Term.Tuple(Term.A(SequenceTraceNames.SystemTracer), context.Runtime.SequenceTracing.Tracer()))
             : context.Runtime.TryMultiSchedulingInfo(arguments[0], out Term multiSchedulingInfo)
             ? ValueTask.FromResult(multiSchedulingInfo)

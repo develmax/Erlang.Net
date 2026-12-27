@@ -83,8 +83,8 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/NativeDriverPortRow.cs",
       "HashMode": "TextLF",
-      "Sha256": "6A5714D56BD4C43B5F2039EA3457C559DDF0FF1C6EF3D8ED86DE62EB217AACC4",
-      "Bytes": 3493
+      "Sha256": "89A96154CB85B860C9185B641104375CDBD90D2F9A8A2B86C78516028A7AC2F6",
+      "Bytes": 3534
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/PortRegistrations.cs",
@@ -137,20 +137,38 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.Retirement593.cs",
       "HashMode": "TextLF",
-      "Sha256": "FD1987F4B15FE40460F07CB712A3F07C60318FD270645324973F637FE504D383",
-      "Bytes": 4900
+      "Sha256": "E40D36305CC4E3670BE32D7DF7738757347D6A4DCF2F627BFF32EB327B170389",
+      "Bytes": 4956
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.StatisticsTrap.cs",
       "HashMode": "TextLF",
-      "Sha256": "E135AACE03EB8279DB5EDEB53ACED353C9E0EAFF2693DDDE99C5798AD9CD3C22",
-      "Bytes": 2854
+      "Sha256": "488C62E2B9025283C9D15CA001EB064C586C9DF6C0CB538E936F5FA22DBFD4BE",
+      "Bytes": 3272
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.cs",
       "HashMode": "TextLF",
-      "Sha256": "88BA1AF0DDEE10CB0073B3F2D598E3B5E35E6454052EADED1604C818FAD12A06",
-      "Bytes": 35204
+      "Sha256": "BA76ACC026757AB90D24A0D3E7F60E24E89E3FAB6E43BA228660EC78C834649A",
+      "Bytes": 36438
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.BeamReductions.cs",
+      "HashMode": "TextLF",
+      "Sha256": "346DFFAB7C48FA6692B0F90C1174273F1F4FD8FA88444DA81F99305BDD4A0400",
+      "Bytes": 1438
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.ProcessMemory.cs",
+      "HashMode": "TextLF",
+      "Sha256": "8735A85C94863E08D54BECCAB86184734C0801FEC27001AD97BD607A1009905A",
+      "Bytes": 853
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.SequenceTraceReset.cs",
+      "HashMode": "TextLF",
+      "Sha256": "7F5786278C8B8242FBF3F654527EC365D119B521D7EADA4ED306583EE2AFDD0B",
+      "Bytes": 1091
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.MicrostateSourceTail1149.cs",
@@ -227,8 +245,8 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/Statistics/StatisticsTrapRequest.cs",
       "HashMode": "TextLF",
-      "Sha256": "7170DF961DB6E6B17D6CB3B3E3A94930C2273E6A2AC52F30F8D280D981AF7819",
-      "Bytes": 7782
+      "Sha256": "A015BA106CB8D07BA4B6FDD234BB815C4081DE5AB25F5B0C49BD17C5E1AB6327",
+      "Bytes": 8408
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Support/FriendAssemblies.cs",
@@ -257,8 +275,8 @@
     {
       "Path": "tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceLifetimeAccess.cs",
       "HashMode": "TextLF",
-      "Sha256": "85C6339CFEBD027B32BC9FF578A087627080316B8E2660FF7E0388918D2A5B29",
-      "Bytes": 3023
+      "Sha256": "367EEAC1105F0C1A04231E043FC015BA7F10C2AE01E0B1B5CFE159A4D18DE4ED",
+      "Bytes": 3061
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceImageOwner.cs",
@@ -526,9 +544,21 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
+      "Sha256": "0A1848C46C441AD7EA8EB02519565F56012772371D3D302E7452CD8DA3E8065A",
       "HashMode": "TextLF",
-      "Bytes": 30538
+      "Bytes": 31188
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.CpuBinding.cs",
+      "Sha256": "2287260AD943F0E8BE6EA6107833F2CE845A9D65C0E9925B0A3957A76589715E",
+      "HashMode": "TextLF",
+      "Bytes": 1966
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.IoStatistics.cs",
+      "Sha256": "F5AD8901DE2A9BA475C821420752203D3445723CCFE7612995908316FF5DD1D6",
+      "HashMode": "TextLF",
+      "Bytes": 646
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",

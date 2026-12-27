@@ -49,7 +49,12 @@ internal static class ProcLibOptionStartup
 
     private static async ValueTask<Term> Spawn(ProcessContext context, IReadOnlyList<Term> arguments)
     {
-        var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(arguments.Count - 1).ToArray(), false);
+        var initialization = await ProcLib.PrepareSpawn(
+            context,
+            arguments.Take(arguments.Count - 1).ToArray(),
+            false,
+            arguments
+        );
 
         using var site = context.EnterSourceCallSite(ProcLibNames.Module,
             arguments.Count == 2 ? ProcLibSourceSites.Fun : ProcLibSourceSites.Mfa);
@@ -83,7 +88,7 @@ internal static class ProcLibOptionStartup
     )
     {
         if (arguments[0] is not Atom || arguments[1] is not Atom || arguments[2] is not Cons and not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            throw ProcLibSourceSites.FunctionClause(context, arguments);
         Term options = Nil.Value;
         if (arguments.Count == 5)
         {
@@ -157,7 +162,7 @@ internal static class ProcLibOptionStartup
 
             return;
         }
-        throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), found));
+        throw context.CaptureSourceFailure(new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), found)));
     }
 
     private static async ValueTask RejectMonitor(ProcessContext context, IReadOnlyList<Term> arguments)

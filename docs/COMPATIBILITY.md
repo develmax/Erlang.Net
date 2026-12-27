@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2747](validation/part-2747/README.md) compares 1,040 spawn outcomes and 906 proc_lib calls in six configurations each, including stacks and failed requests. Managed-only startup accepts 48 explicit choices. Controlled dictionary key order, sequential tokens, clock state and caller-owned fold accumulators pass their covered cases. See [process memory](validation/part-2747/memory/README.md) and [allocator threshold observations](validation/part-2747/flagaudit/owners.json) for the differences that remain. All 24 inherited entries retain their status.
+
 [PR 175 integration](validation/merge-pr-175/README.md) preserves managed-only admission alongside scheduler selection and inline Erlang. Seven scheduler runs, the hybrid checks and all 10,794 local Release cases passed after replaying the whole platform group. The 24 inherited acceptance gates remain open.
 
 [Part 2746](validation/part-2746/README.md) covers selectable sets, dict, gb_sets, gb_trees, array, calendar, digraph and digraph_utils. Replays compare 7,061 collection rows, 713 calendar rows per zone and 954 graph rows per selection. The [Windows time and ETS checks](validation/part-2746/runtime/results.json) cover specific time-zone rules and hash table histories. Full traversal equivalence, other operating systems and transitive independence for arbitrary callers require further evidence.

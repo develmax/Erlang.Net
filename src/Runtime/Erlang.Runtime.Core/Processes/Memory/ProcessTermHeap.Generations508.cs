@@ -6,6 +6,33 @@ internal sealed partial class ProcessTermHeap
     private long highWaterIdentity508;
     private ushort minorCollections508;
     private long completedCollections508;
+
+    // A BIF may allocate its result across new slabs while register and
+    // argument roots are live. Check the previous young arena limit only
+    // after publication and only if the BIF did not itself collect.
+    internal (long Limit, long Epoch) BeginBifAllocation()
+    {
+        lock (Gate)
+            return (Math.Max((long)MinimumHeapWords, capacityWords - fragmentCapacity - (promotionSpace?.Cells.Length ?? 0)),
+                completedCollections508);
+    }
+
+    internal bool OverflowedBifAllocation((long Limit, long Epoch) before, long continuations)
+    {
+        lock (Gate)
+        {
+            if (before.Epoch != completedCollections508 || before.Limit == 0) return false;
+            long remaining = before.Limit - (occupiedWords - FragmentUsedWords - PromotedWords + BeamStackWords + continuations);
+            if (remaining < 0) return true;
+            if (FragmentUsedWords == 0) return false;
+
+            // Windows x64 OTP 29.2.1 instr_bif.cpp uses the JIT byte address
+            // HTOP + mbuf_sz + 3 (AsmJit scale shift zero). This is a trigger
+            // only. Capacity, limit and relocation charges always use words.
+            return FragmentUsedWords + ProcessMemoryLayout.JitFragmentDisplacementBytes > remaining * IntPtr.Size;
+        }
+    }
+
     private long reclaimedPayloadWords508;
     private long reclaimedAllocationWords567;
 
@@ -45,10 +72,34 @@ internal sealed partial class ProcessTermHeap
         => CollectWithPromotion(requestedMajor, fullSweepAfter, 0);
 
     internal ProcessTermCollection CollectWithPromotion(bool requestedMajor, ushort fullSweepAfter, ulong nextOld)
-        => CollectBudgeted(requestedMajor, fullSweepAfter, nextOld, ulong.MaxValue);
+        => CollectBudgeted(
+            requestedMajor,
+            fullSweepAfter,
+            nextOld,
+            ulong.MaxValue
+        );
 
-    internal ProcessTermCollection CollectBudgeted(bool requestedMajor, ushort fullSweepAfter,
-        ulong nextOld, ulong arenaLimit)
+    internal ProcessTermCollection CollectBudgeted(
+        bool requestedMajor,
+        ushort fullSweepAfter,
+        ulong nextOld,
+        ulong arenaLimit
+    )
+        => CollectArena(
+            requestedMajor,
+            fullSweepAfter,
+            nextOld,
+            arenaLimit,
+            null
+        );
+
+    internal ProcessTermCollection CollectArena(
+        bool requestedMajor,
+        ushort fullSweepAfter,
+        ulong nextOld,
+        ulong arenaLimit,
+        (ulong Words, int Continuations)? request
+    )
     {
         if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
         int participant = runtime.CurrentGcParticipant();
@@ -56,12 +107,16 @@ internal sealed partial class ProcessTermHeap
         lock (Gate)
         {
             bool major = requestedMajor || minorCollections508 >= fullSweepAfter;
+            long retainedOld = major ? 0 : PromotedWords;
             using var scratch = CollectionScratch.Rent(blocks.Count);
             var seen = scratch.Seen;
             var marked = scratch.Marked;
             TraceRoots(major, seen, marked);
             MarkResourceBinaryNodes577(seen, major, marked);
             ProcessNativeCollection? nativeCollection = PrepareNativeCollection524(seen, major, marked);
+            // erl_gc.c only resizes virtual heaps when there is an off-heap
+            // list or writable chain to sweep. Include the last dying header.
+            bool sweepOffHeap = HasOffHeapHeaders();
             MagicReferenceSweep? magicCollection = PrepareMagicCollection576(marked, major);
             using WritableBinaryCollection writableCollection = PrepareWritableCollection(marked, major);
             long[] dead = blocks.Keys.Where(id => !marked.Contains(id)
@@ -74,8 +129,18 @@ internal sealed partial class ProcessTermHeap
             ushort nextMinor = major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
             // The guest budget still decides warnings and kills. If the native
             // copy would exceed the available words, sweep in place instead.
-            using var evacuation = CanCopy(major, dead.Length)
-                ? PrepareBudgetedEvacuation(major, marked, nextOld, arenaLimit, scratch.Moves) : null;
+            // A packed all-live slab may still need a larger destination
+            // to satisfy the instruction that requested this collection.
+            using var evacuation = CanCopy(major, dead.Length) || request is { Words: > 0 }
+                ? PrepareBudgetedEvacuation(
+                    major,
+                    marked,
+                    nextOld,
+                    arenaLimit,
+                    scratch.Moves,
+                    request,
+                    magicCollection
+                ) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
             nativeCollection?.Commit524();
@@ -94,21 +159,28 @@ internal sealed partial class ProcessTermHeap
             }
             ForgetResourceBinaryBlocks577(dead);
             evacuation?.Commit();
+            RefreshFragmentStorage();
             if (major)
                 oldBlocks508.Clear();
             else
                 foreach (long id in marked)
-                    if (id <= highWaterIdentity508)
+                    if (id <= highWaterIdentity508 && !blocks[id].SourceLocationMetadata)
                         oldBlocks508.Add(id);
             highWaterIdentity508 = identity;
             minorCollections508 = nextMinor;
             completedCollections508 = completed;
             nurseryWords = 0;
-            UpdateBinaryGenerations(major);
+            if (sweepOffHeap) UpdateBinaryGenerations(major);
             reclaimedPayloadWords508 = totalReclaimed;
             reclaimedAllocationWords567 = totalReclaimedAllocation;
             runtime.Statistics.RecordVmCollection(reclaimedAllocation);
             runtime.RecordGcParticipant(participant, reclaimedAllocation);
+
+            // erl_gc.c gc_cost. A minor copies new survivors and promotions
+            // once. An additional resize moves only the new young heap.
+            // Count cells regardless of sharing, excluding stacks and code.
+            long moved = occupiedWords - retainedOld;
+            long adjusted = evacuation?.Resized == true ? occupiedWords - PromotedWords : 0;
 
             return new(
                 major,
@@ -117,7 +189,8 @@ internal sealed partial class ProcessTermHeap
                 nextMinor
             )
             {
-                ReclaimedAllocationWords567 = reclaimedAllocation
+                ReclaimedAllocationWords567 = reclaimedAllocation,
+                CollectionReductions = (int)Math.Clamp(moved / 10 + adjusted / 100, 1, int.MaxValue)
             };
         }
     }

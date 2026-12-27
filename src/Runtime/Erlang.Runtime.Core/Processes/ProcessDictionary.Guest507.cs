@@ -66,6 +66,8 @@ public sealed partial class ProcessDictionary
         if (!Admitted507(invocation) || !IsDirectKey507(key))
             return false;
         Term undefined = ProcessDictionaryAtomValues.Undefined;
+        uint hash = KeyHash(key);
+        CheckPutSpace(key, value, hash);
         lock (gate)
         {
             CheckOpen();
@@ -73,8 +75,12 @@ public sealed partial class ProcessDictionary
             previous = invocation.HoldGuestResult507(data.TryGetValue(key, out Term? found) ? found : undefined);
             if (slots.TryGetValue(key, out var existing))
             {
-                ownedFrame.CreateTupleInto507(existing.Value, new Term[] { ownedFrame.Read(existing.Key), value });
-                data[key] = value;
+                UpdatePair(
+                    existing.Key,
+                    existing.Value,
+                    existing.Hash,
+                    value
+                );
 
                 return true;
             }
@@ -84,15 +90,16 @@ public sealed partial class ProcessDictionary
             try
             {
                 ownedFrame.SetLocalGraph507(keySlot, key);
-                ownedFrame.CreateTupleInto507(valueSlot, new Term[] { key, value });
+                ownedFrame.CreateDictionaryPair(valueSlot, key, value);
                 data.Add(key, value);
                 try
                 {
-                    slots.Add(key, (keySlot, valueSlot));
+                    slots.Add(key, (keySlot, valueSlot, hash));
+                    EntryAdded(new Entry(key, valueSlot, hash), deferGrowth: true);
                 }
                 catch
                 {
-                    data.Remove(key);
+                    RollBackEntry(key);
                     throw;
                 }
             }
@@ -103,8 +110,10 @@ public sealed partial class ProcessDictionary
                 throw;
             }
 
-            return true;
         }
+        GrowAfterPut();
+
+        return true;
     }
 
     internal bool TrySnapshotGuest507(OwnedTermInvocation invocation, bool erase, out Term result)
@@ -116,16 +125,24 @@ public sealed partial class ProcessDictionary
         lock (gate)
         {
             CheckOpen();
+            var fragment = context.TermHeap506.ReserveDictionarySnapshot(data.Count, erase, context.StackWords(0));
             invocation.HoldGuestResult507(Nil.Value);
-            foreach (var entry in data.Reverse())
+            foreach (var entry in DictionaryOrder().Reverse())
             {
-                Term pair = invocation.Frame.CreateTupleInto507(pairSlot, new Term[] { entry.Key, entry.Value });
-                invocation.Frame.CreateConsInto507(invocation.ResultSlot507, pair, invocation.Frame.Read(invocation.ResultSlot507));
+                Term pair = erase ? frame!.Read(slots[entry.Key].Value)
+                    : invocation.Frame.CreateSnapshotTuple(pairSlot, [entry.Key, entry.Value], fragment);
+                invocation.Frame.CreateSnapshotCons(
+                    invocation.ResultSlot507,
+                    pair,
+                    invocation.Frame.Read(invocation.ResultSlot507),
+                    fragment
+                );
             }
             result = invocation.Frame.Read(invocation.ResultSlot507);
             if (erase)
             {
                 data.Clear();
+                ResetStorage();
                 slots.Clear();
                 reusableDictionarySlots507.Clear();
                 frame!.ResetDictionaryRoots507();

@@ -62,7 +62,7 @@ internal static class InternalOwnerNative
             }
             if (batch is null) return Term.A(ProcessTableNames.None);
             Term result = Term.Tuple(Term.I(batch.Cursor), Term.List(batch.Processes.Cast<Term>().ToArray()));
-            await context.BumpReductionsAsync((batch.Cursor - (int)cursor.Value) / ProcessTableParameters.NativeIndexesPerReduction + 1);
+            await context.BumpBifReductionsAsync((batch.Cursor - (int)cursor.Value) / ProcessTableParameters.NativeIndexesPerReduction + 1);
 
             return result;
         };
