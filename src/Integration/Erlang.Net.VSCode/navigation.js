@@ -244,5 +244,9 @@ module.exports = function connect(context, output, selector) {
         api.registerSignatureHelpProvider(selector, provider, '(', ','),
         api.registerRenameProvider(selector, provider), api.registerCodeActionsProvider(selector, provider),
         api.registerEvaluatableExpressionProvider(selector, provider));
+    require('./inline').register(vscode, context, async input => {
+        await ready;
+        return request('erlang/mixedCompletion', input);
+    });
     return ready;
 };

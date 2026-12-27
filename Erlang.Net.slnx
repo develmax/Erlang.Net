@@ -3,6 +3,12 @@
     <Project Path="benchmarks/Erlang.Benchmarks/Erlang.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/examples/">
+    <Project Path="examples/Embedding/AutomaticProcess/AutomaticProcess.csproj" />
+    <Project Path="examples/Embedding/DirectExpression/DirectExpression.csproj" />
+    <Project Path="examples/Embedding/DirectReceive/DirectReceive.csproj" />
+    <Project Path="examples/Embedding/ExplicitProcess/ExplicitProcess.csproj" />
+    <Project Path="examples/Embedding/InlineList/InlineList.csproj" />
+    <Project Path="examples/Embedding/PartialMethod/PartialMethod.csproj" />
     <Project Path="examples/HelloBeam/HelloBeam.csproj" />
     <Project Path="examples/HelloHybrid/HelloHybrid.csproj" />
     <Project Path="examples/HelloOtpBackends/HelloOtpBackends.csproj" />
@@ -10,12 +16,22 @@
     <Project Path="examples/HelloOtpLibraryReference/HelloOtpLibraryReference.csproj" />
     <Project Path="examples/HelloOtpProcesses/HelloOtpProcesses.csproj" />
     <Project Path="examples/HelloOtpString/HelloOtpString.csproj" />
+    <Project Path="examples/HybridBasics/HybridBasics.csproj" />
+    <Project Path="examples/InlineErlang/InlineErlang.csproj" />
+    <Project Path="examples/InlineProcesses/InlineProcesses.csproj" />
+  </Folder>
+  <Folder Name="/examples/Schedulers/">
+    <Project Path="examples/Schedulers/Inventory/Inventory.csproj" />
+    <Project Path="examples/Schedulers/LogAnalysis/LogAnalysis.csproj" />
+    <Project Path="examples/Schedulers/LastSeat/LastSeat.csproj" />
+    <Project Path="examples/Schedulers/LiveImport/LiveImport.csproj" />
   </Folder>
   <Folder Name="/src/Compiler/">
     <Project Path="src/Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <Project Path="src/Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </Folder>
   <Folder Name="/src/Integration/">
+    <Project Path="src/Integration/Erlang.Hybrid/Erlang.Hybrid.csproj" />
     <Project Path="src/Integration/Erlang.Net.Templates/Erlang.Net.Templates.csproj" />
     <Project Path="src/Integration/Erlang.Net/Erlang.Net.csproj" />
     <Project Path="src/Integration/Erlang.Net.Sdk/Erlang.Net.Sdk.csproj" />
@@ -89,6 +105,7 @@
     <Project Path="src/Runtime/Erlang.Terms/Erlang.Terms.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Erlang.Hybrid.Tests/Erlang.Hybrid.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Library.Tests/Erlang.Otp.Library.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Kernel.Library.Tests/Erlang.Otp.Kernel.Library.Tests.csproj" />
     <Project Path="tests/Erlang.Otp.Boot.Library.Tests/Erlang.Otp.Boot.Library.Tests.csproj" />
@@ -112,6 +129,7 @@
     <Project Path="tools/Validation/Erlang.LoggerCompatibility/Erlang.LoggerCompatibility.csproj" />
     <Project Path="tools/Validation/Erlang.SysCompatibility/Erlang.SysCompatibility.csproj" />
     <Project Path="tools/Runtime/Erlang.HaltProbe/Erlang.HaltProbe.csproj" />
+    <Project Path="tools/Runtime/Erlang.SchedulerBench/Erlang.SchedulerBench.csproj" />
     <Project Path="tools/Native/Erlang.NifNativeBackend/Erlang.NifNativeBackend.csproj" />
     <Project Path="tools/Compiler/Erlang.BeamFixtures/BeamFixtureExport.csproj" />
     <Project Path="tools/Native/Erlang.PortProbe/Erlang.PortProbe.csproj" />

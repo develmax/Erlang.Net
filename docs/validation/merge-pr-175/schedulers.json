@@ -1,0 +1,86 @@
+{
+  "Assemblies": {
+    "Erlang.Compiler.dll": "4A5810EB2F67BC4FDF2F25692556FBB792BC4495DCDFF6BF9E94EB8FDC35C0E8",
+    "Erlang.Otp.Kernel.dll": "6F549A8046FEFC74F247152C0678161290FA747E483A51C0C4108D4FB6C0E7C8",
+    "Erlang.Runtime.Beam.dll": "BA750500F5619FC1B30811CF1EC74FBC72FCE979E27CC4241CAB3A77062108B8",
+    "Erlang.Serialization.dll": "47C76FE246771E35130AAB3E2BF2CD6C62C88BCB3F4A38D1CF1E4448E84335E7",
+    "Erlang.Runtime.Clr.dll": "93550607A8A6CF54930E9E4FADAB2BA3281CA7D5C6A5724B0ACBA22B3CDCC21B",
+    "Erlang.Beam.Zlib.dll": "A5C671DF194C4E15D9BC3E05D475890DF5FAED1A5293B9587579730317D7F811",
+    "Erlang.Runtime.Bundle.dll": "B6F501B4B30BF66253FF6F4A38932BDFC380C477398520F6290021FF77C26A26",
+    "Erlang.Otp.Stdlib.dll": "55A8F32B33622091B05AE1030FE2DC59590E00C711C38133EB1E2D7AC83B176C",
+    "Erlang.Otp.Behaviours.dll": "5808857023107C4D95A3E4A6F697020783F4DC631219701E828A81AB1B600E50",
+    "Erlang.Terms.dll": "31154CEBF6120C9A78D337407DC4985C737703B012465E71667B4E311A5CBA2C",
+    "Erlang.Runtime.dll": "F154F18735611074C0A1EE9CDB7B3B22A1C6633BB272108A5A28D3199A7E86E8",
+    "Erlang.Beam.Format.dll": "AF870701EF6C4BC0550C0F5E33F46E9522002507D088832255DEA126532A4BCB"
+  },
+  "Cases": [
+    {
+      "Sample": "Inventory",
+      "Arguments": [],
+      "Output": [
+        "Reserve 3: accepted, stock 7",
+        "Reserve 8: declined, stock 7",
+        "Reserve 4: accepted, stock 3",
+        "Reserve 3: accepted, stock 0",
+        "CompatibleScheduler | remaining 0"
+      ]
+    },
+    {
+      "Sample": "Inventory",
+      "Arguments": [
+        "6",
+        "6",
+        "1"
+      ],
+      "Output": [
+        "Reserve 6: accepted, stock 4",
+        "Reserve 6: declined, stock 4",
+        "Reserve 1: accepted, stock 3",
+        "CompatibleScheduler | remaining 3"
+      ]
+    },
+    {
+      "Sample": "LogAnalysis",
+      "Arguments": [],
+      "Output": [
+        "OptimizedScheduler | shards 4, requests 12, 5xx 5"
+      ]
+    },
+    {
+      "Sample": "LogAnalysis",
+      "Arguments": [
+        "examples/Schedulers/LogAnalysis/Logs/node-1.log"
+      ],
+      "Output": [
+        "OptimizedScheduler | shards 1, requests 3, 5xx 1"
+      ]
+    },
+    {
+      "Sample": "LastSeat",
+      "Arguments": [
+        "0"
+      ],
+      "Output": [
+        "Seed 0 | winner 1, waitlist 2,3,4,5,6,7,8 | replay matched"
+      ]
+    },
+    {
+      "Sample": "LastSeat",
+      "Arguments": [
+        "1"
+      ],
+      "Output": [
+        "Seed 1 | winner 2, waitlist 3,4,5,6,1,7,8 | replay matched"
+      ]
+    },
+    {
+      "Sample": "LiveImport",
+      "Arguments": [],
+      "Output": [
+        "OptimizedScheduler | online 4",
+        "CompatibleScheduler | online 4",
+        "Same ledger | closing balance 1540"
+      ]
+    }
+  ]
+}

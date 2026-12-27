@@ -1,5 +1,7 @@
 # Semantic differences
 
+[PR 175 integration](validation/merge-pr-175/README.md) preserves all 24 inherited differences and the evidence for 15 narrower corrections. Four initial platform timeouts are retained in the [development report](validation/merge-pr-175/development.json). The unchanged complete partition passed on replay. Scheduler selection and a deterministic replay example do not establish scheduling equivalence with ERTS.
+
 [Part 2746](validation/part-2746/README.md) observed 15 differing Windows time conversions and 164 differing ETS traversals on the Part 2745 assemblies. Both match the 29.2.1 reference in the [358 paired observations](validation/part-2746/runtime/results.json) after using the active Windows time-zone rule, preserving collision chains during batch replacement and sharing the correct forward and reverse traversal order. Iteration order is observable in graph computations even where the public ETS API permits multiple orders. Other hash histories and timezone transitions remain outside this evidence.
 
 [Part 2745](validation/part-2745/README.md) corrected the wait location for a fractional timeout, gen response-collection frames and maps callback frames in the covered failures. Windows filename conversion and literal apply calls match 41 missing-image and indirect-call observations per engine. Pending on_load, real image upgrades and callbacks remain unresolved. The stripped runs exercise a subset of each dependency graph. [Open items and separate findings](remaining-work/divergences.json). The [queue witness](validation/part-2745/queue/README.md) showed a distinct sharing loss in in/2 and out/1. Each of three guest callers now matches six OTP identity comparisons.
@@ -33,6 +35,8 @@
 [Part 2731](validation/part-2731/README.md) fixes two observed allocation boundaries. The managed collector still uses nonmoving slabs and a separate estimate of copying space. Other instruction sequences, compound roots and binary pressure may produce different limits.
 
 All eight historical native ordsets layouts match after the shared ordering fixes. The 15 affected MFAs still require whole-domain verification. Map enumeration varies across ERTS launches. Only successful proplists:get_keys/1 and from_map/1 lists are compared as multisets in the paired audit. EqOnly sign and process resource differences remain open. See [Part 2701](validation/part-2701/README.md).
+
+[Inline CLR expressions](../examples/InlineErlang#scope) use checked CLR numeric types and generic CLR equality. Use an explicit process context for Erlang term semantics.
 
 ## Part 2676 - Domain names and BEAM reader compatibility
 

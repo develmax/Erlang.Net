@@ -37,7 +37,7 @@ The source proposal lists26 suggested projects and allows adjusted boundaries. T
 | Erlang.PatternMatching | Runtime.Core pattern matching and compiler | Combined; pattern/compiler tests |
 | Erlang.Runtime | Runtime.Core plus Runtime/Erlang.Runtime bundle | Core and compatibility bundle separated |
 | Erlang.Processes | Runtime.Core processes | Combined; process/lifecycle tests |
-| Erlang.Scheduling | Runtime.Core scheduler | Combined; scheduling tests; three-strategy design remains open |
+| Erlang.Scheduling | Runtime.Core scheduler | Shared dispatcher with [three policies and comparison harness](../tools/Runtime/Erlang.SchedulerBench/README.md) |
 | Erlang.Messaging | Runtime.Core mailboxes/signals | Combined; receive/message tests |
 | Erlang.Distribution | Runtime.Core distribution and native host | Combined; distribution tests and original-peer observers |
 | Erlang.Serialization | Runtime/Erlang.Serialization | Separate; ETF tests |

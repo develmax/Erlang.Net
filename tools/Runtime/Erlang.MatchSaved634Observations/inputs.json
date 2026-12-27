@@ -20,7 +20,19 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
+      "Sha256": "D3AE59B90E616046A60A23F2BB8279374B9E76FD356F83FB429011A23ECC22F3"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.HeapPolicy.cs",
+      "Sha256": "BA17B41E1E1869F98EC4A325C00FE246FBF631D11DF0F76B57EC7EA7873E2F09"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ManagedOnly.cs",
+      "Sha256": "5FAC216DAC85BC20508D40301129FD12E80B495CC84CFC80EA1BC961114348AE"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.MaximumHeap.cs",
+      "Sha256": "9CE300C719331007C691C97A17828C1582D85226DE927413231402BD2C3F5E63"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/MatchSpecs/SavedPrograms/MatchFragmentHeader.cs",
@@ -72,7 +84,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "48BC1570D50114BC1E7F361C26CD6D850C353E0B27EAE53CF70B4B5131995F98"
+      "Sha256": "F869B3EAC3A77F5DBBB285226128C45A5287A55D8F70BCEBD66925FDC5E63D11"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Storage/MatchSpecs/MatchSavedChecks.cs",
@@ -104,7 +116,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
-      "Sha256": "721ACEED3EAE44220D184498AC77074D31A56C63B7A055443181AF06CC2B5D60"
+      "Sha256": "80FD4A9C07DA94BD45CC13EF75605273F13722411B61E74E103962CC5965B11E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsCompiledProgram.cs",

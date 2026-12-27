@@ -1,0 +1,79 @@
+{
+  "Host": "10.0.11",
+  "Assemblies": {
+    "Erlang.Beam.Format.dll": "af870701ef6c4bc0550c0f5e33f46e9522002507d088832255dea126532a4bcb",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "4a5810eb2f67bc4fdf2f25692556fbb792bc4495dcdff6bf9e94eb8fdc35c0e8",
+    "Erlang.Differential.dll": "ca71cb56602b3d19809d15e665e6cfb1152489ddd2c635a9925c1c8148ac022e",
+    "Erlang.HaltProbe.dll": "3f3dc146e8117b6e891a2a8e7b9c5bbe7f50c90e9bf0b51958f7bc95654f4a13",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "df2afbe9c414721d8811547bfcdec09239dbeecacf626803f72a2e89cc73d67b",
+    "Erlang.Otp.Behaviours.dll": "5808857023107c4d95a3e4a6f697020783f4dc631219701e828a81ab1b600e50",
+    "Erlang.Otp.Kernel.dll": "6f549a8046fefc74f247152c0678161290fa747e483a51c0c4108d4fb6c0e7c8",
+    "Erlang.Otp.Stdlib.dll": "55a8f32b33622091b05ae1030fe2dc59590e00c711c38133eb1e2d7ac83b176c",
+    "Erlang.PortProbe.dll": "5f8dca4f2e4b2ad1f50aeba3be263775d2da5d76aee89d8691fae1db0327474e",
+    "Erlang.Runtime.Beam.dll": "ba750500f5619fc1b30811cf1ec74fbc72fce979e27cc4241cab3a77062108b8",
+    "Erlang.Runtime.Bundle.dll": "b6f501b4b30bf66253ff6f4a38932bdfc380c477398520f6290021ff77c26a26",
+    "Erlang.Runtime.Clr.dll": "93550607a8a6cf54930e9e4fadab2ba3281ca7d5c6a5724b0acba22b3cdcc21b",
+    "Erlang.Runtime.dll": "f154f18735611074c0a1ee9cdb7b3b22a1c6633bb272108a5a28d3199a7e86e8",
+    "Erlang.Serialization.dll": "47c76fe246771e35130aab3e2bf2cd6c62c88bcb3f4a38d1cf1e4448e84335e7",
+    "Erlang.Style.dll": "6b95092973e0ffd836d275af25a38af317bb3e86025b42fbafeed1a3994c11ff",
+    "Erlang.Terms.dll": "31154cebf6120c9a78d337407dc4985c737703b012465e71667b4e311a5cba2c",
+    "Erlang.Tests.dll": "0e2af60eda6425a3d45b53fe244f1d73019044495f8bba1b45d1c134afe9b2c1",
+    "Erlang.Tool.dll": "4dab62f07783c4d6459291b6ce0d4814d0f21f72553754d9957577d316098dd6",
+    "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+    "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+    "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+    "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+    "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+    "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+    "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+    "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+  },
+  "Catalog": "18ae15273278a2220ec6007e566b205a0a7e2fe46814fd8be8e239534598a2b5",
+  "Lanes": {
+    "platform": {
+      "Blocks": [
+        "compiler",
+        "native",
+        "otp",
+        "ports-distribution",
+        "processes"
+      ],
+      "Passed": 7874,
+      "Failed": 4,
+      "Report": "1c57f004d21e7f091bf8b7c22d17f1cfc785e7d8ea06aebbbbd19cb741f43644"
+    },
+    "terms": {
+      "Blocks": [
+        "terms"
+      ],
+      "Passed": 1697,
+      "Failed": 0,
+      "Report": "2e935706d465af5db774bc2bbad3584c58528b23617310e1e17a2ee398338496"
+    },
+    "tooling": {
+      "Blocks": [
+        "tooling"
+      ],
+      "Passed": 1219,
+      "Failed": 0,
+      "Report": "1431dfb3250b1be98b47ba636bf89e150571643fc5256771725ec64b3cbeb908"
+    }
+  },
+  "Total": 10794,
+  "Failed": [
+    "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+    "oracle/compiled-module/hamt430-native3-all258-raw-full-stacks-and-own4",
+    "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+    "runtime/library390/maps-proplists-state-independent-complete-terms"
+  ],
+  "Report": "e22ffe66322c42bace965707c6573dee27501e8a9d05fc25818b66fe4c182780",
+  "InitialFailedRows": [
+    "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+    "oracle/compiled-module/hamt430-native3-all258-raw-full-stacks-and-own4",
+    "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+    "runtime/library390/maps-proplists-state-independent-complete-terms"
+  ]
+}

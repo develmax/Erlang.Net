@@ -149,8 +149,8 @@
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.cs",
       "HashMode": "TextLF",
-      "Sha256": "0E6ECFBC1E2B161DA57A402ED159018F0410C20CBFD762C32CA00B387A89BAE5",
-      "Bytes": 34622
+      "Sha256": "88BA1AF0DDEE10CB0073B3F2D598E3B5E35E6454052EADED1604C818FAD12A06",
+      "Bytes": 35204
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.MicrostateSourceTail1149.cs",
@@ -257,8 +257,8 @@
     {
       "Path": "tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceLifetimeAccess.cs",
       "HashMode": "TextLF",
-      "Sha256": "52E69505D93A7FB9803623C548448A068EFBB9508FAD2D5714A7ED6D1DD4CC53",
-      "Bytes": 3004
+      "Sha256": "85C6339CFEBD027B32BC9FF578A087627080316B8E2660FF7E0388918D2A5B29",
+      "Bytes": 3023
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Native/Resources/NativeResourceImageOwner.cs",
@@ -514,9 +514,9 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontend.cs",
-      "Sha256": "AFDBF004B4B9D33A1CF3419DCF81CD981CF28C4427BA2917637125D0F3834B1E",
+      "Sha256": "3116604901B0DE8EA0C2C95D4EC57A33E8F2EA6CCE76043B0AA3203D6435C2A2",
       "HashMode": "TextLF",
-      "Bytes": 9530
+      "Bytes": 9608
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.DriverFrontend422.cs",
@@ -526,9 +526,21 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
-      "Sha256": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Sha256": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2",
       "HashMode": "TextLF",
-      "Bytes": 28373
+      "Bytes": 30538
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/SchedulerStrategy.cs",
+      "Sha256": "949CB2FD017FB12021B53172FD0B087A7D8AE0D955BFCA8645005A86D9992876",
+      "HashMode": "TextLF",
+      "Bytes": 129
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.Strategy.cs",
+      "Sha256": "FA42225E10553AA79DD4BE02CF74472AF492C4ECA2B1D424D171CA134257010D",
+      "HashMode": "TextLF",
+      "Bytes": 5222
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/AsyncGateControlNames.cs",

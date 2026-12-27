@@ -71,6 +71,7 @@ object? Dispatch(string? method, JsonElement p)
 
         return null;
     }
+    if (method == "erlang/mixedCompletion") return MixedRequests.Complete(p);
     if (method == "erlang/indexStatus") return new { workspace.Parsed, workspace.Partial };
     if (method == "workspace/symbol")
     {

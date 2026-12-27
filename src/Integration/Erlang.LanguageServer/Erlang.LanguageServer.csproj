@@ -5,6 +5,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Using Include="Erlang.Analysis" />
+    <Compile Include="../Erlang.Net.VisualStudio/MixedSymbols.cs" Link="MixedSymbols.cs" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(NetCoreRoot)sdk/$(NETCoreSdkVersion)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
     <ProjectReference Include="../../Compiler/Erlang.Analysis/Erlang.Analysis.csproj" />
     <ProjectReference Include="../../Compiler/Erlang.Compiler/Erlang.Compiler.csproj" />
   </ItemGroup>

@@ -5,6 +5,11 @@ public sealed class ProcessRuntimeOptions
     /// <summary>Reject BEAM loading, execution and runtime-launched child processes in this VM.</summary>
     public bool ManagedOnly { get; init; }
 
+    public SchedulerStrategy Scheduler { get; init; } = SchedulerStrategy.CompatibleScheduler;
+
+    /// <summary>Zero preserves FIFO. Other seeds vary the initial order of ordinary siblings.</summary>
+    public uint SchedulerSeed { get; init; }
+
     internal bool OwnedTermsPilot506 { get; init; }
 
     public RuntimeNativeMetadataImage? NativeMetadataImage { get; init; }

@@ -60,8 +60,23 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Bytes": 74927,
-      "Sha256": "57FA0ACD1639D5AC950EF7330CCD062B94C126D0564BD6BB8FFF349946C32ADA"
+      "Bytes": 83320,
+      "Sha256": "D3AE59B90E616046A60A23F2BB8279374B9E76FD356F83FB429011A23ECC22F3"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.HeapPolicy.cs",
+      "Bytes": 1901,
+      "Sha256": "BA17B41E1E1869F98EC4A325C00FE246FBF631D11DF0F76B57EC7EA7873E2F09"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ManagedOnly.cs",
+      "Bytes": 1353,
+      "Sha256": "5FAC216DAC85BC20508D40301129FD12E80B495CC84CFC80EA1BC961114348AE"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.MaximumHeap.cs",
+      "Bytes": 3191,
+      "Sha256": "9CE300C719331007C691C97A17828C1582D85226DE927413231402BD2C3F5E63"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.SequenceInitializationEnded.cs",
@@ -80,8 +95,8 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimePorts.cs",
-      "Bytes": 34659,
-      "Sha256": "E422B538EC85AA54F302CEDB3BDC1EAF51E36A99E1DB4E4E81226D3154DA34B9"
+      "Bytes": 34798,
+      "Sha256": "6A09AFA1D2DECCA90E0C00760D95CFEF3A8EE0646EF7D30CD609815B568F02DA"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/PortChildProcess.cs",

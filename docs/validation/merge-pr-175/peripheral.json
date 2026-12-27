@@ -1,0 +1,158 @@
+{
+  "embed": [
+    "InlineList printed 4, 16",
+    "PartialMethod printed 20",
+    "ExplicitProcess printed 3",
+    "AutomaticProcess printed Sum = 12, same process = True",
+    "DirectExpression printed 42",
+    "DirectReceive printed Hello World"
+  ],
+  "hybrid": [
+    "checked overflow",
+    "300 comparisons, lexical boundaries, captures, patterns and PDB",
+    "Roslyn type, method, parameter and local colors across five inline blocks.",
+    "Roslyn completion service, scoped captures and element properties.",
+    "C# hover on a method invocation.",
+    "runtime debug callback and receive bindings",
+    "greeting and normal exit.",
+    "missing runtime rejected.",
+    "unprocessed receive rejected.",
+    "editor regions, capture references and stale map rejection",
+    "regular, verbatim and raw Erlang attributes",
+    "map discovery with obj excluded from workspace search",
+    "malformed input and unresolved capture diagnostics"
+  ],
+  "schedulerAndManagedSelection": {
+    "Partial": true,
+    "SelectedCount": 20,
+    "TotalCount": 10794,
+    "Blocks": [],
+    "ExactCases": [
+      "runtime/calendar/beam-original-terms-and-complete-stacks",
+      "runtime/calendar/explicit-dependencies-and-no-fallback",
+      "runtime/calendar/managed-only-without-beam-input",
+      "runtime/calendar/managed-original-terms-and-complete-stacks",
+      "runtime/calendar/utc-and-local-bif-rule-across-equivalent-years",
+      "runtime/managed-only/clr-caller-and-managed-library-selection",
+      "runtime/managed-only/deny-external-process-before-launch",
+      "runtime/managed-only/direct-and-indirect-execution-with-sticky-failure",
+      "runtime/managed-only/foreign-pending-image-rejected-before-staging",
+      "runtime/managed-only/later-actor-rejects-captured-beam-closure",
+      "runtime/managed-only/native-bindings-and-closure-metadata",
+      "runtime/managed-only/prepared-and-guest-beam-loading",
+      "runtime/managed-only/private-statistics-without-original-images",
+      "runtime/managed-only/reject-beam-and-registry-imports-before-start",
+      "runtime/managed-only/reject-before-file-access-and-preserve-policy",
+      "runtime/queue/higher/later-phase-cooperative-cancellation-cleanup",
+      "runtime/queue/member/own-entry-and-short-circuit",
+      "runtime/scheduler-statistics-host-initializer-excluded",
+      "runtime/scheduler-statistics-offline-bound-lane-order",
+      "runtime/scheduler-statistics-queued-owner-dedup-and-idle"
+    ],
+    "Passed": 20,
+    "Failed": 0,
+    "Tests": [
+      {
+        "Name": "runtime/calendar/managed-original-terms-and-complete-stacks",
+        "Status": "Passed",
+        "Milliseconds": 6319
+      },
+      {
+        "Name": "runtime/calendar/beam-original-terms-and-complete-stacks",
+        "Status": "Passed",
+        "Milliseconds": 5386
+      },
+      {
+        "Name": "runtime/calendar/managed-only-without-beam-input",
+        "Status": "Passed",
+        "Milliseconds": 134
+      },
+      {
+        "Name": "runtime/calendar/utc-and-local-bif-rule-across-equivalent-years",
+        "Status": "Passed",
+        "Milliseconds": 283
+      },
+      {
+        "Name": "runtime/calendar/explicit-dependencies-and-no-fallback",
+        "Status": "Passed",
+        "Milliseconds": 122
+      },
+      {
+        "Name": "runtime/managed-only/reject-beam-and-registry-imports-before-start",
+        "Status": "Passed",
+        "Milliseconds": 297
+      },
+      {
+        "Name": "runtime/managed-only/reject-before-file-access-and-preserve-policy",
+        "Status": "Passed",
+        "Milliseconds": 81
+      },
+      {
+        "Name": "runtime/managed-only/clr-caller-and-managed-library-selection",
+        "Status": "Passed",
+        "Milliseconds": 3763
+      },
+      {
+        "Name": "runtime/managed-only/private-statistics-without-original-images",
+        "Status": "Passed",
+        "Milliseconds": 160
+      },
+      {
+        "Name": "runtime/managed-only/native-bindings-and-closure-metadata",
+        "Status": "Passed",
+        "Milliseconds": 76
+      },
+      {
+        "Name": "runtime/managed-only/prepared-and-guest-beam-loading",
+        "Status": "Passed",
+        "Milliseconds": 93
+      },
+      {
+        "Name": "runtime/managed-only/direct-and-indirect-execution-with-sticky-failure",
+        "Status": "Passed",
+        "Milliseconds": 365
+      },
+      {
+        "Name": "runtime/managed-only/foreign-pending-image-rejected-before-staging",
+        "Status": "Passed",
+        "Milliseconds": 42
+      },
+      {
+        "Name": "runtime/managed-only/later-actor-rejects-captured-beam-closure",
+        "Status": "Passed",
+        "Milliseconds": 52
+      },
+      {
+        "Name": "runtime/managed-only/deny-external-process-before-launch",
+        "Status": "Passed",
+        "Milliseconds": 22
+      },
+      {
+        "Name": "runtime/scheduler-statistics-queued-owner-dedup-and-idle",
+        "Status": "Passed",
+        "Milliseconds": 45
+      },
+      {
+        "Name": "runtime/scheduler-statistics-offline-bound-lane-order",
+        "Status": "Passed",
+        "Milliseconds": 69
+      },
+      {
+        "Name": "runtime/scheduler-statistics-host-initializer-excluded",
+        "Status": "Passed",
+        "Milliseconds": 51
+      },
+      {
+        "Name": "runtime/queue/higher/later-phase-cooperative-cancellation-cleanup",
+        "Status": "Passed",
+        "Milliseconds": 4998
+      },
+      {
+        "Name": "runtime/queue/member/own-entry-and-short-circuit",
+        "Status": "Passed",
+        "Milliseconds": 147
+      }
+    ]
+  },
+  "beforeMetadataRebindingPatchSha256": "1cf5c846c26d472cbd305445a39ad8ad3085cf71ae439c13d15152130c2517e7"
+}

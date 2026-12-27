@@ -1,5 +1,7 @@
 # Next steps
 
+After [integration with main](validation/merge-pr-175/README.md), replay the isolated copying, runtime flag, scheduler binding and process lifecycle changes against this tree. Check both backend selections, existing physical limits and the signed and unsigned allocator thresholds before updating the [register](remaining-work/divergences.json).
+
 Continue from [Part 2746](validation/part-2746/README.md). Check the process memory and reduction changes against identical entry paths in OTP and Erlang.Net. Include exception and dictionary fragments, minor promotion, heap minima, signal delivery, process info and scheduler observations. Keep [all inherited cases](remaining-work/divergences.json) and raw failed comparisons. Then integrate sets of sets, compiler syntax trees and filesystem dependencies as described in the [backlog](remaining-work/AUTONOMOUS_PROGRESS.md).
 
 Continue from [Part 2745](validation/part-2745/README.md). Integrate sets, dict, gb_trees, gb_sets, array, calendar and the two digraph modules. Validate their ETS traversal dependencies before accepting graph order. Use the [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) for the process dictionary, heap promotion, trace and loader work. Keep exercising the stripped builds after each registration change. Preserve the queue and node discovery controls when changing heap storage. Investigate the recorded cold-start timeout of the maps and proplists workload across builds.
@@ -35,6 +37,12 @@ Expand the [Part 2731 matrix](validation/part-2731/README.md) to compound spawn 
 Extend the [sleep heap comparison](validation/part-2730/README.md) to dynamic versus literal argument tails, compound terms, partially occupied slabs and large minima. Check hibernate/0 separately.
 
 Validate managed lookup costs against live code loading and concurrent replies. Extend nested allocation coverage to multiple sends, different exception graphs and larger envelopes. Check physical intermediate growth separately. Verify live roots at 376 even though the reduction counts match. Validate local send accounting during recipient exit. Extend remote coverage to disconnects and legacy dictionary queries. Verify max_heap_size at ERTS collection boundaries, including automatic collection across BEAM instructions, pre-sweep warning metadata, concurrent writable growth and pre-sweep root timing. Validate application_controller startup without ac_tab, confirm the full post-fix gate in one environment with named pipes available, and close the 24 remaining known default-ledger differences. Add paired cases for the other 777 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2717](validation/part-2717/README.md).
+
+When changing the inline emitter or direct preprocessor, run the [embedding checks](../examples/Embedding#verification) and repeat the external project walkthrough.
+
+For embedded Erlang, repeat the [host tests](validation/part-2701/README.md) in isolated IDE profiles with desktop access. Exercise mixed-file parsing, call breakpoints, stepping, completion, rename and stale maps across edits. Expand the typed subset only with explicit CLR and OTP semantic tests.
+
+When changing hybrid preprocessing or process execution, run `dotnet build examples/HybridBasics -m:1 -t:VerifyFailures` alongside the larger HelloHybrid regression.
 
 Before publishing a dual-target release, check both Interop jobs, Orders on CLR and BEAM for each runtime, and the eight extracted compiler archives.
 

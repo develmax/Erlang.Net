@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[PR 175 integration](validation/merge-pr-175/README.md) preserves managed-only admission alongside scheduler selection and inline Erlang. Seven scheduler runs, the hybrid checks and all 10,794 local Release cases passed after replaying the whole platform group. The 24 inherited acceptance gates remain open.
+
 [Part 2746](validation/part-2746/README.md) covers selectable sets, dict, gb_sets, gb_trees, array, calendar, digraph and digraph_utils. Replays compare 7,061 collection rows, 713 calendar rows per zone and 954 graph rows per selection. The [Windows time and ETS checks](validation/part-2746/runtime/results.json) cover specific time-zone rules and hash table histories. Full traversal equivalence, other operating systems and transitive independence for arbitrary callers require further evidence.
 
 [Part 2745](validation/part-2745/README.md) verified managed-only enforcement on the covered loading, execution and child-process paths. Both mixed profiles matched 431 gen observations each. The stripped gen selection matched 70 direct observations. All four kernel_refc selections matched 59 checks each. A fixed-delay suite observation remains unresolved. The 24 inherited signatures stay open, including load_nif/2 despite 41 matching Windows error cases on each route. The [queue witness](validation/part-2745/queue/README.md) confirms six shared values on each of three guest routes through two collections.
@@ -37,6 +39,10 @@
 [Part 2729](validation/part-2729/README.md) adds current_location and matches the observed hibernate/3 function, location, empty trace and one-word stack. Physical heap sizes remain open.
 
 The opt-in registry includes 1,683 signatures, of which 983 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2720](validation/part-2720/README.md) and [nested report limitations](validation/part-2727/README.md).
+
+The [embedding guide](../examples/Embedding) targets SDK-style .NET 10 projects. Typed expressions use CLR semantics. Process examples require the managed runtime.
+
+[Inline Erlang](../examples/InlineErlang) is an opt-in host integration. Its typed CLR expressions have a restricted contract. The new examples do not change registered OTP exports or module readiness.
 
 ## Part 2676 - Domain names and BEAM reader compatibility
 

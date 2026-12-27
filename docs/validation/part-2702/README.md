@@ -1,3 +1,5 @@
+Two independent branches used Part 2702. The managed OTP record follows. The [parallel main record](main.md) covers the embedding work and its own checks.
+
 # Part 2702 — Harness deadline and negative controls
 
 Windows x64 with OTP 29.2.1. [The initial retry](initial-retry.json) preserves the partial report with the machine-specific exception stack removed. All four public and upstream DETS groups passed after the official provider metadata was supplied. The BEAM Jaro case hit the outer harness timeout at 15,489 ms. The previous 15 s default was shorter than the worker's 30 s result deadline. The harness now uses the actor budget plus the existing setup and cleanup allowance. Worker reply, monitor and actor deadlines are unchanged.

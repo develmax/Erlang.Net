@@ -1,5 +1,7 @@
 # Project progress
 
+[PR 175 integration](validation/merge-pr-175/README.md) includes main through `3f59e3890b6fe0e9a06315b6a41ffa6d06175837`. The [catalog](validation/merge-pr-175/full.json) passed 10,794 tests. Registration remains at 2,034 direct exports in 51 modules. The [handoff](remaining-work/AUTONOMOUS_PROGRESS.md) separates the isolated work for Part 2747.
+
 [Part 2746](validation/part-2746/README.md) brings direct registration to 2,034 of 43,369 API entries in 51 modules. The eight additions cover 255 exports across collections, calendar and ETS graphs. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) tracks standalone acceptance separately. The change also corrects the measured Windows local time and ETS iteration differences and reduces allocations in BEAM source locations and two-child construction.
 
 [Part 2745](validation/part-2745/README.md) added an enforceable managed-only VM mode and selectable C# implementations of gen and kernel_refc. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) now records 1,779 direct registrations across 43 modules, up by 38 signatures and two modules. Windows missing-library and call-site probes match OTP on the AST, generated C# and BEAM routes. The two [queue operations](validation/part-2745/queue/README.md) retain shared values after collection. Cumulative CLR allocation in the 1,024-item ordering fixture fell from 5.35 GB to 144 MB.
@@ -39,6 +41,14 @@
 [Full Windows regression](validation/part-2728/README.md) covered all 10,746 cases. The initial run passed 10,599. The stale orddict refusal was fixed and verified separately. All 146 port cases passed in a separate Windows run. Every original failure has a passing retest.
 
 [Linked and nested reports](validation/part-2721/README.md) match the tested topologies and stack sizes. [Local send costs](validation/part-2724/README.md) match for 26 probes. Nested heap sizes and inner reductions match in all ten comparisons. [Outer reductions](validation/part-2727/README.md) match in all ten pinned scenarios. The measured nested allocation profile also passed the 50 envelope comparisons. [All 24 original local crash reports](validation/part-2720/README.md) match OTP, including reductions. The managed missing-export path uses measured costs. All 28 local exit reasons match, including explicit stacks and wake-up failures. Managed proc_lib matches 40 pinned malformed-option stacks across seven signatures. Managed selection covers 37 modules and 1,683 exports. The paired audit samples 906 signatures using 4,637 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2717](validation/part-2717/README.md).
+
+[Six standalone C# projects](../examples/Embedding) demonstrate embedding from a source checkout. See the [verification record](validation/part-2702/README.md).
+
+[Windows editor checks](validation/part-2701/README.md) cover the packaged Visual Studio classifier. IDE startup remains blocked on the test host.
+
+[Inline Erlang](../examples/InlineErlang) adds opt-in typed CLR and process execution, with [focused Windows validation](validation/part-2700/README.md).
+
+[HybridBasics](../examples/HybridBasics) introduces embedded Erlang through an expression, a single message and a greeting loop. Its [project checks](../examples/HybridBasics/Verify.targets) cover output, exit status and missing prerequisites.
 
 The [vector mark](brand/erlang-net.svg) is shared by the handbook and README. Package builds embed a PNG export. See [verification](validation/part-2693/README.md).
 

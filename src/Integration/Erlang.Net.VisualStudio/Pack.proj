@@ -31,16 +31,19 @@
     <MakeDir Directories="$(Stage)" />
     <ItemGroup>
       <FrameworkDll Include="mscorlib;System;System.Core;System.Drawing;System.ComponentModel.Composition;System.Web.Extensions;PresentationCore;PresentationFramework;WindowsBase;System.Xaml;Facades\netstandard" />
-      <EditorDll Include="CoreUtility;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
+      <EditorDll Include="CoreUtility;Language;Language.Intellisense;Text.UI;Text.UI.Wpf;Text.Logic;Text.Data" />
       <VsDll Include="Microsoft.VisualStudio.Shell.Framework;Microsoft.VisualStudio.Shell.15.0;Microsoft.VisualStudio.Interop;Microsoft.VisualStudio.Shell.Interop;envdte" />
       <Dependencies Include="@(FrameworkDll->'$(Framework)\%(Identity).dll');@(EditorDll->'$(Ide)\CommonExtensions\Microsoft\Editor\Microsoft.VisualStudio.%(Identity).dll');@(VsDll->'$(Ide)\PublicAssemblies\%(Identity).dll')" />
       <Dependencies Include="$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll;$(Ide)\CommonExtensions\Microsoft\LanguageServer\Microsoft.VisualStudio.LanguageServer.Client.dll" />
+      <RoslynDll Include="Microsoft.CodeAnalysis;Microsoft.CodeAnalysis.CSharp;Microsoft.CodeAnalysis.Workspaces;Microsoft.CodeAnalysis.Features;Microsoft.VisualStudio.LanguageServices" />
+      <Dependencies Include="@(RoslynDll->'$(Ide)\CommonExtensions\Microsoft\VBCSharp\LanguageServices\%(Identity).dll')" />
+      <Dependencies Include="$(Ide)\PublicAssemblies\System.Collections.Immutable.dll;$(Ide)\PublicAssemblies\Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime.dll" />
       <Source Include="*.cs" />
     </ItemGroup>
     <Csc Sources="@(Source)" References="@(Dependencies)" OutputAssembly="$(Stage)\Erlang.Net.VisualStudio.dll"
-         TargetType="Library" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
-    <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;[Content_Types].xml;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
+         TargetType="Library" Platform="AnyCPU" NoStandardLib="true" NoConfig="true" LangVersion="latest" Deterministic="true" Optimize="true" />
+    <Copy SourceFiles="extension.vsixmanifest;Erlang.pkgdef;..\..\..\LICENSE" DestinationFolder="$(Stage)" />
     <Copy SourceFiles="../../../docs/brand/erlang-net.png" DestinationFolder="$(ServerStage)" />
-    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Destination)\Erlang.Net.VS2026.vsix" Overwrite="true" />
+    <Exec Command="&quot;$(VsRoot)\MSBuild\Current\Bin\MSBuild.exe&quot; PackageVsix.proj /nologo /v:minimal &quot;/p:VSToolsPath=$(VsRoot)\MSBuild\Microsoft\VisualStudio\v18.0&quot; &quot;/p:VsRoot=$(VsRoot)&quot; &quot;/p:Stage=$(Stage)&quot; &quot;/p:PackageFile=$(Destination)\Erlang.Net.VS2026.vsix&quot;" />
   </Target>
 </Project>

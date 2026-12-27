@@ -1,10 +1,10 @@
 # Erlang.Net for Visual Studio and VS Code
 
-Open a pure Erlang project, inspect the functions in a module and debug the same code on CLR or BEAM. Both editors start Erlang.LanguageServer over standard input and output. Install .NET 10 x64 and make dotnet available to the editor process.
+Open a pure Erlang project, inspect the functions in a module and debug the same code on CLR or BEAM. Both editors start Erlang.LanguageServer over standard input and output. Install .NET 10 for your architecture and make dotnet available to the editor process.
 
 ## Visual Studio 2026
 
-Close Visual Studio and install the VisualStudio VSIX. After restarting, check Manage Extensions, then create an Erlang console project. The extension includes console, library and EUnit templates. Select a feed containing the matching Erlang.Net.Sdk before restoring. Build the generated project before starting the debugger. The editor targets the x64 18.x shell. An older shell cannot load this VSIX.
+Close Visual Studio and install the VisualStudio VSIX. After restarting, check Manage Extensions, then create an Erlang console project. The extension includes console, library and EUnit templates. Select a feed containing the matching Erlang.Net.Sdk before restoring. Build the generated project before starting the debugger. The editor targets the Windows x64 and ARM64 18.x shells. An older shell cannot load this VSIX.
 
 ## VS Code
 

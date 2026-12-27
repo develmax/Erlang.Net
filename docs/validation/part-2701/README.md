@@ -1,3 +1,5 @@
+Two independent branches used Part 2701. The managed OTP record follows. The [parallel main record](main.md) covers the embedding work and its own checks.
+
 # Part 2701 — Managed orddict, base64 and OTP contract replay
 
 Windows x64, OTP 29.2.1, ERTS 17.1.4. Source baseline 6c3c93a67d57d665c2fe204fcf587cb22eaf328f. SDK 10.0.404 from the parent directory because the exact 10.0.400 SDK was unavailable.

@@ -1,3 +1,5 @@
+Two independent branches used Part 2700. The managed OTP record follows. The [parallel main record](main.md) covers the embedding work and its own checks.
+
 # Part 2700 — Managed and BEAM contracts
 
 Windows x64, OTP 29.2.1, ERTS 17.1.4. Local base 89eb71df9. Compared the runtime and audit sources with main 7b5ecd59b. SDK 10.0.404 was invoked outside the checkout because the exact 10.0.400 SDK was unavailable.

@@ -23,7 +23,7 @@ The runtime includes Erlang terms, local processes and selective receive. See [C
 
 ## Developer handbook
 
-[Start here](docs/handbook/Home.md) · [Components](docs/handbook/Components.md) · [Six executable sketches](docs/handbook/Cookbook.md) · [Release engineering](docs/handbook/Releases.md) · [Wiki](https://github.com/develmax/Erlang.Net/wiki) · [Pages](https://develmax.github.io/Erlang.Net/)
+[Start here](docs/handbook/Home.md) · [Erlang.Net Web roadmap](docs/implementation-roadmap.md#erlangnet-web-roadmap) · [Components](docs/handbook/Components.md) · [Six executable sketches](docs/handbook/Cookbook.md) · [Release engineering](docs/handbook/Releases.md) · [Wiki](https://github.com/develmax/Erlang.Net/wiki) · [Pages](https://develmax.github.io/Erlang.Net/)
 
 ## Pure Erlang projects
 
@@ -54,8 +54,13 @@ The build limits CPU use, increases the .NET thread stack and skips analyzers fo
 
 ## Explore the project
 
+- [Embed Erlang in C#](examples/Embedding) · Choose a syntax, run six independent examples or configure an existing .NET project.
+
+- [Inline Erlang with Roslyn](examples/InlineErlang) · Use `erl { ... }`, capture C# variables or implement a partial method.
+- [Embedded Erlang in C# step by step](examples/HybridBasics) · Start with an expression, receive a message, then greet a caller and stop.
+- [Four runnable scheduler projects](examples/Schedulers) · Reserve inventory, analyze logs, replay a booking race and switch a live ledger between policies.
 - [Build and test](docs/project-guide.md#build-and-test) · [Hybrid application example](examples/HelloHybrid) · [Project layout](docs/project-layout.md)
-- [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Module readiness](docs/MODULE_READINESS.md)
+- [Architecture](docs/architecture.md) · [Runtime library selection](docs/RUNTIME_LIBRARY_SELECTION.md) · [Scheduler strategies and live switching](docs/scheduler-strategies.md) · [Module readiness](docs/MODULE_READINESS.md)
 - [Compatibility](docs/COMPATIBILITY.md) · [Semantic differences](docs/semantic-differences.md) · [Progress](docs/PROGRESS.md) · [Next steps](docs/NEXT_STEPS.md) · [Changelog](CHANGELOG.md)
 
 ## Support development

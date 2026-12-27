@@ -5,7 +5,7 @@ using Markdig;
 const string source = "docs/handbook";
 const string site = "artifacts/handbook/site";
 const string wiki = "artifacts/handbook/wiki";
-string[] names = ["Home", "Applications", "Components", "Cookbook", "Editors", "Releases"];
+string[] names = ["Home", "Applications", "Components", "Cookbook", "Editors", "VisualStudio", "Releases"];
 if (!names.ToHashSet().SetEquals(Directory.GetFiles(source, "*.md").Select(path => Path.GetFileNameWithoutExtension(path))))
     throw new InvalidDataException(HandbookErrors.Chapter);
 Directory.CreateDirectory(site);

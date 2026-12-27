@@ -18,6 +18,11 @@ internal sealed class RuntimeSchedulerLane(int identity)
     internal LinkedList<RuntimeProcessTaskScheduler> Ordinary { get; } = new();
     internal LinkedList<RuntimeProcessTaskScheduler> Cleanup { get; } = new();
 
+    private LinkedList<RuntimeProcessTaskScheduler>[]? stealOrder;
+
+    internal LinkedList<RuntimeProcessTaskScheduler>[] StealOrder =>
+        stealOrder ??= [Cleanup, Maximum, High, Ordinary];
+
     internal bool Empty => Maximum.Count == 0 && High.Count == 0 && Ordinary.Count == 0 && Cleanup.Count == 0 && Auxiliary420.Count == 0;
 
     internal LinkedList<RuntimeProcessTaskScheduler> Queue(ProcessSchedulingPriority priority) => priority switch

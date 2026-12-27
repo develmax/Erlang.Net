@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.TextManager.Interop;
 
@@ -11,7 +13,7 @@ namespace Erlang.Net.VisualStudio;
 [Guid("31F10427-B9D2-48DA-94CF-9C539AD92B92")]
 [ProvideToolWindow(typeof(ProcessWindow))]
 [ProvideToolWindow(typeof(ObserverWindow))]
-public sealed class ErlangDebugPackage : Package
+public sealed class ErlangDebugPackage : AsyncPackage
 {
     internal static void ShowProcesses(IServiceProvider services, bool observer = false)
     {
@@ -32,9 +34,10 @@ public sealed class ErlangDebugPackage : Package
         }
     }
 
-    protected override void Initialize()
+    protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress<ServiceProgressData> progress)
     {
-        base.Initialize();
+        await base.InitializeAsync(cancellationToken, progress);
+        await JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
         ((IServiceContainer)this).AddService(typeof(ErlangDebugLanguage), new ErlangDebugLanguage(), true);
     }
 }

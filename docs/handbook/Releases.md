@@ -75,7 +75,7 @@ The generated C# still needs a C# build environment. To reproduce a native packa
 | Workflow filename | delivery.yml |
 | Environment | release |
 
-The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce 4.1.0 with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio needs the extensibility workload and [VsixPublisher](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). The Visual Studio job exchanges the GitHub identity at the versioned Marketplace token endpoint used by [vsce 4.1.0](https://github.com/microsoft/vscode-vsce/blob/v4.1.0/src/oidc.ts). It passes the masked short-lived credential directly to VsixPublisher for that invocation. Check the activation window shown by each service when creating a new policy.
+The NuGet job exchanges the GitHub identity using [NuGet/login](https://github.com/NuGet/login). VS Code uses Node 22 and [vsce 4.1.0 with OIDC](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Visual Studio builds need the extensibility workload. Uploads pin the signed Microsoft.VSSDK.BuildTools 18.12.1606 package because [18.13.1091 rejects valid sessions](https://github.com/madskristensen/publish-marketplace/issues/4). The pinned tool is [VsixPublisher](https://learn.microsoft.com/visualstudio/extensibility/visualstudio-extensibility/ship/publish-via-command-line). The Visual Studio job exchanges the GitHub identity at the versioned Marketplace token endpoint used by [vsce 4.1.0](https://github.com/microsoft/vscode-vsce/blob/v4.1.0/src/oidc.ts). It passes the masked short-lived credential directly to VsixPublisher for that invocation. Check the activation window shown by each service when creating a new policy.
 
 ### Optional fallback
 
@@ -119,3 +119,9 @@ Publishing across registries is not atomic. Record which destinations succeeded.
 ## Documentation hosting
 
 Enable Pages with GitHub Actions as its source. Enable Wiki and initialize it once with a Home page if the wiki repository is empty. The documentation workflow builds a preview on pull requests and deploys on main. The Wiki job replaces generated chapters including Home and preserves unrelated pages. Run the handbook workflow from main after enabling either destination.
+
+### Visual Studio recovery from a GitHub release
+
+Push a fresh lightweight tag such as `vX.Y.Z-vsretry.1` on the reviewed recovery workflow commit. Only the Visual Studio publisher runs. The original lightweight version tag must be on main. The job downloads the published VSIX and listing manifest, checks both against SHA256SUMS and reads the overview from the original commit. It rejects mismatched identities and versions. Check the existing listing before each retry. Use a new attempt number only for workflow changes. For credential changes rerun the failed job. Keep both the original release and its tag intact.
+
+Visual Studio packages must include the VSSDK installer manifest, catalog and expanded templates. Keep the VSIX author set to the Marketplace display name `Erlang.Net`. The publishing manifest uses the publisher ID `erlang-net`. Recovery requires a valid, unpublished VSIX. Version 0.1.1 was a one-time exception. Its GitHub asset predates the packaging fix. Use [Marketplace](https://marketplace.visualstudio.com/items?itemName=erlang-net.ErlangNet) for installation.

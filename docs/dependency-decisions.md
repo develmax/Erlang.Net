@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[PR 175 integration](validation/merge-pr-175/README.md) uses the repository’s existing .NET scheduler strategies, inline compiler, Roslyn integration and embedding examples from main. The runtime continues to enforce the selected backend policy. The replay scripts use Python and PowerShell standard libraries. This integration adds no third-party runtime or package dependency. The repository code remains under Apache-2.0.
+
 [Part 2746](validation/part-2746/README.md) uses the Apache-2.0 OTP 29.2.1 stdlib sources for sets, dict, gb_trees, gb_sets, array, calendar, digraph and digraph_utils, the ERTS hash table implementation and the Windows time conversion routines as references. Generic CLR containers hide the exposed Erlang representations, equality rules, insertion order, callback order and ETS ownership. The C# implementations use existing Erlang terms, module selection, registered primitives and .NET time-zone support. The BEAM line-table recipes and guarded literal lookup reuse the runtime's process heap and identity checks. The reference suites run from the pinned checkout during validation. No new third-party runtime dependency was added.
 
 [Part 2745](validation/part-2745/README.md) uses OTP 29.2.1 lib/stdlib/src/gen.erl, maps.erl, lib/kernel/src/kernel_refc.erl, sys_core_fold.erl and the ERTS Windows loader as behavioral references. Generic actor frameworks cannot supply the existing PID, alias, monitor and term identities. The implementations reuse those facilities, the BEAM source table and .NET encodings and Windows diagnostics. The upstream Apache-2.0 suite sources are extracted from the pinned Git tag only for comparisons. No new third-party runtime package or embedded OTP helper is required by the strict probes. For queue.erl the existing reviewed guest registration preserves term identity. A separate CLR queue would not retain the exposed Erlang tuple and list edges. The validation uses erts_debug:same/2 and the existing .NET sampling tools.
@@ -33,6 +35,10 @@
 [Part 2731](validation/part-2731/README.md) reuses the existing Apache-2.0 process collector, BEAM interpreter and NIF loader. Windows drive-relative resolution uses System.IO.Path.GetFullPath in the existing .NET runtime. No additional package or third-party implementation was imported. The installed OTP 29.2.1 distribution served as the comparison oracle.
 
 The explicit proplists BEAM probe supplies the pinned sets image and maps provider. Both are existing dependencies. The managed orddict path reuses lists:ukeysort/2 and the runtime callback machinery. The managed base64 codec has no external dependencies. See [Part 2701](validation/part-2701/README.md).
+
+## Embedded C# expressions
+
+The inline project references the SDK Roslyn assemblies and the existing Erlang parser and evaluator. The existing Interop generator expects module-level functions and List inputs. The new emitter instead accepts inline expressions and typed IEnumerable inputs. No new third-party dependency or license. Editor providers use the existing VS Code and Visual Studio SDKs.
 
 ## Release tooling and handbook rendering
 
