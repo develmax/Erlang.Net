@@ -43,3 +43,17 @@ py -3 -B -m unittest discover -s tools/Validation/Erlang.CiReuse -p 'test_*.py' 
 ```
 
 The isolated reproduction had one failure and one error among 26 cases. After updating the caller, all 26 passed. The local harness ran the source-binding cases first because environment restoration by another test can drop empty Git configuration values from a Windows child process. An initial sparse checkout also omitted historical files under `docs/validation/native-gc825`. The full input set was present for the successful validation. This passive check did not launch the async observer or a native fixture. Remote workflow conclusions remain separate.
+
+## Monitor input after the caller update
+
+The [catalog run on 8c839b16](https://github.com/develmax/Erlang.Net/actions/runs/52140087140/job/161226921979) passed the async caller check. The independent source check found a stale script digest in the monitor input. The downloaded validation-catalog archive matched GitHub's SHA-256 `17b195ea661b6bbac57f355964c8ea684c4a2ee261c41975c3079a06c883c7c6`. Its source-plan566 report identified one failed plan out of thirteen. The earlier source checks on the developer machine preceded the caller edit.
+
+The [new snapshot](monitor-caller-source.json) records its [predecessor](../monitor-current-source.json) and preserves its ordered set of 538 paths. Only `tools/validate-async-microstates.ps1` changed bytes. Its old SHA-256 matched the parent of the caller edit. The new digest is `3656456460ADFD30F3847CF82FAAE77D404AAF93FD3F6DBBD22D43601646F977`. The monitor input points to the new file. The owned-guest, pending-varargs and reallocation consumers and two workflow pins follow the new hashes and lengths. Checkout attributes preserve the raw JSON on Windows.
+
+Reproduce in a fresh checkout with all historical evidence present. From the repository root run
+
+```powershell
+py -3 -B docs/validation/merge-pr-175/admission.py artifacts/monitor-caller
+```
+
+An intermediate local run with only the monitor entry updated correctly rejected both dependent inputs. After updating the chain, all 13 plans, 5,465 raw evidence bindings and 5,003 resource dependencies passed on Windows. These checks do not build or execute a native fixture. The production source tree, validation rules and compatibility ledger are unchanged.
