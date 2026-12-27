@@ -32,5 +32,13 @@ public enum RuntimeManagedLibraryStage456
     ErlInternal,
     Gen,
     ProcLib,
-    KernelRefc
+    KernelRefc,
+    Sets,
+    Dict,
+    GbTrees,
+    GbSets,
+    Calendar,
+    Array,
+    Digraph,
+    DigraphUtils
 }

@@ -85,10 +85,26 @@ public sealed partial class ProcessRuntime
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.OtpInternal);
                 if (libraries.Modules.Any(choice => choice.Module == ErlInternalNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlInternal);
+                if (libraries.Modules.Any(choice => choice.Module == CalendarLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Calendar);
+                if (libraries.Modules.Any(choice => choice.Module == DigraphLibraryNames.Graph && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Digraph);
+                if (libraries.Modules.Any(choice => choice.Module == DigraphLibraryNames.Utilities && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.DigraphUtils);
                 if (libraries.Modules.Any(choice => choice.Module == Base64Names.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Base64);
                 if (libraries.Modules.Any(choice => choice.Module == OrddictNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Orddict);
+                if (libraries.Modules.Any(choice => choice.Module == ArrayNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Array);
+                if (libraries.Modules.Any(choice => choice.Module == GbSetsNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.GbSets);
+                if (libraries.Modules.Any(choice => choice.Module == GbTreesNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.GbTrees);
+                if (libraries.Modules.Any(choice => choice.Module == DictNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Dict);
+                if (libraries.Modules.Any(choice => choice.Module == SetsNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Sets);
                 if (libraries.Modules.Any(choice => choice.Module == RpcLibraryModuleNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                 {
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Rpc);

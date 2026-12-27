@@ -22,6 +22,15 @@ public sealed class RuntimeModuleSelection
         }
         if (requested.Distinct(StringComparer.Ordinal).Count() != requested.Length)
             throw new ArgumentException(LibrarySelectionNames.Request, nameof(dependencies));
+        if (backend == RuntimeModuleBackend.Managed && module == DigraphLibraryNames.Graph
+            && !DigraphLibraryNames.GraphDependencies.All(value => requested.Contains(value, StringComparer.Ordinal)))
+            throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));
+        if (backend == RuntimeModuleBackend.Managed && module == DigraphLibraryNames.Utilities
+            && !DigraphLibraryNames.UtilityDependencies.All(value => requested.Contains(value, StringComparer.Ordinal)))
+            throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));
+        if (backend == RuntimeModuleBackend.Managed && module == CalendarLibraryNames.Module
+            && !CalendarLibraryNames.Required.All(value => requested.Contains(value, StringComparer.Ordinal)))
+            throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));
         if (backend == RuntimeModuleBackend.Managed && module == StringFloatNativeNames.Module
             && !LibrarySelectionNames.StringDependencies.All(value => requested.Contains(value, StringComparer.Ordinal)))
             throw new ArgumentException(LibrarySelectionNames.Dependency, nameof(dependencies));

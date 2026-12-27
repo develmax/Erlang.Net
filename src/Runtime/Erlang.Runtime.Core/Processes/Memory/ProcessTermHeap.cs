@@ -497,7 +497,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             throw new InvalidOperationException(CellStorageNames.GateRequired);
         ObjectDisposedException.ThrowIf(closing && frames.Count == 0, this);
         if (LiteralDomain800 is { IsSealed800: true }) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
-        using ModuleLiteralRoots? literalChildren = children.Length == 0 ? null
+        using ModuleLiteralRoots? literalChildren = children.Length == 0 || HasEmptyPairCapture(children) ? null
             : ModuleLiteralRoots.Capture801(this, new TupleTerm(children));
         if (literalChildren is not null) literalBlockRoots801.EnsureCapacity(checked(literalBlockRoots801.Count + 1));
         numeric ??= [];

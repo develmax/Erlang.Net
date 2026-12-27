@@ -32,6 +32,7 @@ var dependencies = new Dictionary<string, string[]>
     ["dets_server"] = ["gen_server", "supervisor", "ets"],
     ["dets_sup"] = ["supervisor"],
     ["code_server"] = ["maps"],
+    ["calendar"] = Required("CalendarLibraryNames"),
     ["code"] = Required("CodeLibraryDependencies"),
     ["dets"] = Required("DetsLibraryModuleNames"),
     ["io"] = Required("IoLibraryDependencies"),
@@ -82,7 +83,12 @@ var libraryRoot = Path.Combine(Path.GetDirectoryName(admission)!, "installed", "
 Dictionary<string, string>? pinnedImages = null;
 if (args is ["--contracts", var repository, var inputs, var report])
 {
-    libraryRoot = Path.Combine(repository, "src", "Otp", "Original");
+    libraryRoot = Path.Combine(
+        repository,
+        "src",
+        "Otp",
+        "Original"
+    );
     pinnedImages = Directory.EnumerateFiles(libraryRoot, "*.beam", SearchOption.AllDirectories)
         .Where(path => Path.GetFileName(Path.GetDirectoryName(path)) is "Otp" or "ebin")
         .ToDictionary(path => Path.GetFileNameWithoutExtension(path), StringComparer.Ordinal);

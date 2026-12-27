@@ -1,5 +1,7 @@
 # Next steps
 
+Continue from [Part 2746](validation/part-2746/README.md). Check the process memory and reduction changes against identical entry paths in OTP and Erlang.Net. Include exception and dictionary fragments, minor promotion, heap minima, signal delivery, process info and scheduler observations. Keep [all inherited cases](remaining-work/divergences.json) and raw failed comparisons. Then integrate sets of sets, compiler syntax trees and filesystem dependencies as described in the [backlog](remaining-work/AUTONOMOUS_PROGRESS.md).
+
 Continue from [Part 2745](validation/part-2745/README.md). Integrate sets, dict, gb_trees, gb_sets, array, calendar and the two digraph modules. Validate their ETS traversal dependencies before accepting graph order. Use the [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) for the process dictionary, heap promotion, trace and loader work. Keep exercising the stripped builds after each registration change. Preserve the queue and node discovery controls when changing heap storage. Investigate the recorded cold-start timeout of the maps and proplists workload across builds.
 
 Continue the [managed OTP work queue](remaining-work/AUTONOMOUS_PROGRESS.md) from [Part 2744](validation/part-2744/README.md). Enforce managed-only execution at startup and during dynamic loading. Validate the gen and proc_lib dependency chain, kernel_refc and NIF loading diagnostics against OTP 29.2.1. Reconcile process memory and remaining selectors with ERTS.

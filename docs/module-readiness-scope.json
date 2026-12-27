@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2744/full.json",
+  "ComparisonTestReport": "validation/part-2745/full.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -265,7 +265,8 @@
         "Part 2650. Offline OTP 29.2.1 NuGet delivery and project resolution for Managed, Clr and Beam, with per-module backend snapshots. Package inventory is independent of execution coverage.",
         "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency.",
         "Part 2744. Local PID, registered name and alias publication rechecks sender lifetime under the process table lock. A resumed host callback cannot enqueue after sender DOWN. Both mailbox modes retain shared backing through collection and retire it after teardown.",
-        "Part 2745. Managed-only VMs reject interpreter and external command entry. Windows loader diagnostics now match 41 missing-path and call-form cases on each execution route. Pending upgrades remain open."
+        "Part 2745. Managed-only VMs reject interpreter and external command entry. Windows loader diagnostics now match 41 missing-path and call-form cases on each execution route. Pending upgrades remain open.",
+        "Part 2746. Preserve ETS collision positions and selection direction, use the active Windows time-zone rule across equivalent years, materialize BEAM line entries from cached runes and avoid redundant literal-root scans under ownership checks."
       ],
       "Id": "Runtime",
       "TestPrefixes": [
@@ -741,7 +742,8 @@
         "Part269: Main6485/6485/full and59halt/packageguards, old6484 ordered names exact. Runtime-owned bounded pending distribution typed resources/generations/real owner death+halt+dispose cleanup, eighteen source paths; kernel role/admission/connected transport absent/no Core registrations. Separate Windows allocation8tool and node identity19tool (3transitions+pending1) source/target/controlled Main checks pass; nativefour pending. Actual old report selfhash defect reproduced/new root-only exclusion passes; raw native268 mismatch retained. Original2675774+fd8 verifies separately from failedCI2676483/6484 allocation12688/4096; CI2686484/full andnative9 observations archived, known-list/bound-target direct-fold hypotheses contradicted. Registry493/erlang33595.4% presence; whole module/resources/distribution/performance partial.",
         "Part270: Main6496 tests pass; initial integration failed at Roslyn OOM during HelloHybrid rebuild, preserved unchanged. Exact integration suffix resumed separately, cumulative completion verified; no single uninterrupted full-pass claim. Filtering precisely eleven new oracle cases preserves allold6485 ordered names;59 halt/package child controls separately verified. Source-guided PID serial/number/node/creation order and Unicode identifier names; six actual old failures and eleven repaired isolated passes. Native269 original5774+fd8/full exact historical rows, CI6485/full, four node observations and eight-process648sample allocation diagnostic archived. New270 original5785+fd8 and same-head CI pending publication; CI267 allocation failure cause remains unproved. Registry493/erlang335 of35195.4% presence only; whole module/distribution/physical/resources/upstream/performance partial.",
         "Part302: reviewed original-only raw on_load collection/typed-guard tooling; actual installed18-input closure,35 passive decoder and report-budget controls pass. Nine new original VM observations pending; no SDK comparison or runtime/compiler/test source change. Reuse published3016621/full/post-full trusted-native; registry503/erlang345, delta0 from immutable301. Source plan36F3 and separate execution seal97C447 are preserved.",
-        "Part304: passive oracle stack-schema repair accepts pinned valid function frames without changing raw observations or expectations; stack16/decoder35/report controls and same-raw9 local/independent review pass, certain/hypotheses matched. Failed302 workflow remains FAILED; no original rerun, SDK comparison or runtime change. Reuse published3036622/full/native/CI; registry503/erlang345 delta0 from immutable303."
+        "Part304: passive oracle stack-schema repair accepts pinned valid function frames without changing raw observations or expectations; stack16/decoder35/report controls and same-raw9 local/independent review pass, certain/hypotheses matched. Failed302 workflow remains FAILED; no original rerun, SDK comparison or runtime change. Reuse published3036622/full/native/CI; registry503/erlang345 delta0 from immutable303.",
+        "Part 2746. Replay 7,061 collection cases, 713 calendar rows per zone and 954 graph rows per route with upstream suites, 358 runtime observations, 19 memory controls and related sender and copying regressions."
       ],
       "Id": "Differential validation",
       "TestPrefixes": [
@@ -977,7 +979,8 @@
       "Implemented": [
         "Explicit VM + stdlib project dependency and preserved runtime assembly name",
         "Part520: math managed registration grows1->26 MFAs with explicit managed/original selection; 44 affected groups and the same248 original outcomes plus five stack profiles pass. Universal numerical/platform acceptance remains pending.",
-        "Part 2745. Carry opt-in managed-only selection through VM startup, manifests and dynamic publication. The first violation remains observable. Mixed startup is still available."
+        "Part 2745. Carry opt-in managed-only selection through VM startup, manifests and dynamic publication. The first violation remains observable. Mixed startup is still available.",
+        "Part 2746. Allow explicit managed, BEAM and mixed graph selection and validate stripped collection, calendar and graph execution without retained helper images."
       ],
       "TestPrefixes": [
         "runtime/library-selection/",
@@ -1001,7 +1004,8 @@
         "Unicode: complete optional 22-export managed surface beside original Erlang; focused acceptance tracked separately in validation/unicode-port-20261104/PUBLICATION.md. No default MFA or whole-contract status promotion.",
         "Part573: all71 string exports retain explicit C# and original Erlang/BEAM selection, source-correct errors/stacks and cooperative traversal checkpoints. Same-source8522 complete outcomes and six depth profiles independently match each backend;9706 full tests pass. Default registration and compatibility classifications are unchanged.",
         "PR113:36 explicitly selectable timer exports; unchanged original Erlang/BEAM retained. Focused Windows comparisons are finite; no universal compatibility or full-regression promotion.",
-        "Part 2745. Explicit gen selection exposes 30 exports with independent proc_lib selection. The stripped run matched 70 rows. Managed and BEAM mixed runs matched 431 rows each. Guest queue:in/2 and queue:out/1 retain the tested payload and tail edges. See validation/part-2745/gen and validation/part-2745/queue."
+        "Part 2745. Explicit gen selection exposes 30 exports with independent proc_lib selection. The stripped run matched 70 rows. Managed and BEAM mixed runs matched 431 rows each. Guest queue:in/2 and queue:out/1 retain the tested payload and tail edges. See validation/part-2745/gen and validation/part-2745/queue.",
+        "Part 2746. Add all 255 non-metadata exports of sets, dict, gb_sets, gb_trees, array, calendar, digraph and digraph_utils. See validation/part-2746 for representations, differential coverage and remaining limits."
       ],
       "TestPrefixes": [
         "otp/code/",

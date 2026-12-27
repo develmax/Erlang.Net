@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10794,
+  "Blocks": [],
+  "ExactCases": [
+    "otp/digraph-and-digraph_utils-managed-only",
+    "otp/digraph-and-digraph_utils-mixed-selections",
+    "otp/digraph-and-digraph_utils-original-beam",
+    "runtime/calendar/beam-original-terms-and-complete-stacks",
+    "runtime/calendar/explicit-dependencies-and-no-fallback",
+    "runtime/calendar/managed-only-without-beam-input",
+    "runtime/calendar/managed-original-terms-and-complete-stacks",
+    "runtime/calendar/utc-and-local-bif-rule-across-equivalent-years",
+    "runtime/ets-select-hash-chains-and-graph-traversal",
+    "runtime/queue/core/shared-payload-and-tails-after-collection"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/calendar/managed-original-terms-and-complete-stacks",
+      "Status": "Passed",
+      "Milliseconds": 4244
+    },
+    {
+      "Name": "runtime/calendar/beam-original-terms-and-complete-stacks",
+      "Status": "Passed",
+      "Milliseconds": 4042
+    },
+    {
+      "Name": "runtime/calendar/managed-only-without-beam-input",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/calendar/utc-and-local-bif-rule-across-equivalent-years",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/calendar/explicit-dependencies-and-no-fallback",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/ets-select-hash-chains-and-graph-traversal",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "otp/digraph-and-digraph_utils-managed-only",
+      "Status": "Passed",
+      "Milliseconds": 891
+    },
+    {
+      "Name": "otp/digraph-and-digraph_utils-original-beam",
+      "Status": "Passed",
+      "Milliseconds": 5954
+    },
+    {
+      "Name": "otp/digraph-and-digraph_utils-mixed-selections",
+      "Status": "Passed",
+      "Milliseconds": 10089
+    },
+    {
+      "Name": "runtime/queue/core/shared-payload-and-tails-after-collection",
+      "Status": "Passed",
+      "Milliseconds": 8902
+    }
+  ]
+}

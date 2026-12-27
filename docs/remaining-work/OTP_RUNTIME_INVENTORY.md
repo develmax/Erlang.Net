@@ -9,13 +9,13 @@ The installed distribution has **36 library directories**, 35 application descri
 | Measure | Count |
 | --- | ---: |
 | Complete C# ports with separate standalone acceptance | 0 |
-| Partially managed modules with direct C# registrations | 43 |
-| Complete nonempty registration sets within those modules | 40 |
+| Partially managed modules with direct C# registrations | 51 |
+| Complete nonempty registration sets within those modules | 48 |
 | Generated C# modules selected by the measured profiles | 0 |
-| BEAM-only at the public module boundary | 1278 |
+| BEAM-only at the public module boundary | 1270 |
 | Primary modules missing both direct registration and packaged image | 0 |
-| Direct registered MFA union across separate profiles | 1779 |
-| Primary MFA without a direct registration | 41590 |
+| Direct registered MFA union across separate profiles | 2034 |
+| Primary MFA without a direct registration | 41335 |
 | Verified compatible in the readiness ledger | 180 |
 | Known divergence in the readiness ledger | 24 |
 | Unverified, excluding known divergences | 43165 |
@@ -71,7 +71,7 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 | snmp | 5.20.7 | 90 | 90 | 1540 | 0 | 0 | 90 | 0 | 0 |
 | ssh | 6.1.1 | 43 | 43 | 597 | 0 | 0 | 43 | 0 | 0 |
 | ssl | 11.8.1 | 78 | 78 | 1091 | 0 | 0 | 78 | 0 | 0 |
-| stdlib | 8.1.3 | 98 | 98 | 2507 | 940 | 28 | 70 | 97 | 11 |
+| stdlib | 8.1.3 | 98 | 98 | 2507 | 1195 | 36 | 62 | 97 | 11 |
 | syntax_tools | 4.1.1 | 9 | 9 | 424 | 4 | 1 | 8 | 0 | 0 |
 | tftp | 1.4 | 8 | 8 | 51 | 0 | 0 | 8 | 0 | 0 |
 | tools | 4.2.3 | 16 | 16 | 379 | 0 | 0 | 16 | 0 | 0 |
@@ -86,10 +86,15 @@ Each column describes a separately measured profile. The union counts each MFA o
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | application | 39 | 0 | 9 | 39 | 0 | 0 | 39 | 0 | 0 |
 | application_controller | 46 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
+| array | 50 | 0 | 0 | 50 | 0 | 0 | 50 | 0 | 0 |
 | base64 | 13 | 0 | 0 | 13 | 0 | 0 | 13 | 0 | 0 |
 | binary | 31 | 31 | 31 | 31 | 0 | 0 | 31 | 31 | 0 |
+| calendar | 36 | 0 | 0 | 36 | 0 | 0 | 36 | 0 | 0 |
 | code | 69 | 0 | 0 | 0 | 69 | 0 | 69 | 0 | 0 |
 | dets | 64 | 0 | 0 | 0 | 64 | 0 | 64 | 0 | 0 |
+| dict | 21 | 0 | 0 | 21 | 0 | 0 | 21 | 0 | 0 |
+| digraph | 34 | 0 | 0 | 34 | 0 | 0 | 34 | 0 | 0 |
+| digraph_utils | 18 | 0 | 0 | 18 | 0 | 0 | 18 | 0 | 0 |
 | erl_anno | 19 | 0 | 0 | 19 | 0 | 0 | 19 | 0 | 0 |
 | erl_comment_scan | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 0 | 0 |
 | erl_ddll | 18 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
@@ -102,6 +107,8 @@ Each column describes a separately measured profile. The union counts each MFA o
 | erts_internal | 99 | 8 | 8 | 99 | 0 | 42 | 99 | 0 | 0 |
 | ets | 76 | 0 | 0 | 76 | 0 | 51 | 76 | 0 | 0 |
 | file | 69 | 0 | 0 | 69 | 0 | 0 | 69 | 0 | 0 |
+| gb_sets | 42 | 0 | 0 | 42 | 0 | 0 | 42 | 0 | 0 |
+| gb_trees | 31 | 0 | 0 | 31 | 0 | 0 | 31 | 0 | 0 |
 | gen | 30 | 0 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
 | gen_event | 44 | 0 | 0 | 44 | 0 | 0 | 44 | 0 | 0 |
 | gen_server | 42 | 0 | 10 | 42 | 0 | 0 | 42 | 0 | 0 |
@@ -121,6 +128,7 @@ Each column describes a separately measured profile. The union counts each MFA o
 | queue | 38 | 38 | 38 | 38 | 0 | 0 | 38 | 38 | 0 |
 | records | 8 | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
 | rpc | 35 | 0 | 2 | 35 | 0 | 0 | 35 | 0 | 0 |
+| sets | 23 | 0 | 0 | 23 | 0 | 0 | 23 | 0 | 0 |
 | string | 71 | 1 | 1 | 71 | 0 | 0 | 71 | 0 | 0 |
 | supervisor | 24 | 0 | 14 | 24 | 0 | 0 | 24 | 0 | 0 |
 | sys | 37 | 0 | 2 | 37 | 0 | 0 | 37 | 0 | 0 |
@@ -128,11 +136,11 @@ Each column describes a separately measured profile. The union counts each MFA o
 | unicode | 22 | 0 | 0 | 22 | 0 | 0 | 22 | 0 | 0 |
 | unicode_util | 20 | 0 | 0 | 20 | 0 | 0 | 20 | 0 | 0 |
 
-Managed startup accepted 37 of 40 recognized choices together. The runtime assembly contains 2 BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.
+Managed startup accepted 45 of 48 recognized choices together. The runtime assembly contains 2 BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.
 
-Strict Managed-only startup selected 37 modules with no recorded violation through startup. No export invocation is implied.
+Strict Managed-only startup selected 45 modules with no recorded violation through startup. No export invocation is implied.
 
-- `code` needs selections for `beam_lib`, `code_server`, `erl_features`, `erl_prim_loader`, `filename`, `gb_sets`, `gb_trees`, `init`, `io`, `io_lib`, `os`, `zlib`.
+- `code` needs selections for `beam_lib`, `code_server`, `erl_features`, `erl_prim_loader`, `filename`, `init`, `io`, `io_lib`, `os`, `zlib`.
 - `dets` needs selections for `dets_server`, `dets_sup`, `io`, `io_lib`, `qlc`.
 - `io` needs selections for `erl_parse`, `erl_scan`, `io_lib`, `net_kernel`.
 
@@ -145,23 +153,23 @@ Strict Managed-only startup selected 37 modules with no recorded violation throu
 
 ## Dependencies
 
-The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1277 modules with registration gaps into 958 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
+The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1269 modules with registration gaps into 950 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
 
 | Missing dependency | Callers | Missing direct MFA | Prerequisite modules | Group |
 | --- | ---: | ---: | ---: | ---: |
-| io_lib | 358 | 68 | 5 | 104 |
-| wxe_util | 238 | 33 | 6 | 105 |
-| filename | 195 | 19 | 2 | 104 |
-| os | 114 | 20 | 1 | 104 |
-| wxWindow | 105 | 201 | 2 | 106 |
-| wxEvtHandler | 88 | 7 | 1 | 105 |
-| inet | 77 | 99 | 12 | 104 |
-| sets | 76 | 23 | 0 | 1 |
-| filelib | 74 | 24 | 6 | 104 |
-| re | 69 | 15 | 0 | 2 |
-| erl_scan | 64 | 16 | 2 | 104 |
-| erl_parse | 61 | 24 | 4 | 104 |
-| init | 59 | 23 | 8 | 104 |
-| wxEvent | 58 | 10 | 1 | 105 |
-| wx | 52 | 23 | 4 | 105 |
-| calendar | 46 | 36 | 0 | 3 |
+| io_lib | 358 | 68 | 5 | 96 |
+| wxe_util | 238 | 33 | 6 | 97 |
+| filename | 195 | 19 | 2 | 96 |
+| os | 114 | 20 | 1 | 96 |
+| wxWindow | 105 | 201 | 2 | 98 |
+| wxEvtHandler | 88 | 7 | 1 | 97 |
+| inet | 77 | 99 | 12 | 96 |
+| filelib | 74 | 24 | 4 | 96 |
+| re | 69 | 15 | 0 | 1 |
+| erl_scan | 64 | 16 | 2 | 96 |
+| erl_parse | 61 | 24 | 4 | 96 |
+| init | 59 | 23 | 8 | 96 |
+| wxEvent | 58 | 10 | 1 | 97 |
+| wx | 52 | 23 | 4 | 97 |
+| snmp_misc | 45 | 46 | 6 | 334 |
+| wxControl | 43 | 184 | 3 | 99 |

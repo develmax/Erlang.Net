@@ -465,6 +465,11 @@ Test(Erlang.Tests.CodeBackendNames.Managed, () => Erlang.Tests.CodeBackendChecks
 Test(Erlang.Tests.CodeBackendNames.Beam, () => Erlang.Tests.CodeBackendChecks.Run(false));
 Test(Erlang.Tests.CodeBackendNames.Refusals, Erlang.Tests.CodeBackendChecks.CheckRefusals);
 Test(Erlang.Tests.CodeBackendNames.Native, Erlang.Tests.CodeBackendChecks.CheckNativeProfile);
+Test(Erlang.Tests.CalendarBackendNames.Managed, () => Erlang.Tests.CalendarBackendChecks.Paired(true));
+Test(Erlang.Tests.CalendarBackendNames.Beam, () => Erlang.Tests.CalendarBackendChecks.Paired(false));
+Test(Erlang.Tests.CalendarBackendNames.ManagedOnly, Erlang.Tests.CalendarBackendChecks.ManagedOnly);
+Test(Erlang.Tests.CalendarBackendNames.ClockRule, Erlang.Tests.CalendarBackendChecks.ClockRules);
+Test(Erlang.Tests.CalendarBackendNames.Refusals, Erlang.Tests.CalendarBackendChecks.Refusals);
 Test(Erlang.Tests.UnicodeBackendNames.ManagedTest, () => Erlang.Tests.UnicodeBackendChecks.Run(true));
 Test(Erlang.Tests.UnicodeBackendNames.BeamTest, () => Erlang.Tests.UnicodeBackendChecks.Run(false));
 Test(Erlang.Tests.UnicodeBackendNames.RefusalTest, Erlang.Tests.UnicodeBackendChecks.Refusals);
@@ -1259,6 +1264,7 @@ Test(Erlang.Tests.EtsMatchNames.ResourcesTest, Erlang.Tests.EtsMatchChecks.Resou
 
 
 tests.Add((Erlang.Tests.EtsLookupOriginalNames.Test, Erlang.Tests.EtsLookupOriginalChecks.Run));
+tests.Add((Erlang.Tests.EtsTraversalOrderNames.Test, Erlang.Tests.EtsTraversalOrderChecks.Run));
 
 
 
@@ -3269,6 +3275,22 @@ Test(Erlang.Tests.LibraryBinaryNames.Test, Erlang.Tests.LibraryBinaryHostChecks.
 Test(Erlang.Tests.LibraryCollectionsNames.Test, Erlang.Tests.LibraryCollectionsHostChecks.Run);
 
 Test(Erlang.Tests.LibraryCollectionsNames.Refusals, Erlang.Tests.LibraryCollectionsHostChecks.InvalidSelections);
+
+Erlang.Tests.ManagedSetsChecks.Register(Test);
+
+Erlang.Tests.ManagedDictChecks.Register(Test);
+
+Erlang.Tests.ManagedGbTreesChecks.Register(Test);
+Erlang.Tests.ManagedGbSetsChecks.Register(Test);
+Erlang.Tests.ManagedArrayChecks.Register(Test);
+Test(Erlang.Tests.DigraphContractNames.RefusalTest, Erlang.Tests.DigraphBackendChecks.Refusals);
+
+Test(Erlang.Tests.DigraphContractNames.ManagedTest, Erlang.Tests.DigraphBackendChecks.Managed);
+
+Test(Erlang.Tests.DigraphContractNames.BeamTest, Erlang.Tests.DigraphBackendChecks.Beam);
+
+Test(Erlang.Tests.DigraphContractNames.MixedTest, Erlang.Tests.DigraphBackendChecks.Mixed);
+
 
 Test(Erlang.Tests.BeamCollectionFloatControlNames.LocalStale, Erlang.Tests.BeamCollectionFloatControlChecks.LocalCallStale);
 

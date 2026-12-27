@@ -1,0 +1,246 @@
+{
+  "fixture": "626E270E80D760193B43815F607B72DF0A5CFE9167FAAC15A87F0CCAE3EDF864",
+  "probe": "71547C9832A6661CCC0B7CE170BB2B4F0B70CCF3AD5F0931543E8C31C9EECEAD",
+  "trials": [
+    {
+      "phase": "earlier",
+      "processors": 16,
+      "assemblies": {
+        "Erlang.Tests": "4FC3A5B7253DE6747F18383B2409CBEF8660F145C1B0B165F8461BED7DC2D8A5",
+        "Erlang.Runtime": "1AFE6C2CD2DBB713C62DDAA6C47FC28A4C1FF8B19BA427551D157F51A0EA5F3D",
+        "Erlang.Terms": "58496922C9AD1A86B409C4F02FF8ADB07BA6F2828DA22EF1A0815A5A50679AD8",
+        "Erlang.Serialization": "A2AB340C40660BD4280ACD3374E14FC7A8B884DB8016D5038DDA0AA95E252AAB",
+        "Erlang.Beam.Format": "58B4D71C14D922F35820E7F0C8106DEBF481977F12CE0260D75BD62E47F0F6A3",
+        "Erlang.Otp.Stdlib": "C818A4F5DD90E57D5508FFBBAD75B44219AF2DBF551F0A35D593252AC4D97261",
+        "Erlang.Runtime.Beam": "84FAFDC3CE8409938A87B14ADC197DF176E604F6632AAF63982BDB93B11E67EF"
+      },
+      "calls": [
+        {
+          "mode": "Managed",
+          "elapsedMs": 2652.3,
+          "cpuMs": 4031.2,
+          "allocatedBytes": 369153776,
+          "processPeakBytes": 69386240
+        },
+        {
+          "mode": "Beam",
+          "elapsedMs": 12171.9,
+          "cpuMs": 18359.4,
+          "allocatedBytes": 2916320400,
+          "processPeakBytes": 69386240
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 7590.1,
+          "cpuMs": 11250.0,
+          "allocatedBytes": 2920483720,
+          "processPeakBytes": 69386240
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 3610.2,
+          "cpuMs": 6203.1,
+          "allocatedBytes": 2022047096,
+          "processPeakBytes": 69386240
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 6905.6,
+          "cpuMs": 9203.1,
+          "allocatedBytes": 2922616672,
+          "processPeakBytes": 69386240
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 4119.9,
+          "cpuMs": 5437.5,
+          "allocatedBytes": 2012393064,
+          "processPeakBytes": 69386240
+        }
+      ]
+    },
+    {
+      "phase": "current",
+      "processors": 16,
+      "assemblies": {
+        "Erlang.Tests": "E4A8BD4680E2DAAB6E72213B491A680ADA99AE33773AA265EBE602445696384B",
+        "Erlang.Runtime": "243194CEB7B7D08B41826E2E9A0D30E3A3B0787C3EAF28AEA14F7101DFEBAB2F",
+        "Erlang.Terms": "58496922C9AD1A86B409C4F02FF8ADB07BA6F2828DA22EF1A0815A5A50679AD8",
+        "Erlang.Serialization": "A2AB340C40660BD4280ACD3374E14FC7A8B884DB8016D5038DDA0AA95E252AAB",
+        "Erlang.Beam.Format": "58B4D71C14D922F35820E7F0C8106DEBF481977F12CE0260D75BD62E47F0F6A3",
+        "Erlang.Otp.Stdlib": "6AFB74BD1D9B0F0BC794D9680ED847EE7ADECB8772A8DC0DD7C9952255BF7057",
+        "Erlang.Runtime.Beam": "9D9511F3850CE94B0E4C3FE8BB05B667D4D7A1D0C3370D72E4B5E4D81D30BB95"
+      },
+      "calls": [
+        {
+          "mode": "Managed",
+          "elapsedMs": 2501.3,
+          "cpuMs": 5046.9,
+          "allocatedBytes": 361768560,
+          "processPeakBytes": 69107712
+        },
+        {
+          "mode": "Beam",
+          "elapsedMs": 13322.1,
+          "cpuMs": 18546.9,
+          "allocatedBytes": 2014774504,
+          "processPeakBytes": 69107712
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 7174.7,
+          "cpuMs": 9609.4,
+          "allocatedBytes": 1922615624,
+          "processPeakBytes": 69107712
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 4664.2,
+          "cpuMs": 8062.5,
+          "allocatedBytes": 1757502664,
+          "processPeakBytes": 69107712
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 6047.0,
+          "cpuMs": 7781.2,
+          "allocatedBytes": 1926845520,
+          "processPeakBytes": 69107712
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 3458.1,
+          "cpuMs": 5390.6,
+          "allocatedBytes": 1743283240,
+          "processPeakBytes": 69107712
+        }
+      ]
+    },
+    {
+      "phase": "current",
+      "processors": 16,
+      "assemblies": {
+        "Erlang.Tests": "E4A8BD4680E2DAAB6E72213B491A680ADA99AE33773AA265EBE602445696384B",
+        "Erlang.Runtime": "243194CEB7B7D08B41826E2E9A0D30E3A3B0787C3EAF28AEA14F7101DFEBAB2F",
+        "Erlang.Terms": "58496922C9AD1A86B409C4F02FF8ADB07BA6F2828DA22EF1A0815A5A50679AD8",
+        "Erlang.Serialization": "A2AB340C40660BD4280ACD3374E14FC7A8B884DB8016D5038DDA0AA95E252AAB",
+        "Erlang.Beam.Format": "58B4D71C14D922F35820E7F0C8106DEBF481977F12CE0260D75BD62E47F0F6A3",
+        "Erlang.Otp.Stdlib": "6AFB74BD1D9B0F0BC794D9680ED847EE7ADECB8772A8DC0DD7C9952255BF7057",
+        "Erlang.Runtime.Beam": "9D9511F3850CE94B0E4C3FE8BB05B667D4D7A1D0C3370D72E4B5E4D81D30BB95"
+      },
+      "calls": [
+        {
+          "mode": "Managed",
+          "elapsedMs": 2224.1,
+          "cpuMs": 3437.5,
+          "allocatedBytes": 363402328,
+          "processPeakBytes": 69050368
+        },
+        {
+          "mode": "Beam",
+          "elapsedMs": 8584.4,
+          "cpuMs": 14796.9,
+          "allocatedBytes": 2027624856,
+          "processPeakBytes": 69050368
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 4367.5,
+          "cpuMs": 7296.9,
+          "allocatedBytes": 1922292264,
+          "processPeakBytes": 69050368
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 3103.2,
+          "cpuMs": 6359.4,
+          "allocatedBytes": 1745644936,
+          "processPeakBytes": 69050368
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 3804.3,
+          "cpuMs": 5968.8,
+          "allocatedBytes": 1916713064,
+          "processPeakBytes": 69050368
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 3368.3,
+          "cpuMs": 5828.1,
+          "allocatedBytes": 1742421456,
+          "processPeakBytes": 69050368
+        }
+      ]
+    },
+    {
+      "phase": "earlier",
+      "processors": 16,
+      "assemblies": {
+        "Erlang.Tests": "4FC3A5B7253DE6747F18383B2409CBEF8660F145C1B0B165F8461BED7DC2D8A5",
+        "Erlang.Runtime": "1AFE6C2CD2DBB713C62DDAA6C47FC28A4C1FF8B19BA427551D157F51A0EA5F3D",
+        "Erlang.Terms": "58496922C9AD1A86B409C4F02FF8ADB07BA6F2828DA22EF1A0815A5A50679AD8",
+        "Erlang.Serialization": "A2AB340C40660BD4280ACD3374E14FC7A8B884DB8016D5038DDA0AA95E252AAB",
+        "Erlang.Beam.Format": "58B4D71C14D922F35820E7F0C8106DEBF481977F12CE0260D75BD62E47F0F6A3",
+        "Erlang.Otp.Stdlib": "C818A4F5DD90E57D5508FFBBAD75B44219AF2DBF551F0A35D593252AC4D97261",
+        "Erlang.Runtime.Beam": "84FAFDC3CE8409938A87B14ADC197DF176E604F6632AAF63982BDB93B11E67EF"
+      },
+      "calls": [
+        {
+          "mode": "Managed",
+          "elapsedMs": 2511.2,
+          "cpuMs": 4906.2,
+          "allocatedBytes": 366460912,
+          "processPeakBytes": 69337088
+        },
+        {
+          "mode": "Beam",
+          "elapsedMs": 12118.0,
+          "cpuMs": 19921.9,
+          "allocatedBytes": 2919485768,
+          "processPeakBytes": 69337088
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 8244.2,
+          "cpuMs": 10562.5,
+          "allocatedBytes": 2918775096,
+          "processPeakBytes": 69337088
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 8880.6,
+          "cpuMs": 7984.4,
+          "allocatedBytes": 2003857792,
+          "processPeakBytes": 69337088
+        },
+        {
+          "mode": "BeamGraph",
+          "elapsedMs": 7402.2,
+          "cpuMs": 11046.9,
+          "allocatedBytes": 2926535680,
+          "processPeakBytes": 69337088
+        },
+        {
+          "mode": "BeamUtils",
+          "elapsedMs": 3804.3,
+          "cpuMs": 6156.2,
+          "allocatedBytes": 2020053032,
+          "processPeakBytes": 69337088
+        }
+      ]
+    }
+  ],
+  "medianMixedPair": {
+    "current": {
+      "elapsedMs": 8487.9,
+      "cpuMs": 13414.05,
+      "allocatedBytes": 3669032980.0
+    },
+    "earlier": {
+      "elapsedMs": 11203.4,
+      "cpuMs": 17328.1,
+      "allocatedBytes": 4938770276.0
+    }
+  }
+}

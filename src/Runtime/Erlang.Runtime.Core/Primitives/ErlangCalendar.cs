@@ -81,7 +81,9 @@ internal static class ErlangCalendar
     {
         long[] parts = Parts(value, ErlangCalendarParameters.EarliestLocalYear);
         DateTime mapped = DateTime.SpecifyKind(MappedDate(parts), DateTimeKind.Utc);
-        TimeSpan offset = TimeZoneInfo.Local.GetUtcOffset(mapped);
+        TimeSpan offset = OperatingSystem.IsWindows()
+            ? ErlangCalendarWindowsZone.UniversalOffset(mapped)
+            : TimeZoneInfo.Local.GetUtcOffset(mapped);
 
         return FromSeconds(Epoch(parts) + offset.Ticks / TimeSpan.TicksPerSecond);
     }
@@ -91,6 +93,12 @@ internal static class ErlangCalendar
         string dst = arguments.Count == 1 ? ErlangCalendarNames.AutomaticDst : arguments[1] is Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False or ErlangCalendarNames.AutomaticDst } option ? option.Name : throw new ErlangException(ErlangErrorReasons.BadArgument);
         long[] parts = Parts(arguments[0], ErlangCalendarParameters.EarliestLocalYear);
         DateTime mapped = MappedDate(parts);
+        if (OperatingSystem.IsWindows())
+        {
+            var windowsOffset = ErlangCalendarWindowsZone.LocalOffset(mapped, dst);
+
+            return FromSeconds(Epoch(parts) - windowsOffset.Ticks / TimeSpan.TicksPerSecond);
+        }
         var zone = TimeZoneInfo.Local;
         TimeSpan offset = zone.GetUtcOffset(mapped);
         var rules = zone.GetAdjustmentRules();
@@ -109,7 +117,9 @@ internal static class ErlangCalendar
 
     public static Term Current(string operation)
     {
-        DateTime time = operation == ErlangCalendarNames.Universal ? DateTime.UtcNow : DateTime.Now;
+        DateTime time = DateTime.UtcNow;
+        if (operation != ErlangCalendarNames.Universal)
+            time = OperatingSystem.IsWindows() ? time + ErlangCalendarWindowsZone.UniversalOffset(time) : time.ToLocalTime();
         Term date = Term.Tuple(Term.I(time.Year), Term.I(time.Month), Term.I(time.Day));
         Term clock = Term.Tuple(Term.I(time.Hour), Term.I(time.Minute), Term.I(time.Second));
 

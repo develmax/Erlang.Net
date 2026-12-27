@@ -9,79 +9,59 @@ internal sealed partial class RuntimeEtsFoundation
         bool reverse = false
     )
     {
-        RuntimeEtsReadLease?[] leases;
+        RuntimeEtsFoundationTable admitted;
         RuntimeEtsCoreOptions metadata;
         lock (gate)
         {
-            var table = CoreResolve407(context, identifier, false);
+            admitted = CoreResolve407(context, identifier, false);
             if (specification is Nil)
                 return Nil.Value;
-            metadata = coreOptions407.GetValue(table, _ => throw new InvalidOperationException());
-            leases = new RuntimeEtsReadLease?[CoreRows420(table).Count()];
-            int index = 0;
-            try
-            {
-                foreach (var slot in CoreRows420(table))
-                {
-                    context.Cancellation.ThrowIfCancellationRequested();
-                    leases[index++] = slot.Payload.Acquire();
-                }
-            }
-            catch (Exception original)
-            {
-                EtsSelectRows.Release(leases, original);
-                throw;
-            }
+            metadata = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
         }
 
-        MatchSpecProgram program;
-        TupleTerm[] rows;
-        Exception? failure = null;
+        context.Cancellation.ThrowIfCancellationRequested();
+        MatchSpecCompilation compiled;
         try
         {
-            context.Cancellation.ThrowIfCancellationRequested();
-            MatchSpecCompilation compiled;
-            try
-            {
-                compiled = MatchSpecCompiler.Compile(specification, MatchSpecDialect.Table);
-            }
-            catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
-            {
-                throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
-            }
-            program = compiled.Program ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
-            rows = EtsSelectRows.Materialize(leases, context.Cancellation);
+            compiled = MatchSpecCompiler.Compile(specification, MatchSpecDialect.Table);
         }
-        catch (Exception error)
+        catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
         {
-            failure = error;
-            throw;
+            throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         }
-        finally
-        {
-            EtsSelectRows.Release(leases, failure);
-        }
+        var program = compiled.Program ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
 
-        // Every storage lease has been released before evaluating any program.
-        // MatchSpecProgram handles guard failure/body EXIT and first-clause wins.
-        bool ordered = metadata.Kind == EtsCoreTableKind.OrderedSet;
-        if (ordered)
+        // OTP implements select/2 with the same scan as select/3 and a zero
+        // chunk size. Match the cursor's bound-slot order and bag direction.
+        // CaptureCursor420 rechecks the admitted table and releases every
+        // storage lease before any match program can run.
+        var state = new EtsCursorState
         {
-            rows = EtsSelectRows.Order(rows, metadata.KeyPosition, context.Cancellation);
-            // The tree kernel visits opposite the output direction and prepends.
-            if (!reverse) Array.Reverse(rows);
-        }
-        Term orderedResult = Nil.Value;
-        var unorderedResult = ordered ? null : new List<Term>();
-        foreach (var row in rows)
+            Tid = identifier,
+            Initial = true,
+            Bounds = metadata.Kind == EtsCoreTableKind.OrderedSet
+                ? null : EtsCursorPattern.Analyze(specification, metadata.KeyPosition)
+        };
+        var snapshot = CaptureCursor420(
+            context,
+            admitted,
+            state,
+            metadata
+        );
+
+        // Both kernels prepend matches. Only ordered_set reverses the scan
+        // direction for the ordinary (ascending) select.
+        bool descending = metadata.Kind == EtsCoreTableKind.OrderedSet && !reverse;
+        Term result = Nil.Value;
+        for (int index = 0; index < snapshot.Rows.Length; index++)
         {
             context.Cancellation.ThrowIfCancellationRequested();
-            MatchSpecResult selected = program.Run(context, row, MatchSpecRunMode.Production);
-            if (!selected.Matched) continue;
-            if (ordered) orderedResult = new Cons(selected.Value, orderedResult);
-            else unorderedResult!.Add(selected.Value);
+            int position = descending ? snapshot.Rows.Length - 1 - index : index;
+            MatchSpecResult selected = program.Run(context, snapshot.Rows[position].Row, MatchSpecRunMode.Production);
+            if (selected.Matched)
+                result = new Cons(selected.Value, result);
         }
 
-        return ordered ? orderedResult : Cons.From(unorderedResult!);
+        return result;
     }
 }

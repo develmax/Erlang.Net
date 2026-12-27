@@ -1,6 +1,7 @@
 #!/usr/bin/env escript
 %%! +S 2:2
 -mode(compile).
+-include("calendar_cases.hrl").
 main([Directory]) ->
     Key = {otp_contract_audit, isolated_key},
     Cases = [{persistent_term,get,[Key,absent]},
@@ -62,7 +63,9 @@ main([Directory]) ->
         {map,[fun erlang:max/2,Dict]},{filter,[fun erlang:'>'/2,Dict]},
         {filter,[fun erlang:max/2,Dict]},{merge,[fun erlang:setelement/3,[{1,{a}},{3,y}],[{1.0,b},{2,x}]]},
         {merge,[bad,[],[]]},{is_key,[1,[{1,a}|bad]]}],
-    All = invalid_target_cases() ++ service_cases() ++ boundary_cases() ++ table_cases() ++ scalar_cases() ++ text_cases() ++ internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
+    Calendar = calendar_cases() ++ calendar_local_cases() ++
+               [{calendar,F,[]} || F <- [iso_week_number,local_time,universal_time]],
+    All = Calendar ++ invalid_target_cases() ++ service_cases() ++ boundary_cases() ++ table_cases() ++ scalar_cases() ++ text_cases() ++ internal_cases() ++ annotation_cases() ++ posix_cases() ++ Cases ++ base64_cases() ++ dictionary_matrix() ++ list_cases() ++ collection_cases() ++ binary_math_cases() ++ [{ordsets,F,A} || {F,A} <- Sets] ++ [{orddict,F,A} || {F,A} <- DictCases],
     Rows = [[M,F,A,try {ok,observe(M,F,A)} catch Class:Reason -> {Class,Reason} end]
             || {M,F,A} <- All ++ heap_cases()],
     Modules = lists:usort([M || {M,_,_} <- All]),
@@ -318,6 +321,15 @@ spawn_forms() ->
     [{erlang,F,A} || F <- [spawn_opt,spawn_request], Opts <- Policies,
         A <- [[Wait,Opts],[node(),Wait,Opts],[node(),timer,sleep,[10000],Opts]]].
 
+calendar_clock(local_time) -> erlang:localtime();
+calendar_clock(universal_time) -> erlang:universaltime();
+calendar_clock(iso_week_number) -> calendar:iso_week_number(element(1, erlang:localtime())).
+
+observe(calendar,F,[]) ->
+    Before = calendar_clock(F),
+    Actual = apply(calendar,F,[]),
+    After = calendar_clock(F),
+    {Before =< Actual, Actual =< After};
 observe(erlang,self,[]) -> erlang:self() =:= self();
 observe(erlang,F,[audit_self]) when F == node; F == is_process_alive -> apply(erlang,F,[self()]);
 observe(erlang,hibernate,[]) ->

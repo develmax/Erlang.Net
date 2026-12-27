@@ -1,0 +1,61 @@
+namespace Erlang;
+
+internal static class ArrayNames
+{
+    internal const string Module = "array";
+    internal const string New = "new";
+    internal const string IsArray = "is_array";
+    internal const string Size = "size";
+    internal const string SparseSize = "sparse_size";
+    internal const string Default = "default";
+    internal const string FixedOption = "fixed";
+    internal const string DefaultValue = "undefined";
+    internal const string Done = "done";
+    internal const string Fix = "fix";
+    internal const string IsFix = "is_fix";
+    internal const string Relax = "relax";
+    internal const string Resize = "resize";
+    internal const string Set = "set";
+    internal const string Get = "get";
+    internal const string Reset = "reset";
+    internal const string Shift = "shift";
+    internal const string Slice = "slice";
+    internal const string Append = "append";
+    internal const string Prepend = "prepend";
+    internal const string Concat = "concat";
+    internal const string From = "from";
+    internal const string FromList = "from_list";
+    internal const string FromOrddict = "from_orddict";
+    internal const string ToList = "to_list";
+    internal const string ToOrddict = "to_orddict";
+    internal const string SparseToList = "sparse_to_list";
+    internal const string SparseToOrddict = "sparse_to_orddict";
+    internal const string Map = "map";
+    internal const string SparseMap = "sparse_map";
+    internal const string FoldLeft = "foldl";
+    internal const string FoldRight = "foldr";
+    internal const string SparseFoldLeft = "sparse_foldl";
+    internal const string SparseFoldRight = "sparse_foldr";
+    internal const string MapFoldLeft = "mapfoldl";
+    internal const string MapFoldRight = "mapfoldr";
+    internal const string SparseMapFoldLeft = "sparse_mapfoldl";
+    internal const string SparseMapFoldRight = "sparse_mapfoldr";
+    internal const string Upgrade = "upgrade";
+
+    internal const int IndexBits = 4;
+    internal const int Width = 1 << IndexBits;
+    internal const int Mask = Width - 1;
+    internal const int LeftGrowthSlot = Width / 2;
+    internal const int RecordFields = 9;
+    internal const int LegacyFields = 5;
+    internal const int LegacyBranchFields = 11;
+    internal const int SizeSlot = 1;
+    internal const int OffsetSlot = 2;
+    internal const int FixedSlot = 3;
+    internal const int DefaultSlot = 4;
+    internal const int CacheSlot = 5;
+    internal const int CacheIndexSlot = 6;
+    internal const int ElementsSlot = 7;
+    internal const int BitsSlot = 8;
+    internal const int RangeArity = 5;
+}

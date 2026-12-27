@@ -3,6 +3,10 @@ namespace Erlang.Tests;
 internal static class BeamLocationNames
 {
     internal const string Mode = "sourceLocation146";
+    internal const string RecipeType = "Erlang.BeamLineRecipe";
+    internal const string DecodeMethod = "Decode";
+    internal const string FindMethod = "Find";
+    internal const string UnicodeFile = "src/\U00010437_\u03bb.erl";
     internal const string Module = "source_location146";
     internal const string Function = "run";
     internal const string FileA = "source_location146_a.erl";

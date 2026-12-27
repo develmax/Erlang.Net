@@ -35,6 +35,18 @@ internal sealed partial class ProcessTermFrame
 
     internal Term RetainLocalGraph507(Term value) => SetLocalGraph507(Reserve(), value);
 
+    internal Term CreateBeamLocation(int slot, BeamLineRecipe recipe)
+    {
+        lock (owner.Gate)
+        {
+            ValidateSlot(slot);
+            var location = recipe.Materialize(owner);
+            PublishRoot512(slot, location);
+
+            return location;
+        }
+    }
+
     internal Term CreateTupleInto507(int slot, IReadOnlyList<Term> children)
     {
         if (children is not Term[] input)

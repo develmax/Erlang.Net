@@ -128,12 +128,14 @@ internal static class ManagedContractAudit
                                     arguments[0] = caller.Self;
                                 bool wake = name == "erlang" && function == "hibernate" && arguments.Length == 0;
                                 if (wake) engine.Send(caller.Self, Term.A("audit_wake"));
-                                var result = await engine.Modules.Call(
-                                    caller,
-                                    name,
-                                    function,
-                                    arguments
-                                );
+                                var result = name == CalendarClockAudit.Module && arguments.Length == 0
+                                    ? await CalendarClockAudit.Observe(engine, caller, function)
+                                    : await engine.Modules.Call(
+                                        caller,
+                                        name,
+                                        function,
+                                        arguments
+                                    );
                                 if (name == "erlang" && function == "self")
                                     result = Term.A(result.Equals(caller.Self) ? "true" : "false");
                                 if (wake)
@@ -157,8 +159,17 @@ internal static class ManagedContractAudit
                             bool unorderedItems = name == "proplists" && function is ("get_keys" or "from_map") && arguments.Length == 1;
                             bool equal = rawEqual || unorderedItems && SameItems(row[3], observed);
                             passed &= equal;
-                            probes.Add(new { function, arity = arguments.Length, input = row[2].ToString(),
-                                expected = row[3].ToString(), actual = observed.ToString(), rawEqual, unorderedItems, equal });
+                            probes.Add(new
+                            {
+                                function,
+                                arity = arguments.Length,
+                                input = row[2].ToString(),
+                                expected = row[3].ToString(),
+                                actual = observed.ToString(),
+                                rawEqual,
+                                unorderedItems,
+                                equal
+                            });
                         }
 
                         return Term.A("ok");
@@ -169,9 +180,21 @@ internal static class ManagedContractAudit
                         || name == "erlang" && !builtins.SequenceEqual(native)
                         || !passed || exit is not Atom { Name: "normal" } || probes.Count != cases[name].Count())
                         failures.Add(id);
-                    results.Add(new { name, backend, hash, selected.InputSha256, selected.ManagedAssemblies,
-                        selected.RegistryImports, fixture = name == "code" ? "interactive" : name == "error_logger" ? "ac_tab" : null,
-                        missing, extra, builtins, probes, exit = exit.ToString() });
+                    results.Add(new
+                    {
+                        name,
+                        backend,
+                        hash,
+                        selected.InputSha256,
+                        selected.ManagedAssemblies,
+                        selected.RegistryImports,
+                        fixture = name == "code" ? "interactive" : name == "error_logger" ? "ac_tab" : null,
+                        missing,
+                        extra,
+                        builtins,
+                        probes,
+                        exit = exit.ToString()
+                    });
                 }
                 catch (Exception error)
                 {
@@ -241,6 +264,7 @@ internal static class ManagedContractAudit
                 return false;
             keys.RemoveAt(index);
         }
+
         return keys.Count == 0;
     }
 

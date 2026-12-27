@@ -26,7 +26,7 @@ internal static class ErlangClockRegistrations
                     Cons.From(arguments),
                     ErlangClockSourceLocation.ErrorInfo,
                     ErlangClockNames.Convert,
-                    ErlangClockSourceLocation.Convert
+                    ErlangClockSourceLocation.ErrorWithInfo
                 ));
             }
         }

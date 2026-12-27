@@ -12,8 +12,16 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
             case RuntimeManagedLibraryStage456.PosixMessage: PosixMessageModule.Register(r); break;
             case RuntimeManagedLibraryStage456.OtpInternal: OtpInternalModule.Register(r); break;
             case RuntimeManagedLibraryStage456.ErlInternal: ErlInternalModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Calendar: CalendarModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Array: ArrayModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Digraph: DigraphModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.DigraphUtils: DigraphUtilsModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Base64: Base64Module.Register(r); break;
             case RuntimeManagedLibraryStage456.Orddict: OrddictModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.GbSets: GbSetsModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.GbTrees: GbTreesModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Dict: DictModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Sets: SetsModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Collections: RegisterCollections(r); break;
             case RuntimeManagedLibraryStage456.Dets: DetsModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Code: CodeModule.Register(r); break;

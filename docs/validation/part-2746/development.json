@@ -1,0 +1,83 @@
+{
+  "base": "9cf8cb174dd982c435916163b9640a5469f6914a",
+  "beforeOptimization": {
+    "Host": "10.0.11",
+    "Assemblies": {
+      "Erlang.Beam.Format.dll": "58b4d71c14d922f35820e7f0c8106debf481977f12ce0260d75bd62e47f0f6a3",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "59643bdfdb51309879e6dd84e85e0fc766e98336aaa3d8601c1cbed4cece90d6",
+      "Erlang.Differential.dll": "e63c84201b6f7fd5fe9ba1716a0f75f9748d0926e8414a15a969a0afac526ad4",
+      "Erlang.HaltProbe.dll": "483b03c1f1d642f4dbffc989379c2f466dba10d96db8d11962f4b65fe48b5c69",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "1192a5037fd43098451fe4e518f0dda49af08cec9916a42a7043d186e4288c4c",
+      "Erlang.Otp.Behaviours.dll": "e01cb6560785c57bec2f741f6254d9235a5800c966be0b20bdb24e526db672b8",
+      "Erlang.Otp.Kernel.dll": "04219f25332d78e655c2592920a68567dfbe44795c488823c4a248f3db2feeb9",
+      "Erlang.Otp.Stdlib.dll": "c818a4f5dd90e57d5508ffbbad75b44219af2dbf551f0a35d593252ac4d97261",
+      "Erlang.PortProbe.dll": "cd811ad64d029ccc59a4d7dde563c38f56a40c4652557942d030daacdd332aa3",
+      "Erlang.Runtime.Beam.dll": "84fafdc3ce8409938a87b14adc197df176e604f6632aaf63982bdb93b11e67ef",
+      "Erlang.Runtime.Bundle.dll": "638327bb957ef396988dbc4ff9d58260d1025cc57e26cf0563b079a6d80d3d78",
+      "Erlang.Runtime.Clr.dll": "ef90520db6a4a21118a3c7dbb556dc17bf68702e280f66c245907ac1d2947630",
+      "Erlang.Runtime.dll": "1afe6c2cd2dbb713c62ddaa6c47fc28a4c1ff8b19ba427551d157f51a0ea5f3d",
+      "Erlang.Serialization.dll": "a2ab340c40660bd4280acd3374e14fc7a8b884db8016d5038dda0aa95e252aab",
+      "Erlang.Style.dll": "02b2867e327dd14d2623a7b6ea093585fa74bffb6b8803705595f351e07a34e4",
+      "Erlang.Terms.dll": "58496922c9ad1a86b409c4f02ff8adb07ba6f2828da22ef1a0815a5a50679ad8",
+      "Erlang.Tests.dll": "4fc3a5b7253de6747f18383b2409cbef8660f145c1b0b165f8461bed7dc2d8a5",
+      "Erlang.Tool.dll": "8887195794f2c7a4dd59cd0e9fcb5b368f9327861953257e1000e5444ffaf009",
+      "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+      "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+      "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+      "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+      "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+      "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+      "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+      "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+      "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+    },
+    "Catalog": "cb512d71d8457407d1a12f07b7b55ba5e496898d9b9436702175aa74a5bf6308",
+    "Lanes": {
+      "platform": {
+        "Blocks": [
+          "compiler",
+          "native",
+          "otp",
+          "ports-distribution",
+          "processes"
+        ],
+        "Passed": 7877,
+        "Failed": 1,
+        "Report": "714364349f6de07fcbc129d6ca9250368d874efc93216d8e375960e4b407bd74"
+      },
+      "terms": {
+        "Blocks": [
+          "terms"
+        ],
+        "Passed": 1697,
+        "Failed": 0,
+        "Report": "5884c89ba79d10bf885a06257d690be1b4901db7d4ab723501c6a690c4643164"
+      },
+      "tooling": {
+        "Blocks": [
+          "tooling"
+        ],
+        "Passed": 1218,
+        "Failed": 0,
+        "Report": "3703701f30ffb1aab676adae59329e5811b77afa4c487f302fa3bd1aedf4ee4e"
+      }
+    },
+    "Total": 10793,
+    "Failed": [
+      "otp/digraph-and-digraph_utils-mixed-selections"
+    ],
+    "Report": "2715e8f93f8a162f18b370eadcb5cb406881950a3849b36d2e2dca44338627ee"
+  },
+  "failure": {
+    "Name": "otp/digraph-and-digraph_utils-mixed-selections",
+    "Status": "Failed",
+    "Error": "System.TimeoutException: The operation has timed out.",
+    "Milliseconds": 15091
+  },
+  "isolatedFailureMilliseconds": 15709,
+  "isolatedLineRecipesMilliseconds": 13060,
+  "isolatedLineRecipesAndCaptureMilliseconds": 10098,
+  "observation": "The focused development timings are individual cold runs. Compare repeated trials in profile/results.json."
+}
