@@ -902,6 +902,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         if (TrySendBackedLocalAsync(target, message, sender).GetAwaiter().GetResult()) return message;
         lock (gate)
         {
+            CheckLocalSender(sender);
             ProcessTracing.Sent(
                 sender,
                 destination ?? target,
@@ -973,6 +974,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ).GetAwaiter().GetResult()) return message;
         lock (gate)
         {
+            CheckLocalSender(sender);
             Pid? traceOwner = ResolveAliasOwner(reference);
             if (sender is not null)
                 ProcessTracing.Sent(

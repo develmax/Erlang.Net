@@ -210607,6 +210607,141 @@
       "Status": "Not started"
     },
     {
+      "Name": "erlang:and",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:or",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:xor",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:not",
+      "Arity": 1,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:\u003E",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:\u003E=",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:\u003C",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:=\u003C",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:=:=",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:==",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:=/=",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:/=",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:\u002B",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:-",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:*",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:/",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:div",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:rem",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:bor",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:band",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:bxor",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:bsl",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:bsr",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:bnot",
+      "Arity": 1,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:-",
+      "Arity": 1,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:\u002B",
+      "Arity": 1,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:!",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
       "Name": "erlang:send",
       "Arity": 2,
       "Status": "Not started"
@@ -210617,7 +210752,17 @@
       "Status": "Not started"
     },
     {
+      "Name": "erlang:\u002B\u002B",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
       "Name": "erlang:append",
+      "Arity": 2,
+      "Status": "Not started"
+    },
+    {
+      "Name": "erlang:--",
       "Arity": 2,
       "Status": "Not started"
     },

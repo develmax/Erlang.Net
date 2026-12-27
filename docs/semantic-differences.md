@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2744](validation/part-2744/README.md) reproduced local messages arriving after sender DOWN, then fixed the admission and publication race. [The divergence register](remaining-work/divergences.json) tracks this finding separately from the 24 inherited open signatures. Distributed publication and full physical memory equivalence remain outside this result.
+
 [Part 2743](validation/part-2743/README.md) found no mismatch in local sender exit and receiver drain or kill. The 24 prior differences remain open.
 
 [Part 2742](validation/part-2742/README.md) aligns local binary sends during recipient teardown with the existing dead-target path. The prior 24 differences remain open.

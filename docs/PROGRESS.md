@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2744](validation/part-2744/README.md) fixed local publication after sender DOWN and exercised 804 interrupted transfers per engine. The [runtime inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) counts 43,369 API signatures, including 1,741 direct C# registrations in 41 modules across separate profiles. The [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) records the coverage and acceptance boundaries.
+
 [Part 2743](validation/part-2743/README.md) verified shared binary retention after sender exit and retirement after both processes terminate.
 
 [Part 2742](validation/part-2742/README.md) fixed binary staging during concurrent recipient exit and checked monitor delivery and shared storage retirement.

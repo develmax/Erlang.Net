@@ -1,0 +1,156 @@
+{
+  "Partial": true,
+  "SelectedCount": 24,
+  "TotalCount": 10747,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:load_nif/2",
+    "mfa/erlang:process_info/1",
+    "mfa/erlang:process_info/2",
+    "mfa/erlang:spawn_opt/2",
+    "mfa/erlang:spawn_opt/3",
+    "mfa/erlang:spawn_opt/4",
+    "mfa/erlang:spawn_opt/5",
+    "mfa/erlang:spawn_request/2",
+    "mfa/erlang:spawn_request/3",
+    "mfa/erlang:spawn_request/4",
+    "mfa/erlang:spawn_request/5",
+    "mfa/erlang:statistics/1",
+    "mfa/erlang:system_flag/2",
+    "mfa/proc_lib:hibernate/3",
+    "mfa/proc_lib:init_p/3",
+    "mfa/proc_lib:init_p/5",
+    "mfa/proc_lib:spawn_opt/2",
+    "mfa/proc_lib:spawn_opt/3",
+    "mfa/proc_lib:spawn_opt/4",
+    "mfa/proc_lib:spawn_opt/5",
+    "mfa/proc_lib:start/5",
+    "mfa/proc_lib:start_link/5",
+    "mfa/proc_lib:start_monitor/5",
+    "mfa/proc_lib:wake_up/3"
+  ],
+  "Passed": 24,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "mfa/erlang:load_nif/2",
+      "Status": "Passed",
+      "Milliseconds": 1648
+    },
+    {
+      "Name": "mfa/erlang:process_info/1",
+      "Status": "Passed",
+      "Milliseconds": 235
+    },
+    {
+      "Name": "mfa/erlang:process_info/2",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/4",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/5",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/2",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/3",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/4",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/5",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "mfa/erlang:statistics/1",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:system_flag/2",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "mfa/proc_lib:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "mfa/proc_lib:init_p/3",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/proc_lib:init_p/5",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/4",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/5",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/proc_lib:start/5",
+      "Status": "Passed",
+      "Milliseconds": 196
+    },
+    {
+      "Name": "mfa/proc_lib:start_link/5",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "mfa/proc_lib:start_monitor/5",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/proc_lib:wake_up/3",
+      "Status": "Passed",
+      "Milliseconds": 125
+    }
+  ]
+}

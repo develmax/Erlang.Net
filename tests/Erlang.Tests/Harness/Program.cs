@@ -17911,6 +17911,8 @@ try
 
     Test(Erlang.Tests.ProcessLivenessTokenNames.LiveCase, Erlang.Tests.ProcessLivenessTokenChecks.LiveCancellation);
 
+    Test(Erlang.Tests.ProcessLivenessTokenNames.InterruptedSendCase, Erlang.Tests.InterruptedSendChecks.Run);
+
     Test(Erlang.Tests.RegexCustodyNames.PhysicalCase, Erlang.Tests.RegexCustodyChecks.Physical);
 
     Test(Erlang.Tests.RegexCustodyNames.GenerationsCase, Erlang.Tests.RegexCustodyChecks.Generations);

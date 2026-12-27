@@ -2,6 +2,14 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
+    // The runtime gate serializes this test with removal from the process table
+    // and DOWN delivery. A host or timer send has no sending process.
+    private static void CheckLocalSender(ProcessContext? sender)
+    {
+        if (sender is { Terminated: true })
+            throw new OperationCanceledException(sender.Cancellation);
+    }
+
     internal ValueTask<bool> TrySendBackedLocalAsync(
         Term target,
         Term message,
@@ -45,6 +53,7 @@ public sealed partial class ProcessRuntime
             ProcessTermBorrow? borrow = null;
             lock (gate)
             {
+                CheckLocalSender(sender);
                 // Tracing/system/aliases/deferred producers are separate followup
                 // tranches, not silently claimed physically backed here.
                 if (!ResolveBackedMailboxTarget(target, out selectedPid)) return false;
@@ -102,6 +111,7 @@ public sealed partial class ProcessRuntime
                 // preparation already independently settled its exact cleanup.
                 lock (gate)
                 {
+                    CheckLocalSender(sender);
                     if (!ResolveBackedMailboxTarget(target, out var selectedNow)) return false;
                     if (!selectedNow.Equals(selectedPid)) continue;
                     if (!processes.TryGetValue(selectedNow, out var current) || !ReferenceEquals(current, recipient))
@@ -118,6 +128,7 @@ public sealed partial class ProcessRuntime
                 using var publication = MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
+                    CheckLocalSender(sender);
                     if (sequence is not null && !sequence.IsCurrent()) continue;
                     if (!ResolveBackedMailboxTarget(target, out var selectedNow)) return false;
                     if (!selectedNow.Equals(selectedPid)) continue;

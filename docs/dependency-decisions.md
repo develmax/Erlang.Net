@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+[Part 2744](validation/part-2744/README.md) reuses ProcessRuntime's process-table gate, CancellationToken and the existing staged mailbox graph. The .NET 10 BCL provides cancellation, JSON, file hashing and ordinal comparisons. An independent queue or actor framework cannot atomically order sends with this runtime's process removal. The inventory joins the existing Erlang.Tool source reader, BEAM reader and live registries. OTP's code, beam_lib and erlang modules supply the separate reference capture. The checker uses the Python standard library. No new runtime packages or redistributed third-party code.
+
 [Part 2743](validation/part-2743/README.md) reuses the Part 2742 .NET 10 probe design and OTP escript without adding packages or license obligations.
 
 [Part 2742](validation/part-2742/README.md) uses the existing disposal and target recheck path without new packages or licensing changes.

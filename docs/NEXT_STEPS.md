@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the [managed OTP work queue](remaining-work/AUTONOMOUS_PROGRESS.md) from [Part 2744](validation/part-2744/README.md). Enforce managed-only execution at startup and during dynamic loading. Validate the gen and proc_lib dependency chain, kernel_refc and NIF loading diagnostics against OTP 29.2.1. Reconcile process memory and remaining selectors with ERTS.
+
 [Part 2743](validation/part-2743/README.md) covered normal sender exit. Next interrupt the sender externally while the receiver retains a queued prefix.
 
 [Part 2742](validation/part-2742/README.md) covered local termination during send. Next test concurrent sender teardown and recipient exit.

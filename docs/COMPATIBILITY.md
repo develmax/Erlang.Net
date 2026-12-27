@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2744](validation/part-2744/README.md) compared interrupted senders in both local mailbox modes. Both engines preserved ordered prefixes through GC across 804 process pairs and 2,412 DOWN signals each. [Installed exports](remaining-work/OTP_RUNTIME_INVENTORY.md), direct C# presence, backend admission and [contract evidence](MODULE_READINESS.md) have separate denominators. The Windows 29.2.1 inventory supersedes earlier installation counts for this target.
+
 [Part 2743](validation/part-2743/README.md) matched OTP 29.2.1 across 804 local process pairs for sender exit, ordered drain and receiver kill.
 
 [Part 2742](validation/part-2742/README.md) verified 804 local send/kill trials per engine against OTP 29.2.1 in both mailbox modes combined.
