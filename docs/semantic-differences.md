@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2742](validation/part-2742/README.md) aligns local binary sends during recipient teardown with the existing dead-target path. The prior 24 differences remain open.
+
 [Part 2741](validation/part-2741/README.md) checks observable exit behavior separately from native reference counts. All 24 classifications remain open.
 
 [Part 2740](validation/part-2740/README.md) measured per-worker scratch retention separately from actor lifetimes. All 24 classifications remain open.

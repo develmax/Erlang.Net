@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2742](validation/part-2742/README.md) fixed binary staging during concurrent recipient exit and checked monitor delivery and shared storage retirement.
+
 [Part 2741](validation/part-2741/README.md) verified external kill and shared binary retirement with 32,768 unread messages across four scenarios.
 
 [Part 2740](validation/part-2740/README.md) checked 32,768 process lifetimes, native buffer disposal and scratch retention on 16 threads.

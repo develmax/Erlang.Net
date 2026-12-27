@@ -1,5 +1,7 @@
 # Next steps
 
+[Part 2742](validation/part-2742/README.md) covered local termination during send. Next test concurrent sender teardown and recipient exit.
+
 [Part 2741](validation/part-2741/README.md) covers queues filled before termination. Next race concurrent senders with kill and monitor removal.
 
 [Part 2740](validation/part-2740/README.md) covers normal and explicit exits. Next test external termination while messages and shared binaries remain queued.

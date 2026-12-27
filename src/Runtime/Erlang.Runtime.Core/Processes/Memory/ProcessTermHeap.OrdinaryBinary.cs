@@ -85,7 +85,10 @@ internal sealed partial class ProcessTermHeap
     private NativeOffheapHeader AllocateOrdinaryBinaryReference(Term source, OrdinaryBinaryBacking owner,
         ProcessTermConstruction construction)
     {
-        if (!Monitor.IsEntered(Gate) || closing || !frames.Contains(construction.Frame517)
+        // A recipient can close after staging admission. The send path
+        // rechecks the target under the runtime lock on disposal.
+        ObjectDisposedException.ThrowIf(closing && Monitor.IsEntered(Gate), this);
+        if (!Monitor.IsEntered(Gate) || !frames.Contains(construction.Frame517)
             || construction.Frame517.IsDisposed || !construction.Contains(source) || !ReferenceEquals(owner.Runtime, runtime))
             throw new InvalidOperationException(OrdinaryBinaryNames.Prepared);
         RequireReferencePlatform562();
