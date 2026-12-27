@@ -1,0 +1,283 @@
+{
+  "baseTree": "053925655790a7cf32acaf6497380fe5bb16fdd0",
+  "tree": "420fd5dd8ac74870196bd0e883197304614ea29a",
+  "patch": "31a18edcd738fb60d0cf1b47fba0bff449c8e58566b069f46b891c19744ee5bb",
+  "beforeFormatting": "85e8554184138aed290a30dd8a059d7c04f6b4f1e9f63439fc09d24ec002fc73",
+  "afterFormatting": "e62bae73d4d50f6afe2d074bc48dbf90d09280bc70b176f157e0b2759244e40a",
+  "focusedPasses": 233,
+  "strippedSourceFiles": 3936,
+  "guestDrawPairs": 120,
+  "pluginCalls": 2,
+  "controlledWhole": {
+    "Managed": {
+      "elapsedMs": 111265,
+      "processCpuMs": 111312,
+      "writeBytes": 84477,
+      "writeSha256": "555737BDCCBBD7BDA9184D78C7CE789A7644D31051BC7AB4C611FFB888DC9B40"
+    },
+    "Beam": {
+      "elapsedMs": 150939,
+      "processCpuMs": 143062,
+      "writeBytes": 84477,
+      "writeSha256": "555737BDCCBBD7BDA9184D78C7CE789A7644D31051BC7AB4C611FFB888DC9B40"
+    }
+  },
+  "releaseWhole": {
+    "Managed": {
+      "elapsedMs": 126145,
+      "processCpuMs": 119062,
+      "writeBytes": 84477,
+      "writeSha256": "555737BDCCBBD7BDA9184D78C7CE789A7644D31051BC7AB4C611FFB888DC9B40"
+    },
+    "Beam": {
+      "elapsedMs": 137387,
+      "processCpuMs": 131468,
+      "writeBytes": 84477,
+      "writeSha256": "555737BDCCBBD7BDA9184D78C7CE789A7644D31051BC7AB4C611FFB888DC9B40"
+    }
+  },
+  "controlledMeasurements": {
+    "before": {
+      "list fresh": {
+        "elapsedMs": 839.5,
+        "processCpuMs": 1124.5,
+        "allocatedBytes": 216462536.0,
+        "gen0": 25.0,
+        "gen1": 9.5,
+        "gen2": 3.0
+      },
+      "list reused": {
+        "elapsedMs": 642.5,
+        "processCpuMs": 820.0,
+        "allocatedBytes": 213529656.0,
+        "gen0": 23.5,
+        "gen1": 9.0,
+        "gen2": 2.0
+      },
+      "implicit fresh": {
+        "elapsedMs": 9480.0,
+        "processCpuMs": 9531.0,
+        "allocatedBytes": 2839290336.0,
+        "gen0": 307.5,
+        "gen1": 64.0,
+        "gen2": 8.5
+      },
+      "implicit reused": {
+        "elapsedMs": 13602.0,
+        "processCpuMs": 13593.5,
+        "allocatedBytes": 2842837328.0,
+        "gen0": 315.0,
+        "gen1": 73.5,
+        "gen2": 16.5
+      },
+      "explicit fresh": {
+        "elapsedMs": 4754.5,
+        "processCpuMs": 4538.5,
+        "allocatedBytes": 1371944792.0,
+        "gen0": 146.5,
+        "gen1": 33.0,
+        "gen2": 2.0
+      },
+      "explicit reused": {
+        "elapsedMs": 6811.0,
+        "processCpuMs": 5210.5,
+        "allocatedBytes": 1371505496.0,
+        "gen0": 159.5,
+        "gen1": 46.0,
+        "gen2": 15.5
+      }
+    },
+    "after": {
+      "list fresh": {
+        "elapsedMs": 949.5,
+        "processCpuMs": 1351.0,
+        "allocatedBytes": 215619152.0,
+        "gen0": 25.5,
+        "gen1": 10.0,
+        "gen2": 4.5
+      },
+      "list reused": {
+        "elapsedMs": 786.0,
+        "processCpuMs": 929.5,
+        "allocatedBytes": 213538872.0,
+        "gen0": 24.5,
+        "gen1": 8.5,
+        "gen2": 3.0
+      },
+      "implicit fresh": {
+        "elapsedMs": 4956.0,
+        "processCpuMs": 4960.5,
+        "allocatedBytes": 1718349172.0,
+        "gen0": 204.5,
+        "gen1": 57.0,
+        "gen2": 23.0
+      },
+      "implicit reused": {
+        "elapsedMs": 4957.0,
+        "processCpuMs": 4663.5,
+        "allocatedBytes": 1717858120.0,
+        "gen0": 197.0,
+        "gen1": 50.5,
+        "gen2": 17.0
+      },
+      "explicit fresh": {
+        "elapsedMs": 4733.0,
+        "processCpuMs": 4366.5,
+        "allocatedBytes": 1371955024.0,
+        "gen0": 149.0,
+        "gen1": 34.5,
+        "gen2": 4.5
+      },
+      "explicit reused": {
+        "elapsedMs": 3664.5,
+        "processCpuMs": 3655.5,
+        "allocatedBytes": 1371498500.0,
+        "gen0": 162.0,
+        "gen1": 49.0,
+        "gen2": 18.0
+      }
+    }
+  },
+  "initialComparison": {
+    "before": {
+      "list fresh": {
+        "elapsedMs": 569.0,
+        "processCpuMs": 835.5
+      },
+      "list reused": {
+        "elapsedMs": 445.5,
+        "processCpuMs": 617.0
+      },
+      "implicit fresh": {
+        "elapsedMs": 11271.0,
+        "processCpuMs": 10671.5
+      },
+      "implicit reused": {
+        "elapsedMs": 16803.5,
+        "processCpuMs": 15632.5
+      },
+      "explicit fresh": {
+        "elapsedMs": 3235.0,
+        "processCpuMs": 3187.0
+      },
+      "explicit reused": {
+        "elapsedMs": 4689.5,
+        "processCpuMs": 3999.5
+      }
+    },
+    "after": {
+      "list fresh": {
+        "elapsedMs": 666.5,
+        "processCpuMs": 960.5
+      },
+      "list reused": {
+        "elapsedMs": 483.0,
+        "processCpuMs": 640.5
+      },
+      "implicit fresh": {
+        "elapsedMs": 4290.0,
+        "processCpuMs": 4070.0
+      },
+      "implicit reused": {
+        "elapsedMs": 3219.5,
+        "processCpuMs": 3148.0
+      },
+      "explicit fresh": {
+        "elapsedMs": 1859.0,
+        "processCpuMs": 1859.0
+      },
+      "explicit reused": {
+        "elapsedMs": 2120.0,
+        "processCpuMs": 2140.5
+      }
+    }
+  },
+  "repeatedComparison": {
+    "before": {
+      "list fresh": {
+        "elapsedMs": 707.0,
+        "processCpuMs": 1007.0
+      },
+      "list reused": {
+        "elapsedMs": 387.0,
+        "processCpuMs": 468.5
+      },
+      "implicit fresh": {
+        "elapsedMs": 13030.5,
+        "processCpuMs": 12671.0
+      },
+      "implicit reused": {
+        "elapsedMs": 16315.5,
+        "processCpuMs": 15312.0
+      },
+      "explicit fresh": {
+        "elapsedMs": 6255.5,
+        "processCpuMs": 5452.5
+      },
+      "explicit reused": {
+        "elapsedMs": 4535.0,
+        "processCpuMs": 4234.0
+      }
+    },
+    "after": {
+      "list fresh": {
+        "elapsedMs": 734.5,
+        "processCpuMs": 1179.5
+      },
+      "list reused": {
+        "elapsedMs": 562.5,
+        "processCpuMs": 656.0
+      },
+      "implicit fresh": {
+        "elapsedMs": 4166.5,
+        "processCpuMs": 4367.0
+      },
+      "implicit reused": {
+        "elapsedMs": 5173.0,
+        "processCpuMs": 4585.5
+      },
+      "explicit fresh": {
+        "elapsedMs": 3672.0,
+        "processCpuMs": 3562.0
+      },
+      "explicit reused": {
+        "elapsedMs": 4174.0,
+        "processCpuMs": 3991.5
+      }
+    }
+  },
+  "logs": {
+    "rand-owned-tests-1.log": "b94dcb97d0f0908ccda7f34218ed64b0a1c1692c2413cb63758de42284b3aa81",
+    "rand-owned-runtime.log": "adb6e0d35a3f9d7f5d2bfea014cf7a69c4febf17fc82cd0e0690789ff1a947b1",
+    "rand-owned-linked-proof-1.log": "48d8b6e663caf0884e9c6337946f43dbb652fb72d3bd7830e314bca92b7b80c7",
+    "rand-owned-pure-proof-1.log": "f228d2a786acc36fb40bd4f4670a132e6b6cd59c9d9634429159cc25bdb5e774",
+    "rand-whole-proof-3.log": "407745048e1318e556ddfa42baaf16e1576bd670ea111c6780ee0592f85d7cb2",
+    "rand-whole-proof-4.log": "aace11cd954b7b38725100744b5e1699d4a4413b84d5c0eeafcc10583ffad8ef"
+  },
+  "files": {
+    "allocation/filelib_profile.erl": "6f8693f1e450fa7a5e8ec9194e43c9bf74f283b45ea2a38c0a752177bb623fae",
+    "allocation/Profile.cs": "5b92ae069998e7c782a4d2e851a1df2b74728e17978ffc4021ee4856028b85df",
+    "allocation/Profile.csproj": "ccdff5504adcfdbc4ad4502101ae59c4e76501c51464b972f4c31bf1c4c7f1d3",
+    "allocation/profile.py": "83936f34b3a8fddddd8ae09c7578afc641cdf48a0c6b0b1045ad35250ee70de8",
+    "allocation-after.json": "3e7adf474f3b98877f1bd1ab688407cd5422dea36e23b1b8d8341d095c429eac",
+    "allocation-before.json": "ba48f44c277524ddf4cc701a6930feb88adc1390874f7363bef7c5c84380d33c",
+    "bindings.json": "4b2ba9869f744d510dd2fa4193ab3a285569f6bec36f91051ff4f4be7c761fde",
+    "controlled-whole.json": "4e6617fd02f6eeefd88c27ac6709618da00ce064578de3c0caa8a7b8e038cb66",
+    "guest.json": "c163e30f5e590a9af82772449670a1ec34460466e49e9c378f33206f6f8c740a",
+    "linked.json": "a4ad34e6ac8376298fe66becd90a9176e2cd6cfe82b211ec9618583704450f8d",
+    "pure.json": "1d2185457f5b87796390326852ab3e37948321e828974b82cb6f211c0e4683bc",
+    "quick-after.json": "8cbe59a69169d5418d85f8085ba17c3f9d16f4fbf565d4058d946304f7774313",
+    "quick-before.json": "a0ddde7acff55378e573b9e85d570f59290c2a2e25e82caf02cc327591a0215a",
+    "quick-bindings.json": "caf72609a01a14bd5d42e23f4a8acf6e21b58ba3f58d1e17db90343c8b37bdf0",
+    "quick-initial.json": "21fdeaf57c4291078a1ee44a33321dc468dd5b266fe5d8509db0aeff78aaa0b9",
+    "rand-owned-tree.txt": "20b3d7d835caccdc144bdb928fabde69e47da9002f822073140dcf8a148ecff6",
+    "README.md": "237692559e2d4a961123493c12d01c05267a14ed9dbca5002e482ba6e16f5dcb",
+    "registration-rand-owned-1-0.json": "8dc57e57f1121907f303de3e1f3049cc812941ab8d0c95a21d95f771dffcfc23",
+    "registration-rand-owned-1-108.json": "9922b60fce1ea7f8f7cf093ae5ce187f7147a1b71d451efb4f241221878c2e41",
+    "registration-rand-owned-1-162.json": "3e4cbfa2497845c445d03dbb5ff1b26f57cebe048d4bd1c04d49319d3427595e",
+    "registration-rand-owned-1-216.json": "84c502b71e26e5fe7627f18b37fbefbbd2b2868ce9e3f63c3c88be14b4d91ea4",
+    "registration-rand-owned-1-54.json": "11263575d0d5a666bd1c4cd5b6b9ec217833ad54b1a813e77e39aef20e6c416a",
+    "regression-rand-owned-1.txt": "a55000d193b71549adc8c3104508408849ab555375d84b3af113971d20e5b61e",
+    "release-whole.json": "a8eddc398b44423274cf566955f776c1d9da5017dc2b0e3fcff71da60d90470b"
+  }
+}

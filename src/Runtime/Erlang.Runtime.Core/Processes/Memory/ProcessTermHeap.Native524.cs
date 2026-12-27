@@ -71,7 +71,11 @@ internal sealed partial class ProcessTermHeap
                     throw new NotSupportedException(NativeResourceLifetimeNames.Foreign);
                 targets.Add((value, payload));
             }
-            foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(value)) pending.Push(child);
+            // An atom, nil or unbacked small integer has no header to
+            // publish. Preserve storage and promotion checks for all others.
+            foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(value))
+                if (child is not Atom && !ImmediateTermRoot.IsEmpty(child))
+                    pending.Push(child);
         }
         if (targets.Count == 0 && promotions.Count == 0 && binaryPromotions.Count == 0 && functionPromotions.Count == 0) return null;
         nativeHeaders524.EnsureCapacity(checked(nativeHeaders524.Count + targets.Count));

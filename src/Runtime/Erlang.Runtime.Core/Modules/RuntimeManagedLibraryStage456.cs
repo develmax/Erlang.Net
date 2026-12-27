@@ -42,5 +42,22 @@ public enum RuntimeManagedLibraryStage456
     Digraph,
     DigraphUtils,
     SeqTrace,
-    Scheduler
+    Scheduler,
+    Sofs,
+    Cerl,
+    CerlTrees,
+    CerlClauses,
+    Filename,
+    Os,
+    Filelib,
+    RawFileIo,
+    RawFileIoList,
+    FileIoServer,
+    FileIoRequests,
+    Rand,
+    RawFileIoDelayed,
+    RawFileIoCompressed,
+    RawFileIoDeflate,
+    RawFileIoInflate,
+    RamFile
 }

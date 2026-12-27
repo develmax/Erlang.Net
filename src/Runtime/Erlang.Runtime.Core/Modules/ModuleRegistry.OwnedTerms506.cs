@@ -69,6 +69,11 @@ public sealed partial class ModuleRegistry
         // Observe pressure from the preceding operation. Do not collect
         // during import or expose a partially published argument graph.
         bool collectBinaries = context.BinaryCollectionPending;
+        // The resumed X registers are already rooted in this process. Supply
+        // the exact local terms before the public bridge would import another
+        // copy. Dispatch and the portable view for opaque bodies stay intact.
+        if (hostBoundary && nativeCaller is null && context.HasHibernateArguments)
+            arguments = context.ResumeHibernateArguments(module, function, arguments);
         using OwnedTermInvocation owned = hostBoundary
             ? OwnedTermInvocation.CreatePublic414(context, arguments)
             : context.EnterOwnedInvocation506(arguments, false)!;

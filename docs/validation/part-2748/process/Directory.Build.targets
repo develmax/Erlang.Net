@@ -1,0 +1,5 @@
+<Project>
+  <!-- Inline and suite probes use explicit HintPath references to a mixed build. -->
+  <Import Project="$(MSBuildThisFileDirectory)../../../../Directory.Build.targets" Condition="'$(RuntimeAssemblies)' != ''" />
+  <Import Project="$(MSBuildThisFileDirectory)../../part-2747/Directory.Build.targets" Condition="'$(RuntimeAssemblies)' == ''" />
+</Project>

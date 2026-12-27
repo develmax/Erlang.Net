@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 namespace Erlang;
 
 internal sealed unsafe class BinaryScratchWords : IDisposable
@@ -7,14 +5,15 @@ internal sealed unsafe class BinaryScratchWords : IDisposable
     private nint memory;
     private readonly long count;
 
-    internal BinaryScratchWords(long count)
+    private readonly NativeAllocationArena storage;
+
+    internal BinaryScratchWords(NativeAllocationArena storage, long count)
     {
         if (count <= 0 || (ulong)count > (ulong)nint.MaxValue / (ulong)sizeof(nint))
             throw new ErlangException(ErlangErrorReasons.SystemLimit);
         this.count = count;
-        void* selected = NativeMemory.Alloc(checked((nuint)count * (nuint)sizeof(nint)));
-        if (selected == null) throw new OutOfMemoryException();
-        memory = (nint)selected;
+        this.storage = storage;
+        memory = storage.Allocate(AllocatorGatherNames.ScratchType, checked((ulong)count * (ulong)sizeof(nint)));
     }
 
     internal nint Read598(long index) => Cell598(index)[0];
@@ -32,6 +31,6 @@ internal sealed unsafe class BinaryScratchWords : IDisposable
     public void Dispose()
     {
         nint selected = Interlocked.Exchange(ref memory, 0);
-        if (selected != 0) NativeMemory.Free((void*)selected);
+        if (selected != 0) storage.Release(selected);
     }
 }

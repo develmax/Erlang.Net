@@ -215,7 +215,9 @@ internal static class ListCallbackSourceExecution
             if (map)
             {
                 values.Add(result);
-                OrdsetFullTrace.Push(pending, frame);
+                // F(Hd) and map_1(F, Tail) share a line but have distinct
+                // return sites. Repeated tails share the second site.
+                OrdsetFullTrace.Push(pending, frame with { ContinuationKind = OrdsetFullContinuationKind.MapConsReturn });
             }
             else if (result is Atom { Name: ErlangBooleanAtoms.True })
             {

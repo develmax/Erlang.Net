@@ -1,0 +1,130 @@
+{
+  "mode": "linked",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "fixtures": {
+    "contract": {
+      "bytes": 152939,
+      "sha256": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75"
+    },
+    "lifetime": {
+      "bytes": 6551,
+      "sha256": "9bcdc6d45b8c335cf5a880d5b159ba2e20c8bd96b7df02ca6623984e041d1241"
+    },
+    "control": {
+      "bytes": 4659,
+      "sha256": "a50bd1ef2f8595a37c96c616f2fb89ee46871c4d3b3e1bd22ed490405bbec9e3"
+    },
+    "position": {
+      "bytes": 5053,
+      "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+    },
+    "suite": "4bd1f7a74357097b477bfd939725be1e0c8c475d3caf61ed3a205ab280586714"
+  },
+  "routes": {
+    "Managed": {
+      "position": {
+        "bytes": 5053,
+        "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+      },
+      "contract": {
+        "bytes": 152939,
+        "sha256": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75"
+      },
+      "lifetime": {
+        "bytes": 6551,
+        "sha256": "9bcdc6d45b8c335cf5a880d5b159ba2e20c8bd96b7df02ca6623984e041d1241"
+      },
+      "control": {
+        "bytes": 4659,
+        "sha256": "a50bd1ef2f8595a37c96c616f2fb89ee46871c4d3b3e1bd22ed490405bbec9e3"
+      },
+      "suite": {
+        "bytes": 24394,
+        "sha256": "4bd1f7a74357097b477bfd939725be1e0c8c475d3caf61ed3a205ab280586714"
+      }
+    },
+    "Beam": {
+      "position": {
+        "bytes": 5053,
+        "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+      },
+      "contract": {
+        "bytes": 152939,
+        "sha256": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75"
+      },
+      "lifetime": {
+        "bytes": 6551,
+        "sha256": "9bcdc6d45b8c335cf5a880d5b159ba2e20c8bd96b7df02ca6623984e041d1241"
+      },
+      "control": {
+        "bytes": 4659,
+        "sha256": "a50bd1ef2f8595a37c96c616f2fb89ee46871c4d3b3e1bd22ed490405bbec9e3"
+      },
+      "suite": {
+        "bytes": 24394,
+        "sha256": "4bd1f7a74357097b477bfd939725be1e0c8c475d3caf61ed3a205ab280586714"
+      }
+    }
+  },
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "sources": {
+    "lib/stdlib/src/io.erl": "076b1496bf625657b1eaceb9c598c3169d439c7e42567b35edaf6e96483c2449",
+    "lib/stdlib/src/timer.erl": "27e5d434f57d31c22bee0380ce3d6976ce94053b064210969f0e6a479567a9f1",
+    "lib/stdlib/src/gen.erl": "b828697b055865df24aad48ec4cd7f23821fa54a7aa2baa0408a444a5d0d04be",
+    "lib/stdlib/src/gen_statem.erl": "bf440edbf927c936137fc767378f23c476c2bc242f2d4767be4f1e55f8ad0025",
+    "lib/stdlib/src/proc_lib.erl": "a8fc8e94f9ad47ace46cd204fc5eb6fd227c09787f3be906d80d2e4547e6a8c5",
+    "lib/stdlib/src/sys.erl": "1ddc9165f892ee139e378111cedfd6be199b87cbf5c1bf617a0c457cb05b4804",
+    "lib/stdlib/src/maps.erl": "350c707ff10180e1677cd911a4e981abcce2207db69ce5c986bb1c000d69a816",
+    "lib/kernel/src/file.erl": "a8fdd9f93bede84b1d1d00ffa92163826dc452703f50da12a85c2a8d82058e04",
+    "lib/kernel/src/file_server.erl": "327cbfa300fc09dcc2da48746a84aa7a7b1fcd705124efd8dbec200feab00e37",
+    "lib/kernel/src/file_io_server.erl": "23124d6157b5a572939c542a4cb48b7c6a670c6bcafc8e899c52a0eea5d8404d",
+    "lib/kernel/src/raw_file_io.erl": "8e216753ccc193ed4ddafe03c20cd013e0745c14733f7aa405e0b1bfe07a8dc7",
+    "lib/kernel/src/raw_file_io_list.erl": "dfd64d59b6e2b13a4d21ddc8f57d1c1517a48f09f32596ffbb3552b3613f448b",
+    "lib/kernel/src/raw_file_io_delayed.erl": "a9602683799814a930708d410558460637335ab3ac7a92fea4b9cff2ec1a762c",
+    "lib/kernel/src/raw_file_io_compressed.erl": "12c5a5556765ce95dea9200add49117c56d7a2bae2a7640aa61c4952bc09bad6",
+    "lib/kernel/src/raw_file_io_deflate.erl": "a80fbc19f82b824a354db973722ef4c55a32d74f5c9392a916b9f58b274abf0b",
+    "lib/kernel/src/raw_file_io_inflate.erl": "eb3c68e3cc133b08a1c7c3a39f2b54b09e416e249f12903873900df186f11c23",
+    "erts/preloaded/src/prim_file.erl": "6a579bc8ca2f4a76258b7014ff2569c30524c62cffc54527e4f8473e905f768a",
+    "erts/preloaded/src/prim_buffer.erl": "86ecef2d7482159fbe0ee224e0292ad0bf89806ca08a1fe9d0a3da41dd51b2a3",
+    "erts/preloaded/src/zlib.erl": "6657c86d46536bf23fd3ef653b90439d2b7394250c3497de5a983b251d8f357d",
+    "erts/emulator/nifs/common/zlib_nif.c": "066f46dcb0d4fedb1e84e448a850cd6c1ea821549f0e2d6a083c68192e7ff04b",
+    "erts/emulator/nifs/common/prim_buffer_nif.c": "a2135dd603aa8380a2fa35529eb985347ba5cbe3eb59a26fb10c8d544d32f3cf",
+    "erts/emulator/nifs/common/prim_file_nif.c": "de24a5e32c37bf2cd59868551ec49fbac1118feaf48742a050ad27bdc0b3ff4b",
+    "erts/emulator/nifs/common/prim_file_nif.h": "de664dc0c4e339c00e6e9627b509bedf34a5600b8bc1ac4477564604224c6350",
+    "erts/emulator/nifs/win32/win_prim_file.c": "047b588dcd0ac5be1aab1bf08c051b2c910a117dd06fd55fa6d94160ea902867",
+    "erts/emulator/nifs/unix/unix_prim_file.c": "41adcf50ecf8542fb251aa2175b077c736a64d40c320ea1e43595157fb3e2f67",
+    "lib/kernel/test/file_SUITE.erl": "1c4b2f31ee8c78ff2bf4900580b94ace20ff46e3cb401d9a9ace861bb19aab80",
+    "lib/kernel/test/file_SUITE_data/realmen.html": "a97af8fc5d2f00a2444e6eb5a894b4ba3a9cba5124bdd3eeefb7d19719cbd011",
+    "lib/kernel/test/file_SUITE_data/realmen.html.gz": "1d0bb6c30ca055108445707c7659155a061806fb5c168b88cdc10d8a1fc61994",
+    "lib/kernel/test/file_SUITE_data/corrupted.gz": "d1d596ee93494e05832280178e0436c4ffe6ea6e5a929eeb987c127076d7ea01",
+    "lib/kernel/test/file_SUITE_data/cooked_tar_problem.tar.gz": "b71df8026c515dce595deb8fba9c4c8deff9ad131038e43a22caf12aded92c3c"
+  },
+  "images": {
+    "io.beam": "3d6bb9fe8d202fd283376522a8f66e9d09d60d95f2a64235cb0fb4ab4b13fe23",
+    "timer.beam": "1cb0e1bc10fb7bdb19f5189d440b155c1ae7f3a45a5a24b5893ca9745908796b",
+    "file.beam": "ffa402956b4511dcdc9163e83721ef1f6581105f329c1af50b2a9dde4fde4dcd",
+    "raw_file_io.beam": "4ad9e66184e4dc747e08cce880de2b0e8a503023cd34b63bad90f30fda4700b8",
+    "raw_file_io_list.beam": "f28187aaf1b10cbcf7cba1ba479713f50ace4139e3aae83d7cf4241da3b9c23a",
+    "raw_file_io_delayed.beam": "1bbe1dd588a08106e8187cf1a088fcc8cc7cad03e59c0c3d08d90c9d23226470",
+    "raw_file_io_compressed.beam": "ff938617127f683b6e30f995aa9a80b01e68563012c4c0904f50736f065c84ed",
+    "raw_file_io_deflate.beam": "4e37255c5b4f4176cb5400ea1182ddd29b149d5d76bc254e976d73c09fc1e753",
+    "raw_file_io_inflate.beam": "84f43bfeaa0999c0b2fdb15b9cd1a2df9608f877d40f8164c51618bf3f5dc455",
+    "file_SUITE.beam": "6328064c402a0f67dac9ac51fb6a30ad760cce61260be1f85c5cf2d1f12fb1ee"
+  }
+}

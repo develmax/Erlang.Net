@@ -1,5 +1,5 @@
 // Native buffer primitives for unchanged OTP-29.1.1 prim_buffer.erl.
-// Derived from OTP prim_buffer_nif.c, Apache-2.0, Ericsson AB 2017-2026.
+// Derived from OTP prim_buffer_nif.c, Apache-2.0. Copyright Ericsson 2017, Ericsson AB 2017-2025.
 namespace Erlang;
 
 internal sealed class PrimBufferBuiltinOwner(ProcessRuntime runtime) : IAsyncDisposable
@@ -22,6 +22,23 @@ internal sealed class PrimBufferBuiltinOwner(ProcessRuntime runtime) : IAsyncDis
         {
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         }
+
+        return PrimBufferOperations.Invoke(context, function, arguments);
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        Interlocked.Exchange(ref disposed, 1);
+
+        return ValueTask.CompletedTask;
+    }
+}
+
+internal static class PrimBufferOperations
+{
+    internal static Term Invoke(ProcessContext context, string function, IReadOnlyList<Term> arguments)
+    {
+        var runtime = context.Runtime;
         context.Cancellation.ThrowIfCancellationRequested();
         runtime.ThrowIfHalted();
         if (function == PrimBufferBuiltinNames.New)
@@ -147,10 +164,4 @@ internal sealed class PrimBufferBuiltinOwner(ProcessRuntime runtime) : IAsyncDis
         }
     }
 
-    public ValueTask DisposeAsync()
-    {
-        Interlocked.Exchange(ref disposed, 1);
-
-        return ValueTask.CompletedTask;
-    }
 }

@@ -1,6 +1,6 @@
 # Next steps
 
-Continue from [Part 2747](validation/part-2747/README.md). Bind the remaining six allocator selections to physical storage, test retirement under failure and replay the 48 threshold rows in both profiles. Trace process ownership through hibernation, startup, local exit and handoff. Check original atom order and costs at the same call boundary. Integrate sofs, Core Erlang and filesystem modules, then remeasure generated C# against its manifest and the stripped build before publishing any counts. Keep [each open signature](remaining-work/divergences.json) tied to its full acceptance criteria.
+Continue from [Part 2748](validation/part-2748/README.md). Replay the [1,635 host dictionary calls](validation/part-2748/process/dictionary/run.py) and retain all 314 process inspection controls. Investigate the first wake allocation, literal ownership and the delayed unannotated callback. Compare physical atom order on an ordinary wire encoding and a deterministic encoding, with no reordering by the test. Extend direct generation and the archive and I/O providers, then repeat [the integration checks](validation/part-2748/INTEGRATION.md). The [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) preserves the open process, native, memory and platform requirements.
 
 ## Earlier plans
 

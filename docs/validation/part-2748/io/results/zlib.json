@@ -1,0 +1,115 @@
+{
+  "mode": "linked",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "fixtures": {
+    "contract": {
+      "bytes": 836146,
+      "sha256": "824665734e7bcd8cc967fb2f5321eac1682e5f54f8e50433853b12cc1020dfd6"
+    },
+    "lifetime": {
+      "bytes": 21563,
+      "sha256": "6f1ca04bb115e152da9b766552ba06fdc6848c580365ef36f0f4e4396ba3391e"
+    },
+    "matrix": "97f94b81dbfddc028ebd9b9b038ac0483dfd5c7269eeeef5c3b18da19ff8e5b2",
+    "outputs": "39a90a0a42e5eb5747f627699c5601cce570a7bb0aecee7e56eb46449b574386",
+    "suite": "09c2feacfbc80d4963a801192d773f75cace19b8d2376d9bd4280abad938f357",
+    "calls": "21457b59d4e2f4d0bf9e2534aed5023e5144401a2d7ea23cd5d1939c5a1fe55f"
+  },
+  "routes": {
+    "Managed": {
+      "contract": {
+        "bytes": 836146,
+        "sha256": "824665734e7bcd8cc967fb2f5321eac1682e5f54f8e50433853b12cc1020dfd6"
+      },
+      "lifetime": {
+        "bytes": 21563,
+        "sha256": "6f1ca04bb115e152da9b766552ba06fdc6848c580365ef36f0f4e4396ba3391e"
+      },
+      "matrix": {
+        "cases": 642,
+        "inputCount": 38,
+        "encoded": 642,
+        "decoded": 642
+      },
+      "suite": {
+        "sha256": "3b54303851f3e7560e53fccaa4efb28439542b342a9475e3d76b371772c0ca3d",
+        "bytes": 67004,
+        "count": 24,
+        "selected": [
+          "api_open_close",
+          "api_deflateInit",
+          "api_deflateSetDictionary",
+          "api_deflateReset",
+          "api_deflate",
+          "api_deflateEnd",
+          "api_inflateInit",
+          "api_inflateSetDictionary",
+          "api_inflateGetDictionary",
+          "api_inflateReset",
+          "api_inflate2",
+          "api_inflate3",
+          "api_safeInflate",
+          "api_inflateEnd",
+          "api_un_compress",
+          "api_un_zip",
+          "api_g_un_zip",
+          "intro",
+          "only_allow_owner",
+          "sub_heap_binaries",
+          "otp_9981",
+          "checksum",
+          "dictionary_usage",
+          "large_deflate"
+        ],
+        "excluded": [
+          "api_deflateParams"
+        ]
+      },
+      "calls": {
+        "bytes": 33471569,
+        "sha256": "21457b59d4e2f4d0bf9e2534aed5023e5144401a2d7ea23cd5d1939c5a1fe55f",
+        "callback": "api_deflateParams",
+        "streams": 1009,
+        "calls": 6947
+      }
+    }
+  },
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "sources": {
+    "erts/preloaded/src/zlib.erl": "6657c86d46536bf23fd3ef653b90439d2b7394250c3497de5a983b251d8f357d",
+    "erts/emulator/nifs/common/zlib_nif.c": "066f46dcb0d4fedb1e84e448a850cd6c1ea821549f0e2d6a083c68192e7ff04b",
+    "erts/emulator/zlib/zlib.h": "818667d6ab6a37fe7469cb06a7f0cb2c2cb2f2c948a03e5accf1a4a74bf3020a",
+    "erts/emulator/zlib/zutil.h": "a12243cc6d338ffad0c8e3500fbc05bc7fdcdc25a469393b1c2f7e5df307fff3",
+    "erts/emulator/zlib/zutil.c": "1279908a15580224a2c1f377555ffdd150327fed71801aa77fc35978dcb741c8",
+    "erts/emulator/zlib/deflate.c": "ea9ca4eb51b1a71aaf214b99f4a9fab177253d6268cae8e4c26d44d1812e52c2",
+    "erts/emulator/zlib/deflate.h": "21f4ea0973dab272fb26e93305ccf8628c8dc07e6c5df09a9861825b1920ba5d",
+    "erts/emulator/zlib/trees.h": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+    "erts/emulator/zlib/trees.c": "a16217d5ea6d8342ff08afe5207b1dab620f05610e121dda55b4f9aae9de4f68",
+    "erts/emulator/zlib/inflate.h": "e6a43bd0e24ab2cf5fa1dca630859e9a2f6a721f033f75faf179f5c0299e4fe2",
+    "erts/emulator/zlib/inflate.c": "90221ea7d762e7044057f6ad5013e969086c6ba3d3051716b7aa786d7a6362ec",
+    "erts/emulator/zlib/inftrees.c": "f7ee9ce5925fc9d1579c76e574feed85f5ca4ccddc446a7795578854bbc65743",
+    "erts/emulator/zlib/inffast.c": "f96787a11bb7131ffd2221fb40db27f6a5a1dfb12f59c0bc388807010749c34a",
+    "erts/emulator/zlib/adler32.c": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211",
+    "erts/emulator/zlib/crc32.c": "da37f3483e77c20f64c28cf55d62d7bed9d62af33eb401be906835d84539b9c9",
+    "lib/kernel/test/zlib_SUITE.erl": "7cb67650da3c02f508f3cb418510f734685b223035ed055d17e5b1daaf9f7b02"
+  },
+  "images": {
+    "zlib_SUITE.beam": "92b680880b8665b768dc6ecf853cb02f7453703fbf2f082e31992535a3fbe5ab"
+  }
+}

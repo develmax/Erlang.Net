@@ -20,29 +20,34 @@ internal static class ListModuleRegistrations
         Add(ListModuleNames.Join, 2, a => ListBasicOperations.Join(a[0], a[1]));
         Add(ListModuleNames.Maximum, 1, a => ListBasicOperations.Extreme(a[0], true));
         Add(ListModuleNames.Minimum, 1, a => ListBasicOperations.Extreme(a[0], false));
-        Add(ListModuleNames.Prefix, 2, a => ListBasicOperations.Prefix(a[0], a[1]));
-        Add(ListModuleNames.Suffix, 2, a => ListBasicOperations.Suffix(a[0], a[1]));
+        registry.Register(
+            ListModuleNames.Module,
+            ListModuleNames.Prefix,
+            2,
+            ListPrefix.Check
+        );
+        registry.Register(
+            ListModuleNames.Module,
+            ListModuleNames.Suffix,
+            2,
+            ListSuffix.Check
+        );
         Add(ListModuleNames.Sublist, 2, a => ListBasicOperations.Sublist(a[0], a[1]));
         Add(ListModuleNames.Sublist, 3, a => ListBasicOperations.Sublist(a[0], a[2], a[1]));
         Add(ListModuleNames.Subtract, 2, a => ListBasicOperations.Subtract(a[0], a[1]));
         Add(ListModuleNames.Unique, 1, a => ListExtraFunctions.Unique(a[0]));
         Add(ListModuleNames.Unzip, 1, a => ListZipOperations.Unzip(a[0], 2));
         Add(ListModuleNames.UnzipThree, 1, a => ListZipOperations.Unzip(a[0], 3));
-        foreach (string operation in new[] { ListModuleNames.KeyDelete, ListModuleNames.KeyTake })
-            Add(operation, 3, a => ListKeyOperations.Change(
+        foreach (string operation in new[] { ListModuleNames.KeyDelete, ListModuleNames.KeyTake, ListModuleNames.KeyReplace, ListModuleNames.KeyStore })
+        {
+            int arity = operation is ListModuleNames.KeyDelete or ListModuleNames.KeyTake ? 3 : 4;
+            registry.Register(
+                ListModuleNames.Module,
                 operation,
-                a[0],
-                a[1],
-                a[2]
-            ));
-        foreach (string operation in new[] { ListModuleNames.KeyReplace, ListModuleNames.KeyStore })
-            Add(operation, 4, a => ListKeyOperations.Change(
-                operation,
-                a[0],
-                a[1],
-                a[2],
-                a[3]
-            ));
+                arity,
+                (context, arguments) => ListKeyOperations.Change(context, operation, arguments)
+            );
+        }
         registry.Register(
             ListModuleNames.Module,
             ListModuleNames.KeyMap,

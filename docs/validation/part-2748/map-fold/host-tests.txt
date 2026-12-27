@@ -1,0 +1,6 @@
+PASS runtime/maps-fold/callback-empty-and-iterator-end
+PASS runtime/maps-fold/invalid-callback-before-source
+PASS runtime/maps-fold/original-init-and-consumed-iterator
+PASS runtime/maps-fold/callback-takes-precedence-over-bad-next
+PASS runtime/maps-fold/tail-call-and-callback-result-lifetime
+Result 5/5

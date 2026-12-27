@@ -310,69 +310,54 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         }
     }
 
-    // Only detached trees with known word layouts are copied into the
-    // compact sleep slab. Keep opaque values and shared graphs in custody.
-    private static int HibernateArgumentWords(IReadOnlyList<Term> arguments)
-    {
-        if (arguments.Count == 0) return 0;
-        long words = 2L * arguments.Count;
-        var pending = new Stack<Term>(arguments);
-        var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
-        while (pending.TryPop(out var term))
-        {
-            switch (term)
-            {
-                case Atom or Nil:
-                    break;
-                case Integer number when number.Value <= HeapClasses.MaximumNativeSmall &&
-                    number.Value >= -HeapClasses.MaximumNativeSmall - 1:
-                    break;
-                case Cons cell when seen.Add(cell):
-                    words += 2;
-                    pending.Push(cell.Tail);
-                    pending.Push(cell.Head);
-                    break;
-                case TupleTerm tuple when seen.Add(tuple):
-                    if (tuple.Items.Count != 0) words += 1L + tuple.Items.Count;
-                    foreach (var item in tuple.Items) pending.Push(item);
-                    break;
-                default:
-                    return 0;
-            }
-            if (words > ProcessTermNames.LastFibonacciSlabWords - 5) return 0;
-        }
-
-        return (int)words;
-    }
-
     private async ValueTask<IReadOnlyList<Term>> HibernateUntilMessage(
-        ProcessContext context, IReadOnlyList<Term> arguments)
+        ProcessContext context, ProcessHibernateTransfer transfer)
     {
-        CollectAtProcessSafePoint(context, true);
+        var arguments = transfer.Arguments;
+        // beam_common.c erts_hibernate skips the compacting sweep when
+        // signal admission already left messages in the private queue.
+        // The BIF still schedules out and applies the requested MFA.
+        if (context.Mailbox.Count != 0)
+        {
+            await Task.Yield();
+            await context.Mailbox.WaitForMessage(context.Cancellation);
+
+            return arguments;
+        }
         var heap = context.TermHeap506;
-        int argumentWords = HibernateArgumentWords(arguments);
-        bool rebuild = argumentWords != 0;
         using var roots = heap.Enter();
-        int slot = rebuild ? roots.Reserve() : -1;
-        var sleep = heap.BeginHibernate(argumentWords);
-        bool resume = false;
+        int slot = -1;
+        if (arguments.Count != 0)
+        {
+            // Include the actual argument list before tracing. The ordinary
+            // graph importer handles shared terms, binary ownership, references
+            // and literals together with every other live process root.
+            slot = roots.Reserve();
+            Term list = Cons.From(arguments);
+            if (transfer.Origin641 is { } origin)
+                roots.SetPreparedWithLiteral801(slot, list, origin.Graph641?.LiteralRoots801);
+            else
+                roots.Set(slot, list);
+        }
+        CollectAtProcessSafePoint(context, true, hibernate: true);
+        var sleep = heap.BeginHibernate(context.MaximumHeap.Size != 0 && context.StackWords(0) == 0);
         try
         {
-            if (rebuild) roots.Set(slot, Cons.From(arguments));
             context.WaitingForHibernateTransfer = true;
             await context.Mailbox.WaitForMessage(context.Cancellation);
-            resume = true;
-
-            // The compact root belongs to the sleeping process. Callbacks
-            // and crash reports can outlive it, so keep the portable values
-            // supplied by the transfer instead of exposing borrowed cells.
-            return arguments;
         }
         finally
         {
             context.WaitingForHibernateTransfer = false;
-            heap.EndHibernate(sleep, resume);
+            heap.EndHibernate(sleep);
         }
+        // Keep only the X arguments used by a declared allocation check.
+        // The compact list's cons cells are dead at this point. Callbacks
+        // and crash reports continue to receive portable transfer values.
+        if (slot >= 0 && Modules.HibernateEntry(transfer.Module, transfer.Function, arguments.Count) is { } entry)
+            context.KeepHibernateArguments(entry, roots.Read(slot), arguments);
+
+        return arguments;
     }
 
     public ProcessHandle Spawn(Func<ProcessContext, ValueTask<Term>> body, ProcessContext? parent = null, bool link = false)
@@ -446,6 +431,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                     IsSystemProcess = systemProcess
                 };
                 ctx.MaximumHeap = limit;
+                ctx.ExplicitHeapWarning = heapOptions?.MaximumHeap?.Kill is false;
                 ctx.GarbageCollectionPolicy.ExchangeThreshold(initialFullSweepAfter ?? DefaultFullSweepAfter);
                 ctx.AsyncDistribution = initialAsyncDistribution;
                 ctx.Mailbox.ExchangeMessageQueueData411(initialMessageQueueData);
@@ -481,7 +467,16 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                             {
                                 try
                                 {
-                                    await current(ctx);
+                                    try
+                                    {
+                                        await current(ctx);
+                                    }
+                                    finally
+                                    {
+                                        // A failed admission or a replacement before
+                                        // dispatch may never reach the declared body.
+                                        ctx.ReleaseHibernateArguments();
+                                    }
                                     break;
                                 }
                                 catch (ProcessHibernateTransfer transfer)
@@ -494,7 +489,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                                         throw teardown641;
                                     }
                                     current = null!; // Drop the previous invocation before sleeping.
-                                    var arguments = await HibernateUntilMessage(ctx, transfer.Arguments);
+                                    var arguments = await HibernateUntilMessage(ctx, transfer);
                                     current = child => child.Runtime.Modules.CallVmMfaRoot641(
                                         child,
                                         transfer.Module,
@@ -597,6 +592,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                             trace641!,
                             spawnReference
                         );
+                    ProcessTracing.Spawned(ctx.Self);
                 }
                 catch
                 {

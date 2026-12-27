@@ -10,6 +10,8 @@ public static class ListFunctions
         Term? accumulator = null
     )
     {
+        if (operation == ListModuleNames.ForEach)
+            return await ListForEach.Run(context, function, list);
         if (operation is ListModuleNames.Any or ListModuleNames.All)
             return await ListPredicateExecution.Run(
                 context,
@@ -84,7 +86,7 @@ public static class ListFunctions
             }
             else if (operation == ListModuleNames.Map)
                 accepted.Add(value);
-            else if (operation != ListModuleNames.ForEach)
+            else
             {
                 if (operation == ListModuleNames.FilterMap && value is TupleTerm { Items.Count: 2 } pair && pair.Items[0] is Atom { Name: ErlangBooleanAtoms.True })
                     accepted.Add(pair.Items[1]);
@@ -116,7 +118,6 @@ public static class ListFunctions
             ListModuleNames.Any => Term.A(ErlangBooleanAtoms.False),
             ListModuleNames.FoldLeft => accumulator!,
             ListModuleNames.MapFoldLeft => Term.Tuple(Cons.From(accepted), accumulator!),
-            ListModuleNames.ForEach => Term.A(ListResultAtoms.Ok),
             ListModuleNames.Partition => Term.Tuple(Cons.From(accepted), Cons.From(rejected)),
             ListModuleNames.DropWhile => Nil.Value,
             _ => Cons.From(accepted)

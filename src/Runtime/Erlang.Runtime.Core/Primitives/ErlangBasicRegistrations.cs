@@ -149,7 +149,7 @@ internal static class ErlangBasicRegistrations
             ErlangModuleNames.Module,
             ErlangBasicBifNames.Apply,
             ErlangApplySourceLocation.FunctionApplyArity,
-            ErlangApplyFunctionDispatch.Invoke
+            ErlangApplyFunctionDispatch.Instance.Invoke
         );
     }
 }

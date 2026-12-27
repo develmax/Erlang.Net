@@ -17,6 +17,13 @@ internal static class TestExecutionBudgets
             + TimerCallbackNames.Deadline
             + TimeSpan.FromSeconds(TestExecutionBudgetNames.FullComparisonPreparationSeconds500),
         UnicodeUtilUnalignedNames.Test => UnicodeUtilUnalignedNames.Deadline,
+        // One original-image actor replays the complete filename contract.
+        FilenameContractNames.OriginalCase => TimeSpan.FromSeconds(FilenameContractNames.DeadlineSeconds)
+            + TimeSpan.FromSeconds(TestExecutionBudgetNames.DeepPreparationAndCleanupSeconds),
+        // A portable round trip and the Windows corpus each start a VM.
+        // OsContract.Exercise retains the same deadline for every actor.
+        LocalFileContractNames.OriginalCase => TimeSpan.FromSeconds(OsContractNames.DeadlineSeconds)
+            + TimeSpan.FromSeconds(TestExecutionBudgetNames.DeepPreparationAndCleanupSeconds),
         _ when name.StartsWith(UnicodeUtilBackendNames.Managed + "/", StringComparison.Ordinal)
             || name.StartsWith(UnicodeUtilBackendNames.Beam + "/", StringComparison.Ordinal) => UnicodeUtilBackendNames.CorpusDeadline,
         // The outer harness must allow the actor to enforce its own worker deadline.

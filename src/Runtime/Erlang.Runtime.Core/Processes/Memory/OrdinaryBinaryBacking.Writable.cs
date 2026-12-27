@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 namespace Erlang;
 
 internal sealed unsafe partial class OrdinaryBinaryBacking
@@ -52,8 +50,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
             if (!NativeWordLayout.Supported || sizeof(OrdinaryBinaryHeader) != 4 * NativeWordLayout.Bytes
                 || snapshot.ApparentBytes < 0 || snapshot.ApparentBytes > snapshot.Bytes.Length)
                 throw new InvalidOperationException(NativeWritableBinaryLayout.Invalid);
-            pointer = (nint)NativeMemory.AllocZeroed(checked((nuint)sizeof(OrdinaryBinaryHeader) + (nuint)snapshot.Bytes.Length));
-            if (pointer == 0) throw new OutOfMemoryException();
+            pointer = AllocateBacking(runtime, snapshot.Bytes.Length);
             var header = (OrdinaryBinaryHeader*)pointer;
             header->References = 1;
             header->OriginalSize = snapshot.Bytes.Length;
@@ -70,7 +67,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
         }
         catch
         {
-            NativeMemory.Free((void*)pointer);
+            if (pointer != 0) runtime.BinaryStorage.Release(pointer);
             ticket.Complete();
             throw;
         }
@@ -116,8 +113,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
             {
                 if (nextCapacity != capacity)
                 {
-                    replacement = (nint)NativeMemory.AllocZeroed(checked((nuint)sizeof(OrdinaryBinaryHeader) + (nuint)nextCapacity));
-                    if (replacement == 0) throw new OutOfMemoryException();
+                    replacement = AllocateBacking(runtime, nextCapacity);
                     var header = (OrdinaryBinaryHeader*)replacement;
                     header->Flags = flags;
                     header->ApparentSize = apparent;
@@ -141,7 +137,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
             }
             catch
             {
-                NativeMemory.Free((void*)replacement);
+                if (replacement != 0) runtime.BinaryStorage.Release(replacement);
                 throw;
             }
         }
@@ -173,7 +169,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking
             mutationGeneration = next;
             binding.BinRef.Block.Slab.Cells.WriteNumeric556(mutation.PointerCell, binding.BinRef.Block.AllocationOffset526 + NativeOffheapNames.BinaryWord);
             if ((mutation.Flags & NativeWritableBinaryLayout.Writable) == 0) writableBinding = null;
-            if (replacement != 0) NativeMemory.Free((void*)previous);
+            if (replacement != 0) runtime.BinaryStorage.Release(previous);
         }
     }
 

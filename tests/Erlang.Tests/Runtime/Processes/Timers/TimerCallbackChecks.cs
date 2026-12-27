@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using Erlang.Differential;
+using Blocks = Erlang.Tests.NativeBlockTestNames;
 using static Erlang.Tests.NativeResourceLifetimeAccess;
 using static Erlang.Tests.TimerCallbackNames;
 
@@ -52,6 +53,10 @@ internal static class TimerCallbackChecks
             ));
             await ((Task)Property(phase, Claimed)).WaitAsync(Deadline);
             Require((int)Property(phase, Claims) == 1);
+            object storage = Property(runtime, Blocks.Fixed);
+
+            int ActiveSchedules() => ((Array)Call(storage, Blocks.Capture)!).Length;
+            Require(ActiveSchedules() == 1);
             await actor.Invoke(_ =>
  {
      Major(heap);
@@ -74,9 +79,11 @@ internal static class TimerCallbackChecks
                 // correct Dispose must await its Timer.DisposeAsync/payload owner.
                 shutdown = runtime.DisposeAsync().AsTask();
                 Require(!shutdown.IsCompleted);
+                Require(ActiveSchedules() == 1);
                 Require(!((Task)Property(payload, DictionaryKeysOwnerNames.Retired)).IsCompleted);
                 Call(phase, Release);
                 await shutdown.WaitAsync(Deadline);
+                Require(ActiveSchedules() == 0);
                 await ((Task)Property(phase, Exited)).WaitAsync(Deadline);
             }
             else
@@ -88,6 +95,7 @@ internal static class TimerCallbackChecks
                     timer
                 ));
                 Require(cancelled.Equals(Term.A(False)));
+                Require(ActiveSchedules() == 1);
                 Require(!((Task)Property(payload, DictionaryKeysOwnerNames.Retired)).IsCompleted);
                 Call(phase, Release);
                 await ((Task)Property(phase, Exited)).WaitAsync(Deadline);

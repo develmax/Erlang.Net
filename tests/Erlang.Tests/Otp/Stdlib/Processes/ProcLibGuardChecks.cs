@@ -23,6 +23,10 @@ internal static class ProcLibGuardChecks
                 (Spawn, 1, [151, 192, 162, 207]),
                 (SpawnLink, 1, [171, 217, 182, 233]),
                 (SpawnOpt, 2, [243, 254, 266, 283]),
+                (InitP, 3, [312]),
+                (InitP, 5, [326]),
+                (Hibernate, 3, [306]),
+                (WakeUp, 3, [342]),
                 (Start, 3, [378, 389, 434]),
                 (StartLink, 3, [464, 475, 511]),
                 (StartMonitor, 3, [526, 539, 575])
@@ -54,6 +58,24 @@ internal static class ProcLibGuardChecks
                     line
                 );
             }
+
+            var missing = Tuple(A(ErlangErrorReasons.BadMatch), A(Undefined));
+            await Check(
+                context,
+                InitAck,
+                [A(Declined)],
+                missing,
+                I(1),
+                687
+            );
+            await Check(
+                context,
+                InitFail,
+                [A(Declined), Nil.Value],
+                missing,
+                I(2),
+                757
+            );
 
             return true;
         });

@@ -20,6 +20,9 @@ internal sealed partial class RuntimeKnownNodes(
 
         void Enqueue(Term value)
         {
+            // A portable list can have a different boxed integer per cell.
+            // Nil and immediate integers carry neither names nor descendants.
+            if (ImmediateTermRoot.IsEmpty(value)) return;
             if (visited.Add(value))
                 pending.Push(value);
         }

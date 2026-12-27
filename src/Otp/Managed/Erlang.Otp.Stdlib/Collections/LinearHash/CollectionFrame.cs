@@ -5,14 +5,15 @@ internal sealed class CollectionFrame(
     string module,
     string function,
     int arity,
-    int line
+    int line,
+    string? sourceFile = null
 )
 {
     private const string File = "file";
     private const string Line = "line";
     private const string SourceExtension = ".erl";
     private readonly Term location = Term.List(
-        Term.Tuple(Term.A(File), Term.String(module + SourceExtension)),
+        Term.Tuple(Term.A(File), Term.String(sourceFile ?? module + SourceExtension)),
         Term.Tuple(Term.A(Line), Term.I(line))
     );
 

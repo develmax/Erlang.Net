@@ -340,8 +340,8 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Program.cs",
-      "Bytes": 3052,
-      "Sha256": "755D29412EB71E02A301628DB725598000BD6B7A35CB7221D62F9339D0B15C4D"
+      "Bytes": 3184,
+      "Sha256": "5B52276059939921EC47C5E243915DE64AF75749D1E963F1D2DB289A4EAB8029"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Resources/Original820/source_literalpool_probe820.erl",
@@ -680,13 +680,33 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/EmptyLiteralProofChecks.cs",
-      "Bytes": 7194,
-      "Sha256": "8277E3C4E223AF91C5D31E4930EB01D313FE6751783C6ED24D6D27D625D99B76"
+      "Bytes": 13082,
+      "Sha256": "56B6DDB7ECC5BA7C5623230344C58B5463462E2C5774FAC0AE6143761FE6023C"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/ImmediateLeafChecks.cs",
+      "Bytes": 8952,
+      "Sha256": "BF0AF0002F60CFAF0B6360F805D97DDDBA31B89BD1C094ABB4ABE35CE8E898C2"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/ImmediateLeafNames.cs",
+      "Bytes": 1387,
+      "Sha256": "96987D7886CF50CD83C346793A2C4D1A90DE5FE56EB13022989046A66663053D"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/InnerGraphChecks.cs",
+      "Bytes": 4210,
+      "Sha256": "11E3833218089B9F357E8504ECFFE4BD758976E15A5A60DB6CB6C46B951CE623"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/InnerGraphNames.cs",
+      "Bytes": 832,
+      "Sha256": "54594B524F002E5910E17BE43C361DF8703E99D0FBCD71D9303C254983A43AEC"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/EmptyLiteralProofNames.cs",
-      "Bytes": 1455,
-      "Sha256": "CFE428ED19C10DBBC8BF2CFDC8EF0D7B478A9F06607F15637D25C6CE5012A80C"
+      "Bytes": 1962,
+      "Sha256": "DA31487F2BF284D960A72ABA4E95235D6E58391E4382784D02460743080715FF"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LazyFloatRegisterChecks.cs",
@@ -1060,8 +1080,8 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LiteralCaptureChecks.cs",
-      "Bytes": 30095,
-      "Sha256": "B3A689759170010C3CBA919C0D46DB983D27F4A2E4EE5466A445A2B0A1BA2B84"
+      "Bytes": 31804,
+      "Sha256": "4698E17D49073ED58AD18F2F3AFCE36F3242B199D9EB6B6C70346F29E9211EE5"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LiteralCaptureNames.cs",

@@ -1,0 +1,117 @@
+{
+  "program": "f9b75aa3a36830ac111800866d15c94a67e6fe0cd06a5e9d2d39ee4660679957",
+  "probe": "d60934e1645dc93730e302fcb8bf7df43d78a51f51d45f432570fdd67778a91a",
+  "source": "2eca2e5bbccd907cad5351307bc4b43e064c684c4a3c27c08675fae0677a4a9c",
+  "image": "ff4d11499b179d20e77b8f5006a91cc83c6e674df382c0e5750552785d80135b",
+  "runtime": {
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+  },
+  "cases": [
+    {
+      "name": "queued",
+      "otp1": "ok",
+      "otp1Sha256": "8a5113e2332342bb74f3bb6599643540ad8bfca9c8b0d0bc18cedaf27f96042b",
+      "otp2": "ok",
+      "otp2Sha256": "8a5113e2332342bb74f3bb6599643540ad8bfca9c8b0d0bc18cedaf27f96042b",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "8a5113e2332342bb74f3bb6599643540ad8bfca9c8b0d0bc18cedaf27f96042b"
+    },
+    {
+      "name": "minimal",
+      "otp1": "ok",
+      "otp1Sha256": "b1f6bd4ff22254b1625df47aefa80de26670fa7ea2cf35f35cb0ca40a0ffb097",
+      "otp2": "ok",
+      "otp2Sha256": "b1f6bd4ff22254b1625df47aefa80de26670fa7ea2cf35f35cb0ca40a0ffb097",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "b1f6bd4ff22254b1625df47aefa80de26670fa7ea2cf35f35cb0ca40a0ffb097"
+    },
+    {
+      "name": "tail",
+      "otp1": "ok",
+      "otp1Sha256": "60d941db65aaea3dd5a8435049c98a4bea535efec60df5e1a474c6a3d38adf14",
+      "otp2": "ok",
+      "otp2Sha256": "60d941db65aaea3dd5a8435049c98a4bea535efec60df5e1a474c6a3d38adf14",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "60d941db65aaea3dd5a8435049c98a4bea535efec60df5e1a474c6a3d38adf14"
+    },
+    {
+      "name": "last",
+      "otp1": "ok",
+      "otp1Sha256": "58bbffdf0815efba55c45b35d75aecc399f08f6c7ba1045501a2271ac57d5018",
+      "otp2": "ok",
+      "otp2Sha256": "58bbffdf0815efba55c45b35d75aecc399f08f6c7ba1045501a2271ac57d5018",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "58bbffdf0815efba55c45b35d75aecc399f08f6c7ba1045501a2271ac57d5018"
+    },
+    {
+      "name": "dynamic",
+      "otp1": "ok",
+      "otp1Sha256": "de22582cc7b56bb61de1a7c8ef67734e76a97a9b56caa5faa6c56885b0a92188",
+      "otp2": "ok",
+      "otp2Sha256": "de22582cc7b56bb61de1a7c8ef67734e76a97a9b56caa5faa6c56885b0a92188",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "de22582cc7b56bb61de1a7c8ef67734e76a97a9b56caa5faa6c56885b0a92188"
+    },
+    {
+      "name": "deep",
+      "otp1": "ok",
+      "otp1Sha256": "82cb3d8aa43cb87ae6f0a93d74ee8fb47a0353698cbad9649ede54e86f1930e2",
+      "otp2": "ok",
+      "otp2Sha256": "82cb3d8aa43cb87ae6f0a93d74ee8fb47a0353698cbad9649ede54e86f1930e2",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "82cb3d8aa43cb87ae6f0a93d74ee8fb47a0353698cbad9649ede54e86f1930e2"
+    },
+    {
+      "name": "data",
+      "otp1": "ok",
+      "otp1Sha256": "3136af65e29c7c9d0e0a5d9d4d4226de04f2f7b25ae20bdcef9b0b53ff8f604e",
+      "otp2": "ok",
+      "otp2Sha256": "3136af65e29c7c9d0e0a5d9d4d4226de04f2f7b25ae20bdcef9b0b53ff8f604e",
+      "mixed": "ok",
+      "exact": false,
+      "mixedSha256": "1e1ff47a577a1af33cc46fa46a3d19b8711afa99e57862d55370673f899e8e58"
+    },
+    {
+      "name": "both",
+      "otp1": "ok",
+      "otp1Sha256": "b013e0c5a4a3255171dc892e7c4b8b33a3058053a734caf292c08abc5629213c",
+      "otp2": "ok",
+      "otp2Sha256": "b013e0c5a4a3255171dc892e7c4b8b33a3058053a734caf292c08abc5629213c",
+      "mixed": "ok",
+      "exact": false,
+      "mixedSha256": "6af337b013481b52b1bd9e8f90cb71e2e35f398703b0a74381110fc9db270ee3"
+    },
+    {
+      "name": "reload_tail",
+      "otp1": "ok",
+      "otp1Sha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa",
+      "otp2": "ok",
+      "otp2Sha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa"
+    },
+    {
+      "name": "reload_last",
+      "otp1": "ok",
+      "otp1Sha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa",
+      "otp2": "ok",
+      "otp2Sha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa",
+      "mixed": "ok",
+      "exact": true,
+      "mixedSha256": "e4192d7c0f52408e5119429f5d4a7f1fc967370f58ec0641097f03500d4cfaaa"
+    }
+  ]
+}

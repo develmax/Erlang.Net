@@ -36,7 +36,12 @@ internal static class MailboxValueEscape
                 // Resource/native graphs still take their actual copy path.
                 if (!RequiresDetach(value)) return false;
             }
-            foreach (var child in new DebugDirtyCopyFrame(current).Children) pending.Push(child);
+            // Read only the logical children here. The arithmetic map rows
+            // below are part of this admission check, independent of storage.
+            var children = current is Cons list
+                ? new NativeTermChildren(list.Head, list.Tail)
+                : new NativeTermChildren(DebugDirtyCopyFrame.ReadChildren(current));
+            foreach (Term child in children) pending.Push(child);
             if (current is MapTerm map)
                 foreach (var pair in map.ArithmeticKeyEntries)
                 {
@@ -58,7 +63,7 @@ internal static class MailboxValueEscape
         {
             if (!seen.Add(current)) continue;
             if (ProcessTermHeap.Storage(current) is not null) return true;
-            foreach (var child in NativeMapOwnedRoots.Children(current)) pending.Push(child);
+            foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current)) pending.Push(child);
         }
 
         return false;

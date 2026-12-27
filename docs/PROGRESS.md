@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2748](validation/part-2748/README.md) adds 136 modules and 1,067 direct exports. C# now covers 3,120 of 43,369 public functions across 190 modules. The [catalog](validation/part-2748/full.json) passes 11,131 cases. The [module list](validation/part-2748/modules.md) distinguishes complete export sets, partial sets and strict selection. The [checkpoint](remaining-work/AUTONOMOUS_PROGRESS.md) lists the outstanding work.
+
 [Part 2747](validation/part-2747/README.md) adds erl_tracer, scheduler and seq_trace. Direct coverage rises by 19 exports to 2,053 of 43,369 in 54 modules across five libraries. The [Release catalog](validation/part-2747/full.json) passes 10,924 cases on a single set of binaries. The [run history](validation/part-2747/development.json) retains the failed attempts. The [checkpoint](remaining-work/AUTONOMOUS_PROGRESS.md) lists remaining physical allocation, tracing and lifecycle work.
 
 [PR 175 integration](validation/merge-pr-175/README.md) includes main through `3f59e3890b6fe0e9a06315b6a41ffa6d06175837`. The [catalog](validation/merge-pr-175/full.json) passed 10,794 tests. Registration remains at 2,034 direct exports in 51 modules.

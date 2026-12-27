@@ -8,7 +8,8 @@ namespace Erlang;
 internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
 {
     private nuint* pointer;
-    private readonly byte[] kinds;
+    private readonly NativeAllocationArena? storage;
+    private byte[] kinds;
     private int rooted;
     private int headers;
     private int numericWords556;
@@ -18,13 +19,19 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
     internal int RawNumericWords556 => numericWords556;
     internal bool Disposed526 => pointer == null;
 
-    internal NativeTermCellBuffer(int words)
+    internal NativeTermCellBuffer(int words) : this(words, null, AllocatorGatherNames.HeapType) { }
+
+    internal NativeTermCellBuffer(int words, NativeAllocationArena? storage, string type)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(words);
         if (!NativeWordLayout.Supported)
             throw new NotSupportedException(CellStorageNames.WordSize);
         kinds = new byte[words];
-        pointer = (nuint*)NativeMemory.AllocZeroed(checked((nuint)words * (nuint)IntPtr.Size));
+        this.storage = storage;
+        nuint bytes = checked((nuint)words * (nuint)IntPtr.Size);
+        pointer = storage is null
+            ? (nuint*)NativeMemory.AllocZeroed(bytes)
+            : (nuint*)storage.Allocate(type, bytes);
         if (pointer == null)
             throw new OutOfMemoryException();
     }
@@ -187,7 +194,10 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
             return;
         for (int index = 0; index < kinds.Length; index++)
             ClearCell526(index);
-        NativeMemory.Free(pointer);
+        if (storage is null)
+            NativeMemory.Free(pointer);
+        else
+            storage.Release((nint)pointer);
         pointer = null;
     }
 

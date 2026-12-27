@@ -63,7 +63,11 @@ public sealed partial class ProcessRuntime
                 }
                 try
                 {
-                    CollectAtProcessSafePoint(target, request.Major);
+                    // OTP 29.2.1 execute_sys_tasks acknowledges GC requests
+                    // for an already hibernated process without a new sweep.
+                    // The saved continuation and the compact arena stay intact.
+                    if (!target.WaitingForHibernateTransfer && !target.WaitingForHibernateInstruction)
+                        CollectAtProcessSafePoint(target, request.Major);
                 }
                 catch (Exception collectionFailure)
                 {
@@ -155,7 +159,8 @@ public sealed partial class ProcessRuntime
         {
             if (context.VmStorageBackingEnabled && RuntimeActorExecutionTurn.IsOwnedBy(context) &&
                 !context.Mailbox.DeferredGateHeld && !System.Threading.Monitor.IsEntered(gate) &&
-                context.NeedsBeamCollection(checkWords))
+                context.NeedsBeamCollection(checkWords + (context.TermHeap506.Hibernated
+                    ? (ulong)context.StackWords(0) + ProcessMemoryLayout.ReservedHeapWords : 0)))
             {
                 CollectInstructionHeap(context, requestedWords, implicitContinuation);
 
@@ -220,7 +225,9 @@ public sealed partial class ProcessRuntime
         ProcessContext target,
         bool major,
         ulong requestedWords = 0,
-        bool chargeBeam = true
+        bool chargeBeam = true,
+        bool hibernate = false,
+        bool keepFrames = false
     )
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)
@@ -232,19 +239,51 @@ public sealed partial class ProcessRuntime
         // Notices describe the roots before the sweep, including a failed
         // minor attempt. Shared binary charges still require a committed sweep.
         var limit = target.MaximumHeap;
+        // A hibernation sweep does not request an ordinary minimum-size
+        // destination. Keep both actual source and committed heap limits.
+        // Materialize checks the temporary physical copy peak independently.
+        ulong collectionPeak = hibernate && limit.Size != 0
+            ? (ulong)target.PhysicalMemory().Total : plan.Peak;
         Term? beforeSweep = limit is { Size: > 0, Log: true } &&
-            (limit.Shared == true || plan.Peak > limit.Size || plan.MinorAttempt > limit.Size ||
+            (limit.Shared == true || collectionPeak > limit.Size || plan.MinorAttempt > limit.Size ||
                 (ulong)target.PhysicalMemory().Total > limit.Size)
             ? target.CollectionDetails(plan.HeapBlocks, plan.OldBlocks, requestedWords != 0).Details : null;
         Term? beforeMinor = beforeSweep is not null && plan.MinorAttempt != 0 && plan.AttemptBlocks != plan.HeapBlocks
             ? target.CollectionDetails(plan.AttemptBlocks, plan.OldBlocks, requestedWords != 0).Details : beforeSweep;
-        bool swept = target.CollectManagedGarbage(
+        // erl_gc.c minor_collection and major_collection return -2 before
+        // committing a rejected destination. Do not advance either physical
+        // or scheduler collection counts on the first such request after
+        // sleep. A shared charge requires either proof of survival for every
+        // actual readonly header or the committed sweep below.
+        if (!hibernate && limit is { Size: > 0, Kill: true } && target.VmStorageBackingEnabled &&
+            target.TermHeap506.Hibernated)
+        {
+            ulong shared = limit.Shared == true ? target.SharedBinaryWords : 0;
+            ulong available = limit.Size - Math.Min(limit.Size, shared);
+            bool rejectedMinor = plan.MinorAttempt > available;
+            if ((rejectedMinor || collectionPeak > available) &&
+                (shared == 0 || target.TermHeap506.AllHibernatedBinaryChargesLive(plan.Major)))
+                CheckMaximumHeap(
+                    target,
+                    afterCollection: true,
+                    collectionBudget: rejectedMinor ? plan.MinorAttempt : collectionPeak,
+                    beforeSweep: rejectedMinor ? beforeMinor : beforeSweep
+                );
+        }
+        bool swept = target.GarbageCollectionPolicy.CollectForArena(
             plan.Major,
+            hibernate,
             selectedMajor =>
         {
             if (target.VmStorageBackingEnabled)
             {
-                var result = target.CollectProcessHeap(selectedMajor, plan.NextOld, requestedWords);
+                var result = target.CollectProcessHeap(
+                    selectedMajor,
+                    plan.NextOld,
+                    requestedWords,
+                    hibernate,
+                    keepFrames
+                );
                 if (chargeBeam && target.InBeamExecution)
                     target.BumpBeamReductions(result.CollectionReductions);
                 // Guest heap collection remains authoritative. Complete the
@@ -259,6 +298,13 @@ public sealed partial class ProcessRuntime
         );
         target.CommitCollectionBudget(swept ? 0 : plan.NextOld);
         if (target.MaximumHeap.Size == 0) return;
+        // erl_gc.c garbage_collect_hibernate uses a dedicated contraction.
+        // Only a confirmed in-place shrink can replace the previous source
+        // size here. Materialize retains its source + destination guard.
+        // CheckMaximumHeap charges each surviving shared header separately.
+        if (hibernate && target.VmStorageBackingEnabled && target.StackWords(0) == 0 &&
+            target.TermHeap506.TryCompactReadonlyHibernate())
+            collectionPeak = (ulong)target.PhysicalMemory().Total;
         if (plan.MinorAttempt != 0)
             CheckMaximumHeap(
                 target,
@@ -269,7 +315,7 @@ public sealed partial class ProcessRuntime
         CheckMaximumHeap(
             target,
             afterCollection: true,
-            collectionBudget: plan.Peak,
+            collectionBudget: collectionPeak,
             beforeSweep: beforeSweep
         );
     }

@@ -73,6 +73,16 @@ internal sealed unsafe class NativeBlockPool(ulong initialThreshold)
             carrier.Retire(pointer, bytes);
     }
 
+    internal void Shrink(
+        NativeBlockCarrier carrier,
+        nint pointer,
+        ulong previous,
+        ulong bytes
+    )
+    {
+        lock (gate) carrier.ShrinkLocked(pointer, previous, bytes);
+    }
+
     internal void Release(NativeBlockCarrier carrier, nint pointer, ulong bytes)
     {
         lock (gate)

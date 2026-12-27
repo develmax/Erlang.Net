@@ -5,6 +5,7 @@ internal sealed class ModuleReport
     public string Name => Original.Name;
     public string Application { get; }
     public string Implementation { get; }
+    public GeneratedRegistrations.Entry? GeneratedSource { get; }
     public string Verification { get; }
     public int ApiCount { get; }
     public int DirectRegistrations { get; }
@@ -120,6 +121,8 @@ internal sealed class ModuleReport
         CallersAwaitingRegistrations = inputs.Plan.Callers.GetValueOrDefault(Name)?.Count ?? 0;
         Verification = DivergentMfa.Length > 0 ? Divergence : ApiCount > 0 && VerifiedMfa.Length == ApiCount ? Verified : Unverified;
         // A registry and a per-MFA ledger do not attest to a standalone, stub-free execution path.
-        Implementation = DirectRegistrations > 0 ? Partial : VendorBeam is not null ? Beam : Missing;
+        GeneratedSource = inputs.Translations.Modules.GetValueOrDefault(Name);
+        Implementation = GeneratedSource is not null ? Generated
+            : DirectRegistrations > 0 ? Partial : VendorBeam is not null ? Beam : Missing;
     }
 }

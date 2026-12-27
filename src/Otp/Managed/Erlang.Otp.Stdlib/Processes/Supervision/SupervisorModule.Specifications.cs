@@ -272,7 +272,16 @@ public static partial class SupervisorModule
         }
         else
         {
-            Term? failure = await StartChildren(context, state, state.Children.ToArray());
+            Term? failure;
+            using (SupervisorSource.Scope(
+                context,
+                SupervisorSourceNames.InitChildren,
+                2,
+                SupervisorSourceLines.InitialStartup
+            ))
+            {
+                failure = await StartChildren(context, state, state.Children.ToArray());
+            }
             if (failure is not null)
             {
                 await TerminateChildren(context, state, state.Children.ToArray());

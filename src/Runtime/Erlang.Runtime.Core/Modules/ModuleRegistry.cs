@@ -391,32 +391,22 @@ public sealed partial class ModuleRegistry
 
         if (sourceWrapperBoundary)
         {
-            ErlangFunction selected = body!;
-            body = (caller, values) => RuntimeExceptionCapture.InvokeWrapper(
-                caller,
-                selected,
-                module,
-                function,
-                values
-            );
+            body = new SelectedBoundary(body!, module, function).Wrapper;
         }
         else if (nativeErrorBoundary)
         {
-            ErlangFunction selected = body!;
             // The target may need independent portable copies. The saved
             // argument registers still belong to the live calling frame.
             // Retain their aliasing and code literals in automatic traces.
             Term[]? callerArguments = OwnedTermInvocation.Active is { CanBorrow507: true, IsDisposed: false } owner
                 && owner.OwnsContext507(context) && ReferenceEquals(owner.Arguments, arguments)
                 && RuntimeActorExecutionTurn.IsOwnedBy(context) ? arguments : null;
-            body = (caller, values) => RuntimeExceptionCapture.InvokeNative(
-                caller,
-                selected,
+            body = new SelectedBoundary(
+                body!,
                 module,
                 function,
-                values,
                 callerArguments
-            );
+            ).Native;
         }
 
         if (selectedNativeEntry)
@@ -585,11 +575,12 @@ public sealed partial class ModuleRegistry
         ProcessTraceInvocation? invocation = null;
         if (image is null)
         {
-            invocation = context.Runtime.ProcessTracing.Called(
+            invocation = context.Runtime.ProcessTracing.CalledEntry(
                 context,
                 module,
                 function,
-                arguments
+                arguments,
+                TraceEntry(body)
             );
             context.SavedCalls.Record(module, function, arguments.Length);
             try
@@ -604,11 +595,12 @@ public sealed partial class ModuleRegistry
         }
         try
         {
-            invocation = context.Runtime.ProcessTracing.Called(
+            invocation = context.Runtime.ProcessTracing.CalledEntry(
                 context,
                 module,
                 function,
-                arguments
+                arguments,
+                TraceEntry(body)
             );
             context.SavedCalls.Record(module, function, arguments.Length);
             ValueTask<Term> pending = context.Runtime.ProcessTracing.Complete(context, invocation, body(context, arguments));

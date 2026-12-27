@@ -1,11 +1,13 @@
 namespace Erlang;
 
-internal sealed class ProcessTermSlab(int words) : IDisposable
+internal sealed partial class ProcessTermSlab(int words, NativeAllocationArena? storage, string type) : IDisposable
 {
+    internal ProcessTermSlab(int words) : this(words, null, AllocatorGatherNames.HeapType) { }
+
     internal bool SourceLocations { get; init; }
     internal ProcessTermHeap? FragmentOwner { get; init; }
     internal bool BifFragment => FragmentOwner is not null;
-    private readonly bool[] used = new bool[words];
+    private bool[] used = new bool[words];
     private readonly Dictionary<int, int> candidates519 = new();
     private int firstFree519;
     private int freeWords519 = words;
@@ -29,7 +31,7 @@ internal sealed class ProcessTermSlab(int words) : IDisposable
         return start;
     }
 
-    internal NativeTermCellBuffer Cells { get; } = new(words);
+    internal NativeTermCellBuffer Cells { get; } = new(words, storage, type);
 
     internal long ReservationCellVisits519 { get; private set; }
 

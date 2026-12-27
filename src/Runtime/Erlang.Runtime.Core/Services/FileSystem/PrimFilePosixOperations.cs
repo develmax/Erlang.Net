@@ -64,7 +64,7 @@ internal static class PrimFilePosixOperations
 
         bool Has(string name) => requested.Any(item => item is Atom atom && atom.Name == name);
         bool append = Has(PrimFileBuiltinNames.AppendMode);
-        bool write = Has(PrimFileBuiltinNames.WriteMode) || append;
+        bool write = Has(PrimFileBuiltinNames.WriteMode) || append || Has(PrimFileBuiltinNames.ExclusiveMode);
         bool read = Has(PrimFileBuiltinNames.ReadMode) || !write;
         int flags = (read ? PrimFilePosixNames.ReadFlag : 0) | (write ? PrimFilePosixNames.WriteFlag : 0)
             | (append ? PrimFilePosixNames.AppendFlag : 0) | (Has(PrimFileBuiltinNames.ExclusiveMode) ? PrimFilePosixNames.ExclusiveFlag : 0)
@@ -200,7 +200,9 @@ internal static class PrimFilePosixOperations
         if (error != 0) return Error(error);
         try
         {
-            var names = new List<Term>();
+            // efile_list_dir prepends each native name. prim_file:list_dir_convert
+            // reverses that list once more when translating local filenames.
+            Term names = Nil.Value;
             byte[] buffer = new byte[PrimFilePosixNames.InitialBufferBytes];
             while (true)
             {
@@ -217,9 +219,10 @@ internal static class PrimFilePosixOperations
                     continue;
                 }
                 if (error != 0) return Error(error);
-                if (length < 0) return Ok(Cons.From(names));
+                if (length < 0)
+                    return Ok(names);
                 if (length == 1 && buffer[0] == (byte)'.' || length == 2 && buffer[0] == (byte)'.' && buffer[1] == (byte)'.') continue;
-                names.Add(new BitString(buffer.AsSpan(0, length).ToArray()));
+                names = new Cons(new BitString(buffer.AsSpan(0, length)), names);
             }
         }
         finally

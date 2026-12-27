@@ -1,12 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Ericsson AB 2013-2025. All Rights Reserved.
-// Modified: lib/stdlib/src/maps.erl map/2 call sites from OTP-29.2.1 ported to C#.
+// Modified: lib/stdlib/src/maps.erl map/2 and fold/3 call sites from OTP-29.2.1 ported to C#.
 namespace Erlang;
 
 internal static class MapTransformSource
 {
     private const string File = "maps.erl";
     private const string Helper = "map_1";
+    private const string FoldHelper = "fold_1";
+    private const int MapArity = 2;
+    private const int FoldArity = 3;
+    private const int FoldHelperArity = 4;
+    private static readonly Term FoldIterator = Location(885);
+    private static readonly Term FoldCallback = Location(894);
     private static readonly Term MapCall = Location(927);
     private static readonly Term IteratorCall = Location(930);
     private static readonly Term CallbackCall = Location(942);
@@ -23,14 +29,15 @@ internal static class MapTransformSource
         ProcessContext context,
         Term function,
         Term source,
-        bool badMap
+        bool badMap,
+        Term? initial = null
     )
     {
         Term location = badMap ? BadMap : BadArgument;
         using var frame = context.EnterGeneratedFunction(
             MapModuleNames.Module,
-            MapModuleNames.Map,
-            2,
+            initial is null ? MapModuleNames.Map : MapModuleNames.Fold,
+            initial is null ? MapArity : FoldArity,
             location,
             location
         );
@@ -41,7 +48,43 @@ internal static class MapTransformSource
             new(Term.A(RuntimeExceptionNames.Module), Term.A(RuntimeExceptionNames.Formatter(MapModuleNames.Module)!))
         ]);
 
-        return new ErlangException(reason).WithCapturedStack(context.CaptureErrorStack(Term.List(function, source), info));
+        Term arguments = initial is null ? Term.List(function, source) : Term.List(function, initial, source);
+
+        return new ErlangException(reason).WithCapturedStack(context.CaptureErrorStack(arguments, info));
+    }
+
+    internal static async ValueTask<Term> Fold(
+        ProcessContext context,
+        FunctionTerm callback,
+        Term source,
+        TupleTerm pair,
+        Term accumulator
+    )
+    {
+        // The plain map entry tail-calls fold_1. An iterator keeps the
+        // try continuation while only failures from next/1 are converted.
+        using var iterator = source is MapTerm ? null : context.EnterGeneratedFunction(
+            MapModuleNames.Module,
+            MapModuleNames.Fold,
+            FoldArity,
+            FoldIterator,
+            FoldIterator
+        );
+        using var current = context.EnterGeneratedFunction(
+            MapModuleNames.Module,
+            FoldHelper,
+            FoldHelperArity,
+            FoldCallback,
+            FoldCallback
+        );
+        try
+        {
+            return await context.InvokeLibraryCallback(callback, [pair.Items[0], pair.Items[1], accumulator]);
+        }
+        catch (ErlangException error)
+        {
+            throw context.CaptureSourceFailure(error);
+        }
     }
 
     internal static async ValueTask<Term> Invoke(
@@ -56,7 +99,7 @@ internal static class MapTransformSource
         using var caller = context.EnterGeneratedFunction(
             MapModuleNames.Module,
             MapModuleNames.Map,
-            2,
+            MapArity,
             location,
             location
         );

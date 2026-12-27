@@ -4,6 +4,10 @@ public sealed partial class ProcessRuntime
 {
     internal async ValueTask<Term> OpenConfiguredPort422(ProcessContext owner, Term specification, Term settings)
     {
+        // The canonical selected RAM command is an in-process driver.
+        // An installed external frontend must never see this request.
+        if (Ports.IsSelectedRamFile(specification))
+            return Ports.OpenRamFile(owner, specification, settings);
         RuntimeDriverFrontend? frontend;
         lock (gate) frontend = driverFrontend422;
         if (frontend is not null)

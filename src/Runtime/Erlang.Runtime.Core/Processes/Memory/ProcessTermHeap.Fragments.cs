@@ -35,7 +35,7 @@ internal sealed partial class ProcessTermHeap
             if (YoungFreeWords >= words + continuations + ProcessMemoryLayout.ReservedHeapWords)
                 return null;
             slabs.EnsureCapacity(checked(slabs.Count + 1));
-            var fragment = new ProcessTermSlab((int)words) { FragmentOwner = this };
+            var fragment = new ProcessTermSlab((int)words, SlabStorage, AllocatorGatherNames.FragmentType) { FragmentOwner = this };
             slabs.Add(fragment);
             Interlocked.Add(ref capacityWords, words);
             Interlocked.Add(ref fragmentCapacity, words);

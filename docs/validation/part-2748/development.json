@@ -1,0 +1,106 @@
+{
+  "initial": {
+    "assemblies": {
+      "Erlang.Runtime.dll": "e0152b6089a33f8d04f6dceb64ea87c284519fcbe64bfd2641041e6178717193",
+      "Erlang.Tests.dll": "c627cad737e377094477502daf407c52fcaf2c0904d713b2c28429de087826f3",
+      "Erlang.Otp.Kernel.dll": "3a0da7d5a0f910e3aa3d6203c526ab3e2fc2879a6307a5b9bf543db6a4787ad2",
+      "Erlang.Otp.Stdlib.dll": "ac3952baf91004a2ed8ef4d8e142ec4cb6b5d842aa27d86ca3eeb0b6210439d8"
+    },
+    "reports": {
+      "platform": {
+        "sha256": "1f9f029f297b8c031eea3b00f322ad57e4aa0ae33caf0794092d267149a6719e",
+        "passed": 8114,
+        "failed": 3
+      },
+      "terms": {
+        "sha256": "99888d76990d122e33017e5c42217f6e1df1ce8dc35dd683adad35bf0d098845",
+        "passed": 1718,
+        "failed": 0
+      },
+      "tooling": {
+        "sha256": "fac8ee4f4b41b13358aea7c95fd1b01194dc4399756ff7d366052ce1be94db06",
+        "passed": 1296,
+        "failed": 0
+      }
+    },
+    "failed": [
+      {
+        "Name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+        "error": "System.TimeoutException: The operation has timed out.",
+        "milliseconds": 120106
+      },
+      {
+        "Name": "otp/local-file-selection-and-access",
+        "error": "System.IO.InvalidDataException: OTP local file contract failed Refusals at line 123",
+        "milliseconds": 222
+      },
+      {
+        "Name": "compiler/beam/whole-module-matches-otp",
+        "error": "System.TimeoutException: The operation has timed out.",
+        "milliseconds": 60027
+      }
+    ]
+  },
+  "rebuiltPlatform": {
+    "assemblies": {
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Tests.dll": "c4315a5a99e969dd5a59d0e98a1f4b3c7dd4b0c10b5209e5220bc6a4dc0e2d91",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2"
+    },
+    "reports": {
+      "platform": {
+        "sha256": "337b35de900d5c75e1f08aebd0bbacb26e62b730a66fa0fe268d75dfcbf95536",
+        "passed": 8117,
+        "failed": 0
+      }
+    },
+    "rechecked": [
+      {
+        "Name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+        "Status": "Passed",
+        "Milliseconds": 80011
+      },
+      {
+        "Name": "otp/local-file-selection-and-access",
+        "Status": "Passed",
+        "Milliseconds": 170
+      },
+      {
+        "Name": "compiler/beam/whole-module-matches-otp",
+        "Status": "Passed",
+        "Milliseconds": 34415
+      }
+    ]
+  },
+  "typedComparison": {
+    "Expected": 948,
+    "Examined": 948,
+    "Equal": 948,
+    "OwnStateProtocol": true,
+    "OwnStateRows": 12,
+    "RawOwnStateRetained": true,
+    "OwnStateRawCrossVmEquality": false,
+    "WholeOriginalDebugClaim": false,
+    "PhysicalNumericEqualityClaim": false,
+    "initial": "c6fbe1efb7a27cb095cfd902e70a15d53da58684f8f799f4680b0eda2be4a5a9",
+    "rebuilt": "c6fbe1efb7a27cb095cfd902e70a15d53da58684f8f799f4680b0eda2be4a5a9"
+  },
+  "scope": "The first typed comparison wrote the full receipt after the test deadline. The later Release run uses the original deadlines and fresh binaries. The initial timing failures remain failures.",
+  "admission": {
+    "census": {
+      "ProductionSourceTree": "73a551692421fa886f317fdfa59e8f86c1ccaab4",
+      "InputCount": 75,
+      "CompileCensusFiles": 5269,
+      "CompileCensusSha256": "8A0C195D853DE0711485402272179604739D7F7DA9FBED647F6065F0B33133CD"
+    },
+    "rawEvidenceRows": 5465,
+    "plans": 13,
+    "resourceInputs": 5300,
+    "reports": {
+      "bindings": "4b3daf04cb0693ad7b9e6c7a1d53d49e347c5de4edc0e49289cffe3d05355a26",
+      "plans": "7855d7ba46e72b9efb9f4301488b1fef96b87866c27a16f9dfafd0ea1e0eecfe",
+      "resource": "c0d23237a35a9163c51105001eadf79c49b63efec2e093367087e5846616ac40"
+    }
+  }
+}

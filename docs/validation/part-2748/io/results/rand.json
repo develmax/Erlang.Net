@@ -1,0 +1,87 @@
+{
+  "mode": "linked",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "fixtures": {
+    "rand_contract": {
+      "bytes": 180225,
+      "sha256": "0bcc12827e08539706b7d54697a43ef06511871dd93713f4fa60188b18cf877e"
+    },
+    "rand_lifetime": {
+      "bytes": 2989,
+      "sha256": "ab489d484d5e6607b98581fda8dd85e5a8e80c5eec32cb6f753b25d0d153bff8"
+    },
+    "rand_interrupt": {
+      "bytes": 145,
+      "sha256": "6fed632284d47edc24af0ca472b45ec3730ca676a1b4c1981d07f3dd5b5db11a"
+    },
+    "re_global_capture": {
+      "bytes": 22727,
+      "sha256": "98a6dcdf175fc4aae7336d4ea2ad11538040ccc740b9598415fb5caadf7823fd"
+    }
+  },
+  "routes": {
+    "Managed": {
+      "rand_contract": {
+        "bytes": 180225,
+        "sha256": "0bcc12827e08539706b7d54697a43ef06511871dd93713f4fa60188b18cf877e"
+      },
+      "rand_lifetime": {
+        "bytes": 2989,
+        "sha256": "ab489d484d5e6607b98581fda8dd85e5a8e80c5eec32cb6f753b25d0d153bff8"
+      },
+      "rand_interrupt": {
+        "bytes": 145,
+        "sha256": "6fed632284d47edc24af0ca472b45ec3730ca676a1b4c1981d07f3dd5b5db11a"
+      },
+      "re_global_capture": {
+        "bytes": 22727,
+        "sha256": "98a6dcdf175fc4aae7336d4ea2ad11538040ccc740b9598415fb5caadf7823fd"
+      }
+    },
+    "Beam": {
+      "rand_contract": {
+        "bytes": 180225,
+        "sha256": "0bcc12827e08539706b7d54697a43ef06511871dd93713f4fa60188b18cf877e"
+      },
+      "rand_lifetime": {
+        "bytes": 2989,
+        "sha256": "ab489d484d5e6607b98581fda8dd85e5a8e80c5eec32cb6f753b25d0d153bff8"
+      },
+      "rand_interrupt": {
+        "bytes": 145,
+        "sha256": "6fed632284d47edc24af0ca472b45ec3730ca676a1b4c1981d07f3dd5b5db11a"
+      }
+    }
+  },
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "sources": {
+    "lib/stdlib/src/rand.erl": "82c01129dcb18772ce1d32af8e55745a7899621265ebd768a9fc84ffe337b545",
+    "lib/stdlib/src/io.erl": "076b1496bf625657b1eaceb9c598c3169d439c7e42567b35edaf6e96483c2449",
+    "lib/stdlib/src/io_lib.erl": "405712c271cf40e410d5bbbc1e72a4dc1377fe657dc108e6a8854dc2f30e903f",
+    "lib/stdlib/src/io_lib_format.erl": "ab133331c002a2238dbbcdb12daa975613b4b3dc63ae3ffe4ae405b8ec09c60e",
+    "lib/stdlib/src/re.erl": "4f121979023d8e5011d2e026600250dedd284c3a5b909e38688efd34d5b74128"
+  },
+  "images": {
+    "rand.beam": "7b33d2a10fcf97be515fd553497c978a2c15e0d0afeeecc045794cbe9b6ef760",
+    "io.beam": "3d6bb9fe8d202fd283376522a8f66e9d09d60d95f2a64235cb0fb4ab4b13fe23",
+    "io_lib.beam": "09e8e663d41d1d882529e56a1e20858c4d8cd7421b0362fc2119d32eb81a7d03",
+    "io_lib_format.beam": "d7cfb6e7b5435c2755677fead6f95176099e4821f08b2fed709a94610f710c91",
+    "re.beam": "209f22d045a795a01ff7d6f4322b7ac2c32c261192a4014370a55bd1a1619015"
+  }
+}

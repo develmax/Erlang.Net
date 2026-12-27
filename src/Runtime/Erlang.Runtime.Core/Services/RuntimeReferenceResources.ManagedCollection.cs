@@ -15,7 +15,7 @@ public sealed partial class RuntimeReferenceResources
 
                 return entries.Values.Any(weak => weak.TryGetTarget(out var entry) && entry.IsAlive
                     && entry.Kind is ReferenceResourceKind.CompiledMatchSpecification419
-                        or ReferenceResourceKind.PrimFile or ReferenceResourceKind.PrimBuffer);
+                        or ReferenceResourceKind.PrimFile or ReferenceResourceKind.PrimBuffer or ReferenceResourceKind.Zlib);
             }
         }
     }

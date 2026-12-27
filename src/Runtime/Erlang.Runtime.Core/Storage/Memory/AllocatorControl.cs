@@ -24,7 +24,7 @@ internal static class AllocatorControl
             runtime.SetBlockThreshold(allocator.Name, (ulong)value.Value))
             return Term.A(CommonAtomNames.Ok);
 
-        // Other native owners still allocate one block per carrier.
+        // Preserve the OTP release response for disabled owners and unsupported parameters.
         return Term.A(SystemAllocatorQueryNames.NotSupported);
     }
 }

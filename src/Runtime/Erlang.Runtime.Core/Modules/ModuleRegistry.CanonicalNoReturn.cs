@@ -72,19 +72,12 @@ public sealed partial class ModuleRegistry
             context.RestoreSourceCodeFlow(code);
             throw;
         }
-        ErlangFunction selected = body;
         pending = InvokeAdmittedSelection(
             context,
             module,
             function,
             arguments,
-            (caller, values) => RuntimeExceptionCapture.InvokeNative(
-                caller,
-                selected,
-                module,
-                function,
-                values
-            ),
+            new SelectedBoundary(body, module, function).Native,
             image,
             code,
             handler: false,

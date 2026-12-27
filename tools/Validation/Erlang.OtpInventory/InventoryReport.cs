@@ -100,7 +100,9 @@ internal sealed class InventoryReport
             PartialRegistration = Modules.Count(row => row.DirectRegistrations > 0 && !row.CompleteRegistration),
             FullyManaged = Modules.Count(row => row.Implementation == Managed),
             PartiallyManaged = Modules.Count(row => row.Implementation == Partial),
+            RegisteredModules = Modules.Count(row => row.DirectRegistrations > 0),
             GeneratedCSharp = Modules.Count(row => row.Implementation == Generated),
+            GeneratedMfa = Modules.Where(row => row.Implementation == Generated).Sum(row => row.DirectRegistrations),
             BeamOnly = Modules.Count(row => row.Implementation == Beam),
             MissingModules = Modules.Count(row => row.Implementation == Missing),
             NotImplementedMarkers = inputs.Evidence.Markers["NotImplementedException"].Length,
@@ -136,6 +138,7 @@ internal sealed class InventoryReport
             }),
             EmbeddedImages,
             StrictStartup = inputs.Registrations.Strict,
+            GeneratedManifestSha256 = inputs.Translations.ManifestSha256,
             Scope = new
             {
                 Primary = "Installed lib/*/ebin/*.beam, independently checked against code:all_available/0",
@@ -144,7 +147,7 @@ internal sealed class InventoryReport
                 Registrations = "Union of separate public configurations before calling exports. Private primitive bindings are excluded.",
                 ManagedSelection = "Successful explicit selections with Managed owners. Embedded helpers, transitive calls and complete behavior require separate tests.",
                 ManagedOnly = "No independent full-module managed-only attestations consumed.",
-                Generated = "No generated CLR images selected in these registry configurations.",
+                Generated = "Direct OTP translations require matching source, BEAM, generated output, compiled type and startup exports. Execution and compatibility are separate.",
                 ExternalOtp = "The oracle runs only during capture. Calls from registered implementations were not exhaustively traced.",
                 Stub = "Unbound native stubs apply only to the tested provider profile. Functional stub count is unknown.",
                 Native = "Static markers at the original module boundary. Opaque transitive dependencies are outside this count.",

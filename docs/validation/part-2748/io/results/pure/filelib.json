@@ -1,0 +1,97 @@
+{
+  "mode": "pure",
+  "inputs": {
+    "Erlang.Beam.Format.dll": "751cdc3a3e8e1a987e01958359ed8bee5977db8014d1b2f6c75f90e9b1c58b11",
+    "Erlang.Otp.Kernel.dll": "71edf226cd48d743a4db5433009a13d7fd7c7dc8f15f20aea39093eefb75fdf4",
+    "Erlang.Otp.Stdlib.dll": "bacada3420243c4d1c09ff5be0b738cfc10a7b1adb549562f8ec3c7f9b6a8719",
+    "Erlang.Runtime.dll": "28d96cb64710bfffe2f2d732980cddf84e42b473106f823a667c439b027c0a4f",
+    "Erlang.Serialization.dll": "c9a04278acd239530015a304655a5d89b5473e58ff8d393da18bc6b6140c2fe7",
+    "Erlang.Terms.dll": "71871917a64441e7b90066f1ab2845f60e1d135ad6d2774e2982c0c4a53def06"
+  },
+  "fixtures": {
+    "contract": {
+      "bytes": 45260,
+      "sha256": "6a232e96c3bcf074774b9715a6c177ce27766cfdbd39efdff4cfbc8e0647a5dc"
+    },
+    "host": "113608e596a097e41b0d0819ce4fe55a64805d493224fdcac4b433f447c47670"
+  },
+  "routes": {
+    "Pure": {
+      "filelib_contract": {
+        "bytes": 45260,
+        "sha256": "6a232e96c3bcf074774b9715a6c177ce27766cfdbd39efdff4cfbc8e0647a5dc"
+      },
+      "host": {
+        "bytes": 98707,
+        "sha256": "113608e596a097e41b0d0819ce4fe55a64805d493224fdcac4b433f447c47670"
+      },
+      "effects": [
+        "a",
+        "a/b",
+        "c",
+        "c/d",
+        "c/d/e",
+        "f",
+        "plain"
+      ],
+      "live": {
+        "total": 485,
+        "errors": 14,
+        "failures": 0,
+        "counts": {
+          "erl_prim_loader:list_dir/1": 5,
+          "erl_prim_loader:read_file_info/1": 5,
+          "erl_prim_loader:read_link_info/1": 5,
+          "file:list_dir_all/1": 10,
+          "file:list_dir/1": 10,
+          "file:make_dir/1": 1,
+          "file:read_link_all/1": 10,
+          "file:read_link/1": 10,
+          "filelib:ensure_dir/1": 3,
+          "filelib:ensure_path/1": 4,
+          "filelib:file_size/2": 18,
+          "filelib:find_file/2": 1,
+          "filelib:find_file/3": 1,
+          "filelib:find_source/1": 1,
+          "filelib:find_source/2": 5,
+          "filelib:find_source/3": 1,
+          "filelib:fold_files/5": 2,
+          "filelib:fold_files/6": 42,
+          "filelib:is_dir/2": 18,
+          "filelib:is_file/2": 18,
+          "filelib:is_regular/2": 18,
+          "filelib:last_modified/2": 18,
+          "filelib:safe_relative_path/2": 18,
+          "filelib:wildcard/1": 44,
+          "filelib:wildcard/2": 44,
+          "filelib:wildcard/3": 132,
+          "prim_file:list_dir_all/1": 10,
+          "prim_file:list_dir/1": 10,
+          "prim_file:make_dir/1": 1,
+          "prim_file:read_link_all/1": 10,
+          "prim_file:read_link/1": 10
+        }
+      }
+    }
+  },
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c",
+  "host": {
+    "symlink": "no",
+    "effects": [
+      "a",
+      "a/b",
+      "c",
+      "c/d",
+      "c/d/e",
+      "f",
+      "plain"
+    ]
+  },
+  "sdk": "10.0.400",
+  "otp": "29.2.1",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "Partial": true,
+  "SelectedCount": 9,
+  "TotalCount": 10784,
+  "Blocks": [],
+  "ExactCases": [
+    "otp/ordsets-callbacks-dispatch-actual-replaced-lists-code-and-frames",
+    "runtime/beam/ordsets382/map_fun_keys",
+    "runtime/beam/ordsets382/ordsets_callbacks",
+    "runtime/beam/ordsets382/ordsets_set_operations",
+    "runtime/ordsets-fold-filter-async-object-identity",
+    "runtime/ordsets-fold-filter-callback-cancellation-cleans-source-scopes",
+    "runtime/ordsets-fold-filter-deep-iterative-spines",
+    "runtime/ordsets-fold-filter-late-source-failures",
+    "runtime/ordsets-full-module-source-contract-and-role-switch"
+  ],
+  "Passed": 9,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/ordsets-full-module-source-contract-and-role-switch",
+      "Status": "Passed",
+      "Milliseconds": 7260
+    },
+    {
+      "Name": "otp/ordsets-callbacks-dispatch-actual-replaced-lists-code-and-frames",
+      "Status": "Passed",
+      "Milliseconds": 381
+    },
+    {
+      "Name": "runtime/ordsets-fold-filter-late-source-failures",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/ordsets-fold-filter-async-object-identity",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "runtime/ordsets-fold-filter-deep-iterative-spines",
+      "Status": "Passed",
+      "Milliseconds": 2168
+    },
+    {
+      "Name": "runtime/ordsets-fold-filter-callback-cancellation-cleans-source-scopes",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/beam/ordsets382/ordsets_set_operations",
+      "Status": "Passed",
+      "Milliseconds": 10179
+    },
+    {
+      "Name": "runtime/beam/ordsets382/ordsets_callbacks",
+      "Status": "Passed",
+      "Milliseconds": 9964
+    },
+    {
+      "Name": "runtime/beam/ordsets382/map_fun_keys",
+      "Status": "Passed",
+      "Milliseconds": 1252
+    }
+  ]
+}

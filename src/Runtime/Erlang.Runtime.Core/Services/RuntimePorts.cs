@@ -9,13 +9,40 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
     private readonly HashSet<Task> pumps = new();
     private ulong nextId;
 
+    internal bool IsSelectedRamFile(Term specification)
+        => specification is TupleTerm { Items: [Atom { Name: PortNames.Spawn }, Cons command] }
+            && runtime.LibrarySelection.Modules.Any(module => module.Module == LocalFileNames.Ram
+                && module.Backend is RuntimeModuleBackend.Managed or RuntimeModuleBackend.Beam)
+            && command.Equals(Term.String(RamFileDriverProtocol.Name));
+
+    internal Term OpenRamFile(ProcessContext owner, Term specification, Term settings)
+        => OpenCore(
+            owner,
+            specification,
+            settings,
+            true
+        );
+
     public Term Open(ProcessContext owner, Term specification, Term settings)
+        => OpenCore(
+            owner,
+            specification,
+            settings,
+            false
+        );
+
+    private Term OpenCore(
+        ProcessContext owner,
+        Term specification,
+        Term settings,
+        bool selectedRam
+    )
     {
         runtime.ThrowIfHalted();
         PortOpenOptions options = PortOpenOptions.Parse(
             specification,
             settings,
-            runtime.OsEnvironment,
+            selectedRam ? null : runtime.OsEnvironment,
             owner.Cancellation
         );
         var operation = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -30,7 +57,12 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
             PortChildProcess process;
             try
             {
-                bool ram = runtime.Modules.HasBootstrapFileSystem && options.Name == RamFileDriverProtocol.Name
+                // The selected route can only construct a RAM port. Even
+                // malformed settings cannot redirect it to a child process.
+                if (selectedRam && (!IsSelectedRamFile(specification)
+                    || options.Name != RamFileDriverProtocol.Name || options.IsDescriptor))
+                    throw new ErlangException(ErlangErrorReasons.BadArgument);
+                bool ram = selectedRam || runtime.Modules.HasBootstrapFileSystem && options.Name == RamFileDriverProtocol.Name
                     && specification is TupleTerm { Items.Count: 2 } command
                     && command.Items[0] is Atom { Name: PortNames.Spawn };
                 if (!ram && !options.IsDescriptor)

@@ -10,7 +10,7 @@ internal sealed partial class MailboxMessageFragment
         ModuleLiteralRoots? carriedLiteral801 = null
     )
     {
-        ProcessTermHeap heap = target?.TermHeap506 ?? new ProcessTermHeap(runtime);
+        ProcessTermHeap heap = target?.TermHeap506 ?? ProcessTermHeap.CreateMessageFragment(runtime);
         bool ownsHeap = target is null;
         ProcessTermFrame? frame = null;
         try

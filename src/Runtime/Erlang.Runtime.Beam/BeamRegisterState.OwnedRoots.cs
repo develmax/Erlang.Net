@@ -90,6 +90,20 @@ internal sealed partial class BeamRegisterState
     internal IDisposable? ProtectRoots(params Term[] values)
         => ownedRoots?.Protect(Term.Tuple(values));
 
+    // Only a confirmed BEAM entry can take ownership of every argument and
+    // environment value. The caller's original finally still disposes its
+    // temporary on failure. Y registers remain live in both paths.
+    internal Action? OnFunAdmission(IDisposable? temporary)
+    {
+        if (ownedRoots is null || temporary is null) return null;
+
+        return () =>
+        {
+            ClearXExcept();
+            temporary.Dispose();
+        };
+    }
+
     internal bool CanReuseListSource(BeamOperand source, BeamOperand firstDestination, Term cell)
     {
         if (source.Kind == firstDestination.Kind && source.Value == firstDestination.Value)

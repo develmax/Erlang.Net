@@ -8,7 +8,7 @@ internal static class ProcessHibernateRegistrations
             ErlangModuleNames.Module,
             ProcessHibernateNames.Function,
             0,
-            (context, _) => Wait(context)
+            (context, _) => InvokeInPlace(context)
         );
         registry.RegisterCanonicalRuntimeRead535(
             ErlangModuleNames.Module,
@@ -32,16 +32,23 @@ internal static class ProcessHibernateRegistrations
                 module.Name,
                 function.Name,
                 values,
-                context.VmSourceRoot641 && context.CurrentOwned506 is { CanBorrow507: true, BindingKind507: OwnedBindingKind.RuntimeRead535 }
+                // A guest can enter below a managed or host process root. Its
+                // borrowed argument views still expire when that call unwinds.
+                context.CurrentOwned506 is { CanBorrow507: true, BindingKind507: OwnedBindingKind.RuntimeRead535 }
             );
         }
         );
     }
 
-    internal static async ValueTask<Term> Wait(ProcessContext context)
+    // Dynamic apply executes erlang.erl's exported one-instruction wrapper.
+    // Static calls execute in the caller and retain their source location.
+    private static async ValueTask<Term> InvokeInPlace(ProcessContext context)
     {
-        await context.Mailbox.WaitForMessage(context.Cancellation);
+        using var wrapper = context.EnterSourceWrapperBody(ErlangModuleNames.Module, ProcessHibernateNames.Function, 0);
+        using var continuation = context.EnterManagedFrame(0);
 
-        return Term.A(ProcessHibernateNames.Completed);
+        return await Wait(context);
     }
+
+    internal static ValueTask<Term> Wait(ProcessContext context) => context.Runtime.HibernateInPlace(context);
 }

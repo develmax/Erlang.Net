@@ -1,0 +1,589 @@
+{
+  "mode": "Managed",
+  "ManagedOnly": true,
+  "owners": [
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "d5d091a0-ddb8-45b7-9515-759d2cb9b977"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "bfa3acea-2a4c-4fab-b98e-a913cef6d2bb"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "d5d091a0-ddb8-45b7-9515-759d2cb9b977"
+        }
+      ]
+    }
+  ],
+  "total": 108,
+  "passed": 26,
+  "results": 108,
+  "exceptions": 82,
+  "traces": 0,
+  "groups": [
+    {
+      "category": "bad_callback",
+      "total": 56,
+      "passed": 0,
+      "results": 56,
+      "exceptions": 56,
+      "traces": 0
+    },
+    {
+      "category": "empty",
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "category": "put",
+      "total": 8,
+      "passed": 8,
+      "results": 8,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "category": "bad_source",
+      "total": 15,
+      "passed": 0,
+      "results": 15,
+      "exceptions": 15,
+      "traces": 0
+    },
+    {
+      "category": "bad_continuation",
+      "total": 3,
+      "passed": 0,
+      "results": 3,
+      "exceptions": 3,
+      "traces": 0
+    },
+    {
+      "category": "callback_error",
+      "total": 8,
+      "passed": 0,
+      "results": 8,
+      "exceptions": 8,
+      "traces": 0
+    },
+    {
+      "category": "setelement",
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "failures": [
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[bad,initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[bad,initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[{},initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[{},initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[[],initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[[],initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#{},initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#{},initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C1/0\u003E,initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C1/0\u003E,initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C2/1\u003E,initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C2/1\u003E,initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,#{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,#{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,none]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,none],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,[0|#{}]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,[0|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,#{1=\u003Ea}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,#{1=\u003Ea}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,bad]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,bad],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,{}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,{}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,[1|bad]]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,[1|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_callback",
+      "arguments": "[#Fun\u003C3/2\u003E,initial,{1,a,bad}]",
+      "expected": "{exception,error,badarg,[{maps,fold,[#Fun\u003C3/2\u003E,initial,{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1300},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,badarg,[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},bad]",
+      "expected": "{exception,error,{badmap,bad},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},bad],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,bad},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{}]",
+      "expected": "{exception,error,{badmap,{}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[]]",
+      "expected": "{exception,error,{badmap,[]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},1]",
+      "expected": "{exception,error,{badmap,1},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},1],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,1},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},1.0]",
+      "expected": "{exception,error,{badmap,1.0},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},1.0],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,1.0},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},\u003C\u003C1\u003E\u003E]",
+      "expected": "{exception,error,{badmap,\u003C\u003C1\u003E\u003E},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},\u003C\u003C1\u003E\u003E],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,\u003C\u003C1\u003E\u003E},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[0|bad]]",
+      "expected": "{exception,error,{badmap,[0|bad]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[0|bad]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[0|bad]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[bad|#{}]]",
+      "expected": "{exception,error,{badmap,[bad|#{}]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[bad|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[bad|#{}]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{a,b}]",
+      "expected": "{exception,error,{badmap,{a,b}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{a,b}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{a,b}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{a,b,c,d}]",
+      "expected": "{exception,error,{badmap,{a,b,c,d}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{a,b,c,d}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{a,b,c,d}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[1,2]]",
+      "expected": "{exception,error,{badmap,[1,2]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[1,2]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[1,2]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[-1|#{}]]",
+      "expected": "{exception,error,{badmap,[-1|#{}]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[-1|#{}]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[-1|#{}]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[99|#{a=\u003E1}]]",
+      "expected": "{exception,error,{badmap,[99|#{a=\u003E1}]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[99|#{a=\u003E1}]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[99|#{a=\u003E1}]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[[absent]|#{a=\u003E1}]]",
+      "expected": "{exception,error,{badmap,[[absent]|#{a=\u003E1}]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[[absent]|#{a=\u003E1}]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[[absent]|#{a=\u003E1}]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_source",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},[[b|bad]|#{b=\u003E9}]]",
+      "expected": "{exception,error,{badmap,[[b|bad]|#{b=\u003E9}]},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},[[b|bad]|#{b=\u003E9}]],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,[[b|bad]|#{b=\u003E9}]},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_continuation",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,bad}]",
+      "expected": "{exception,error,{badmap,{1,a,bad}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,bad}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{1,a,bad}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_continuation",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,{2,b,bad}}]",
+      "expected": "{exception,error,{badmap,{1,a,{2,b,bad}}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,{2,b,bad}}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{1,a,{2,b,bad}}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "bad_continuation",
+      "arguments": "[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,[2|bad]}]",
+      "expected": "{exception,error,{badmap,{1,a,[2|bad]}},[{maps,fold,[#Fun\u003C4/3\u003E,#{keep=\u003E3},{1,a,[2|bad]}],[{file,[109,97,112,115,46,101,114,108]},{line,1303},{error_info,#{module=\u003Eerl_stdlib_errors}}]}]}",
+      "actual": "{exception,error,{badmap,{1,a,[2|bad]}},[{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,#{0=\u003E{x}}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,[0|#{0=\u003E{x}}]]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]},{maps,fold,3,[{file,[109,97,112,115,46,101,114,108]},{line,885}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,{0,{x},none}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]},{maps,fold,3,[{file,[109,97,112,115,46,101,114,108]},{line,885}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,{0,{x},bad}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]},{maps,fold,3,[{file,[109,97,112,115,46,101,114,108]},{line,885}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[0,{x},initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,{1,{x},{0,{y},bad}}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[0,{y},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]},{maps,fold,3,[{file,[109,97,112,115,46,101,114,108]},{line,885}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[0,{y},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,#{1=\u003E{ok},2=\u003E{short}}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[2,{short},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[2,{short},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,[0|#{1=\u003E{ok},2=\u003E{short}}]]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[2,{short},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]},{maps,fold,3,[{file,[109,97,112,115,46,101,114,108]},{line,885}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[2,{short},{initial}],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    },
+    {
+      "Category": "callback_error",
+      "arguments": "[#Fun\u003C5/3\u003E,initial,#{1=\u003Ebad}]",
+      "expected": "{exception,error,badarg,[{erlang,setelement,[1,bad,initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold_1,4,[{file,[109,97,112,115,46,101,114,108]},{line,894}]}]}",
+      "actual": "{exception,error,badarg,[{erlang,setelement,[1,bad,initial],[{error_info,#{module=\u003Eerl_erts_errors}}]},{maps,fold,3,[]}]}"
+    }
+  ]
+}

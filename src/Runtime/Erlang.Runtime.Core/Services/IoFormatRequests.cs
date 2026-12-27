@@ -13,7 +13,7 @@ internal static class IoFormatRequests
         (context, arguments) => Format(context, arguments[0], arguments[1])
     );
 
-    private static async ValueTask<Term> Format(ProcessContext context, Term format, Term arguments)
+    internal static async ValueTask<Term> Format(ProcessContext context, Term format, Term arguments)
     {
         Pid device = context.Runtime.GetGroupLeader(context);
         if (device.Equals(context.Self))

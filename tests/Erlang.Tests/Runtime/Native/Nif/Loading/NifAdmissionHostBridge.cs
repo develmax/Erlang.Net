@@ -20,9 +20,13 @@ internal static class NifAdmissionHostBridge
         }
     }
 
-    internal static async Task<object> Reserve(ModuleRegistry registry, ProcessContext context)
+    internal static async Task<object> Reserve(
+        ModuleRegistry registry,
+        ProcessContext context,
+        string method = NifAdmissionHostNames.Reserve
+    )
     {
-        object pending = Call(registry, NifAdmissionHostNames.Reserve, context)!;
+        object pending = Call(registry, method, context)!;
         Task task = (Task)pending.GetType().GetMethod(NifAdmissionHostNames.AsTask)!.Invoke(pending, null)!;
         await task;
 

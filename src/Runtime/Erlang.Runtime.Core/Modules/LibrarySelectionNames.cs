@@ -6,14 +6,20 @@ internal static class LibrarySelectionNames
 
     internal static readonly string[] ManagedModules =
     [
+        .. DirectOtpModuleNames.All,
         ErlAnnoNames.Module,
         PosixMessageNames.Module,
         OtpInternalNames.Module,
         ErlInternalNames.Module,
         CalendarLibraryNames.Module,
+        RandLibraryNames.Module,
         ArrayNames.Module,
         DigraphLibraryNames.Graph,
         DigraphLibraryNames.Utilities,
+        SofsNames.Module,
+        CerlNames.Module,
+        CerlTreesNames.Module,
+        CerlClausesNames.Module,
         Base64Names.Module,
         OrddictNames.Module,
         GbSetsNames.Module,
@@ -28,6 +34,7 @@ internal static class LibrarySelectionNames
         ErlangModuleNames.Module,
         ErpcLibraryModuleNames.Module,
         RpcLibraryModuleNames.Module,
+        NetKernelNativeNames.Module,
         ErtsInternalContract.Module,
         InterpreterCodeNativeNames.Module,
         ListModuleNames.Module,
@@ -41,6 +48,24 @@ internal static class LibrarySelectionNames
         UnicodeNativeNames.Module,
         IoModuleNames.Module,
         FileNameEncodingNames.Module,
+        FilenameLibraryNames.Module,
+        FilelibLibraryNames.Module,
+        OsNativeNames.Module,
+        PrimFileEncodingNames.ModuleName,
+        LocalFileNames.Buffer,
+        LocalFileNames.Raw,
+        LocalFileNames.List,
+        LocalFileNames.Ram,
+        LocalFileNames.Delayed,
+        LocalFileNames.Compressed,
+        LocalFileNames.Deflate,
+        LocalFileNames.Inflate,
+        LocalFileNames.Server,
+        NetKernelNativeNames.Module,
+        CodeLibraryDependencies.Loader,
+        ReNames.Module,
+        ZlibNames.Module,
+        InitializationNames.Module,
         GenEventLibraryModuleNames.Module,
         GenStatemLibraryNames.Module,
         SupervisorLibraryNames.Module,
@@ -57,6 +82,18 @@ internal static class LibrarySelectionNames
         SequenceTraceNames.Module,
         SchedulerLibraryNames.Module,
         ErlTracerModule.Name
+    ];
+    internal static readonly string[] OsDependencies =
+    [
+        ApplicationLibraryNames.Module,
+        BinaryModuleNames.Module,
+        ErlangModuleNames.Module,
+        FileNameEncodingNames.Module,
+        FilenameLibraryNames.Module,
+        ListModuleNames.Module,
+        PersistentTermNativeNames.Module,
+        StringFloatNativeNames.Module,
+        UnicodeNativeNames.Module
     ];
     internal static readonly string[] KernelRefcDependencies = [ErtsInternalContract.Module, GenServerLibraryNames.Module, MapModuleNames.Module];
     internal static readonly string[] StringDependencies = [ListModuleNames.Module, UnicodeNativeNames.Module, LibrarySelectionNames.UnicodeUtilityModule];

@@ -5,6 +5,13 @@ namespace Erlang;
 internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 {
     internal object Gate { get; } = new();
+    // Module literals outlive process generations and have a distinct owner.
+    private NativeAllocationArena? SlabStorage => LiteralDomain800 is null ? runtime.HeapStorage : null;
+    private string YoungType { get; init; } = AllocatorGatherNames.HeapType;
+
+    internal static ProcessTermHeap CreateMessageFragment(ProcessRuntime runtime)
+        => new(runtime) { YoungType = AllocatorGatherNames.FragmentType };
+
     private long managedStackWords;
     internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
     internal ProcessOwnedWordArena? BeamStack { get; init; }
@@ -109,9 +116,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         => Math.Max(requested, (int)Math.Min(MinimumHeapWords, ProcessTermNames.LastFibonacciSlabWords));
 
     // Called under Gate.
-    private ProcessTermSlab AddSlab(int size)
+    private ProcessTermSlab AddSlab(int size, bool promotion = false)
     {
-        var slab = new ProcessTermSlab(size) { SourceLocations = allocatingSourceLocation };
+        string type = promotion ? AllocatorGatherNames.OldHeapType : YoungType;
+        var slab = new ProcessTermSlab(size, SlabStorage, type) { SourceLocations = allocatingSourceLocation };
         try
         {
             slabs.Add(slab);
@@ -167,53 +175,68 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 promotionSpace = null;
             }
             if (words != 0 && words <= ProcessTermNames.LastFibonacciSlabWords)
-                promotionSpace = AddSlab((int)words);
+                promotionSpace = AddSlab((int)words, promotion: true);
         }
+    }
+
+    private const int HibernateReserve = ProcessMemoryLayout.ReservedHeapWords + 1;
+
+    // Called with Gate held after the hibernation sweep. Empty line-table
+    // and fragment slabs cannot contain addresses needed by a survivor.
+    private void RemoveEmptyHibernateSlabs(bool keepFrames = false)
+    {
+        allocationCandidates519.Clear();
+        slabs.RemoveAll(slab =>
+        {
+            if (slab.FreeWords != slab.Cells.Length) return false;
+            // The separate Y arena and continuation slots can be the
+            // entire live state. An empty term graph still needs that space.
+            if (keepFrames && !slab.SourceLocations && !slab.BifFragment) return false;
+            if (slab.SourceLocations)
+                sourceLocationCapacity -= slab.Cells.Length;
+            else
+                Interlocked.Add(ref capacityWords, -slab.Cells.Length);
+            slab.Dispose();
+
+            return true;
+        });
+        RefreshFragmentStorage();
     }
 
     // The saved continuation reserves a cell outside the term graph.
     // Keep its slab fixed until the actor resumes.
-    internal ProcessTermSlab BeginHibernate(int argumentWords)
+    internal (ProcessTermSlab Slab, int Offset) BeginHibernate(bool limited)
+        => BeginHibernateWithFrames(limited, false);
+
+    internal (ProcessTermSlab Slab, int Offset) BeginHibernateWithFrames(bool limited, bool keepFrames)
     {
         lock (Gate)
         {
             ObjectDisposedException.ThrowIf(closing, this);
-            allocationCandidates519.Clear();
             promotionSpace = null;
-            slabs.RemoveAll(slab =>
-            {
-                if (slab.FreeWords != slab.Cells.Length) return false;
-                if (slab.SourceLocations)
-                    sourceLocationCapacity -= slab.Cells.Length;
-                else
-                    Interlocked.Add(ref capacityWords, -slab.Cells.Length);
-                slab.Dispose();
+            RemoveEmptyHibernateSlabs(keepFrames);
+            if (limited && !keepFrames)
+                ShrinkHibernationInPlace();
 
-                return true;
-            });
-            RefreshFragmentStorage();
-
-            // One saved continuation and four spare words for ERTS heap access.
-            var sleep = AddSlab(checked(5 + argumentWords));
-            sleep.Reserve(1);
+            // The major sweep normally left one compact young arena with
+            // exactly this reserve. A pinned or segmented arena stays intact.
+            var sleep = slabs.FirstOrDefault(slab => !slab.SourceLocations && !slab.BifFragment
+                && slab.FreeWords >= HibernateReserve) ?? AddSlab(HibernateReserve);
+            int offset = sleep.Reserve(1);
+            if (offset < 0) throw new InvalidOperationException(nameof(BeginHibernate));
             occupiedWords++;
 
-            return sleep;
+            return (sleep, offset);
         }
     }
 
-    internal void EndHibernate(ProcessTermSlab sleep, bool resume)
+    // Resume releases the saved continuation. The first instruction that
+    // actually needs more words triggers the ordinary generational check.
+    // A receive loop with no saved Y registers can stay in the compact slab.
+    internal void EndHibernate((ProcessTermSlab Slab, int Offset) sleep)
     {
         lock (Gate)
-        {
-            ReleaseAllocation519(sleep, 0, 1);
-            if (!resume || closing) return;
-            long target = InitialSlabSize(ProcessTermNames.InitialReferenceSlabWords);
-            if (sleep.Cells.Length > target)
-                target = (long)ProcessRuntime.HeapClasses.Next((ulong)sleep.Cells.Length);
-            long missing = target - capacityWords;
-            if (missing > 0) AddSlab(checked((int)missing));
-        }
+            ReleaseAllocation519(sleep.Slab, sleep.Offset, 1);
     }
 
     internal ProcessTermFrame Enter()
@@ -419,7 +442,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
 
     private void ValidateLocalGraph(Term value)
     {
-        if (TryValidateLocalClosure483(value)) return;
+        if (TryValidateLocalClosure483(value) || value is Atom || ImmediateTermRoot.IsEmpty(value)) return;
         var seen = new HashSet<Term>(ReferenceEqualityComparer.Instance);
         var pending = new Stack<Term>();
         pending.Push(value);
@@ -428,8 +451,11 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             if (!seen.Add(current))
                 continue;
             if (TryValidateLocalClosure483(current)) continue;
+            // Apply the same terminal proof as for a standalone root.
+            // Every possible owner or stale storage stays in the normal walk.
             foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current))
-                pending.Push(child);
+                if (child is not Atom && !ImmediateTermRoot.IsEmpty(child))
+                    pending.Push(child);
         }
     }
 
@@ -543,7 +569,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         ObjectDisposedException.ThrowIf(closing && frames.Count == 0, this);
         if (LiteralDomain800 is { IsSealed800: true }) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
         using ModuleLiteralRoots? literalChildren = children.Length == 0 || HasEmptyPairCapture(children) ? null
-            : ModuleLiteralRoots.Capture801(this, new TupleTerm(children));
+            : ModuleLiteralRoots.CaptureAllocationChildren(this, children);
         if (literalChildren is not null) literalBlockRoots801.EnsureCapacity(checked(literalBlockRoots801.Count + 1));
         numeric ??= [];
         int physicalWords = checked(children.Length + headers.Length + numeric.Length);

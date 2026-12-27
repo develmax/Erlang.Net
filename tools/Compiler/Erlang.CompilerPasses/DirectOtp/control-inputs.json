@@ -1,0 +1,107 @@
+{
+  "Otp": "29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "stdlib",
+      "Module": "erl_bits",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_bits.erl",
+      "Origin": "lib/stdlib/src/erl_bits.erl",
+      "Sha256": "D1DEFF5899B4DA9097605B411C6D29B9A5DE58ABB578336E514CF67E2A2772AB",
+      "Headers": [
+        {
+          "Request": "stdlib/include/erl_bits.hrl",
+          "Source": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/include/erl_bits.hrl",
+          "Origin": "lib/stdlib/include/erl_bits.hrl",
+          "Sha256": "8C3881C2726EE310853DF43BFCD24529E397172B56C25374B25519C1BBCE9F78"
+        }
+      ],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_bits.beam",
+      "ImageSha256": "36E15F5DECB381816452C8452BECD642C0473E9E5EC7E700D5366F7FCDB2BBF1",
+      "Exports": [
+        "as_list/1",
+        "set_bit_type/2",
+        "system_bitdefault/0",
+        "system_bittypes/0"
+      ],
+      "Imports": [
+        "erlang:atom_to_list/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:raise/3"
+      ],
+      "StackFile": "erl_bits.erl"
+    },
+    {
+      "Application": "ftp",
+      "Module": "ftp_app",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Ftp.Beam/Otp/src/ftp_app.erl",
+      "Origin": "lib/ftp/src/ftp_app.erl",
+      "Sha256": "CB27740458540F115A66610ADBE46E70015373EBDD61C86F691EBC8D3B256E86",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Ftp.Beam/Otp/ebin/ftp_app.beam",
+      "ImageSha256": "A79CE9F5D2F125EC4F15A70442AED99968ED908000F80A888569ECE93D1BAB4B",
+      "Exports": [
+        "start/2",
+        "stop/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "ftp_sup:start_link/0"
+      ],
+      "StackFile": "ftp_app.erl"
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_config_misc",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_config_misc.erl",
+      "Origin": "lib/megaco/src/engine/megaco_config_misc.erl",
+      "Sha256": "F73D304A9F415D674A7E177595BC046D01E8D10F5CB4862423B938BF3173DFCD",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_config_misc.beam",
+      "ImageSha256": "8D93EBF50C342FE4D5F348274B09850D7F429DB36B833C246AF9C22654F0BE17",
+      "Exports": [
+        "verify_bool/1",
+        "verify_int/1",
+        "verify_int/2",
+        "verify_int/3",
+        "verify_strict_int/1",
+        "verify_strict_int/2",
+        "verify_strict_int/3",
+        "verify_strict_uint/1",
+        "verify_strict_uint/2",
+        "verify_uint/1",
+        "verify_uint/2"
+      ],
+      "Imports": [
+        "erlang:>=/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_boolean/1",
+        "erlang:is_integer/1"
+      ],
+      "StackFile": "megaco_config_misc.erl"
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_error",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_error.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_error.erl",
+      "Sha256": "FFC29D5B29CB4F42A14EE5F79684ACCCE0132DF73F12047D9DE9CEBFCCBD5343",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_error.beam",
+      "ImageSha256": "5B37AE4CD8BF01D76F48EAB7AB5331DEF7720A1DCA94EEAE83D3A44D4E0BA7EE",
+      "Exports": [
+        "config_err/2",
+        "user_err/2"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "ets:lookup/2"
+      ],
+      "StackFile": "snmpa_error.erl"
+    }
+  ]
+}

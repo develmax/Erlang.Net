@@ -1,0 +1,146 @@
+[
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+      "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+      "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+    },
+    "lane": "managed",
+    "workers": 1,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {},
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok managed rows=323 success=221 stacks=102",
+    "proof": "ok managed-n1 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  },
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+      "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+      "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+    },
+    "lane": "managed",
+    "workers": 2,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {},
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok managed rows=323 success=221 stacks=102",
+    "proof": "ok managed-n2 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  },
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+      "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+      "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+    },
+    "lane": "beam",
+    "workers": 1,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {
+      "proc_events.beam": "1d775ed363c0d09020b487701349d6dfbdae04e69bf17195b6e8099900740c52"
+    },
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok beam rows=323 success=221 stacks=102",
+    "proof": "ok beam-n1 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  },
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+      "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+      "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+    },
+    "lane": "beam",
+    "workers": 2,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {
+      "proc_events.beam": "1d775ed363c0d09020b487701349d6dfbdae04e69bf17195b6e8099900740c52"
+    },
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok beam rows=323 success=221 stacks=102",
+    "proof": "ok beam-n2 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  },
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+      "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+      "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+      "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+      "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+      "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+    },
+    "lane": "strict",
+    "workers": 1,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {},
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok strict rows=323 success=221 stacks=102",
+    "proof": "ok strict-n1 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  },
+  {
+    "configuration": "Release",
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+      "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+      "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+      "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+      "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+      "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+    },
+    "lane": "strict",
+    "workers": 2,
+    "source": "897d3e1c8ede484640999d3f84584b46d2cf10d7a516fc3e5731b6d9d227103f",
+    "probe": "f0d5042154035ad710130b2148edc56a62f2edc350cee2f2a12e8eb5292749a1",
+    "oracle": "cfc4f5e72def510eca8d23aa1db86686fa869975147e5b0154d2be3da3307712",
+    "verifier": "100690b8faca3dc7bb94dd530d6e5fd6f7654ef7de2316611f268d772306fccc",
+    "images": {},
+    "oracleEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+    "result": "ok strict rows=323 success=221 stacks=102",
+    "proof": "ok strict-n2 exact=323",
+    "actualEtf": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3"
+  }
+]

@@ -35,9 +35,11 @@ internal static class InventoryMarkdown
         output.AppendLine("| Measure | Count |");
         output.AppendLine("| --- | ---: |");
         output.AppendLine($"| Complete C# ports with separate standalone acceptance | {Count(Managed)} |");
-        output.AppendLine($"| Partially managed modules with direct C# registrations | {Count(Partial)} |");
-        output.AppendLine($"| Complete nonempty registration sets within those modules | {rows.Count(row => row.CompleteRegistration)} |");
+        output.AppendLine($"| All modules with direct C# registrations | {rows.Count(row => row.DirectRegistrations > 0)} |");
+        output.AppendLine($"| Handwritten or host registrations with partial acceptance | {Count(Partial)} |");
         output.AppendLine($"| Generated C# modules selected by the measured profiles | {Count(Generated)} |");
+        output.AppendLine($"| Direct API entries in generated modules | {rows.Where(row => row.Implementation == Generated).Sum(row => row.DirectRegistrations)} |");
+        output.AppendLine($"| Complete nonempty registration sets across both groups | {rows.Count(row => row.CompleteRegistration)} |");
         output.AppendLine($"| BEAM-only at the public module boundary | {Count(Beam)} |");
         output.AppendLine($"| Primary modules missing both direct registration and packaged image | {Count(Missing)} |");
         output.AppendLine($"| Direct registered MFA union across separate profiles | {registered} |");
@@ -54,6 +56,9 @@ internal static class InventoryMarkdown
         output.AppendLine($"The {apps.Count(row => row.Registered > 0)} libraries with direct registrations have no standalone certification in this report. " +
             $"The {metadataOnly} modules with only generated metadata remain in the primary total. " +
             $"The {pending} pending ledger entries and {total - verified - known - pending} exports outside the ledger make up the unverified set.");
+        output.AppendLine();
+        output.AppendLine("Each generated row binds its original source and BEAM to the [translation manifest](../../tools/Compiler/Erlang.CompilerPasses/DirectOtp/manifest.json), " +
+            "the generated output digest, a compiled registration method and all measured startup exports. Registration and per-call verification are independent.");
         output.AppendLine();
         output.AppendLine($"Every API has a verified entry in the [readiness ledger](../mfa-compatibility.json) for {string.Join(", ", report.VerifiedModules.Select(name => $"`{name}`"))}. " +
             $"This records historical decisions for that registry. {historical} ledger scope strings explicitly mention OTP 29.1.1. Review their applicability to the current target before relying on them. " +
@@ -78,13 +83,13 @@ internal static class InventoryMarkdown
         output.AppendLine();
         output.AppendLine("## Application and library inventory");
         output.AppendLine();
-        output.AppendLine("| Library | Version | Declared | Primary | API | Direct MFA | Partial C# modules | BEAM-only | Verified MFA | Known |");
-        output.AppendLine("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
+        output.AppendLine("| Library | Version | Declared | Primary | API | Direct MFA | Partial hand ports | Generated C# | BEAM-only | Verified MFA | Known |");
+        output.AppendLine("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
         foreach (var app in apps)
         {
             string declared = app.Original.Descriptor is null ? "—" : app.Original.Declared.Length.ToString();
 
-            output.AppendLine($"| {app.Name} | {app.Original.Version} | {declared} | {app.Modules} | {app.ApiCount} | {app.Registered} | {app.PartialManaged} | {app.BeamOnly} | {app.VerifiedMfa} | {app.DivergentMfa} |");
+            output.AppendLine($"| {app.Name} | {app.Original.Version} | {declared} | {app.Modules} | {app.ApiCount} | {app.Registered} | {app.PartialManaged} | {app.GeneratedCSharp} | {app.BeamOnly} | {app.VerifiedMfa} | {app.DivergentMfa} |");
         }
 
         output.AppendLine();

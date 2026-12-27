@@ -1,0 +1,132 @@
+{
+  "Partial": true,
+  "SelectedCount": 20,
+  "TotalCount": 11131,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/counters591/actual-binary-prefix-and-source-extents",
+    "runtime/counters591/cacheline-grouping-and-base-physical-cells",
+    "runtime/counters596/active-pin-outlives-last-guest-root",
+    "runtime/counters596/ets-domain-source-drop-destination-retirement",
+    "runtime/counters596/foreign-before-stale-header-read",
+    "runtime/counters596/genuine-native-facet-authority-public-reregister-stays-opaque",
+    "runtime/counters596/guest-retirement-ignores-stale-clr-entry",
+    "runtime/counters596/host-custody-independent-of-guest",
+    "runtime/counters596/late-export-failure-releases-actual-host-custody",
+    "runtime/counters596/old-magic-root-survives-minor-not-major",
+    "runtime/counters596/persistent-domain-source-drop-destination-retirement",
+    "runtime/counters596/public-dictionary-getter-host-retains-after-erase-gc",
+    "runtime/counters596/public-dictionary-snapshot-host-retains-after-erase-gc",
+    "runtime/counters596/queue-export-source-drop-destination-retirement",
+    "runtime/counters596/real-native-five-entrypoints-and-entry-only-refusal",
+    "runtime/counters596/real-process-headers-share-live-prefix",
+    "runtime/counters596/successful-export-commits-only-returned-wrappers",
+    "runtime/process-dictionary/full-entries-and-bucket-order",
+    "runtime/process-info/duplicate-keys-and-owned-dictionary-identity",
+    "runtime/process-info/magic-reference-lifetime"
+  ],
+  "Passed": 20,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/process-info/duplicate-keys-and-owned-dictionary-identity",
+      "Status": "Passed",
+      "Milliseconds": 2041
+    },
+    {
+      "Name": "runtime/process-dictionary/full-entries-and-bucket-order",
+      "Status": "Passed",
+      "Milliseconds": 5342
+    },
+    {
+      "Name": "runtime/process-info/magic-reference-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 440
+    },
+    {
+      "Name": "runtime/counters596/guest-retirement-ignores-stale-clr-entry",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/counters596/active-pin-outlives-last-guest-root",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/counters596/host-custody-independent-of-guest",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/counters596/real-process-headers-share-live-prefix",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "runtime/counters596/old-magic-root-survives-minor-not-major",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "runtime/counters596/foreign-before-stale-header-read",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/counters596/queue-export-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/counters596/ets-domain-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 293
+    },
+    {
+      "Name": "runtime/counters596/persistent-domain-source-drop-destination-retirement",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "runtime/counters596/public-dictionary-getter-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/counters596/public-dictionary-snapshot-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/counters596/real-native-five-entrypoints-and-entry-only-refusal",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/counters596/genuine-native-facet-authority-public-reregister-stays-opaque",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/counters596/late-export-failure-releases-actual-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 3927
+    },
+    {
+      "Name": "runtime/counters596/successful-export-commits-only-returned-wrappers",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/counters591/actual-binary-prefix-and-source-extents",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "runtime/counters591/cacheline-grouping-and-base-physical-cells",
+      "Status": "Passed",
+      "Milliseconds": 4
+    }
+  ]
+}

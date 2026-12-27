@@ -33,7 +33,8 @@ internal static class NifNativeDefaultLoader
         try
         {
             await using var reservation = await context.Runtime.Modules.ReserveNativeNifImage544Async(context);
-            if (!ReferenceEquals(reservation.Image, caller.Image))
+            if (!ReferenceEquals(reservation.Generation.Caller.Image, caller.Image)
+                || !ReferenceEquals(reservation.Generation.Caller.Owner, caller.Owner))
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.GenerationChanged);
 
             if (OperatingSystem.IsWindows() && stem.Length >= NifNativeWindowsLoaderNames.MaximumPathBytes

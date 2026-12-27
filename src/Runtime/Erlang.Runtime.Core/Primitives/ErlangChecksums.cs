@@ -20,27 +20,32 @@ internal static class ErlangChecksums
         foreach (BitString segment in ErlangIoData.Segments(data, false, false))
         {
             byte[] bytes = segment.ToArray();
-            if (operation == ErlangChecksumNames.Crc)
-            {
-                uint state = ~value;
-                foreach (byte number in bytes)
-                    state = crcTable[(state ^ number) & ErlangDataLimits.MaximumByte] ^ (state >> ErlangDataLimits.BitsPerByte);
-                value = ~state;
-            }
-            else
-            {
-                ulong first = value & ErlangChecksumParameters.AdlerHalfMask;
-                ulong second = value >> ErlangChecksumParameters.AdlerHalfWidth;
-                foreach (byte number in bytes)
-                {
-                    first = (first + number) % ErlangChecksumParameters.AdlerModulus;
-                    second = (second + first) % ErlangChecksumParameters.AdlerModulus;
-                }
-                value = (uint)(first % ErlangChecksumParameters.AdlerModulus | ((second % ErlangChecksumParameters.AdlerModulus) << ErlangChecksumParameters.AdlerHalfWidth));
-            }
+            value = operation == ErlangChecksumNames.Crc ? Crc(value, bytes) : Adler(value, bytes);
         }
 
         return Term.I(value);
+    }
+
+    internal static uint Crc(uint initial, ReadOnlySpan<byte> bytes)
+    {
+        uint state = ~initial;
+        foreach (byte number in bytes)
+            state = crcTable[(state ^ number) & ErlangDataLimits.MaximumByte] ^ (state >> ErlangDataLimits.BitsPerByte);
+
+        return ~state;
+    }
+
+    internal static uint Adler(uint initial, ReadOnlySpan<byte> bytes)
+    {
+        ulong first = initial & ErlangChecksumParameters.AdlerHalfMask;
+        ulong second = initial >> ErlangChecksumParameters.AdlerHalfWidth;
+        foreach (byte number in bytes)
+        {
+            first = (first + number) % ErlangChecksumParameters.AdlerModulus;
+            second = (second + first) % ErlangChecksumParameters.AdlerModulus;
+        }
+
+        return (uint)(first % ErlangChecksumParameters.AdlerModulus | ((second % ErlangChecksumParameters.AdlerModulus) << ErlangChecksumParameters.AdlerHalfWidth));
     }
 
     public static Term Md5(Term data)

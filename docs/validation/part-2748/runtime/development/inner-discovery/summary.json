@@ -1,0 +1,306 @@
+{
+  "order": "ABBABAAB",
+  "roles": {
+    "A": "b1-baseline",
+    "B": "b1-inner"
+  },
+  "profile": "6cdb39a82487808b13b79d45154a79bf618d9d0729a1bc303acf2161b60da3d6",
+  "fixture": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75",
+  "processes": 8,
+  "callsPerRound": 366,
+  "allRounds": 24,
+  "cold": {
+    "wall": {
+      "medians": {
+        "A": 12249.8626,
+        "B": 14154.4321
+      },
+      "processValues": {
+        "A": [
+          13464.5932,
+          12605.1752,
+          11894.55,
+          11242.6362
+        ],
+        "B": [
+          14166.6139,
+          14142.2503,
+          15238.5034,
+          11867.4655
+        ]
+      },
+      "medianChangePercent": 15.548,
+      "pairedChangePercent": [
+        5.214,
+        12.194,
+        28.113,
+        5.558
+      ],
+      "pairedMedianPercent": 8.876,
+      "reducedPairs": 0
+    },
+    "cpu": {
+      "medians": {
+        "A": 15375.0,
+        "B": 16304.6875
+      },
+      "processValues": {
+        "A": [
+          16359.375,
+          16046.875,
+          14703.125,
+          14406.25
+        ],
+        "B": [
+          16718.75,
+          15984.375,
+          16625.0,
+          14687.5
+        ]
+      },
+      "medianChangePercent": 6.047,
+      "pairedChangePercent": [
+        2.197,
+        -0.389,
+        13.071,
+        1.952
+      ],
+      "pairedMedianPercent": 2.075,
+      "reducedPairs": 1
+    },
+    "bytes": {
+      "medians": {
+        "A": 1420839412.0,
+        "B": 1295602688.0
+      },
+      "processValues": {
+        "A": [
+          1420748840,
+          1420722264,
+          1421937264,
+          1420929984
+        ],
+        "B": [
+          1295315944,
+          1295132856,
+          1295889432,
+          1298012624
+        ]
+      },
+      "medianChangePercent": -8.814,
+      "pairedChangePercent": [
+        -8.829,
+        -8.84,
+        -8.865,
+        -8.65
+      ],
+      "pairedMedianPercent": -8.835,
+      "reducedPairs": 4
+    },
+    "openBytes": {
+      "medians": {
+        "A": 419054896.0,
+        "B": 387617452.0
+      },
+      "processValues": {
+        "A": [
+          419085800,
+          418989144,
+          419212760,
+          419023992
+        ],
+        "B": [
+          387705856,
+          387529048,
+          387478408,
+          388511360
+        ]
+      },
+      "medianChangePercent": -7.502,
+      "pairedChangePercent": [
+        -7.488,
+        -7.509,
+        -7.57,
+        -7.282
+      ],
+      "pairedMedianPercent": -7.498,
+      "reducedPairs": 4
+    },
+    "positionBytes": {
+      "medians": {
+        "A": 335007268.0,
+        "B": 300691168.0
+      },
+      "processValues": {
+        "A": [
+          334712632,
+          334974384,
+          335168776,
+          335040152
+        ],
+        "B": [
+          300446568,
+          300517584,
+          301013616,
+          300864752
+        ]
+      },
+      "medianChangePercent": -10.243,
+      "pairedChangePercent": [
+        -10.237,
+        -10.286,
+        -10.19,
+        -10.2
+      ],
+      "pairedMedianPercent": -10.218,
+      "reducedPairs": 4
+    }
+  },
+  "warm": {
+    "wall": {
+      "medians": {
+        "A": 5737.0933,
+        "B": 4827.3643250000005
+      },
+      "processValues": {
+        "A": [
+          9656.586299999999,
+          6924.0346,
+          4490.7643499999995,
+          4550.152
+        ],
+        "B": [
+          4917.8868,
+          4456.7096,
+          4849.5575,
+          4805.17115
+        ]
+      },
+      "medianChangePercent": -15.857,
+      "pairedChangePercent": [
+        -49.072,
+        -35.634,
+        7.99,
+        5.605
+      ],
+      "pairedMedianPercent": -15.014,
+      "reducedPairs": 2
+    },
+    "cpu": {
+      "medians": {
+        "A": 8679.6875,
+        "B": 7937.5
+      },
+      "processValues": {
+        "A": [
+          11664.0625,
+          9828.125,
+          7421.875,
+          7531.25
+        ],
+        "B": [
+          8218.75,
+          7398.4375,
+          7976.5625,
+          7898.4375
+        ]
+      },
+      "medianChangePercent": -8.551,
+      "pairedChangePercent": [
+        -29.538,
+        -24.722,
+        7.474,
+        4.876
+      ],
+      "pairedMedianPercent": -9.923,
+      "reducedPairs": 2
+    },
+    "bytes": {
+      "medians": {
+        "A": 1395118792.0,
+        "B": 1269720262.0
+      },
+      "processValues": {
+        "A": [
+          1395282764.0,
+          1393586040.0,
+          1395243092.0,
+          1394994492.0
+        ],
+        "B": [
+          1269654608.0,
+          1269785916.0,
+          1268150848.0,
+          1270187268.0
+        ]
+      },
+      "medianChangePercent": -8.988,
+      "pairedChangePercent": [
+        -9.004,
+        -8.884,
+        -9.109,
+        -8.947
+      ],
+      "pairedMedianPercent": -8.976,
+      "reducedPairs": 4
+    },
+    "openBytes": {
+      "medians": {
+        "A": 411589512.0,
+        "B": 380402000.0
+      },
+      "processValues": {
+        "A": [
+          411399624.0,
+          410771688.0,
+          411895848.0,
+          411779400.0
+        ],
+        "B": [
+          380354964.0,
+          380449036.0,
+          379561348.0,
+          380496904.0
+        ]
+      },
+      "medianChangePercent": -7.577,
+      "pairedChangePercent": [
+        -7.546,
+        -7.382,
+        -7.85,
+        -7.597
+      ],
+      "pairedMedianPercent": -7.572,
+      "reducedPairs": 4
+    },
+    "positionBytes": {
+      "medians": {
+        "A": 329395284.0,
+        "B": 295197762.0
+      },
+      "processValues": {
+        "A": [
+          329680176.0,
+          329200928.0,
+          329431064.0,
+          329359504.0
+        ],
+        "B": [
+          295204928.0,
+          294957112.0,
+          295190596.0,
+          295381932.0
+        ]
+      },
+      "medianChangePercent": -10.382,
+      "pairedChangePercent": [
+        -10.457,
+        -10.402,
+        -10.394,
+        -10.316
+      ],
+      "pairedMedianPercent": -10.398,
+      "reducedPairs": 4
+    }
+  }
+}

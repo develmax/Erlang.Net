@@ -1,0 +1,134 @@
+{
+  "mode": "linked",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "fixtures": {
+    "contract": {
+      "bytes": 24638,
+      "sha256": "2244ef2e9fa4717e7521d2f3a4481794abb87695908432ca87e73d91fee8c494"
+    },
+    "lifetime": {
+      "bytes": 1102,
+      "sha256": "1dc9a3d1fa8b99a913e620c3825a44cfcecb9f9b1c191a9a09f5c27c70dd421c"
+    },
+    "suite": "617d3fabcb6066b67c136d5921cc780a759d05b53977b1050fcf7cc133878243"
+  },
+  "routes": {
+    "Managed": {
+      "contract": {
+        "bytes": 24638,
+        "sha256": "2244ef2e9fa4717e7521d2f3a4481794abb87695908432ca87e73d91fee8c494"
+      },
+      "lifetime": {
+        "bytes": 1102,
+        "sha256": "1dc9a3d1fa8b99a913e620c3825a44cfcecb9f9b1c191a9a09f5c27c70dd421c"
+      },
+      "suite": {
+        "bytes": 6887,
+        "sha256": "617d3fabcb6066b67c136d5921cc780a759d05b53977b1050fcf7cc133878243"
+      },
+      "sparse": {
+        "bytes": 62,
+        "sha256": "d3c4ab166d1a4712d0f164e41b0bcef9b8cbf3c319f788158a0a9caaea34b216"
+      }
+    },
+    "Beam": {
+      "contract": {
+        "bytes": 24638,
+        "sha256": "2244ef2e9fa4717e7521d2f3a4481794abb87695908432ca87e73d91fee8c494"
+      },
+      "lifetime": {
+        "bytes": 1102,
+        "sha256": "1dc9a3d1fa8b99a913e620c3825a44cfcecb9f9b1c191a9a09f5c27c70dd421c"
+      },
+      "suite": {
+        "bytes": 6887,
+        "sha256": "617d3fabcb6066b67c136d5921cc780a759d05b53977b1050fcf7cc133878243"
+      },
+      "sparse": {
+        "bytes": 62,
+        "sha256": "d3c4ab166d1a4712d0f164e41b0bcef9b8cbf3c319f788158a0a9caaea34b216"
+      }
+    }
+  },
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "sources": {
+    "lib/stdlib/src/io.erl": {
+      "git": "076b1496bf625657b1eaceb9c598c3169d439c7e42567b35edaf6e96483c2449",
+      "retained": "076b1496bf625657b1eaceb9c598c3169d439c7e42567b35edaf6e96483c2449"
+    },
+    "lib/stdlib/src/lists.erl": {
+      "git": "d429e541ca76aca8c56bb9ff31130a3b636f33d3e1923a08683157bf5709ab47",
+      "retained": "d429e541ca76aca8c56bb9ff31130a3b636f33d3e1923a08683157bf5709ab47"
+    },
+    "lib/stdlib/src/proplists.erl": {
+      "git": "a0cabb89dd3fc82ddcefc2c14502d12b6a4e0503a84b45867fcc18ee1f2e96a0",
+      "retained": "a0cabb89dd3fc82ddcefc2c14502d12b6a4e0503a84b45867fcc18ee1f2e96a0"
+    },
+    "lib/stdlib/src/filename.erl": {
+      "git": "9a8b531082382bc570bc45b23856e7451fb3f7fb895a0e5c518c143f4ff36ef7",
+      "retained": "9a8b531082382bc570bc45b23856e7451fb3f7fb895a0e5c518c143f4ff36ef7"
+    },
+    "lib/kernel/src/ram_file.erl": {
+      "git": "2b0a2f32cc58662647cd1f5c8d680bf7c318182677fe3bb88455b5cd9f6a13b2",
+      "retained": "2b0a2f32cc58662647cd1f5c8d680bf7c318182677fe3bb88455b5cd9f6a13b2"
+    },
+    "lib/kernel/src/file.erl": {
+      "git": "a8fdd9f93bede84b1d1d00ffa92163826dc452703f50da12a85c2a8d82058e04",
+      "retained": "a8fdd9f93bede84b1d1d00ffa92163826dc452703f50da12a85c2a8d82058e04"
+    },
+    "lib/kernel/src/file_server.erl": {
+      "git": "327cbfa300fc09dcc2da48746a84aa7a7b1fcd705124efd8dbec200feab00e37",
+      "retained": "327cbfa300fc09dcc2da48746a84aa7a7b1fcd705124efd8dbec200feab00e37"
+    },
+    "lib/kernel/src/file_io_server.erl": {
+      "git": "23124d6157b5a572939c542a4cb48b7c6a670c6bcafc8e899c52a0eea5d8404d",
+      "retained": "23124d6157b5a572939c542a4cb48b7c6a670c6bcafc8e899c52a0eea5d8404d"
+    },
+    "lib/kernel/src/raw_file_io.erl": {
+      "git": "8e216753ccc193ed4ddafe03c20cd013e0745c14733f7aa405e0b1bfe07a8dc7",
+      "retained": "8e216753ccc193ed4ddafe03c20cd013e0745c14733f7aa405e0b1bfe07a8dc7"
+    },
+    "lib/kernel/src/raw_file_io_list.erl": {
+      "git": "dfd64d59b6e2b13a4d21ddc8f57d1c1517a48f09f32596ffbb3552b3613f448b",
+      "retained": "dfd64d59b6e2b13a4d21ddc8f57d1c1517a48f09f32596ffbb3552b3613f448b"
+    },
+    "erts/preloaded/src/prim_file.erl": {
+      "git": "6a579bc8ca2f4a76258b7014ff2569c30524c62cffc54527e4f8473e905f768a",
+      "retained": "6a579bc8ca2f4a76258b7014ff2569c30524c62cffc54527e4f8473e905f768a"
+    },
+    "erts/preloaded/src/prim_buffer.erl": {
+      "git": "86ecef2d7482159fbe0ee224e0292ad0bf89806ca08a1fe9d0a3da41dd51b2a3",
+      "retained": "86ecef2d7482159fbe0ee224e0292ad0bf89806ca08a1fe9d0a3da41dd51b2a3"
+    },
+    "erts/emulator/drivers/common/ram_file_drv.c": "215cb7b6ac879e188fa07f886d4005cdafd169d6920893e1e5a789b243408e58",
+    "lib/kernel/test/ram_file_SUITE.erl": "b025bd753363ce90b91d43dd256cb346bea2450bb63608a7518ffa5a6b383c72"
+  },
+  "images": {
+    "io.beam": "3d6bb9fe8d202fd283376522a8f66e9d09d60d95f2a64235cb0fb4ab4b13fe23",
+    "ram_file.beam": "3edfd3fbbffc0c41bce1115ba584234525158266dcc70f8c9ca97b75613bc351",
+    "file.beam": "ffa402956b4511dcdc9163e83721ef1f6581105f329c1af50b2a9dde4fde4dcd",
+    "raw_file_io.beam": "4ad9e66184e4dc747e08cce880de2b0e8a503023cd34b63bad90f30fda4700b8",
+    "raw_file_io_list.beam": "f28187aaf1b10cbcf7cba1ba479713f50ace4139e3aae83d7cf4241da3b9c23a",
+    "ram_file_SUITE.beam": "76ba4b0232c6c12e1c80964ca4a1bd7630931a5d299721834bed721e505aa5dd"
+  },
+  "matchedSparseDotnetOnly": {
+    "bytes": 62,
+    "sha256": "d3c4ab166d1a4712d0f164e41b0bcef9b8cbf3c319f788158a0a9caaea34b216"
+  }
+}

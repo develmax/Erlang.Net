@@ -1,0 +1,144 @@
+{
+  "patch": "9ffca2388c6c234158dfca081624c782c3099ac2d163b59fa2f038b0f56e35b0",
+  "base": "96aca0d7778f652f3e78968cbab33bed2549bc58",
+  "tree": "b5419b79e63377e28918146135dcbe47a87874f6",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "originalEvidence": "9e96465dcc6a5e1073421b428e482682c09dbb6290a46f692fded8d16da51c77",
+  "sourceInputs": "8115560c5b777eb3a8c179c572e8b546df30eec410c94de384c775c24be0b481",
+  "updatedAssemblyNames": [
+    "Erlang.Otp.Kernel.dll",
+    "Erlang.Otp.Stdlib.dll",
+    "Erlang.Runtime.Beam.dll",
+    "Erlang.Runtime.dll"
+  ],
+  "runtimeAssemblies": {
+    "Erlang.Runtime.dll": "3c25b1fc58b26b257d747fa16eab025949dc4945e08d9b29c957fa51e83432e3",
+    "Erlang.Runtime.Beam.dll": "288fb2535cd12569962981c9454bdfb6d0552c176bf7237d4d3a192ad3ed0c20",
+    "Erlang.Otp.Stdlib.dll": "be40282ba57c8f616be75f8afd485f2acb4d5e83fe7c6b95f142e3d29b01e21f",
+    "Erlang.Otp.Kernel.dll": "29ff42ece8d898784b34c02fb29538e7e82ecc8a4b213dbc462d2609705743fe",
+    "Erlang.Terms.dll": "210a8631fabea3908f563b1ccd5360f36e8228cc88694216f3d302924bb649f7",
+    "Erlang.Serialization.dll": "811e51f1a49985d8f1c2a56d9a3a167a10943f1b2e4439131e0744c222ee0deb",
+    "Erlang.Beam.Format.dll": "eab46cc5b6771db4df6cd02e0228694821981c62573c1a814abe35ec1cea3650",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "testsDll": "74f1de0a275e9e56af51e9797a15238fd7a82620477b2f7e45cf25b35502a73e",
+  "observationDll": "faa964da55d17f2e4e25ee72680e8ce350bb67363d07f957785d247a668d908d",
+  "controls": [
+    "allocationLiteralChildren",
+    "sourceLocation146",
+    "literal800",
+    "lifetime801",
+    "empty803",
+    "tokenLiteral814"
+  ],
+  "selected": 295,
+  "passed": 295,
+  "failures": [],
+  "initialPassed": 293,
+  "initialFailed": 2,
+  "linkedFixturesIdentical": true,
+  "linkedRoutesIdentical": true,
+  "strippedAssemblies": {
+    "Erlang.Beam.Format.dll": "406f7dfbf8f6949d5069ad4cc5eee1d4de91a0905322e20fa4d4e5f73c2b840e",
+    "Erlang.Otp.Kernel.dll": "0a66a6c038602fc2c2fbe4056c64a9c9a60b717c1b02b4f53a1dc9f2887b3cc0",
+    "Erlang.Otp.Stdlib.dll": "1a636008d5064a92b0c63fe1924f120212a1f142139e7717b32790d71e9d73fb",
+    "Erlang.Runtime.dll": "17e13862c345105e98dbe08775743303bcd424eba71b0567d5831dbd4540ffd7",
+    "Erlang.Serialization.dll": "28a36926291cc2b19c31d5018ddc8f814cae38276df4d0130e6e69dbc39dbb8a",
+    "Erlang.Terms.dll": "a8f90642a4609f0c271600aa5754d190e546e596f3d1b0ceebd782caeca9f1d4"
+  },
+  "strippedTargets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c",
+  "strippedRoutesIdentical": true,
+  "mixedMasks": 8,
+  "ordinaryCase": [
+    {
+      "round": 0,
+      "status": "Passed",
+      "bodyMs": 11786,
+      "processMs": 12953,
+      "code": 0,
+      "report": "a48ef32c1086d2bbea4a476c0b8d9ad075570de0bf2d2fc743e59dfd6e6a7477"
+    },
+    {
+      "round": 1,
+      "status": "Passed",
+      "bodyMs": 11262,
+      "processMs": 12265,
+      "code": 0,
+      "report": "261b5e42d5ef3f7727ffe84a2f05fb9f47ca6f6183b6e0014326d80e944eb8b3"
+    },
+    {
+      "round": 2,
+      "status": "Passed",
+      "bodyMs": 12444,
+      "processMs": 13657,
+      "code": 0,
+      "report": "bcd91566178d375182b57afa90e4c330fd9eb964ceb91c7e4a07f7e981bfc568"
+    }
+  ],
+  "warmMedians": {
+    "wall": {
+      "before": 6540.105,
+      "after": 5241.875,
+      "changePercent": -19.85
+    },
+    "cpu": {
+      "before": 12671.875,
+      "after": 10968.75,
+      "changePercent": -13.44
+    },
+    "bytes": {
+      "before": 2225803192.0,
+      "after": 1922279260.0,
+      "changePercent": -13.64
+    },
+    "openBytes": {
+      "before": 652579076.0,
+      "after": 544955820.0,
+      "changePercent": -16.49
+    },
+    "positionBytes": {
+      "before": 555046704.0,
+      "after": 490524156.0,
+      "changePercent": -11.62
+    }
+  },
+  "buildLogs": {
+    "literal-runtime-1.log": "be70963a8f9ee84cf60ad0beea0e0d7b65f67041f972c3162918b235012a094d",
+    "literal-observations-1.log": "392657cb5dafc441da90b82288999d69597a6e8dbb7db276beff07991b722eea",
+    "literal-release-1.log": "1f3edb5ad3fd930071bd67c2f9efaad71495aeba81a17a25f13b615078cb0925"
+  },
+  "scope": [
+    "Windows and .NET 10",
+    "No MFA credit",
+    "Default CPU cold runs and separate two-CPU focused regression",
+    "Original 10,000-worker timeout has independent diagnostic evidence"
+  ],
+  "files": {
+    "focused.json": "4f6d6dfc077afff1491b71209f7674ceacbd6887c297f18b8037ef3aa169448c",
+    "linked.json": "b9e5d135d8067c7e8035eccf28a6aa03626a515a645fc61c6e58a0cb15006d33",
+    "literal-controls-1.log": "30651eadba7fee76fc263987f079e38bb4121df6ddd678c1deb082595b4ea16e",
+    "literal-tree-1.txt": "d696c72129042d47e5845b532345e62b188f586a06fe604c78603174ee1c7561",
+    "measure.json": "b55f3e90884b0533e1cd7662d72f3fc0bb59419c52fadd0c3182841379e8eda7",
+    "mixed.json": "23282c1d8eab2e57a1ddf117d25e64fa0043ced64a387f9a88fbef3989db34c3",
+    "profile-comparison.json": "1f1b3edcdd1f73ad194a5315838729cf0e41a516c4bc80974cbff9d4bd189c94",
+    "pure.json": "8e1bfd77bf381bc79edaef82e9602d4a331c329dbd3a5aba6b33d4595f4d26ad",
+    "README.md": "24bc6792734fe10c621ca6c7cf35e0cc046b5695a2d78e6c22bda56827644bbb",
+    "registration-comparison.json": "bcbf6aba8e280e4441fe912f146e4a31870facb3a9d7980052fb1fe5c16294aa",
+    "registration-literal-1-0.json": "77891096a8647c6cbd8340e1fe37c099cfa4bd685e181dd723fb09c551d8c767",
+    "registration-literal-1-108.json": "951289af0ca686c9dc8ef4180419d0b12021d22bd97a9b81118bf2daf78f5d8f",
+    "registration-literal-1-162.json": "ea9fe9dd5799bfbd9c651044d06b954d57832c7f01c404271e691a36847c1e4f",
+    "registration-literal-1-216.json": "495ba64355f4d405d5f76218580ce35bfcb767182ab20c9e8c0ac9e698aac651",
+    "registration-literal-1-270.json": "df5f335a9da539702dd519d95652fda6453c98efb39c76b9121161c694bf978e",
+    "registration-literal-1-54.json": "66c2bd8a88a137a689768f2e570071e3114642895d91b27ed5f051d865b91de6",
+    "regression-literal-1.txt": "6502f1f74adf8ff366fbfdc9835376a7f94f7031d4d2c9a275474ad10c145fbb",
+    "Replay-Focused.ps1": "059272e81308a94ebe3ce7dd0db843dfbfe6023237da3f1b965bdf2059c893e7",
+    "sources.json": "8115560c5b777eb3a8c179c572e8b546df30eec410c94de384c775c24be0b481",
+    "test-0.json": "9a35b7b2a98da523e383a540bbf6c4f1120cc2b39974a5df53908aa1b3fcc9c7",
+    "test-1.json": "5c5cb271dfede4fefe2445ec093e58540a7c401d0f19fe9f760c33f8fe162737",
+    "test-2.json": "231fea3bda0d1bfc6824b6766a8e3f2f10144df29303e10273d8ca68af899b5c",
+    "ticks-setup.json": "a848a18db2ce79327637781f1d31e273e98f74bbd092ef7fc15db2cea77eadab",
+    "ticks-summary.json": "0a1ecfc721223ee06dacb0c7c95f50c69c2cce7360f41f014de12dbd5c9db313",
+    "trace-comparison.json": "7a178f1d34850f06cd6d55f42eb43d76f4a5aec05f819689e271ead44bce3ca6"
+  }
+}

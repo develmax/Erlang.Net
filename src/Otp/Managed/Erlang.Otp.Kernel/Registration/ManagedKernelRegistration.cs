@@ -10,6 +10,51 @@ public sealed class ManagedKernelRegistration : IRuntimeManagedLibrary456
 
             return;
         }
+        if (stage is RuntimeManagedLibraryStage456.RawFileIo or RuntimeManagedLibraryStage456.RawFileIoList)
+        {
+            RawFileIo.Register(registry, stage == RuntimeManagedLibraryStage456.RawFileIoList);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.RamFile)
+        {
+            ManagedRamFile.Register(registry);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.RawFileIoDelayed)
+        {
+            RawFileIoDelayed.Register(registry);
+
+            return;
+        }
+        if (stage is RuntimeManagedLibraryStage456.RawFileIoCompressed
+            or RuntimeManagedLibraryStage456.RawFileIoDeflate or RuntimeManagedLibraryStage456.RawFileIoInflate)
+        {
+            RawFileIoCompressed.Register(
+                registry,
+                stage switch
+                {
+                    RuntimeManagedLibraryStage456.RawFileIoDeflate => LocalFileNames.Deflate,
+                    RuntimeManagedLibraryStage456.RawFileIoInflate => LocalFileNames.Inflate,
+                    _ => LocalFileNames.Compressed
+                }
+            );
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.FileIoServer)
+        {
+            FileIoServer.Register(registry);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.Os)
+        {
+            OsModule.Register(registry);
+
+            return;
+        }
         if (stage == RuntimeManagedLibraryStage456.KernelRefc)
         {
             KernelRefcModule.Register(registry);

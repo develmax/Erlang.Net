@@ -108,11 +108,15 @@ internal static class ProcLib
         );
     }
 
-    internal static Term Parent(ProcessContext context)
+    internal static Term Parent(ProcessContext context, Term location)
     {
         Term ancestors = context.Dictionary.GetValueOrDefault(ProcLibAtoms.Ancestors, ProcessInfoAtoms.Undefined);
         if (ancestors is not Cons head)
-            throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), ancestors));
+        {
+            var error = new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), ancestors));
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, location);
+            throw site is null ? error : context.CaptureSourceFailure(error);
+        }
 
         return head.Head;
     }
@@ -128,9 +132,11 @@ internal static class ProcLib
         }
         else
         {
-            parent = Parent(context);
+            parent = Parent(context, ProcLibSourceSites.AckParent);
             result = arguments[0];
         }
+        using var frame = ProcLibSourceSites.TailCall(context, ProcLibNames.InitAck, 2);
+        using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.SendAck);
         await context.Runtime.Modules.Call(
             context,
             ProcLibNames.Erlang,

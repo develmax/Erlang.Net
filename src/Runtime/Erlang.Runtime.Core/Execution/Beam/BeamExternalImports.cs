@@ -49,6 +49,9 @@ internal static class BeamExternalImports
     internal static bool IsNativePrimitive(BeamExternalImport import)
         => NativeBuiltinCatalog.Contains(import.Module, import.Function, import.Arity);
 
+    internal static bool IsInPlaceHibernate(BeamExternalImport import)
+        => import is { Module: ErlangModuleNames.Module, Function: ProcessHibernateNames.Function, Arity: 0 };
+
     internal static ValueTask<Term> Invoke(
         ProcessContext context,
         BeamExternalImport import,
@@ -59,8 +62,7 @@ internal static class BeamExternalImports
         // OTP lowers a static erlang:hibernate/0 import to a wait instruction.
         // Its exported BEAM fallback calls itself for dynamic apply. Resolving
         // that inner import through the registry again would recurse forever.
-        if (!captureMissingTarget && import is
-            { Module: ErlangModuleNames.Module, Function: ProcessHibernateNames.Function, Arity: 0 })
+        if (!captureMissingTarget && IsInPlaceHibernate(import))
             return ProcessHibernateRegistrations.Wait(context);
         // Only a static import owns the caller capability. apply and apply_last
         // must reach the load_nif/2 rejection stub even with a valid code image.

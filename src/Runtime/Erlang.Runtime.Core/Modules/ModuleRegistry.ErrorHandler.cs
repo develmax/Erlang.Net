@@ -46,15 +46,12 @@ public sealed partial class ModuleRegistry
         bool hostErrorHandler
     )
     {
-        ErlangFunction selected = body;
-        body = (caller, values) => RuntimeExceptionCapture.InvokeHandler(
-            caller,
-            selected,
+        body = new SelectedBoundary(
+            body,
             module,
             function,
-            values,
-            hostErrorHandler
-        );
+            hostHandler: hostErrorHandler
+        ).Handler;
         try
         {
             ValueTask<Term> pending = InvokeSelected(

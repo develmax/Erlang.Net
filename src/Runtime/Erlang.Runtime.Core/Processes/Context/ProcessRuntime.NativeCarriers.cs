@@ -2,10 +2,16 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
+    private readonly SingleBlockThreshold driverThreshold = new();
     private NativeBlockPool? standardBlocks;
     private NativeBlockPool? literalBlocks;
     private NativeBlockPool? longLivedBlocks;
 
+    internal NativeAllocationArena TemporaryStorage { get; } = new(AllocatorBackendNames.Temporary);
+    internal NativeAllocationArena ShortLivedStorage { get; } = new(AllocatorBackendNames.ShortLived);
+    internal NativeAllocationArena FixedSizeStorage { get; } = new(AllocatorBackendNames.FixedSize);
+    internal NativeAllocationArena BinaryStorage { get; } = new(AllocatorBackendNames.Binary);
+    internal NativeAllocationArena HeapStorage { get; } = new(AllocatorBackendNames.ProcessHeap);
     internal NativeBlockPool? StandardBlocks => Volatile.Read(ref standardBlocks);
     internal NativeBlockPool? LiteralBlocks => Volatile.Read(ref literalBlocks);
     internal NativeBlockPool? LongLivedBlocks => Volatile.Read(ref longLivedBlocks);
@@ -14,8 +20,42 @@ public sealed partial class ProcessRuntime
     {
         switch (allocator)
         {
+            case AllocatorBackendNames.Temporary:
+                TemporaryStorage.Activate(bytes);
+
+                return true;
+            case AllocatorBackendNames.ShortLived:
+                ShortLivedStorage.Activate(bytes);
+
+                return true;
+            case AllocatorBackendNames.FixedSize:
+                FixedSizeStorage.Activate(bytes);
+
+                return true;
             case AllocatorBackendNames.Ets:
                 EtsFoundation.SetSingleBlockThreshold(bytes);
+
+                return true;
+            case AllocatorBackendNames.Binary:
+                lock (gate)
+                {
+                    if (driverFrontend422 is not null || driverFrontendInstalling422 is not null)
+                        return false;
+                    BinaryStorage.Activate(bytes);
+                }
+
+                return true;
+            case AllocatorBackendNames.ProcessHeap:
+                HeapStorage.Activate(bytes);
+
+                return true;
+            case AllocatorBackendNames.Driver:
+                lock (gate)
+                {
+                    if (driverFrontend422 is not null || driverFrontendInstalling422 is not null)
+                        return false;
+                    driverThreshold.Bytes = bytes;
+                }
 
                 return true;
             case AllocatorBackendNames.Standard:

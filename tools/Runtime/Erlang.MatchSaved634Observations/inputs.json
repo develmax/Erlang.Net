@@ -20,7 +20,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "E155AEF932A54FDBC3FADCA0C1A6031B1C003C9749D86A5EFC40B20FA7E34673"
+      "Sha256": "986DC6B3A1D6C67FD4C69BF5DBF74681A68D3572A0E3460B20C70D4A67773747"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.HibernateInstruction.cs",
+      "Sha256": "F9C99AB39B2F0D0A3C08928B84865D5A71DC80364A690DF3EF20BE312E969492"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.CallbackDelivery.cs",
@@ -36,7 +40,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.NativeCarriers.cs",
-      "Sha256": "5CE3C5EC3FCC43839589907A971C3A21F83BEFB71481B06EC29E0238BE9AE8D1"
+      "Sha256": "FE0FCA9F3EA5C98FCBA51398CF31BFC532DF842E02E31475A106CD13AFDC125D"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ProcessMemory.cs",
@@ -64,11 +68,15 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeBlockCarrier.cs",
-      "Sha256": "C73C5B32C213D2B160C67D18381142E6EFCC86D41B70732E3AF7E54B170D65E6"
+      "Sha256": "5D3CB9069D10B83D053ACEE7802C9BAE415639619D87036494C3A508B5E1F811"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeAllocationArena.cs",
+      "Sha256": "BEAC3B832921C11F8ABEAE15710F71F41C8A502F3DFE2564E1B2BA3246516FD4"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeBlockPool.cs",
-      "Sha256": "C689D5DE433E9899C3D195C7DD1D123B5EE95B3D8E056C711B9C6C71B6EA260D"
+      "Sha256": "585429F550EC1064739264C5F59082B0A93DFEF04CD272295142F1CC3247FBD1"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/NativeCarrierLayout.cs",
@@ -76,7 +84,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/Memory/SingleBlockThreshold.cs",
-      "Sha256": "EDC1BD72FAB2A7A2A8F2995058852939AE05FBB6943CAF297DC41EC1D95AEC69"
+      "Sha256": "949EE97143F0250C0F271707EF70D2D78A350FE4558E6999DE2699D61DDE4103"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.HeapPolicy.cs",
@@ -88,7 +96,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.MaximumHeap.cs",
-      "Sha256": "C8DF3B9DB1A11D656055DE0E89E2F9985865387AF6DD019D1A010337E55D2E0F"
+      "Sha256": "28AB1670948A288E08BDC962791790A2E8D5E72EAC8609F7E54FC631D1C80BA1"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/MatchSpecs/SavedPrograms/MatchFragmentHeader.cs",
@@ -140,7 +148,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "9EF28377373AF306DB7A4419F868259588C3108BFEDD77AAF277E0590414AC43"
+      "Sha256": "E5FC29D6F88571EC1D9005D5C1A3D0B41B4FB194CFA98EB39845548E3E493A42"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Storage/MatchSpecs/MatchSavedChecks.cs",
@@ -172,7 +180,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
-      "Sha256": "27A9C3EDD9496F39A2176ADF19B7E2ED9FC9D010109658DFB388AA964700CD11"
+      "Sha256": "FA8E6F8DB25046B820571FDDD1AD04ED499803F52A459FE01028F193C546D8E3"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsCompiledProgram.cs",
@@ -188,11 +196,19 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracePattern.cs",
-      "Sha256": "99D606885CB1016C05FD69EE9982D2055A3D5984C7A0E359C5A92EF7C2F94755"
+      "Sha256": "8C6C3F71C888DF0DF6F13C863625F1B556F2C4B25023CC6E96A752711679819F"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.cs",
-      "Sha256": "3DA03038638B5BA0AEA4F9CAFECCCF7A493B7960961B99826EB8905661314506"
+      "Sha256": "3D051BDD1BEE8F8D50843DCF44D514A95A0E3F17211C957C4E3E27EB04DD532E"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.LocalEntries.cs",
+      "Sha256": "A3D4DC54EEEB160CE7C3225AEAB292A39A2EB031EF2C65EB91F02953A68CC3EB"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.NewProcesses.cs",
+      "Sha256": "3C29B6833AAF0CC119CAC57C271BA61E223C716039E374C1FF47D814E5272DDA"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessTracing.ProcessInfo.cs",

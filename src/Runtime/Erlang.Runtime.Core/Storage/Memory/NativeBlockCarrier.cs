@@ -55,6 +55,29 @@ internal sealed unsafe class NativeBlockCarrier
 
     internal void Retire(nint pointer, ulong bytes) => pool.Release(this, pointer, bytes);
 
+    // The arena cannot borrow another slab at a constrained GC peak.
+    // Keep the live prefix at its exact address and return only its tail.
+    internal void Shrink(nint pointer, ulong previous, ulong bytes)
+        => pool.Shrink(
+            this,
+            pointer,
+            previous,
+            bytes
+        );
+
+    internal void ShrinkLocked(nint pointer, ulong previous, ulong bytes)
+    {
+        int offset = Offset(pointer);
+        int index = live.IndexOfKey(offset);
+        if (index < 0 || (ulong)live.Values[index] != previous || bytes == 0 || bytes >= previous)
+            throw new InvalidOperationException(AllocatorGatherNames.Membership);
+        int size = checked((int)bytes);
+        NativeMemory.Clear((byte*)pointer + size, (nuint)(previous - bytes));
+        live[offset] = size;
+        if (index == live.Count - 1)
+            end = offset + NativeCarrierLayout.Aligned(size);
+    }
+
     internal bool Release(nint pointer, ulong bytes)
     {
         int offset = Offset(pointer);

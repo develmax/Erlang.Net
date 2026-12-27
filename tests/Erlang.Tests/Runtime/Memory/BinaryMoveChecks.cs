@@ -5,7 +5,7 @@ using static Erlang.Tests.BinaryMoveNames;
 
 namespace Erlang.Tests;
 
-internal static class BinaryMoveChecks
+internal static partial class BinaryMoveChecks
 {
     internal static async Task Chain()
     {
@@ -153,6 +153,9 @@ internal static class BinaryMoveChecks
             var native = Read(heap, resource.Value);
             Check(native.Next == ordinary.Address);
             fixture.ReleaseNative();
+            Check(!HibernateSweep(heap));
+            Check(!((Task)Property(payload, Retired)).IsCompleted);
+            Check(native == Read(heap, resource.Value) && ordinary == Read(heap, regular.Value));
             await Sweep(context);
             await Sweep(context, true);
             Check(!((Task)Property(payload, Retired)).IsCompleted);
@@ -264,10 +267,13 @@ internal static class BinaryMoveChecks
 
     private static object Lookup(object heap, BitString value)
     {
-        object?[] args = [value, null];
-        Check((bool)Call(heap, Node, args)!);
+        lock (Property(heap, Gate))
+        {
+            object?[] args = [value, null];
+            Check((bool)Call(heap, Node, args)!);
 
-        return args[1]!;
+            return args[1]!;
+        }
     }
 
     private static (nint Address, nint Data, nint Next) Read(object heap, BitString value)

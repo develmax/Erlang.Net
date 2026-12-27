@@ -254,7 +254,7 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeDefaultLoader.cs",
-          "Sha256": "58A17C36A4B94E88D99233D555027416499B29E1BB6CCFF66FB62F466FDC6056"
+          "Sha256": "A904D3A8F88442087CCAD50E4DCF7556AA6F9BF046E751F61390F13F84F1ECCF"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeCapabilityProfile.cs",
@@ -358,7 +358,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.NifAdmission.cs",
-          "Sha256": "37819AB95CD0621DAEC9DBB74DE37D86300F4ED719B2B27FFDE8B5B6F8D4E2F1"
+          "Sha256": "1EF9ADF46587798C692765E5C5AF204034E1227A7A180CADBE7360F6991829DC"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifImageBindingStore.cs",
@@ -484,11 +484,11 @@
       "SourceBindings": [
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeAllocationOwner.cs",
-          "Sha256": "681095B07C603E391BCA265D33561938BC7994DBF6F7F962161F160D0157099E"
+          "Sha256": "F75A263D96CEF5FD60D30156BB8D18AF7BC47A2408CCA23EF5E88DAEE23694A2"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeAllocationDomain.cs",
-          "Sha256": "1F24B48B4EC644C47D17FDB0893D066F2474231EE48D2128BF3BE164B894ED92"
+          "Sha256": "85ADDF9139CD8EC1CBC9B14F4128244911803990E5353BBC1A5BA0FDF0B18732"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeReallocationExportRegistration.cs",
@@ -1017,7 +1017,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-          "Sha256": "E155AEF932A54FDBC3FADCA0C1A6031B1C003C9749D86A5EFC40B20FA7E34673"
+          "Sha256": "986DC6B3A1D6C67FD4C69BF5DBF74681A68D3572A0E3460B20C70D4A67773747"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
@@ -1110,7 +1110,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.NifAdmission.cs",
-          "Sha256": "37819AB95CD0621DAEC9DBB74DE37D86300F4ED719B2B27FFDE8B5B6F8D4E2F1"
+          "Sha256": "1EF9ADF46587798C692765E5C5AF204034E1227A7A180CADBE7360F6991829DC"
         }
       ],
       "EvidenceRefs": [],
@@ -1157,7 +1157,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
-          "Sha256": "8F61F5B05D49AA690C582AA2DDDD02F788121FC59C53592EBFE3837AD0F3C0B5"
+          "Sha256": "7B25ADDA362FF88AEE8F7E4F8D110F15A45DC91DB533CA01CB22AE8920624FAB"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
@@ -1409,7 +1409,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedCollection508.cs",
-          "Sha256": "401477380DB962F472A69E3EE5FC7C8FAA28007023B08D114AE68E8E049AE97C"
+          "Sha256": "AF28ADC996BEA42A29BBC56743A5589F6D81D334EE8CBBBA1B5B782E9F272307"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.Source511.cs",
@@ -1461,11 +1461,11 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs",
-          "Sha256": "B8B7F367A685DDA2A6A5654EA25FD3905910B44902B774BD3A7C5E55200F2870"
+          "Sha256": "D18D8A3A0FFE7DDC038708ACF7326DDC24ECF11B6EEB573F7BB9F91E9AAAB873"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedDetachedCopyFrame.cs",
-          "Sha256": "A778DF563D6C32969BBB3AE8C2FDEEF0FE9057CAEC181B3708BFB6968D47D1E9"
+          "Sha256": "2B534F1EDE9425766DF77128ADE3ADFEB3444D3D2828F5F8B1A3BFCDCB38E014"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/OwnedMapEntries.cs",
@@ -1601,7 +1601,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstruction.cs",
-          "Sha256": "64E05462534DDE6866CFE55389D44BFC479D66348721FF5F99784DB6D75FC7F8"
+          "Sha256": "81E587604019D4FD6D2665CB4ADC13FD73A1D7E543D15D61146EC02AC10B4D02"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermConstructionNames.cs",
@@ -1641,7 +1641,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs",
-          "Sha256": "869B215C1ED6B326838DB784E87C6F2C6C1E090302A284445280B28F31B7C7F9"
+          "Sha256": "98FCB81700A4A958BB9B047B5C5EB611E40D60C35358955CC655021E32E2513F"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Guest507.cs",
@@ -1669,7 +1669,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
-          "Sha256": "9243B36ECD32D9EB047AEA725F9A720317642FBAD90BB097DAFEE9466DE8EBE4"
+          "Sha256": "05BA6DE1D19FF0CAB6635382FE2FAE4EDF3F87C3D754F94602D21FDAE64FE138"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs",
@@ -1677,7 +1677,7 @@
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab.cs",
-          "Sha256": "67DDFE564E167868AC9BC34A1FCCD96E3FF633B9F6EAA7723E20B3FB46E8BF06"
+          "Sha256": "E4FF8A216560C50890C89FE2DD4ED9BBC68A294A7FE27C8426F0978176FC3114"
         },
         {
           "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/SourceEvaluationTurn.cs",
@@ -1825,7 +1825,7 @@
         },
         {
           "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
-          "Sha256": "0471AE7F9357F4EC229A7987F3974EAE654C2AECF404CFF547C542BC39968B82"
+          "Sha256": "6D1E853E1C0792DADD1EBB7F3C34399D40FC4CB7E92B9C4676F6C732210D648B"
         },
         {
           "Path": "tools/Native/Erlang.NifMapValue503Observations/build-native.py",

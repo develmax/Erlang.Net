@@ -1,0 +1,609 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "manifest": "3F7CEADC02D092D949F8ED390F1A7CDC7C4DB9C6CF6E12DD39CC11D7E70EE420",
+  "driver": "b212ea761e9917307b6a32179ab8d975f7367588f0e802cc87e215e100740562",
+  "capture": "bd0685c3e1608355a527ac5e275d2a7aee0b7cd4f377fd3af63f9a585e9522eb",
+  "fullSuiteAdmission": {
+    "Name": "beam_debug_info_SUITE",
+    "imageSha256": "3E0A14B0D964B8DD1A62A08E16304206551A31B4C0EBF43BE5BCE08447D467AE",
+    "status": "prepared"
+  },
+  "negativeGeneratorCases": 21,
+  "assemblies": {
+    "ordinary": {
+      "Erlang.Beam.Format.dll": "1a1d210acdfeaf3aa9e91f51915b8f345c1fd286c9233630196afff757be640b",
+      "Erlang.DirectOtpCompatibility.dll": "b74755a13ebc01d86e0a035e97897a9006ecd09dc1d02564798d663fd25882bb",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Behaviours.dll": "bb13e1ddcd210e9ac25097d4490c96f7ebab8df4274b34432a1f1bbdc8f4793c",
+      "Erlang.Otp.Kernel.dll": "ab087cd6a04f491adde1d4aced1e67e1164408b57a62d791ee5b108c2bb25564",
+      "Erlang.Otp.Stdlib.dll": "f3c0a66721b28a7b909251fe5a74ea09c34b5e167fd0cbaf36795890efa69626",
+      "Erlang.Runtime.Beam.dll": "9c740663e9687c9ba9b9d4c46214d85dd058dddd984ff55db4f6c15a70c28b54",
+      "Erlang.Runtime.Bundle.dll": "ae8b41ea79f90810aa108bd78d142a2c7fd4a97a406fced91a19cc8f7bf2ecaf",
+      "Erlang.Runtime.dll": "d125adbe5ff27cce799094de00ad0a443de0be810dc2cc7f549988cb5a09be50",
+      "Erlang.Serialization.dll": "a01e686d77ba426f1d1ece3d16d36d2e97b7fa9ac4d2df687aca2b487aae9d58",
+      "Erlang.Terms.dll": "7334f1d4b07bdf52ab9491ec0fd8b1c3928859f1e8328ee46f947b503a665c44"
+    },
+    "stripped": {
+      "Erlang.Beam.Format.dll": "293c4b39a4ceec72439da3d590635c614f59583068ee1f937a10a3ceebf9b9dd",
+      "Erlang.DirectOtpCompatibility.dll": "cd204f36c2547454cf734a6f0b33980a4b1cb1efa736b3a641cc791bfdf038bd",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.Otp.Behaviours.dll": "e08ecf11da78a23bfa9caa480d909cd804ea058c1082a82dd0dbdd4da9c1a3c4",
+      "Erlang.Otp.Kernel.dll": "c3358cfdbb651a146cdb0df868c38f27371090964fa77dd1c8f640370deeae28",
+      "Erlang.Otp.Stdlib.dll": "1dd79e4a86ee772fc9cae74266e859aae2c743a7465396597ad7466fb2b15573",
+      "Erlang.Runtime.dll": "63b9e196972f90fc137d81ba44210bd1639cac462652fc0d51461dcf04427330",
+      "Erlang.Serialization.dll": "c7cb1f68b1a2bad8bd449a1169bddc8b4d039a6f783aa60daa38f5051997824a",
+      "Erlang.Terms.dll": "eaa6110ce92a7377fdf57b201fe9977c172e9620cdc5b5415c089e89c5216d5a"
+    }
+  },
+  "testSelection": {
+    "passed": 85,
+    "defined": 11131,
+    "sha256": "5726e7ba88d22f892cce933efe2329d2c195253552cedbb9c0911abcdbcbf4d4"
+  },
+  "unchangedBodies": 111,
+  "inputs": {
+    "compiler.etf": "492b04f189485007f069e4266370a2bed3876bc0c874f346db1034407f8a0af5",
+    "consumer.etf": "25093897ccb0540466fa765bbbd900018a6c549871515589beda2b05cf242a06",
+    "control.etf": "20e7083212d4c41de2de10ae51b6c3192de2c3b5fcbbf125da197b6178104d95",
+    "direct-otp.etf": "9df5efa4e5f1f98704bc03111f23ab821d3629ef5478c6cc773c9e0057ae6f90",
+    "keys.etf": "9139da7bfa264eac4aa177ac82f5a36eab973fe3651d758929d2eb32c6c50275",
+    "library.etf": "ea24b57dbed261c4c58c6707db5c94574c7c8532eca10b100d89f8969871ffea",
+    "linked-admission.etf": "edfdc07daa9e97a9c7171b7877652d9f2e9afb56aaed69100388d43b327bf9df",
+    "linked.etf": "883f761d8a618b5f795abde7b8a3ec4610f15a3d56885dfb98ed76b085b71dc6",
+    "manager.etf": "ded323ac9bd88885d886191f763787e845bb83618118e1f6e8d5ef74e589dd1d",
+    "monitor.etf": "66addded0ecfb6bef25d51ad2ca86ec2d278ce35c1bfb65d0ef7ec8234d676c1",
+    "prefix.etf": "86ed2711c7e3dbebd9fb4a5283e6439cfa89cdf1a479cde25f313d18ef5c127b",
+    "server.etf": "593dcf652dbe06328759a7da8fb507a1e599a3084718480dd668844474bcdd83",
+    "service.etf": "b6461b47464ebfcd41f9ab9b5ab2d63eb74390a6daa6b347d6ddfa715014ad6a",
+    "tails.etf": "7084ba43a6d022ebe3f900a884b5ae3c7d79c579eb6de7f0c484ed18fc8dc212",
+    "traversal-consumer.etf": "28b5b34395fc61df97caedec83defa0d36440299e9b5726b3e35b73ef03d7fae",
+    "traversal.etf": "497f1afc947012f79a7cb84e95ebd4ab0659b9ada24182d2301c970b3f0ad3dd"
+  },
+  "groups": {
+    "direct": {
+      "input": "direct-otp.etf",
+      "profiles": {
+        "Managed": {
+          "report": "f2543390cbdef46fca7aa521cadb1562267aefb775e51177a0f6427db1f3865c",
+          "total": 3536,
+          "passed": 3536,
+          "exceptions": 1067,
+          "traces": 1067,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "256bf26c6df463e590a2222cdb17decaf2acfb79d7c1b880f29d1deaa6b4a4e0",
+          "total": 3536,
+          "passed": 3536,
+          "exceptions": 1067,
+          "traces": 1067,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "61c7c49858ef20b25d89c4e69a524b07a299605eb41b0cae763de1a78d8cb9fb",
+          "total": 3536,
+          "passed": 3536,
+          "exceptions": 1067,
+          "traces": 1067,
+          "ManagedOnly": true
+        },
+        "Connected": {
+          "report": "aa99038d6c0ffc3461675e48484861d0d33a87a882b128846d0ac0ef8900c8ed",
+          "total": 73,
+          "passed": 73,
+          "exceptions": 30,
+          "traces": 30,
+          "ManagedOnly": false
+        }
+      },
+      "modules": 28,
+      "exports": 43
+    },
+    "linked": {
+      "input": "linked.etf",
+      "profiles": {
+        "Managed": {
+          "report": "8d17591dcc0aa3354116220f8a31abb2d4c160d79c3313223cc0882698fabe7f",
+          "total": 681,
+          "passed": 681,
+          "exceptions": 378,
+          "traces": 378,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "8929ad32a18d71551a3c847cb6d46a14424e98519c1b35486fb11458a5f8f2ed",
+          "total": 681,
+          "passed": 681,
+          "exceptions": 378,
+          "traces": 378,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "2721e9c197b636eb264a7ba156a0b5d30c57dd64ae34352d8a47e4142e204f1b",
+          "total": 681,
+          "passed": 681,
+          "exceptions": 378,
+          "traces": 378,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 25,
+      "exports": 69
+    },
+    "traversal": {
+      "input": "traversal.etf",
+      "profiles": {
+        "Managed": {
+          "report": "0fda2e69d15adf77eba04a3f1bda100338a28876ef66978a7e067d249e66c61c",
+          "total": 1472,
+          "passed": 1472,
+          "exceptions": 677,
+          "traces": 677,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "98b49e4127dbfc6a0a04a2cabea56badab14303be2b17da78918c6dda1fabcc2",
+          "total": 1472,
+          "passed": 1472,
+          "exceptions": 677,
+          "traces": 677,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "3407a32e4378b68f1726490978e5c954318e77250018462d3d3a75fa7e265172",
+          "total": 1472,
+          "passed": 1472,
+          "exceptions": 677,
+          "traces": 677,
+          "ManagedOnly": true
+        },
+        "OriginalLists": {
+          "report": "8825a2e0b8b89b2334dba2684854dfe0a473cf97aee86fb7a4e00765267f1829",
+          "total": 1472,
+          "passed": 1472,
+          "exceptions": 677,
+          "traces": 677,
+          "ManagedOnly": false
+        },
+        "Connected": {
+          "report": "8c078206f037f4195b0e8bfd5883b0c510583b0eefbb867605a752f7278809c8",
+          "total": 15,
+          "passed": 15,
+          "exceptions": 5,
+          "traces": 5,
+          "ManagedOnly": false
+        }
+      },
+      "modules": 4,
+      "exports": 10
+    },
+    "control": {
+      "input": "control.etf",
+      "profiles": {
+        "Managed": {
+          "report": "2a3672d8a8fbb7fd64a9ebc529c270504321060ab1bee1f5b596bc8f7db6ce9a",
+          "total": 6810,
+          "passed": 6810,
+          "exceptions": 141,
+          "traces": 141,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "c9becf8aeee335f85953d7e31af4181f16e23927b291ac5f7c6f020ffeb942a7",
+          "total": 6810,
+          "passed": 6810,
+          "exceptions": 141,
+          "traces": 141,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "d5306912c4fda3a426af560553ddd2bf540516d02fdd86b561fe0a47b72c7e6b",
+          "total": 6810,
+          "passed": 6810,
+          "exceptions": 141,
+          "traces": 141,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 4,
+      "exports": 19
+    },
+    "manager": {
+      "input": "manager.etf",
+      "profiles": {
+        "Managed": {
+          "report": "83a1cb6b8714472706abfba718ca92cb21f68e3b6a5d61c72feac8ace5c22710",
+          "total": 1238,
+          "passed": 1238,
+          "exceptions": 454,
+          "traces": 454,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "fd32b1c7d856ac362ad8f4d676c198e3349c0fdcdad2b14835f9bbae5ea33856",
+          "total": 1238,
+          "passed": 1238,
+          "exceptions": 454,
+          "traces": 454,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "35cd81127168ee6111667058d7097b111a7a7391070747a3934f7a9079141acf",
+          "total": 1238,
+          "passed": 1238,
+          "exceptions": 454,
+          "traces": 454,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 14,
+      "exports": 47
+    },
+    "service": {
+      "input": "service.etf",
+      "profiles": {
+        "Managed": {
+          "report": "c9fe13eac444927a17781956d06c460bb4d543c2c83994bcf6bce23bb9306f5d",
+          "total": 5141,
+          "passed": 5141,
+          "exceptions": 2079,
+          "traces": 2079,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "2c2565ed1c3de96a9447c7cab5d90198c50ec8f78f0523ea1944adacd8cc9609",
+          "total": 5141,
+          "passed": 5141,
+          "exceptions": 2079,
+          "traces": 2079,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "780eb5b83db670cfb4c95de2a3a3fb61357a430dd5dde8184f022f55df7da874",
+          "total": 5141,
+          "passed": 5141,
+          "exceptions": 2079,
+          "traces": 2079,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 13,
+      "exports": 81
+    },
+    "server": {
+      "input": "server.etf",
+      "profiles": {
+        "Managed": {
+          "report": "d640ee9d5a93accf2455521c5c63086568e0616e17aba08cfaea1d5e9ff3b226",
+          "total": 4360,
+          "passed": 4360,
+          "exceptions": 2594,
+          "traces": 2594,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "3609c9f29a6433315f8438ba0dec6d4b21ae1640f98ec8a27319c5d0b3896b12",
+          "total": 4360,
+          "passed": 4360,
+          "exceptions": 2594,
+          "traces": 2594,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "56610b698de919d2776668bc04c1ed426289d4769fb4464b7c51cd2784fa06ab",
+          "total": 4360,
+          "passed": 4360,
+          "exceptions": 2594,
+          "traces": 2594,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 12,
+      "exports": 57
+    },
+    "library": {
+      "input": "library.etf",
+      "profiles": {
+        "Managed": {
+          "report": "c927a6ec7e5165fd89e8dc0bf1b427239f3b3eb48552f1cd4fc45b570116cd58",
+          "total": 6257,
+          "passed": 6257,
+          "exceptions": 420,
+          "traces": 420,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "82eee999e8b86d2e0555b2e4c65397ffa2dfb67ab18634d6416d1d0e5526d208",
+          "total": 6257,
+          "passed": 6257,
+          "exceptions": 420,
+          "traces": 420,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "4ffbe2a13892864247b3e9ae3d83f39443ae250ae1617940c8e0a2915910e67a",
+          "total": 6257,
+          "passed": 6257,
+          "exceptions": 420,
+          "traces": 420,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 11,
+      "exports": 38
+    },
+    "compiler": {
+      "input": "compiler.etf",
+      "profiles": {
+        "Managed": {
+          "report": "ba23f354a36e95b0d06b1117b1b14de07ee2efa4fc24e76c321a217b6af39f77",
+          "total": 3297,
+          "passed": 3297,
+          "exceptions": 631,
+          "traces": 631,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "bbd4607d29ebfe2e5340da67ea90c7328ec88fad2d8eee1f49f822f3456f06be",
+          "total": 3297,
+          "passed": 3297,
+          "exceptions": 631,
+          "traces": 631,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "b5f23feef1c792374447119458893f36dca136cdd3e84280b3f46fea397a60e9",
+          "total": 3297,
+          "passed": 3297,
+          "exceptions": 631,
+          "traces": 631,
+          "ManagedOnly": true
+        }
+      },
+      "modules": 2,
+      "exports": 83
+    },
+    "monitorNodes": {
+      "input": "monitor.etf",
+      "profiles": {
+        "Managed": {
+          "report": "6e9c227d74557322fdbee1640334dffb33f0de9fb4ca62a9b9b6797dbd351f0d",
+          "total": 54,
+          "passed": 54,
+          "sequences": 29,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "2889a8d0f783511bc1e5723eb3e8dbb4025c03fea274cac19efdaadfe1420d74",
+          "total": 54,
+          "passed": 54,
+          "sequences": 29,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "7a9a2e1a6f33a4a4c9e01c14ec3c35d3dfdf700a18c72792e589735d947d809d",
+          "total": 54,
+          "passed": 54,
+          "sequences": 29,
+          "ManagedOnly": true
+        }
+      }
+    },
+    "listPrefix": {
+      "input": "prefix.etf",
+      "profiles": {
+        "Managed": {
+          "report": "36dfc9d518e7dcabde2d490e551a2b39dad998c311f32e361f20770511cee6ea",
+          "total": 441,
+          "passed": 441,
+          "exceptions": 239,
+          "traces": 239,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "73e7a10e9e7002fc49a143ae6cbd48f453130f47e61ea57ea290e04a08aecbb3",
+          "total": 441,
+          "passed": 441,
+          "exceptions": 239,
+          "traces": 239,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "8655d6f36793176e678b53098edd9b0df3006a8420e1b4f593082ad9cfa1e342",
+          "total": 441,
+          "passed": 441,
+          "exceptions": 239,
+          "traces": 239,
+          "ManagedOnly": true
+        }
+      }
+    },
+    "listTails": {
+      "input": "tails.etf",
+      "profiles": {
+        "Managed": {
+          "report": "247d9ff1cb0a3967502a0dc59a51bf6de62365b64d56ce4fa5a31a093d43adc2",
+          "total": 616,
+          "passed": 616,
+          "exceptions": 508,
+          "traces": 508,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "039798706b377535f05c4863fa06d7fffcd00acfdaaae6eaa61fcc264f15a4a2",
+          "total": 616,
+          "passed": 616,
+          "exceptions": 508,
+          "traces": 508,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "0b959ea69baa8400782fe4d4dbc85116c969b6e12f3b69a8c5411d27bc757a1f",
+          "total": 616,
+          "passed": 616,
+          "exceptions": 508,
+          "traces": 508,
+          "ManagedOnly": true
+        }
+      }
+    },
+    "listKeys": {
+      "input": "keys.etf",
+      "profiles": {
+        "Managed": {
+          "report": "e57afff8a9b7e974b8b12963f04c13bf63d510978c1153592900a5f527b001da",
+          "total": 2464,
+          "passed": 2464,
+          "exceptions": 1780,
+          "traces": 1780,
+          "ManagedOnly": true
+        },
+        "Beam": {
+          "report": "0b155e7eca85d94391d436815bbb671d77684811aaa34742f84691aaa21cb730",
+          "total": 2464,
+          "passed": 2464,
+          "exceptions": 1780,
+          "traces": 1780,
+          "ManagedOnly": false
+        },
+        "Isolated": {
+          "report": "83c1cc83db9f7ed66246385d1cf9522fa4c8707d85da5af275e220c836d9c977",
+          "total": 2464,
+          "passed": 2464,
+          "exceptions": 1780,
+          "traces": 1780,
+          "ManagedOnly": true
+        }
+      }
+    }
+  },
+  "modules": 113,
+  "exports": 447,
+  "generatedGroupsOnly": {
+    "Managed": {
+      "calls": 32792,
+      "passed": 32792,
+      "exceptions": 8441,
+      "stacks": 8441
+    },
+    "Beam": {
+      "calls": 32792,
+      "passed": 32792,
+      "exceptions": 8441,
+      "stacks": 8441
+    },
+    "Isolated": {
+      "calls": 32792,
+      "passed": 32792,
+      "exceptions": 8441,
+      "stacks": 8441
+    }
+  },
+  "graph": {
+    "open": true,
+    "profiles": {
+      "Managed": {
+        "ambient": {
+          "exact": 3247,
+          "failures": 50,
+          "reportSha256": "91BC2CE9C6D0076814465CC72161DFEDBE308B245E761518B8CD082E736CB950",
+          "total": 3297
+        },
+        "exactReportSha256": "BA23F354A36E95B0D06B1117B1B14DE07EE2EFA4FC24E76C321A217B6AF39F77",
+        "initialAtomOrder": [
+          "c",
+          "b",
+          "a",
+          "d",
+          "e"
+        ],
+        "mode": "Managed",
+        "functions": {
+          "components": 5,
+          "condensation": 1,
+          "cyclic_strong_components": 1,
+          "edges": 1,
+          "postorder": 4,
+          "preorder": 4,
+          "reverse_postorder": 4,
+          "roots": 4,
+          "sink_vertices": 4,
+          "source_vertices": 3,
+          "strong_components": 5,
+          "topsort": 4,
+          "vertices": 5,
+          "vertices_with_labels": 5
+        }
+      },
+      "Beam": {
+        "ambient": {
+          "exact": 3252,
+          "failures": 45,
+          "reportSha256": "C5E39FBA1DD86830A48B7EA076F1849EBCCBCFEE63FD0CBE231BE9239D18EFBD",
+          "total": 3297
+        },
+        "exactReportSha256": "BBD4607D29EBFE2E5340DA67EA90C7328EC88FAD2D8EEE1F49F822F3456F06BE",
+        "initialAtomOrder": [
+          "c",
+          "b",
+          "a",
+          "d",
+          "e"
+        ],
+        "mode": "Beam",
+        "functions": {
+          "components": 5,
+          "condensation": 2,
+          "cyclic_strong_components": 2,
+          "edges": 4,
+          "postorder": 3,
+          "preorder": 3,
+          "reverse_postorder": 3,
+          "roots": 3,
+          "sink_vertices": 1,
+          "source_vertices": 1,
+          "strong_components": 5,
+          "topsort": 3,
+          "vertices": 5,
+          "vertices_with_labels": 5
+        }
+      },
+      "Isolated": {
+        "ambient": {
+          "exact": 3247,
+          "failures": 50,
+          "reportSha256": "2692993290C29603150594214582B8AFAE4A5C2F8EE073C161CE6E97638F2821",
+          "total": 3297
+        },
+        "exactReportSha256": "B5F23FEEF1C792374447119458893F36DCA136CDD3E84280B3F46FEA397A60E9",
+        "initialAtomOrder": [
+          "c",
+          "b",
+          "a",
+          "d",
+          "e"
+        ],
+        "mode": "Isolated",
+        "functions": {
+          "components": 5,
+          "condensation": 1,
+          "cyclic_strong_components": 1,
+          "edges": 1,
+          "postorder": 4,
+          "preorder": 4,
+          "reverse_postorder": 4,
+          "roots": 4,
+          "sink_vertices": 4,
+          "source_vertices": 3,
+          "strong_components": 5,
+          "topsort": 4,
+          "vertices": 5,
+          "vertices_with_labels": 5
+        }
+      }
+    }
+  }
+}

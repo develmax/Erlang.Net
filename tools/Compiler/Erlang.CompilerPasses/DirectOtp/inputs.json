@@ -1,0 +1,541 @@
+{
+  "Otp": "29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "compiler",
+      "Module": "beam_opcodes",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/beam_opcodes.erl",
+      "Origin": "lib/compiler-10.0.10/src/beam_opcodes.erl",
+      "Sha256": "3E3E2E4AD6984908910AC9E5990D069C024F3EE7BDFF701184B700F850CB72A5",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/beam_opcodes.beam",
+      "ImageSha256": "2C68C15406A2CB6C2E1060A9F43A3DDDD174183A060CC164826A75809910BBBD",
+      "Exports": [
+        "format_number/0",
+        "opcode/2",
+        "opname/1"
+      ],
+      "Imports": [
+        "erlang:error/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "common_test",
+      "Module": "ct_suite",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/src/ct_suite.erl",
+      "Origin": "lib/common_test/src/ct_suite.erl",
+      "Sha256": "7B749DBA9C350A040F003F3CAD4C3CFA685647AD13257974817159AB58ED78E6",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/ebin/ct_suite.beam",
+      "ImageSha256": "10ADED558F00F23383FD023615B133936A71C21CA1E7FD26C5CECE7CBB40ADBF",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "compiler",
+      "Module": "erl_bifs",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/erl_bifs.erl",
+      "Origin": "lib/compiler/src/erl_bifs.erl",
+      "Sha256": "19B7FC0D4FAD216A81DBF086BF7D9EBCDDF76E21E1394572C756EF4DDDA30247",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/erl_bifs.beam",
+      "ImageSha256": "D2C5B4C84FD99223278B25C41FD7E62F52C187D356E0687ABBF1AAEB3BE03987",
+      "Exports": [
+        "is_exit_bif/3",
+        "is_pure/3",
+        "is_safe/3"
+      ],
+      "Imports": [
+        "erlang:=:=/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "inets",
+      "Module": "httpd_custom_api",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/src/http_server/httpd_custom_api.erl",
+      "Origin": "lib/inets/src/http_server/httpd_custom_api.erl",
+      "Sha256": "367BAE5B28B5BA224810B0C56263EF5692B9CCF831BB58CFA9D4680140F6BC01",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/ebin/httpd_custom_api.beam",
+      "ImageSha256": "1F537608864302E9F7DEE10A1B585B077EAA4AAB21D5AD43A1A7F5BD06651413",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "inets",
+      "Module": "inets_service",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/src/inets_app/inets_service.erl",
+      "Origin": "lib/inets/src/inets_app/inets_service.erl",
+      "Sha256": "F405C03AD690EDA07671BEBEF08796124A95C367D3C04DADC8260A6ADC36647F",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/ebin/inets_service.beam",
+      "ImageSha256": "185021E2F00E9D2D293411BECD07C51C9077662DE261B1B2DDFE451DC5254E19",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "kernel",
+      "Module": "logger_handler",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/src/logger_handler.erl",
+      "Origin": "lib/kernel/src/logger_handler.erl",
+      "Sha256": "6BECDAA6FC728215874E39954037DE4F5179F8DA74C4ACC37CB8F4739457360E",
+      "Headers": [],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/logger_handler.beam",
+      "ImageSha256": "87A7D38991AC31868DCC1649AB7C4B60DD7820E69365DC53D3067D7812D1C85E",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_edist_compress",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_edist_compress.erl",
+      "Origin": "lib/megaco/src/engine/megaco_edist_compress.erl",
+      "Sha256": "1B250935E4E6BACE74C57FCEF4D26E144D78E07A5BB114CE4656B65900A5ACF6",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_edist_compress.beam",
+      "ImageSha256": "EE97D954F65964167C3BD3DD1365BA0DE964A68B0487185EC2D12A55D077688B",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_encoder",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_encoder.erl",
+      "Origin": "lib/megaco/src/engine/megaco_encoder.erl",
+      "Sha256": "A0EE539CB1FD6AD6BC01056E92546E6FA71C247D00B976D119A5D222B25E6739",
+      "Headers": [
+        {
+          "Request": "megaco_message_internal.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_message_internal.hrl",
+          "Origin": "lib/megaco/src/engine/megaco_message_internal.hrl",
+          "Sha256": "1AF3096F8AD0418456EB97CFCF8752054B71BD9C6C21BCB966BBA9DD2E6D5F66"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_encoder.beam",
+      "ImageSha256": "4F55FEDB249E7B917659D14DE10B8954DA5077F4AD41B70664C2170F124A4A78",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_transport",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_transport.erl",
+      "Origin": "lib/megaco/src/engine/megaco_transport.erl",
+      "Sha256": "893E0EA8C7D9DDDF111EF38683B74290211EE16260B655C37B96699D11B31FD5",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_transport.beam",
+      "ImageSha256": "21BD676C5B36689F11B8343F5CB51CF2B4B32FF3D17D8CC1C0BE137BEA59C627",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_user",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_user.erl",
+      "Origin": "lib/megaco/src/engine/megaco_user.erl",
+      "Sha256": "FD796E65F85F6AFBECB9A472331F4244A2EA7A7B0C0A1FCB9BAEBB50ECD391E8",
+      "Headers": [
+        {
+          "Request": "megaco/include/megaco.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/include/megaco.hrl",
+          "Origin": "lib/megaco/include/megaco.hrl",
+          "Sha256": "6430150EA394EDBABB621E01BE9AA24310790BEEDF89BDEF23216F2A7BCDC9C6"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_user.beam",
+      "ImageSha256": "A04C18C9A5F120A670AA775850C9FAA89AC8280A5332D5C8CDD00A4EC57F2420",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "mnesia",
+      "Module": "mnesia_backend_type",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Mnesia.Beam/Otp/src/mnesia_backend_type.erl",
+      "Origin": "lib/mnesia/src/mnesia_backend_type.erl",
+      "Sha256": "84B3BFC114956844068A9AB72F88AE9059BEAA3B35B4076366BC8CBC67AEE03E",
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Mnesia.Beam/Otp/ebin/mnesia_backend_type.beam",
+      "ImageSha256": "BCB51E5E5AD0BE7C53EB08C1D0BA5D73F7C0D8A23EF09C6D6BB1E8BC7AC8F37D",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "odbc",
+      "Module": "odbc_sup",
+      "Source": "src/Otp/Original/Platform/Erlang.Otp.Odbc.Beam/Otp/src/odbc_sup.erl",
+      "Origin": "lib/odbc/src/odbc_sup.erl",
+      "Sha256": "E37806A89BF1DD7D79F9545483A0C950C0E8BB1EB97E76C5C0BDD9F1A7659238",
+      "Headers": [],
+      "Image": "src/Otp/Original/Platform/Erlang.Otp.Odbc.Beam/Otp/ebin/odbc_sup.beam",
+      "ImageSha256": "C68519BCB9C696E6BEAB556D919B4D74F904B0907C7C93CA33138F638A4F8E8D",
+      "Exports": [
+        "init/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "runtime_tools",
+      "Module": "runtime_tools_sup",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.RuntimeTools.Beam/Otp/src/runtime_tools_sup.erl",
+      "Origin": "lib/runtime_tools/src/runtime_tools_sup.erl",
+      "Sha256": "F2075B2BE4042CAFB589964356CB07E71C84ABA2990165AD53A867086F3FC6AB",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.RuntimeTools.Beam/Otp/ebin/runtime_tools_sup.beam",
+      "ImageSha256": "96099D787A82322AEBE913DCF26F20CF90528536265F3E64DE0B21060BA47CDA",
+      "Exports": [
+        "init/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_authentication_service",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_authentication_service.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_authentication_service.erl",
+      "Sha256": "2459B86DD948DECAF17DDDB3324774BB114D7A7188147198AF9CAD7792282581",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_authentication_service.beam",
+      "ImageSha256": "1AE712844DE29847DC85EB7F4D8DA1009CB8A55726F338DF27677032FF2ACC53",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_discovery_handler_default",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_discovery_handler_default.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_discovery_handler_default.erl",
+      "Sha256": "00ECD2DDE6F3D56CFBF137DCBC2EB971D245C0D828A75FA17D57B343B9AC7D34",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_discovery_handler_default.beam",
+      "ImageSha256": "6E9B1FCDF183A7BE5B8DE92B805E995E8341089335F9D75910DBB3F28482529D",
+      "Exports": [
+        "stage1_finish/3"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_error_report",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_error_report.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_error_report.erl",
+      "Sha256": "AA291EBCE1D3FAE8FE31F5E78E6FDBF22166837EDF2DA79538D370AD7B706F43",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_error_report.beam",
+      "ImageSha256": "4F02B76BA19DAF744397740B2CF6812C5F18B32835E03F924B813967EE4AB751",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_get_mechanism",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_get_mechanism.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_get_mechanism.erl",
+      "Sha256": "99425FD7F7756B5E92FAC1B26B961754A98C2E91DE4C7C9611227C7C5FE4D4D6",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_get_mechanism.beam",
+      "ImageSha256": "CC07649DB54E021DEA0F31013A9F227A31B1312809135DAFF60B75C8F5F23EFC",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_mib_data",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_mib_data.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_mib_data.erl",
+      "Sha256": "7AD41E4869DAC5E5AC7F11F9D29B66327EB4AF5C38F29DEB48426C289DDA9BE1",
+      "Headers": [
+        {
+          "Request": "snmp/include/snmp_types.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/include/snmp_types.hrl",
+          "Origin": "lib/snmp/include/snmp_types.hrl",
+          "Sha256": "6A55013C47F5071666C0394706C12590B0E289C234C6A309ECC2055C66ED8DAD"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_mib_data.beam",
+      "ImageSha256": "6FBE141EC20D1808F19EDE9D3632C300BE730C4E4A787D5FA0FB08F710C42ACB",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_mib_storage",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_mib_storage.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_mib_storage.erl",
+      "Sha256": "26B18ECEC8C8726B19F60B911938EB3A5EEE778EEE865DD30A82AEB7C94A490F",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_mib_storage.beam",
+      "ImageSha256": "103744DC2EC75B3C32002735F8684579F6F1E3E9859CAC7768160F8DBB62CCE3",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_net_if_filter",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_net_if_filter.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_net_if_filter.erl",
+      "Sha256": "F37BA8AF0E44445D218043A73ADF065C825FFE85408637519FABB621D8D90CB1",
+      "Headers": [
+        {
+          "Request": "snmp_debug.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/misc/snmp_debug.hrl",
+          "Origin": "lib/snmp/src/misc/snmp_debug.hrl",
+          "Sha256": "236314213F0951ED299579313B09C34FB0C29FC891729C0284C847ED034F0F7C"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_net_if_filter.beam",
+      "ImageSha256": "AF90130460BFD87EA9AFE2403667A9AC4ADC7FC06D4E2B0C48DCAEDC8BF41186",
+      "Exports": [
+        "accept_recv/2",
+        "accept_recv_pdu/3",
+        "accept_send/2",
+        "accept_send_pdu/2"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_network_interface",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_network_interface.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_network_interface.erl",
+      "Sha256": "4F79BA1613991DB280E17BA57FE460747AE4310A10D0EE9E7ED4BB9FE429908B",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_network_interface.beam",
+      "ImageSha256": "A71299FAA852A2549E6567BB5C9991ECBCE22609198DBFBBC9F6708D61B0EC59",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_notification_filter",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_notification_filter.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_notification_filter.erl",
+      "Sha256": "7923AB99B0C29F42C0F07DBAABBE4E871B004DA78B2CE2A59B23B6F07624D3EA",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_notification_filter.beam",
+      "ImageSha256": "0F247C111F472B00BA8D273C2C45CBC2C257E07F6DB4BE5176CE0D22F115BD8C",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_set_mechanism",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_set_mechanism.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_set_mechanism.erl",
+      "Sha256": "56BA798EB05BCEE9A4893804347BF3CDAA3F4497BCA831B0F08C37EED2C7D263",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_set_mechanism.beam",
+      "ImageSha256": "83206454582DF5AF87593936472F72D7D62F70EB8DF317832145B777E7548B0C",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpm_net_if_filter",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/manager/snmpm_net_if_filter.erl",
+      "Origin": "lib/snmp/src/manager/snmpm_net_if_filter.erl",
+      "Sha256": "FD2E773E0330AA4E15DFF3F3D041A4A1E339EDFF82A5A148D3770742C7F29ED6",
+      "Headers": [
+        {
+          "Request": "snmp_debug.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/misc/snmp_debug.hrl",
+          "Origin": "lib/snmp/src/misc/snmp_debug.hrl",
+          "Sha256": "236314213F0951ED299579313B09C34FB0C29FC891729C0284C847ED034F0F7C"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpm_net_if_filter.beam",
+      "ImageSha256": "22156D88A853A0ADEA539D3B2F2A523E97470B5A6ED38E497C5396C26428CC9E",
+      "Exports": [
+        "accept_recv/2",
+        "accept_recv_pdu/3",
+        "accept_send/2",
+        "accept_send_pdu/3"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpm_network_interface",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/manager/snmpm_network_interface.erl",
+      "Origin": "lib/snmp/src/manager/snmpm_network_interface.erl",
+      "Sha256": "2FD16D47F6BA7F27C9EE48F774445DA7BBBB62BAA85D8B71D6E37C8184650B8D",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpm_network_interface.beam",
+      "ImageSha256": "6A5402A5FB5F750E8EE2714BAAE29CF89A199344967CE1D8B7574D797C225B90",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpm_user",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/manager/snmpm_user.erl",
+      "Origin": "lib/snmp/src/manager/snmpm_user.erl",
+      "Sha256": "52C89FDD2ADEF94D9C4034A2AC8A414457F21E524952AF8A7CF34DE577CFEC85",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpm_user.beam",
+      "ImageSha256": "721B610E61A2BB275E124C871A7AD9CFE7990632E21E4F4EFCD29802A992A25C",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpm_user_old",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/manager/snmpm_user_old.erl",
+      "Origin": "lib/snmp/src/manager/snmpm_user_old.erl",
+      "Sha256": "8961EA2A13ED43CCE814FCC9134696E1F961CACACDC8148ADA35F6F22018D4C2",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpm_user_old.beam",
+      "ImageSha256": "8DDC187B39CC7470AD55DAC1673B38F28C4D29D99734A91D2CF24B020A419EFA",
+      "Exports": [
+        "behaviour_info/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    },
+    {
+      "Application": "xmerl",
+      "Module": "xmerl_text",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_text.erl",
+      "Origin": "lib/xmerl/src/xmerl_text.erl",
+      "Sha256": "2BDB808E33C0367F59E6EE752D8604C498D1402C0B1DCDEA2C614BCCFF3DD4D7",
+      "Headers": [
+        {
+          "Request": "xmerl.hrl",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl",
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_text.beam",
+      "ImageSha256": "CCE70588C843E3D4C9EDAF9C8E1464B427A56157A71B84AB7F65E65D7D5BE507",
+      "Exports": [
+        "#cdata#/1",
+        "#comment#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ]
+    }
+  ]
+}

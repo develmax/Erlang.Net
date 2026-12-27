@@ -327,10 +327,43 @@ internal sealed class ModuleLiteralRoots : IDisposable
         return true;
     }
 
+    private static bool HasEmptyLocalCapture(ProcessTermHeap heap, Term value)
+    {
+        if (value is not (Cons or TupleTerm)
+            || heap.LiteralDomain800 is not null
+            || ProcessTermHeap.Storage(value) is not ProcessTermSequence block
+            || !ReferenceEquals(block.Owner, heap)) return false;
+        lock (heap.Gate)
+        {
+            return heap.IsOwnedLocal(value)
+                && heap.CanUseImmutableClosure293(value, block)
+                && block.HasEmptyLiteralCapture200;
+        }
+    }
+
+    // The allocator holds Gate for the complete allocation. Test the same
+    // live, immutable, empty-capture proof as Capture801 for each direct
+    // edge, in its exact stack order. No graph roots are retained here.
+    // A single unproven edge requires the full original walk and its
+    // deduplication, authority, intrinsic and rollback handling.
+    internal static ModuleLiteralRoots? CaptureAllocationChildren(ProcessTermHeap heap, Term[] children)
+    {
+        if (!Monitor.IsEntered(heap.Gate)) throw new InvalidOperationException(CellStorageNames.GateRequired);
+        for (int index = children.Length - 1; index >= 0; index--)
+        {
+            Term child = children[index];
+            if (child is Atom || ImmediateTermRoot.IsEmpty(child) || HasEmptyLocalCapture(heap, child)) continue;
+
+            return Capture801(heap, new TupleTerm(children));
+        }
+
+        return null;
+    }
+
     internal static ModuleLiteralRoots? Capture801(ProcessTermHeap heap, Term graph, ModuleLiteralRoots? carried = null)
     {
         bool underHeap = Monitor.IsEntered(heap.Gate);
-        if (ImmediateTermRoot.IsEmpty(graph)) return null;
+        if (graph is Atom || ImmediateTermRoot.IsEmpty(graph)) return null;
         // A binary without a resource-slice origin has no literal children.
         // Keep native sequence authentication before skipping the empty walk;
         // literal-arena and foreign storage still use full custody handling.
@@ -351,18 +384,7 @@ internal sealed class ModuleLiteralRoots : IDisposable
         // The same successful constructor capture proof used by the walk below.
         // Admit only live local process Cons/Tuple storage before allocating
         // traversal collections; literal arenas and every other family fall back.
-        if (graph is Cons or TupleTerm && heap.LiteralDomain800 is null
-            && ProcessTermHeap.Storage(graph) is ProcessTermSequence emptyBlock482
-            && ReferenceEquals(emptyBlock482.Owner, heap))
-        {
-            lock (heap.Gate)
-            {
-                if (heap.IsOwnedLocal(graph)
-                    && heap.CanUseImmutableClosure293(graph, emptyBlock482)
-                    && emptyBlock482.HasEmptyLiteralCapture200)
-                    return null;
-            }
-        }
+        if (HasEmptyLocalCapture(heap, graph)) return null;
         // For one arena root under H, retain the same actual matching leaf
         // the fallback would borrow into an aggregate. No arena lease is minted.
         if (underHeap && carried is null
@@ -588,7 +610,11 @@ internal sealed class ModuleLiteralRoots : IDisposable
                     if (immutable293
                         && (block.HasImmutablePlainClosure550 || block.HasImmutableNoBackingClosure192)) continue;
                 }
-                foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current)) pending.Push(child);
+                // Bare atoms, nil and portable small integers cannot carry
+                // a literal edge. Storage-backed terms still require capture.
+                foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current))
+                    if (child is not Atom && !ImmediateTermRoot.IsEmpty(child))
+                        pending.Push(child);
             }
             if (next.Count != 0 || borrowed.Count != 0 || nextIntrinsics.Count != 0)
             {
@@ -602,6 +628,9 @@ internal sealed class ModuleLiteralRoots : IDisposable
         {
             failure = error;
         }
+        // A successful transfer emptied the three ownership lists. Without
+        // preferred or matched holders the search acquired no extra retains.
+        if (failure is null && preferredSources.Length == 0 && matchedSources is null) return result;
         foreach (IDisposable item in next.Cast<IDisposable>().Concat(nextIntrinsics).Concat(borrowed).Concat(matchedSources ?? Enumerable.Empty<ModuleLiteralRoots>()).Concat(preferredSources))
             try
             {

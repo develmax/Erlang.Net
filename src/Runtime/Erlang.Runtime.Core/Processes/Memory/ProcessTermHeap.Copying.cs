@@ -33,8 +33,9 @@ internal sealed partial class ProcessTermHeap
         ulong nextOld,
         ulong arenaLimit,
         List<Move> moves,
-        (ulong Words, int Continuations)? request = null,
-        MagicReferenceSweep? offHeap = null
+        (ulong Words, int Continuations, bool Hibernate)? request = null,
+        MagicReferenceSweep? offHeap = null,
+        bool keepFrames = false
     )
     {
         if (closing || (marked.Count == 0 && !request.HasValue && (!major || slabs.Count < 2))) return null;
@@ -80,7 +81,9 @@ internal sealed partial class ProcessTermHeap
                     indices,
                     used,
                     request.Value.Words,
-                    request.Value.Continuations
+                    request.Value.Continuations,
+                    request.Value.Hibernate,
+                    keepFrames
                 ))
                 && slabs.Count > 1)
                 plan.Compact(indices, occupied, used);
@@ -235,13 +238,15 @@ internal sealed partial class ProcessTermHeap
             if (promotionWords > 0 && promotion is null)
             {
                 heap.slabs.EnsureCapacity(checked(heap.slabs.Count + 1));
-                promotion = new ProcessTermSlab(promotionWords);
+                promotion = new ProcessTermSlab(promotionWords, heap.SlabStorage, AllocatorGatherNames.OldHeapType);
                 if (promotionUsed > 0) promotion.ReservePacked(promotionUsed);
             }
             for (int i = 0; i < reservations.Length; i++)
             {
                 if (reservations[i] == 0) continue;
-                var slab = new ProcessTermSlab(DestinationSize(i))
+                string type = ReferenceEquals(heap.slabs[i], heap.promotionSpace) && !PacksProcessHeap
+                    ? AllocatorGatherNames.OldHeapType : heap.YoungType;
+                var slab = new ProcessTermSlab(DestinationSize(i), heap.SlabStorage, type)
                 {
                     SourceLocations = heap.slabs[i].SourceLocations
                 };

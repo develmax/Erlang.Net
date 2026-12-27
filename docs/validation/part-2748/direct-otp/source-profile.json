@@ -1,0 +1,2239 @@
+{
+  "additionalCollections": [
+    "sofs"
+  ],
+  "additionalCore": [
+    "cerl",
+    "cerl_clauses",
+    "cerl_trees"
+  ],
+  "generatedModules": [
+    "beam_flatten",
+    "beam_opcodes",
+    "beam_utils",
+    "ct_master_status",
+    "ct_suite",
+    "dets_sup",
+    "diameter_config_sup",
+    "diameter_peer_fsm_sup",
+    "diameter_service_sup",
+    "diameter_transport_sup",
+    "diameter_watchdog_sup",
+    "disk_log_sup",
+    "dtls_server_sup",
+    "dtls_sup",
+    "erl_bifs",
+    "ftp_sup",
+    "httpc_handler_sup",
+    "httpc_sup",
+    "httpd_custom_api",
+    "inets_service",
+    "logger_handler",
+    "megaco_edist_compress",
+    "megaco_encoder",
+    "megaco_tcp_accept_sup",
+    "megaco_transport",
+    "megaco_user",
+    "mnesia_backend_type",
+    "odbc_app",
+    "odbc_sup",
+    "runtime_tools",
+    "runtime_tools_sup",
+    "snmpa_authentication_service",
+    "snmpa_discovery_handler_default",
+    "snmpa_error_report",
+    "snmpa_get_mechanism",
+    "snmpa_mib_data",
+    "snmpa_mib_storage",
+    "snmpa_net_if_filter",
+    "snmpa_network_interface",
+    "snmpa_notification_filter",
+    "snmpa_set_mechanism",
+    "snmpm_net_if_filter",
+    "snmpm_network_interface",
+    "snmpm_user",
+    "snmpm_user_old",
+    "ssl_connection_sup",
+    "ssl_dist_connection_sup",
+    "ssl_listen_tracker_sup",
+    "ssl_sup",
+    "tls_connection_sup",
+    "tls_dist_server_sup",
+    "tls_dist_sup",
+    "tls_server_session_ticket_sup",
+    "tls_server_sup",
+    "tls_sup",
+    "xmerl_b64Bin_scan",
+    "xmerl_text"
+  ],
+  "groups": {
+    "afterCollections": {
+      "modules": 94,
+      "publicEntries": 1445
+    },
+    "afterCore": {
+      "modules": 99,
+      "publicEntries": 1451
+    },
+    "allCandidates": {
+      "modules": 1162,
+      "publicEntries": 38924
+    },
+    "allImages": {
+      "modules": 1321,
+      "publicEntries": 43369
+    },
+    "beforeCollections": {
+      "modules": 89,
+      "publicEntries": 1338
+    },
+    "candidateFeatures": [
+      {
+        "modules": 1138,
+        "name": "remote",
+        "publicEntries": 38464
+      },
+      {
+        "modules": 1138,
+        "name": "static_remote",
+        "publicEntries": 38464
+      },
+      {
+        "modules": 1122,
+        "name": "tuple",
+        "publicEntries": 38289
+      },
+      {
+        "modules": 1087,
+        "name": "match",
+        "publicEntries": 37753
+      },
+      {
+        "modules": 1033,
+        "name": "case",
+        "publicEntries": 37064
+      },
+      {
+        "modules": 941,
+        "name": "record",
+        "publicEntries": 36614
+      },
+      {
+        "modules": 1012,
+        "name": "bif_or_import",
+        "publicEntries": 36535
+      },
+      {
+        "modules": 910,
+        "name": "comparison",
+        "publicEntries": 36193
+      },
+      {
+        "modules": 951,
+        "name": "guards",
+        "publicEntries": 36171
+      },
+      {
+        "modules": 1004,
+        "name": "local_call",
+        "publicEntries": 35566
+      },
+      {
+        "modules": 708,
+        "name": "anonymous_function",
+        "publicEntries": 32314
+      },
+      {
+        "modules": 787,
+        "name": "record_field",
+        "publicEntries": 30990
+      },
+      {
+        "modules": 616,
+        "name": "short_circuit",
+        "publicEntries": 28947
+      },
+      {
+        "modules": 451,
+        "name": "dynamic_remote",
+        "publicEntries": 26465
+      },
+      {
+        "modules": 876,
+        "name": "cons",
+        "publicEntries": 16971
+      },
+      {
+        "modules": 675,
+        "name": "tail_recursion",
+        "publicEntries": 14707
+      },
+      {
+        "modules": 611,
+        "name": "arithmetic_or_boolean",
+        "publicEntries": 14320
+      },
+      {
+        "modules": 474,
+        "name": "lc",
+        "publicEntries": 13920
+      },
+      {
+        "modules": 466,
+        "name": "generate",
+        "publicEntries": 13881
+      },
+      {
+        "modules": 453,
+        "name": "if",
+        "publicEntries": 12824
+      },
+      {
+        "modules": 477,
+        "name": "try",
+        "publicEntries": 12746
+      },
+      {
+        "modules": 505,
+        "name": "non_tail_recursion",
+        "publicEntries": 12732
+      },
+      {
+        "modules": 557,
+        "name": "list_append",
+        "publicEntries": 10391
+      },
+      {
+        "modules": 340,
+        "name": "fun_variable",
+        "publicEntries": 10234
+      },
+      {
+        "modules": 325,
+        "name": "unary_operator",
+        "publicEntries": 9922
+      },
+      {
+        "modules": 260,
+        "name": "bin",
+        "publicEntries": 9024
+      },
+      {
+        "modules": 261,
+        "name": "local_fun_reference",
+        "publicEntries": 8656
+      },
+      {
+        "modules": 237,
+        "name": "bin_element",
+        "publicEntries": 8581
+      },
+      {
+        "modules": 432,
+        "name": "record_get",
+        "publicEntries": 8014
+      },
+      {
+        "modules": 406,
+        "name": "record_update",
+        "publicEntries": 7897
+      },
+      {
+        "modules": 129,
+        "name": "block",
+        "publicEntries": 5869
+      },
+      {
+        "modules": 252,
+        "name": "catch",
+        "publicEntries": 5333
+      },
+      {
+        "modules": 287,
+        "name": "map_literal_or_pattern",
+        "publicEntries": 4919
+      },
+      {
+        "modules": 244,
+        "name": "map_field_assoc",
+        "publicEntries": 4559
+      },
+      {
+        "modules": 222,
+        "name": "map_field_exact",
+        "publicEntries": 4382
+      },
+      {
+        "modules": 49,
+        "name": "unit",
+        "publicEntries": 4287
+      },
+      {
+        "modules": 204,
+        "name": "receive",
+        "publicEntries": 4185
+      },
+      {
+        "modules": 162,
+        "name": "map_update",
+        "publicEntries": 3122
+      },
+      {
+        "modules": 232,
+        "name": "behaviour",
+        "publicEntries": 3104
+      },
+      {
+        "modules": 95,
+        "name": "list_subtract",
+        "publicEntries": 2629
+      },
+      {
+        "modules": 102,
+        "name": "record_index",
+        "publicEntries": 2343
+      },
+      {
+        "modules": 93,
+        "name": "external_fun_reference",
+        "publicEntries": 1727
+      },
+      {
+        "modules": 63,
+        "name": "computed_function",
+        "publicEntries": 1532
+      },
+      {
+        "modules": 13,
+        "name": "b_generate",
+        "publicEntries": 1043
+      },
+      {
+        "modules": 11,
+        "name": "bc",
+        "publicEntries": 909
+      },
+      {
+        "modules": 41,
+        "name": "maybe",
+        "publicEntries": 871
+      },
+      {
+        "modules": 41,
+        "name": "maybe_match",
+        "publicEntries": 871
+      },
+      {
+        "modules": 34,
+        "name": "else",
+        "publicEntries": 700
+      },
+      {
+        "modules": 32,
+        "name": "m_generate",
+        "publicEntries": 682
+      },
+      {
+        "modules": 32,
+        "name": "float",
+        "publicEntries": 665
+      },
+      {
+        "modules": 37,
+        "name": "mc",
+        "publicEntries": 582
+      },
+      {
+        "modules": 16,
+        "name": "named_fun",
+        "publicEntries": 478
+      },
+      {
+        "modules": 39,
+        "name": "generate_strict",
+        "publicEntries": 471
+      },
+      {
+        "modules": 21,
+        "name": "zip",
+        "publicEntries": 383
+      },
+      {
+        "modules": 31,
+        "name": "callback",
+        "publicEntries": 264
+      },
+      {
+        "modules": 3,
+        "name": "behavior",
+        "publicEntries": 35
+      },
+      {
+        "modules": 1,
+        "name": "b_generate_strict",
+        "publicEntries": 28
+      },
+      {
+        "modules": 4,
+        "name": "m_generate_strict",
+        "publicEntries": 24
+      }
+    ],
+    "candidatesExcludingAssumptions": {
+      "modules": 1158,
+      "publicEntries": 38555
+    },
+    "gainedWithCollections": [
+      "beam_ssa",
+      "graph",
+      "ssl_server_session_cache_db",
+      "eunit_autoexport",
+      "eunit_striptests"
+    ],
+    "importedFunctions": [
+      {
+        "modules": 38,
+        "name": "erlang:error/1",
+        "publicEntries": 1123
+      },
+      {
+        "modules": 35,
+        "name": "erlang:+/2",
+        "publicEntries": 1093
+      },
+      {
+        "modules": 30,
+        "name": "lists:reverse/1",
+        "publicEntries": 1049
+      },
+      {
+        "modules": 20,
+        "name": "erlang:-/2",
+        "publicEntries": 966
+      },
+      {
+        "modules": 19,
+        "name": "erlang:length/1",
+        "publicEntries": 929
+      },
+      {
+        "modules": 19,
+        "name": "erlang:band/2",
+        "publicEntries": 909
+      },
+      {
+        "modules": 16,
+        "name": "erlang:bsr/2",
+        "publicEntries": 892
+      },
+      {
+        "modules": 11,
+        "name": "erlang:bor/2",
+        "publicEntries": 847
+      },
+      {
+        "modules": 13,
+        "name": "erlang:*/2",
+        "publicEntries": 837
+      },
+      {
+        "modules": 9,
+        "name": "erlang:bsl/2",
+        "publicEntries": 837
+      },
+      {
+        "modules": 11,
+        "name": "erlang:list_to_binary/1",
+        "publicEntries": 826
+      },
+      {
+        "modules": 7,
+        "name": "erlang:raise/3",
+        "publicEntries": 825
+      },
+      {
+        "modules": 8,
+        "name": "erlang:exit/1",
+        "publicEntries": 812
+      },
+      {
+        "modules": 7,
+        "name": "lists:sort/1",
+        "publicEntries": 808
+      },
+      {
+        "modules": 7,
+        "name": "erlang:rem/2",
+        "publicEntries": 802
+      },
+      {
+        "modules": 9,
+        "name": "lists:keyfind/3",
+        "publicEntries": 798
+      },
+      {
+        "modules": 11,
+        "name": "erlang:element/2",
+        "publicEntries": 796
+      },
+      {
+        "modules": 6,
+        "name": "erlang:binary_to_list/1",
+        "publicEntries": 779
+      },
+      {
+        "modules": 6,
+        "name": "erlang:div/2",
+        "publicEntries": 779
+      },
+      {
+        "modules": 6,
+        "name": "erlang:byte_size/1",
+        "publicEntries": 775
+      },
+      {
+        "modules": 5,
+        "name": "erlang:list_to_tuple/1",
+        "publicEntries": 772
+      },
+      {
+        "modules": 5,
+        "name": "erlang:tuple_to_list/1",
+        "publicEntries": 772
+      },
+      {
+        "modules": 4,
+        "name": "erlang:bit_size/1",
+        "publicEntries": 770
+      },
+      {
+        "modules": 4,
+        "name": "erlang:iolist_to_binary/1",
+        "publicEntries": 765
+      },
+      {
+        "modules": 3,
+        "name": "binary:encode_unsigned/1",
+        "publicEntries": 742
+      },
+      {
+        "modules": 3,
+        "name": "erlang:list_to_bitstring/1",
+        "publicEntries": 742
+      },
+      {
+        "modules": 26,
+        "name": "erlang:++/2",
+        "publicEntries": 282
+      },
+      {
+        "modules": 16,
+        "name": "erlang:=:=/2",
+        "publicEntries": 240
+      },
+      {
+        "modules": 12,
+        "name": "lists:foldl/3",
+        "publicEntries": 195
+      },
+      {
+        "modules": 4,
+        "name": "erlang:=/=/2",
+        "publicEntries": 131
+      },
+      {
+        "modules": 4,
+        "name": "maps:remove/2",
+        "publicEntries": 131
+      },
+      {
+        "modules": 3,
+        "name": "maps:fold/3",
+        "publicEntries": 114
+      },
+      {
+        "modules": 3,
+        "name": "maps:to_list/1",
+        "publicEntries": 114
+      },
+      {
+        "modules": 7,
+        "name": "lists:member/2",
+        "publicEntries": 113
+      },
+      {
+        "modules": 3,
+        "name": "erlang:map_get/2",
+        "publicEntries": 113
+      },
+      {
+        "modules": 11,
+        "name": "erlang:self/0",
+        "publicEntries": 106
+      },
+      {
+        "modules": 5,
+        "name": "sets:new/0",
+        "publicEntries": 102
+      },
+      {
+        "modules": 4,
+        "name": "sets:add_element/2",
+        "publicEntries": 101
+      },
+      {
+        "modules": 4,
+        "name": "sets:is_element/2",
+        "publicEntries": 101
+      },
+      {
+        "modules": 7,
+        "name": "erlang:>=/2",
+        "publicEntries": 100
+      },
+      {
+        "modules": 7,
+        "name": "lists:keysearch/3",
+        "publicEntries": 94
+      },
+      {
+        "modules": 6,
+        "name": "erlang:throw/1",
+        "publicEntries": 94
+      },
+      {
+        "modules": 2,
+        "name": "erlang:map_size/1",
+        "publicEntries": 91
+      },
+      {
+        "modules": 2,
+        "name": "maps:keys/1",
+        "publicEntries": 91
+      },
+      {
+        "modules": 3,
+        "name": "erlang:is_map_key/2",
+        "publicEntries": 90
+      },
+      {
+        "modules": 4,
+        "name": "erts_internal:mc_iterator/1",
+        "publicEntries": 89
+      },
+      {
+        "modules": 4,
+        "name": "erts_internal:mc_refill/1",
+        "publicEntries": 89
+      },
+      {
+        "modules": 4,
+        "name": "maps:from_list/1",
+        "publicEntries": 89
+      },
+      {
+        "modules": 8,
+        "name": "ets:lookup/2",
+        "publicEntries": 85
+      },
+      {
+        "modules": 7,
+        "name": "ets:insert/2",
+        "publicEntries": 83
+      },
+      {
+        "modules": 6,
+        "name": "ets:new/2",
+        "publicEntries": 80
+      },
+      {
+        "modules": 3,
+        "name": "lists:mapfoldl/3",
+        "publicEntries": 80
+      },
+      {
+        "modules": 10,
+        "name": "lists:flatten/1",
+        "publicEntries": 78
+      },
+      {
+        "modules": 16,
+        "name": "supervisor:start_link/3",
+        "publicEntries": 72
+      },
+      {
+        "modules": 3,
+        "name": "lists:append/1",
+        "publicEntries": 72
+      },
+      {
+        "modules": 5,
+        "name": "erlang:put/2",
+        "publicEntries": 71
+      },
+      {
+        "modules": 2,
+        "name": "erlang:apply/3",
+        "publicEntries": 70
+      },
+      {
+        "modules": 13,
+        "name": "supervisor:start_child/2",
+        "publicEntries": 68
+      },
+      {
+        "modules": 2,
+        "name": "lists:reverse/2",
+        "publicEntries": 67
+      },
+      {
+        "modules": 2,
+        "name": "maps:find/2",
+        "publicEntries": 67
+      }
+    ],
+    "importedModules": [
+      {
+        "modules": 237,
+        "name": "wxe_util",
+        "publicEntries": 21206
+      },
+      {
+        "modules": 105,
+        "name": "wxWindow",
+        "publicEntries": 17492
+      },
+      {
+        "modules": 87,
+        "name": "wxEvtHandler",
+        "publicEntries": 17472
+      },
+      {
+        "modules": 43,
+        "name": "wxControl",
+        "publicEntries": 9037
+      },
+      {
+        "modules": 324,
+        "name": "io_lib",
+        "publicEntries": 6297
+      },
+      {
+        "modules": 20,
+        "name": "wxTopLevelWindow",
+        "publicEntries": 4306
+      },
+      {
+        "modules": 220,
+        "name": "io",
+        "publicEntries": 4270
+      },
+      {
+        "modules": 32,
+        "name": "asn1rt_nif",
+        "publicEntries": 3405
+      },
+      {
+        "modules": 169,
+        "name": "filename",
+        "publicEntries": 3402
+      },
+      {
+        "modules": 23,
+        "name": "wxDialog",
+        "publicEntries": 2823
+      },
+      {
+        "modules": 88,
+        "name": "code",
+        "publicEntries": 1959
+      },
+      {
+        "modules": 86,
+        "name": "os",
+        "publicEntries": 1877
+      },
+      {
+        "modules": 72,
+        "name": "inet",
+        "publicEntries": 1633
+      },
+      {
+        "modules": 31,
+        "name": "wxPanel",
+        "publicEntries": 1542
+      },
+      {
+        "modules": 13,
+        "name": "PKIX1Explicit-2009",
+        "publicEntries": 1510
+      },
+      {
+        "modules": 61,
+        "name": "filelib",
+        "publicEntries": 1484
+      },
+      {
+        "modules": 11,
+        "name": "PKIXAlgs-2009",
+        "publicEntries": 1466
+      },
+      {
+        "modules": 25,
+        "name": "wxFrame",
+        "publicEntries": 1396
+      },
+      {
+        "modules": 51,
+        "name": "wx",
+        "publicEntries": 1269
+      },
+      {
+        "modules": 62,
+        "name": "re",
+        "publicEntries": 1191
+      },
+      {
+        "modules": 9,
+        "name": "PKIX1Implicit-2009",
+        "publicEntries": 1161
+      },
+      {
+        "modules": 5,
+        "name": "wxBookCtrlBase",
+        "publicEntries": 1078
+      },
+      {
+        "modules": 58,
+        "name": "wxEvent",
+        "publicEntries": 1068
+      },
+      {
+        "modules": 14,
+        "name": "wxDC",
+        "publicEntries": 1047
+      },
+      {
+        "modules": 5,
+        "name": "wxPickerBase",
+        "publicEntries": 1032
+      },
+      {
+        "modules": 45,
+        "name": "snmp_misc",
+        "publicEntries": 1011
+      },
+      {
+        "modules": 39,
+        "name": "crypto",
+        "publicEntries": 986
+      },
+      {
+        "modules": 56,
+        "name": "erl_parse",
+        "publicEntries": 949
+      },
+      {
+        "modules": 46,
+        "name": "init",
+        "publicEntries": 937
+      },
+      {
+        "modules": 9,
+        "name": "wxScrolledWindow",
+        "publicEntries": 909
+      },
+      {
+        "modules": 7,
+        "name": "PKIX1-PSS-OAEP-Algorithms-2009",
+        "publicEntries": 893
+      },
+      {
+        "modules": 4,
+        "name": "wxControlWithItems",
+        "publicEntries": 891
+      },
+      {
+        "modules": 61,
+        "name": "erl_scan",
+        "publicEntries": 882
+      },
+      {
+        "modules": 41,
+        "name": "snmp_verbosity",
+        "publicEntries": 877
+      },
+      {
+        "modules": 34,
+        "name": "dbg",
+        "publicEntries": 863
+      },
+      {
+        "modules": 17,
+        "name": "dets",
+        "publicEntries": 773
+      },
+      {
+        "modules": 33,
+        "name": "epp",
+        "publicEntries": 749
+      },
+      {
+        "modules": 19,
+        "name": "mnesia_monitor",
+        "publicEntries": 738
+      },
+      {
+        "modules": 36,
+        "name": "wxSizer",
+        "publicEntries": 726
+      },
+      {
+        "modules": 25,
+        "name": "mnesia",
+        "publicEntries": 694
+      },
+      {
+        "modules": 5,
+        "name": "CryptographicMessageSyntax-2009",
+        "publicEntries": 694
+      },
+      {
+        "modules": 24,
+        "name": "rand",
+        "publicEntries": 693
+      },
+      {
+        "modules": 20,
+        "name": "mnesia_lib",
+        "publicEntries": 667
+      },
+      {
+        "modules": 27,
+        "name": "ct_util",
+        "publicEntries": 653
+      },
+      {
+        "modules": 4,
+        "name": "CryptographicMessageSyntaxAlgorithms-2009",
+        "publicEntries": 650
+      },
+      {
+        "modules": 16,
+        "name": "inet_parse",
+        "publicEntries": 623
+      },
+      {
+        "modules": 24,
+        "name": "wxCommandEvent",
+        "publicEntries": 585
+      },
+      {
+        "modules": 9,
+        "name": "mnesia_recover",
+        "publicEntries": 572
+      },
+      {
+        "modules": 24,
+        "name": "ssl_logger",
+        "publicEntries": 553
+      },
+      {
+        "modules": 9,
+        "name": "mnesia_log",
+        "publicEntries": 539
+      }
+    ],
+    "inventoryStates": [
+      {
+        "modules": 1162,
+        "name": "candidate",
+        "publicEntries": 38924
+      },
+      {
+        "modules": 63,
+        "name": "native",
+        "publicEntries": 3189
+      },
+      {
+        "modules": 34,
+        "name": "registered",
+        "publicEntries": 1025
+      },
+      {
+        "modules": 57,
+        "name": "generated",
+        "publicEntries": 122
+      },
+      {
+        "modules": 1,
+        "name": "source_missing",
+        "publicEntries": 109
+      },
+      {
+        "modules": 4,
+        "name": "empty_api",
+        "publicEntries": 0
+      }
+    ],
+    "newlyReachable": [
+      "beam_ssa",
+      "core_lib",
+      "dialyzer_clean_core",
+      "dialyzer_dep",
+      "sys_core_fold_lists",
+      "sys_core_prepare"
+    ],
+    "reachableFeatures": [
+      {
+        "modules": 84,
+        "name": "remote",
+        "publicEntries": 1395
+      },
+      {
+        "modules": 84,
+        "name": "static_remote",
+        "publicEntries": 1395
+      },
+      {
+        "modules": 86,
+        "name": "tuple",
+        "publicEntries": 1378
+      },
+      {
+        "modules": 76,
+        "name": "case",
+        "publicEntries": 1372
+      },
+      {
+        "modules": 71,
+        "name": "bif_or_import",
+        "publicEntries": 1364
+      },
+      {
+        "modules": 75,
+        "name": "local_call",
+        "publicEntries": 1347
+      },
+      {
+        "modules": 77,
+        "name": "cons",
+        "publicEntries": 1340
+      },
+      {
+        "modules": 78,
+        "name": "match",
+        "publicEntries": 1338
+      },
+      {
+        "modules": 57,
+        "name": "guards",
+        "publicEntries": 1302
+      },
+      {
+        "modules": 48,
+        "name": "comparison",
+        "publicEntries": 1203
+      },
+      {
+        "modules": 41,
+        "name": "arithmetic_or_boolean",
+        "publicEntries": 1160
+      },
+      {
+        "modules": 46,
+        "name": "record",
+        "publicEntries": 1143
+      },
+      {
+        "modules": 43,
+        "name": "tail_recursion",
+        "publicEntries": 1124
+      },
+      {
+        "modules": 30,
+        "name": "if",
+        "publicEntries": 1106
+      },
+      {
+        "modules": 33,
+        "name": "lc",
+        "publicEntries": 1104
+      },
+      {
+        "modules": 31,
+        "name": "generate",
+        "publicEntries": 1068
+      },
+      {
+        "modules": 30,
+        "name": "non_tail_recursion",
+        "publicEntries": 1035
+      },
+      {
+        "modules": 29,
+        "name": "anonymous_function",
+        "publicEntries": 1029
+      },
+      {
+        "modules": 20,
+        "name": "fun_variable",
+        "publicEntries": 1000
+      },
+      {
+        "modules": 17,
+        "name": "try",
+        "publicEntries": 990
+      },
+      {
+        "modules": 16,
+        "name": "unary_operator",
+        "publicEntries": 989
+      },
+      {
+        "modules": 12,
+        "name": "bin",
+        "publicEntries": 850
+      },
+      {
+        "modules": 12,
+        "name": "bin_element",
+        "publicEntries": 850
+      },
+      {
+        "modules": 4,
+        "name": "block",
+        "publicEntries": 776
+      },
+      {
+        "modules": 3,
+        "name": "b_generate",
+        "publicEntries": 742
+      },
+      {
+        "modules": 3,
+        "name": "bc",
+        "publicEntries": 742
+      },
+      {
+        "modules": 3,
+        "name": "unit",
+        "publicEntries": 742
+      },
+      {
+        "modules": 32,
+        "name": "record_field",
+        "publicEntries": 369
+      },
+      {
+        "modules": 31,
+        "name": "short_circuit",
+        "publicEntries": 350
+      },
+      {
+        "modules": 30,
+        "name": "list_append",
+        "publicEntries": 303
+      },
+      {
+        "modules": 15,
+        "name": "local_fun_reference",
+        "publicEntries": 224
+      },
+      {
+        "modules": 17,
+        "name": "record_get",
+        "publicEntries": 220
+      },
+      {
+        "modules": 17,
+        "name": "map_literal_or_pattern",
+        "publicEntries": 216
+      },
+      {
+        "modules": 16,
+        "name": "map_field_assoc",
+        "publicEntries": 212
+      },
+      {
+        "modules": 15,
+        "name": "record_update",
+        "publicEntries": 208
+      },
+      {
+        "modules": 11,
+        "name": "map_field_exact",
+        "publicEntries": 188
+      },
+      {
+        "modules": 9,
+        "name": "map_update",
+        "publicEntries": 172
+      },
+      {
+        "modules": 28,
+        "name": "behaviour",
+        "publicEntries": 159
+      },
+      {
+        "modules": 4,
+        "name": "generate_strict",
+        "publicEntries": 135
+      },
+      {
+        "modules": 15,
+        "name": "catch",
+        "publicEntries": 118
+      },
+      {
+        "modules": 4,
+        "name": "m_generate",
+        "publicEntries": 89
+      },
+      {
+        "modules": 7,
+        "name": "computed_function",
+        "publicEntries": 66
+      },
+      {
+        "modules": 1,
+        "name": "list_subtract",
+        "publicEntries": 63
+      },
+      {
+        "modules": 3,
+        "name": "float",
+        "publicEntries": 47
+      },
+      {
+        "modules": 5,
+        "name": "dynamic_remote",
+        "publicEntries": 36
+      },
+      {
+        "modules": 3,
+        "name": "external_fun_reference",
+        "publicEntries": 34
+      },
+      {
+        "modules": 2,
+        "name": "mc",
+        "publicEntries": 30
+      },
+      {
+        "modules": 6,
+        "name": "receive",
+        "publicEntries": 28
+      },
+      {
+        "modules": 1,
+        "name": "else",
+        "publicEntries": 28
+      },
+      {
+        "modules": 1,
+        "name": "maybe",
+        "publicEntries": 28
+      },
+      {
+        "modules": 1,
+        "name": "maybe_match",
+        "publicEntries": 28
+      },
+      {
+        "modules": 6,
+        "name": "callback",
+        "publicEntries": 9
+      },
+      {
+        "modules": 2,
+        "name": "zip",
+        "publicEntries": 7
+      },
+      {
+        "modules": 1,
+        "name": "record_index",
+        "publicEntries": 2
+      }
+    ],
+    "reachableModules": [
+      "snmpa_error",
+      "beam_ssa",
+      "ssl_cipher_format",
+      "beam_types",
+      "asn1ct_name",
+      "megaco_stats",
+      "erl_bits",
+      "core_lib",
+      "megaco_text_scanner",
+      "graph",
+      "prettypr",
+      "logger_config",
+      "trace",
+      "megaco_binary_encoder_lib",
+      "asn1ct_table",
+      "beam_bounds",
+      "dbg_idb",
+      "megaco_monitor",
+      "xmerl_ucs",
+      "pubkey_policy_tree",
+      "ssl_dh_groups",
+      "alarm_handler",
+      "megaco_config_misc",
+      "logger_handler_watcher",
+      "erts_code_purger",
+      "dtls_connection_sup",
+      "mnesia_kernel_sup",
+      "pubkey_translation",
+      "ssl_srp_primes",
+      "xmerl_uri",
+      "reltool_fgraph",
+      "seq_trace",
+      "log_mf_h",
+      "megaco_pretty_text_encoder_v2",
+      "snmpa_misc_sup",
+      "megaco_compact_text_encoder_v1",
+      "megaco_compact_text_encoder_v2",
+      "megaco_compact_text_encoder_v3",
+      "megaco_pretty_text_encoder_v1",
+      "megaco_pretty_text_encoder_v3",
+      "megaco_tcp_sup",
+      "snmpm_misc_sup",
+      "ssl_server_session_cache_db",
+      "dtls_listener_sup",
+      "megaco_misc_sup",
+      "tftp_sup",
+      "diameter_etcp_sup",
+      "diameter_sctp_sup",
+      "diameter_tcp_sup",
+      "ftp_progress",
+      "megaco_binary_term_id_gen",
+      "megaco_erl_dist_encoder_mc",
+      "megaco_trans_sup",
+      "tls_bloom_filter",
+      "asn1ct_rtt",
+      "megaco_sdp",
+      "ssl_admin_sup",
+      "inets_sup",
+      "io_lib_fread",
+      "dialyzer_clean_core",
+      "dialyzer_dep",
+      "prim_eval",
+      "sys_core_fold_lists",
+      "megaco_per_media_gateway_control_v3",
+      "megaco_per_media_gateway_control_v2",
+      "megaco_per_media_gateway_control_v1",
+      "RFC5639",
+      "json",
+      "raw_file_io_compressed",
+      "random",
+      "ssl_client_session_cache_db",
+      "versions",
+      "megaco_sup",
+      "KEMAlgorithmInformation-2023",
+      "PKIX-CommonTypes-2009",
+      "et",
+      "scheduler",
+      "snmpm_user_default",
+      "mnesia_ext_sup",
+      "instrument",
+      "logger_filters",
+      "tftp_logger",
+      "xmerl_sax_old_dom",
+      "xmerl_sax_simple_dom",
+      "asn1ct_eval_ext",
+      "diameter_misc_sup",
+      "ftp_app",
+      "ssl_app",
+      "tls_dyn_connection_sup",
+      "erts_dirty_process_signal_handler",
+      "eunit_autoexport",
+      "eunit_striptests",
+      "ssh_client_key_api",
+      "ssh_server_key_api",
+      "ssh_sftpd_file_api",
+      "ssl_crl_cache_api",
+      "ssl_session_cache_api",
+      "sys_core_prepare",
+      "wxDataObject"
+    ],
+    "singleMissingOwner": [
+      {
+        "modules": 16,
+        "name": "asn1rt_nif",
+        "publicEntries": 1516
+      },
+      {
+        "modules": 49,
+        "name": "wxe_util",
+        "publicEntries": 878
+      },
+      {
+        "modules": 5,
+        "name": "diameter_lib",
+        "publicEntries": 75
+      },
+      {
+        "modules": 7,
+        "name": "wxEvent",
+        "publicEntries": 70
+      },
+      {
+        "modules": 3,
+        "name": "os",
+        "publicEntries": 67
+      },
+      {
+        "modules": 16,
+        "name": "io_lib",
+        "publicEntries": 60
+      },
+      {
+        "modules": 12,
+        "name": "io",
+        "publicEntries": 55
+      },
+      {
+        "modules": 5,
+        "name": "megaco",
+        "publicEntries": 45
+      },
+      {
+        "modules": 8,
+        "name": "xmerl_lib",
+        "publicEntries": 42
+      },
+      {
+        "modules": 1,
+        "name": "xmerl_ucs",
+        "publicEntries": 41
+      },
+      {
+        "modules": 1,
+        "name": "dialyzer_utils",
+        "publicEntries": 37
+      },
+      {
+        "modules": 1,
+        "name": "ssh_connection",
+        "publicEntries": 37
+      },
+      {
+        "modules": 1,
+        "name": "wxSizerItem",
+        "publicEntries": 34
+      },
+      {
+        "modules": 1,
+        "name": "inet_db",
+        "publicEntries": 33
+      },
+      {
+        "modules": 1,
+        "name": "data_publisher",
+        "publicEntries": 32
+      },
+      {
+        "modules": 3,
+        "name": "megaco_binary_encoder_lib",
+        "publicEntries": 30
+      },
+      {
+        "modules": 2,
+        "name": "ct_util",
+        "publicEntries": 29
+      },
+      {
+        "modules": 1,
+        "name": "gl",
+        "publicEntries": 28
+      },
+      {
+        "modules": 9,
+        "name": "snmp_misc",
+        "publicEntries": 27
+      },
+      {
+        "modules": 1,
+        "name": "diameter_gen",
+        "publicEntries": 27
+      },
+      {
+        "modules": 1,
+        "name": "beam_types",
+        "publicEntries": 24
+      },
+      {
+        "modules": 1,
+        "name": "code",
+        "publicEntries": 22
+      },
+      {
+        "modules": 1,
+        "name": "logger_server",
+        "publicEntries": 20
+      },
+      {
+        "modules": 2,
+        "name": "disk_log",
+        "publicEntries": 19
+      },
+      {
+        "modules": 1,
+        "name": "graph",
+        "publicEntries": 19
+      },
+      {
+        "modules": 1,
+        "name": "raw_file_io",
+        "publicEntries": 19
+      },
+      {
+        "modules": 1,
+        "name": "snmp_pdus_basic",
+        "publicEntries": 19
+      },
+      {
+        "modules": 2,
+        "name": "rand",
+        "publicEntries": 18
+      },
+      {
+        "modules": 1,
+        "name": "filelib",
+        "publicEntries": 17
+      },
+      {
+        "modules": 1,
+        "name": "inet",
+        "publicEntries": 17
+      },
+      {
+        "modules": 1,
+        "name": "edoc_lib",
+        "publicEntries": 16
+      },
+      {
+        "modules": 4,
+        "name": "httpd_util",
+        "publicEntries": 15
+      },
+      {
+        "modules": 2,
+        "name": "ssh_client_channel",
+        "publicEntries": 15
+      },
+      {
+        "modules": 1,
+        "name": "erl_eval",
+        "publicEntries": 13
+      },
+      {
+        "modules": 1,
+        "name": "net_kernel",
+        "publicEntries": 13
+      },
+      {
+        "modules": 3,
+        "name": "http_util",
+        "publicEntries": 12
+      },
+      {
+        "modules": 1,
+        "name": "megaco_erl_dist_encoder_mc",
+        "publicEntries": 11
+      },
+      {
+        "modules": 1,
+        "name": "tls_handshake_1_3",
+        "publicEntries": 11
+      },
+      {
+        "modules": 4,
+        "name": "crashdump_viewer",
+        "publicEntries": 10
+      },
+      {
+        "modules": 3,
+        "name": "ssl_config",
+        "publicEntries": 10
+      },
+      {
+        "modules": 2,
+        "name": "sasl_report",
+        "publicEntries": 10
+      },
+      {
+        "modules": 1,
+        "name": "megaco_flex_scanner",
+        "publicEntries": 10
+      },
+      {
+        "modules": 1,
+        "name": "observer_backend",
+        "publicEntries": 10
+      },
+      {
+        "modules": 3,
+        "name": "wxGraphicsObject",
+        "publicEntries": 9
+      },
+      {
+        "modules": 1,
+        "name": "et_wx_viewer",
+        "publicEntries": 9
+      },
+      {
+        "modules": 1,
+        "name": "snmp_verbosity",
+        "publicEntries": 9
+      },
+      {
+        "modules": 3,
+        "name": "ssh_lib",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "ct",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "inet_tls_dist",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "mnesia_lib",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "tftp_engine",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "init",
+        "publicEntries": 7
+      },
+      {
+        "modules": 1,
+        "name": "net_adm",
+        "publicEntries": 7
+      },
+      {
+        "modules": 2,
+        "name": "crypto",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "application_starter",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "atomics",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "snmpa_agent",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "erl_types",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "httpc",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "megaco_tcp_connection",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "megaco_udp_server",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "mnesia",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "eunit",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "http_transport",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "log_mf_h",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "ssh_connection_handler",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "dbg",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "diameter_session",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "diameter_sup",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "erl_lint",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "erl_syntax",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "logger_formatter",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "megaco_config_misc",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "snmp_app_sup",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "ssh_options",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "ssh_server_channel",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "inets_sup",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "logger_proxy",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "megaco_binary_term_id_gen",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "mnesia_kernel_sup",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "mnesia_sup",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "re",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "ssl_admin_sup",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "tftp_sup",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "uri_string",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "xmerl_scan",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "xmerl_xsd_re_parse",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "application_controller",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "compile",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "erl_parse",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "erl_scan",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "gen_tcp",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "httpd_socket",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "prim_file",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "xmerl_xpath_pred",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "xref_utils",
+        "publicEntries": 1
+      }
+    ],
+    "sourceForms": [
+      {
+        "modules": 1321,
+        "name": "abstract_code",
+        "publicEntries": 43369
+      }
+    ],
+    "strictWithGenerated": {
+      "modules": 93,
+      "publicEntries": 1409
+    },
+    "syntaxClasses": [
+      {
+        "modules": 44,
+        "name": "arithmetic",
+        "publicEntries": 1189
+      },
+      {
+        "modules": 30,
+        "name": "expressions",
+        "publicEntries": 1106
+      },
+      {
+        "modules": 31,
+        "name": "exceptions",
+        "publicEntries": 1074
+      },
+      {
+        "modules": 30,
+        "name": "non_tail_recursion",
+        "publicEntries": 1035
+      },
+      {
+        "modules": 11,
+        "name": "comprehensions",
+        "publicEntries": 909
+      },
+      {
+        "modules": 12,
+        "name": "binary",
+        "publicEntries": 850
+      },
+      {
+        "modules": 31,
+        "name": "short_circuit",
+        "publicEntries": 350
+      },
+      {
+        "modules": 24,
+        "name": "record_access",
+        "publicEntries": 309
+      },
+      {
+        "modules": 30,
+        "name": "list_operators",
+        "publicEntries": 303
+      },
+      {
+        "modules": 17,
+        "name": "fun_references",
+        "publicEntries": 254
+      },
+      {
+        "modules": 9,
+        "name": "map_updates",
+        "publicEntries": 172
+      },
+      {
+        "modules": 12,
+        "name": "dynamic_calls",
+        "publicEntries": 102
+      },
+      {
+        "modules": 6,
+        "name": "receive_expression",
+        "publicEntries": 28
+      }
+    ],
+    "syntaxCombinations": [
+      {
+        "modules": 3,
+        "name": "arithmetic+binary+comprehensions+exceptions+expressions+non_tail_recursion",
+        "publicEntries": 742
+      },
+      {
+        "modules": 25,
+        "name": "no_categorical_blocker",
+        "publicEntries": 125
+      },
+      {
+        "modules": 2,
+        "name": "arithmetic+comprehensions+exceptions+expressions+fun_references+list_operators+map_updates+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 99
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+list_operators+record_access+short_circuit",
+        "publicEntries": 34
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+expressions+fun_references",
+        "publicEntries": 31
+      },
+      {
+        "modules": 4,
+        "name": "arithmetic+dynamic_calls+exceptions+expressions+fun_references+list_operators+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 29
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+comprehensions+exceptions+expressions+fun_references+list_operators+map_updates+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 28
+      },
+      {
+        "modules": 5,
+        "name": "list_operators",
+        "publicEntries": 27
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+comprehensions+dynamic_calls+exceptions+expressions+fun_references+map_updates+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 23
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+expressions+fun_references+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 20
+      },
+      {
+        "modules": 2,
+        "name": "arithmetic+expressions+short_circuit",
+        "publicEntries": 19
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions",
+        "publicEntries": 19
+      },
+      {
+        "modules": 3,
+        "name": "short_circuit",
+        "publicEntries": 18
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+list_operators+non_tail_recursion",
+        "publicEntries": 16
+      },
+      {
+        "modules": 3,
+        "name": "arithmetic",
+        "publicEntries": 15
+      },
+      {
+        "modules": 2,
+        "name": "arithmetic+dynamic_calls+exceptions+expressions+fun_references+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 14
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+record_access",
+        "publicEntries": 13
+      },
+      {
+        "modules": 1,
+        "name": "dynamic_calls+exceptions+map_updates",
+        "publicEntries": 11
+      },
+      {
+        "modules": 2,
+        "name": "exceptions+list_operators",
+        "publicEntries": 10
+      },
+      {
+        "modules": 1,
+        "name": "dynamic_calls+exceptions+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 10
+      },
+      {
+        "modules": 1,
+        "name": "exceptions+list_operators+short_circuit",
+        "publicEntries": 10
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+dynamic_calls",
+        "publicEntries": 9
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+non_tail_recursion+short_circuit",
+        "publicEntries": 9
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+comprehensions+exceptions+expressions+non_tail_recursion+short_circuit",
+        "publicEntries": 8
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+list_operators+record_access",
+        "publicEntries": 8
+      },
+      {
+        "modules": 3,
+        "name": "non_tail_recursion+short_circuit",
+        "publicEntries": 7
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+expressions+non_tail_recursion+receive_expression",
+        "publicEntries": 7
+      },
+      {
+        "modules": 1,
+        "name": "binary+list_operators+short_circuit",
+        "publicEntries": 7
+      },
+      {
+        "modules": 1,
+        "name": "record_access",
+        "publicEntries": 7
+      },
+      {
+        "modules": 2,
+        "name": "arithmetic+list_operators+record_access",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+comprehensions+expressions+list_operators+receive_expression",
+        "publicEntries": 6
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+list_operators+non_tail_recursion+receive_expression+record_access",
+        "publicEntries": 6
+      },
+      {
+        "modules": 2,
+        "name": "binary",
+        "publicEntries": 5
+      },
+      {
+        "modules": 1,
+        "name": "exceptions+short_circuit",
+        "publicEntries": 5
+      },
+      {
+        "modules": 2,
+        "name": "fun_references",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+map_updates+short_circuit",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+dynamic_calls+non_tail_recursion+receive_expression+record_access",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+list_operators+non_tail_recursion",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+fun_references+map_updates+non_tail_recursion+receive_expression",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "exceptions+record_access",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "expressions+list_operators",
+        "publicEntries": 4
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+list_operators",
+        "publicEntries": 3
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+binary+list_operators",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+list_operators+short_circuit",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+expressions+record_access+short_circuit",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "comprehensions+map_updates",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "dynamic_calls+exceptions",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "non_tail_recursion",
+        "publicEntries": 2
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+exceptions+receive_expression",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+fun_references+list_operators+non_tail_recursion+record_access",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "arithmetic+short_circuit",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "comprehensions+expressions+fun_references+list_operators+map_updates+non_tail_recursion+record_access+short_circuit",
+        "publicEntries": 1
+      },
+      {
+        "modules": 1,
+        "name": "expressions+non_tail_recursion",
+        "publicEntries": 1
+      }
+    ]
+  },
+  "inventorySha256": "04FA835E85D2CC6907AB5CC6C8084C91A4C25F11A0AA5465A8397F1D36652ACF",
+  "manifestSha256": "0612FD73643FB3333B9865B66566B3E06CC34909EC9470331B63F7390D086172",
+  "otp": "29.2.1",
+  "revision": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "strictModules": [
+    "application",
+    "array",
+    "base64",
+    "binary",
+    "calendar",
+    "dict",
+    "digraph",
+    "digraph_utils",
+    "erl_anno",
+    "erl_comment_scan",
+    "erl_internal",
+    "erl_posix_msg",
+    "erlang",
+    "erpc",
+    "error_logger",
+    "erts_internal",
+    "ets",
+    "file",
+    "gb_sets",
+    "gb_trees",
+    "gen",
+    "gen_event",
+    "gen_server",
+    "gen_statem",
+    "kernel_refc",
+    "lists",
+    "logger",
+    "maps",
+    "math",
+    "orddict",
+    "ordsets",
+    "otp_internal",
+    "persistent_term",
+    "proc_lib",
+    "proplists",
+    "queue",
+    "records",
+    "rpc",
+    "sets",
+    "string",
+    "supervisor",
+    "sys",
+    "timer",
+    "unicode",
+    "unicode_util"
+  ]
+}

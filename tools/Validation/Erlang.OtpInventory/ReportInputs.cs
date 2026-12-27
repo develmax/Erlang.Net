@@ -6,6 +6,7 @@ internal sealed record ReportInputs(
     SourceInventory Sources,
     DistributionFiles Files,
     RegistrationCapture Registrations,
+    GeneratedRegistrations Translations,
     Dictionary<string, BeamProbe> Prepared,
     EvidenceIndex Evidence,
     DependencyPlan Plan,
@@ -50,6 +51,13 @@ internal sealed record ReportInputs(
             sources,
             files,
             selections,
+            GeneratedRegistrations.ReadManifest(
+                repository,
+                baseline,
+                capture,
+                files,
+                selections
+            ),
             prepared,
             evidence,
             plan,

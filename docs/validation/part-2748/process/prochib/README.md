@@ -1,0 +1,46 @@
+# proc_lib hibernation under OTP 29.2.1
+
+The source baseline for the arena change was `9cf8cb174dd982c435916163b9640a5469f6914a` with integration i5 and the preceding proc_lib changes. See [the transfer regression](TRANSFER.md) for the independent expired-argument correction. The diagnostic runs also select the generated `logger_config` provider from the separate service group.
+
+## Physical arena and control signals
+
+[proc_lib:hibernate/3](https://github.com/erlang/otp/blob/OTP-29.2.1/lib/stdlib/src/proc_lib.erl#L306-L307) passes `[M,F,A]` to [erlang:hibernate/3](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/bif.c#L1366-L1429). The caller frames disappear. The receiver still needs the list structure, live payloads and all process roots. The previous .NET implementation guessed the size from the outer argument and reserved a side block. For the empty inner list the reported total was 13 words but `recent_size` was 0 instead of 8. A map and a 512-byte binary produced 5 words instead of 42 and 21. An init process with process dictionary state retained 246 words instead of 35. Both worker modes resumed all 138 original children after the ownership correction. Each retained 115 differences in the GC fields, one for every sleeping case. The original direct `wake_up/3` rows were exact.
+
+The revised collector imports the actual argument-list graph as a temporary root before evacuation. The hibernation request selects [the OTP exact-size rule](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/erl_gc.c#L1007-L1136). After marking, the destination holds the entire live graph plus four reserved words and one saved continuation for the pinned x64 layout. The continuation occupies a real cell at its actual slab offset. Native addresses, external borrows, unmovable reservations, maximum-heap budgeting, segmented size limits and off-heap ownership still constrain copying. In particular, ordinary compaction remains the fallback for a heap whose physical roots prevent a single exact-size arena. This does not establish matching capacity in every such case.
+
+The first forced-GC control exposed another issue. After `major` followed by `minor` on a sleeping process, the .NET young generation lost eight words and a twelve-word old heap appeared. Total capacity rose from 13 to 25. OTP reported unchanged fields. [execute_sys_tasks](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/erl_process.c#L10829-L10858) completes both requests successfully without scheduling a new sweep while `F_HIBERNATED` is set. The live .NET actor now acknowledges these requests through the normal completion and custody path. The separate [copy-literal operation](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/erl_gc.c#L1392-L1398) has its own re-hibernation rules. They do not govern ordinary garbage collection requests.
+
+The permanent strict test `runtime/proc-lib-hibernate-live-argument-arena-and-resume` measures actual native slab capacity and live frame ownership. Nine input kinds each hibernate twice and end by normal release or external kill. Each sleep receives synchronous and asynchronous major and minor requests. Both acknowledgement terms, the unchanged physical collection counter, heap fields, message order and final zero native capacity and frame count are checked. The two focused Release builds had no warnings or errors. All 30 catalogue tests containing `hibern` passed on the i5 integration plus the two arena changes, including native counter ownership.
+
+## Replaying the comparisons
+
+Use the process directory here and the shared `part-2747/managed/NoOriginal.targets`. From the integrated checkout, run
+
+```powershell
+py -3 "$modules/prochib/run.py" $hostPath $escript --strict --build-workers 2
+```
+
+The controller checks the exact OTP release and builds the .NET sources in its own artifacts directory. The 161 cases cross 23 payloads with direct `proc_lib:hibernate/3`, direct `wake_up/3`, both `init_p` forms, fun and MFA `spawn_opt`, and a worker with process dictionary collisions and a label. The payloads include integer boundaries, arbitrary precision, floating point, references, external functions, proper and improper lists, tuples, repeated values, a map, large binaries, a slice and a non-byte-aligned bitstring. The OTP-side controller reconstructs a few compiler literals as runtime values to exercise allocations equivalent to the C# inputs. The dictionary case uses integer keys 0 and 8 and the process label. It deliberately exercises a real collision with predictable key homes.
+
+Each of the 138 sleeping children is inspected, subjected to both forms of both GC requests, resumed, synchronized by a child acknowledgement and inspected again during a second hibernation. The 23 direct wake-up inputs also perform the message and termination protocol. The comparison covers process status, call and stack metadata, heap size, total heap size, the complete ordered `garbage_collection_info` response, payload identity, initial metadata, label, retained dictionary values, monitors, links, message order, normal exit and complete ETF term equality. The independent OTP verifier rejects duplicate rows, altered metadata and inconsistent physical snapshots. The probe executes the implementation for every case.
+
+The mixed and strict C# lanes register the worker in C#. The explicit BEAM lane loads only that worker with its real imports. All three select managed `erlang`, `lists`, `proc_lib`, `logger`, `logger_config`, `ets` and `persistent_term`. The test owns an actual logger configuration table and verifies both outcomes of `logger:allow/2`. The strict process additionally checks for embedded OTP resources, loose BEAM files and interpreter presence. The execution PATH is empty. The reference compiler and verifier are separate processes.
+
+## Original dictionary and literal observations
+
+The original six launch families and their three 138-case variants remain separate failing-on-difference probes. Run each independently. `$controlled` is the successful controlled run directory printed by the preceding command. Omitting `--reuse` rebuilds the runtime. With it, the runner requires the successful prior matrix, compares the complete assembly hash sets, and compiles a new raw probe into another output directory.
+
+```powershell
+py -3 "$modules/prochib/run.py" $hostPath $escript --raw source --strict --reuse $controlled
+py -3 "$modules/prochib/run.py" $hostPath $escript --raw metadata --strict --reuse $controlled
+py -3 "$modules/prochib/run.py" $hostPath $escript --raw dynamic --strict --reuse $controlled
+py -3 "$modules/prochib/run.py" $hostPath $escript --raw dynamic --otp-only
+```
+
+The `source` reference preserves compiler literals. The `metadata` reference materializes dynamic payloads but leaves dictionary values and the prior-ancestor list literal. The `dynamic` reference materializes the latter too. The final command explicitly runs only the independent native OTP control. The original native reference hashes were reproduced for all three variants.
+
+[ERTS dictionary hashing](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/erl_process_dict.c#L53-L67) uses the local atom index or the small integer. The first two keys in a colliding bucket require [two cons cells](https://github.com/erlang/otp/blob/OTP-29.2.1/erts/emulator/beam/erl_process_dict.c#L659-L680), or four words. A third adds another two. A separate diagnostic runs only after all original captures. It tries the two possible insertion orders of each atom and each integer home, then compares the order of `get_keys()`. It also checks all eight integer pairs whose keys differ by eight. No internal OTP flags are needed.
+
+In the native control the worker BEAM and inputs are identical. The second escript uses a different local variable name and an equivalent exported alias for the diagnostic call after the last capture. Its source admits additional atoms before loading the worker. With both one and two normal schedulers, the original homes of `$initial_call`, `$ancestors`, `kept` and `$process_label` were 1, 0, 6 and 0. The alternate homes were 1, 0, 0 and 0. Exactly 92 rows now required two more words in each of the five affected heap fields. The remaining 46 stayed identical. The entire native ETFs have SHA-256 `D6FED584A962AD502A9FBBE2C28824F393ADC9CCF8B41DE2EC687FA21214ADBA` and `947E15E81ACDBE520B59BEA263A2DEF75B55FEFC32BDB7B75BB1FB774AC41AEE`. In the original .NET dynamic capture, the BEAM worker matched 138/138. The C# worker had distinct homes and therefore used four fewer words in 92/138 rows. The earlier metadata-literal comparison differed by four words for init and two for spawn in C#, and five and three respectively in BEAM.
+
+No comparison adjusts fields to hide these discrepancies. `analyze.escript` classifies residuals after exact comparison. It requires every unaffected value and every unaffected list position to match before classifying a uniform word difference. A failing raw matrix remains a failure. Atom admission order, compiler literal ownership, immutable native reservations and untested resource shapes prevent an unrestricted equivalence claim. The tests target the stated runtime and host layout. They do not establish complete OTP compatibility.

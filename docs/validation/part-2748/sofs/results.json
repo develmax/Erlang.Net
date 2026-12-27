@@ -1,0 +1,1099 @@
+{
+  "erts": "17.1.4",
+  "focusedTestsPassed": [
+    "runtime/library390/original-collections-whole-values-and-stacks",
+    "runtime/library390/beam-only-and-missing-dependency-refused",
+    "runtime/managed-sets/linear-split-contract-order",
+    "runtime/managed-sets/mixed-exact-callbacks",
+    "runtime/managed-sets/concurrent-immutable-branches",
+    "runtime/managed-dict/exact-pairs-split-and-merge",
+    "runtime/managed-dict/update-throw-and-errors",
+    "runtime/managed-dict/concurrent-counters",
+    "runtime/managed-gb-trees/numeric-keys-and-callback-order",
+    "runtime/managed-gb-trees/iterator-and-deletion",
+    "runtime/managed-gb-trees/concurrent-path-copying",
+    "runtime/managed-gb-sets/merge-shape-and-numeric-representative",
+    "runtime/managed-gb-sets/traversal-and-callback-errors",
+    "runtime/managed-gb-sets/concurrent-immutable-difference",
+    "runtime/managed-array/cache-shape-and-pruning",
+    "runtime/managed-array/sparse-traversal-and-callback-errors",
+    "runtime/managed-array/concurrent-immutable-cache",
+    "runtime/managed-sofs/owner-and-dependencies",
+    "runtime/managed-sofs/type-refinement-and-relations",
+    "runtime/managed-sofs/numbered-fields-and-callback-failure",
+    "runtime/managed-sofs/graph-round-trip-and-rollback",
+    "runtime/managed-sofs/concurrent-family-transformations"
+  ],
+  "isolatedAssemblies": [
+    "Erlang.Beam.Format.dll",
+    "Erlang.Nif.WindowsVariadic.dll",
+    "Erlang.Otp.Behaviours.dll",
+    "Erlang.Otp.Kernel.dll",
+    "Erlang.Otp.Stdlib.dll",
+    "Erlang.Runtime.dll",
+    "Erlang.Serialization.dll",
+    "Erlang.SofsCompatibility.dll",
+    "Erlang.Terms.dll"
+  ],
+  "modules": [
+    {
+      "beamSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+      "captureSha256": "6B96B3C56C796EA6467FF7249A3631FED0E9AF81D1CC0E7ABAF49D691784D794",
+      "corpusByMfa": [
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 9,
+          "mfa": "sofs:a_function/1",
+          "values": 5
+        },
+        {
+          "callbackCases": 0,
+          "cases": 131,
+          "exceptions": 114,
+          "mfa": "sofs:a_function/2",
+          "values": 17
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 8,
+          "mfa": "sofs:canonical_relation/1",
+          "values": 27
+        },
+        {
+          "callbackCases": 0,
+          "cases": 65,
+          "exceptions": 43,
+          "mfa": "sofs:composite/2",
+          "values": 22
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 4,
+          "mfa": "sofs:constant_function/2",
+          "values": 10
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 3,
+          "mfa": "sofs:converse/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 6,
+          "mfa": "sofs:difference/2",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 5,
+          "exceptions": 3,
+          "mfa": "sofs:digraph_to_family/1",
+          "values": 2
+        },
+        {
+          "callbackCases": 0,
+          "cases": 17,
+          "exceptions": 13,
+          "mfa": "sofs:digraph_to_family/2",
+          "values": 4
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 3,
+          "mfa": "sofs:domain/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 4,
+          "mfa": "sofs:drestriction/2",
+          "values": 7
+        },
+        {
+          "callbackCases": 61,
+          "cases": 179,
+          "exceptions": 89,
+          "mfa": "sofs:drestriction/3",
+          "values": 90
+        },
+        {
+          "callbackCases": 0,
+          "cases": 1,
+          "exceptions": 0,
+          "mfa": "sofs:empty_set/0",
+          "values": 1
+        },
+        {
+          "callbackCases": 0,
+          "cases": 49,
+          "exceptions": 17,
+          "mfa": "sofs:extension/3",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 2,
+          "mfa": "sofs:fam2rel/1",
+          "values": 9
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 11,
+          "mfa": "sofs:family/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 0,
+          "cases": 131,
+          "exceptions": 122,
+          "mfa": "sofs:family/2",
+          "values": 9
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 4,
+          "mfa": "sofs:family_difference/2",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 8,
+          "mfa": "sofs:family_domain/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 8,
+          "mfa": "sofs:family_field/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 9,
+          "mfa": "sofs:family_intersection/1",
+          "values": 2
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 4,
+          "mfa": "sofs:family_intersection/2",
+          "values": 31
+        },
+        {
+          "callbackCases": 7,
+          "cases": 85,
+          "exceptions": 41,
+          "mfa": "sofs:family_projection/2",
+          "values": 44
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 8,
+          "mfa": "sofs:family_range/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 17,
+          "cases": 85,
+          "exceptions": 42,
+          "mfa": "sofs:family_specification/2",
+          "values": 43
+        },
+        {
+          "callbackCases": 0,
+          "cases": 6,
+          "exceptions": 2,
+          "mfa": "sofs:family_to_digraph/1",
+          "values": 4
+        },
+        {
+          "callbackCases": 0,
+          "cases": 26,
+          "exceptions": 15,
+          "mfa": "sofs:family_to_digraph/2",
+          "values": 11
+        },
+        {
+          "callbackCases": 0,
+          "cases": 59,
+          "exceptions": 2,
+          "mfa": "sofs:family_to_relation/1",
+          "values": 57
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 8,
+          "mfa": "sofs:family_union/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 4,
+          "mfa": "sofs:family_union/2",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 4,
+          "mfa": "sofs:field/1",
+          "values": 30
+        },
+        {
+          "callbackCases": 0,
+          "cases": 43,
+          "exceptions": 0,
+          "mfa": "sofs:from_external/2",
+          "values": 43
+        },
+        {
+          "callbackCases": 0,
+          "cases": 13,
+          "exceptions": 5,
+          "mfa": "sofs:from_sets/1",
+          "values": 8
+        },
+        {
+          "callbackCases": 0,
+          "cases": 43,
+          "exceptions": 4,
+          "mfa": "sofs:from_term/1",
+          "values": 39
+        },
+        {
+          "callbackCases": 0,
+          "cases": 279,
+          "exceptions": 212,
+          "mfa": "sofs:from_term/2",
+          "values": 67
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 5,
+          "mfa": "sofs:image/2",
+          "values": 30
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 9,
+          "mfa": "sofs:intersection/1",
+          "values": 26
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 6,
+          "mfa": "sofs:intersection/2",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 4,
+          "mfa": "sofs:intersection_of_family/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 10,
+          "exceptions": 7,
+          "mfa": "sofs:inverse/1",
+          "values": 3
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 5,
+          "mfa": "sofs:inverse_image/2",
+          "values": 30
+        },
+        {
+          "callbackCases": 0,
+          "cases": 10,
+          "exceptions": 3,
+          "mfa": "sofs:is_a_function/1",
+          "values": 7
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 6,
+          "mfa": "sofs:is_disjoint/2",
+          "values": 8
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 1,
+          "mfa": "sofs:is_empty_set/1",
+          "values": 19
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 5,
+          "mfa": "sofs:is_equal/2",
+          "values": 9
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 1,
+          "mfa": "sofs:is_set/1",
+          "values": 10
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 0,
+          "mfa": "sofs:is_sofs_set/1",
+          "values": 20
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 6,
+          "mfa": "sofs:is_subset/2",
+          "values": 8
+        },
+        {
+          "callbackCases": 0,
+          "cases": 27,
+          "exceptions": 0,
+          "mfa": "sofs:is_type/1",
+          "values": 27
+        },
+        {
+          "callbackCases": 0,
+          "cases": 153,
+          "exceptions": 27,
+          "mfa": "sofs:join/4",
+          "values": 126
+        },
+        {
+          "callbackCases": 0,
+          "cases": 59,
+          "exceptions": 6,
+          "mfa": "sofs:multiple_relative_product/2",
+          "values": 53
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 8,
+          "mfa": "sofs:no_elements/1",
+          "values": 12
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 8,
+          "mfa": "sofs:partition/1",
+          "values": 27
+        },
+        {
+          "callbackCases": 51,
+          "cases": 184,
+          "exceptions": 71,
+          "mfa": "sofs:partition/2",
+          "values": 113
+        },
+        {
+          "callbackCases": 61,
+          "cases": 179,
+          "exceptions": 89,
+          "mfa": "sofs:partition/3",
+          "values": 90
+        },
+        {
+          "callbackCases": 51,
+          "cases": 184,
+          "exceptions": 71,
+          "mfa": "sofs:partition_family/2",
+          "values": 113
+        },
+        {
+          "callbackCases": 0,
+          "cases": 13,
+          "exceptions": 6,
+          "mfa": "sofs:product/1",
+          "values": 7
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 5,
+          "mfa": "sofs:product/2",
+          "values": 9
+        },
+        {
+          "callbackCases": 51,
+          "cases": 184,
+          "exceptions": 71,
+          "mfa": "sofs:projection/2",
+          "values": 113
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 3,
+          "mfa": "sofs:range/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 10,
+          "exceptions": 3,
+          "mfa": "sofs:rel2fam/1",
+          "values": 7
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 4,
+          "mfa": "sofs:relation/1",
+          "values": 34
+        },
+        {
+          "callbackCases": 0,
+          "cases": 155,
+          "exceptions": 87,
+          "mfa": "sofs:relation/2",
+          "values": 68
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 3,
+          "mfa": "sofs:relation_to_family/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 0,
+          "cases": 60,
+          "exceptions": 6,
+          "mfa": "sofs:relative_product/1",
+          "values": 54
+        },
+        {
+          "callbackCases": 0,
+          "cases": 58,
+          "exceptions": 23,
+          "mfa": "sofs:relative_product/2",
+          "values": 35
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 5,
+          "mfa": "sofs:relative_product1/2",
+          "values": 29
+        },
+        {
+          "callbackCases": 0,
+          "cases": 11,
+          "exceptions": 4,
+          "mfa": "sofs:restriction/2",
+          "values": 7
+        },
+        {
+          "callbackCases": 61,
+          "cases": 179,
+          "exceptions": 89,
+          "mfa": "sofs:restriction/3",
+          "values": 90
+        },
+        {
+          "callbackCases": 0,
+          "cases": 14,
+          "exceptions": 6,
+          "mfa": "sofs:set/1",
+          "values": 8
+        },
+        {
+          "callbackCases": 0,
+          "cases": 274,
+          "exceptions": 237,
+          "mfa": "sofs:set/2",
+          "values": 37
+        },
+        {
+          "callbackCases": 18,
+          "cases": 29,
+          "exceptions": 13,
+          "mfa": "sofs:specification/2",
+          "values": 16
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 3,
+          "mfa": "sofs:strict_relation/1",
+          "values": 31
+        },
+        {
+          "callbackCases": 51,
+          "cases": 184,
+          "exceptions": 71,
+          "mfa": "sofs:substitution/2",
+          "values": 113
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 6,
+          "mfa": "sofs:symdiff/2",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 6,
+          "mfa": "sofs:symmetric_partition/2",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 1,
+          "mfa": "sofs:to_external/1",
+          "values": 19
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 11,
+          "mfa": "sofs:to_sets/1",
+          "values": 9
+        },
+        {
+          "callbackCases": 0,
+          "cases": 20,
+          "exceptions": 1,
+          "mfa": "sofs:type/1",
+          "values": 19
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 8,
+          "mfa": "sofs:union/1",
+          "values": 27
+        },
+        {
+          "callbackCases": 0,
+          "cases": 38,
+          "exceptions": 6,
+          "mfa": "sofs:union/2",
+          "values": 32
+        },
+        {
+          "callbackCases": 0,
+          "cases": 35,
+          "exceptions": 2,
+          "mfa": "sofs:union_of_family/1",
+          "values": 33
+        },
+        {
+          "callbackCases": 0,
+          "cases": 34,
+          "exceptions": 4,
+          "mfa": "sofs:weak_relation/1",
+          "values": 30
+        }
+      ],
+      "exports": [
+        "a_function/1",
+        "a_function/2",
+        "canonical_relation/1",
+        "composite/2",
+        "constant_function/2",
+        "converse/1",
+        "difference/2",
+        "digraph_to_family/1",
+        "digraph_to_family/2",
+        "domain/1",
+        "drestriction/2",
+        "drestriction/3",
+        "empty_set/0",
+        "extension/3",
+        "fam2rel/1",
+        "family/1",
+        "family/2",
+        "family_difference/2",
+        "family_domain/1",
+        "family_field/1",
+        "family_intersection/1",
+        "family_intersection/2",
+        "family_projection/2",
+        "family_range/1",
+        "family_specification/2",
+        "family_to_digraph/1",
+        "family_to_digraph/2",
+        "family_to_relation/1",
+        "family_union/1",
+        "family_union/2",
+        "field/1",
+        "from_external/2",
+        "from_sets/1",
+        "from_term/1",
+        "from_term/2",
+        "image/2",
+        "intersection/1",
+        "intersection/2",
+        "intersection_of_family/1",
+        "inverse/1",
+        "inverse_image/2",
+        "is_a_function/1",
+        "is_disjoint/2",
+        "is_empty_set/1",
+        "is_equal/2",
+        "is_set/1",
+        "is_sofs_set/1",
+        "is_subset/2",
+        "is_type/1",
+        "join/4",
+        "multiple_relative_product/2",
+        "no_elements/1",
+        "partition/1",
+        "partition/2",
+        "partition/3",
+        "partition_family/2",
+        "product/1",
+        "product/2",
+        "projection/2",
+        "range/1",
+        "rel2fam/1",
+        "relation/1",
+        "relation/2",
+        "relation_to_family/1",
+        "relative_product/1",
+        "relative_product/2",
+        "relative_product1/2",
+        "restriction/2",
+        "restriction/3",
+        "set/1",
+        "set/2",
+        "specification/2",
+        "strict_relation/1",
+        "substitution/2",
+        "symdiff/2",
+        "symmetric_partition/2",
+        "to_external/1",
+        "to_sets/1",
+        "type/1",
+        "union/1",
+        "union/2",
+        "union_of_family/1",
+        "weak_relation/1"
+      ],
+      "imports": [
+        "digraph:add_edge/3",
+        "digraph:add_vertex/2",
+        "digraph:delete/1",
+        "digraph:new/0",
+        "digraph:new/1",
+        "digraph:out_neighbours/2",
+        "digraph:vertices/1",
+        "erlang:'+'/2",
+        "erlang:'++'/2",
+        "erlang:'-'/2",
+        "erlang:'<'/2",
+        "erlang:'=/='/2",
+        "erlang:'=:='/2",
+        "erlang:'=='/2",
+        "erlang:'>='/2",
+        "erlang:element/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:hd/1",
+        "erlang:length/1",
+        "erlang:list_to_tuple/1",
+        "erlang:make_tuple/2",
+        "erlang:max/2",
+        "erlang:raise/3",
+        "erlang:throw/1",
+        "erlang:tuple_size/1",
+        "erlang:tuple_to_list/1",
+        "lists:any/2",
+        "lists:append/1",
+        "lists:flatten/1",
+        "lists:foreach/2",
+        "lists:keysort/2",
+        "lists:last/1",
+        "lists:map/2",
+        "lists:mapfoldl/3",
+        "lists:member/2",
+        "lists:merge/2",
+        "lists:reverse/1",
+        "lists:reverse/2",
+        "lists:sort/1",
+        "lists:umerge/1",
+        "lists:umerge/2",
+        "lists:usort/1"
+      ],
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 104452696,
+        "backend": "Managed",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              }
+            ],
+            "Module": "digraph",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "eb8d9e9a-e516-4c8a-82ee-74c4eef742f8"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "eb8d9e9a-e516-4c8a-82ee-74c4eef742f8"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              }
+            ],
+            "Module": "queue",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "2557ddd8-4f7f-4565-b20a-bb53a835a69b"
+              }
+            ],
+            "Module": "sofs",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 79204352,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 104489248,
+        "backend": "Managed",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              }
+            ],
+            "Module": "digraph",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "5cbb338d-787d-4754-aff6-f5666059595c"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "5cbb338d-787d-4754-aff6-f5666059595c"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              }
+            ],
+            "Module": "queue",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              }
+            ],
+            "Module": "sofs",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 80424960,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "mixedSuitePassed": [
+        "sofs from_term_1",
+        "sofs set_1",
+        "sofs from_sets_1",
+        "sofs relation_1",
+        "sofs a_function_1",
+        "sofs family_1",
+        "sofs relation_to_family_1",
+        "sofs domain_1",
+        "sofs range_1",
+        "sofs image",
+        "sofs inverse_image",
+        "sofs inverse_1",
+        "sofs converse_1",
+        "sofs no_elements_1",
+        "sofs substitution",
+        "sofs restriction",
+        "sofs drestriction",
+        "sofs projection",
+        "sofs strict_relation_1",
+        "sofs extension",
+        "sofs weak_relation_1",
+        "sofs to_sets_1",
+        "sofs specification",
+        "sofs union_1",
+        "sofs intersection_1",
+        "sofs difference",
+        "sofs symdiff",
+        "sofs symmetric_partition",
+        "sofs is_sofs_set_1",
+        "sofs is_set_1",
+        "sofs is_equal",
+        "sofs is_subset",
+        "sofs is_a_function_1",
+        "sofs is_disjoint",
+        "sofs join",
+        "sofs canonical",
+        "sofs composite_1",
+        "sofs relative_product_1",
+        "sofs relative_product_2",
+        "sofs product_1",
+        "sofs partition_1",
+        "sofs partition_3",
+        "sofs multiple_relative_product",
+        "sofs digraph",
+        "sofs constant_function",
+        "sofs misc",
+        "sofs_family family_specification",
+        "sofs_family family_domain_1",
+        "sofs_family family_range_1",
+        "sofs_family family_to_relation_1",
+        "sofs_family union_of_family_1",
+        "sofs_family intersection_of_family_1",
+        "sofs_family family_projection",
+        "sofs_family family_difference",
+        "sofs_family family_intersection_1",
+        "sofs_family family_intersection_2",
+        "sofs_family family_union_1",
+        "sofs_family family_union_2",
+        "sofs_family partition_family"
+      ],
+      "module": "sofs",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 7327602024,
+        "backend": "Beam",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": "E23C92446D3C663BDD510E90DA00991033D73A3DFB495601BB29858E5E215639",
+            "ManagedAssemblies": [],
+            "Module": "digraph",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "5cbb338d-787d-4754-aff6-f5666059595c"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "5cbb338d-787d-4754-aff6-f5666059595c"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "280525e1-453a-4674-afaf-d26f33685d56"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DAAE4CAC39EA2F70577CEF22F450C9ECF61ECFCA6C7AF0121264E939CE8A4B2B",
+            "ManagedAssemblies": [],
+            "Module": "queue",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+            "ManagedAssemblies": [],
+            "Module": "sofs",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 136409088,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "sourceSha256": "9B87DA843D93D687E0A8BF7A0642AA521D10658B561CF2CDD7514E7180801E70",
+      "suiteSourceSha256": "60E5A71B71367492CCE7BEF49425742D1785E39BCB733DCB3D244AAA9E7D00AB"
+    }
+  ],
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

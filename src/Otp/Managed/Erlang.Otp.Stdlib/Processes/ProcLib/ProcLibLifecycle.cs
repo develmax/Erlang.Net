@@ -1,7 +1,10 @@
 namespace Erlang.Otp;
 
-internal static class ProcLibLifecycle
+internal sealed class ProcLibLifecycle : IManagedHibernateEntry
 {
+    private static readonly ProcLibLifecycle Entry = new();
+    int IManagedHibernateEntry.LiveArguments => 3;
+
     public static void Register(ModuleRegistry registry)
     {
         foreach (int arity in new[] { 3, 5 })
@@ -15,7 +18,7 @@ internal static class ProcLibLifecycle
             ProcLibNames.Module,
             ProcLibLifecycleNames.WakeUp,
             3,
-            WakeUp
+            Entry.WakeUp
         );
         registry.Register(
             ProcLibNames.Module,
@@ -30,9 +33,9 @@ internal static class ProcLibLifecycle
         await context.ReduceAsync(); // init_p
         FunctionTerm? callback = null;
         if (arguments.Count == 3)
-            callback = arguments[2] as FunctionTerm ?? throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            callback = arguments[2] as FunctionTerm ?? throw ProcLibSourceSites.FunctionClause(context, arguments);
         else
-            RequireMfa(arguments.Skip(2).ToArray());
+            RequireMfa(context, arguments, 2);
         // Two puts and either fun_info_mfa or trans_init.
         await context.ChargeAsync(3);
         context.Dictionary[ProcLibAtoms.Ancestors] = new Cons(arguments[0], arguments[1]);
@@ -58,9 +61,19 @@ internal static class ProcLibLifecycle
         );
     }
 
-    private static ValueTask<Term> WakeUp(ProcessContext context, IReadOnlyList<Term> arguments)
+    private ValueTask<Term> WakeUp(ProcessContext context, IReadOnlyList<Term> arguments)
     {
-        RequireMfa(arguments);
+        try
+        {
+            RequireMfa(context, arguments);
+            // OTP 29.2.1 wake_up/3 executes allocate 2,3 after the guards.
+            // Its protected apply may be the first allocation after sleep.
+            context.Runtime.CheckBeamHeap(context, 2);
+        }
+        finally
+        {
+            context.ReleaseHibernateArguments(this);
+        }
 
         return Execute(
             context,
@@ -73,7 +86,7 @@ internal static class ProcLibLifecycle
 
     private static async ValueTask<Term> Hibernate(ProcessContext context, IReadOnlyList<Term> arguments)
     {
-        RequireMfa(arguments);
+        RequireMfa(context, arguments);
 
         await context.ReduceAsync();
 
@@ -87,10 +100,10 @@ internal static class ProcLibLifecycle
         );
     }
 
-    private static void RequireMfa(IReadOnlyList<Term> arguments)
+    private static void RequireMfa(ProcessContext context, IReadOnlyList<Term> arguments, int offset = 0)
     {
-        if (arguments[0] is not Atom || arguments[1] is not Atom || arguments[2] is not Cons and not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+        if (arguments[offset] is not Atom || arguments[offset + 1] is not Atom || arguments[offset + 2] is not Cons and not Nil)
+            throw ProcLibSourceSites.FunctionClause(context, arguments);
     }
 
     private static async ValueTask<Term> Execute(
@@ -185,7 +198,7 @@ internal static class ProcLibLifecycle
         ErlangFunction? implementation = function.Name switch
         {
             ProcLibNames.Initializer => Initialize,
-            ProcLibLifecycleNames.WakeUp => WakeUp,
+            ProcLibLifecycleNames.WakeUp => Entry.WakeUp,
             ProcLibLifecycleNames.Hibernate => Hibernate,
             _ => null
         };

@@ -83,13 +83,29 @@ internal static class ProcLibStartup
         bool keepMonitor
     )
     {
-        TupleTerm? response = await context.ReceiveErlangAsync(
-            value =>
-            value is TupleTerm { Items: [var tag, var sender, _] } tuple &&
-                (tag.Equals(ProcLibAtoms.Ack) || tag.Equals(ProcLibStartupAtoms.Nack)) && sender.Equals(child) ? tuple :
-            IsDown(value, child, reference) ? (TupleTerm)value : null,
-            timeoutValue
-        );
+        using var frame = ProcLibSourceSites.TailCall(context,
+            keepMonitor ? ProcLibStartupNames.SyncStartMonitor : ProcLibStartupNames.SyncStart, 2);
+        TupleTerm? response;
+        using (context.EnterSourceCallSite(ProcLibNames.Module,
+            keepMonitor ? ProcLibSourceSites.SyncMonitor : ProcLibSourceSites.Sync))
+        {
+            try
+            {
+                // The mailbox must still look for an already queued reply
+                // before evaluating a possibly invalid timeout value.
+                response = await context.ReceiveErlangAsync(
+                    value =>
+                    value is TupleTerm { Items: [var tag, var sender, _] } tuple &&
+                        (tag.Equals(ProcLibAtoms.Ack) || tag.Equals(ProcLibStartupAtoms.Nack)) && sender.Equals(child) ? tuple :
+                    IsDown(value, child, reference) ? (TupleTerm)value : null,
+                    timeoutValue
+                );
+            }
+            catch (ErlangException error) when (frame is not null && error.Reason.Equals(Term.A(ErlangErrorReasons.TimeoutValue)))
+            {
+                throw context.CaptureSourceFailure(error);
+            }
+        }
         if (response is null)
         {
             context.Runtime.Unlink(context, child);
@@ -182,62 +198,70 @@ internal static class ProcLibStartup
 
     private static async ValueTask<Term> Fail(ProcessContext context, IReadOnlyList<Term> arguments)
     {
-        Term parent = arguments.Count == 3 ? arguments[0] : ProcLib.Parent(context);
+        Term parent = arguments.Count == 3 ? arguments[0] : ProcLib.Parent(context, ProcLibSourceSites.NackParent);
         Term result = arguments[arguments.Count - 2];
         Term exception = arguments[arguments.Count - 1];
-        await context.Runtime.Modules.Call(
-            context,
-            ProcLibNames.Erlang,
-            ProcLibNames.Send,
-            parent,
-            Term.Tuple(ProcLibStartupAtoms.Nack, context.Self, result)
-        );
+        using var frame = ProcLibSourceSites.TailCall(context, ProcLibStartupNames.InitFail, 3);
+        using (context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.SendNack))
+        {
+            await context.Runtime.Modules.Call(
+                context,
+                ProcLibNames.Erlang,
+                ProcLibNames.Send,
+                parent,
+                Term.Tuple(ProcLibStartupAtoms.Nack, context.Self, result)
+            );
+        }
         switch (exception)
         {
             case TupleTerm { Items: [Atom { Name: ProcLibStartupNames.Error }, var reason] }:
-                return await context.Runtime.Modules.Call(
-                    context,
-                    ProcLibNames.Erlang,
-                    ProcLibStartupNames.Error,
-                    reason
-                );
+                return await Reject(ProcLibStartupNames.Error, reason, ProcLibSourceSites.FailedError);
 
             case TupleTerm { Items: [Atom { Name: ProcLibStartupNames.Exit }, var reason] }:
-                return await context.Runtime.Modules.Call(
-                    context,
-                    ProcLibNames.Erlang,
-                    ProcLibStartupNames.Exit,
-                    reason
-                );
+                return await Reject(ProcLibStartupNames.Exit, reason, ProcLibSourceSites.FailedExit);
 
             case TupleTerm { Items: [Atom { Name: ProcLibStartupNames.Throw }, var reason] }:
-                return await context.Runtime.Modules.Call(
-                    context,
-                    ProcLibNames.Erlang,
-                    ProcLibStartupNames.Throw,
-                    reason
-                );
+                return await Reject(ProcLibStartupNames.Throw, reason, ProcLibSourceSites.FailedThrow);
 
             case TupleTerm { Items: [var kind, var reason, var stack] }:
-                Term raised = await context.Runtime.Modules.Call(
-                    context,
-                    ProcLibNames.Erlang,
-                    ProcLibStartupNames.Raise,
-                    kind,
-                    reason,
-                    stack
-                );
+                {
+                    using var raisedSite = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.FailedRaise);
+                    Term raised = await context.Runtime.Modules.Call(
+                        context,
+                        ProcLibNames.Erlang,
+                        ProcLibStartupNames.Raise,
+                        kind,
+                        reason,
+                        stack
+                    );
 
-                return await context.Runtime.Modules.Call(
-                    context,
-                    ProcLibNames.Erlang,
-                    ProcLibStartupNames.Error,
-                    raised,
-                    Term.List(parent, result, exception)
-                );
+                    return await context.Runtime.Modules.Call(
+                        context,
+                        ProcLibNames.Erlang,
+                        ProcLibStartupNames.Error,
+                        raised,
+                        Term.List(parent, result, exception)
+                    );
+                }
 
             default:
-                throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), exception));
+                {
+                    var failure = new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), exception));
+                    using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.Failed);
+                    throw site is null ? failure : context.CaptureSourceFailure(failure);
+                }
+        }
+
+        async ValueTask<Term> Reject(string function, Term why, Term location)
+        {
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, location);
+
+            return await context.Runtime.Modules.Call(
+                context,
+                ProcLibNames.Erlang,
+                function,
+                why
+            );
         }
     }
 }

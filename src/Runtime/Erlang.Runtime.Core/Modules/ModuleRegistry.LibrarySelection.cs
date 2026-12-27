@@ -74,6 +74,15 @@ public sealed partial class ModuleRegistry
             lock (gate)
             {
                 ValidateStartupPreparation802(result);
+                foreach (RuntimeModuleSelection choice in request.Modules.Where(value => value.Backend == RuntimeModuleBackend.Managed))
+                    foreach (var import in DirectOtpModuleNames.Imports(choice.Module))
+                        ValidateSelectedImport(
+                            result,
+                            choice,
+                            import.Module,
+                            import.Function,
+                            import.Arity
+                        );
                 foreach (RuntimeModuleSelection choice in request.Modules.Where(value => value.Backend == RuntimeModuleBackend.Beam))
                     foreach (BeamImport import in images[choice.Module].Code.Structure.Imports)
                         ValidateStartupImport(
@@ -110,6 +119,24 @@ public sealed partial class ModuleRegistry
             : IsNativeEntry(module, function, import.Arity);
         if (native || IsRuntimeIntrinsic(module, function, import.Arity))
             return;
+        ValidateSelectedImport(
+            plan,
+            caller,
+            module,
+            function,
+            import.Arity
+        );
+    }
+
+    private void ValidateSelectedImport(
+        RuntimeLibraryPreparedSelection plan,
+        RuntimeModuleSelection caller,
+        string module,
+        string function,
+        int arity
+    )
+    {
+        bool selectedBeam = plan.Images.TryGetValue(module, out PreparedBeamImage? target);
         bool self = caller.Module == module;
         bool declared = self || caller.Dependencies.Contains(module, StringComparer.Ordinal);
         var selection = plan.Request.Modules.FirstOrDefault(choice => choice.Module == module);
@@ -117,12 +144,12 @@ public sealed partial class ModuleRegistry
         if (caller.RegistryImports && !chosen && !declared)
             return;
         bool exists = selectedBeam
-            ? target!.Code.Exports.Any(export => export.Name == function && export.Arity == import.Arity)
-            : selection?.ClrExports?.Contains((function, import.Arity)) ?? functions.ContainsKey((module, function, import.Arity));
+            ? target!.Code.Exports.Any(export => export.Name == function && export.Arity == arity)
+            : selection?.ClrExports?.Contains((function, arity)) ?? functions.ContainsKey((module, function, arity));
         if (!declared || !chosen || !exists)
             throw new InvalidOperationException(LibrarySelectionNames.Dependency + LibrarySelectionNames.ContextSeparator + caller.Module
                 + LibrarySelectionNames.DependencyArrow + module + LibrarySelectionNames.FunctionSeparator + function
-                + LibrarySelectionNames.AritySeparator + import.Arity);
+                + LibrarySelectionNames.AritySeparator + arity);
     }
 
     internal void PublishStartupLibraries(RuntimeLibraryPreparedSelection plan)

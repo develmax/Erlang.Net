@@ -109,7 +109,29 @@ internal sealed class RegistrationCapture
         if (Admits(name, []))
             return [];
 
-        string[] dependencies = names.Where(candidate => !Admits(name, names.Where(value => value != candidate))).Order(StringComparer.Ordinal).ToArray();
+        // Managed admission checks presence of every required name and
+        // accepts additional names. If removing a group succeeds, no member
+        // of that group is required. Subdivide only failed exclusions.
+        var required = new List<string>();
+
+        void Exclude(int first, int count)
+        {
+            if (count == 0 || Admits(name, names.Where((_, index) => index < first || index >= first + count)))
+                return;
+            if (count == 1)
+            {
+                required.Add(names[first]);
+
+                return;
+            }
+            int left = count / 2;
+            Exclude(first, left);
+            Exclude(first + left, count - left);
+        }
+
+        Exclude(0, names.Length);
+        string[] dependencies = required.Order(StringComparer.Ordinal).ToArray();
+        // The reduced set must itself pass the real startup constructor.
         _ = RuntimeModuleSelection.Managed(name, dependencies);
 
         return dependencies;

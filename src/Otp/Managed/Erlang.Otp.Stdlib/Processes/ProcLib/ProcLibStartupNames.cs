@@ -4,6 +4,8 @@ internal static class ProcLibStartupNames
 {
     public const string Start = "start";
     public const string StartLink = "start_link";
+    public const string SyncStart = "sync_start";
+    public const string SyncStartMonitor = "sync_start_monitor";
     public const string InitFail = "init_fail";
     public const string Nack = "nack";
     public const string Infinity = "infinity";

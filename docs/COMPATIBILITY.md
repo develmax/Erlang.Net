@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2748](validation/part-2748/README.md) passes 323 local startup rows with two worker counts across managed dispatch, BEAM on .NET and isolated C#. Independent comparisons cover 32,792 generated calls and 24,176 Core Erlang and SOFS calls per route. The [process report](validation/part-2748/process/README.md) preserves the failing unannotated callbacks, raw heap observations, dictionary order and long cycles. The [runtime inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) records 184 strict startup choices, 178 complete registration sets and no whole-module certifications.
+
 [Part 2747](validation/part-2747/README.md) compares 1,040 spawn outcomes and 906 proc_lib calls in six configurations each, including stacks and failed requests. Managed-only startup accepts 48 explicit choices. Controlled dictionary key order, sequential tokens, clock state and caller-owned fold accumulators pass their covered cases. See [process memory](validation/part-2747/memory/README.md) and [allocator threshold observations](validation/part-2747/flagaudit/owners.json) for the differences that remain. All 24 inherited entries retain their status.
 
 [PR 175 integration](validation/merge-pr-175/README.md) preserves managed-only admission alongside scheduler selection and inline Erlang. Seven scheduler runs, the hybrid checks and all 10,794 local Release cases passed after replaying the whole platform group. The 24 inherited acceptance gates remain open.

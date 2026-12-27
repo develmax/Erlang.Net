@@ -3,6 +3,7 @@ namespace Erlang;
 public sealed partial class ProcessContext
 {
     internal ProcessHeapLimit MaximumHeap { get; set; } = ProcessHeapLimit.Default;
+    internal bool ExplicitHeapWarning { get; set; }
     internal bool HasSpecificData { get; set; }
 
     // A managed wrapper can identify module literals shared with a local receiver.
@@ -161,6 +162,7 @@ public sealed partial class ProcessContext
             throw new ErlangException(ErlangErrorReasons.BadArgument);
         var previous = MaximumHeap;
         MaximumHeap = next.Resolve(Runtime.MaximumHeapDefault);
+        ExplicitHeapWarning = next.Kill is false;
         HeapWarningSent = false;
 
         return previous.ToTerm();

@@ -7,7 +7,7 @@ internal static class BinarySearchResults
     internal static async ValueTask<Term> Split(
         ProcessContext context,
         BitString subject,
-        IReadOnlyList<BinarySearchHit> hits,
+        BinarySearchHits hits,
         BinarySearchOptions options
     )
     {
@@ -17,9 +17,10 @@ internal static class BinarySearchResults
         var work = new BinarySearchWork(context);
         var ranges = new List<BinarySearchHit>(hits.Count + 1);
         int previous = 0;
-        foreach (BinarySearchHit hit in hits)
+        for (int i = 0; i < hits.Count; i++)
         {
             await work.Step();
+            BinarySearchHit hit = hits[i];
             ranges.Add(new(previous, hit.Position - previous));
             previous = hit.Position + hit.Length;
         }

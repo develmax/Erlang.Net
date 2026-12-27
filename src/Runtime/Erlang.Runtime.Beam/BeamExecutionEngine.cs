@@ -71,6 +71,14 @@ internal static partial class BeamExecutionEngine
         if (admission == SourceCodeAdmissionKind.Function && context.VmSourceRoot641
             && registers.HasOwnedRoots && arguments.Count == 0)
             context.CurrentOwned506?.AdmitSpawnRegisters(code, function, environment);
+        if (admission == SourceCodeAdmissionKind.Function && registers.HasOwnedRoots
+            && execution.Owner is PreparedBeamImage functionImage)
+            context.CurrentOwned506?.AdmitBeamCallRegisters(
+                functionImage,
+                function,
+                arguments,
+                environment
+            );
         if (context.VmSourceRoot641 && registers.HasOwnedRoots && environment.Count == 0 && arguments.Count != 0)
             context.CurrentOwned506?.AdmitSpawnMfaRegisters(function, arguments);
         if (admission == SourceCodeAdmissionKind.Continuation && registers.HasOwnedRoots && environment.Count == 0
@@ -87,10 +95,12 @@ internal static partial class BeamExecutionEngine
         var handlers = new Stack<BeamHandlerTag>();
         BeamHandlerTag? pendingHandler = null;
         BeamFunctionScope? functionFrame = null;
+        BeamLocalTraceStack? localTraces = null;
         bool entering = true;
         int pc = function.FirstInstructionIndex;
         long diagnosticSteps = 0;
         int sinceCall = 0;
+        int projectionEnd = 0;
         using var stackDisplay = context.ObserveGuestStack(dump => registers.WriteBacktrace(
             dump,
             code,
@@ -122,6 +132,7 @@ internal static partial class BeamExecutionEngine
 
         bool ReturnToCaller()
         {
+            localTraces?.Returned(context, continuations.Count, registers);
             registers.ClearFloats();
             registers.ClearXExcept(0);
             functionFrame?.Dispose();
@@ -186,6 +197,14 @@ internal static partial class BeamExecutionEngine
                                 throw new InvalidDataException(BeamLineNames.Invalid);
                             functionFrame.SetLocation(code.SourceLocations[location]);
                         }
+                        if (context.Runtime.ProcessTracing.HasLocalBeamEntries &&
+                            context.Runtime.ProcessTracing.EnteredLocalBeam(
+                                context,
+                                execution.Image,
+                                function.Name,
+                                functionFrame.Arguments!
+                            ) is { NeedsCompletion: true } step)
+                            (localTraces ??= new()).Push(continuations.Count, step);
                         if (context.Runtime.Modules.HasDebugBreakpoint432(execution.Image, function.EntryLabel))
                             await context.Runtime.EnterDebugBreakpoint432(
                                 context,
@@ -321,6 +340,9 @@ internal static partial class BeamExecutionEngine
                             );
                             break;
 
+                        case BeamGeneralOpcodeNames.TupleTest or BeamGeneralOpcodeNames.TupleArity when projectionEnd != 0:
+                            // Both tests on the private triple are true by construction.
+                            break;
                         case BeamGeneralOpcodeNames.NilTest:
                         case BeamGeneralOpcodeNames.NonemptyListTest:
                         case BeamGeneralOpcodeNames.ListTest:
@@ -722,7 +744,14 @@ internal static partial class BeamExecutionEngine
                                 );
                             break;
                         case BeamOnLoadNames.TupleElement:
-                            registers.Write(operands[2], ((TupleTerm)Read(code, registers, operands[0])).Items[(int)operands[1].Value]);
+                            if (projectionEnd != 0)
+                            {
+                                registers.CopyRegister(BeamExceptionProjection.Source((int)operands[1].Value), operands[2]);
+                                if (pc == projectionEnd)
+                                    projectionEnd = 0;
+                            }
+                            else
+                                registers.Write(operands[2], ((TupleTerm)Read(code, registers, operands[0])).Items[(int)operands[1].Value]);
                             break;
                         case BeamBinaryNames.Create:
                             registers.CheckLive((int)operands[2].Value);
@@ -947,6 +976,11 @@ internal static partial class BeamExecutionEngine
 
                             BeamCallFrame? externalLastFrame = null;
                             bool sourceLoadNif = BeamExternalImports.IsSourceLoadNif(import);
+                            // emu/ops.tab lowers all three static hibernate/0
+                            // calls to i_hibernate followed by the original
+                            // continuation. In particular a tail deallocation
+                            // happens *after* waking. Y and the image stay live.
+                            bool inPlaceHibernate = BeamExternalImports.IsInPlaceHibernate(import);
                             if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast
                                 && BeamNoReturnAnalysis.Import(code, (int)operands[1].Value)
                                 && context.Runtime.Modules.TryInvokeCanonicalNoReturn(
@@ -966,13 +1000,14 @@ internal static partial class BeamExecutionEngine
                                 if (!callFrames.TryPeek(out externalLastFrame) || externalLastFrame.FunctionEntryLabel != function.EntryLabel
                                     || externalLastFrame.ContinuationDepth != continuations.Count || externalLastFrame.Slots != operands[2].Value)
                                     throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
-                                if (!sourceLoadNif)
+                                if (!sourceLoadNif && !inPlaceHibernate)
                                 {
                                     callFrames.Pop();
                                     registers.Deallocate(externalLastFrame.Slots);
                                 }
                             }
-                            if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast && !BeamExternalImports.IsNativePrimitive(import))
+                            if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast &&
+                                !inPlaceHibernate && !BeamExternalImports.IsNativePrimitive(import))
                             {
                                 functionFrame?.Dispose();
                                 functionFrame = null;
@@ -984,8 +1019,9 @@ internal static partial class BeamExecutionEngine
                                     lease.Dispose();
                                 }
                             }
-                            if (instruction.Definition.Name == BeamLinkNames.ExternalCall)
+                            if (instruction.Definition.Name == BeamLinkNames.ExternalCall || inPlaceHibernate)
                                 functionFrame!.SetContinuation(code, pc);
+                            if (inPlaceHibernate) registers.ClearXExcept();
                             Term imported;
                             var allocation = registers.HasOwnedRoots && BeamExternalImports.IsNativePrimitive(import)
                                 ? context.TermHeap506.BeginBifAllocation() : default;
@@ -1003,9 +1039,9 @@ internal static partial class BeamExecutionEngine
                                 context.Runtime.FinishBifAllocation(context, allocation, IsLightBuiltin(import));
                                 throw;
                             }
-                            if (instruction.Definition.Name == BeamLinkNames.ExternalCall)
+                            if (instruction.Definition.Name == BeamLinkNames.ExternalCall || inPlaceHibernate)
                                 functionFrame!.ClearContinuation();
-                            if (sourceLoadNif && externalLastFrame is not null)
+                            if ((sourceLoadNif || inPlaceHibernate) && externalLastFrame is not null)
                             {
                                 callFrames.Pop();
                                 registers.Deallocate(externalLastFrame.Slots);
@@ -1114,7 +1150,11 @@ internal static partial class BeamExecutionEngine
                                     functionFrame!.SetContinuation(code, pc);
                                 Term funResult;
                                 using (tailFun ? null : context.EnterBeamFunAdmission650(callable))
-                                    funResult = await context.InvokeGuestFunction507(callable, Array.AsReadOnly(funArguments));
+                                    funResult = await context.InvokeBeamFunction(
+                                        callable,
+                                        Array.AsReadOnly(funArguments),
+                                        registers.OnFunAdmission(funRoots)
+                                    );
                                 functionFrame?.ClearContinuation();
                                 registers.WriteReturned(funResult);
                                 registers.ClearXExcept(0);
@@ -1358,7 +1398,12 @@ internal static partial class BeamExecutionEngine
                                 await InvokeProvenRaise(context, tailImport, tailArguments);
                             }
 
-                            if (!BeamExternalImports.IsNativePrimitive(tailImport))
+                            if (BeamExternalImports.IsInPlaceHibernate(tailImport))
+                            {
+                                functionFrame!.SetContinuation(code, pc);
+                                registers.ClearXExcept();
+                            }
+                            else if (!BeamExternalImports.IsNativePrimitive(tailImport))
                             {
                                 functionFrame?.Dispose();
                                 functionFrame = null;
@@ -1370,6 +1415,9 @@ internal static partial class BeamExecutionEngine
                                 }
                             }
                             Term externalResult;
+                            // call_ext_only has no allocate instruction to
+                            // account for the return address of this call.
+                            using (BeamExternalImports.IsInPlaceHibernate(tailImport) ? context.EnterManagedFrame(0) : null)
                             using (BeamModuleApplyTailScope.IsModuleApply(tailImport)
                                 ? new BeamModuleApplyTailScope(context, TransferModuleApply) : null)
                             using (BeamExternalImports.IsNativePrimitive(tailImport) ? context.EnterBeamNativeCallSite419(code, pc - 1) : null)
@@ -1429,6 +1477,14 @@ internal static partial class BeamExecutionEngine
                             );
                             break;
                         case BeamLinkNames.PutTuple:
+                            // Retain all six instruction checkpoints, including the
+                            // two tuple tests. The opaque trace never enters a Term.
+                            if (BeamExceptionProjection.Match(code, function, pc - 1) is { } projection)
+                            {
+                                _ = registers.ReadSavedTrace(BeamTryParameters.SavedTraceRegister);
+                                projectionEnd = projection.Next;
+                                break;
+                            }
                             Term[] items = operands.Skip(BeamLinkParameters.TupleListPrefixOperands).Select(operand => Read(code, registers, operand)).ToArray();
                             registers.WriteTuple(operands[0], items);
                             break;
@@ -1440,6 +1496,7 @@ internal static partial class BeamExecutionEngine
                 }
                 catch (ErlangException error) when (handlers.Count != 0)
                 {
+                    projectionEnd = 0;
                     // Capture before disposing any visible source frame. Handler execution
                     // must never recapture or truncate a previously saved trace.
                     ErlangException capturedError = context.CaptureSourceFailure(
@@ -1456,6 +1513,7 @@ internal static partial class BeamExecutionEngine
                         || callFrames.Count < checkpoint.CallFrameDepth
                         || functionFrames.Count < checkpoint.FunctionScopeDepth)
                         throw new InvalidDataException(BeamRegisterProtocolNames.Handler);
+                    localTraces?.Failed(context, checkpoint.ContinuationDepth, capturedError);
                     registers.ClearFloats();
                     registers.UnwindToHandler(target);
                     while (functionFrames.Count > checkpoint.FunctionScopeDepth)
@@ -1484,6 +1542,7 @@ internal static partial class BeamExecutionEngine
         }
         catch (ErlangException error)
         {
+            localTraces?.Failed(context, -1, error);
             throw registers.ExportException(context.CaptureSourceFailure(error, error.Reason is Atom { Name: ErlangErrorReasons.FunctionClause } ? functionFrame?.Arguments : null));
         }
         finally

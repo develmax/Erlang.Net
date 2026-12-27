@@ -11,6 +11,7 @@ internal sealed class PrimFileDataResource(FileStream stream, string path, bool 
     internal SafeFileHandle Handle { get; } = stream.SafeFileHandle;
     internal string Path { get; } = path;
     internal bool Append { get; } = append;
+    internal bool IsDirectory { get; init; }
     internal bool Closed { get; private set; }
     private int closing;
     internal bool IsClosing => Volatile.Read(ref closing) != 0;

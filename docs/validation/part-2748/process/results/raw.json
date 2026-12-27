@@ -1,0 +1,826 @@
+{
+  "source": [
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,4}},18},{{init_fun,{heap_words,6}},3},{{init_fun,{heap_words,7}},1},{{init_fun,{heap_words,8}},1},{{init_mfa,{heap_words,4}},18},{{init_mfa,{heap_words,6}},3},{{init_mfa,{heap_words,7}},1},{{init_mfa,{heap_words,8}},1},{{spawn_fun,{heap_words,2}},18},{{spawn_fun,{heap_words,4}},3},{{spawn_fun,{heap_words,5}},1},{{spawn_fun,{heap_words,6}},1},{{spawn_mfa,{heap_words,2}},18},{{spawn_mfa,{heap_words,4}},3},{{spawn_mfa,{heap_words,5}},1},{{spawn_mfa,{heap_words,6}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "01c2ec6353c8f8078912d04aa8695df306e53b668dbcd57af2ca4ff787ca5f1b",
+      "rows": 138,
+      "exact": 41
+    },
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,4}},18},{{init_fun,{heap_words,6}},3},{{init_fun,{heap_words,7}},1},{{init_fun,{heap_words,8}},1},{{init_mfa,{heap_words,4}},18},{{init_mfa,{heap_words,6}},3},{{init_mfa,{heap_words,7}},1},{{init_mfa,{heap_words,8}},1},{{spawn_fun,{heap_words,2}},18},{{spawn_fun,{heap_words,4}},3},{{spawn_fun,{heap_words,5}},1},{{spawn_fun,{heap_words,6}},1},{{spawn_mfa,{heap_words,2}},18},{{spawn_mfa,{heap_words,4}},3},{{spawn_mfa,{heap_words,5}},1},{{spawn_mfa,{heap_words,6}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "01c2ec6353c8f8078912d04aa8695df306e53b668dbcd57af2ca4ff787ca5f1b",
+      "rows": 138,
+      "exact": 41
+    },
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "69a4c964cc20a913bd9410cecabd9228dbe7c988c7cf62456f94bb1ff7218293"
+      },
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8e449ba76f2b418018d3d08828172cca18b04b7c63044fa42607a76d2a11d949",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,5}},18},{{init_fun,{heap_words,7}},3},{{init_fun,{heap_words,8}},1},{{init_fun,{heap_words,9}},1},{{init_mfa,{heap_words,5}},18},{{init_mfa,{heap_words,7}},3},{{init_mfa,{heap_words,8}},1},{{init_mfa,{heap_words,9}},1},{{spawn_fun,{heap_words,3}},18},{{spawn_fun,{heap_words,5}},3},{{spawn_fun,{heap_words,6}},1},{{spawn_fun,{heap_words,7}},1},{{spawn_mfa,{heap_words,3}},18},{{spawn_mfa,{heap_words,5}},3},{{spawn_mfa,{heap_words,6}},1},{{spawn_mfa,{heap_words,7}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "6af146b8d605c1b820f8ee073deb739f33305827cf260ef92ea8ceba3182f1fc",
+      "rows": 138,
+      "exact": 41
+    },
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "69a4c964cc20a913bd9410cecabd9228dbe7c988c7cf62456f94bb1ff7218293"
+      },
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8e449ba76f2b418018d3d08828172cca18b04b7c63044fa42607a76d2a11d949",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,5}},18},{{init_fun,{heap_words,7}},3},{{init_fun,{heap_words,8}},1},{{init_fun,{heap_words,9}},1},{{init_mfa,{heap_words,5}},18},{{init_mfa,{heap_words,7}},3},{{init_mfa,{heap_words,8}},1},{{init_mfa,{heap_words,9}},1},{{spawn_fun,{heap_words,3}},18},{{spawn_fun,{heap_words,5}},3},{{spawn_fun,{heap_words,6}},1},{{spawn_fun,{heap_words,7}},1},{{spawn_mfa,{heap_words,3}},18},{{spawn_mfa,{heap_words,5}},3},{{spawn_mfa,{heap_words,6}},1},{{spawn_mfa,{heap_words,7}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "6af146b8d605c1b820f8ee073deb739f33305827cf260ef92ea8ceba3182f1fc",
+      "rows": 138,
+      "exact": 41
+    },
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,4}},18},{{init_fun,{heap_words,6}},3},{{init_fun,{heap_words,7}},1},{{init_fun,{heap_words,8}},1},{{init_mfa,{heap_words,4}},18},{{init_mfa,{heap_words,6}},3},{{init_mfa,{heap_words,7}},1},{{init_mfa,{heap_words,8}},1},{{spawn_fun,{heap_words,2}},18},{{spawn_fun,{heap_words,4}},3},{{spawn_fun,{heap_words,5}},1},{{spawn_fun,{heap_words,6}},1},{{spawn_mfa,{heap_words,2}},18},{{spawn_mfa,{heap_words,4}},3},{{spawn_mfa,{heap_words,5}},1},{{spawn_mfa,{heap_words,6}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "4553df623479ce713c6f8ce89fab1aab9cc8b634a25dd16e0100645abcbb9ac8",
+      "rows": 138,
+      "exact": 41
+    },
+    {
+      "profile": "source",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},18},{{hibernate,{heap_words,2}},3},{{hibernate,{heap_words,3}},1},{{hibernate,{heap_words,4}},1},{{init_fun,{heap_words,4}},18},{{init_fun,{heap_words,6}},3},{{init_fun,{heap_words,7}},1},{{init_fun,{heap_words,8}},1},{{init_mfa,{heap_words,4}},18},{{init_mfa,{heap_words,6}},3},{{init_mfa,{heap_words,7}},1},{{init_mfa,{heap_words,8}},1},{{spawn_fun,{heap_words,2}},18},{{spawn_fun,{heap_words,4}},3},{{spawn_fun,{heap_words,5}},1},{{spawn_fun,{heap_words,6}},1},{{spawn_mfa,{heap_words,2}},18},{{spawn_mfa,{heap_words,4}},3},{{spawn_mfa,{heap_words,5}},1},{{spawn_mfa,{heap_words,6}},1},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "4553df623479ce713c6f8ce89fab1aab9cc8b634a25dd16e0100645abcbb9ac8",
+      "rows": 138,
+      "exact": 41
+    }
+  ],
+  "metadata": [
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,4}},23},{{init_mfa,{heap_words,4}},23},{{spawn_fun,{heap_words,2}},23},{{spawn_mfa,{heap_words,2}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "e5c6347d3b41f219b6ef0b2378b794a2ba15a824a84a2d5262f3397adb751011",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,4}},23},{{init_mfa,{heap_words,4}},23},{{spawn_fun,{heap_words,2}},23},{{spawn_mfa,{heap_words,2}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "e5c6347d3b41f219b6ef0b2378b794a2ba15a824a84a2d5262f3397adb751011",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "70517833cee2dccbe1934b1ede79d5da9e58a34a34080d9e9aeb991093d528fd"
+      },
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8e449ba76f2b418018d3d08828172cca18b04b7c63044fa42607a76d2a11d949",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,5}},23},{{init_mfa,{heap_words,5}},23},{{spawn_fun,{heap_words,3}},23},{{spawn_mfa,{heap_words,3}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "76b879ea388da48f24d09faac9aa8b2f93fe89cbd68339d951c395ef9972d2c6",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "70517833cee2dccbe1934b1ede79d5da9e58a34a34080d9e9aeb991093d528fd"
+      },
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8e449ba76f2b418018d3d08828172cca18b04b7c63044fa42607a76d2a11d949",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,5}},23},{{init_mfa,{heap_words,5}},23},{{spawn_fun,{heap_words,3}},23},{{spawn_mfa,{heap_words,3}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "76b879ea388da48f24d09faac9aa8b2f93fe89cbd68339d951c395ef9972d2c6",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,4}},23},{{init_mfa,{heap_words,4}},23},{{spawn_fun,{heap_words,2}},23},{{spawn_mfa,{heap_words,2}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "871659cb131e601d534d06dac38988eee7818154967710a8ca595bfac42d4f0c",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "metadata",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075",
+      "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,4}},23},{{init_mfa,{heap_words,4}},23},{{spawn_fun,{heap_words,2}},23},{{spawn_mfa,{heap_words,2}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "871659cb131e601d534d06dac38988eee7818154967710a8ca595bfac42d4f0c",
+      "rows": 138,
+      "exact": 46
+    }
+  ],
+  "dynamic": [
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "42d2dfa1edce3834e9b81b86cbbddcb70d1ea28c0aaafb78500355ba12a4c1df",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "42d2dfa1edce3834e9b81b86cbbddcb70d1ea28c0aaafb78500355ba12a4c1df",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "b3d5bf6d14e66e80547676329df9b89d38d1cec67d0abb2583f67f5b7d312468"
+      },
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,exact},23},{{init_mfa,exact},23},{{spawn_fun,exact},23},{{spawn_mfa,exact},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "6136a973e769ab703894242586612a0521fefcd3c19591569bc24061c6f88e47",
+      "rows": 138,
+      "exact": 138
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "b3d5bf6d14e66e80547676329df9b89d38d1cec67d0abb2583f67f5b7d312468"
+      },
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,exact},23},{{init_mfa,exact},23},{{spawn_fun,exact},23},{{spawn_mfa,exact},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "6136a973e769ab703894242586612a0521fefcd3c19591569bc24061c6f88e47",
+      "rows": 138,
+      "exact": 138
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "c78f1f0e8de660440000791f1cd51ddf8c5d1f9e5a090ac66024159f32b8975d",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "acc6ad93027d4c46257a03284b74d20152b60b5439034249be3ffffa698cc73f",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary observer expected normal",
+      "stderrSha256": "c78f1f0e8de660440000791f1cd51ddf8c5d1f9e5a090ac66024159f32b8975d",
+      "rows": 138,
+      "exact": 46
+    }
+  ],
+  "dynamic-trace": [
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "730ac2583133c2adece0dbb4207cc68ca829ada00b2eca6dc2707ac5b43b0c19",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "managed",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "730ac2583133c2adece0dbb4207cc68ca829ada00b2eca6dc2707ac5b43b0c19",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "442340e2610ea41314c2fb7a38af673ac0305c90dd98a166151e0cf7ea2ff1a2"
+      },
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,exact},23},{{init_mfa,exact},23},{{spawn_fun,exact},23},{{spawn_mfa,exact},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "0a7cd005c1655b1866d1aad8ba1d811e2185a107ac078346b648401f47eda382",
+      "rows": 138,
+      "exact": 138
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "lane": "beam",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {
+        "proc_pause.beam": "442340e2610ea41314c2fb7a38af673ac0305c90dd98a166151e0cf7ea2ff1a2"
+      },
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,exact},23},{{init_mfa,exact},23},{{spawn_fun,exact},23},{{spawn_mfa,exact},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "0a7cd005c1655b1866d1aad8ba1d811e2185a107ac078346b648401f47eda382",
+      "rows": 138,
+      "exact": 138
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 1,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "c7b8f06e0461cab9d29bcfbf88da897fe75b5536fa48a5e0c5c2cf55235f65e7",
+      "rows": 138,
+      "exact": 46
+    },
+    {
+      "profile": "dynamic",
+      "configuration": "Release",
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "lane": "strict",
+      "workers": 2,
+      "source": "2a01593cb959bcaaf0fdbfb44d0cbb1c5b5032f90ff652e980020a4df715b2fa",
+      "probe": "6515a4daa501dd86db16ea523761f876f8e8a6c2bc215a9bb246abf84240a8e4",
+      "oracle": "ea002ed9ce8b7b1a65c31948938b4a6a41d38b731e78674ca8500fd43e915e78",
+      "verifier": "1a338a6232a8970effe6ef2f3f9fd7db60a95b0018206202934948fce8a0167f",
+      "images": {},
+      "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+      "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+      "summary": [
+        "[{{hibernate,exact},23},{{init_fun,{heap_words,-4}},23},{{init_mfa,{heap_words,-4}},23},{{spawn_fun,{heap_words,-4}},23},{{spawn_mfa,{heap_words,-4}},23},{{wake_up,exact},23}]"
+      ],
+      "analyzer": "913606cf0467fa3b5e9ed44b33391e958edb1b06f623bd5e3a10d89434324954",
+      "dictionaryProbe": "4a83625711f871e0614ddd2ce5afc9bcd5a6ed03d21a083cb07b7b7f2ec18a24",
+      "oracleHomes": "[{'$initial_call',1},{'$ancestors',0},{kept,6},{'$process_label',0}].",
+      "workerHomes": [],
+      "observerFailure": "dictionary key 8 has 8 observed homes [0,1,2,3,4,5,6,7]",
+      "stderrSha256": "c7b8f06e0461cab9d29bcfbf88da897fe75b5536fa48a5e0c5c2cf55235f65e7",
+      "rows": 138,
+      "exact": 46
+    }
+  ]
+}

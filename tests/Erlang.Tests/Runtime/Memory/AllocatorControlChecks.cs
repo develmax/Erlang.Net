@@ -62,7 +62,9 @@ internal static class AllocatorControlChecks
                 await Check(Tuple(allocator, threshold, I(UpperUnsupportedThreshold)));
 
                 bool adjustable = name is AllocatorBackendNames.Ets or AllocatorBackendNames.Standard
-                    or AllocatorBackendNames.Literal or AllocatorBackendNames.LongLived;
+                    or AllocatorBackendNames.Literal or AllocatorBackendNames.LongLived or AllocatorBackendNames.Driver
+                    or AllocatorBackendNames.ProcessHeap or AllocatorBackendNames.Binary
+                    or AllocatorBackendNames.Temporary or AllocatorBackendNames.ShortLived or AllocatorBackendNames.FixedSize;
                 await Check(Tuple(allocator, threshold, I(MinimumThreshold)), accepted: adjustable);
                 await Check(Tuple(allocator, threshold, I(TuningRequest)), accepted: adjustable);
                 await Check(Tuple(allocator, threshold, new Integer(ulong.MaxValue)), accepted: adjustable);

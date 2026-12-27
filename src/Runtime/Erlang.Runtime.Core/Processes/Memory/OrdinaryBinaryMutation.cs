@@ -1,8 +1,6 @@
-using System.Runtime.InteropServices;
-
 namespace Erlang;
 
-internal sealed unsafe class OrdinaryBinaryMutation : IDisposable
+internal sealed class OrdinaryBinaryMutation : IDisposable
 {
     internal OrdinaryBinaryBacking Owner { get; }
     internal nint Expected { get; }
@@ -42,6 +40,6 @@ internal sealed unsafe class OrdinaryBinaryMutation : IDisposable
     public void Dispose()
     {
         nint value = Interlocked.Exchange(ref replacement, 0);
-        if (value != 0) NativeMemory.Free((void*)value);
+        if (value != 0) Owner.Runtime.BinaryStorage.Release(value);
     }
 }

@@ -180,6 +180,7 @@ internal sealed partial class ProcessTermHeap
         using (borrow)
         {
             invocation.TrackSpawnDispatch(borrow);
+            invocation.TrackBeamDispatch(borrow);
 
             return await function.InvokeHeapBody(context, arguments).ConfigureAwait(false);
         }

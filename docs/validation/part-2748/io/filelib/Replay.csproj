@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Replay.cs;Host.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Filename/FilenameContract*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Filelib/FilelibContract*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Filelib/FilelibTestTree.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/Os/OsContract*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ReleaseRoot)' == ''">
+    <ProjectReference Include="$(RepositoryRoot)/src/Otp/Managed/Erlang.Otp.Kernel/Erlang.Otp.Kernel.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ReleaseRoot)' != ''">
+    <Reference Include="$(ReleaseRoot)/Erlang.Runtime.dll" Private="false" />
+    <Reference Include="$(ReleaseRoot)/Erlang.Runtime.Beam.dll" Private="false" />
+    <Reference Include="$(ReleaseRoot)/Erlang.Otp.Kernel.dll" Private="false" />
+    <Reference Include="$(ReleaseRoot)/Erlang.Terms.dll" Private="false" />
+    <Reference Include="$(ReleaseRoot)/Erlang.Serialization.dll" Private="false" />
+    <Reference Include="$(ReleaseRoot)/Erlang.Beam.Format.dll" Private="false" />
+  </ItemGroup>
+</Project>

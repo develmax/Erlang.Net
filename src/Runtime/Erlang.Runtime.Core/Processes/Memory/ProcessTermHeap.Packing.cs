@@ -22,11 +22,13 @@ internal sealed partial class ProcessTermHeap
             Dictionary<ProcessTermSlab, int> indices,
             long liveAndStack,
             ulong requested,
-            int continuations
+            int continuations,
+            bool hibernate,
+            bool keepFrames
         )
         {
-            if (heap.BeamStack is null || heap.MinimumHeapWords > ProcessTermNames.LastFibonacciSlabWords
-                || requested > ProcessTermNames.LastFibonacciSlabWords)
+            if (!hibernate && (heap.BeamStack is null || heap.MinimumHeapWords > ProcessTermNames.LastFibonacciSlabWords
+                || requested > ProcessTermNames.LastFibonacciSlabWords))
                 return false;
 
             int first = -1;
@@ -38,6 +40,23 @@ internal sealed partial class ProcessTermHeap
                 if (first < 0 && slab != heap.promotionSpace) first = i;
             }
             if (first < 0) return false;
+            if (hibernate)
+            {
+                // erl_gc.c garbage_collect_hibernate includes the entire
+                // retained stack. Managed frames and Y slots are already
+                // charged in liveAndStack. BEAM return addresses are separate.
+                // Only hibernate/0 may keep those frames here. Its caller
+                // already owns the saved return address. hibernate/3 must
+                // create a fresh continuation after discarding the stack.
+                int sleepReserve = keepFrames && (heap.ManagedStackWords != 0 || continuations != 0)
+                    ? ProcessMemoryLayout.ReservedHeapWords : HibernateReserve;
+                if ((!keepFrames && (heap.ManagedStackWords != 0 || heap.BeamStackWords != 0 || continuations != 0))
+                    || continuations < 0 || liveAndStack + continuations > ProcessTermNames.LastFibonacciSlabWords - sleepReserve)
+                    return false;
+                firstYoungSize = checked((int)liveAndStack + continuations + sleepReserve);
+
+                return PackInto(indices, first, firstYoungSize);
+            }
             ulong reserve = (ulong)(ProcessMemoryLayout.ReservedHeapWords + continuations);
             ulong before = (ulong)(heap.occupiedWords + heap.ManagedStackWords + heap.BeamStackWords) + reserve;
             ulong after = (ulong)liveAndStack + requested + reserve;
@@ -55,8 +74,14 @@ internal sealed partial class ProcessTermHeap
 
             if (size > ProcessTermNames.LastFibonacciSlabWords)
                 return false;
+
+            return PackInto(indices, first, (int)size);
+        }
+
+        private bool PackInto(Dictionary<ProcessTermSlab, int> indices, int first, int size)
+        {
             packedIndex = first;
-            packedSize = (int)size;
+            packedSize = size;
             reservations[first] = 1;
             for (int i = 0; i < heap.slabs.Count; i++)
             {

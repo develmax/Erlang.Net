@@ -3,6 +3,7 @@ namespace Erlang;
 internal static class RuntimeBootstrapSystemInfo
 {
     internal const string OsType = "os_type";
+    internal const string OsVersion = "os_version";
     internal const string WordSize = "wordsize";
     internal const string DebugCompiled = "debug_compiled";
     private const string Windows = "win32";
@@ -40,6 +41,11 @@ internal static class RuntimeBootstrapSystemInfo
                 : RuntimeBootstrapBuildInfoNames.Optimized);
         else if (query is Atom { Name: RuntimeBootstrapBuildInfoNames.SmpSupport })
             result = CoreModules.Boolean(true);
+        else if (query is Atom { Name: OsVersion })
+        {
+            var version = Environment.OSVersion.Version;
+            result = Term.Tuple(Term.I(version.Major), Term.I(version.Minor), Term.I(Math.Max(0, version.Build)));
+        }
         else if (query is Atom { Name: OsType })
             result = OperatingSystem.IsWindows() ? Term.Tuple(Term.A(Windows), Term.A(WindowsNt))
                 : OperatingSystem.IsLinux() ? Term.Tuple(Term.A(Unix), Term.A(Linux))

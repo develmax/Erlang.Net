@@ -1,0 +1,290 @@
+{
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "base": "b5419b79e63377e28918146135dcbe47a87874f6",
+  "tree": "8ea117f08f7bd781cdf71fc8d0ec311c99981c67",
+  "patch": "a655877739e1bacc0f211036d9a29b2c16a1943c5559b8996d663dfade39f3d6",
+  "previous": "6b936bb3926ffe243cf14cd89c11f3633c78ec5bf5c097fad5e9d48a04ee24d1",
+  "beforeRuntime": "3c25b1fc58b26b257d747fa16eab025949dc4945e08d9b29c957fa51e83432e3",
+  "afterRuntime": "2e187eb4e031ccc228c26cba677b24410934e4e9cd91a628e11f3d40e9f32092",
+  "inputAssemblies": {
+    "Erlang.Runtime.dll": "2e187eb4e031ccc228c26cba677b24410934e4e9cd91a628e11f3d40e9f32092",
+    "Erlang.Runtime.Beam.dll": "288fb2535cd12569962981c9454bdfb6d0552c176bf7237d4d3a192ad3ed0c20",
+    "Erlang.Otp.Stdlib.dll": "be40282ba57c8f616be75f8afd485f2acb4d5e83fe7c6b95f142e3d29b01e21f",
+    "Erlang.Otp.Kernel.dll": "29ff42ece8d898784b34c02fb29538e7e82ecc8a4b213dbc462d2609705743fe",
+    "Erlang.Terms.dll": "210a8631fabea3908f563b1ccd5360f36e8228cc88694216f3d302924bb649f7",
+    "Erlang.Serialization.dll": "811e51f1a49985d8f1c2a56d9a3a167a10943f1b2e4439131e0744c222ee0deb",
+    "Erlang.Beam.Format.dll": "eab46cc5b6771db4df6cd02e0228694821981c62573c1a814abe35ec1cea3650",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "testsDll": "74f1de0a275e9e56af51e9797a15238fd7a82620477b2f7e45cf25b35502a73e",
+  "observationDll": "57afcf521eae7cd34104471f7b2078bd9faf154acdfa5db37673c84649845af8",
+  "controls": [
+    "hostCopy827",
+    "immediateDiscovery",
+    "allocationLiteralChildren",
+    "sourceLocation146",
+    "literal800",
+    "lifetime801",
+    "empty803",
+    "tokenLiteral814"
+  ],
+  "selected": 295,
+  "passed": 295,
+  "failed": [],
+  "linkedRoutesIdentical": true,
+  "pureRoutesIdentical": true,
+  "mixedMasks": 8,
+  "warmMedians": {
+    "wall": {
+      "before": 4834.6881,
+      "after": 5765.8053,
+      "changePercent": 19.26
+    },
+    "cpu": {
+      "before": 8523.4375,
+      "after": 9789.0625,
+      "changePercent": 14.85
+    },
+    "bytes": {
+      "before": 1771937496.0,
+      "after": 1707911860.0,
+      "changePercent": -3.61
+    },
+    "openBytes": {
+      "before": 514233956.0,
+      "after": 490873236.0,
+      "changePercent": -4.54
+    },
+    "positionBytes": {
+      "before": 444619136.0,
+      "after": 439890152.0,
+      "changePercent": -1.06
+    }
+  },
+  "alternatingMedians": {
+    "wall": {
+      "medians": {
+        "A": 4878.793975,
+        "B": 4856.703575
+      },
+      "processValues": {
+        "A": [
+          4485.944,
+          4863.58325,
+          4894.0046999999995,
+          5020.48885
+        ],
+        "B": [
+          5271.81045,
+          4684.65355,
+          4821.28575,
+          4892.1214
+        ]
+      },
+      "medianChangePercent": -0.453,
+      "pairedChangePercent": [
+        17.518,
+        -3.679,
+        -1.486,
+        -2.557
+      ],
+      "pairedMedianPercent": -2.022,
+      "reducedPairs": 3
+    },
+    "cpu": {
+      "medians": {
+        "A": 8421.875,
+        "B": 8523.4375
+      },
+      "processValues": {
+        "A": [
+          7890.625,
+          8468.75,
+          8375.0,
+          8820.3125
+        ],
+        "B": [
+          9171.875,
+          8195.3125,
+          8523.4375,
+          8523.4375
+        ]
+      },
+      "medianChangePercent": 1.206,
+      "pairedChangePercent": [
+        16.238,
+        -3.229,
+        1.772,
+        -3.366
+      ],
+      "pairedMedianPercent": -0.729,
+      "reducedPairs": 2
+    },
+    "bytes": {
+      "medians": {
+        "A": 1754701538.0,
+        "B": 1692657294.0
+      },
+      "processValues": {
+        "A": [
+          1760308544.0,
+          1754809144.0,
+          1754593932.0,
+          1754562956.0
+        ],
+        "B": [
+          1692692720.0,
+          1692485248.0,
+          1692621868.0,
+          1698942644.0
+        ]
+      },
+      "medianChangePercent": -3.536,
+      "pairedChangePercent": [
+        -3.841,
+        -3.552,
+        -3.532,
+        -3.17
+      ],
+      "pairedMedianPercent": -3.542,
+      "reducedPairs": 4
+    },
+    "openBytes": {
+      "medians": {
+        "A": 505888954.0,
+        "B": 483345362.0
+      },
+      "processValues": {
+        "A": [
+          507637364.0,
+          505824664.0,
+          505806256.0,
+          505953244.0
+        ],
+        "B": [
+          483198524.0,
+          483345636.0,
+          483345088.0,
+          485226000.0
+        ]
+      },
+      "medianChangePercent": -4.456,
+      "pairedChangePercent": [
+        -4.814,
+        -4.444,
+        -4.441,
+        -4.097
+      ],
+      "pairedMedianPercent": -4.442,
+      "reducedPairs": 4
+    },
+    "positionBytes": {
+      "medians": {
+        "A": 445079304.0,
+        "B": 440292086.0
+      },
+      "processValues": {
+        "A": [
+          446651620.0,
+          444989292.0,
+          445029628.0,
+          445128980.0
+        ],
+        "B": [
+          440055720.0,
+          440254176.0,
+          440329996.0,
+          441973496.0
+        ]
+      },
+      "medianChangePercent": -1.076,
+      "pairedChangePercent": [
+        -1.477,
+        -1.064,
+        -1.056,
+        -0.709
+      ],
+      "pairedMedianPercent": -1.06,
+      "reducedPairs": 4
+    }
+  },
+  "buildLogs": {
+    "leaf-runtime-1.log": "b0ac552ea4ba14702c7ac65c5c62d2d441cdc6a9697e3633773ee8d68254ecb5",
+    "leaf-observations-1.log": "b939d2962478174a51844fd3cf985a0cbd1c40c7f17bc9d21ea1a69b1c0f1976",
+    "leaf-release-1.log": "6c92b8b4d6455c9734c0bc835850f3f4441dd15e01faee42c5a4d0bdc05839e8"
+  },
+  "scope": [
+    "Windows .NET 10",
+    "No MFA credit",
+    "No 10,000 worker pass inferred",
+    "2 logical processors"
+  ],
+  "files": {
+    "after-profile.json": "863cca2555df3751a9c9ae6a734424484e129dd0322001be083c5ff933a24e61",
+    "after-test-0.json": "9a48fa0676793e4c7e78fad985c9cdd7169ae8a807a1e7b86985a59c63c258a3",
+    "after-test-1.json": "c2288992c939efcbdf2de2d2d45ab97921920e01a395d7f196cd67328bc69c64",
+    "after-test-2.json": "d491d2786e2bf13e399002db1663138dce2a44ada37403f3d569ce57216b5ddf",
+    "alternating-0-0.json": "3de250a9e4cb9699de21dcf80998752ec23df9c4a0fce365979c0acda35cf46c",
+    "alternating-0-1.json": "074719016d481cdcc8a7f1222fdb5d79e501f00b7c7cac915b42d4d017c9c5b1",
+    "alternating-0-2.json": "64695d7d8733a387ee85249fd2ae04d3406718072db06e8c434d32b692873ab1",
+    "alternating-1-0.json": "0e56247be80f0e13dc3f735c8996ed0eba662d1b0e5adfa8a9368e82d43f1c29",
+    "alternating-1-1.json": "cdc49645f8a856b322e103239500c73dd1d65a7f7bbaf77babc6d57abf8202c7",
+    "alternating-1-2.json": "bd2200350b7ca13f74e29f436ea54bdecda8b3a5c901f9a542dc4dad5df661e2",
+    "alternating-2-0.json": "73680886d5376193d5361a86c575362bfed6f14c3d13701f1878f665f7a511fb",
+    "alternating-2-1.json": "a117062f0a3e3352d9b6a04c9ed1b814ef75483acaf3d99ebe3339a07fc77b24",
+    "alternating-2-2.json": "473fd19e1710da6738ef0fa73c7542295444adf8af330142c2811f9abfec15d4",
+    "alternating-3-0.json": "62c11a2eaefc35631b71e6d66af715c44e62643276a014b585642e7a906ca856",
+    "alternating-3-1.json": "b90e99de0c55ebc15ddb2dd0a56f328a32d692b2c01d7acbe1a0f50580523167",
+    "alternating-3-2.json": "06c525a65aec581a73be6247996b33a37bcd6360952b01efbf36cf9159b633c0",
+    "alternating-4-0.json": "3d1bbf7789b7ff1498f29f9794f9b14fa8feebe86d70f2874ae4322678110e0e",
+    "alternating-4-1.json": "25ab9261b88e13da0b24d21869859378e7a030e739d55d8b34a925ae65dd1e18",
+    "alternating-4-2.json": "afd1b853d674db40570f4f9c922a2181e49c27f73a137be4b72d0b14cddbdbd7",
+    "alternating-5-0.json": "12e3175d7a3f186a77af48d8a15078a47d768676689151a64ede40bd6064e0e3",
+    "alternating-5-1.json": "dffc1175caad725e8ec4b43457418e61e8510a7f6ae99e3471a24bd567434a7b",
+    "alternating-5-2.json": "809de93b87ff7bd62b74c2d13e2842fa19dff804ef9ead1ebc3ffb510c54af80",
+    "alternating-6-0.json": "4767e611d6f8e398f26cc550cd51149c6f37a4f129e2932482e7b2fbb72133cb",
+    "alternating-6-1.json": "5b54b0f9bba592f0840e878f0b0218a0214c18be39bfab5278072a93736ac3e0",
+    "alternating-6-2.json": "9f5efe33807d2e30d9a58970c0cd2b30c6582c96ffce83bed845362eaddf807d",
+    "alternating-7-0.json": "e093ded65f9c579685022d3c2e9cc4047008b1630ab558f2b0f6a4791ec00ad4",
+    "alternating-7-1.json": "ea4cfce23a6a8c81c80acd472d889b5eae084b911a3775ac67d2568bae19e41b",
+    "alternating-7-2.json": "c5460442c64a30e78a2b12534b35e8413d1702fb94c06ad19a3cb3a6b2861606",
+    "alternating-runs.json": "cbce4990ea5804e45b89e3f5ccc09f6f2f4c6267307cc250e7da38c3ee680b2a",
+    "alternating-summary.json": "c74972c0a4227f261a51a7eea1f871e0fd468432b2a66682018b5887f088d198",
+    "alternating-summary.py": "c732689d18505f90ac5f2975af0d80dae7bdec05c75533e0069573e0d3589909",
+    "alternating.py": "4468c1c478cc8b6c86b7acca40c06b184f3f98b0e088bdb2b9fb01bd7c1f5054",
+    "before-profile.json": "42f4ad0d83015b18bd06059cd3883e6f931ee9dc1d11e86a74d0a6edcc55f2f2",
+    "before-test-0.json": "cf2ebcf88de98eaa0cce3997e4296e240740131953995580f7d4dbe3c16e24b0",
+    "before-test-1.json": "6c74e919bb9404821248e9e7e54daf50d8f41f3963cabff150a6df27a6dca9ab",
+    "before-test-2.json": "9cca6286a83f81d35dda136b56576e9689c4ef6aa1774b3b29b748375fd3bb96",
+    "Entry.cs": "fa3b1b18f6c3d8bd9ef740d7238feb3da3d6e11635773eef98d9b6fea6f24e75",
+    "FINDINGS.md": "fe10f498fa044e76445e3222ea6ada146745e9214adbafd84213674ee702b189",
+    "focused.json": "2a58b7d248ee003c73f1ca4678829ad1c7c3db08c5f6e72221fd6a3aaf99fbee",
+    "ImmediateLeafChecks.cs": "adc60a2692bc8b9aa8f765d717edc249cdfaba35fe649a0711fe5e5f3adf70ca",
+    "ImmediateLeafNames.cs": "96987d7886cf50cd83c346793a2c4d1a90de5fe56eb13022989046a66663053d",
+    "leaf-controls-1.log": "648a80f1ee799022246ff8c5056b4ab0facae3885a4c84238bdb7c6e0926acad",
+    "leaf-costs-initial.json": "361ea1c8480ea3ca70d2eaa10c72a857e953cf78130f737317269449d29b185e",
+    "leaf-costs-pair.json": "5a1dcfe8786b6a4ab495cee7355737b6176a8e3b961be43f43e9941e073ad0e1",
+    "leaf-probe-1.log": "b990300d6cdcf4938e91e4356c210e30ebf3b9a94bbd835cad116fe6ead8753c",
+    "leaf-probe-2.log": "7da430e405cfa4e83c7b50a563bf00b1f1533bf4bd3425a7c4e018167a124888",
+    "leaf-tree-1.txt": "513e8cbb087c71b7439bb381ed424f9b8dc2c127dc77f39d37fca8ffb64b08e7",
+    "Leaf.csproj": "6158b193420a2b15acd60ed99539aa2d04011ae6459e2a67539cdf0517a72f36",
+    "linked.json": "1b1b353bec1ae80a72f3e812d15e070d12be45a01a486f27fc5c1cdf89e9fc9b",
+    "mixed.json": "76a5a3b838d0dcb39e7da85ed37095600f1adca5118df8ae229fb75ee7a58a4e",
+    "Profile.cs": "e6a13557af4c96119345e292cad00aa6a6d7ba91fb311cb4e7adbebebffaa1c0",
+    "Profile.csproj": "6be54cb4bf718d496b65e972b37d26028cfa9b712ac3848aa9afe9bc87d6f27b",
+    "profile.py": "49a42e1dea10398fb3e54ff03cb4bb1c717a846fe85070534b3751400bb3a56c",
+    "profiles.json": "9c52229e2fd375ff9bb3b057e7c19eb534a04000b9709165da74f8de34d052f4",
+    "pure.json": "706666d6cd28629d35d54d305ac1eae63c887ce86e5ec9e37917b4d78fe91f62",
+    "README.md": "0f89e6c7ded3b0a75cbe1998118d7cd9cebb34b4a5731145153bc1d17e211369",
+    "registration-0.json": "1fdf937acf32f85c62afebc1b430a43cfd6d9f5810c47896225ff03c996621fe",
+    "registration-108.json": "daf27a7d1104e41d8ba8020b85c7dca29b93c12c5e44444dcecc10e5007a8fb4",
+    "registration-162.json": "67058f01c593098578b63ef98e15611cda824b695167f3ce41e101fb1cafe227",
+    "registration-216.json": "5b08e35ef85685dccd8a41171c735484d0e77156212c6a10edaf7ec4877878a9",
+    "registration-270.json": "082057a5f11329ac2a297ed90304ff1d006ce9a20d74e34284caf971e87ceca0",
+    "registration-54.json": "7b774e1bcc69b07cee8fc3949ce30051de3e78e3d40603e7ff1dca949f5aae1a",
+    "Replay-Leaf.ps1": "c17b537b6df5c6a3b2bd4b948b44b04109136720f24fc8f0d3a4c0cd641308d1",
+    "roster-inputs.json": "b52bda05df9515721c01de9c9e823d2e88d2070739c24b2cfa469401345c3b45",
+    "sources.json": "24a0b99fb0c45e5be44ffa3757cf6d307d00bfa77109de903a7af2517724f287"
+  }
+}

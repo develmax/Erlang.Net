@@ -19,11 +19,13 @@ internal sealed unsafe partial class NifNativeAllocationOwner
 
             // This actual pointer->size table is also the source of real
             // reallocate/free ownership validation. No shadow Term graph.
-            return owned.Values.Select(size => new AllocatorBlockWindow(
+            return owned.Select(item => new AllocatorBlockWindow(
                 AllocatorBackendNames.Driver,
                 AllocatorGatherNames.NifType,
                 Term.A(module),
-                BackingRequest(size)
+                BackingRequest(item.Value.Size),
+                item.Value.Carrier,
+                item.Value.Carrier?.Offset(item.Key) ?? 0
             )).ToArray();
         }
     }

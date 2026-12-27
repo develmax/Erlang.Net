@@ -2,6 +2,9 @@ namespace Erlang.Tests;
 
 internal static class EmptyLiteralProofNames
 {
+    internal const string ConstructionType = "Erlang.ProcessTermConstruction";
+    internal const string ContainsMethod = "Contains";
+    internal const string Mode = "allocationLiteralChildren";
     internal const string Heap = "TermHeap506";
     internal const string Enter = "Enter";
     internal const string Reserve = "Reserve";
@@ -13,6 +16,10 @@ internal static class EmptyLiteralProofNames
     internal const string Proof = "HasEmptyLiteralCapture200";
     internal const string CaptureType = "Erlang.ModuleLiteralRoots";
     internal const string Capture = "Capture801";
+    internal const string AllocationCapture = "CaptureAllocationChildren";
+    internal const string ConstructorAtom = "literal_constructor";
+    internal const string Intrinsic = "CanonicalEmptyTuple803";
+    internal const string ConstructorCosts = "literal constructor profile={0} direct={1} synthetic={2}";
     internal const string Gate = "Gate";
     internal const string Set = "SetLocalGraph507";
     internal const string TokenType = "Erlang.SequenceTraceToken";

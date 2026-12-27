@@ -1,0 +1,110 @@
+{
+  "source": {
+    "capture.escript": "A4F2D02C6AF61E67E0E3C2570D5E09C05FC7951A8BC624B2E539C53480A4FB7F",
+    "pending_name_probe.erl": "8BC88FECF17BDF3709333AE1F90EFBCF5A2F60633D37458BE38CEDC25A2AF677",
+    "pending_name_target.erl": "C583C0A360324953546137D30DCAFE0D8D83F901AA79AC55FB029B736A47F52D",
+    "PendingName.csproj": "D31E6B30F959309DF714EB776B6D0CA82BC7B000631AB9AF042EC51C59E15A38",
+    "Program.cs": "5269E50A57CB7855FA084B4388EE3E31711D0922E97750637A1CA2FE2823DB12",
+    "run.py": "39ED5DF3C41894CA054C7E0455C82CF4D6F7FCA3EA364378D3ACB2B7297FA3AC"
+  },
+  "baseline": {
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "EB03A6C04087D2F1F2FAABF11B841D9681DE8BFFDC7B3CE72B639B28A86236C3",
+      "Erlang.Otp.Behaviours.dll": "7E61F9A1C0C14092E7C4A28662F72DB9EA8AAA1D2A9B6DCBB2D07C4C45CA1F13",
+      "Erlang.Otp.Kernel.dll": "B9047A95E7F4AF7F7D9F94E37F57FFF35518942DDFC63A47ABC19FAF405BBC49",
+      "Erlang.Otp.Stdlib.dll": "A9C71EF10387BF276142FC943484FFA77D24AC4D3CBFC1D15BA6FD9EC4622AE8",
+      "Erlang.Runtime.Beam.dll": "B212D2601BCFAD8BD02E1FCE38E8893ADD03B89C0F7126D1A0C84A4F61A6AFD8",
+      "Erlang.Runtime.dll": "9463B5EE3942E9403BE2CA4DFD35FAF8AF235247D42CDBC6C44FBC77EC1E3754",
+      "Erlang.Serialization.dll": "2596A47F54012DADFBA48016D95C3C682FA2EAD7D3528D0529BE0FF85F7098E9",
+      "Erlang.Terms.dll": "52F0BFC137B18C7625711531E175F1835DACA61715850E5526FFEC321393CF1B"
+    },
+    "observed": "NifImageAdmissionException (PendingCurrentAmbiguous)",
+    "source": "9BB1153C0C441C23376B0529CF75110824C48492DB9D93BC4C712590CD586DFB",
+    "oracle": {
+      "expected.etf": "EA2FD0370A31241B82ABDF1B97191A881F4A6D72598AAB1B08FDC34F03024CE4"
+    }
+  },
+  "unequalPaths": {
+    "observed": "Drive letter case differed in the inputs. OTP filename:join lowercased the drive.",
+    "mismatchingByteOffsets": [
+      68,
+      274,
+      480,
+      686
+    ],
+    "evidence": {
+      "actual.etf": "838F81D49C67D1D20FBAF1E40D171905B51ED0A438BD2FA19712DD934BB2E81F",
+      "expected.etf": "1F32C07B52FE545E28659A9B35F7FCC1CB51DAC6E8353C9105C06560D96982DA"
+    }
+  },
+  "after": {
+    "otp": "29.2.1",
+    "dependencies": {
+      "Erlang.Beam.Format.dll": "eb03a6c04087d2f1f2faabf11b841d9681de8bffdc7b3ce72b639b28a86236c3",
+      "Erlang.Otp.Behaviours.dll": "80a9d58c6dfb827d00094649feb7e6f21f9c6c36863364a270479dfab37d4e76",
+      "Erlang.Otp.Kernel.dll": "08d2b201952c891f85332053b251d60b1be7c50ff70f7f7a74214df38976dfca",
+      "Erlang.Otp.Stdlib.dll": "602d46b970c63f1013ad8a1462644ad970c1a03345cbe1636d0ebfe67c13cb15",
+      "Erlang.Runtime.Beam.dll": "f329f1b7abf6c07d25dfb0fc165806fac6b9461c01796cbb6c50f9f8dd0e2b7f",
+      "Erlang.Runtime.dll": "5319363c74e9fb9a7aaf3c6029f447d2cce099879e41bb1b4aefa3735b3e503c",
+      "Erlang.Serialization.dll": "2596a47f54012dadfba48016d95c3c682fa2ead7d3528d0529be0ff85f7098e9",
+      "Erlang.Terms.dll": "52f0bfc137b18c7625711531e175f1835daca61715850e5526ffec321393cf1b"
+    },
+    "cases": [
+      {
+        "publish": false,
+        "otpSchedulers": 1,
+        "phases": 4,
+        "attempts": 12,
+        "hashes": {
+          "actual.etf": "c853395ac5ea85c8df92b5c897b1b45c748da6e8eecb34c4140a4fe3903fdc9b",
+          "expected.etf": "c853395ac5ea85c8df92b5c897b1b45c748da6e8eecb34c4140a4fe3903fdc9b",
+          "first.beam": "93a2b970e2054514a749486ae2581c3a492f226511842f8c9c26ca3a653f7cc0",
+          "next.beam": "ed31ca17833a04cfc8ac8b940d3cf05cfb68bfc091a8a8c0c9c2eeaa327c9d5e",
+          "probe.beam": "7d5a4725ca12d507d1100c9afd6846c9841903c5c75ccc9818aa4777977c18f2"
+        }
+      },
+      {
+        "publish": true,
+        "otpSchedulers": 1,
+        "phases": 4,
+        "attempts": 12,
+        "hashes": {
+          "actual.etf": "5205f6094b8efc48c0c33db242ffa0a18ea4f2fd39562421a274141b15dbc51a",
+          "expected.etf": "5205f6094b8efc48c0c33db242ffa0a18ea4f2fd39562421a274141b15dbc51a",
+          "first.beam": "93a2b970e2054514a749486ae2581c3a492f226511842f8c9c26ca3a653f7cc0",
+          "next.beam": "ed31ca17833a04cfc8ac8b940d3cf05cfb68bfc091a8a8c0c9c2eeaa327c9d5e",
+          "probe.beam": "7d5a4725ca12d507d1100c9afd6846c9841903c5c75ccc9818aa4777977c18f2"
+        }
+      },
+      {
+        "publish": false,
+        "otpSchedulers": 2,
+        "phases": 4,
+        "attempts": 12,
+        "hashes": {
+          "actual.etf": "91b82066318ca74e157a648a31bd96cc6cc6e5cd08a92c3275d351609049dd84",
+          "expected.etf": "91b82066318ca74e157a648a31bd96cc6cc6e5cd08a92c3275d351609049dd84",
+          "first.beam": "93a2b970e2054514a749486ae2581c3a492f226511842f8c9c26ca3a653f7cc0",
+          "next.beam": "ed31ca17833a04cfc8ac8b940d3cf05cfb68bfc091a8a8c0c9c2eeaa327c9d5e",
+          "probe.beam": "7d5a4725ca12d507d1100c9afd6846c9841903c5c75ccc9818aa4777977c18f2"
+        }
+      },
+      {
+        "publish": true,
+        "otpSchedulers": 2,
+        "phases": 4,
+        "attempts": 12,
+        "hashes": {
+          "actual.etf": "ded7bafee6297cb1dadfb15da38d08563eb7ba1504af6b6a02fcb24627b61667",
+          "expected.etf": "ded7bafee6297cb1dadfb15da38d08563eb7ba1504af6b6a02fcb24627b61667",
+          "first.beam": "93a2b970e2054514a749486ae2581c3a492f226511842f8c9c26ca3a653f7cc0",
+          "next.beam": "ed31ca17833a04cfc8ac8b940d3cf05cfb68bfc091a8a8c0c9c2eeaa327c9d5e",
+          "probe.beam": "7d5a4725ca12d507d1100c9afd6846c9841903c5c75ccc9818aa4777977c18f2"
+        }
+      }
+    ],
+    "nativeLibraryExecuted": false,
+    "scope": "Two failed opens and one malformed argument in each phase. The existing image file cannot be a directory."
+  },
+  "test": "3EC057BABC9FCF510B7B99EA0696CB4EC86A5238E203AF0DA535B206759B0FD6"
+}

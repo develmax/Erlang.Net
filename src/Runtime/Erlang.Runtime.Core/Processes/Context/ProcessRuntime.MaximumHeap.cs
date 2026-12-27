@@ -25,6 +25,10 @@ public sealed partial class ProcessRuntime
         // allocation instruction already passed its GC budget check.
         if (!afterCollection && total > limit.Size)
             total -= Math.Min(total, context.UnoccupiedSlabWords);
+        // erl_gc.c has_reached_max_heap_size adds binary overhead to its
+        // local comparison only. reached_max_heap_size logs the original
+        // heap total, even when overhead alone made the request fail.
+        ulong reported = total;
         if (limit.Shared == true)
         {
             if (afterCollection) total += context.SharedBinaryWords;
@@ -52,7 +56,7 @@ public sealed partial class ProcessRuntime
                 var args = Term.List(
                     context.Self,
                     new Integer(limit.Size),
-                    new Integer(total),
+                    new Integer(reported),
                     CoreModules.Boolean(limit.Kill == true),
                     CoreModules.Boolean(true),
                     Term.I(context.Mailbox.Count),

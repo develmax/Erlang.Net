@@ -98,7 +98,24 @@ internal sealed partial class ProcessTermHeap
         ushort fullSweepAfter,
         ulong nextOld,
         ulong arenaLimit,
-        (ulong Words, int Continuations)? request
+        (ulong Words, int Continuations, bool Hibernate)? request
+    )
+        => CollectArenaWithFrames(
+            requestedMajor,
+            fullSweepAfter,
+            nextOld,
+            arenaLimit,
+            request,
+            false
+        );
+
+    internal ProcessTermCollection CollectArenaWithFrames(
+        bool requestedMajor,
+        ushort fullSweepAfter,
+        ulong nextOld,
+        ulong arenaLimit,
+        (ulong Words, int Continuations, bool Hibernate)? request,
+        bool keepFrames
     )
     {
         if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
@@ -126,12 +143,13 @@ internal sealed partial class ProcessTermHeap
             long completed = checked(completedCollections508 + 1);
             long totalReclaimed = checked(reclaimedPayloadWords508 + reclaimed);
             long totalReclaimedAllocation = checked(reclaimedAllocationWords567 + reclaimedAllocation);
-            ushort nextMinor = major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
+            ushort nextMinor = request is { Hibernate: true } ? minorCollections508
+                : major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
             // The guest budget still decides warnings and kills. If the native
             // copy would exceed the available words, sweep in place instead.
             // A packed all-live slab may still need a larger destination
             // to satisfy the instruction that requested this collection.
-            using var evacuation = CanCopy(major, dead.Length) || request is { Words: > 0 }
+            using var evacuation = CanCopy(major, dead.Length) || request is { Words: > 0 } or { Hibernate: true }
                 ? PrepareBudgetedEvacuation(
                     major,
                     marked,
@@ -139,7 +157,8 @@ internal sealed partial class ProcessTermHeap
                     arenaLimit,
                     scratch.Moves,
                     request,
-                    magicCollection
+                    magicCollection,
+                    keepFrames
                 ) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.
@@ -173,8 +192,12 @@ internal sealed partial class ProcessTermHeap
             if (sweepOffHeap) UpdateBinaryGenerations(major);
             reclaimedPayloadWords508 = totalReclaimed;
             reclaimedAllocationWords567 = totalReclaimedAllocation;
+            Hibernated = request is { Hibernate: true };
             runtime.Statistics.RecordVmCollection(reclaimedAllocation);
-            runtime.RecordGcParticipant(participant, reclaimedAllocation);
+            // erl_gc.c garbage_collect_hibernate bypasses the scheduler's
+            // ordinary GC totals. The physical VM sweep remains observable.
+            if (!Hibernated)
+                runtime.RecordGcParticipant(participant, reclaimedAllocation);
 
             // erl_gc.c gc_cost. A minor copies new survivors and promotions
             // once. An additional resize moves only the new young heap.

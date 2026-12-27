@@ -1,8 +1,19 @@
 namespace Erlang;
 
-internal static class ErlangApplyFunctionDispatch
+internal sealed class ErlangApplyFunctionDispatch : IManagedHibernateEntry
 {
-    internal static ValueTask<Term> Invoke(ProcessContext context, IReadOnlyList<Term> arguments)
+    internal static readonly ErlangApplyFunctionDispatch Instance = new();
+    int IManagedHibernateEntry.LiveArguments => ErlangApplySourceLocation.FunctionApplyArity;
+
+    internal ValueTask<Term> Invoke(ProcessContext context, IReadOnlyList<Term> arguments)
+    {
+        if (context.HasHibernateArguments && context.TryResumeApply(this, out var result))
+            return result;
+
+        return Dispatch(context, arguments);
+    }
+
+    private static ValueTask<Term> Dispatch(ProcessContext context, IReadOnlyList<Term> arguments)
     {
         Term[] values = Cons.Items(arguments[1]).ToArray();
         if (arguments[0] is FunctionTerm callback && callback.Arity != values.Length)

@@ -118,8 +118,10 @@ internal sealed partial class ProcessTracing
 
     private void ClearTraceLocal425()
     {
+        newProcesses = null;
         settings.Clear();
         patterns.Clear();
+        RefreshLocalEntries();
         sendPattern = null;
         receivePattern = null;
         traceSend = false;
@@ -190,6 +192,19 @@ internal sealed partial class ProcessTracing
     {
         if (key is not Atom { Name: InternalTraceNames.Session }) throw new TraceValidation(null);
         if (what is Pid target && !processes.ContainsKey(target)) return Term.A(InternalTraceNames.Undefined);
+        if (what is TupleTerm)
+        {
+            if (what is not TupleTerm { Items: [Atom module, Atom function, Integer arity] } ||
+                arity.Value < ProcessTraceParameters.MinimumMfaArity || arity.Value > ProcessTraceParameters.MaximumMfaArity)
+                throw new TraceValidation(null);
+
+            return Term.Tuple(
+                key,
+                arity.Value < 0 || arity.Value > int.MaxValue
+                ? Term.A(InternalTraceNames.Undefined)
+                : FunctionTraceSessions((module.Name, function.Name, (int)arity.Value))
+            );
+        }
         IEnumerable<TraceSessionState> all = namedSessions425.Where(state => state.Alive);
         var result = new List<Term>();
 
@@ -203,6 +218,7 @@ internal sealed partial class ProcessTracing
                     InternalTraceNames.Any => true,
                     ProcessTraceNames.Send => owner.traceSend,
                     ProcessTraceNames.Receive => owner.traceReceive,
+                    ProcessTraceNames.New or ProcessTraceNames.NewProcesses => owner.NewProcessSettings() is not null,
                     _ => throw new TraceValidation(InternalTraceNames.BadOption)
                 };
             if (what is Pid pid) return owner.Current(pid) is not null;

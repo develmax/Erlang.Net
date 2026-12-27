@@ -12,7 +12,7 @@ internal static partial class NativeBlockChecks
 
     private static int Extent(object array) => checked((int)(ulong)Get(array, Names.AllocatedBytes));
 
-    private static int Live(ProcessRuntime runtime, string pool) => (int)Get(Get(runtime, pool), Names.Live);
+    private static int Live(object owner, string pool) => (int)Get(Get(owner, pool), Names.Live);
 
     private static object Allocate(object owner, bool counters, ulong cells = Names.Cells)
     {

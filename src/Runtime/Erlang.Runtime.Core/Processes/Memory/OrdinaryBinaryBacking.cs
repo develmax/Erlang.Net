@@ -1,9 +1,7 @@
-using System.Runtime.InteropServices;
-
 namespace Erlang;
 
-// Source-only prerequisite candidate. Not activated until process-header,
-// graph-custody, runtime-drain and Host-export integration is reviewed together.
+// One native header and payload per backing. A shared carrier allocates
+// address space only. The backing and its leases still own the last free.
 internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBinaryStorage, IDisposable
 {
     private readonly object gate = new();
@@ -43,9 +41,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
             // Immutable backing bytes/capacity cannot change via Append.
 
             byte[] bytes = source.Buffer;
-            nuint size = checked((nuint)sizeof(OrdinaryBinaryHeader) + (nuint)bytes.Length);
-            selected = (nint)NativeMemory.AllocZeroed(size);
-            if (selected == 0) throw new OutOfMemoryException();
+            selected = AllocateBacking(runtime, bytes.Length);
             var header = (OrdinaryBinaryHeader*)selected;
             header->References = 1;
             header->OriginalSize = bytes.Length;
@@ -60,11 +56,14 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
         }
         catch
         {
-            NativeMemory.Free((void*)selected);
+            if (selected != 0) runtime.BinaryStorage.Release(selected);
             ticket.Complete();
             throw;
         }
     }
+
+    private static nint AllocateBacking(ProcessRuntime runtime, int capacity)
+        => runtime.BinaryStorage.Allocate(AllocatorGatherNames.BinaryType, checked((ulong)sizeof(OrdinaryBinaryHeader) + (ulong)capacity));
 
     internal nint BinaryPointer
     {
@@ -114,7 +113,7 @@ internal sealed unsafe partial class OrdinaryBinaryBacking : INativeWritableBina
         }
         if (freed != 0)
         {
-            NativeMemory.Free((void*)freed);
+            runtime.BinaryStorage.Release(freed);
             retired.TrySetResult();
             ticket.Complete();
         }

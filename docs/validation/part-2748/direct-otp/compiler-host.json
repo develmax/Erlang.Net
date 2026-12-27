@@ -1,0 +1,780 @@
+{
+  "Partial": true,
+  "SelectedCount": 128,
+  "TotalCount": 11026,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/beam-trimmed-exception/atom-to-x0-before-no-return",
+    "runtime/beam-trimmed-exception/definite-roots-on-both-sides",
+    "runtime/beam-trimmed-exception/no-ordinary-continuation",
+    "runtime/beam-trimmed-exception/no-register-transfer",
+    "runtime/compiler-otp/choose-page-and-ribbon-boundary",
+    "runtime/compiler-otp/graph-connected-components",
+    "runtime/compiler-otp/graph-distinct-vertex-keys",
+    "runtime/compiler-otp/graph-fold-over-hamt",
+    "runtime/compiler-otp/graph-persistent-edges",
+    "runtime/compiler-otp/graph-reject-back-edges",
+    "runtime/compiler-otp/graph-shortest-and-reverse-traversal",
+    "runtime/compiler-otp/indentation-and-forced-line-break",
+    "runtime/compiler-otp/isolated-owners-and-private-helpers",
+    "runtime/compiler-otp/long-text-tail-recursion",
+    "runtime/compiler-otp/malformed-doc-and-no-layout",
+    "runtime/compiler-otp/tab-columns-and-zero-width-markup",
+    "runtime/control-otp/bit-type-units-and-conflicts",
+    "runtime/control-otp/ftp-application-and-generated-supervisor",
+    "runtime/control-otp/megaco-strict-infinite-and-integer-guards",
+    "runtime/control-otp/record-errors-and-uncaught-type-lists",
+    "runtime/control-otp/selected-imports-and-private-functions",
+    "runtime/control-otp/snmp-ets-dispatch-and-old-catch",
+    "runtime/gen/receive-timeout-operand-position",
+    "runtime/gen/strict-alias-retention-abandonment-and-selective-drain",
+    "runtime/gen/strict-monitored-server-and-registered-duplicate",
+    "runtime/gen/strict-request-collection-and-monitor-cleanup",
+    "runtime/generated-otp/callback-order-and-missing-behaviours",
+    "runtime/generated-otp/guard-alternatives-and-list-pattern",
+    "runtime/generated-otp/isolated-actors",
+    "runtime/generated-otp/obsolete-opcodes-and-reasons",
+    "runtime/generated-otp/selection-per-module",
+    "runtime/library-otp/core-letrec-expansion",
+    "runtime/library-otp/core-nested-cons",
+    "runtime/library-otp/deep-transform-prefix",
+    "runtime/library-otp/graph-key-identity-and-erase",
+    "runtime/library-otp/guard-width-and-invalid-mask",
+    "runtime/library-otp/interval-arithmetic-and-zero-divisor",
+    "runtime/library-otp/nested-elements-and-content-order",
+    "runtime/library-otp/released-handler-and-port-identity",
+    "runtime/library-otp/standalone-asn1-map-projection",
+    "runtime/library-otp/strict-owner-selection-and-private-functions",
+    "runtime/library-otp/strip-exports-and-wrapper",
+    "runtime/library-otp/variable-shadow-and-short-circuit",
+    "runtime/library390/beam-only-and-missing-dependency-refused",
+    "runtime/library390/original-collections-whole-values-and-stacks",
+    "runtime/linked-otp/registered-and-anonymous-supervisors",
+    "runtime/linked-otp/relative-diameter-paths",
+    "runtime/linked-otp/supervisor-and-init-closure",
+    "runtime/linked-otp/tls-child-specifications",
+    "runtime/managed-array/cache-shape-and-pruning",
+    "runtime/managed-array/concurrent-immutable-cache",
+    "runtime/managed-array/sparse-traversal-and-callback-errors",
+    "runtime/managed-cerl-clauses/alias-binding-order-and-unknowns",
+    "runtime/managed-cerl-clauses/guard-certainty-and-reduction",
+    "runtime/managed-cerl-clauses/match-list-remainder-and-stack",
+    "runtime/managed-cerl-clauses/owner-and-dependencies",
+    "runtime/managed-cerl-clauses/record-tuple-map-binary",
+    "runtime/managed-cerl-trees/concurrent-labelling",
+    "runtime/managed-cerl-trees/free-and-next-variables",
+    "runtime/managed-cerl-trees/labelled-lexical-binding",
+    "runtime/managed-cerl-trees/literal-expansion-and-skip",
+    "runtime/managed-cerl-trees/owner-and-dependencies",
+    "runtime/managed-cerl-trees/tail-and-pre-callback-frames",
+    "runtime/managed-cerl/concurrent-skeleton-folds",
+    "runtime/managed-cerl/literals-annotations-and-tree-round-trip",
+    "runtime/managed-cerl/map-folding-and-pattern-order",
+    "runtime/managed-cerl/owner-and-dependencies",
+    "runtime/managed-cerl/quoting-and-binary-size",
+    "runtime/managed-cerl/record-and-inlined-continuations",
+    "runtime/managed-dict/concurrent-counters",
+    "runtime/managed-dict/exact-pairs-split-and-merge",
+    "runtime/managed-dict/update-throw-and-errors",
+    "runtime/managed-gb-sets/concurrent-immutable-difference",
+    "runtime/managed-gb-sets/merge-shape-and-numeric-representative",
+    "runtime/managed-gb-sets/traversal-and-callback-errors",
+    "runtime/managed-gb-trees/concurrent-path-copying",
+    "runtime/managed-gb-trees/iterator-and-deletion",
+    "runtime/managed-gb-trees/numeric-keys-and-callback-order",
+    "runtime/managed-sets/concurrent-immutable-branches",
+    "runtime/managed-sets/linear-split-contract-order",
+    "runtime/managed-sets/mixed-exact-callbacks",
+    "runtime/managed-sofs/concurrent-family-transformations",
+    "runtime/managed-sofs/graph-round-trip-and-rollback",
+    "runtime/managed-sofs/numbered-fields-and-callback-failure",
+    "runtime/managed-sofs/owner-and-dependencies",
+    "runtime/managed-sofs/type-refinement-and-relations",
+    "runtime/manager-otp/application-service-lifecycle",
+    "runtime/manager-otp/checkpoint-supervisor",
+    "runtime/manager-otp/distribution-child-configuration",
+    "runtime/manager-otp/ets-failure-frame",
+    "runtime/manager-otp/exact-counter-keys-and-reset",
+    "runtime/manager-otp/implicit-and-explicit-state",
+    "runtime/manager-otp/independent-process-dictionaries",
+    "runtime/manager-otp/named-map-callback",
+    "runtime/manager-otp/nested-table-deletion",
+    "runtime/manager-otp/report-and-inform",
+    "runtime/manager-otp/selection-and-hidden-functions",
+    "runtime/manager-otp/ssh-and-ssl-behaviour-metadata",
+    "runtime/manager-otp/transitive-selections",
+    "runtime/manager-otp/wx-base-type-error",
+    "runtime/server-otp/application-session-settings",
+    "runtime/server-otp/exact-and-improper-prefix",
+    "runtime/server-otp/handler-process-down",
+    "runtime/server-otp/megaco-generated-child-lifecycle",
+    "runtime/server-otp/megaco-missing-worker-rollback",
+    "runtime/server-otp/net-kernel-node-monitor-counts",
+    "runtime/server-otp/node-identity-and-domain-selection",
+    "runtime/server-otp/ordered-session-key-and-protected-call",
+    "runtime/server-otp/retained-comprehension-and-trace",
+    "runtime/server-otp/rex-observer-and-public-debugger-table",
+    "runtime/server-otp/strict-library-closure",
+    "runtime/server-otp/tls-bad-map-frame",
+    "runtime/service-otp/cache-numeric-comparison-and-duplicates",
+    "runtime/service-otp/error-logger-and-event-manager-callback",
+    "runtime/service-otp/error-logger-requires-config",
+    "runtime/service-otp/key-list-tail-frames-and-numeric-equality",
+    "runtime/service-otp/logger-threshold-and-module-overrides",
+    "runtime/service-otp/megaco-init-error-and-crash-report",
+    "runtime/service-otp/megaco-timer-records-and-bignums",
+    "runtime/service-otp/mnesia-gen-event-child-restart",
+    "runtime/service-otp/proc-lib-reporter-requires-config",
+    "runtime/service-otp/strict-owner-and-private-closure",
+    "runtime/traversal-otp/anonymous-label-callback-order",
+    "runtime/traversal-otp/common-test-event-handler",
+    "runtime/traversal-otp/comprehension-return-sites",
+    "runtime/traversal-otp/explicit-lists-and-private-helpers",
+    "runtime/traversal-otp/long-base64-tail-recursion",
+    "runtime/traversal-otp/map-operation-and-recursive-return-sites"
+  ],
+  "Passed": 128,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/gen/receive-timeout-operand-position",
+      "Status": "Passed",
+      "Milliseconds": 1469
+    },
+    {
+      "Name": "runtime/gen/strict-alias-retention-abandonment-and-selective-drain",
+      "Status": "Passed",
+      "Milliseconds": 171
+    },
+    {
+      "Name": "runtime/gen/strict-request-collection-and-monitor-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/gen/strict-monitored-server-and-registered-duplicate",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "runtime/library390/original-collections-whole-values-and-stacks",
+      "Status": "Passed",
+      "Milliseconds": 8568
+    },
+    {
+      "Name": "runtime/library390/beam-only-and-missing-dependency-refused",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "runtime/managed-sets/linear-split-contract-order",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "runtime/managed-sets/mixed-exact-callbacks",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "runtime/managed-sets/concurrent-immutable-branches",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/managed-dict/exact-pairs-split-and-merge",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/managed-dict/update-throw-and-errors",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/managed-dict/concurrent-counters",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "runtime/managed-gb-trees/numeric-keys-and-callback-order",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "runtime/managed-gb-trees/iterator-and-deletion",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/managed-gb-trees/concurrent-path-copying",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "runtime/managed-gb-sets/merge-shape-and-numeric-representative",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "runtime/managed-gb-sets/traversal-and-callback-errors",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/managed-gb-sets/concurrent-immutable-difference",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "runtime/managed-array/cache-shape-and-pruning",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/managed-array/sparse-traversal-and-callback-errors",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/managed-array/concurrent-immutable-cache",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/managed-sofs/owner-and-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "runtime/managed-sofs/type-refinement-and-relations",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "runtime/managed-sofs/numbered-fields-and-callback-failure",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/managed-sofs/graph-round-trip-and-rollback",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "runtime/managed-sofs/concurrent-family-transformations",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/managed-cerl/owner-and-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "runtime/managed-cerl/literals-annotations-and-tree-round-trip",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "runtime/managed-cerl/map-folding-and-pattern-order",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/managed-cerl/quoting-and-binary-size",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/managed-cerl/record-and-inlined-continuations",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/managed-cerl/concurrent-skeleton-folds",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/owner-and-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/literal-expansion-and-skip",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/free-and-next-variables",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/labelled-lexical-binding",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/tail-and-pre-callback-frames",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/managed-cerl-trees/concurrent-labelling",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/managed-cerl-clauses/owner-and-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "runtime/managed-cerl-clauses/alias-binding-order-and-unknowns",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/managed-cerl-clauses/guard-certainty-and-reduction",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/managed-cerl-clauses/record-tuple-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/managed-cerl-clauses/match-list-remainder-and-stack",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "runtime/beam-trimmed-exception/atom-to-x0-before-no-return",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "runtime/beam-trimmed-exception/no-register-transfer",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/beam-trimmed-exception/no-ordinary-continuation",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "runtime/beam-trimmed-exception/definite-roots-on-both-sides",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "runtime/generated-otp/selection-per-module",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/generated-otp/obsolete-opcodes-and-reasons",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/generated-otp/callback-order-and-missing-behaviours",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "runtime/generated-otp/guard-alternatives-and-list-pattern",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "runtime/generated-otp/isolated-actors",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "runtime/linked-otp/supervisor-and-init-closure",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "runtime/linked-otp/registered-and-anonymous-supervisors",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "runtime/linked-otp/relative-diameter-paths",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/linked-otp/tls-child-specifications",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/traversal-otp/explicit-lists-and-private-helpers",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "runtime/traversal-otp/long-base64-tail-recursion",
+      "Status": "Passed",
+      "Milliseconds": 866
+    },
+    {
+      "Name": "runtime/traversal-otp/anonymous-label-callback-order",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "runtime/traversal-otp/map-operation-and-recursive-return-sites",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "runtime/traversal-otp/comprehension-return-sites",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "runtime/traversal-otp/common-test-event-handler",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "runtime/control-otp/selected-imports-and-private-functions",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/control-otp/bit-type-units-and-conflicts",
+      "Status": "Passed",
+      "Milliseconds": 451
+    },
+    {
+      "Name": "runtime/control-otp/record-errors-and-uncaught-type-lists",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/control-otp/megaco-strict-infinite-and-integer-guards",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/control-otp/snmp-ets-dispatch-and-old-catch",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "runtime/control-otp/ftp-application-and-generated-supervisor",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "runtime/service-otp/strict-owner-and-private-closure",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "runtime/service-otp/key-list-tail-frames-and-numeric-equality",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "runtime/service-otp/error-logger-and-event-manager-callback",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "runtime/service-otp/error-logger-requires-config",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "runtime/service-otp/proc-lib-reporter-requires-config",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "runtime/service-otp/megaco-init-error-and-crash-report",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "runtime/service-otp/mnesia-gen-event-child-restart",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "runtime/service-otp/cache-numeric-comparison-and-duplicates",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "runtime/service-otp/megaco-timer-records-and-bignums",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "runtime/service-otp/logger-threshold-and-module-overrides",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "runtime/server-otp/strict-library-closure",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "runtime/server-otp/net-kernel-node-monitor-counts",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "runtime/server-otp/exact-and-improper-prefix",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "runtime/server-otp/rex-observer-and-public-debugger-table",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "runtime/server-otp/handler-process-down",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "runtime/server-otp/node-identity-and-domain-selection",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "runtime/server-otp/megaco-generated-child-lifecycle",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "runtime/server-otp/megaco-missing-worker-rollback",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "runtime/server-otp/ordered-session-key-and-protected-call",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "runtime/server-otp/application-session-settings",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "runtime/server-otp/retained-comprehension-and-trace",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "runtime/server-otp/tls-bad-map-frame",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "runtime/manager-otp/selection-and-hidden-functions",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "runtime/manager-otp/transitive-selections",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/manager-otp/implicit-and-explicit-state",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "runtime/manager-otp/independent-process-dictionaries",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "runtime/manager-otp/nested-table-deletion",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "runtime/manager-otp/ets-failure-frame",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/manager-otp/exact-counter-keys-and-reset",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/manager-otp/checkpoint-supervisor",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "runtime/manager-otp/named-map-callback",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/manager-otp/application-service-lifecycle",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "runtime/manager-otp/distribution-child-configuration",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "runtime/manager-otp/ssh-and-ssl-behaviour-metadata",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/manager-otp/report-and-inform",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/manager-otp/wx-base-type-error",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "runtime/library-otp/strict-owner-selection-and-private-functions",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "runtime/library-otp/standalone-asn1-map-projection",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "runtime/library-otp/guard-width-and-invalid-mask",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "runtime/library-otp/interval-arithmetic-and-zero-divisor",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "runtime/library-otp/core-nested-cons",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "runtime/library-otp/variable-shadow-and-short-circuit",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/library-otp/deep-transform-prefix",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "runtime/library-otp/strip-exports-and-wrapper",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/library-otp/graph-key-identity-and-erase",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/library-otp/core-letrec-expansion",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "runtime/library-otp/released-handler-and-port-identity",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "runtime/library-otp/nested-elements-and-content-order",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "runtime/compiler-otp/isolated-owners-and-private-helpers",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/compiler-otp/tab-columns-and-zero-width-markup",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "runtime/compiler-otp/choose-page-and-ribbon-boundary",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/compiler-otp/indentation-and-forced-line-break",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "runtime/compiler-otp/long-text-tail-recursion",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "runtime/compiler-otp/malformed-doc-and-no-layout",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-persistent-edges",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-reject-back-edges",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-connected-components",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-shortest-and-reverse-traversal",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-distinct-vertex-keys",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "runtime/compiler-otp/graph-fold-over-hamt",
+      "Status": "Passed",
+      "Milliseconds": 62
+    }
+  ]
+}

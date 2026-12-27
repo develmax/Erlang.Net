@@ -26,9 +26,12 @@ public static class ProcessTraceNames
     public const string Traced = "traced";
     public const string MatchSpec = "match_spec";
     public const string Global = "global";
+    internal const string Local = "local";
     public const string All = "all";
     public const string Existing = "existing";
     public const string ExistingProcesses = "existing_processes";
+    internal const string New = "new";
+    internal const string NewProcesses = "new_processes";
     public const string Processes = "processes";
     public const string Wildcard = "_";
     public const string Undefined = "undefined";

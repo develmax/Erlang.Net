@@ -1,0 +1,665 @@
+{
+  "byName": {
+    "KEMAlgorithmInformation-2023": [
+      "Outside probe / registration metadata only"
+    ],
+    "PKIX-CommonTypes-2009": [
+      "Outside probe / registration metadata only"
+    ],
+    "RFC5639": [
+      "Outside probe / registration metadata only"
+    ],
+    "asn1ct_name": [
+      "Input / source or callback pins"
+    ],
+    "asn1ct_rtt": [
+      "Source / source path"
+    ],
+    "beam_call_types": [
+      "Emission / maybe",
+      "Emission / op -"
+    ],
+    "beam_dict": [
+      "Emission / maybe",
+      "Source / attribute dialyzer"
+    ],
+    "beam_ssa": [
+      "Emission / lc"
+    ],
+    "beam_ssa_alias": [
+      "Emission / lc",
+      "Emission / maybe",
+      "Emission / mc",
+      "Source / attribute compile"
+    ],
+    "beam_ssa_dead": [
+      "Emission / lc",
+      "Emission / maybe",
+      "Emission / unclassified form"
+    ],
+    "beam_ssa_destructive_update": [
+      "Emission / atom",
+      "Emission / lc",
+      "Emission / maybe"
+    ],
+    "beam_ssa_ss": [
+      "Source / attribute compile"
+    ],
+    "beam_ssa_throw": [
+      "Emission / lc",
+      "Emission / maybe",
+      "Emission / op -",
+      "Emission / unapproved import gb_sets:singleton/1"
+    ],
+    "beam_types": [
+      "Emission / maybe"
+    ],
+    "dialyzer_clean_core": [
+      "Emission / unapproved import cerl:type/1"
+    ],
+    "dialyzer_dep": [
+      "Emission / unapproved import cerl:type/1"
+    ],
+    "erts_code_purger": [
+      "Emission / unapproved import erlang:register/2"
+    ],
+    "erts_dirty_process_signal_handler": [
+      "Emission / receive"
+    ],
+    "ftp_progress": [
+      "Emission / unapproved import erlang:spawn_link/3"
+    ],
+    "inets_app": [
+      "Emission / unapproved import inets_sup:start_link/0"
+    ],
+    "instrument": [
+      "Emission / unapproved import erts_internal:no_aux_work_threads/0"
+    ],
+    "io_lib_fread": [
+      "Emission / unclassified form"
+    ],
+    "json": [
+      "Source / attribute dialyzer"
+    ],
+    "log_mf_h": [
+      "Source / attribute compile"
+    ],
+    "megaco_ber_encoder": [
+      "Emission / unapproved import megaco_binary_encoder_lib:version_of/4",
+      "Source / attribute dialyzer"
+    ],
+    "megaco_binary_encoder": [
+      "Emission / unapproved import megaco_binary_encoder_lib:encode_message/5",
+      "Source / attribute dialyzer"
+    ],
+    "megaco_binary_encoder_lib": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_binary_term_id": [
+      "Emission / unapproved import lists:sum/1",
+      "Emission / unclassified form"
+    ],
+    "megaco_binary_term_id_gen": [
+      "Emission / unapproved import lists:sum/1"
+    ],
+    "megaco_compact_text_encoder_v1": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_compact_text_encoder_v2": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_compact_text_encoder_v3": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_erl_dist_encoder": [
+      "Emission / lc",
+      "Source / attribute compile"
+    ],
+    "megaco_erl_dist_encoder_mc": [
+      "Emission / lc"
+    ],
+    "megaco_monitor": [
+      "Emission / unclassified form"
+    ],
+    "megaco_per_encoder": [
+      "Emission / unapproved import megaco_binary_encoder_lib:version_of/4",
+      "Source / attribute dialyzer"
+    ],
+    "megaco_per_media_gateway_control_v1": [
+      "Source / source path"
+    ],
+    "megaco_per_media_gateway_control_v2": [
+      "Source / source path"
+    ],
+    "megaco_per_media_gateway_control_v3": [
+      "Source / source path"
+    ],
+    "megaco_pretty_text_encoder_v1": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_pretty_text_encoder_v2": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_pretty_text_encoder_v3": [
+      "Source / attribute dialyzer"
+    ],
+    "megaco_sdp": [
+      "Source / attribute compile"
+    ],
+    "megaco_text_scanner": [
+      "Emission / call"
+    ],
+    "prim_eval": [
+      "Emission / unapproved import erlang:nif_error/1"
+    ],
+    "pubkey_policy_tree": [
+      "Outside probe / registration metadata only"
+    ],
+    "pubkey_translation": [
+      "Outside probe / registration metadata only"
+    ],
+    "raw_file_io_compressed": [
+      "Emission / unapproved import erlang:make_ref/0"
+    ],
+    "sasl": [
+      "Emission / fun",
+      "Source / attribute compile"
+    ],
+    "ssl_app": [
+      "Outside probe / registration metadata only"
+    ],
+    "ssl_cipher_format": [
+      "Outside probe / registration metadata only"
+    ],
+    "ssl_dh_groups": [
+      "Outside probe / registration metadata only"
+    ],
+    "ssl_srp_primes": [
+      "Outside probe / registration metadata only"
+    ],
+    "sys_core_prepare": [
+      "Emission / unapproved import cerl_trees:next_free_variable_name/1"
+    ],
+    "tls_bloom_filter": [
+      "Outside probe / registration metadata only"
+    ],
+    "trace": [
+      "Source / attribute compile"
+    ],
+    "versions": [
+      "Emission / bin"
+    ],
+    "xmerl": [
+      "Emission / lc",
+      "Emission / unapproved import xmerl_lib:expand_content/1",
+      "Source / attribute compile"
+    ],
+    "xmerl_html": [
+      "Emission / lc",
+      "Source / attribute compile",
+      "Source / attribute import"
+    ],
+    "xmerl_lib": [
+      "Emission / lc",
+      "Source / attribute compile"
+    ],
+    "xmerl_otpsgml": [
+      "Emission / lc",
+      "Source / attribute compile",
+      "Source / attribute import"
+    ],
+    "xmerl_sgml": [
+      "Emission / lc",
+      "Source / attribute compile",
+      "Source / attribute import"
+    ],
+    "xmerl_ucs": [
+      "Source / attribute compile"
+    ],
+    "xmerl_uri": [
+      "Emission / char"
+    ],
+    "xmerl_validate": [
+      "Emission / lc",
+      "Emission / try",
+      "Source / attribute compile"
+    ],
+    "xmerl_xml": [
+      "Emission / lc",
+      "Source / attribute compile",
+      "Source / attribute import"
+    ],
+    "xmerl_xml_indent": [
+      "Emission / lc",
+      "Source / attribute compile",
+      "Source / attribute import"
+    ],
+    "xmerl_xpath_scan": [
+      "Emission / char",
+      "Emission / lc",
+      "Source / attribute compile"
+    ]
+  },
+  "emittedWithEmittedDependencies": [],
+  "impact": [
+    {
+      "affectedEntries": 745,
+      "affectedModules": [
+        "asn1ct_rtt",
+        "megaco_per_media_gateway_control_v1",
+        "megaco_per_media_gateway_control_v2",
+        "megaco_per_media_gateway_control_v3"
+      ],
+      "reason": "Source / source path",
+      "singleReasonEntries": 745,
+      "singleReasonModules": [
+        "asn1ct_rtt",
+        "megaco_per_media_gateway_control_v1",
+        "megaco_per_media_gateway_control_v2",
+        "megaco_per_media_gateway_control_v3"
+      ]
+    },
+    {
+      "affectedEntries": 81,
+      "affectedModules": [
+        "KEMAlgorithmInformation-2023",
+        "PKIX-CommonTypes-2009",
+        "RFC5639",
+        "pubkey_policy_tree",
+        "pubkey_translation",
+        "ssl_app",
+        "ssl_cipher_format",
+        "ssl_dh_groups",
+        "ssl_srp_primes",
+        "tls_bloom_filter"
+      ],
+      "reason": "Outside probe / registration metadata only",
+      "singleReasonEntries": 81,
+      "singleReasonModules": [
+        "KEMAlgorithmInformation-2023",
+        "PKIX-CommonTypes-2009",
+        "RFC5639",
+        "pubkey_policy_tree",
+        "pubkey_translation",
+        "ssl_app",
+        "ssl_cipher_format",
+        "ssl_dh_groups",
+        "ssl_srp_primes",
+        "tls_bloom_filter"
+      ]
+    },
+    {
+      "affectedEntries": 130,
+      "affectedModules": [
+        "beam_dict",
+        "json",
+        "megaco_ber_encoder",
+        "megaco_binary_encoder",
+        "megaco_binary_encoder_lib",
+        "megaco_compact_text_encoder_v1",
+        "megaco_compact_text_encoder_v2",
+        "megaco_compact_text_encoder_v3",
+        "megaco_per_encoder",
+        "megaco_pretty_text_encoder_v1",
+        "megaco_pretty_text_encoder_v2",
+        "megaco_pretty_text_encoder_v3"
+      ],
+      "reason": "Source / attribute dialyzer",
+      "singleReasonEntries": 76,
+      "singleReasonModules": [
+        "json",
+        "megaco_binary_encoder_lib",
+        "megaco_compact_text_encoder_v1",
+        "megaco_compact_text_encoder_v2",
+        "megaco_compact_text_encoder_v3",
+        "megaco_pretty_text_encoder_v1",
+        "megaco_pretty_text_encoder_v2",
+        "megaco_pretty_text_encoder_v3"
+      ]
+    },
+    {
+      "affectedEntries": 171,
+      "affectedModules": [
+        "beam_ssa_alias",
+        "beam_ssa_ss",
+        "log_mf_h",
+        "megaco_erl_dist_encoder",
+        "megaco_sdp",
+        "sasl",
+        "trace",
+        "xmerl",
+        "xmerl_html",
+        "xmerl_lib",
+        "xmerl_otpsgml",
+        "xmerl_sgml",
+        "xmerl_ucs",
+        "xmerl_validate",
+        "xmerl_xml",
+        "xmerl_xml_indent",
+        "xmerl_xpath_scan"
+      ],
+      "reason": "Source / attribute compile",
+      "singleReasonEntries": 72,
+      "singleReasonModules": [
+        "beam_ssa_ss",
+        "log_mf_h",
+        "megaco_sdp",
+        "trace",
+        "xmerl_ucs"
+      ]
+    },
+    {
+      "affectedEntries": 138,
+      "affectedModules": [
+        "beam_ssa",
+        "beam_ssa_alias",
+        "beam_ssa_dead",
+        "beam_ssa_destructive_update",
+        "beam_ssa_throw",
+        "megaco_erl_dist_encoder",
+        "megaco_erl_dist_encoder_mc",
+        "xmerl",
+        "xmerl_html",
+        "xmerl_lib",
+        "xmerl_otpsgml",
+        "xmerl_sgml",
+        "xmerl_validate",
+        "xmerl_xml",
+        "xmerl_xml_indent",
+        "xmerl_xpath_scan"
+      ],
+      "reason": "Emission / lc",
+      "singleReasonEntries": 40,
+      "singleReasonModules": [
+        "beam_ssa",
+        "megaco_erl_dist_encoder_mc"
+      ]
+    },
+    {
+      "affectedEntries": 39,
+      "affectedModules": [
+        "beam_ssa_dead",
+        "io_lib_fread",
+        "megaco_binary_term_id",
+        "megaco_monitor"
+      ],
+      "reason": "Emission / unclassified form",
+      "singleReasonEntries": 36,
+      "singleReasonModules": [
+        "io_lib_fread",
+        "megaco_monitor"
+      ]
+    },
+    {
+      "affectedEntries": 59,
+      "affectedModules": [
+        "beam_call_types",
+        "beam_dict",
+        "beam_ssa_alias",
+        "beam_ssa_dead",
+        "beam_ssa_destructive_update",
+        "beam_ssa_throw",
+        "beam_types"
+      ],
+      "reason": "Emission / maybe",
+      "singleReasonEntries": 28,
+      "singleReasonModules": [
+        "beam_types"
+      ]
+    },
+    {
+      "affectedEntries": 19,
+      "affectedModules": [
+        "raw_file_io_compressed"
+      ],
+      "reason": "Emission / unapproved import erlang:make_ref/0",
+      "singleReasonEntries": 19,
+      "singleReasonModules": [
+        "raw_file_io_compressed"
+      ]
+    },
+    {
+      "affectedEntries": 8,
+      "affectedModules": [
+        "versions"
+      ],
+      "reason": "Emission / bin",
+      "singleReasonEntries": 8,
+      "singleReasonModules": [
+        "versions"
+      ]
+    },
+    {
+      "affectedEntries": 7,
+      "affectedModules": [
+        "asn1ct_name"
+      ],
+      "reason": "Input / source or callback pins",
+      "singleReasonEntries": 7,
+      "singleReasonModules": [
+        "asn1ct_name"
+      ]
+    },
+    {
+      "affectedEntries": 6,
+      "affectedModules": [
+        "erts_code_purger"
+      ],
+      "reason": "Emission / unapproved import erlang:register/2",
+      "singleReasonEntries": 6,
+      "singleReasonModules": [
+        "erts_code_purger"
+      ]
+    },
+    {
+      "affectedEntries": 6,
+      "affectedModules": [
+        "megaco_binary_term_id",
+        "megaco_binary_term_id_gen"
+      ],
+      "reason": "Emission / unapproved import lists:sum/1",
+      "singleReasonEntries": 4,
+      "singleReasonModules": [
+        "megaco_binary_term_id_gen"
+      ]
+    },
+    {
+      "affectedEntries": 4,
+      "affectedModules": [
+        "ftp_progress"
+      ],
+      "reason": "Emission / unapproved import erlang:spawn_link/3",
+      "singleReasonEntries": 4,
+      "singleReasonModules": [
+        "ftp_progress"
+      ]
+    },
+    {
+      "affectedEntries": 4,
+      "affectedModules": [
+        "instrument"
+      ],
+      "reason": "Emission / unapproved import erts_internal:no_aux_work_threads/0",
+      "singleReasonEntries": 4,
+      "singleReasonModules": [
+        "instrument"
+      ]
+    },
+    {
+      "affectedEntries": 4,
+      "affectedModules": [
+        "xmerl_uri",
+        "xmerl_xpath_scan"
+      ],
+      "reason": "Emission / char",
+      "singleReasonEntries": 2,
+      "singleReasonModules": [
+        "xmerl_uri"
+      ]
+    },
+    {
+      "affectedEntries": 2,
+      "affectedModules": [
+        "megaco_text_scanner"
+      ],
+      "reason": "Emission / call",
+      "singleReasonEntries": 2,
+      "singleReasonModules": [
+        "megaco_text_scanner"
+      ]
+    },
+    {
+      "affectedEntries": 2,
+      "affectedModules": [
+        "dialyzer_clean_core",
+        "dialyzer_dep"
+      ],
+      "reason": "Emission / unapproved import cerl:type/1",
+      "singleReasonEntries": 2,
+      "singleReasonModules": [
+        "dialyzer_clean_core",
+        "dialyzer_dep"
+      ]
+    },
+    {
+      "affectedEntries": 2,
+      "affectedModules": [
+        "inets_app"
+      ],
+      "reason": "Emission / unapproved import inets_sup:start_link/0",
+      "singleReasonEntries": 2,
+      "singleReasonModules": [
+        "inets_app"
+      ]
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "erts_dirty_process_signal_handler"
+      ],
+      "reason": "Emission / receive",
+      "singleReasonEntries": 1,
+      "singleReasonModules": [
+        "erts_dirty_process_signal_handler"
+      ]
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "sys_core_prepare"
+      ],
+      "reason": "Emission / unapproved import cerl_trees:next_free_variable_name/1",
+      "singleReasonEntries": 1,
+      "singleReasonModules": [
+        "sys_core_prepare"
+      ]
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "prim_eval"
+      ],
+      "reason": "Emission / unapproved import erlang:nif_error/1",
+      "singleReasonEntries": 1,
+      "singleReasonModules": [
+        "prim_eval"
+      ]
+    },
+    {
+      "affectedEntries": 29,
+      "affectedModules": [
+        "xmerl_html",
+        "xmerl_otpsgml",
+        "xmerl_sgml",
+        "xmerl_xml",
+        "xmerl_xml_indent"
+      ],
+      "reason": "Source / attribute import",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 20,
+      "affectedModules": [
+        "megaco_ber_encoder",
+        "megaco_per_encoder"
+      ],
+      "reason": "Emission / unapproved import megaco_binary_encoder_lib:version_of/4",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 10,
+      "affectedModules": [
+        "megaco_binary_encoder"
+      ],
+      "reason": "Emission / unapproved import megaco_binary_encoder_lib:encode_message/5",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 10,
+      "affectedModules": [
+        "xmerl"
+      ],
+      "reason": "Emission / unapproved import xmerl_lib:expand_content/1",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 4,
+      "affectedModules": [
+        "sasl"
+      ],
+      "reason": "Emission / fun",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 4,
+      "affectedModules": [
+        "beam_call_types",
+        "beam_ssa_throw"
+      ],
+      "reason": "Emission / op -",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "beam_ssa_destructive_update"
+      ],
+      "reason": "Emission / atom",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "beam_ssa_alias"
+      ],
+      "reason": "Emission / mc",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "xmerl_validate"
+      ],
+      "reason": "Emission / try",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    },
+    {
+      "affectedEntries": 1,
+      "affectedModules": [
+        "beam_ssa_throw"
+      ],
+      "reason": "Emission / unapproved import gb_sets:singleton/1",
+      "singleReasonEntries": 0,
+      "singleReasonModules": []
+    }
+  ]
+}
