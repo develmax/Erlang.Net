@@ -23,7 +23,8 @@ internal sealed class RuntimeInitializer(ProcessContext context)
                 CoreModules.Register(registry);
                 registry.PublishInitializer();
             });
-        context.Runtime.Modules.PrewarmStatisticsTrapHelpers(context);
+        if (!context.Runtime.ManagedOnly)
+            context.Runtime.Modules.PrewarmStatisticsTrapHelpers(context);
         Completion = context.Runtime.DispatchInitializer(context, Run);
     }
 

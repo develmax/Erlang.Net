@@ -37,7 +37,6 @@ internal static class ProcLib
         ProcLibOptionStartup.Register(registry);
         ProcLibIntrospection.Register(registry);
         ProcLibStop.Register(registry);
-        SysTermination.Register(registry);
         ProcLibReportFormattingRegistrations.Register(registry);
         ProcLibLifecycle.Register(registry);
     }

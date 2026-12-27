@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Erlang;
 
@@ -38,6 +39,13 @@ internal static class DdllErrorWindows
         if (code > DdllErrorParameters.DynamicErrorOffset) return Ascii(DdllErrorNames.Unspecified);
 
         uint message = unchecked((uint)-(code - DdllErrorParameters.DynamicErrorOffset));
+
+        return Bytes(SystemMessage(message));
+    }
+
+    // Both erl_ddll and load_nif use erts_sys_ddll_error on Windows.
+    internal static ReadOnlySpan<byte> SystemMessage(uint message)
+    {
         byte[] bytes = new byte[DdllErrorParameters.BufferBytes];
         uint length = FormatMessage(
             DdllErrorParameters.FromSystem,
@@ -48,12 +56,16 @@ internal static class DdllErrorWindows
             (uint)bytes.Length,
             0
         );
-        if (length == 0) return Ascii(DdllErrorNames.Unspecified);
-        int count = 0;
-        while (count < bytes.Length && bytes[count] != 0) count++;
-        while (count > 0 && bytes[count - 1] is DdllErrorParameters.CarriageReturn or DdllErrorParameters.LineFeed) count--;
+        if (length == 0)
+            return Encoding.ASCII.GetBytes(DdllErrorNames.Unspecified);
 
-        return Bytes(bytes.AsSpan(0, count));
+        int count = 0;
+        while (count < bytes.Length && bytes[count] != 0)
+            count++;
+        while (count > 0 && bytes[count - 1] is DdllErrorParameters.CarriageReturn or DdllErrorParameters.LineFeed)
+            count--;
+
+        return bytes.AsSpan(0, count);
     }
 
     private static Term Ascii(string value)

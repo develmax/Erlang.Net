@@ -27,7 +27,16 @@ internal static partial class BeamRegisterInterpreter
         LocalFunctionInvocation? invocation = null,
         SourceCodeLease? admittedLease = null
     )
-        => (executionHandler ?? throw new NotSupportedException("BEAM execution requires Erlang.Net.Runtime.Beam."))(
+    {
+        // Covers private images, local functions, callbacks and indirect registry entries.
+        context.Runtime.RequireMixedExecution(
+            ManagedOnlyDiagnostics.Execute,
+            function.Module,
+            function.Name,
+            function.Arity
+        );
+
+        return (executionHandler ?? throw new NotSupportedException("BEAM execution requires Erlang.Net.Runtime.Beam."))(
             context,
             code,
             function,
@@ -39,6 +48,7 @@ internal static partial class BeamRegisterInterpreter
             invocation,
             admittedLease
         );
+    }
 
     internal static Term ActiveInstructions()
     {

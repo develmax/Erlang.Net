@@ -2,6 +2,12 @@ namespace Erlang;
 
 internal static class NifNativeLoadReasonText
 {
+    internal const string OpenFailure = "Failed to load NIF library";
+    internal const string MissingInitializer = "Failed to find library init function";
+    internal const string InitFailed = "Library init-call unsuccessful";
+    internal const string NameTooLong = "Library name too long";
+    internal const string DescriptionPrefix = ": '";
+    internal const string DescriptionSuffix = "'";
     internal const string DisplayTerminator = "Term display writer did not terminate its display record.";
     internal const string ModulePrefix = "Library module name '";
     internal const string CallingModulePrefix = "' does not match calling module '";

@@ -91,6 +91,12 @@ public sealed partial class BeamModule
         ArgumentNullException.ThrowIfNull(function);
         ArgumentNullException.ThrowIfNull(arguments);
         context.Cancellation.ThrowIfCancellationRequested();
+        context.Runtime.RequireMixedExecution(
+            ManagedOnlyDiagnostics.Execute,
+            Name,
+            function,
+            arguments.Length
+        );
         foreach (Term literal in code.Structure.Literals)
             context.Runtime.ObserveIncomingTerm(literal);
         foreach (Term argument in arguments)

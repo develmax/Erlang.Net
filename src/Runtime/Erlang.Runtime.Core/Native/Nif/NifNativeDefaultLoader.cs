@@ -15,7 +15,7 @@ internal static class NifNativeDefaultLoader
             return await PrimBufferBuiltinLoader.LoadAsync(context, captured, arguments).ConfigureAwait(false);
         if (captured.Image.Module == PrimTtyNames.Module && context.Runtime.Modules.IsBootstrapTtyImage(captured.Image))
             return await PrimTtyBuiltinLoader.LoadAsync(context, captured, arguments).ConfigureAwait(false);
-        NifNativeLibraryPath nativePath = NifNativeFilename.ResolveNative(arguments[0], reviewed: approve is not null);
+        NifNativeLibraryPath nativePath = NifNativeFilename.ResolveWithStem(arguments[0], out byte[] stem, reviewed: approve is not null);
         string path = nativePath.DisplayPath;
         SourceCodeEntry caller = captured.Consume(context);
         NifNativeCapabilityProfile profile;
@@ -35,6 +35,16 @@ internal static class NifNativeDefaultLoader
             await using var reservation = await context.Runtime.Modules.ReserveNativeNifImage544Async(context);
             if (!ReferenceEquals(reservation.Image, caller.Image))
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.GenerationChanged);
+
+            if (OperatingSystem.IsWindows() && stem.Length >= NifNativeWindowsLoaderNames.MaximumPathBytes
+                - NifNativeDefaultLoaderNames.WindowsSuffix.Length)
+            {
+                return Error(
+                    NifNativeDefaultLoaderNames.LoadFailed,
+                    NifNativeLoadStageException.OpenFailure(stem, NifNativeLoadReasonText.NameTooLong)
+                );
+            }
+
             await reservation.InitializeAndCommitAsync(cancellation => NifNativeImageInitializer.InitializeAsync(
                 reservation,
                 profile,
@@ -46,7 +56,7 @@ internal static class NifNativeDefaultLoader
         }
         catch (NifNativeLoadStageException failure)
         {
-            return Error(failure.Category, failure.Message);
+            return Error(failure.Category, failure.Format(stem));
         }
         catch (NifNativeEntryAdmissionException failure)
         {
@@ -80,7 +90,7 @@ internal static class NifNativeDefaultLoader
         }
         catch (InvalidOperationException failure) when (failure.Message == NifNativeDiagnostics.NullNativeEntry)
         {
-            return Error(NifNativeDefaultLoaderNames.BadLibrary, failure.Message);
+            return Error(NifNativeDefaultLoaderNames.BadLibrary, NifNativeLoadReasonText.InitFailed);
         }
         catch (InvalidOperationException failure) when (failure.Message == NifNativeDiagnostics.LoadVeto)
         {

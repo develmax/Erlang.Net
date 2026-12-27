@@ -6,22 +6,31 @@ public sealed partial class ModuleRegistry
 {
     internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureBeamPrimitives(BeamLinkedCode code, string originalBeamSha256)
     {
+        // Only the pinned erlang image may shadow a real Erlang body (e.g. apply or min).
+        bool pinned = originalBeamSha256 == GcStatisticsNames.ImageSha256;
+        var required = code.Functions
+            .Where(function => pinned && function.Module == ErlangModuleNames.Module
+                && NativeBuiltinCatalog.Contains(function.Module, function.Name, function.Arity)
+                || BeamNativePrimitives.IsStub(code, function))
+            .Select(function => (function.Module, function.Name, function.Arity));
+
+        return CaptureNativePrimitives(required, code);
+    }
+
+    private IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureNativePrimitives(
+        IEnumerable<(string Module, string Name, int Arity)> required,
+        BeamLinkedCode? code
+    )
+    {
         var primitives = new Dictionary<(string Function, int Arity), ErlangFunction>();
         var unbound = new List<(string Module, string Name, int Arity)>();
         var owned507 = owningRuntime is not null
             ? new Dictionary<ErlangFunction, OwnedBindingKind>(ReferenceEqualityComparer.Instance) : null;
         lock (gate)
         {
-            // The pinned erlang image has executable bodies for some BIFs, including apply and min.
-            // Never replace a user image's Erlang body based on its MFA alone.
-            bool pinned = originalBeamSha256 == GcStatisticsNames.ImageSha256;
-            foreach (BeamLinkedFunction function in code.Functions)
+            foreach (var function in required)
             {
-                bool shadowed = pinned && function.Module == ErlangModuleNames.Module
-                    && NativeBuiltinCatalog.Contains(function.Module, function.Name, function.Arity);
-                if (!shadowed && !BeamNativePrimitives.IsStub(code, function))
-                    continue;
-                var signature = (function.Module, function.Name, function.Arity);
+                var signature = function;
                 if (!sourceOwners.ContainsKey(signature) && IsNativeEntry(signature.Module, signature.Name, signature.Arity))
                 {
                     ErlangFunction canonical = functions[signature];
@@ -56,6 +65,7 @@ public sealed partial class ModuleRegistry
                         signature.Arity,
                         out ErlangFunction unicode
                     )
+                    && code is not null
                     && code.Exports.Any(export => export.Name == UnicodeNativeNames.ToBinaryTrap && export.Arity == 2)
                     && code.Exports.Any(export => export.Name == UnicodeNativeNames.ToListTrap && export.Arity == 2))
                 {

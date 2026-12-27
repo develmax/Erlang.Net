@@ -4,6 +4,12 @@ public sealed class ManagedKernelRegistration : IRuntimeManagedLibrary456
 {
     public void Register(ModuleRegistry registry, RuntimeManagedLibraryStage456 stage)
     {
+        if (stage == RuntimeManagedLibraryStage456.KernelRefc)
+        {
+            KernelRefcModule.Register(registry);
+
+            return;
+        }
         if (stage == RuntimeManagedLibraryStage456.Rpc)
         {
             Otp.RpcLibrary.Register(registry);

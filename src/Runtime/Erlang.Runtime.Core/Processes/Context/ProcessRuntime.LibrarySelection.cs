@@ -41,8 +41,19 @@ public sealed partial class ProcessRuntime
         ArgumentNullException.ThrowIfNull(libraries);
         ArgumentNullException.ThrowIfNull(options);
         cancellation.ThrowIfCancellationRequested();
+        bool managedOnly = options.ManagedOnly || libraries.RequiresManagedOnly;
+        if (managedOnly)
+        {
+            foreach (RuntimeModuleSelection choice in libraries.Modules)
+            {
+                if (choice.Backend == RuntimeModuleBackend.Beam)
+                    throw new ManagedOnlyViolationException(ManagedOnlyDiagnostics.Startup, choice.Module);
+            }
+            if (options.DriverFrontend is not null)
+                throw new ManagedOnlyViolationException(ManagedOnlyDiagnostics.ExternalDriver);
+        }
         var observer = libraryStartupObserver.Value;
-        var runtime = new ProcessRuntime();
+        var runtime = new ProcessRuntime(new ProcessRuntimeOptions { ManagedOnly = managedOnly });
         Task? setup = null;
         RuntimeLibraryPreparedSelection? plan = null;
         try
@@ -151,8 +162,14 @@ public sealed partial class ProcessRuntime
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.GenStatem);
                 if (libraries.Modules.Any(choice => choice.Module == SysLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Sys);
+                if (libraries.Modules.Any(choice => choice.Module == ProcLibLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ProcLib);
+                if (libraries.Modules.Any(choice => choice.Module == GenLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Gen);
                 if (libraries.Modules.Any(choice => choice.Module == GenServerLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.GenServer);
+                if (libraries.Modules.Any(choice => choice.Module == ErtsInternalProtocol.KernelRefc && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.KernelRefc);
                 if (libraries.Modules.Any(choice => choice.Module == SupervisorLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Supervisor);
                 if (libraries.Modules.Any(choice => choice.Module == ErpcLibraryModuleNames.Module && choice.Backend == RuntimeModuleBackend.Managed))

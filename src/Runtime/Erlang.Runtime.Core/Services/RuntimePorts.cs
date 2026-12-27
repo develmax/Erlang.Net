@@ -33,6 +33,8 @@ internal sealed partial class RuntimePorts(ProcessRuntime runtime, object gate)
                 bool ram = runtime.Modules.HasBootstrapFileSystem && options.Name == RamFileDriverProtocol.Name
                     && specification is TupleTerm { Items.Count: 2 } command
                     && command.Items[0] is Atom { Name: PortNames.Spawn };
+                if (!ram && !options.IsDescriptor)
+                    runtime.RequireMixedExecution(ManagedOnlyDiagnostics.ExternalPort);
                 process = ram ? new RamFilePortProcess(options.Binary) : PortChildProcess.Start(options, runtime.DescriptorPolling558);
             }
             catch (Win32Exception exception)

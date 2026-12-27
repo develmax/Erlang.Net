@@ -29,5 +29,8 @@ public enum RuntimeManagedLibraryStage456
     ErlAnno,
     PosixMessage,
     OtpInternal,
-    ErlInternal
+    ErlInternal,
+    Gen,
+    ProcLib,
+    KernelRefc
 }

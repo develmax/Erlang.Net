@@ -2,6 +2,9 @@ namespace Erlang;
 
 public sealed class RuntimeLibraryStartupOptions
 {
+    /// <summary>Require managed startup and enforce the same restriction for the VM lifetime.</summary>
+    public bool ManagedOnly { get; init; }
+
     public RuntimeLibraryStartupOptions(
         RuntimeNativePrimitives nativePrimitives = RuntimeNativePrimitives.None,
         bool bootstrapFileSystem = false,

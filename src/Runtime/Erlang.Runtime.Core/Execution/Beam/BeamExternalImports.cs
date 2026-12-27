@@ -62,7 +62,9 @@ internal static class BeamExternalImports
         if (!captureMissingTarget && import is
             { Module: ErlangModuleNames.Module, Function: ProcessHibernateNames.Function, Arity: 0 })
             return ProcessHibernateRegistrations.Wait(context);
-        if (IsSourceLoadNif(import))
+        // Only a static import owns the caller capability. apply and apply_last
+        // must reach the load_nif/2 rejection stub even with a valid code image.
+        if (!captureMissingTarget && IsSourceLoadNif(import))
             return context.Runtime.Modules.InvokeSourceLoadNif(context, arguments);
         if (import.Module == ErlangModuleNames.Module && import.Function == BeamLoaderNames.CallOnLoad && import.Arity == 1)
             return context.Runtime.Modules.InvokeLoaderOnLoad(context, arguments[0]);

@@ -12,7 +12,7 @@ internal static partial class BeamLoaderApi
 
     internal static async ValueTask<Term> PrepareAsync371(ProcessContext context, Term module, Term bytes)
     {
-        Term code = Decompress(bytes);
+        Term code = PrepareBytes(context, module, bytes);
         try
         {
             return await PrepareImageAsync371(
@@ -41,7 +41,7 @@ internal static partial class BeamLoaderApi
         PreparedImageAdmission admission
     )
     {
-        Term code = Decompress(bytes);
+        Term code = PrepareBytes(context, module, bytes);
         try
         {
             return await PrepareImageAsync371(

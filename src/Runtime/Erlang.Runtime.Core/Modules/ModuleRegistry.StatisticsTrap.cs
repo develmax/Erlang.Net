@@ -42,8 +42,18 @@ public sealed partial class ModuleRegistry
                 || !ReferenceEquals(codeImages.GetValueOrDefault(StatisticsTrapNames.Module), selected.ExecutionIdentity.Image)))
                 selected = null;
         }
-        selected ??= await PreparePrivateStatisticsTrap(caller);
-        SourceCodeLease lease = await AcquireSourceEntry(caller, selected.ExecutionIdentity.Image, SourceCodeAdmissionKind.Function);
+        // A managed helper still owns a trap use until the physical replies are drained.
+        // Only an executable BEAM image needs a code lease.
+        SourceCodeLease? lease = null;
+        if (caller.Runtime.ManagedOnly)
+        {
+            selected = null;
+        }
+        else
+        {
+            selected ??= await PreparePrivateStatisticsTrap(caller);
+            lease = await AcquireSourceEntry(caller, selected.ExecutionIdentity.Image, SourceCodeAdmissionKind.Function);
+        }
         try
         {
             lock (statisticsTrapGate)
@@ -69,7 +79,7 @@ public sealed partial class ModuleRegistry
         {
             try
             {
-                lease.Dispose();
+                lease?.Dispose();
             }
             catch (Exception cleanup)
             {
@@ -161,9 +171,10 @@ public sealed partial class ModuleRegistry
     )
     {
         RequireStatisticsTrapSignature(function, arguments.Length);
-        PreparedBeamImage image = admission.Image;
-        if (!ReferenceEquals(image.Owner, this) || !ReferenceEquals(owningRuntime, caller.Runtime)
-            || !RuntimeActorExecutionTurn.IsOwnedBy(caller) || image.OriginalBeamSha256 != StatisticsTrapNames.ImageSha256
+        PreparedBeamImage? image = admission.Image;
+        if (!ReferenceEquals(owningRuntime, caller.Runtime) || !RuntimeActorExecutionTurn.IsOwnedBy(caller)
+            || (image is null) != caller.Runtime.ManagedOnly
+            || (image is not null && (!ReferenceEquals(image.Owner, this) || image.OriginalBeamSha256 != StatisticsTrapNames.ImageSha256))
             || !admission.TryStart(
                 this,
                 caller,
@@ -178,6 +189,18 @@ public sealed partial class ModuleRegistry
                 StatisticsTrapNames.Module,
                 function,
                 arguments
+            );
+        }
+        if (image is null)
+        {
+            return InvokeSelected(
+                caller,
+                StatisticsTrapNames.Module,
+                function,
+                arguments,
+                (context, values) => ErtsInternalLibrary.Invoke(context, function, values),
+                null,
+                null
             );
         }
         BeamLinkedFunction target = image.Code.Functions.Single(value => value.Name == function && value.Arity == arguments.Length);

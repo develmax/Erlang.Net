@@ -4,13 +4,21 @@ Branch `feature/managed-otp-contracts` targets [OTP 29.2.1](../../reference-base
 
 ## Current checkpoint
 
-The last confirmed publication at entry was [Part 2743](https://github.com/develmax/Erlang.Net/commit/23118385939f97a637c9309fae7e43f3fb2e9387). Resolve the most recent published checkpoint with `git ls-remote origin refs/heads/feature/managed-otp-contracts` and compare with `git rev-parse HEAD`. A commit cannot contain its own hash.
+The parent publication of Part 2745 is [Part 2744](https://github.com/develmax/Erlang.Net/commit/71aed21327a5d3187f9cf9065f9ce551c3824b2a). The remote branch and local HEAD were both checked at that commit with a clean worktree. Recheck with `git ls-remote origin refs/heads/feature/managed-otp-contracts` and `git rev-parse HEAD` before integrating new work.
+
+[Part 2745](../validation/part-2745/README.md) passed the [full Release catalog](../validation/part-2745/full.json). The [three groups](../validation/part-2745/coverage.json) contain 7,872, 1,697 and 1,200 tests. All [5,465 source and evidence bindings](../validation/part-2745/bindings.json) matched. The [API verifier](../validation/part-2745/api.json) checked 139 pages and 1,273 links. The integrated Release output is under `artifacts/p63c/tests`. Its 10,769-test catalog adds 22 permanent tests. Rerun the [strict probes](../validation/part-2745/managed/README.md), [gen](../validation/part-2745/gen/run.py), [kernel_refc](../validation/part-2745/kernel-refc/README.md), [queue sharing](../validation/part-2745/queue/README.md) and [filename comparisons](../validation/part-2745/nif/README.md) after any source change. The collections, calendar, VM flags and process-memory changes are isolated from this build.
+
+The first build exposed a queue timeout and a changed signature in the GZip loader. The next build corrected queue sharing. Its first group failed four timing checks under load. The debug comparisons recorded timeouts in separate own-state and stack captures. A subsequent build of the updated source passed all 18 connected cases under the original deadlines, including GZip, all ten policy controls and both debug comparisons. Retain failed catalog reports separately. Only accept a complete matching catalog on the final source.
 
 [Part 2744](../validation/part-2744/README.md) fixed a sender publishing after a receiver had consumed its DOWN. Local sends check logical sender termination under the publication lock. The paired 12 × 128 probe first observed 105 late messages. The expanded run passed 804 pairs per engine with 2,412 DOWN signals each. The earlier Part 2743 replay passed 804 pairs and 1,608 DOWN signals per engine. The permanent PID, name and alias regression passed. All 24 inherited regression cases passed on the rebuilt assemblies. Their broader acceptance criteria remain open.
 
 The rebuilt [Release catalog](../validation/part-2744/full.json) passed all 10,747 cases in three disjoint groups. [Assembly and report hashes](../validation/part-2744/coverage.json) and [5,465 raw source and evidence checks](../validation/part-2744/bindings.json) passed. The [readiness report](../MODULE_READINESS.md) compares the default registry with Part 2649. Reproduce with the [Windows commands](../validation/part-2744/README.md#reproduction).
 
-## Measured starting point
+## Registration measurements
+
+The [current distribution audit](OTP_RUNTIME_INVENTORY.md) shows 1,779 direct MFA (+38) in 43 modules (+2) and four libraries. Forty modules have complete non-metadata export registrations and three have incomplete registrations. All 43 remain partially managed until standalone acceptance. 1,278 modules are BEAM-only (down two), 41,590 API entries have no direct C# registration and 43,165 are unverified outside the two ledger categories of known divergence and historical verification. The [register](divergences.json) retains 24 inherited gates and five additional local corrections including queue:in/2 and queue:out/1.
+
+### Part 2744 baseline
 
 The Windows distribution has 36 library directories, 35 application descriptors and 34 libraries with primary images. 1,321 primary BEAM files match the packaged copies. There are 43,369 non-metadata exports. Direct C# registrations across the observed profiles cover 1,741 signatures in 41 modules across four libraries. Of those modules, 38 have all non-metadata exports registered. All 41 still need standalone acceptance. No entire application or module is certified for standalone execution here. 1,280 modules are BEAM-only at the public boundary and 41,628 MFA lack a direct registration. No primary image is missing. Fourteen native entry points need additional providers in the catalog probe. The exhaustive functional stub count is unknown.
 
@@ -18,11 +26,11 @@ The [default ledger](../mfa-compatibility.json) covers 745 MFA in 22 modules. It
 
 ## Work queue
 
-1. Enforce managed-only execution at construction, preparation, dynamic dispatch, private runtime paths and external loaders. Verify both rejection and successful execution without packaged images. Keep explicit mixed selection.
-2. Compare load_nif/2 direct and computed calls, filenames, diagnostics and authorization. Preserve dynamic invocation denial. Continue ABI, upgrade, callback, lifecycle and platform tests.
-3. Implement the gen dependency of gen_server, gen_statem and gen_event, then kernel_refc. Verify termination, request aliases, timeouts, registration and cleanup. Cover scheduler_wall_time with explicitly selected erts_internal. Add sets, dict and calendar in dependency order.
+1. Preserve the managed-only guards and extend negative controls to each new profile. Retain explicit mixed selection. Review gen, proc_lib and kernel_refc behavior on real callers.
+2. Keep load_nif/2 open. A separate attempt to exercise a native upgrade fixture was stopped during automatic safety review. No initializer from that attempt ran. When a new on_load generation is pending, a missing filename returned load_failed on OTP and a PendingCurrentAmbiguous admission exception locally. Preserve the known loader ambiguity until the generation is selected from the active code frame. ABI, callbacks, upgrades and platform parity remain open.
+3. Integrate sets, dict, gb_trees, gb_sets, calendar and array. Exercise direct and original selections, stripped builds, malformed data, upstream suites and negative controls. Follow with digraph and digraph_utils after testing the ETS traversal changes. Follow the resulting closure through sofs, cerl, cerl_trees, cerl_clauses, filename and os.
 4. Implement remaining process_info selectors and account for owned memory, off-heap messages, dictionary and links. Compare all default and explicit projections, then repeat spawn policy, GC, hibernation and crash-report tests. Verify limits during relocation and forced teardown.
-5. Use the complete module inventory to drive the next batches. Keep generated C#, direct managed code, private primitives and original BEAM distinct. Close a signature only after complete source partition review, differential evidence, regression coverage and documented residual scope.
+5. Finish system_flag selectors starting with trace_control_word and reset_seq_trace. Cover in-flight and queued tokens, flags, trace sessions, process isolation and seq_trace. Use the complete inventory for subsequent batches. Keep generated C#, direct managed code, private primitives and original BEAM distinct. Close a signature only after complete source partition review, differential evidence, regression coverage and documented residual scope.
 6. Run the full Windows catalog on the final assemblies and all applicable validation lanes. Track unexecuted platforms, external dependencies and unresolved failures per batch. Preserve prior results in immutable validation folders.
 
 ## Resume on this Windows workspace
@@ -36,7 +44,7 @@ $oracle = "$env:USERPROFILE/otp-review-1221/oracle"
 $reference = "artifacts/otp2921"
 git -C $reference rev-parse 'OTP-29.2.1^{commit}'
 Get-Content "$oracle/releases/29/OTP_VERSION"
-$release = "artifacts/p62/tests"
+$release = "artifacts/p63c-replay/tests"
 & $sdk build tests/Erlang.Tests -c Release -m:1 -p:NuGetAudit=false -o $release
 py -3 docs/validation/part-2744/run.py $release $sdk "$oracle/bin/escript.exe"
 & $sdk "$release/Erlang.Tests.dll" --case runtime/process-liveness/interrupted-send-after-down --report artifacts/interrupted.json

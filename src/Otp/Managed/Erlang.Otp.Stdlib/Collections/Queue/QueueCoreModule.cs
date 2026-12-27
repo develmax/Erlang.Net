@@ -28,13 +28,15 @@ public static class QueueCoreModule
             1,
             (context, arguments) => QueueCoreExecution.Length(context, arguments[0])
         );
-        registry.Register(
+        // These two bodies construct a new spine over immutable local queue
+        // tails. Keep the caller's root alive through reversal and adoption.
+        registry.RegisterReviewedManagedLibrary789(
             QueueModuleNames.Module,
             QueueModuleNames.In,
             2,
             (context, arguments) => ValueTask.FromResult(QueueCoreExecution.In(context, arguments[0], arguments[1]))
         );
-        registry.Register(
+        registry.RegisterReviewedManagedLibrary789(
             QueueModuleNames.Module,
             QueueModuleNames.Out,
             1,

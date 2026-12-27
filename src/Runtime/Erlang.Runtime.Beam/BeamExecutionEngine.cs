@@ -983,8 +983,11 @@ internal static partial class BeamExecutionEngine
                         case BeamLinkNames.Allocate:
                         case BeamLinkNames.AllocateHeap:
                             registers.ApplyLiveHint((int)operands[instruction.Definition.Name == BeamLinkNames.AllocateHeap ? 2 : 1].Value);
-                            context.Runtime.CheckBeamHeap(context, (ulong)operands[0].Value + 1 +
-                                (instruction.Definition.Name == BeamLinkNames.AllocateHeap ? (ulong)operands[1].Value : 0));
+                            context.Runtime.CheckBeamHeap(
+                                context,
+                                (ulong)operands[0].Value + 1 +
+                                (instruction.Definition.Name == BeamLinkNames.AllocateHeap ? (ulong)operands[1].Value : 0)
+                            );
                             continuations.TryPeek(out BeamCallContinuation? savedContinuation);
                             callFrames.Push(new(
                                 function.EntryLabel,
@@ -1134,41 +1137,55 @@ internal static partial class BeamExecutionEngine
                                     : _ => null;
                                 MailboxSelectionAdmission? receiveAdmission = before.ReceiveAdmission();
                                 BeamReceiveSelection? selected;
-                                if (plan.Callback is { } callback)
+                                try
                                 {
-                                    Term callbackTimeout = plan.TimeoutOperand is { } timeoutOperand
-                                        ? Read(code, before, timeoutOperand) : Term.A(BeamReceiveNames.Infinity);
-                                    selected = await context.ReceiveBeamAdmitted(
-                                        message => BeamReceiveCallbackExecution.Select(
-                                            context,
-                                            code,
-                                            function,
-                                            functionFrame!,
-                                            callback,
-                                            before,
-                                            message
-                                        ),
-                                        callbackTimeout,
-                                        receiveAdmission
-                                    );
+                                    if (plan.Callback is { } callback)
+                                    {
+                                        Term callbackTimeout = plan.TimeoutOperand is { } timeoutOperand
+                                            ? Read(code, before, timeoutOperand) : Term.A(BeamReceiveNames.Infinity);
+                                        selected = await context.ReceiveBeamAdmitted(
+                                            message => BeamReceiveCallbackExecution.Select(
+                                                context,
+                                                code,
+                                                function,
+                                                functionFrame!,
+                                                callback,
+                                                before,
+                                                message
+                                            ),
+                                            callbackTimeout,
+                                            receiveAdmission
+                                        );
+                                    }
+                                    else if (BeamReceivePureBifs.RequiresAsync(code, plan))
+                                        selected = await context.ReceiveBeamGuardAdmitted(
+                                            message => BeamReceiveMatcher.SelectAsync(
+                                                code,
+                                                plan,
+                                                before,
+                                                message,
+                                                context.Self,
+                                                context
+                                            ),
+                                            plan.TimeoutOperand is { } asyncTimeout ? Read(code, before, asyncTimeout) : Term.A(BeamReceiveNames.Infinity),
+                                            receiveAdmission
+                                        );
+                                    else
+                                        selected = await context.ReceiveBeamPure593(selectMessage,
+                                            plan.TimeoutOperand is { } receiveTimeout ? Read(code, before, receiveTimeout) : null,
+                                            receiveAdmission);
                                 }
-                                else if (BeamReceivePureBifs.RequiresAsync(code, plan))
-                                    selected = await context.ReceiveBeamGuardAdmitted(
-                                        message => BeamReceiveMatcher.SelectAsync(
-                                            code,
-                                            plan,
-                                            before,
-                                            message,
-                                            context.Self,
-                                            context
-                                        ),
-                                        plan.TimeoutOperand is { } asyncTimeout ? Read(code, before, asyncTimeout) : Term.A(BeamReceiveNames.Infinity),
-                                        receiveAdmission
-                                    );
-                                else
-                                    selected = await context.ReceiveBeamPure593(selectMessage,
-                                        plan.TimeoutOperand is { } receiveTimeout ? Read(code, before, receiveTimeout) : null,
-                                        receiveAdmission);
+                                catch (ErlangException error) when (plan.TimeoutOperand is not null
+                                    && code.SourceLocations.Count != 0
+                                    && error.ExceptionClass == ErlangExceptionClasses.Error
+                                    && error.Reason is Atom { Name: ErlangErrorReasons.TimeoutValue }
+                                    && !error.AutomaticStackTraceCaptured && !error.ExplicitStackTrace)
+                                {
+                                    // A fused receive scans first. Only wait_timeout checks the
+                                    // operand, possibly after another line in the matcher.
+                                    functionFrame!.SetLocation(instructionLocations[plan.WaitInstructionIndex]);
+                                    throw;
+                                }
                                 if (selected is null)
                                 {
                                     if (!plan.HasTimeout)

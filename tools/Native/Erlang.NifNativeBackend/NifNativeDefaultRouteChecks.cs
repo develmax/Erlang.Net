@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 
 using Erlang.Compiler;
 using Erlang.Differential;
@@ -155,11 +156,41 @@ internal static class NifNativeDefaultRouteChecks
                     Items: [Atom { Name: NifNativeDefaultLoaderNames.LoadFailed }, Cons]
                 }]
             });
+            if (OperatingSystem.IsWindows())
+            {
+                await WindowsFailureDetails(compiled.Definition, context, absent);
+            }
+
             // Missing files do not reach the native initializer or taint the module.
             NifNativeHarness.Require(runtime.Modules.CurrentCodeImage(NifNativeDefaultRouteNames.Module) is not null);
             NifNativeHarness.Require(!runtime.Modules.GetNifTaints().Contains(NifNativeDefaultRouteNames.Module));
         }
         );
+    }
+
+    private static async Task WindowsFailureDetails(ModuleDefinition module, ProcessContext context, string absent)
+    {
+        async Task Check(Term path, byte[] bytes, string detail)
+        {
+            var reason = NifNativeFilenameControlNames.ErrorPrefix + Encoding.Latin1.GetString(bytes) + ": '" + detail + "'";
+            Term expected = Term.Tuple(
+                Term.A(NifNativeDefaultRouteNames.Error),
+                Term.Tuple(Term.A(NifNativeDefaultLoaderNames.LoadFailed), Term.String(reason))
+            );
+            var actual = await Load(module, context, path);
+            NifNativeHarness.Require(expected.Equals(actual));
+        }
+
+        var missing = Encoding.Latin1.GetString(DdllErrorWindows.SystemMessage(NifNativeFilenameControlNames.MissingWindowsModule));
+        byte[] raw = [.. Encoding.UTF8.GetBytes(absent), byte.MaxValue];
+        await Check(new BitString(raw), raw, missing);
+        var prefix = Path.Combine(absent, NifNativeFilenameControlNames.Stem);
+        int padding = NifNativeFilenameControlNames.FirstRejectedWindowsStemBytes - Encoding.UTF8.GetByteCount(prefix);
+        string longStem = prefix + new string('x', padding);
+        await Check(Term.String(longStem[..^1]), Encoding.UTF8.GetBytes(longStem[..^1]), missing);
+        await Check(Term.String(longStem), Encoding.UTF8.GetBytes(longStem), NifNativeFilenameControlNames.TooLong);
+        var bytes = Encoding.UTF8.GetBytes(longStem);
+        await Check(new BitString(bytes), bytes, NifNativeFilenameControlNames.TooLong);
     }
 
     private static async Task CurrentReservationAndOldCaller()

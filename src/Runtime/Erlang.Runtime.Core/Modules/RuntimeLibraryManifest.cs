@@ -19,6 +19,13 @@ public static class RuntimeLibraryManifest
     };
 
     public static RuntimeLibrarySelection Load(string manifestPath)
+        => LoadCore(manifestPath, false);
+
+    /// <summary>Refuse BEAM images before file access and preserve this policy when starting the VM.</summary>
+    public static RuntimeLibrarySelection LoadManagedOnly(string manifestPath)
+        => LoadCore(manifestPath, true);
+
+    private static RuntimeLibrarySelection LoadCore(string manifestPath, bool managedOnly)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(manifestPath);
         string absolute = Path.GetFullPath(manifestPath);
@@ -35,6 +42,8 @@ public static class RuntimeLibraryManifest
         {
             if (row is null || row.Dependencies is null)
                 throw new InvalidDataException(LibraryManifestNames.Invalid);
+            if (managedOnly && row.Backend == RuntimeModuleBackend.Beam)
+                throw new ManagedOnlyViolationException(ManagedOnlyDiagnostics.Manifest, row.Module);
             if (row.Backend == RuntimeModuleBackend.Managed)
             {
                 if (row.Image is not null || row.Sha256 is not null)
@@ -58,7 +67,7 @@ public static class RuntimeLibraryManifest
             choices.Add(RuntimeModuleSelection.Beam(row.Module, image, row.Dependencies));
         }
 
-        return new RuntimeLibrarySelection(choices);
+        return new RuntimeLibrarySelection(choices) { RequiresManagedOnly = managedOnly };
     }
 
     private static void RejectDuplicateProperties(JsonElement element)

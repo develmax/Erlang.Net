@@ -23,6 +23,7 @@ public sealed partial class ModuleRegistry
 
     private PreparedBeamImage PrepareBeamCore(ReadOnlyMemory<byte> bytes, BeamDependencySelection? dependencies)
     {
+        owningRuntime?.RequireMixedExecution(ManagedOnlyDiagnostics.Prepare);
         using var source = EnterSourceMutation();
         using var atomScope = owningRuntime is null ? null : new AtomNameScope(owningRuntime.AtomNames);
         byte[] owned = ObservedPayloadStorage.Code(bytes.ToArray());
@@ -91,6 +92,8 @@ public sealed partial class ModuleRegistry
 
     public BeamPublicationResult PublishPreparedBeam(params PreparedBeamImage[] images)
     {
+        if (images is { Length: > 0 })
+            owningRuntime?.RequireMixedExecution(ManagedOnlyDiagnostics.Publish, images[0]?.Name);
         using var source = EnterSourceMutation();
         using var modification = CodeModification.Enter();
         ArgumentNullException.ThrowIfNull(images);

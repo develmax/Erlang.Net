@@ -3,16 +3,16 @@ namespace Erlang;
 internal sealed class StatisticsTrapAdmission(
     ModuleRegistry registry,
     ProcessContext caller,
-    PreparedBeamImage image,
-    SourceCodeLease lease,
+    PreparedBeamImage? image,
+    SourceCodeLease? lease,
     string function,
     int arity
 ) : IDisposable
 {
     private ModuleRegistry? owner = registry;
     private int started;
-    internal PreparedBeamImage Image { get; } = image;
-    internal SourceCodeLease Lease { get; } = lease;
+    internal PreparedBeamImage? Image { get; } = image;
+    internal SourceCodeLease? Lease { get; } = lease;
 
     internal bool TryStart(
         ModuleRegistry registry,
@@ -32,7 +32,7 @@ internal sealed class StatisticsTrapAdmission(
         Exception? releaseFailure = null;
         try
         {
-            Lease.Dispose();
+            Lease?.Dispose();
         }
         catch (Exception error)
         {

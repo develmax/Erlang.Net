@@ -3,14 +3,14 @@ namespace Erlang;
 internal sealed class GcStatisticsAdmission(
     ModuleRegistry registry,
     ProcessContext caller,
-    PreparedBeamImage image,
-    SourceCodeLease lease
+    PreparedBeamImage? image,
+    SourceCodeLease? lease
 ) : IDisposable
 {
     private ModuleRegistry? owner = registry;
     private int started;
-    internal PreparedBeamImage Image { get; } = image;
-    internal SourceCodeLease Lease { get; } = lease;
+    internal PreparedBeamImage? Image { get; } = image;
+    internal SourceCodeLease? Lease { get; } = lease;
 
     internal bool TryStart(ModuleRegistry registry, ProcessContext context)
         => ReferenceEquals(Volatile.Read(ref owner), registry) && ReferenceEquals(caller, context)
@@ -24,7 +24,7 @@ internal sealed class GcStatisticsAdmission(
         Exception? releaseFailure = null;
         try
         {
-            Lease.Dispose();
+            Lease?.Dispose();
         }
         catch (Exception error)
         {

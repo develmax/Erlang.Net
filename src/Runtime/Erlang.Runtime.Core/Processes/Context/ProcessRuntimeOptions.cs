@@ -2,6 +2,9 @@ namespace Erlang;
 
 public sealed class ProcessRuntimeOptions
 {
+    /// <summary>Reject BEAM loading, execution and runtime-launched child processes in this VM.</summary>
+    public bool ManagedOnly { get; init; }
+
     internal bool OwnedTermsPilot506 { get; init; }
 
     public RuntimeNativeMetadataImage? NativeMetadataImage { get; init; }

@@ -9,14 +9,19 @@ internal static class NifNativeFilename
     internal static string Resolve(Term value) =>
         ResolveNative(value).AsAbsolute(NifNativeUnixFile.WorkingDirectory).DisplayPath;
 
-    internal static NifNativeLibraryPath ResolveNative(Term value, bool reviewed = false)
+    internal static NifNativeLibraryPath ResolveNative(Term value, bool reviewed = false) =>
+        ResolveWithStem(value, out _, reviewed);
+
+    internal static NifNativeLibraryPath ResolveWithStem(Term value, out byte[] stem, bool reviewed)
     {
-        if (OperatingSystem.IsWindows())
-            return NifNativeLibraryPath.FromHostPath(ResolveWindows(value));
-        if (!SourceLoadNifFilename.IsValidUtf8(value))
+        if (!SourceLoadNifFilename.TryValidate(value, out byte[]? binary))
             throw new ErlangException(ErlangErrorReasons.BadArgument);
+
+        // Keep lib_name bytes distinct from the absolute path used for native admission.
+        stem = binary ?? Encoding.UTF8.GetBytes(Flatten(value));
         NifNativePlatformLoader.VerifyPlatform();
-        byte[] stem = value is BitString binary ? binary.ToArray() : Encoding.UTF8.GetBytes(Flatten(value));
+        if (OperatingSystem.IsWindows())
+            return NifNativeLibraryPath.FromHostPath(ResolveWindows(stem));
 
         NifNativeLibraryPath path = NifNativeLibraryPath.ResolveUnix(stem);
 
@@ -42,30 +47,18 @@ internal static class NifNativeFilename
         return text.ToString();
     }
 
-    private static string ResolveWindows(Term value)
+    private static string ResolveWindows(byte[] bytes)
     {
-        if (!SourceLoadNifFilename.IsValidUtf8(value))
-            throw new ErlangException(ErlangErrorReasons.BadArgument);
         string name;
-        if (value is BitString binary)
+        try
         {
-            byte[] bytes = binary.ToArray();
-            // OTP rejects even a trailing NUL during Windows filename conversion.
-            if (Array.IndexOf(bytes, (byte)0) >= 0)
-                throw new ErlangException(ErlangErrorReasons.BadArgument);
-            try
-            {
-                name = StrictUtf8.GetString(bytes);
-            }
-            catch (DecoderFallbackException) when (OperatingSystem.IsWindows())
-            {
-                // Pinned erts_convert_filename_to_wchar falls back byte-for-byte to Latin1.
-                name = Encoding.Latin1.GetString(bytes);
-            }
+            name = StrictUtf8.GetString(bytes);
         }
-        else
-            name = Flatten(value);
-        NifNativePlatformLoader.VerifyPlatform();
+        catch (DecoderFallbackException)
+        {
+            // Pinned erts_convert_filename_to_wchar falls back byte-for-byte to Latin1.
+            name = Encoding.Latin1.GetString(bytes);
+        }
 
         // OTP's platform ddll open appends its suffix even when the input already has one.
         string suffixed = name + NifNativeDefaultLoaderNames.WindowsSuffix;

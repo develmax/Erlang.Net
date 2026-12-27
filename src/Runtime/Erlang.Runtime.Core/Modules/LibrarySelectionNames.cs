@@ -40,10 +40,14 @@ internal static class LibrarySelectionNames
         LibrarySelectionNames.UnicodeUtilityModule,
         RuntimeEtsFacetNames.Module,
         DetsLibraryModuleNames.Module,
+        GenLibraryNames.Module,
+        ProcLibLibraryNames.Module,
         GenServerLibraryNames.Module,
         SysLibraryNames.Module,
-        ApplicationLibraryNames.Module
+        ApplicationLibraryNames.Module,
+        ErtsInternalProtocol.KernelRefc
     ];
+    internal static readonly string[] KernelRefcDependencies = [ErtsInternalContract.Module, GenServerLibraryNames.Module, MapModuleNames.Module];
     internal static readonly string[] StringDependencies = [ListModuleNames.Module, UnicodeNativeNames.Module, LibrarySelectionNames.UnicodeUtilityModule];
     internal static readonly string[] UnicodeDependencies = [ListModuleNames.Module, LibrarySelectionNames.UnicodeUtilityModule];
     internal static readonly string[] DetsDependencies = DetsLibraryModuleNames.Required;

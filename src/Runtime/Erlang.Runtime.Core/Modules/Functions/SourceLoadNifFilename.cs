@@ -2,10 +2,23 @@ namespace Erlang;
 
 internal static class SourceLoadNifFilename
 {
-    internal static bool IsValidUtf8(Term value)
+    internal static bool IsValidUtf8(Term value) => TryValidate(value, out _);
+
+    internal static bool TryValidate(Term value, out byte[]? binaryBytes)
     {
+        binaryBytes = null;
         if (value is BitString binary)
-            return binary.IsBinary;
+        {
+            if (!binary.IsBinary)
+                return false;
+
+            // erts_convert_filename_to_encoding rejects NUL before choosing a platform.
+            // Other binary bytes pass through unchanged, even when they are not UTF-8.
+            binaryBytes = binary.ToArray();
+
+            return !binaryBytes.AsSpan().Contains((byte)0);
+        }
+
         if (value is not Cons and not Nil)
             return false;
         var pending = new Stack<Term>();

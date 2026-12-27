@@ -1149,6 +1149,15 @@ public static partial class Execution
                 }
             case Expr.Apply x:
                 {
+                    if (StaticApplySyntax.LowerLoadNif(x) is { } nifCall)
+                        return await Evaluate(
+                            nifCall,
+                            ctx,
+                            b,
+                            module,
+                            tail
+                        );
+
                     var fun = await Evaluate(
                         x.Function,
                         ctx,

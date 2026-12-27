@@ -24,8 +24,16 @@ public sealed partial class ModuleRegistry
                 || !ReferenceEquals(codeImages.GetValueOrDefault(GcStatisticsNames.Module), selected.ExecutionIdentity.Image)))
                 selected = null;
         }
-        selected ??= await PreparePrivateGcStatistics(caller);
-        SourceCodeLease lease = await AcquireSourceEntry(caller, selected.ExecutionIdentity.Image, SourceCodeAdmissionKind.Function);
+        SourceCodeLease? lease = null;
+        if (caller.Runtime.ManagedOnly)
+        {
+            selected = null;
+        }
+        else
+        {
+            selected ??= await PreparePrivateGcStatistics(caller);
+            lease = await AcquireSourceEntry(caller, selected.ExecutionIdentity.Image, SourceCodeAdmissionKind.Function);
+        }
         try
         {
             lock (gcStatisticsGate)
@@ -49,7 +57,7 @@ public sealed partial class ModuleRegistry
         {
             try
             {
-                lease.Dispose();
+                lease?.Dispose();
             }
             catch (Exception cleanup)
             {
@@ -135,11 +143,28 @@ public sealed partial class ModuleRegistry
 
     internal ValueTask<Term> InvokeGcStatistics(ProcessContext caller, GcStatisticsAdmission admission, ReferenceTerm reference)
     {
-        PreparedBeamImage image = admission.Image;
-        if (!ReferenceEquals(image.Owner, this) || !ReferenceEquals(owningRuntime, caller.Runtime)
-            || !RuntimeActorExecutionTurn.IsOwnedBy(caller) || image.OriginalBeamSha256 != GcStatisticsNames.ImageSha256
+        PreparedBeamImage? image = admission.Image;
+        if (!ReferenceEquals(owningRuntime, caller.Runtime) || !RuntimeActorExecutionTurn.IsOwnedBy(caller)
+            || (image is null) != caller.Runtime.ManagedOnly
+            || (image is not null && (!ReferenceEquals(image.Owner, this) || image.OriginalBeamSha256 != GcStatisticsNames.ImageSha256))
             || !admission.TryStart(this, caller))
             throw new InvalidOperationException(GcStatisticsNames.Invalid);
+        if (image is null)
+        {
+            return InvokeSelected(
+                caller,
+                GcStatisticsNames.Module,
+                GcStatisticsNames.Helper,
+                [reference],
+                static (context, values) => GarbageCollectionResultReducer.GatherAsync(
+                    context,
+                    values[0],
+                    context.Runtime.ActorDispatchCapacity
+                ),
+                null,
+                null
+            );
+        }
         BeamLinkedFunction function = image.Code.Functions.Single(value => value.Name == GcStatisticsNames.Helper && value.Arity == GcStatisticsNames.Arity);
         ErlangFunction body = (context, arguments) => BeamRegisterInterpreter.ExecuteFunction(
             context,

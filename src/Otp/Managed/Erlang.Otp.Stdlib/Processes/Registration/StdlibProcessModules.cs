@@ -158,7 +158,11 @@ internal static class StdlibProcessModules
         );
     }
 
-    internal static void RegisterProcLib(ModuleRegistry registry) => ProcLib.Register(registry);
+    internal static void RegisterProcLib(ModuleRegistry registry)
+    {
+        ProcLib.Register(registry);
+        SysTermination.Register(registry);
+    }
 
     private static Term CheckChildSpecs(Term specifications, Term automatic)
     {

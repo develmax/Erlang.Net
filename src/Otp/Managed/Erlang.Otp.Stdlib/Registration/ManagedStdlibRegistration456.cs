@@ -29,6 +29,12 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
             case RuntimeManagedLibraryStage456.Timer: TimerLibrary.Register(r); break;
             case RuntimeManagedLibraryStage456.UnicodeUtil: UnicodeUtilModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Sys: SysModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ProcLib:
+                r.InstallPreloaded(preloaded => preloaded.InstallSourceWrappers(Otp.ProcLib.Register));
+                break;
+            case RuntimeManagedLibraryStage456.Gen:
+                GenModule.RegisterModule(r);
+                break;
             case RuntimeManagedLibraryStage456.GenServer: GenServerModule.Register(r); break;
             default: throw new ArgumentOutOfRangeException(nameof(stage));
         }

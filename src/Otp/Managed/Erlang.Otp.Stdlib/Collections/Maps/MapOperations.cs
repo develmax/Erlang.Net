@@ -275,8 +275,16 @@ public static class MapOperations
     )
     {
         int arity = operation == MapModuleNames.Fold ? 3 : 2;
+        bool mapping = operation == MapModuleNames.Map;
+        using var tail = mapping ? context.EnterSourceTailCall(MapModuleNames.Module, operation) : null;
         if (function is not FunctionTerm callback || callback.Arity != arity)
-            throw new ErlangException(ErlangErrorReasons.BadArgument);
+            throw mapping ? MapTransformSource.Error(
+                context,
+                function,
+                source,
+                false
+            )
+                : new ErlangException(ErlangErrorReasons.BadArgument);
         Term iterator = source is MapTerm map ? MapIteration.Iterator(map) : source;
         var entries = new List<KeyValuePair<Term, Term>>();
         while (true)
@@ -288,6 +296,13 @@ public static class MapOperations
             }
             catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
             {
+                if (mapping)
+                    throw MapTransformSource.Error(
+                        context,
+                        function,
+                        source,
+                        true
+                    );
                 throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMap), source));
             }
             if (next is Atom { Name: MapIteratorAtoms.None })
@@ -295,10 +310,18 @@ public static class MapOperations
             if (next is not TupleTerm { Items.Count: 3 } pair)
                 throw new ErlangException(ErlangErrorReasons.FunctionClause);
             await context.ReduceAsync();
-            Term value = await callback.Invoke(context, arity == 3 ? new[] { pair.Items[0], pair.Items[1], accumulator! } : new[] { pair.Items[0], pair.Items[1] });
+            Term value = mapping
+                ? await MapTransformSource.Invoke(
+                    context,
+                    callback,
+                    source,
+                    pair,
+                    entries.Count != 0
+                )
+                : await callback.Invoke(context, arity == 3 ? new[] { pair.Items[0], pair.Items[1], accumulator! } : new[] { pair.Items[0], pair.Items[1] });
             if (operation == MapModuleNames.Fold)
                 accumulator = value;
-            else if (operation == MapModuleNames.Map)
+            else if (mapping)
                 entries.Add(new(pair.Items[0], value));
             else if (operation != MapModuleNames.ForEach)
             {

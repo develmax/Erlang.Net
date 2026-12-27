@@ -3200,6 +3200,8 @@ Test(Erlang.Tests.LibraryProcessNames.FieldsTest, Erlang.Tests.LibraryProcessHos
 
 Test(Erlang.Tests.LibraryProcessNames.GenSysTest, Erlang.Tests.LibraryProcessHostChecks.GenSys);
 
+Erlang.Tests.GenContractChecks.Register(Test);
+
 Test(Erlang.Tests.LibraryProcessNames.ProcessTest, Erlang.Tests.LibraryProcessHostChecks.Process);
 
 Test(Erlang.Tests.LibraryProcessNames.PidTest, Erlang.Tests.LibraryProcessHostChecks.OwnPid);
@@ -3279,6 +3281,10 @@ Test(Erlang.Tests.BeamCollectionFloatControlNames.NativeFresh, Erlang.Tests.Beam
 Test(Erlang.Tests.BeamCollectionFloatControlNames.Heap, Erlang.Tests.BeamCollectionFloatControlChecks.HeapRetains);
 
 Test(Erlang.Tests.BeamCollectionFloatControlNames.Uninitialized, Erlang.Tests.BeamCollectionFloatControlChecks.InitialRead);
+
+Erlang.Tests.ManagedOnlyChecks.Register(Test);
+
+Erlang.Tests.KernelRefcChecks.Register(Test);
 
 Test(
 
@@ -16124,6 +16130,10 @@ try
     Test(Erlang.Tests.BinaryInsertHostNames.Test, Erlang.Tests.BinaryInsertHostChecks.Run);
 
     Test(Erlang.Tests.QueueMemberHostNames.Test, Erlang.Tests.QueueMemberHostChecks.Run);
+
+    Test(Erlang.Tests.QueueCustodyNames.Test, Erlang.Tests.QueueCustodyChecks.Sharing);
+
+    Test(Erlang.Tests.QueueCustodyNames.DiscoveryTest, Erlang.Tests.QueueCustodyChecks.Discovery);
 
     Test(Erlang.Tests.QueueCoreHostNames.Representation, Erlang.Tests.QueueCoreHostChecks.Representation);
 

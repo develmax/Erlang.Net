@@ -7,6 +7,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal object Gate { get; } = new();
     private long managedStackWords;
     internal long ManagedStackWords => Interlocked.Read(ref managedStackWords);
+
     internal void AdjustManagedStack(long delta) => Interlocked.Add(ref managedStackWords, delta);
 
     internal long FreeWords
@@ -88,6 +89,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         {
             slabs.Add(slab);
             Interlocked.Add(ref capacityWords, size);
+
             return slab;
         }
         catch
@@ -152,12 +154,14 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                 if (slab.FreeWords != slab.Cells.Length) return false;
                 Interlocked.Add(ref capacityWords, -slab.Cells.Length);
                 slab.Dispose();
+
                 return true;
             });
 
             // One saved continuation and four spare words for ERTS heap access.
             var sleep = AddSlab(checked(5 + argumentWords));
             sleep.Reserve(1);
+
             return sleep;
         }
     }
@@ -396,6 +400,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     internal Term CreateTuple(Term[] children) => children.Length == 0 ? CanonicalEmptyTuple803 : new TupleTerm(AllocateEncoded526(
         children,
         [EncodedMapHeader.Tuple(children.Length)],
+        noIncomingNames: children.All(HasNoIncomingNames),
         immutablePlainClosure550: children.All(IsImmutablePlainClosure550),
         immutableLiteralOnlyClosure132: children.All(IsImmutableLiteralOnlyClosure132),
         immutableReadonlyCaptureClosure138: children.All(IsImmutableReadonlyCaptureClosure138),
@@ -408,6 +413,19 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
     // No portable Tuple/list, map, float, boxed integer, identifier, function,
     // binary, resource or foreign/stale child can acquire this certificate.
     // Each physical child link is immutable after AllocateEncoded526 publishes.
+    private bool HasNoIncomingNames(Term value)
+        => value is Nil || value is Integer && Storage(value) is null && IsImmediateInteger559(value)
+            || value is Cons or TupleTerm
+            && Storage(value) is ProcessTermSequence { HasNoIncomingNames: true } block
+            && ReferenceEquals(block.Owner, this) && IsOwnedLocal(value) && CanUseImmutableClosure293(value, block);
+
+    internal bool CanSkipNameDiscovery(Term value, ProcessTermSequence block, RuntimeKnownNodes nodes)
+    {
+        lock (Gate)
+            return ReferenceEquals(runtime.KnownNodes, nodes) && ReferenceEquals(Storage(value), block)
+                && block.HasNoIncomingNames && IsOwnedLocal(value) && CanUseImmutableClosure293(value, block);
+    }
+
     private bool IsImmutablePlainClosure550(Term value)
         => value is Nil or Atom || value is Integer && Storage(value) is null && IsImmediateInteger559(value)
             || value is Cons or TupleTerm
@@ -448,6 +466,7 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
             [head, tail],
             [],
             immediateConsClosure: immediateClosure,
+            noIncomingNames: HasNoIncomingNames(head) && HasNoIncomingNames(tail),
             immutablePlainClosure550: IsImmutablePlainClosure550(head) && IsImmutablePlainClosure550(tail),
             immutableLiteralOnlyClosure132: IsImmutableLiteralOnlyClosure132(head) && IsImmutableLiteralOnlyClosure132(tail),
             immutableReadonlyCaptureClosure138: IsImmutableReadonlyCaptureClosure138(head) && IsImmutableReadonlyCaptureClosure138(tail),
@@ -470,7 +489,8 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
         bool immutableNoBackingClosure192 = false,
         bool immutableNoBinaryClosure192 = false,
         bool immutableLiteralEdges397 = false,
-        bool immutableNativePublishedClosure441 = false
+        bool immutableNativePublishedClosure441 = false,
+        bool noIncomingNames = false
     )
     {
         if (!Monitor.IsEntered(Gate))
@@ -560,7 +580,10 @@ internal sealed partial class ProcessTermHeap(ProcessRuntime runtime)
                     && (immutableReadonlyCaptureClosure138 || immutableNoBackingClosure192 || immutableLiteralEdges397),
                 immutableLiteralEdges397,
                 immutableNativePublishedClosure441
-            );
+            )
+            {
+                HasNoIncomingNames = noIncomingNames
+            };
             selected.Cells.WriteHeaders526(headers, offset);
             selected.Cells.WriteNumeric556(numeric, checked(offset + headers.Length));
             selected.Cells.WriteTerms526(children, checked(offset + headers.Length + numeric.Length));

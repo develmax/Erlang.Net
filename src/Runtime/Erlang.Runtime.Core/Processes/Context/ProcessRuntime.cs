@@ -199,6 +199,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
         ArgumentOutOfRangeException.ThrowIfLessThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MinimumIoWorkers, nameof(options.DirtyIoSchedulerCount));
         ArgumentOutOfRangeException.ThrowIfGreaterThan(options.DirtyIoSchedulerCount, DirtyNativePoolParameters.MaximumIoWorkers, nameof(options.DirtyIoSchedulerCount));
         dirtyIoSchedulerCount522 = options.DirtyIoSchedulerCount;
+        ManagedOnly = options.ManagedOnly;
         OwnedTermsPilot506 = options.OwnedTermsPilot506;
         NativeMetadataImage527 = options.NativeMetadataImage;
         ArgumentOutOfRangeException.ThrowIfLessThan(options.MaximumAtoms, AtomRuntimeParameters.MinimumCapacity);
@@ -294,6 +295,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             }
             if (words > ProcessTermNames.LastFibonacciSlabWords - 5) return 0;
         }
+
         return (int)words;
     }
 
@@ -314,6 +316,7 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
             context.WaitingForHibernateTransfer = true;
             await context.Mailbox.WaitForMessage(context.Cancellation);
             resume = true;
+
             // The compact root belongs to the sleeping process. Callbacks
             // and crash reports can outlive it, so keep the portable values
             // supplied by the transfer instead of exposing borrowed cells.
@@ -1225,7 +1228,11 @@ public sealed partial class ProcessRuntime : IAsyncDisposable
                         Term.A(ErlangModuleNames.Module), Term.A(ProcessHibernateNames.Function), Term.I(3)),
                     ProcessInfoNames.CurrentFunction => process.SnapshotCurrentFunction(),
                     ProcessInfoNames.CurrentLocation when hibernating => Term.Tuple(
-                        Term.A(ErlangModuleNames.Module), Term.A(ProcessHibernateNames.Function), Term.I(3), Nil.Value),
+                        Term.A(ErlangModuleNames.Module),
+                        Term.A(ProcessHibernateNames.Function),
+                        Term.I(3),
+                        Nil.Value
+                    ),
                     ProcessInfoNames.CurrentLocation => process.SnapshotCurrentLocation(),
                     ProcessInfoNames.CurrentStackTrace when hibernating => Nil.Value,
                     ProcessInfoNames.CurrentStackTrace => process.SnapshotCurrentStackTrace(),

@@ -1,5 +1,7 @@
 # Project progress
 
+[Part 2745](validation/part-2745/README.md) added an enforceable managed-only VM mode and selectable C# implementations of gen and kernel_refc. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) now records 1,779 direct registrations across 43 modules, up by 38 signatures and two modules. Windows missing-library and call-site probes match OTP on the AST, generated C# and BEAM routes. The two [queue operations](validation/part-2745/queue/README.md) retain shared values after collection. Cumulative CLR allocation in the 1,024-item ordering fixture fell from 5.35 GB to 144 MB.
+
 [Part 2744](validation/part-2744/README.md) fixed local publication after sender DOWN and exercised 804 interrupted transfers per engine. The [runtime inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) counts 43,369 API signatures, including 1,741 direct C# registrations in 41 modules across separate profiles. The [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) records the coverage and acceptance boundaries.
 
 [Part 2743](validation/part-2743/README.md) verified shared binary retention after sender exit and retirement after both processes terminate.

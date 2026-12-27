@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2745](validation/part-2745/README.md) verified managed-only enforcement on the covered loading, execution and child-process paths. Both mixed profiles matched 431 gen observations each. The stripped gen selection matched 70 direct observations. All four kernel_refc selections matched 59 checks each. A fixed-delay suite observation remains unresolved. The 24 inherited signatures stay open, including load_nif/2 despite 41 matching Windows error cases on each route. The [queue witness](validation/part-2745/queue/README.md) confirms six shared values on each of three guest routes through two collections.
+
 [Part 2744](validation/part-2744/README.md) compared interrupted senders in both local mailbox modes. Both engines preserved ordered prefixes through GC across 804 process pairs and 2,412 DOWN signals each. [Installed exports](remaining-work/OTP_RUNTIME_INVENTORY.md), direct C# presence, backend admission and [contract evidence](MODULE_READINESS.md) have separate denominators. The Windows 29.2.1 inventory supersedes earlier installation counts for this target.
 
 [Part 2743](validation/part-2743/README.md) matched OTP 29.2.1 across 804 local process pairs for sender exit, ordered drain and receiver kill.

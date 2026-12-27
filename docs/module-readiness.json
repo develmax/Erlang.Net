@@ -31,7 +31,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/StaticApplySyntax.cs",
-      "Sha256": "0903535093CA9ED3CED27B487846118EF2951FA0B67D4C5424BFF612F10A8E68"
+      "Sha256": "27C7D3ACF6CEBC0B8B8DFB1FDFC60CB11152F6076A4B050C89303997EF3A5C6F"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
@@ -159,7 +159,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
-      "Sha256": "A4E5B895752B1154819181873E7CECC8F4A13DE41CD5573987E8D0EB55459315"
+      "Sha256": "A54D6F1262E5C13731436BE80DD4EB67AA65D12B908BEE63FE5272245BDD5C3C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/OwnedTrampolineCheckpoint.cs",
@@ -279,7 +279,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceReturnSafety.cs",
-      "Sha256": "7158781D2641CC741DA80A16D3CA1913D2A84F4E9DDC4BDECB0C75BCF82D8496"
+      "Sha256": "850865BE324B2799D0399414467EC8A3932AEFC3DDD2F7FFD9DA4FE8B2CCB299"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceStoredFunctionRecipe.cs",
@@ -495,7 +495,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Collections/Maps/MapOperations.cs",
-      "Sha256": "6731993FDA6C063CA66EAEC6A86A3842C810DAEE939FC7930A44D1F2BA336DCC"
+      "Sha256": "726C10C9D7400D7ECACB1469C5B4CABE2A08AB503C27597A1A033A957794FEA4"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Collections/Ordsets/OrdsetCoreExecution.cs",
@@ -627,7 +627,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Collections/Queue/QueueCoreModule.cs",
-      "Sha256": "FF74EF7156462E1482AC330CAD4CCA969F275009DCB5C9ED1BAF0F2C2B281731"
+      "Sha256": "0CEB09F140EFF90FEE0076E65AB74E56677CB18B62218DDAA1E52D012387AD76"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Collections/Queue/QueueEndsBalance.cs",
@@ -719,7 +719,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Processes/Registration/StdlibProcessModules.cs",
-      "Sha256": "2D9D65E3D91D0FF3A06D9BC38A76E52BB55C15A2A9CB923DD6E13A9A2DB3CBD2"
+      "Sha256": "AFA77ADA292826956EDA6B77440773000C46E41B69711C56D592D4117D097295"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Processes/Supervision/SupervisorInspection.cs",
@@ -727,7 +727,7 @@
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs",
-      "Sha256": "1E2F1588CF2D75B978EC67F7D4374468AA8BCE9111A10BC398F46BDDCDF00028"
+      "Sha256": "EBF19729AB1B58E31F331943E46437C2A1A53A1062FEF891EE394531E94C2B9D"
     },
     {
       "Path": "src/Otp/Managed/Erlang.Otp.Stdlib/Support/LibraryFriends.cs",
@@ -919,7 +919,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeInitializer.cs",
-      "Sha256": "3F71B1AAB86237545410A44B795A50C143842E86272D73DDFD572BDB680FDAEF"
+      "Sha256": "1643972901E2739E21B69A4AE989A6927889DD0B1A8C7044E46F6914A213A128"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeNativePrimitiveBinding.cs",
@@ -1395,7 +1395,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs",
-      "Sha256": "FD2101F0E3F8C056D8E0E8C6356B0D6D384521B4EAA402E4B175C9F5E06B1E76"
+      "Sha256": "BCE2FCE1E9286C93154974EEFC41AF7D1BA84214E78A95E6A79007F3DFE741BF"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeNodeIdentityDiagnostics.cs",
@@ -1535,7 +1535,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExternalImports.cs",
-      "Sha256": "C03398F301FC004492D261D5FFCF20ECC59EE80BD7C254383CB4F951F2A7423F"
+      "Sha256": "8F61F5B05D49AA690C582AA2DDDD02F788121FC59C53592EBFE3837AD0F3C0B5"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamFloatStringExecution.cs",
@@ -1627,7 +1627,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLoaderApi.cs",
-      "Sha256": "CC683DF7CA625052669452E1B741F1E9CD24406CFE8F1B595BDEC5846DE5B2F7"
+      "Sha256": "6DA27011A3E3764545B660E296D00F20878AF3162966397D816E1F00615D7FCD"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamLoaderMapKeys.cs",
@@ -1647,7 +1647,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamModule.cs",
-      "Sha256": "2D0F0834B5317F2C6098F78F2624FD7A5DF9E8E82B025408987900FB2648BB86"
+      "Sha256": "18C9D2094B3C30A3F8C3225148626FBC359FB5D0411279A3F7C7491971FE802C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamModuleApplyTailScope.cs",
@@ -1791,7 +1791,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch.cs",
-      "Sha256": "06644D726FC1190E587D73327C67B067D2138690B215EE2C544A80ED7AC4525E"
+      "Sha256": "BE550031394F44FCDBD673F5FDB01638D5ACFA24808C52CB5E9FD76430F34490"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.OwnedRoots.cs",
@@ -1999,7 +1999,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/Functions/SourceLoadNifFilename.cs",
-      "Sha256": "A40270669386E828CC1468165AD6D6A2966AA5B27BBD440BC554055BDB3B88DA"
+      "Sha256": "52F63FB3ABC9BBAFCFDC48EFA57646B93319AC81B923C04675D2E496729836C5"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/Functions/SourceLoadNifFilenameParameters.cs",
@@ -2023,7 +2023,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibrarySelectionNames.cs",
-      "Sha256": "F65AA922B4F0F03FA6F4305C988F0251667BC8DCD36ADC95D4E1E97CB40239D3"
+      "Sha256": "29C5C10568BBEDC40E419E7A315329E4F013358F195222DAD23FB34D02C4AEE8"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/LibraryStartupObservationNames.cs",
@@ -2087,7 +2087,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs",
-      "Sha256": "B4B26AA9E25B16DA4CF1B85FB1E4BD330D355E3A727AC08CA2BBFEF5BBAB2B88"
+      "Sha256": "B23895F7A00FEA744C6D6B4A25D55BAECC7B13AA0D262175AA4536BC4D10BA73"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamfileMd5423.cs",
@@ -2303,7 +2303,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OnLoad.cs",
-      "Sha256": "FC07C7306DA6672152E3FDC52B620D2F492E48586E3FA26289ECF86F9797360B"
+      "Sha256": "6001AA11CD172B69DD0123417D04DFA9B305CE17047C7696E7ABE2DD0E8AC06E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OwnedBindings507.cs",
@@ -2315,7 +2315,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs",
-      "Sha256": "5CCE17B8F2B58298290A2AD329FD1B7215231F1239FC6F3A45A4AA30F2635A9A"
+      "Sha256": "26FB967DB56C7F3CA5B25235041762460589AD0A6CB11EDDC33C883D52A426CA"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.ProcessAlive425.cs",
@@ -2387,7 +2387,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibraryManifest.cs",
-      "Sha256": "40AB5DFCF83D00EFD6A6229B62FA88708F19A86B8983458A0151A15CBA5EC838"
+      "Sha256": "09DFDC743371680EBD33C037A01BF8396CC26702301B6CFC1BA450E4B985BDD9"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibraryManifestDocument.cs",
@@ -2407,7 +2407,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibrarySelection.cs",
-      "Sha256": "5B179A56E0A40508C09A31F0C1E6F4815736DF6240397F80486F3177B3AB9149"
+      "Sha256": "C66FF509B9A3D3483D01C367C06746B84D56F8B6DC28162B20174CC1304FBBE2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibrarySelectionSnapshot.cs",
@@ -2415,11 +2415,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeLibraryStartupOptions.cs",
-      "Sha256": "9C85028DA793D268704CB91F1D077A8905CC3E7D5C1849B6FC8D5AE1CF5AF046"
+      "Sha256": "B05BA16D9B7ECB24C1380EF39DB70A2B4C378CB0FD84500A5571CED3A9C717CC"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraries.cs",
-      "Sha256": "7997AC7B93CFB772F64A50F0A34433E2643979BF3129C18D1C729AD304B5BC9A"
+      "Sha256": "93464C6871D88AFBF0CD51358EF9DC9776CBBE451D5BF0741CC9F1ED977648E2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryNames.cs",
@@ -2427,7 +2427,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/RuntimeManagedLibraryStage456.cs",
-      "Sha256": "320212E605CB5DF0233C987DCEE0D47501D86DB2ECF8BFD1DEC8600A2F82EA4A"
+      "Sha256": "33F6D444ACCB500F29341584D34E80C6EBDE8A0695982DE7A58BDAA31A344E98"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/SourceCodeLease.cs",
@@ -2471,7 +2471,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/Ddll/DdllErrorWindows.cs",
-      "Sha256": "DB48E49DBDEAAE5C2D04D5A43E5B73569A55C31050B240CD73A87CCA84D47786"
+      "Sha256": "153A0214948BDA81C1D19EFC9352B00D2F49DEBB5E63893B83A76577E64DDF39"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/Ddll/DdllLinkedVisibility.cs",
@@ -2931,7 +2931,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/ErlDriverPath.cs",
-      "Sha256": "2789EE5A863D9ABD1D49EABB58ED8B027B799FF47E57535CBC407566E63CC9F5"
+      "Sha256": "EBCFA4EC0C20E348F7D94F2FF5283C287E5A14E648F009065C7988F654227D96"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/ErlDriverPathNames.cs",
@@ -3335,7 +3335,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontend.cs",
-      "Sha256": "AFDBF004B4B9D33A1CF3419DCF81CD981CF28C4427BA2917637125D0F3834B1E"
+      "Sha256": "3116604901B0DE8EA0C2C95D4EC57A33E8F2EA6CCE76043B0AA3203D6435C2A2"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontendOptionNames.cs",
@@ -3555,7 +3555,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeDefaultLoader.cs",
-      "Sha256": "614E4A27CD59225B0209C54E99C708F863AE535B29732825E617E7B1E327EC62"
+      "Sha256": "58A17C36A4B94E88D99233D555027416499B29E1BB6CCFF66FB62F466FDC6056"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeDefaultLoaderNames.cs",
@@ -3611,7 +3611,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFilename.cs",
-      "Sha256": "AA763CE6E6328BB0FAD20C5B52915F23712E6FEDC1ED831870D336AF02F9C8F4"
+      "Sha256": "DD4BE288D294648A84040A64D59C5FDEF2BFFE3B1B1AEA00C25C380D4EE65A25"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeFlagReasonNames.cs",
@@ -3735,11 +3735,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLoadReasonText.cs",
-      "Sha256": "B3993B91BAFC38D035B716E014270E4AB016831CA62D454164B6F24C9A18916D"
+      "Sha256": "CE84B06FE51339644C2207B2F608919DDF636195973C0F113DB57EECBC16239C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLoadStageException.cs",
-      "Sha256": "75E8E152E29595BCD9FEC3077432F9CE3B88410A750E6885E713A074F6E77B37"
+      "Sha256": "F0FF41E4C2B4B408D7D38FCF6F0F173781A038A59F3C034280EFADE7845EA8DC"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeLoadVetoException.cs",
@@ -3959,7 +3959,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifNativeWindowsLoaderNames.cs",
-      "Sha256": "F5D0F711D02F756C5246C51AFD2724542A812FD636962DB254DF5A3C6C33510E"
+      "Sha256": "9E4DD75E6E420EC8DABB0D51C4CE4F4ECAECC101C6EC91BB4E550B264C28D81A"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Nif/NifResourceImagePin.cs",
@@ -4003,7 +4003,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Primitives/NativeBuiltinCatalog.cs",
-      "Sha256": "1263BE2939AD1D7BF587A30AB610AB4F3982538DD0A2A6CA8AEAC14674E5DF6A"
+      "Sha256": "5397B12579A83A9AB438951938D6825DC8C299812A7037129D1C16F754F904B5"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Native/Primitives/NativeDistChannelRequest.cs",
@@ -4963,7 +4963,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridge.cs",
-      "Sha256": "4D6D3D83F9EF9F59C8806A8B188F3D68D2670052ECB52649E0E0B696CFADA184"
+      "Sha256": "652362070FED59B24B2580802B5185E5D2F1F13FE1685E9FA409C31A8EAC088F"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Primitives/Maps/MapNativeBridgeNames.cs",
@@ -5595,7 +5595,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelection.cs",
-      "Sha256": "38652E23B459F8838417D42C8AEA47B431CE681BFFF2C95593FF641FC19EC883"
+      "Sha256": "EE320FEC3E3A1D1874B001434CEF160113699A463B8EC4D11D6F89E1A26C1335"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.LibrarySelectionObservation.cs",
@@ -5807,11 +5807,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
-      "Sha256": "C94EC0A8D8231174738FCE2E3A4EA3B6C527BC58B373E0E349B470F40372A285"
+      "Sha256": "229B664D6D4DAD13FFA03F791A29400A215314D5FFACAB04E5771BE51E50E16E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
-      "Sha256": "705AC0C350D561CE43E00DC2EA9870113F51C73F5077DF46FD5C6EF97C9614D7"
+      "Sha256": "2C3EFA612FE78519A07B80FF723DEDC6E9C00E8B67F3F0C192FA11E6F3FF2799"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/IGuestMailboxSelection.cs",
@@ -6515,7 +6515,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs",
-      "Sha256": "8163CBF0DF128A2321486F05993114EEB18DE4058403D03C86850C0856D2F71B"
+      "Sha256": "A743EDFF85A7D8D571D8A789B28E25E469CAA06738AA1630E7B9251EB7303886"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeapSnapshot.cs",
@@ -6527,7 +6527,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs",
-      "Sha256": "349E52ABE47702ED88558D7AB4F99522A922E29EAEC47F2B1B3D1C3A59585016"
+      "Sha256": "1904C382B97D762304B082322B82F52B8FB9C96997535B2F29B7958054399445"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSlab.cs",
@@ -7303,7 +7303,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeModuleSelection.cs",
-      "Sha256": "EEF56516676FD87CDFE922EF3981F150415702F17EFC566EE74521F7E3ACCB34"
+      "Sha256": "4C582987A3E2DA0A044905F10BA83ABE43508EF6CBA72B630E204AF84DFDA7CB"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimeNativeProviderMetadataNames.cs",
@@ -7359,7 +7359,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimePorts.cs",
-      "Sha256": "E422B538EC85AA54F302CEDB3BDC1EAF51E36A99E1DB4E4E81226D3154DA34B9"
+      "Sha256": "6A09AFA1D2DECCA90E0C00760D95CFEF3A8EE0646EF7D30CD609815B568F02DA"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Services/RuntimePrintableRange.cs",
@@ -9099,7 +9099,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs",
-      "Sha256": "12893FEF319D0BA055C80A5D856C5239066BDFAABB71EC4435377F3DC85570BD"
+      "Sha256": "E78780928EB33223106687F61FDAC95CAA045D2B0E53D90B77752D6EAE1D8DFC"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Beam/BeamEngineProvider.cs",
@@ -35105,8 +35105,8 @@
       "Key": "application_controller:unload_application/1"
     }
   ],
-  "ComparisonTestReport": "validation/part-2649/full.json",
-  "LocalPassedTests": 10747,
+  "ComparisonTestReport": "validation/part-2744/full.json",
+  "LocalPassedTests": 10769,
   "RegisteredMfas": 745,
   "PreviousRegisteredMfas": 745,
   "RegisteredMfaDelta": 0,
@@ -35350,7 +35350,8 @@
         "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359.",
         "Part 2650. Offline OTP 29.2.1 NuGet delivery and project resolution for Managed, Clr and Beam, with per-module backend snapshots. Package inventory is independent of execution coverage.",
         "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency.",
-        "Part 2744. Local PID, registered name and alias publication rechecks sender lifetime under the process table lock. A resumed host callback cannot enqueue after sender DOWN. Both mailbox modes retain shared backing through collection and retire it after teardown."
+        "Part 2744. Local PID, registered name and alias publication rechecks sender lifetime under the process table lock. A resumed host callback cannot enqueue after sender DOWN. Both mailbox modes retain shared backing through collection and retire it after teardown.",
+        "Part 2745. Managed-only VMs reject interpreter and external command entry. Windows loader diagnostics now match 41 missing-path and call-form cases on each execution route. Pending upgrades remain open."
       ],
       "Remaining": [
         "Remaining resource/root domains: non-direct dictionary, stack/continuation and unsupported message/tracing producers; write-concurrency counters and compiled regex/binary/match programs; physical public process inspection, budgets and the rest of the24-contract plan. Part533 finite local PID/default-tracing transport proof is not complete ordinary producer coverage.",
@@ -35372,7 +35373,7 @@
         "Part378: same-function receive\u002Btry and mixed Term/raw joins remain conservative refusals; raw manual/Nil, native-entry-specific, full depth/deeper recursion/cross-image lifecycle and stale-fun dispatch profiles need separate proof.",
         "Direct loading of erl_ddll needs driver primitives. The six modules with on_load need their code, OS, library and native service dependencies before the isolated managed run can exercise them."
       ],
-      "RelatedPassedTests": 2467
+      "RelatedPassedTests": 2489
     },
     {
       "Id": "Compiler",
@@ -35566,7 +35567,8 @@
         "Part 2597. Cross-read ASN.1 ETS databases and compile recursive and parameterized BER schemas. Five focused whole-file comparisons passed. Full gate pending.",
         "Part 2596. The trusted compiler code path loads computed module calls on demand, runs on_load before publication and permits retry after a failed initializer.",
         "Part 2595. Explicit BEAM transform paths, translated ASN.1 generation and target-specific OTP recipe options. Deterministic whole-file equality on the 51 selected JSX, Ranch and Cowlib modules.",
-        "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module)."
+        "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module).",
+        "Part 2745. Fold direct literal apply forms of load_nif/2 and preserve the indirect-call denial for computed targets and argument lists. See validation/part-2745/nif."
       ],
       "Remaining": [
         "Separate managed source and hybrid modes still have bounded syntax, record, iterator, zip, maybe, try, lint, stack and resource contracts.",
@@ -36011,7 +36013,8 @@
       "Status": "Partially compatible",
       "Implemented": [
         "Explicit VM \u002B stdlib project dependency and preserved runtime assembly name",
-        "Part520: math managed registration grows1-\u003E26 MFAs with explicit managed/original selection; 44 affected groups and the same248 original outcomes plus five stack profiles pass. Universal numerical/platform acceptance remains pending."
+        "Part520: math managed registration grows1-\u003E26 MFAs with explicit managed/original selection; 44 affected groups and the same248 original outcomes plus five stack profiles pass. Universal numerical/platform acceptance remains pending.",
+        "Part 2745. Carry opt-in managed-only selection through VM startup, manifests and dynamic publication. The first violation remains observable. Mixed startup is still available."
       ],
       "Remaining": [
         "VM \u002B managed stdlib composition has separate project/deployment gates; it is not whole-runtime semantic completion."
@@ -36031,7 +36034,8 @@
         "Existing collection, binary wrapper and process library implementations in their own assembly",
         "Unicode: complete optional 22-export managed surface beside original Erlang; focused acceptance tracked separately in validation/unicode-port-20261104/PUBLICATION.md. No default MFA or whole-contract status promotion.",
         "Part573: all71 string exports retain explicit C# and original Erlang/BEAM selection, source-correct errors/stacks and cooperative traversal checkpoints. Same-source8522 complete outcomes and six depth profiles independently match each backend;9706 full tests pass. Default registration and compatibility classifications are unchanged.",
-        "PR113:36 explicitly selectable timer exports; unchanged original Erlang/BEAM retained. Focused Windows comparisons are finite; no universal compatibility or full-regression promotion."
+        "PR113:36 explicitly selectable timer exports; unchanged original Erlang/BEAM retained. Focused Windows comparisons are finite; no universal compatibility or full-regression promotion.",
+        "Part 2745. Explicit gen selection exposes 30 exports with independent proc_lib selection. The stripped run matched 70 rows. Managed and BEAM mixed runs matched 431 rows each. Guest queue:in/2 and queue:out/1 retain the tested payload and tail edges. See validation/part-2745/gen and validation/part-2745/queue."
       ],
       "Remaining": [
         "C# library alternatives are isolated from VM/native primitives; complete OTP contracts remain per-module and separate from project extraction."
@@ -36046,7 +36050,8 @@
         "Part 2658 provides opt-in local application lifecycle, dependency rollback, callback phases and shutdown for SDK hosts. No default runtime export delta.",
         "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
-        "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."
+        "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion.",
+        "Part 2745. Explicit kernel_refc selection exposes eight exports. Twelve clients exercised owner monitoring, cleanup and scheduler wall time. See validation/part-2745/kernel-refc."
       ],
       "Remaining": [
         "C# application/logging/RPC alternatives are isolated; original BEAM kernel boot and distribution acceptance remain separate.",

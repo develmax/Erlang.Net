@@ -1,5 +1,7 @@
 # Next steps
 
+Continue from [Part 2745](validation/part-2745/README.md). Integrate sets, dict, gb_trees, gb_sets, array, calendar and the two digraph modules. Validate their ETS traversal dependencies before accepting graph order. Use the [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) for the process dictionary, heap promotion, trace and loader work. Keep exercising the stripped builds after each registration change. Preserve the queue and node discovery controls when changing heap storage. Investigate the recorded cold-start timeout of the maps and proplists workload across builds.
+
 Continue the [managed OTP work queue](remaining-work/AUTONOMOUS_PROGRESS.md) from [Part 2744](validation/part-2744/README.md). Enforce managed-only execution at startup and during dynamic loading. Validate the gen and proc_lib dependency chain, kernel_refc and NIF loading diagnostics against OTP 29.2.1. Reconcile process memory and remaining selectors with ERTS.
 
 [Part 2743](validation/part-2743/README.md) covered normal sender exit. Next interrupt the sender externally while the receiver retains a queued prefix.

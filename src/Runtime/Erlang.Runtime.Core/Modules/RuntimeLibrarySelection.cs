@@ -19,4 +19,7 @@ public sealed class RuntimeLibrarySelection
     }
 
     public IReadOnlyList<RuntimeModuleSelection> Modules { get; }
+
+    /// <summary>True for selections loaded by RuntimeLibraryManifest.LoadManagedOnly.</summary>
+    public bool RequiresManagedOnly { get; internal init; }
 }

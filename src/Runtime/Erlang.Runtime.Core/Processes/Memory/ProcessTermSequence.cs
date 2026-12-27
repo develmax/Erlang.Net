@@ -34,6 +34,10 @@ internal sealed class ProcessTermSequence(
     // certified live blocks from THIS heap. Collectors still visit every edge.
     internal bool HasImmutablePlainClosure550 { get; } = immutablePlainClosure550;
 
+    // Only fresh tuple and cons constructors can establish an immutable
+    // tree containing neither atoms nor distributed identifiers.
+    internal bool HasNoIncomingNames { get; init; }
+
     // Immutable same-heap numeric/inline-heap-binary closure. This metadata-only
     // proof does not skip binary handle discovery or physical collector edges.
     internal bool HasImmutableNoBackingClosure192 { get; } = immutableNoBackingClosure192;
@@ -71,16 +75,23 @@ internal sealed class ProcessTermSequence(
     internal ProcessTermSlab Slab { get; private set; } = slab;
     internal int Offset { get; private set; } = offset;
     internal bool AddressPublished { get; private set; }
+
     internal void PinAddress() => AddressPublished = true;
 
     // Only the heap may redirect a sequence while holding Gate. Every term
     // and every parent cell keeps the very same sequence and block identity.
     internal void Relocate(ProcessTermSlab destination, int start)
     {
-        Slab.Cells.MoveTo(destination.Cells, AllocationOffset526, start, AllocationWords526);
+        Slab.Cells.MoveTo(
+            destination.Cells,
+            AllocationOffset526,
+            start,
+            AllocationWords526
+        );
         Slab = destination;
         Offset = start + HeaderWords526 + RawPayloadWords556;
     }
+
     internal int HeaderWords526 { get; } = headerWords526;
     internal int RawPayloadWords556 { get; } = rawPayloadWords556;
     internal int AllocationOffset526 => Offset - HeaderWords526 - RawPayloadWords556;

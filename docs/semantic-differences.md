@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2745](validation/part-2745/README.md) corrected the wait location for a fractional timeout, gen response-collection frames and maps callback frames in the covered failures. Windows filename conversion and literal apply calls match 41 missing-image and indirect-call observations per engine. Pending on_load, real image upgrades and callbacks remain unresolved. The stripped runs exercise a subset of each dependency graph. [Open items and separate findings](remaining-work/divergences.json). The [queue witness](validation/part-2745/queue/README.md) showed a distinct sharing loss in in/2 and out/1. Each of three guest callers now matches six OTP identity comparisons.
+
 [Part 2744](validation/part-2744/README.md) reproduced local messages arriving after sender DOWN, then fixed the admission and publication race. [The divergence register](remaining-work/divergences.json) tracks this finding separately from the 24 inherited open signatures. Distributed publication and full physical memory equivalence remain outside this result.
 
 [Part 2743](validation/part-2743/README.md) found no mismatch in local sender exit and receiver drain or kill. The 24 prior differences remain open.
