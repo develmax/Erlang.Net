@@ -4,13 +4,17 @@ Branch `feature/managed-otp-integration` starts at the [main merge of PR 175](ht
 
 ## Current checkpoint
 
+This branch tracks [PR 176](https://github.com/develmax/Erlang.Net/pull/176). The [published parent](https://github.com/develmax/Erlang.Net/commit/bae7144dd265d1e755a858ab833cc9a967dee009) contains the tuple changes. Resolve the Part 2749 commit with the command below, then compare it with the remote branch before resuming. Verify the latest GitHub jobs, comments and head separately.
+
+The [promotion and driver checks](../validation/part-2749/README.md) cover physical rejection, small heap requests and retirement after an actual child kill. Of 420 mature-worker observations, 280 differed on merged main, 28 on the parent and zero on this build. All 15 refused probes retained their original physical capacity. The new observers also passed six accepted controls and repeated 16,978 earlier observations unchanged. The catalog measured 1,321 modules across 34 image-bearing applications and all 23 async controls passed locally. See the [first attempt](../validation/part-2749/initial.json) and [complete Release coverage](../validation/part-2749/coverage.json) for the test history.
+
+The [inventory](../validation/part-2749/inventory.json) still records 190 C# registrations with 3,120 distinct APIs, 178 export-complete rows, 12 partial rows, 1,131 BEAM-only modules and 40,249 missing direct APIs. No whole module has a managed-only compatibility certificate. The original 24 open contracts, ten additional open signatures and 14 order observations remain separate. Extend the generated providers and instrument archive, local file and logger selections separately. Keep the 80-word segmented allocation, wake timing and 256 MiB replies as real runtime targets.
+
+### Earlier checkpoints
+
 The [tuple and collection follow-up](../validation/part-2748/tuple-heap/README.md) builds on [PR 175](https://github.com/develmax/Erlang.Net/pull/175), merged at [51ea2b75](https://github.com/develmax/Erlang.Net/commit/51ea2b751997a50144fe4ec2835632d053891fd7). Its tree matches [a71e36aa](https://github.com/develmax/Erlang.Net/commit/a71e36aa397275b11ecf20310e341e68de235a11), which repaired the [Windows DETS failures](../validation/part-2748/ci-windows/README.md). The 38 successful GitHub checks and five skipped publication jobs belong to that earlier head. The merge includes [Part 2746](https://github.com/develmax/Erlang.Net/commit/e458f36ce892796971d09b34d67e778742c9bc81). Use the commands below to locate this checkpoint and verify the new branch independently.
 
 The [Release catalog](../validation/part-2748/tuple-heap/coverage.json) passed 11,141 cases. All 16,978 ordinary and limited worker observations match the OTP reference. Of these, 7,922 differed on the parent. All 78 physical controls passed. The [Windows Debug run](../validation/part-2748/tuple-heap/windows.json) retained both original deadlines and passed 123 managed and 124 original checks. The [fresh inventory](../validation/part-2748/tuple-heap/inventory.json) changes assembly identities only.
-
-Investigate rejection before allocating promotion space. A 500-word limit killed the worker but the actor still held an empty 376-word old block at cancellation. Keep the forced 80-word allocation on a split heap visible. Its total and planned peak remain 80 words above the contiguous control. Continue the host dictionary ordering, wake allocation, compiler and standalone I/O work on separately verified changes. The 24 original contracts and ten additional open signatures still require full acceptance.
-
-### Earlier checkpoints
 
 [Part 2747](../validation/part-2747/README.md) completed its [10,924-case catalog](../validation/part-2747/full.json) and [five comparison groups](../validation/part-2747/receipts/observations.json). The [coverage record](../validation/part-2747/coverage.json) identifies the replayed partitions. The [development history](../validation/part-2747/development.json) keeps the failures. Use [these commands](../validation/part-2747/INTEGRATION.md) for a new build. The last remote feature and PR tip confirmed at that stage is [e401c60b](https://github.com/develmax/Erlang.Net/commit/e401c60b11f43d1ed8fa7118d5b95e1f017ea0ef). Recheck both refs as described below.
 
@@ -70,7 +74,7 @@ $reference = "artifacts/otp2921"
 git -C $reference rev-parse 'OTP-29.2.1^{commit}'
 Get-Content "$oracle/releases/29/OTP_VERSION"
 git status -sb
-git log -1 --format=%H -- docs/validation/part-2748/tuple-heap/full.json
+git log -1 --format=%H -- docs/validation/part-2749/full.json
 git ls-remote origin refs/heads/feature/managed-otp-integration refs/heads/main
 $dotnet = $sdk
 $otp = $oracle
@@ -78,8 +82,9 @@ $otpSource = (Resolve-Path $reference).Path
 $part = "docs/validation/part-2748"
 py -3 -B "$part/ci-windows/verify.py" --parent
 py -3 -B "$part/ci-windows/verify.py"
-py -3 -B "$part/tuple-heap/verify.py" --source
-py -3 -B tools/Validation/Erlang.OtpInventory/check-divergences.py "$part/tuple-heap/full.json"
+py -3 -B "$part/tuple-heap/verify.py"
+py -3 -B docs/validation/part-2749/verify.py --source
+py -3 -B tools/Validation/Erlang.OtpInventory/check-divergences.py docs/validation/part-2749/full.json
 ```
 
 Continue with [the build, oracle and catalog commands](../validation/part-2748/INTEGRATION.md). The repository under `artifacts/otp2921` supplies the verified tag that was missing in the sibling checkout. SDK 10.0.400 includes runtime 10.0.11. Preserve the ignored staged inputs while they are in use. No persistent Codex goal API was available. This file and the inventory are the restart record.

@@ -276,19 +276,25 @@ public sealed partial class ProcessRuntime
             ? target.CollectionDetails(plan.HeapBlocks, plan.OldBlocks, requestedWords != 0).Details : null;
         Term? beforeMinor = beforeSweep is not null && plan.MinorAttempt != 0 && plan.AttemptBlocks != plan.HeapBlocks
             ? target.CollectionDetails(plan.AttemptBlocks, plan.OldBlocks, requestedWords != 0).Details : beforeSweep;
-        // erl_gc.c minor_collection and major_collection return -2 before
-        // committing a rejected destination. Do not advance either physical
-        // or scheduler collection counts on the first such request after
-        // sleep. A shared charge requires either proof of survival for every
-        // actual readonly header or the committed sweep below.
-        if (!hibernate && limit is { Size: > 0, Kill: true } && target.VmStorageBackingEnabled &&
-            target.TermHeap506.Hibernated)
+        // erl_gc.c checks the planned heap sizes before it allocates old
+        // space or starts a copy. A rejected attempt must also leave the
+        // physical generation and scheduler collection counters unchanged.
+        if (!hibernate && limit is { Size: > 0, Kill: true } && target.VmStorageBackingEnabled)
         {
-            ulong shared = limit.Shared == true ? target.SharedBinaryWords : 0;
-            ulong available = limit.Size - Math.Min(limit.Size, shared);
+            ulong available = limit.Size;
+            // On wake we can additionally prove that every charged header
+            // survives the sweep. Otherwise a provisional transport header
+            // may still disappear. Check its actual charge after collection.
+            if (limit.Shared == true && target.TermHeap506.Hibernated)
+            {
+                ulong shared = target.SharedBinaryWords;
+                ulong reduced = available - Math.Min(available, shared);
+                if (shared != 0 && (plan.MinorAttempt > reduced || collectionPeak > reduced)
+                    && target.TermHeap506.AllHibernatedBinaryChargesLive(plan.Major))
+                    available = reduced;
+            }
             bool rejectedMinor = plan.MinorAttempt > available;
-            if ((rejectedMinor || collectionPeak > available) &&
-                (shared == 0 || target.TermHeap506.AllHibernatedBinaryChargesLive(plan.Major)))
+            if (rejectedMinor || collectionPeak > available)
                 CheckMaximumHeap(
                     target,
                     afterCollection: true,

@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2748/full.json",
+  "ComparisonTestReport": "validation/part-2748/tuple-heap/full.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -96,6 +96,7 @@
         "Direct loading of erl_ddll needs driver primitives. The six modules with on_load need their code, OS, library and native service dependencies before the isolated managed run can exercise them."
       ],
       "Implemented": [
+        "Part 2749. Preserve tuple children and live frame counts, size minor destinations from the young gap and reject excessive promotion before reserving physical space. See validation/part-2748/tuple-heap and validation/part-2749.",
         "Part 2748. Copy the live hibernation roots into an exact-size arena where permitted. Bind binary scratch buffers, search hits and timer schedules to physical allocator owners. Compare all 48 threshold rows.",
         "Part 2591 checks projected list lifetimes, X0 reload order and heap reservation after frame scheduling with the Part 2590 frontend. The comparison snapshot remains Part 2129. Full release acceptance for this branch is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
@@ -680,6 +681,7 @@
         "Part136: complete3291 comparable original cases,3290 pass/one pending alias signal admission mismatch at569cba8;six explicit unsafe-native exclusions remain. Implement pending signal admission before promotion;latest successful comparable134."
       ],
       "Implemented": [
+        "Part 2749. Retain 11,141 earlier cases and add two permanent heap tests. Measure 420 workers and 21 allocation controls. Bind driver shutdown to the original retirement fault. Preserve the first test failure in validation/part-2749/initial.json.",
         "Part 2748. Run 11,131 Release cases. Keep failing supplementary comparisons in validation/part-2748 and retain the original scope of all 24 inherited contracts.",
         "Exact-source OTP-29.1.1 at44ca437:2408/2408=778 expressions/1546 compiled modules/84 diagnostics",
         "All historical114778/1371/84 sources,independent outcomes/generated hashes unchanged;175 new atom/float output modules match;no earlier fixture repairs",

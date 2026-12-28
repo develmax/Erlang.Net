@@ -125,7 +125,8 @@ internal static partial class TupleHeapChecks
         ProcessContext context,
         TupleTerm row,
         Pid pid,
-        TupleTerm expected
+        TupleTerm expected,
+        TupleTerm? generations = null
     )
     {
         var runtime = context.Runtime;
@@ -139,7 +140,16 @@ internal static partial class TupleHeapChecks
         var heap = worker.TermHeap506;
         lock (heap.Gate)
         {
-            Equal(row, expected.Items[0], I(heap.CapacityWords - heap.BifFragmentCapacity));
+            if (generations is null)
+                Equal(row, expected.Items[0], I(heap.CapacityWords - heap.BifFragmentCapacity));
+            else
+            {
+                long young = heap.YoungCapacityWords;
+                long fragments = heap.BifFragmentCapacity;
+                var usage = heap.AllocationSnapshot(excludeLocations: true);
+                Equal(row, expected.Items[0], I(young));
+                Equal(row, generations, Tuple(I(heap.CapacityWords - young - fragments), I(usage.OldAllocationWords), I(fragments)));
+            }
             Equal(row, expected.Items[1], I(heap.CapacityWords));
         }
     }

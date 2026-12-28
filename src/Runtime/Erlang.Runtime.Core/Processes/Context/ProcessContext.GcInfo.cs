@@ -127,8 +127,14 @@ public sealed partial class ProcessContext
         ulong source = capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity);
         // A failed minor attempt is checked before the full sweep. Preserve
         // both peaks for the logger even when kill is disabled.
+        // erl_gc.c counts the gap from HTOP to HEAP_END, including the
+        // stack. Reserve max(size_before, need + S_RESERVED) after it.
+        // A small test_heap request must not bump an entire size class.
+        ulong before = source + fragments;
+        ulong gap = before - Math.Min(before, young);
+        ulong required = Math.Max(young, requestedWords + ProcessMemoryLayout.ReservedHeapWords);
         ulong minorDestination = attemptMinor
-            ? Math.Max(minimum, ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords)) : 0;
+            ? Math.Max(minimum, ProcessRuntime.HeapClasses.Next(gap + required)) : 0;
         ulong attempt = attemptMinor ? young + nextOld + minorDestination : 0;
         if (major)
         {

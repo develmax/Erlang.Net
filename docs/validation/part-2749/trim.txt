@@ -1,0 +1,89 @@
+absorb_copy trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:dedicated,heap:233:dedicated,heap:255:dedicated
+absorb_copy PASS
+absorb_borrow trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+absorb_borrow PASS
+absorb_pin_header trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+absorb_pin_header PASS
+absorb_pin_view trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+absorb_pin_view PASS
+absorb_numeric trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+absorb_numeric PASS
+absorb_pin_ref trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+absorb_pin_ref PASS
+absorb_reference trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:dedicated,heap:233:dedicated,heap:255:dedicated
+absorb_reference PASS
+shrink_copy trim=True before=610 now=233 young=233 fragment=0 ledger=heap:233:dedicated,heap:233:dedicated
+shrink_copy PASS
+shrink_borrow trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:dedicated
+shrink_borrow PASS
+shrink_pin_header trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:dedicated
+shrink_pin_header PASS
+shrink_pin_view trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:dedicated
+shrink_pin_view PASS
+shrink_numeric trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:dedicated
+shrink_numeric PASS
+shrink_pin_ref trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:dedicated
+shrink_pin_ref PASS
+shrink_reference trim=True before=610 now=233 young=233 fragment=0 ledger=heap:233:dedicated,heap:233:dedicated
+shrink_reference PASS
+shared_copy trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:dedicated,heap:233:dedicated,heap:255:dedicated
+shared_copy PASS
+shared_borrow trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_borrow PASS
+shared_pin_header trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_pin_header PASS
+shared_pin_view trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_pin_view PASS
+shared_numeric trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_numeric PASS
+shared_pin_ref trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_pin_ref PASS
+shared_reference trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:dedicated,heap:233:dedicated,heap:255:dedicated
+shared_reference PASS
+shared_strict trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:dedicated,heap:233:dedicated,heap:233:dedicated
+shared_strict PASS
+absorb_copy trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:pooled,heap:233:dedicated,heap:255:pooled
+absorb_copy PASS
+absorb_borrow trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+absorb_borrow PASS
+absorb_pin_header trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+absorb_pin_header PASS
+absorb_pin_view trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+absorb_pin_view PASS
+absorb_numeric trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+absorb_numeric PASS
+absorb_pin_ref trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+absorb_pin_ref PASS
+absorb_reference trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:pooled,heap:233:dedicated,heap:255:pooled
+absorb_reference PASS
+shrink_copy trim=True before=610 now=233 young=233 fragment=0 ledger=heap:233:dedicated,heap:233:pooled
+shrink_copy PASS
+shrink_borrow trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:pooled
+shrink_borrow PASS
+shrink_pin_header trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:pooled
+shrink_pin_header PASS
+shrink_pin_view trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:pooled
+shrink_pin_view PASS
+shrink_numeric trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:pooled
+shrink_numeric PASS
+shrink_pin_ref trim=False before=610 now=610 young=610 fragment=0 ledger=heap:233:dedicated,heap:610:pooled
+shrink_pin_ref PASS
+shrink_reference trim=True before=610 now=233 young=233 fragment=0 ledger=heap:233:dedicated,heap:233:pooled
+shrink_reference PASS
+shared_copy trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:pooled,heap:233:dedicated,heap:255:pooled
+shared_copy PASS
+shared_borrow trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_borrow PASS
+shared_pin_header trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_pin_header PASS
+shared_pin_view trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_pin_view PASS
+shared_numeric trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_numeric PASS
+shared_pin_ref trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_pin_ref PASS
+shared_reference trim=True before=233 now=121 young=376 fragment=0 ledger=heap:121:pooled,heap:233:dedicated,heap:255:pooled
+shared_reference PASS
+shared_strict trim=False before=233 now=233 young=233 fragment=255 ledger=heap_frag:255:pooled,heap:233:dedicated,heap:233:pooled
+shared_strict PASS
+SUMMARY 44/44 cleared every span

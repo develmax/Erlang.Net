@@ -15267,6 +15267,8 @@ Test(Erlang.Tests.TupleHeapNames.TailCalls, Erlang.Tests.TupleHeapChecks.Tail);
 Test(Erlang.Tests.TupleHeapNames.Aliases, Erlang.Tests.TupleHeapChecks.Sharing);
 Test(Erlang.Tests.TupleHeapNames.Frames, Erlang.Tests.TupleHeapChecks.ApplyStack);
 Test(Erlang.Tests.TupleHeapNames.Maximum, Erlang.Tests.TupleHeapChecks.Limits);
+Test(Erlang.Tests.TupleHeapNames.Admission, Erlang.Tests.TupleHeapChecks.Promotion);
+Test(Erlang.Tests.TupleHeapNames.MatureCases, Erlang.Tests.TupleHeapChecks.MatureLimits);
 Test(Erlang.Tests.NativeBlockTestNames.Binary, Erlang.Tests.NativeBlockChecks.Binary);
 Test(Erlang.Tests.NativeBlockTestNames.SearchStorage, Erlang.Tests.NativeBlockChecks.SearchStorage);
 Test(Erlang.Tests.NativeBlockTestNames.Timer, Erlang.Tests.NativeBlockChecks.Timer);

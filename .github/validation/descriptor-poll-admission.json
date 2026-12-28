@@ -1,5 +1,5 @@
 {
-  "ProductionSourceTree": "d3bc9bc5575b5baa9ec38bbd923a20230a6b522a",
-  "RawSourcePlanSha256": "E471EC61BD3FB3A8D464A5AB8E7A68A01A1246B858FBAAEFCFFB214FE59EF176",
+  "ProductionSourceTree": "424c48e77a7956504eb3a55133937061810a3826",
+  "RawSourcePlanSha256": "C2E1D17E3665979CF0C2FDD8A4AA67D9293C3680B7B9B887F37CD8E5BF8D7C65",
   "Scope": "Explicit reviewed PR admission argument; not inferred from the source plan during CI. Source plan intentionally excludes this external admission to avoid a self-referential hash cycle. Exact checkout and materialized compile inputs are verified separately."
 }

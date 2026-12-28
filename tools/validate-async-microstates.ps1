@@ -4,7 +4,7 @@ param(
     [ValidateSet('Debug','Release')][string]$Configuration = 'Release',
     [string]$Output = 'artifacts/async-microstates',
     [string]$Python = 'python',
-    [string]$PlanSha256 = '357D8478F4FEE91A1F75EB8AF5EF07AB749F5DF26BDB607782C0DA7377D90FB4'
+    [string]$PlanSha256 = '9B83B7FE1328A400CCBA16137661545CAF97AFF34A47A74125BF9A79B72C6A60'
 )
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))

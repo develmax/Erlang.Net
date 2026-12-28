@@ -28,8 +28,8 @@ internal static class TupleHeapNames
     internal const string AliasModule = "tuple_alias";
     internal const string AliasSource = ".tuple_alias.erl";
     internal const string AliasImage = ".tuple_alias.beam";
-    internal const string AliasSourceDigest = "497304B8515DFC4F81D195B112411E0C73909023A932624BDC1C4B6C07FD135A";
-    internal const string AliasImageDigest = "E474E603878164693CA004B1A4DF4884381476927EBC2BAA6EE76772CFEC8776";
+    internal const string AliasSourceDigest = "6B43458D9222E7CD7405C9BEE0377A98E78BB568E166745EE1D27D212190C82F";
+    internal const string AliasImageDigest = "49912A81811FBBFB7B28F47A2AF2642FE4ACCDD04E48F9DF938CC69F980F959A";
     internal const string FacetDigest = "94185B35536AC2E14DE33DD04B19DEBDC83D6BE8CD27693FB9BB92FF5D3D63B0";
     internal const string AliasEntry = "run";
     internal const string AliasOk = "ok";
@@ -46,6 +46,18 @@ internal static class TupleHeapNames
     internal const string StackSampleDigest = "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D";
     internal const int StackRows = 4;
 
+    internal const string MatureCases = "runtime/heap/tuple-test-heap-mature-survivors-and-peak";
+    internal const string MatureModule = "tuple_promotion";
+    internal const string MatureSource = ".tuple_promotion.erl";
+    internal const string MatureImage = ".tuple_promotion.beam";
+    internal const string MatureSamples = ".tuple_promotion.etf";
+    internal const string MatureSourceDigest = "8B507263311903C3F8CD0FDBCD28B937C4941A76D118A0F44B09D636A78C0472";
+    internal const string MatureImageDigest = "37CEDD4003FD03928A753B679F9CCBCE7FA4323B8824545FE75D2B84508D39A9";
+    internal const string MatureSampleDigest = "571F27E9BCD5EE34379BB58FE28C04F182A75BC2FF89D49A53A00D6B45AF9446";
+    internal const int MatureRows = 420;
+
+    internal const string Admission = "runtime/heap/tuple-reject-before-promoting-or-extending";
+    internal const string PromotionFailure = "Heap admission, physical ownership or generation changed unexpectedly.";
     internal const string Maximum = "runtime/heap/tuple-maximum-heap-stack-and-deferred-growth";
     internal const string LimitSamples = ".tuple_limits.etf";
     internal const string LimitDigest = "05524C4AC3A4F774BF7ADEC9C9FD0C0C5D2441A7BF7FBBEB80C2ABDC62B49FEF";

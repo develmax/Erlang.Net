@@ -1,0 +1,296 @@
+{
+  "hosted": {
+    "head": "51ea2b751997a50144fe4ec2835632d053891fd7",
+    "run": 52191869080,
+    "job": 161393230690,
+    "gate": 161403797997,
+    "artifact": 18008877099,
+    "artifactSha256": "a74a22acce464b788dfe549c3420c9b4eb92f9c27fcd27e198f49af1d6fbbd8f",
+    "bytes": 830433,
+    "case": "component-pending-rpc-gate-child-death",
+    "primarySha256": "33a47ca994c1d9325a1f57fe13b4918e5484c7c667c0b4d010e9360709642e33",
+    "observationSha256": "4338b1f7af787a2b9a8395ed5952aeb51ac0c40fc6c4b340c83684db20f3036e",
+    "shutdownWaits": 3,
+    "outcome": {
+      "ExitCode": 3762504530,
+      "TimedOut": false,
+      "ForcedCleanup": false,
+      "ActiveProcessesAfter": 0,
+      "ResourcesClosed": true,
+      "TotalProcesses": 48,
+      "PeakJobCommitBytes": 98426880,
+      "PeakProcessCommitBytes": 97120256
+    }
+  },
+  "roster": [
+    {
+      "name": "original-driver-A1",
+      "hosted": true
+    },
+    {
+      "name": "original-driver-A2",
+      "hosted": true
+    },
+    {
+      "name": "public-queued-ack-cancel",
+      "hosted": true
+    },
+    {
+      "name": "public-queued-ack-close",
+      "hosted": true
+    },
+    {
+      "name": "component-child-exit",
+      "hosted": true
+    },
+    {
+      "name": "component-wrong-epoch",
+      "hosted": true
+    },
+    {
+      "name": "original-queued-port-close-A1",
+      "hosted": true
+    },
+    {
+      "name": "component-child-reservation-rollback",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-capture-kill",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-capture-close",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-apply-kill",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-apply-close",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-finish-kill",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-finish-close",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-release-kill",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-release-close",
+      "hosted": true
+    },
+    {
+      "name": "component-pending-rpc-gate-unarmed",
+      "hosted": true
+    },
+    {
+      "name": "component-pending-rpc-gate-wrong-operation",
+      "hosted": true
+    },
+    {
+      "name": "component-pending-rpc-gate-dispose-before",
+      "hosted": true
+    },
+    {
+      "name": "component-pending-rpc-gate-duplicate-release",
+      "hosted": true
+    },
+    {
+      "name": "component-pending-rpc-gate-child-death",
+      "hosted": false
+    },
+    {
+      "name": "public-pending-rpc-noop-release-kill",
+      "hosted": true
+    },
+    {
+      "name": "public-pending-rpc-noop-release-close",
+      "hosted": true
+    }
+  ],
+  "local": {
+    "original": {
+      "completionSha256": "d1bb2672983eb6295e90f9dfc612b1cf907ab4b6f72ec3066b88b68e4127d79a",
+      "observationSha256": "0c84de5f577ebb34c16b88c52af45b9beba3d8857b78ff86f1e88acd5e791791",
+      "plan": "357d8478f4fee91a1f75eb8af5ef07ab749f5df26bdb607782c0da7377d90fb4",
+      "inputs": 100,
+      "stages": 9,
+      "checked": 23,
+      "outcome": {
+        "ExitCode": 0,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "TotalProcesses": 48,
+        "PeakJobCommitBytes": 104374272,
+        "PeakProcessCommitBytes": 84267008
+      },
+      "child": {
+        "Passed": true,
+        "WrongOperationReplyType": null,
+        "WrongOperationReplyEtf": null,
+        "WrongOperationReplyBytesSha256": null,
+        "WrongOperationNativeFields": null,
+        "ActualKillIssued": true,
+        "OriginalTaskJoinedBeforeManualRelease": true,
+        "ActualPendingCompletionContinuations": 1,
+        "ReachedActualResponse": true,
+        "ChildPhysicalExit": true,
+        "ChildPhysicalCleanup": true
+      },
+      "faultDigests": {
+        "OriginalPendingFault": "520f6c6e546dad73364832da24656b456b30ac19921cf7ca6d573a2cc1d9d9fb",
+        "OriginalPublicFault": "67586017c536afccf2bde2d087c9cbb51595f91b4df1fcbf4fa6a495f2b24e83"
+      },
+      "childImage": "d6eed694a5e02eb3c4c8d4a5cc9194402a7bcecef3105520f50e8a9d3e62fc17",
+      "classified": 5,
+      "joinedCloseRows": 0,
+      "probeAssemblies": {
+        "Erlang.AsyncMicrostateValidation.dll": "8e0a57461ae38b4f304d8e9a1bec2f2c308782f7555ba0addc60ace3d3a6f8a5",
+        "Erlang.Beam.Format.dll": "dffd04637762d1f3652e11ca5d9dc6b991767108283877f4ad06f6bf5ee7ac4b",
+        "Erlang.Otp.Stdlib.dll": "b578b310a4d332a087450124fd54c4d41761704c10b1b2531984be499dff5402",
+        "Erlang.Runtime.Beam.dll": "614e5da2cbf877cb2b2cb5be60cbde2b4bc44d14252303923354999332cc5caf",
+        "Erlang.Runtime.dll": "28f61d7c373cbd73bf89c120f085583104c8a5e71969dacf44cb837d7b08a7aa",
+        "Erlang.Serialization.dll": "59f55b8f1e09f6ad0ce873e67f52e8b70dcbc7a638b4b3b45ac1fd11b824bddb",
+        "Erlang.Terms.dll": "40591768907306dd7cad88581d1a5bcf27a41307e5a61d80fa49df17c794c14d"
+      }
+    },
+    "revisedCheck": {
+      "completionSha256": "f405d9f6650a0d3e182496e3803513a165104c233a73955fa83c6d3bf9599f54",
+      "observationSha256": "6ceed2bd1fa2d6ba75d4ffe23431600537fd1bc9536fa26b7372fc31384e9033",
+      "plan": "9b83b7fe1328a400ccba16137661545caf97aff34a47a74125bf9a79b72c6a60",
+      "inputs": 102,
+      "stages": 9,
+      "checked": 23,
+      "outcome": {
+        "ExitCode": 0,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "TotalProcesses": 48,
+        "PeakJobCommitBytes": 105095168,
+        "PeakProcessCommitBytes": 86626304
+      },
+      "child": {
+        "Passed": true,
+        "WrongOperationReplyType": null,
+        "WrongOperationReplyEtf": null,
+        "WrongOperationReplyBytesSha256": null,
+        "WrongOperationNativeFields": null,
+        "ActualKillIssued": true,
+        "OriginalTaskJoinedBeforeManualRelease": true,
+        "ActualPendingCompletionContinuations": 1,
+        "ReachedActualResponse": true,
+        "PortReclamationVerified": true,
+        "ChildPhysicalExit": true,
+        "ChildPhysicalCleanup": true
+      },
+      "faultDigests": {
+        "OriginalPendingFault": "3fb771ec247a5419c6b8bf197c74168819cfc6119e6d8033e50e99402fc8cb27",
+        "OriginalPublicFault": "13a015bbe2001edeac736044bb75ff37930bfbeb1f36aea879512c7c88671d34",
+        "PortReclamationFault": "c083a532482335c8f3af595489ef2a3877ca78a45859b3a8245cecb85da42d15"
+      },
+      "childImage": "d6eed694a5e02eb3c4c8d4a5cc9194402a7bcecef3105520f50e8a9d3e62fc17",
+      "classified": 5,
+      "joinedCloseRows": 0,
+      "probeAssemblies": {
+        "Erlang.AsyncMicrostateValidation.dll": "54261bec3ba7c9db45a9d978eab242d85cc19fb580b0553c07393b5369aad4dc",
+        "Erlang.Beam.Format.dll": "dffd04637762d1f3652e11ca5d9dc6b991767108283877f4ad06f6bf5ee7ac4b",
+        "Erlang.Otp.Stdlib.dll": "b578b310a4d332a087450124fd54c4d41761704c10b1b2531984be499dff5402",
+        "Erlang.Runtime.Beam.dll": "614e5da2cbf877cb2b2cb5be60cbde2b4bc44d14252303923354999332cc5caf",
+        "Erlang.Runtime.dll": "28f61d7c373cbd73bf89c120f085583104c8a5e71969dacf44cb837d7b08a7aa",
+        "Erlang.Serialization.dll": "59f55b8f1e09f6ad0ce873e67f52e8b70dcbc7a638b4b3b45ac1fd11b824bddb",
+        "Erlang.Terms.dll": "40591768907306dd7cad88581d1a5bcf27a41307e5a61d80fa49df17c794c14d"
+      }
+    },
+    "integrated": {
+      "completionSha256": "f312c08f002e217b03577442cbabbc89fbb2e69ae691962ab170e2d4807d4817",
+      "observationSha256": "018a2c4b511520ab65d31523ed896b87562e3cc6823d116c8d08a0dfc3ee63b7",
+      "plan": "9b83b7fe1328a400ccba16137661545caf97aff34a47a74125bf9a79b72c6a60",
+      "inputs": 102,
+      "stages": 9,
+      "checked": 23,
+      "outcome": {
+        "ExitCode": 0,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "TotalProcesses": 48,
+        "PeakJobCommitBytes": 94851072,
+        "PeakProcessCommitBytes": 84086784
+      },
+      "child": {
+        "Passed": true,
+        "WrongOperationReplyType": null,
+        "WrongOperationReplyEtf": null,
+        "WrongOperationReplyBytesSha256": null,
+        "WrongOperationNativeFields": null,
+        "ActualKillIssued": true,
+        "OriginalTaskJoinedBeforeManualRelease": true,
+        "ActualPendingCompletionContinuations": 1,
+        "ReachedActualResponse": true,
+        "PortReclamationVerified": true,
+        "ChildPhysicalExit": true,
+        "ChildPhysicalCleanup": true
+      },
+      "faultDigests": {
+        "OriginalPendingFault": "cdc3297487911fbb81a61e5ba0adb779d5c3362d5e5432852fab57f54f6df27c",
+        "OriginalPublicFault": "1706bcdbe50904bbab54cb799ee5c90c623c4703cd768ea05917e8714c1fe38d",
+        "PortReclamationFault": "c083a532482335c8f3af595489ef2a3877ca78a45859b3a8245cecb85da42d15"
+      },
+      "childImage": "a9861fbee900249d4aabfeeae2a74037042b4528a12d7fc532196d1e4c1d728e",
+      "classified": 5,
+      "joinedCloseRows": 0,
+      "probeAssemblies": {
+        "Erlang.AsyncMicrostateValidation.dll": "81aa9adf8fefde4c104e413fcf12d9a28e3d39245da590f5c656529bcc039060",
+        "Erlang.Beam.Format.dll": "64d9d6d63a7333117158373a9fc782fe9f4deff71a6722dc24706cf72a8256fe",
+        "Erlang.Otp.Stdlib.dll": "275bbd8344190a049b53d6bbd6ac46e61518996ef93f21a533a117bc5c2106ca",
+        "Erlang.Runtime.Beam.dll": "db2eef8afc20903677f85c65b9cd2a90602c3c35e650e4dadbc9353b115bb6d1",
+        "Erlang.Runtime.dll": "4227a1628a0bbd6ab36091fea3cb1c7e76837da917397a487e8be7499bc7b92d",
+        "Erlang.Serialization.dll": "aa2de1754629cb0957c281f9695c3a8f5775184308d00328af8420a2d8216534",
+        "Erlang.Terms.dll": "28269fd5f778f12a35f370b4bba0b0324dba48c61dc0a156813852a2ce81fc1c"
+      }
+    }
+  },
+  "rejected": [
+    "Mode",
+    "Passed",
+    "ActualKillIssued",
+    "ReachedActualResponse",
+    "OriginalTaskJoinedBeforeManualRelease",
+    "ActualPendingCompletionContinuations",
+    "ChildPhysicalExit",
+    "ChildPhysicalCleanup",
+    "PortReclamationVerified",
+    "OriginalPendingFault",
+    "OriginalPublicFault",
+    "PortReclamationFault"
+  ],
+  "catalog": {
+    "Passed": true,
+    "Expected": 1321,
+    "Prepared": 1321,
+    "Applications": 34,
+    "ExplicitTypedComposition": true,
+    "NativeImagesPublishedWithSourceOwners": true,
+    "PortableNativeOutcomes": 9,
+    "RawKeyTupleEqual": false,
+    "OwnStateMapProtocolEqual": true,
+    "CaptureCount": 176,
+    "CapturesWholeRawEqual": true,
+    "CleanupPassed": true,
+    "WholeModuleCompatibilityClaimed": false
+  },
+  "catalogSha256": "122d38151126930c8a7ee22a732e67f91d6736450a8dace22832c442455f6b3b"
+}

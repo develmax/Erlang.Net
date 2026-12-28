@@ -1,5 +1,11 @@
 # Architecture decisions
 
+## Part 2749 - Promotion admission and driver cleanup
+
+Compute the minor destination from the free gap through the stack and the larger of the existing size and the immediate request plus the reserved margin. Apply the physical peak check before changing generations. Charge shared headers early on wake only when their survival is established. Preserve the actual post-collection check for provisional transport headers.
+
+Keep the production driver retirement contract. An observer of an intentionally killed child may accept the same exception object published by both retirement tasks after physical cleanup. Require joined work, row removal, a missing reply and completed cleanup. An error string cannot identify the retiring operation. The [validation record](validation/part-2749/README.md) separates the hosted failure from the local fault observations.
+
 ## Part 2748 - Guest tuple allocation and heap pressure
 
 Keep allocation and the final heap plan tied to physical storage. Use the caller's live stack for the admission boundary. Preserve one guest reference for each shared box and check distinct storage independently. Reserve both spaces for copying. When the physical budget rules out that copy, retain eligible young segments, relocate live fragment cells within the available budget, or adopt an entire live fragment under the owning heap gate. Separate explicit warning policy from the limit on temporary copies. Validate every occupied range before in-place compaction and repair binary chain links even if native resizing declines. [Decision evidence and remaining limits](validation/part-2748/tuple-heap/README.md).

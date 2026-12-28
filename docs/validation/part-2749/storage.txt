@@ -1,0 +1,53 @@
+process_full policy=610 afterGC=376 after130=376 free=86 Fragment80=False after80=376 peak=(True, 752, 0, 0, 752, 0, 376) before=heap:233:dedicated,heap:376:dedicated final=heap:233:dedicated,heap:376:dedicated
+process_extension policy=580 afterGC=376 after130=376 free=86 Fragment80=True after80=376 peak=(True, 832, 0, 0, 832, 0, 456) before=heap:143:dedicated,heap:233:dedicated,heap:233:dedicated final=heap_frag:80:dedicated,heap:143:dedicated,heap:233:dedicated,heap:233:dedicated
+pressure_full policy=610 GC=376 cost=17 after130=376 free=86 Fragment82=False after82=376 before=heap:233:dedicated,heap:376:dedicated final=heap:233:dedicated,heap:376:dedicated
+pressure_extension policy=466 GC=376 cost=17 after130=376 free=86 Fragment82=True after82=376 before=heap:143:dedicated,heap:233:dedicated,heap:233:dedicated final=heap_frag:82:dedicated,heap:143:dedicated,heap:233:dedicated,heap:233:dedicated
+exact PASS heap:233:dedicated,heap:233:dedicated,heap:377:dedicated
+prior_old PASS heap_frag:240:dedicated,heap:233:dedicated,heap:233:dedicated,old_heap:38:dedicated
+empty PASS heap:233:dedicated,heap:233:dedicated
+absorb ledger heap:137:dedicated,heap:233:dedicated,heap:233:dedicated,heap:240:dedicated
+absorb PASS heap:233:dedicated,heap:610:dedicated
+low ledger heap_frag:240:dedicated,heap:233:dedicated,heap:233:dedicated
+low PASS heap:233:dedicated,heap:610:dedicated
+request ledger heap_frag:240:dedicated,heap:233:dedicated,heap:233:dedicated
+request PASS heap:233:dedicated,heap:610:dedicated
+multi ledger heap_frag:120:dedicated,heap_frag:120:dedicated,heap:233:dedicated,heap:233:dedicated
+multi PASS heap:233:dedicated,heap:610:dedicated
+partial ledger heap_frag:240:dedicated,heap:233:dedicated,heap:233:dedicated
+partial PASS heap:233:dedicated,heap:376:dedicated
+partial_copy ledger heap:233:dedicated,heap:233:dedicated,heap:377:dedicated
+partial_copy PASS heap:233:dedicated,heap:233:dedicated
+move ledger heap:233:dedicated,heap:233:dedicated,heap:377:dedicated
+move PASS heap:233:dedicated,heap:233:dedicated
+full ledger heap:233:dedicated,heap:610:dedicated
+full PASS heap:233:dedicated,heap:610:dedicated
+borrow ledger heap_frag:240:dedicated,heap:233:dedicated,heap:233:dedicated
+borrow PASS heap:233:dedicated,heap:610:dedicated
+old PASS heap:233:dedicated,heap:233:dedicated,heap:38:dedicated
+process_full policy=610 afterGC=376 after130=376 free=86 Fragment80=False after80=376 peak=(True, 752, 0, 0, 752, 0, 376) before=heap:233:dedicated,heap:376:pooled final=heap:233:dedicated,heap:376:pooled
+process_extension policy=580 afterGC=376 after130=376 free=86 Fragment80=True after80=376 peak=(True, 832, 0, 0, 832, 0, 456) before=heap:143:pooled,heap:233:dedicated,heap:233:pooled final=heap_frag:80:pooled,heap:143:pooled,heap:233:dedicated,heap:233:pooled
+pressure_full policy=610 GC=376 cost=17 after130=376 free=86 Fragment82=False after82=376 before=heap:233:dedicated,heap:376:pooled final=heap:233:dedicated,heap:376:pooled
+pressure_extension policy=466 GC=376 cost=17 after130=376 free=86 Fragment82=True after82=376 before=heap:143:pooled,heap:233:dedicated,heap:233:pooled final=heap_frag:82:pooled,heap:143:pooled,heap:233:dedicated,heap:233:pooled
+exact PASS heap:233:dedicated,heap:233:pooled,heap:377:pooled
+prior_old PASS heap_frag:240:pooled,heap:233:dedicated,heap:233:pooled,old_heap:38:pooled
+empty PASS heap:233:dedicated,heap:233:pooled
+absorb ledger heap:137:pooled,heap:233:dedicated,heap:233:pooled,heap:240:pooled
+absorb PASS heap:233:dedicated,heap:610:pooled
+low ledger heap_frag:240:pooled,heap:233:dedicated,heap:233:pooled
+low PASS heap:233:dedicated,heap:610:pooled
+request ledger heap_frag:240:pooled,heap:233:dedicated,heap:233:pooled
+request PASS heap:233:dedicated,heap:610:pooled
+multi ledger heap_frag:120:pooled,heap_frag:120:pooled,heap:233:dedicated,heap:233:pooled
+multi PASS heap:233:dedicated,heap:610:pooled
+partial ledger heap_frag:240:pooled,heap:233:dedicated,heap:233:pooled
+partial PASS heap:233:dedicated,heap:376:pooled
+partial_copy ledger heap:233:dedicated,heap:233:pooled,heap:377:pooled
+partial_copy PASS heap:233:dedicated,heap:233:pooled
+move ledger heap:233:dedicated,heap:233:pooled,heap:377:pooled
+move PASS heap:233:dedicated,heap:233:pooled
+full ledger heap:233:dedicated,heap:610:pooled
+full PASS heap:233:dedicated,heap:610:pooled
+borrow ledger heap_frag:240:pooled,heap:233:dedicated,heap:233:pooled
+borrow PASS heap:233:dedicated,heap:610:pooled
+old PASS heap:233:dedicated,heap:233:pooled,heap:38:pooled
+SUMMARY 34/34 cleared every span

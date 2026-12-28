@@ -1,6 +1,6 @@
 -module(tuple_alias).
 -compile(no_inline).
--export([run/3]).
+-export([run/3,invoke/5]).
 
 box(B, R, N) -> {B,R,[N,self()],<<N:3>>}.
 

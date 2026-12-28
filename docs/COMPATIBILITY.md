@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2749](validation/part-2749/README.md) matches 420 OTP worker lifetimes and complete waiting layouts, including 94 old heaps and 168 fragment observations. Rejected promotion leaves storage and collection counters unchanged in 15 allocator probes. The earlier 16,978 observations still match. The driver receipt includes one hosted failure and three local runs with no outer shutdown fault. The [registration totals](validation/part-2749/inventory.json) remain 190 modules and 3,120 APIs. No inherited signature changes status.
+
 [Guest tuple and heap observations](validation/part-2748/tuple-heap/README.md) cover both arities of `erlang:make_tuple`. The .NET guest runtime retained shared references before and after collection, matched the four stack samples and all 6,682 ordinary and 10,296 limited outcomes. The [physical controls](validation/part-2748/tuple-heap/storage.txt) still distinguish segmented and contiguous capacity under forced pressure. The wider process contracts remain open.
 
 [Part 2748 platform checks](validation/part-2748/ci-windows/platform.json) distinguish Windows positioned I/O from file-server seeks. On Windows, managed DETS passed 123 checks and original BEAM passed 124. Repeated promotion of a live slab now succeeds in [both wake paths](validation/part-2748/ci-windows/repromotion/comparison.json). Ambient graph order, wider hibernation behavior and [three full 256 MiB binary replies](validation/part-2748/ci-windows/large.json) still require separate work.

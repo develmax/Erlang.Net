@@ -33,6 +33,8 @@ internal static class AsyncGateControlNames
     internal const string NoMarker = "no fabricated held witness";
     internal const string PublicSuccess = "real public request completed normally";
     internal const string PendingFailure = "actual child death faults original pending request";
+    internal const string OpenPort = "Expected an open native port before child termination.";
+    internal const string Reclamation = "Physical port failure identity or retirement classification differed.";
     internal const string FinalDrain = "actual controlled ownership physically drained";
     internal const string PeerFailureField = "failure";
     internal const string FatalField = "fatal";

@@ -24,6 +24,12 @@
         "regression": "runtime/heap/tuple-last-and-only-continuations",
         "evidence": "All 6,682 ordinary and 10,296 limited guest observations agree with OTP. The two dictionary and tuple backing checks retain independent physical measurements.",
         "remaining": "For a forced segmented young heap with only 73 and 13 adjacent free words, the next 80-word request needs a separate fragment. The synthetic total is 456 versus 376 in the contiguous control. The next planned peaks are 832 and 752. A real guest observation and broader process contracts still need investigation."
+      },
+      "promotionFollowUp": {
+        "probe": "validation/part-2749/allocations.py",
+        "regression": "runtime/heap/tuple-test-heap-mature-survivors-and-peak",
+        "evidence": "Part 2749. All 402 waiting processes match heap, total heap, stack, old block capacity, occupied old words and mbuf size. Of these, 94 retained 100 old words in 376-word blocks and 168 had fragments. Exit timing is checked separately for all 420 workers.",
+        "remaining": "The 233-word minimum, one mature tuple, 14 thresholds and a single live allocation path leave other stack depths, off-heap sharing, segment shapes and process states open."
       }
     },
     {
@@ -94,6 +100,12 @@
         "regression": "runtime/heap/tuple-maximum-heap-stack-and-deferred-growth",
         "evidence": "Under min_heap_size 233 the 10,296 distinct limit rows correct 449 missed kills, 192 extra kills, 66 late kills and 3,701 capacity differences. The 660 permanent rows include 18 deaths after readiness.",
         "remaining": "Other heap policies, pinned and multi-fragment placements and additional scheduling interleavings remain open. An internal minor collection probe still found an empty 376-word promotion block on cancellation when the 835-word plan exceeded a 500-word limit."
+      },
+      "promotionFollowUp": {
+        "probe": "validation/part-2749/observations.zip",
+        "regression": "runtime/heap/tuple-reject-before-promoting-or-extending",
+        "evidence": "Part 2749. A minor destination now uses the gap above the occupied heap and the larger of current use or the pending allocation plus reserved words. Corrected 28 extra kills on 420 real workers. A separate cancellation probe confirms zero committed collections or old blocks for all 15 rejected attempts.",
+        "remaining": "The observed ceiling admits the 835-word case. Additional roots, shared binaries, delayed releases, remote ownership and allocation failures require independent coverage."
       }
     },
     {
