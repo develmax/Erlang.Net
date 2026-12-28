@@ -1,5 +1,7 @@
 # Compatibility overview
 
+[Part 2750](validation/part-2750/inventory.json) records 223 registered modules, 206 complete export sets, 17 partial sets and 1,098 BEAM-only modules. Direct C# registrations cover 3,680 of 43,369 exports. No whole module is certified. See the [measured route limits](validation/part-2750/README.md).
+
 [Part 2749](validation/part-2749/README.md) matches 420 OTP worker lifetimes and complete waiting layouts, including 94 old heaps and 168 fragment observations. Rejected promotion leaves storage and collection counters unchanged in 15 allocator probes. The earlier 16,978 observations still match. The driver receipt includes one hosted failure and three local runs with no outer shutdown fault. The [registration totals](validation/part-2749/inventory.json) remain 190 modules and 3,120 APIs. No inherited signature changes status.
 
 [Guest tuple and heap observations](validation/part-2748/tuple-heap/README.md) cover both arities of `erlang:make_tuple`. The .NET guest runtime retained shared references before and after collection, matched the four stack samples and all 6,682 ordinary and 10,296 limited outcomes. The [physical controls](validation/part-2748/tuple-heap/storage.txt) still distinguish segmented and contiguous capacity under forced pressure. The wider process contracts remain open.

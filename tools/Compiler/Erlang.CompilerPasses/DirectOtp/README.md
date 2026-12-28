@@ -20,6 +20,7 @@ dotnet run --project $project -c Release --no-build -- --test-server-otp .
 dotnet run --project $project -c Release --no-build -- --test-manager-otp .
 dotnet run --project $project -c Release --no-build -- --test-library-otp .
 dotnet run --project $project -c Release --no-build -- --test-compiler-otp .
+dotnet run --project $project -c Release --no-build -- --test-data-otp .
 ```
 
 The first command after the build requires a new output directory. It mirrors repository-relative paths there. The check regenerates everything in memory and compares every byte of every output, including [the manifest](manifest.json). It rejects extra C# files in the generated directory. The test commands exercise explicit refusals before publication.
@@ -30,7 +31,7 @@ The first command after the build requires a new output directory. It mirrors re
 
 The target subset includes ordered function heads, exact atom and integer patterns, variables, proper lists, atom and integer guards, tuple construction, single assignment and the explicit `erlang:error(badarg, Args)` form with the original arguments. Unsupported constructs stop the generator. Each function's manifest row identifies the C# method, source calls, clause count, implicit function-clause boundary and any calls through the module registry. Guard BIFs become type tests. The explicit error becomes a source exception. The standalone functions have no runtime registry edges. Supervisor child specifications and callback lists are ordinary Erlang terms.
 
-The input sources remain in the original OTP projects. C# headers record the originating path and the source copyright notice. The auto-generated `beam_opcodes.erl` input is pinned to the compiler-10.0.10 release. See [validation and source provenance](../../../../docs/validation/part-2748/direct-otp/README.md) for the evidence and limitations.
+The input sources remain in the original OTP projects. C# headers record the originating path and the source copyright notice. The auto-generated `beam_opcodes.erl` input is pinned to the compiler-10.0.10 release. See [validation and source provenance](../../../../docs/validation/part-2750/direct-otp/README.md) for the evidence and limitations.
 
 ## Linked profile
 
@@ -38,7 +39,7 @@ The input sources remain in the original OTP projects. C# headers record the ori
 
 For example, select `RuntimeModuleSelection.Managed("dets_sup", ["supervisor"])` together with the chosen supervisor and its process dependencies. The application entry point `RuntimeModuleSelection.Managed("odbc_app", ["odbc_sup", "supervisor"])` also requires an owner for the callback. The runtime validates every imported MFA and callback against the selected BEAM, CLR or managed module before publication. Private methods stay private. The generated methods invoke other modules through the runtime registry. The declaration of a child process does not load the child or select its backend.
 
-The manifest keeps `Modules` and `LinkedModules` separate. Each linked row gives the local call graph, direct registry edges, callback entries, required selections and private function bodies. The linked capture verifies each compiler-reported source path against the release image’s first file attribute, including the `base/` and `transport/` directories used by Diameter. The [results](../../../../docs/validation/part-2748/direct-otp/results.json) also list child start targets returned by the callbacks and the dynamic module argument of `diameter_transport_sup:start_child/2`.
+The manifest keeps `Modules` and `LinkedModules` separate. Each linked row gives the local call graph, direct registry edges, callback entries, required selections and private function bodies. The linked capture verifies each compiler-reported source path against the release image’s first file attribute, including the `base/` and `transport/` directories used by Diameter. The [results](../../../../docs/validation/part-2750/direct-otp/results.json) also list child start targets returned by the callbacks and the dynamic module argument of `diameter_transport_sup:start_child/2`.
 
 ## Traversal profile
 
@@ -62,7 +63,7 @@ The command `--test-control-otp` checks six valid controls and rejects 27 unrevi
 
 ## Services and callbacks
 
-[The service plan](service-inputs.json) adds thirteen modules. Format 5 records 81 public entries and 15 private functions under `ServiceModules`. The five plans together generate 74 modules, 222 public entries, 65 private functions and 77 C# files. The manifest records the SHA-256 of every input and generated source. The [replay](../../../../docs/validation/part-2748/direct-otp/README.md) compares the resulting methods with the release.
+[The service plan](service-inputs.json) adds thirteen modules. Format 5 records 81 public entries and 15 private functions under `ServiceModules`. The five plans together generate 74 modules, 222 public entries, 65 private functions and 77 C# files. The manifest records the SHA-256 of every input and generated source. The [replay](../../../../docs/validation/part-2750/direct-otp/README.md) compares the resulting methods with the release.
 
 The new source forms include nested pinned includes, a checked record update produced by `erl_expand_records`, arithmetic via the selected `erlang` library, exhaustive `if` expressions, a single-element prefix before `++`, and three list comprehension shapes. The four-option projection in `mnesia_ext_sup` evaluates its literal input in source order before calling `proplists:get_value/3`. The logger comprehensions read a list of modules or a snapshot of persistent terms. Each loop charges the caller, retains effects before an improper tail, and records separate evaluation and return positions. The only inline declaration admitted in this group names `get_primary_level/0` and `level_to_int/1`. The nested header in `logger_internal.hrl` has a pinned include edge to `kernel/include/logger.hrl`.
 
@@ -74,7 +75,7 @@ The command `--test-service-otp` checks nine valid controls and rejects 32 unsup
 
 ## Server and manager profiles
 
-The [server](server-inputs.json) and [manager](manager-inputs.json) plans add 12 and 14 modules in formats 6 and 7. The lowered methods include process lifecycle calls, named and anonymous callbacks, ETS operations, nested list traversal and checked numeric conversions. See the [validation record](../../../../docs/validation/part-2748/direct-otp/README.md) for exact results, including service startup failures and table ordering.
+The [server](server-inputs.json) and [manager](manager-inputs.json) plans add 12 and 14 modules in formats 6 and 7. The lowered methods include process lifecycle calls, named and anonymous callbacks, ETS operations, nested list traversal and checked numeric conversions. See the [validation record](../../../../docs/validation/part-2750/direct-otp/README.md) for exact results, including service startup failures and table ordering.
 
 ## Library profile
 
@@ -84,12 +85,22 @@ The input pins distinguish each source function, the private bodies folded by th
 
 The generator checks the supported shapes after the compiler's record expansion. It recognizes direct map filtering, list comprehensions with source predicates, local lambdas, guard arithmetic and short-circuit operators. Tail calls through a fun have no pending return point. Ordinary calls keep a source location for the continuation. Before non-tail recursion runs short of CLR stack, the generated method yields through the current Erlang process. These checks preserve the existing entry and reduction accounting.
 
-The access path for `asn1ct_eval_ext` is unusual. OTP builds its release source from three versioned ASN.1 inputs. The [validation script](../../../../docs/validation/part-2748/direct-otp/run.ps1) checks their hashes and regenerates the release input with the selected OTP installation in a fresh directory. The ordinary compiler and runtime use the checked-in sources and generated C# without running the release tool.
+The access path for `asn1ct_eval_ext` is unusual. OTP builds its release source from three versioned ASN.1 inputs. The [validation script](../../../../docs/validation/part-2750/direct-otp/run.ps1) checks their hashes and regenerates the release input with the selected OTP installation in a fresh directory. The ordinary compiler and runtime use the checked-in sources and generated C# without running the release tool.
 
 ## Compiler utilities and functional graphs
 
-Format 9 adds the [source plan](compiler-inputs.json) for `prettypr` and `graph`. The manifest now records 113 modules, 447 public entries, 280 private bodies and 116 C# outputs. The compiler profile reuses the library lowering rules and adds first-class local references, nested callbacks with verified FunT identities, strict and filtering generators, exact map updates and selected guest exception handlers. Each input must cover its release API and account for both source and image imports. The first 111 method files and complete pinned module records have a [byte-level regression check](../../../../docs/validation/part-2748/direct-otp/Verify-Previous.ps1).
+Format 9 adds the [source plan](compiler-inputs.json) for `prettypr` and `graph`. The manifest at this stage records 113 modules, 447 public entries, 280 private bodies and 116 C# outputs. The compiler profile reuses the library lowering rules and adds first-class local references, nested callbacks with verified FunT identities, strict and filtering generators, exact map updates and selected guest exception handlers. Each input must cover its release API and account for both source and image imports. The first 111 method files and complete pinned module records have a [byte-level regression check](../../../../docs/validation/part-2750/direct-otp/Verify-Previous.ps1).
 
 A non-tail recursive call retains one source continuation per syntactic call site. Two calls on the same line still have distinct identities. The source emitter tracks direct calls, callbacks, registry edges and compiler-generated helpers separately. Passing a fun through a higher-order call records its argument name and arity. Runtime invocations use the selected module registry and the normal callback boundary.
 
-A development-only `--inspect-direct-otp . PLAN` command runs the compiler profile in memory once per supplied module. It emits one JSON record per input, including the first rejection category and position when available. It does not install generated modules or modify approved source plans. See the [dependency and source probe](../../../../docs/validation/part-2748/direct-otp/Inspect-Closure.ps1) for input preparation and verification.
+A development-only `--inspect-direct-otp . PLAN` command runs the latest source profile in memory once per supplied module. It emits one JSON record per input, including the first rejection category and position when available. It does not install generated modules or modify approved source plans. See the [dependency and source probe](../../../../docs/validation/part-2750/direct-otp/Inspect-Closure.ps1) for input preparation and verification.
+
+## Data profile
+
+Format 10 adds the [data plan](data-inputs.json) for `xmerl_ucs` from OTP 29.2.1. The ten profiles together generate 114 modules, 478 public entries, 298 private functions and 117 C# outputs. The additional plan records 31 exports, 18 source helpers and all 11 closed unary callback identities. A synthetic list comprehension continuation has its own attribution. It is outside the private source function count.
+
+The profile accepts explicit signed or unsigned 16-bit and 32-bit integer prefixes with big or little byte order and a final binary tail. A short or non-binary input falls through to the next clause. The runtime reads the fixed fields and preserves the remaining bit slice. Character literals, byte mask guards, named list callbacks and a single unary list comprehension retain their source conditions. A tail comprehension returns directly through its synthetic helper. A case that maps the result of `lists:all/2` back to the same boolean also uses a tail call when it has exactly two unguarded truth-table branches. The release's handling of UCS, UTF and historical character sets stays in the generated module.
+
+The data command runs thirteen accepted and 25 rejected fixtures. Refusals include unapproved segment layouts, size expressions, variable bit tails, dynamic encoding, missing or mismatched callback identity, undeclared imports and unsupported comprehensions. The [previous-source checks](../../../../docs/validation/part-2750/direct-otp/Verify-Previous.ps1) with `-IncludeCompiler` verify the preceding 113 entries at the module level. The development inspection command now probes the data profile with the same input checks as generation, emission and no installation.
+
+See [the data replay](../../../../docs/validation/part-2750/direct-otp/data.md) for exact release comparisons, dependency selection and limitations.

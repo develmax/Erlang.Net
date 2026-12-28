@@ -1,0 +1,423 @@
+{
+  "directCaptureSha256": "998841CB12031663155740FC14E99B45777E279BB8A61F647E6B6B7B90F39A43",
+  "erts": "17.1.4",
+  "manifestSha256": "CC9BB6813C15280D13708B31E8549AA76514A34724F1C26E4FB27BEBC3998A35",
+  "mfaCount": 31,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "cedd6ece-f1b2-41ff-b998-369982e3fa84"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 68192256,
+      "exceptions": 969,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 3275 },
+      "mode": "Managed",
+      "moduleCount": 1,
+      "passed": 3275,
+      "peakWorkingSetBytes": 74330112,
+      "refused": 3,
+      "results": 3275,
+      "total": 3275,
+      "traces": 969
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 889576128,
+      "exceptions": 969,
+      "graphAtomOrder": null,
+      "individuallySelected": 0,
+      "kinds": { "direct": 3275 },
+      "mode": "Beam",
+      "moduleCount": 1,
+      "passed": 3275,
+      "peakWorkingSetBytes": 107384832,
+      "refused": 0,
+      "results": 3275,
+      "total": 3275,
+      "traces": 969
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "20be63eb-0696-4a92-a528-0344bd0526a4"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 68244480,
+      "exceptions": 969,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 3275 },
+      "mode": "Isolated",
+      "moduleCount": 1,
+      "passed": 3275,
+      "peakWorkingSetBytes": 73977856,
+      "refused": 3,
+      "results": 3275,
+      "total": 3275,
+      "traces": 969
+    }
+  ],
+  "moduleCount": 1,
+  "modules": [
+    {
+      "beamSha256": "4544F0125500CC25C5D5B6DAB9D5068BF73953A3D997181FE5507D1616596A50",
+      "callbackEntries": [
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 0,
+          "Name": "to_ucs4be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 1,
+          "Name": "to_ucs4le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 2,
+          "Name": "to_ucs2be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 3,
+          "Name": "to_ucs2le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 4,
+          "Name": "to_utf16be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 5,
+          "Name": "to_utf16le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 6,
+          "Name": "to_utf8"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 7,
+          "Name": "is_iso646_basic"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 8,
+          "Name": "is_unicode"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 9,
+          "Name": "is_latin1"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 10,
+          "Name": "is_ascii"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "error_logger",
+        "lists"
+      ],
+      "dynamicCalls": [
+        "Fun/1"
+      ],
+      "entries": [
+        {
+          "calls": 8,
+          "exceptionStacks": 2,
+          "exercises": ["direct"],
+          "mfa": "from_latin9/1",
+          "values": 6
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 22,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2be/1",
+          "values": 15
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 88,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2be/2",
+          "values": 60
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2le/1",
+          "values": 21
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 64,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2le/2",
+          "values": 84
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4be/1",
+          "values": 21
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 64,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4be/2",
+          "values": 84
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4le/1",
+          "values": 25
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 48,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4le/2",
+          "values": 100
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "from_utf16be/1",
+          "values": 25
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 48,
+          "exercises": ["direct"],
+          "mfa": "from_utf16be/2",
+          "values": 100
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 10,
+          "exercises": ["direct"],
+          "mfa": "from_utf16le/1",
+          "values": 27
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 40,
+          "exercises": ["direct"],
+          "mfa": "from_utf16le/2",
+          "values": 108
+        },
+        {
+          "calls": 30,
+          "exceptionStacks": 18,
+          "exercises": ["direct"],
+          "mfa": "from_utf8/1",
+          "values": 12
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_ascii/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_bmpchar/1",
+          "values": 60
+        },
+        {
+          "calls": 586,
+          "exceptionStacks": 243,
+          "exercises": ["direct"],
+          "mfa": "is_incharset/2",
+          "values": 343
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_iso10646/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_iso646_basic/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_latin1/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_unicode/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_visible_ascii/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 4,
+          "exercises": ["direct"],
+          "mfa": "is_visible_latin1/1",
+          "values": 56
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs2be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs2le/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs4be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs4le/1",
+          "values": 48
+        },
+        {
+          "calls": 585,
+          "exceptionStacks": 122,
+          "exercises": ["direct"],
+          "mfa": "to_unicode/2",
+          "values": 463
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf16be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf16le/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf8/1",
+          "values": 48
+        }
+      ],
+      "generatedSha256": "55A89DD84C03E4783D1F737C4282DFDD71D6ACEBC06741EBBAC5A2363B4E41E1",
+      "module": "xmerl_ucs",
+      "privateBodies": 18,
+      "registryCalls": [
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:band/2",
+        "erlang:binary_to_list/1",
+        "erlang:bor/2",
+        "erlang:bsl/2",
+        "erlang:bsr/2",
+        "erlang:list_to_binary/1",
+        "error_logger:error_msg/2",
+        "lists:all/2",
+        "lists:flatmap/2",
+        "lists:reverse/1",
+        "lists:reverse/2"
+      ],
+      "releaseCallbacks": 11,
+      "sourceSha256": "164B6FDC2DA3317178FC5BF888FC7662BE125B67079C6C161C5A03D6BDED13B7",
+      "stackFile": "xmerl_ucs.erl"
+    }
+  ],
+  "negativeGeneratorCases": 25,
+  "otp": "29.2.1",
+  "privateBodies": 18,
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

@@ -2,15 +2,38 @@ namespace Erlang.Otp;
 
 internal static class OtpLoggerRegistrations
 {
-    public static void Register(ModuleRegistry registry)
+    public static void Register(ModuleRegistry registry) => Bind(registry, false);
+
+    internal static void RegisterLocal(ModuleRegistry registry)
+        => registry.InstallPreloaded(target => Bind(target, true));
+
+    private static void Bind(ModuleRegistry registry, bool local)
     {
         void Add(string name, int arity, ErlangFunction function)
-            => registry.Register(
-                OtpLoggerNames.Logger,
-                name,
-                arity,
-                function
-            );
+        {
+            if (local)
+                registry.RegisterReviewedManagedLibrary789(
+                    OtpLoggerNames.Logger,
+                    name,
+                    arity,
+                    function
+                );
+            else
+                registry.Register(
+                    OtpLoggerNames.Logger,
+                    name,
+                    arity,
+                    function
+                );
+        }
+
+        if (local)
+        {
+            Add(LoggerApi.CompareLevels, 2, (context, args) => LoggerModule.Invoke(context, LoggerApi.CompareLevels, args));
+            Add(OtpLoggerNames.Log, 2, LoggerModule.LocalLog);
+            Add(OtpLoggerNames.Log, 3, LoggerModule.LocalLog);
+            Add(OtpLoggerNames.Log, 4, LoggerModule.LocalLog);
+        }
         Add(
             OtpLoggerNames.Allow,
             2,

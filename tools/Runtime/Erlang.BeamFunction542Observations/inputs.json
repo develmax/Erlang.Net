@@ -12,7 +12,11 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamClosureFactory.cs",
-      "Sha256": "8D789D63B22E960F7CC224CD6137563C75E29E430182BA45E786B54F3F8E7BF6"
+      "Sha256": "238894319028D6A6C3D4D070E350818E178091EA4A07EAB26A390ED5B53E1E1F"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamClosureFactory.Literals.cs",
+      "Sha256": "954086D7AF4F3479BFFB16FD323FAC1212398BC89FB72545D6B8FFC80209AD98"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamExecutionHandler.cs",
@@ -31,12 +35,16 @@
       "Sha256": "1B88B23751C8BB31E956ED75761597EB8FA35EAC0954A628F54B93D5548F2D00"
     },
     {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.IntegerPair.cs",
+      "Sha256": "EADE96204ACD46F8B784145035F11DF2AE37797F87A2960AA67CB01094695275"
+    },
+    {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.HibernateEntry.cs",
-      "Sha256": "AD017AF369C6C4E32F81F44D6D9E8147735655E39D967809DEAABBC6C6F96AC7"
+      "Sha256": "A6BAD37746F7168FB2F6DD6EAD57EED3F8D495D877B3988B3CDFC1B21F001569"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.StartupEnvironment.cs",
-      "Sha256": "F67CDB9B9C90378E99A0D70ADE994BAA16B522E37D9190349FA9DA2DB32DE6C4"
+      "Sha256": "E572A6B3067026B8DE64AC26FC8D6910B03BAB40ECEC2DD7D0BFC04FDD1AD55E"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.TraceEntries.cs",
@@ -56,7 +64,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
-      "Sha256": "FA8E6F8DB25046B820571FDDD1AD04ED499803F52A459FE01028F193C546D8E3"
+      "Sha256": "BF33118E29832970FB1B4E42E28FA17BEB5E29095CF7231C2798D8B1B56C7973"
     },
     {
       "Path": "tests/Erlang.Tests/Fixtures/BeamPassive647/abort-observed.etf",
@@ -116,7 +124,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "8FC1804F259AA318DD9F1C64C0E4FA7E0D64BD7B84D03BB66B61CC49474F724D"
+      "Sha256": "91F4A8EDABF4E56DDC57A371B8962A39E2C6C1DC1E032A51173D2DD6DCED70EC"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassiveChecks.cs",

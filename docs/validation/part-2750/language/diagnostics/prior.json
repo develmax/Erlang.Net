@@ -1,0 +1,26 @@
+[
+  {
+    "file": "release-language-Managed-A.json.gz",
+    "uncompressed": "B167987A7F40F571ACF0A4A622F18C132C4C66CB6628249A4BB3A294DCFC7D32",
+    "sha256": "7F578E2DFA2F46B8F45A181DCD1B23E2DAE1C207FC6ED9DB630AD8349A9CDE06",
+    "fixture": "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49",
+    "provider": "Managed",
+    "observations": 2298,
+    "matches": 1697,
+    "results": 2298,
+    "traces": 0,
+    "exceptions": 601
+  },
+  {
+    "file": "test_features-language-Managed-B.json.gz",
+    "uncompressed": "9FD3080BFACA4B13B7048E5E8F0DCCBFD4C4CCE554DBFE8CD042169463C07323",
+    "sha256": "909ACC97C12720E4D5048E3FB5D3DA64D678E1FF586D8354C60F1EE090545DFE",
+    "fixture": "B9FC2797093704456BEEF13D279EA203C982921AC5B023410CB782448157EEA6",
+    "provider": "Managed",
+    "observations": 2450,
+    "matches": 2449,
+    "results": 2449,
+    "traces": 637,
+    "exceptions": 637
+  }
+]

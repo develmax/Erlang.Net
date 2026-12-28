@@ -588,15 +588,22 @@ internal sealed partial class ProcLibReportPrettyPrinter
             var segment = node.Elements[index];
             bool hasComma = index + 1 < node.Elements.Count || node.Tail is not null;
             int length = segment.Length + (hasComma ? 1 : 0);
-            if (remaining - length < 0)
+            bool newline = remaining < length;
+            if (newline)
             {
                 parts.Add(Term.I('\n'));
                 parts.Add(indent);
                 remaining = capacity;
             }
-            parts.Add(segment.Write());
             if (hasComma)
+            {
+                parts.Add(segment.Write());
                 parts.Add(Term.I(','));
+            }
+            else if (newline)
+                parts.Add(segment.BinarySegment());
+            else
+                parts.AddRange(Cons.Items(segment.BinarySegment()));
             remaining -= length;
         }
         if (node.Tail is not null)
@@ -605,8 +612,10 @@ internal sealed partial class ProcLibReportPrettyPrinter
             {
                 parts.Add(Term.I('\n'));
                 parts.Add(indent);
+                parts.Add(Term.List(node.Tail.Write()));
             }
-            parts.Add(node.Tail.Write());
+            else
+                parts.Add(node.Tail.Write());
         }
 
         return Term.List(

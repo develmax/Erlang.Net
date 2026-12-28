@@ -28,9 +28,16 @@ internal static class BeamStructureReader
             throw new InvalidDataException(selected.TryGetValue(BeamWire.ObsoleteAtomsChunk, out BeamChunk? obsolete)
                 && obsolete.Payload.Length != 0 ? BeamDiagnostics.ObsoleteAtoms : BeamDiagnostics.MissingAtoms);
         }
-        IReadOnlyList<string?> atoms = ReadAtoms(atomsChunk.Payload);
+        IReadOnlyList<string?> atoms = ReadAtoms(atomsChunk.Payload, decoding?.AtomTable);
         IReadOnlyList<BeamImport> imports = ReadImports(Required(selected, BeamWire.ImportsChunk), atoms.Count);
         IReadOnlyList<BeamExport> exports = ReadExports(Required(selected, BeamWire.ExportsChunk), atoms.Count);
+
+        // In an owning VM, a corrupt FunT must stop preparation before any
+        // literal-only atoms reach the shared table. Reuse the result at link time.
+        IReadOnlyList<BeamLambdaEntry>? lambdas = decoding?.AtomTable is not null
+            && selected.TryGetValue(BeamLambdaWire.Chunk, out BeamChunk? lambdaChunk)
+            ? BeamLambdaReader.Read(lambdaChunk, atoms.Count, code.LabelCount)
+            : null;
 
         IReadOnlyList<Term> literals = decodeLiterals && selected.TryGetValue(BeamLiteralWire.Chunk, out BeamChunk? literalChunk) && literalChunk.Payload.Length != 0
             ? BeamLiteralReader.Read(literalChunk.Payload, decoding)
@@ -44,7 +51,10 @@ internal static class BeamStructureReader
             code,
             literals,
             outer.Remaining
-        );
+        )
+        {
+            PreparedLambdas = lambdas
+        };
     }
 
     internal static List<BeamChunk> ReadChunks(BeamCursor outer)
@@ -115,7 +125,7 @@ internal static class BeamStructureReader
         );
     }
 
-    private static IReadOnlyList<string?> ReadAtoms(ReadOnlyMemory<byte> payload)
+    private static IReadOnlyList<string?> ReadAtoms(ReadOnlyMemory<byte> payload, AtomNameTable? atomTable)
     {
         var cursor = new BeamCursor(payload);
         int rawCount = cursor.ReadInt32();
@@ -161,7 +171,10 @@ internal static class BeamStructureReader
                 utf8 = utf8[consumed..];
                 characters++;
             }
-            atoms.Add(text.ToString());
+            // OTP admits each complete AtU8 entry before the literal table.
+            // A later load error leaves the entries already admitted in the VM.
+            string name = text.ToString();
+            atoms.Add(atomTable?.Register(name) ?? name);
         }
 
         return atoms.AsReadOnly();

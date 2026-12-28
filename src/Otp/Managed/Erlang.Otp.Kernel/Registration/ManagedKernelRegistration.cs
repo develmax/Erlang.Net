@@ -16,6 +16,25 @@ public sealed class ManagedKernelRegistration : IRuntimeManagedLibrary456
 
             return;
         }
+        if (stage == RuntimeManagedLibraryStage456.DiskLogStorage)
+        {
+            DiskLogStorage.Register(registry);
+
+            return;
+        }
+        if (stage is RuntimeManagedLibraryStage456.DiskLog or RuntimeManagedLibraryStage456.DiskLogServer)
+        {
+            DiskLogService.Register(registry, stage == RuntimeManagedLibraryStage456.DiskLogServer);
+
+            return;
+        }
+        if (stage is RuntimeManagedLibraryStage456.DiskLogReader or RuntimeManagedLibraryStage456.DiskLogLookup
+            or RuntimeManagedLibraryStage456.WrapLogReader)
+        {
+            DiskLogRead.Register(registry, stage);
+
+            return;
+        }
         if (stage == RuntimeManagedLibraryStage456.RamFile)
         {
             ManagedRamFile.Register(registry);
@@ -79,6 +98,12 @@ public sealed class ManagedKernelRegistration : IRuntimeManagedLibrary456
 
             return;
         }
+        if (stage == RuntimeManagedLibraryStage456.LocalLogger)
+        {
+            Otp.OtpLoggerRegistrations.RegisterLocal(registry);
+
+            return;
+        }
         if (stage == RuntimeManagedLibraryStage456.Logger)
         {
             LoggerModule.Register(registry);
@@ -88,6 +113,18 @@ public sealed class ManagedKernelRegistration : IRuntimeManagedLibrary456
         if (stage == RuntimeManagedLibraryStage456.Application)
         {
             ApplicationModule.Register(registry);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.ApplicationEnvironment)
+        {
+            ApplicationEnvironmentController.Register(registry);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.KernelSafe)
+        {
+            KernelSafeModule.Register(registry);
 
             return;
         }

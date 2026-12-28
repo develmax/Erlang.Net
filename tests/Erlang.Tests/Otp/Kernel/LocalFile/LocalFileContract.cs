@@ -59,7 +59,12 @@ internal sealed partial class LocalFileContract : IDisposable
     private static Task Run(Func<string, byte[]>? image, bool writes, Func<ProcessContext, Task> body)
         => RunRuntime(image, writes, vm => OsContract.Exercise(vm, body));
 
-    private static async Task RunRuntime(Func<string, byte[]>? image, bool writes, Func<ProcessRuntime, Task> body)
+    private static async Task RunRuntime(
+        Func<string, byte[]>? image,
+        bool writes,
+        Func<ProcessRuntime, Task> body,
+        bool changeDirectory = false
+    )
     {
         var options = new RuntimeLibraryStartupOptions
         {
@@ -67,7 +72,8 @@ internal sealed partial class LocalFileContract : IDisposable
             StartDirectoryServer = true,
             AllowDirectoryCreation = writes,
             StartLocalFileServer = true,
-            AllowLocalFileWrites = writes
+            AllowLocalFileWrites = writes,
+            AllowWorkingDirectoryChanges = changeDirectory
         };
         await using var vm = await ProcessRuntime.CreateWithOptionsAsync(new RuntimeLibrarySelection(Selection(image)), options, default);
         if (image == null)
@@ -208,7 +214,19 @@ internal sealed partial class LocalFileContract : IDisposable
                 args
             );
             var path = Term.String(Path.Combine(tree.root.FullName, Owner));
+            Require(context.Runtime.Modules.HasExport(PrimFile, WriteFile, 2));
+            Require(!context.Runtime.Modules.HasExport(PrimFile, WriteFile, 3));
+            Require(context.Runtime.Modules.HasExport(FileApi, WriteFile, 3));
             var bytes = new BitString("ab\r\nc"u8.ToArray());
+            Require(await context.Runtime.Modules.Call(
+                context,
+                PrimFile,
+                WriteFile,
+                path,
+                bytes
+            ) is Atom { Name: Ok });
+            Require((await Call(ReadFile, path)).Equals(Term.Tuple(Term.A(Ok), bytes)));
+            Require(await Call(Delete, path) is Atom { Name: Ok });
             foreach (var mode in new[] { Term.List(Term.A(Binary)), Term.List(Term.A(Binary), Term.A(RawKind)) })
             {
                 Require(await Call(

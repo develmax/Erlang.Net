@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 11408,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+    "HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows",
+    "HOST/library420/ets-index-fixer-death-and-fixed-table-retirement",
+    "HOST/library420/ets-index-key-mutation-published-owner-consistency",
+    "HOST/library420/ets-index-native-fixation-slot-binding-rollback",
+    "HOST/library420/ets-index-real-one-payload-tombstone-nested-fixation",
+    "compiler/beam/rematerializes-private-singletons-after-call-effects"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "HOST/library420/ets-index-native-fixation-slot-binding-rollback",
+      "Status": "Passed",
+      "Milliseconds": 352
+    },
+    {
+      "Name": "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "HOST/library420/ets-index-real-one-payload-tombstone-nested-fixation",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "HOST/library420/ets-index-fixer-death-and-fixed-table-retirement",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "HOST/library420/ets-index-key-mutation-published-owner-consistency",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/beam/rematerializes-private-singletons-after-call-effects",
+      "Status": "Passed",
+      "Milliseconds": 984
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "Partial": true,
+  "SelectedCount": 25,
+  "TotalCount": 11408,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:erase/0",
+    "mfa/erlang:erase/1",
+    "mfa/erlang:get/0",
+    "mfa/erlang:get/1",
+    "mfa/erlang:get_keys/0",
+    "mfa/erlang:get_keys/1",
+    "mfa/erlang:put/2",
+    "runtime/atomics589/public-dictionary-getter-host-retains-after-erase-gc",
+    "runtime/atomics589/public-dictionary-snapshot-host-retains-after-erase-gc",
+    "runtime/copying-gc/erase-promoted-pairs-and-young-contraction",
+    "runtime/copying-gc/spawn-root-handoff-and-dictionary-snapshot",
+    "runtime/dictionary538/atomics-resource-key-selected-list-last-root",
+    "runtime/dictionary538/binary-resource-key-selected-list-last-root",
+    "runtime/dictionary538/counters-resource-key-selected-list-last-root",
+    "runtime/hibernate-in-place-managed-stack-dictionary-gc-wake-and-kill",
+    "runtime/owned-guest506/concurrent-host-dictionary-writes-and-real-collection",
+    "runtime/owned-guest506/process-info-dictionary-races-return-and-kill",
+    "runtime/process-dictionary/active-atom-table",
+    "runtime/process-dictionary/boxed-immediate-transitions",
+    "runtime/process-dictionary/full-entries-and-bucket-order",
+    "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+    "runtime/process-info/duplicate-keys-and-owned-dictionary-identity",
+    "runtime/process-self-and-dictionary",
+    "runtime/trusted-guest507/dictionary-no-payload-copy-and-root-slot-reuse",
+    "runtime/vm-storage/pure-host-dictionary-real-collection"
+  ],
+  "Passed": 25,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/process-info/duplicate-keys-and-owned-dictionary-identity",
+      "Status": "Passed",
+      "Milliseconds": 1373
+    },
+    {
+      "Name": "runtime/process-dictionary/full-entries-and-bucket-order",
+      "Status": "Passed",
+      "Milliseconds": 3001
+    },
+    {
+      "Name": "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+      "Status": "Passed",
+      "Milliseconds": 343
+    },
+    {
+      "Name": "runtime/process-dictionary/boxed-immediate-transitions",
+      "Status": "Passed",
+      "Milliseconds": 377
+    },
+    {
+      "Name": "runtime/process-dictionary/active-atom-table",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "runtime/copying-gc/spawn-root-handoff-and-dictionary-snapshot",
+      "Status": "Passed",
+      "Milliseconds": 1081
+    },
+    {
+      "Name": "runtime/copying-gc/erase-promoted-pairs-and-young-contraction",
+      "Status": "Passed",
+      "Milliseconds": 5723
+    },
+    {
+      "Name": "runtime/atomics589/public-dictionary-getter-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "runtime/atomics589/public-dictionary-snapshot-host-retains-after-erase-gc",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "runtime/process-self-and-dictionary",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "runtime/hibernate-in-place-managed-stack-dictionary-gc-wake-and-kill",
+      "Status": "Passed",
+      "Milliseconds": 275
+    },
+    {
+      "Name": "mfa/erlang:erase/0",
+      "Status": "Passed",
+      "Milliseconds": 2347
+    },
+    {
+      "Name": "mfa/erlang:erase/1",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "mfa/erlang:get/0",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:get/1",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "mfa/erlang:get_keys/0",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:get_keys/1",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "mfa/erlang:put/2",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/trusted-guest507/dictionary-no-payload-copy-and-root-slot-reuse",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "runtime/owned-guest506/concurrent-host-dictionary-writes-and-real-collection",
+      "Status": "Passed",
+      "Milliseconds": 258
+    },
+    {
+      "Name": "runtime/owned-guest506/process-info-dictionary-races-return-and-kill",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "runtime/dictionary538/atomics-resource-key-selected-list-last-root",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "runtime/dictionary538/counters-resource-key-selected-list-last-root",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "runtime/dictionary538/binary-resource-key-selected-list-last-root",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "runtime/vm-storage/pure-host-dictionary-real-collection",
+      "Status": "Passed",
+      "Milliseconds": 28
+    }
+  ]
+}

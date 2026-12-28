@@ -9,6 +9,18 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456, IR
 
     void IRuntimeManagedLocalFunctions.RegisterLocalFunctions(ProcessRuntime runtime, RuntimeManagedLibraryStage456 stage)
     {
+        if (stage == RuntimeManagedLibraryStage456.Tar)
+        {
+            _ = TarFunctions.Register(runtime);
+
+            return;
+        }
+        if (stage == RuntimeManagedLibraryStage456.Zip)
+        {
+            _ = ZipFunctions.Register(runtime);
+
+            return;
+        }
         if (stage != RuntimeManagedLibraryStage456.Rand) throw new ArgumentOutOfRangeException(nameof(stage));
         RandModule.RegisterHandlers(runtime);
     }
@@ -18,11 +30,25 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456, IR
         switch (stage)
         {
             case RuntimeManagedLibraryStage456.ErlAnno: ErlAnnoModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ErlFeatures: ErlFeatureModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ErlFeatureInspection: ErlFeatureModule.RegisterInspection(r); break;
+            case RuntimeManagedLibraryStage456.ErlScanKeywords: ErlScannerModule.RegisterKeywords(r); break;
+            case RuntimeManagedLibraryStage456.ErlScanMetadata: ErlScannerModule.RegisterMetadata(r); break;
+            case RuntimeManagedLibraryStage456.EppSource: EppSourceModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.IoLibWriter: IoTermWriter.Register(r); break;
             case RuntimeManagedLibraryStage456.PosixMessage: PosixMessageModule.Register(r); break;
             case RuntimeManagedLibraryStage456.OtpInternal: OtpInternalModule.Register(r); break;
             case RuntimeManagedLibraryStage456.ErlInternal: ErlInternalModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.IoLibText: IoFormatScan.RegisterText(r, true); break;
+            case RuntimeManagedLibraryStage456.IoLibFormatText: IoFormatScan.RegisterText(r, false); break;
+            case RuntimeManagedLibraryStage456.IoLibFormatWriter: IoFormatScan.RegisterText(r, false, true); break;
+            case RuntimeManagedLibraryStage456.IoLibScan: IoFormatScan.Register(r, true); break;
+            case RuntimeManagedLibraryStage456.IoLibFormatScan: IoFormatScan.Register(r, false); break;
             case RuntimeManagedLibraryStage456.Calendar: CalendarModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Rand: RandModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Zip: ZipModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Tar: TarModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ArchiveIoRequests: ZipModule.RegisterArchiveIo(r); break;
             case RuntimeManagedLibraryStage456.Array: ArrayModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Digraph: DigraphModule.Register(r); break;
             case RuntimeManagedLibraryStage456.DigraphUtils: DigraphUtilsModule.Register(r); break;
@@ -184,17 +210,17 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456, IR
             2,
             (c, a) => ListOperations.Split(a[0], a[1])
         );
-        Add(
+        r.RegisterReviewedManagedLibrary789(
             ListModuleNames.Module,
             ListModuleNames.Sequence,
             2,
-            (c, a) => ListOperations.Sequence(a[0], a[1])
+            ListSequenceExecution.Run
         );
-        Add(
+        r.RegisterReviewedManagedLibrary789(
             ListModuleNames.Module,
             ListModuleNames.Sequence,
             3,
-            (c, a) => ListOperations.Sequence(a[0], a[1], a[2])
+            ListSequenceExecution.Run
         );
         r.Register(
             ListModuleNames.Module,
@@ -376,7 +402,7 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456, IR
             MapModuleNames.Module,
             MapModuleNames.ToList,
             1,
-            (c, a) => MapOperations.ToList(a[0], c.Runtime)
+            (c, a) => MapTransformSource.ToList(c, a[0])
         );
         Add(
             MapModuleNames.Module,

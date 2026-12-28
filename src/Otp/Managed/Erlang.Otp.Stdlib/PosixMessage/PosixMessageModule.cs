@@ -8,17 +8,49 @@ namespace Erlang;
 internal static class PosixMessageModule
 {
     internal static void Register(ModuleRegistry registry)
-        => registry.InstallPreloaded(target => target.RegisterReviewedManagedLibrary789(
-            Module,
-            Message,
-            1,
-            (_, args) => ValueTask.FromResult(Lookup(args[0]))
+        => registry.InstallPreloaded(preloaded => preloaded.InstallSourceWrappers(target =>
+            target.RegisterReviewedManagedLibrary789(
+                Module,
+                Message,
+                1,
+                (context, args) => args[0] is Atom atom ? ValueTask.FromResult(Lookup(atom)) : Unknown(context, args[0])
+            )
         ));
 
-    private static Term Lookup(Term value)
+    private static IDisposable Enter(ProcessContext context, string function, int line)
     {
-        if (value is not Atom atom)
-            throw new ErlangException(BadArgument);
+        Term location = Term.List(
+            Term.Tuple(Term.A(ErlangSourceLocationNames.File), Term.String(Source)),
+            Term.Tuple(Term.A(ErlangSourceLocationNames.Line), Term.I(line))
+        );
+
+        return context.EnterGeneratedFunction(
+            Module,
+            function,
+            1,
+            location,
+            new object()
+        );
+    }
+
+    private static async ValueTask<Term> Unknown(ProcessContext context, Term value)
+    {
+        // message/1 calls message_1/1 before binary_to_list/1. Invalid
+        // identifiers must reach the actual atom conversion with both callers.
+        using var tail = context.EnterSourceTailCall(Module, Message);
+        using var outer = Enter(context, Message, LookupLine);
+        using var inner = Enter(context, Helper, UnknownLine);
+
+        return await context.Runtime.Modules.Call(
+            context,
+            ErlangModuleNames.Module,
+            ErlangAtomBifNames.AtomToBinary,
+            value
+        );
+    }
+
+    private static Term Lookup(Atom atom)
+    {
         string message = atom.Name switch
         {
             "e2big" => "argument list too long",

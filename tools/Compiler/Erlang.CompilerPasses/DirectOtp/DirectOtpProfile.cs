@@ -8,5 +8,6 @@ internal enum DirectOtpProfile
     Server,
     Manager,
     Library,
-    Compiler
+    Compiler,
+    Data
 }

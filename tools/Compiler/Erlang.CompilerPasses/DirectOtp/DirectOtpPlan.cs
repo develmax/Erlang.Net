@@ -48,7 +48,9 @@ internal sealed record DirectOtpPlan(string Otp, string Commit, DirectOtpPlan.In
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         Callback[]? Callbacks = null,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        string[]? Folded = null
+        string[]? Folded = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        string? ExpandedLookup = null
     );
 
     internal static string InputFile(DirectOtpProfile profile) => profile switch
@@ -62,6 +64,7 @@ internal sealed record DirectOtpPlan(string Otp, string Commit, DirectOtpPlan.In
         DirectOtpProfile.Manager => ManagerInputs,
         DirectOtpProfile.Library => LibraryInputs,
         DirectOtpProfile.Compiler => CompilerInputs,
+        DirectOtpProfile.Data => DataInputs,
         _ => throw new InvalidDataException(D.Pin)
     };
 
@@ -79,12 +82,16 @@ internal sealed record DirectOtpPlan(string Otp, string Commit, DirectOtpPlan.In
             throw new InvalidDataException(D.Pin);
         foreach (var input in data.Modules)
         {
-            if (input.CallbackFingerprint is { } digest && (profile is not (DirectOtpProfile.Traversal or DirectOtpProfile.Manager or DirectOtpProfile.Library or DirectOtpProfile.Compiler) || digest.Length != 32 || !digest.All(char.IsAsciiHexDigitUpper)))
-                throw new InvalidDataException(D.Digest + input.Module);
-            if (profile is DirectOtpProfile.Library or DirectOtpProfile.Compiler && (input.CallbackFingerprint is not null) != (input.Callbacks is not null))
+            if (input.ExpandedLookup is not null && profile != DirectOtpProfile.Compiler)
                 throw new InvalidDataException(D.Pin);
-            if (input.Callbacks is { } callbacks && (profile is not (DirectOtpProfile.Library or DirectOtpProfile.Compiler) || callbacks.Length == 0
-                || callbacks.Where((site, index) => site.Index != index || site.Free < 0 || site.Arity - site.Free is not (1 or 2) && (profile != DirectOtpProfile.Compiler || site.Arity - site.Free != 3)
+            if (input.CallbackFingerprint is { } digest && (profile is not (DirectOtpProfile.Traversal or DirectOtpProfile.Manager or DirectOtpProfile.Library or DirectOtpProfile.Compiler or DirectOtpProfile.Data) || digest.Length != 32 || !digest.All(char.IsAsciiHexDigitUpper)))
+                throw new InvalidDataException(D.Digest + input.Module);
+            if (profile is DirectOtpProfile.Library or DirectOtpProfile.Compiler or DirectOtpProfile.Data && (input.CallbackFingerprint is not null) != (input.Callbacks is not null))
+                throw new InvalidDataException(D.Pin);
+            if (input.Callbacks is { } callbacks && (profile is not (DirectOtpProfile.Library or DirectOtpProfile.Compiler or DirectOtpProfile.Data) || callbacks.Length == 0
+                || callbacks.Where((site, index) => site.Index != index || site.Free < 0 || site.Arity - site.Free is not (1 or 2) && (profile is not (DirectOtpProfile.Compiler or DirectOtpProfile.Data) || site.Arity - site.Free != 3)
+                    && !(profile == DirectOtpProfile.Compiler && input.Module == DirectOtpUtilityNames.NameServer
+                        && site is { Name: DirectOtpUtilityNames.SpawnBody, Arity: 1, Free: 1 })
                     || (site.At is null) != (site.ExpandedFrom is null) || site.At is <= 0).Any()
                 || callbacks.Select(site => site.Name).Distinct(StringComparer.Ordinal).Count() != callbacks.Length))
                 throw new InvalidDataException(D.Pin);

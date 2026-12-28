@@ -2,6 +2,8 @@ using Erlang.Compiler.Passes;
 using P = Erlang.Compiler.Passes.PassPrimitives;
 using N = DirectOtpNames;
 using D = DirectOtpDiagnostics;
+using X = DirectOtpDataNames;
+using A = DirectOtpAssemblerNames;
 
 internal sealed class DirectOtpSource(DirectOtpPlan.Input item, DirectOtpProfile profile = DirectOtpProfile.Standalone)
 {
@@ -10,7 +12,8 @@ internal sealed class DirectOtpSource(DirectOtpPlan.Input item, DirectOtpProfile
     internal bool Linked => profile == DirectOtpProfile.Linked;
     internal bool Traversal => profile == DirectOtpProfile.Traversal || Control;
     internal bool Control => profile == DirectOtpProfile.Control || Service;
-    internal bool Compiler => profile == DirectOtpProfile.Compiler;
+    internal bool Data => profile == DirectOtpProfile.Data;
+    internal bool Compiler => profile == DirectOtpProfile.Compiler || Data;
     internal bool Library => profile == DirectOtpProfile.Library || Compiler;
     internal bool Manager => profile == DirectOtpProfile.Manager || Library;
     internal bool Server => profile == DirectOtpProfile.Server || Manager;
@@ -40,7 +43,7 @@ internal sealed class DirectOtpSource(DirectOtpPlan.Input item, DirectOtpProfile
             && item.Sha256 == DirectOtpLibraryNames.AsnSourceDigest)
             Notices.Add(DirectOtpLibraryNames.AsnNotice);
         else if (item.Module != N.OpcodeSource && (Notices.Count == 0 || !source.Contains(N.SourceLicense, StringComparison.Ordinal)))
-            throw new InvalidDataException(D.Source + item.Module);
+            throw new InvalidDataException(D.License + item.Module);
         var includes = item.Headers.ToDictionary(header => (Path.GetFullPath(Path.Combine(root, header.IncludedFrom ?? item.Source)), header.Request));
         string path = Path.GetFullPath(Path.Combine(root, item.Source));
         var resolved = new Dictionary<string, string>(StringComparer.Ordinal) { [item.Source] = path };
@@ -102,12 +105,28 @@ internal sealed class DirectOtpSource(DirectOtpPlan.Input item, DirectOtpProfile
                     Inline.Add(DirectOtpServiceNames.PrimaryMfa);
                     Inline.Add(DirectOtpServiceNames.LevelMfa);
                     break;
+                case [N.Attribute, _, N.Compile, object[] sharing] when Compiler && !Data && Inline.Count == 0
+                    && DirectOtpSharingNames.Inline(sharing, item):
+                    Inline.Add(DirectOtpSharingNames.Status);
+                    break;
+                case [N.Attribute, _, A.Dialyzer, object[] diagnostic] when Compiler && !Data
+                    && diagnostic is [A.NoImproperLists, object[] operation] && operation is [A.Literal, 2L]
+                    && item.Exports.Contains(A.LiteralEntry, StringComparer.Ordinal):
+                case [N.Attribute, _, DirectOtpTraversalNames.Import, object[] xml] when Data
+                    && xml is [X.XmlLibrary, var operations] && operations is P.Link
+                    && P.Each(operations).All(value => value is object[] pair
+                        && pair is [string member, long sizeOfMember] && sizeOfMember is >= 0 and <= byte.MaxValue
+                        && X.Allowed(X.XmlLibrary + ":" + DirectOtpEmitter.Mfa(member, sizeOfMember))
+                        && item.Imports.Contains(X.XmlLibrary + ":" + DirectOtpEmitter.Mfa(member, sizeOfMember))):
                 case [N.Attribute, _, DirectOtpTraversalNames.Import, object[] import] when Traversal
                     && import is [DirectOtpTraversalNames.Lists, _]:
                 case [N.Attribute, _, N.Compile, var options] when (Linked || Server)
                     && options is P.Link { Head: object[] warning } option && option.Tail == P.Empty
                     && warning is [N.SuppressUnsafe, object[] mfa]
                     && mfa is [N.Erlang, N.AtomFromList, 1L]:
+                // Only the release's three warning flags, with no parse transform.
+                case [N.Attribute, _, N.Compile, P.Link reports] when Data
+                    && P.Each(reports).ToArray() is [X.Verbose, X.ReportWarnings, X.WarnUnusedVariables]:
                 case [N.Attribute, _, N.Compile, DirectOtpLibraryNames.Inline] when Library:
                 case [N.Attribute, _, N.Compile, object[] size] when Library && size is [DirectOtpLibraryNames.InlineSize, 128L]:
                 case [N.Attribute, _, DirectOtpLibraryNames.Removed, _] when Library:

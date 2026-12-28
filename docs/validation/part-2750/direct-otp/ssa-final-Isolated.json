@@ -1,0 +1,555 @@
+{
+  "mode": "Isolated",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": true,
+  "moduleCount": 2,
+  "individuallySelected": 2,
+  "refused": 8,
+  "kinds": {
+    "direct": 1179,
+    "ssa_callback": 11
+  },
+  "total": 1190,
+  "passed": 1190,
+  "results": 1190,
+  "exceptions": 134,
+  "traces": 134,
+  "entries": [
+    {
+      "module": "beam_ssa",
+      "function": "add_anno",
+      "arity": 3,
+      "total": 89,
+      "passed": 89,
+      "results": 89,
+      "exceptions": 5,
+      "traces": 5
+    },
+    {
+      "module": "beam_ssa",
+      "function": "get_anno",
+      "arity": 2,
+      "total": 29,
+      "passed": 29,
+      "results": 29,
+      "exceptions": 23,
+      "traces": 23
+    },
+    {
+      "module": "beam_ssa",
+      "function": "get_anno",
+      "arity": 3,
+      "total": 29,
+      "passed": 29,
+      "results": 29,
+      "exceptions": 5,
+      "traces": 5
+    },
+    {
+      "module": "beam_ssa",
+      "function": "clobbers_xregs",
+      "arity": 1,
+      "total": 41,
+      "passed": 41,
+      "results": 41,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "no_side_effect",
+      "arity": 1,
+      "total": 41,
+      "passed": 41,
+      "results": 41,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "is_loop_header",
+      "arity": 1,
+      "total": 43,
+      "passed": 43,
+      "results": 43,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "can_be_guard_bif",
+      "arity": 3,
+      "total": 48,
+      "passed": 48,
+      "results": 48,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "normalize",
+      "arity": 1,
+      "total": 209,
+      "passed": 209,
+      "results": 209,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "eval_instr",
+      "arity": 1,
+      "total": 125,
+      "passed": 125,
+      "results": 125,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "predecessors",
+      "arity": 1,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "linearize",
+      "arity": 1,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "linearize_only",
+      "arity": 1,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "rpo",
+      "arity": 1,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "trim_unreachable",
+      "arity": 1,
+      "total": 19,
+      "passed": 19,
+      "results": 19,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa",
+      "function": "dominators",
+      "arity": 2,
+      "total": 7,
+      "passed": 7,
+      "results": 7,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "dominators_from_predecessors",
+      "arity": 2,
+      "total": 5,
+      "passed": 5,
+      "results": 5,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "merge_blocks",
+      "arity": 2,
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 5,
+      "traces": 5
+    },
+    {
+      "module": "beam_ssa",
+      "function": "insert_on_edges",
+      "arity": 3,
+      "total": 46,
+      "passed": 46,
+      "results": 46,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "beam_ssa",
+      "function": "rpo",
+      "arity": 2,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "beam_ssa",
+      "function": "def",
+      "arity": 2,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "beam_ssa",
+      "function": "definitions",
+      "arity": 2,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "beam_ssa",
+      "function": "uses",
+      "arity": 2,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "beam_ssa",
+      "function": "def_unused",
+      "arity": 3,
+      "total": 42,
+      "passed": 42,
+      "results": 42,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "common_dominators",
+      "arity": 3,
+      "total": 7,
+      "passed": 7,
+      "results": 7,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "rename_vars",
+      "arity": 3,
+      "total": 33,
+      "passed": 33,
+      "results": 33,
+      "exceptions": 4,
+      "traces": 4
+    },
+    {
+      "module": "beam_ssa",
+      "function": "successors",
+      "arity": 2,
+      "total": 21,
+      "passed": 21,
+      "results": 21,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "between",
+      "arity": 4,
+      "total": 20,
+      "passed": 20,
+      "results": 20,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "successors",
+      "arity": 1,
+      "total": 18,
+      "passed": 18,
+      "results": 18,
+      "exceptions": 7,
+      "traces": 7
+    },
+    {
+      "module": "beam_ssa",
+      "function": "fold_blocks",
+      "arity": 4,
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "fold_instrs",
+      "arity": 4,
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "mapfold_instrs",
+      "arity": 4,
+      "total": 2,
+      "passed": 2,
+      "results": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "flatmapfold_instrs",
+      "arity": 4,
+      "total": 2,
+      "passed": 2,
+      "results": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa",
+      "function": "used",
+      "arity": 1,
+      "total": 26,
+      "passed": 26,
+      "results": 26,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa",
+      "function": "split_blocks_before",
+      "arity": 4,
+      "total": 7,
+      "passed": 7,
+      "results": 7,
+      "exceptions": 5,
+      "traces": 5
+    },
+    {
+      "module": "beam_ssa",
+      "function": "split_blocks_after",
+      "arity": 4,
+      "total": 7,
+      "passed": 7,
+      "results": 7,
+      "exceptions": 5,
+      "traces": 5
+    },
+    {
+      "module": "beam_ssa",
+      "function": "mapfold_blocks",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_pure",
+      "arity": 3,
+      "total": 93,
+      "passed": 93,
+      "results": 93,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_safe",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_exit_bif",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "owners": [
+    {
+      "Module": "beam_ssa",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "digraph",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "erl_bifs",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2b6a280c-b7a7-46fb-8532-4d7a0bd5ab5b"
+        }
+      ]
+    },
+    {
+      "Module": "erts_internal",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2b6a280c-b7a7-46fb-8532-4d7a0bd5ab5b"
+        }
+      ]
+    },
+    {
+      "Module": "ets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2b6a280c-b7a7-46fb-8532-4d7a0bd5ab5b"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "ordsets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "queue",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "sets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    },
+    {
+      "Module": "sofs",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 55487496,
+  "peakWorkingSetBytes": 89862144,
+  "failures": []
+}

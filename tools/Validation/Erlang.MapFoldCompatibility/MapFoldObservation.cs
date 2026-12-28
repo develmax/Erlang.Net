@@ -12,14 +12,14 @@ internal sealed record MapFoldObservation(MapFoldCase Test, Term Actual)
             && observed.Items.Take(3).SequenceEqual(((TupleTerm)Test.Expected).Items.Take(3))
         : Match;
 
-    private static async Task<Term> Call(ProcessContext context, Term[] arguments)
+    private static async Task<Term> Call(ProcessContext context, Term[] arguments, string operation)
     {
         try
         {
             Term value = await context.Runtime.Modules.Call(
                 context,
                 Maps,
-                Fold,
+                operation,
                 arguments
             );
 
@@ -36,7 +36,7 @@ internal sealed record MapFoldObservation(MapFoldCase Test, Term Actual)
         }
     }
 
-    internal static async Task<MapFoldObservation[]> Run(ProcessRuntime runtime, MapFoldCase[] tests)
+    internal static async Task<MapFoldObservation[]> Run(ProcessRuntime runtime, MapFoldCase[] tests, string operation)
     {
         var done = new TaskCompletionSource<MapFoldObservation[]>(TaskCreationOptions.RunContinuationsAsynchronously);
         var worker = runtime.Spawn(async context =>
@@ -45,7 +45,7 @@ internal sealed record MapFoldObservation(MapFoldCase Test, Term Actual)
             {
                 var results = new List<MapFoldObservation>();
                 foreach (var test in tests)
-                    results.Add(new(test, await Call(context, test.Arguments)));
+                    results.Add(new(test, await Call(context, test.Arguments, operation)));
                 done.TrySetResult(results.ToArray());
             }
             catch (Exception error)

@@ -2,7 +2,7 @@ namespace Erlang;
 
 internal sealed partial class RuntimeEtsFoundation
 {
-    internal Term CoreMatch411(ProcessContext context, Term identifier, Term pattern)
+    internal ValueTask<Term> CoreMatch411(ProcessContext context, Term identifier, Term pattern)
     {
         // OTP ets_match_2 constructs exactly [{Pattern, [], ['$$']}].
         // CoreSelect owns table/access precedence, compilation, real snapshot

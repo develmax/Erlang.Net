@@ -1,0 +1,13 @@
+PASS runtime/markup-otp/selected-owners-and-private-helpers
+PASS runtime/markup-otp/required-owners-only
+PASS runtime/xml-export/inheritance-and-search-order
+PASS runtime/xml-export/missing-owner-has-no-fallback
+PASS runtime/xml-export/nested-iolist-preserves-escaping
+PASS runtime/xml-export/unhandled-text-produces-exit
+PASS runtime/xml-export/processing-instruction-carries-state
+PASS runtime/xml-export/inheritance-cycle-is-rejected
+PASS runtime/xml-export/alias-redefine-and-guest-yield
+PASS runtime/xml-export/validator-root-and-record-shapes
+PASS runtime/xml-export/dtd-read-after-write
+PASS runtime/xml-export/failed-validation-retains-caught-stack
+Result 12/12

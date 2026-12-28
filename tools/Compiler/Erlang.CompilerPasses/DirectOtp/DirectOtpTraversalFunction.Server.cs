@@ -48,11 +48,11 @@ internal sealed partial class DirectOtpTraversalFunction
     private DirectOtpValue Map(object fields)
     {
         var values = new List<DirectOtpValue>();
-        var keys = new HashSet<string>(StringComparer.Ordinal);
+        var keys = new HashSet<object>();
         foreach (object entry in P.Each(fields))
         {
             if (entry is not object[] field || field is not [N.Field, _, object[] key, var value]
-                || key is not [N.Literal, _, string literal] || !keys.Add(literal))
+                || !(key is [N.Literal, _, string] || graph.Compiler && key is [N.Integer, _, long]) || !keys.Add(key[2]))
                 throw Unsupported(entry);
             values.Add(new DirectOtpValue("new", Value(key), Value(value)));
         }
@@ -98,7 +98,7 @@ internal sealed partial class DirectOtpTraversalFunction
     private void Send(object[] expression)
     {
         if (send is not null || expression is not [T.Operator, var position, R.Send, object[] pid, object[] message]
-            || pid is not [N.Variable, _, _] || message is not [N.Tuple, _, _])
+            || pid is not [N.Variable, _, _] && !NameServerPid(pid) || message is not [N.Tuple, _, _])
             throw Unsupported(expression);
         object[] module = [N.Literal, position, N.Erlang];
         object[] action = [N.Literal, position, R.SendOperation];

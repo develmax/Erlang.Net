@@ -1,0 +1,246 @@
+{
+  "mode": "Beam",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": false,
+  "moduleCount": 1,
+  "individuallySelected": 0,
+  "refused": 0,
+  "kinds": {
+    "direct": 4242
+  },
+  "total": 4242,
+  "passed": 4242,
+  "results": 4242,
+  "exceptions": 1870,
+  "traces": 1870,
+  "entries": [
+    {
+      "module": "erl_anno",
+      "function": "new",
+      "arity": 1,
+      "total": 168,
+      "passed": 168,
+      "results": 168,
+      "exceptions": 47,
+      "traces": 47
+    },
+    {
+      "module": "erl_anno",
+      "function": "is_anno",
+      "arity": 1,
+      "total": 160,
+      "passed": 160,
+      "results": 160,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_generated",
+      "arity": 2,
+      "total": 179,
+      "passed": 179,
+      "results": 179,
+      "exceptions": 128,
+      "traces": 128
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_file",
+      "arity": 2,
+      "total": 150,
+      "passed": 150,
+      "results": 150,
+      "exceptions": 99,
+      "traces": 99
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_record",
+      "arity": 2,
+      "total": 150,
+      "passed": 150,
+      "results": 150,
+      "exceptions": 126,
+      "traces": 126
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_text",
+      "arity": 2,
+      "total": 275,
+      "passed": 275,
+      "results": 275,
+      "exceptions": 154,
+      "traces": 154
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_end_location",
+      "arity": 2,
+      "total": 438,
+      "passed": 438,
+      "results": 438,
+      "exceptions": 369,
+      "traces": 369
+    },
+    {
+      "module": "erl_anno",
+      "function": "to_term",
+      "arity": 1,
+      "total": 179,
+      "passed": 179,
+      "results": 179,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_anno",
+      "function": "file",
+      "arity": 1,
+      "total": 151,
+      "passed": 151,
+      "results": 151,
+      "exceptions": 21,
+      "traces": 21
+    },
+    {
+      "module": "erl_anno",
+      "function": "generated",
+      "arity": 1,
+      "total": 151,
+      "passed": 151,
+      "results": 151,
+      "exceptions": 20,
+      "traces": 20
+    },
+    {
+      "module": "erl_anno",
+      "function": "line",
+      "arity": 1,
+      "total": 160,
+      "passed": 160,
+      "results": 160,
+      "exceptions": 22,
+      "traces": 22
+    },
+    {
+      "module": "erl_anno",
+      "function": "location",
+      "arity": 1,
+      "total": 210,
+      "passed": 210,
+      "results": 210,
+      "exceptions": 22,
+      "traces": 22
+    },
+    {
+      "module": "erl_anno",
+      "function": "end_location",
+      "arity": 1,
+      "total": 287,
+      "passed": 287,
+      "results": 287,
+      "exceptions": 68,
+      "traces": 68
+    },
+    {
+      "module": "erl_anno",
+      "function": "record",
+      "arity": 1,
+      "total": 151,
+      "passed": 151,
+      "results": 151,
+      "exceptions": 21,
+      "traces": 21
+    },
+    {
+      "module": "erl_anno",
+      "function": "text",
+      "arity": 1,
+      "total": 283,
+      "passed": 283,
+      "results": 283,
+      "exceptions": 21,
+      "traces": 21
+    },
+    {
+      "module": "erl_anno",
+      "function": "column",
+      "arity": 1,
+      "total": 189,
+      "passed": 189,
+      "results": 189,
+      "exceptions": 22,
+      "traces": 22
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_line",
+      "arity": 2,
+      "total": 434,
+      "passed": 434,
+      "results": 434,
+      "exceptions": 368,
+      "traces": 368
+    },
+    {
+      "module": "erl_anno",
+      "function": "set_location",
+      "arity": 2,
+      "total": 445,
+      "passed": 445,
+      "results": 445,
+      "exceptions": 362,
+      "traces": 362
+    },
+    {
+      "module": "erl_anno",
+      "function": "from_term",
+      "arity": 1,
+      "total": 82,
+      "passed": 82,
+      "results": 82,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "owners": [
+    {
+      "Module": "erl_anno",
+      "backend": "Beam",
+      "InputSha256": "10A4ABA835D064318C70287ABDED31EC09309F7B30B3B19232E328A7012F2F82",
+      "assemblies": []
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "e817d7f8-9077-4726-aa4b-a9fcfd30c393"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 677923056,
+  "peakWorkingSetBytes": 109559808,
+  "failures": []
+}

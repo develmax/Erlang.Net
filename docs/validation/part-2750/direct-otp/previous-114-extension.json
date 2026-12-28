@@ -1,0 +1,26 @@
+{
+  "manifestSha256": "CC9BB6813C15280D13708B31E8549AA76514A34724F1C26E4FB27BEBC3998A35",
+  "previousSha256": "ED5CE421E5506F2C97E62C4DD9571F456D19F6D0DFB31208BB8D4065745C6113",
+  "modules": [
+    {
+      "module": "xmerl_ucs",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_xmerl_ucs.cs",
+      "sha256": "55A89DD84C03E4783D1F737C4282DFDD71D6ACEBC06741EBBAC5A2363B4E41E1",
+      "entrySha256": "52D3CE969765ECAECABC5FE48B54214B9E1838583ED8BD7DBB9E22574049F728"
+    }
+  ],
+  "shared": [
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpCatalog.cs",
+      "sha256": "1E6A54E95609971A7858C27EE7C3841F6CBDF21B2CE874FEE79CF61657DC4A8B"
+    },
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpTerms.cs",
+      "sha256": "26754DA73ED4783DEB00A399B580C0221174C331CBC4FA0DEDA1F5C8D81CC372"
+    },
+    {
+      "path": "src/Runtime/Erlang.Runtime.Core/Modules/DirectOtpModuleNames.cs",
+      "sha256": "EF2082D3749E812311B59F42178DADA5C79BACDA8B43CAB4D146EE581412B4AD"
+    }
+  ]
+}

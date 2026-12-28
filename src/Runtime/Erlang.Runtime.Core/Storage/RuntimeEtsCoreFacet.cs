@@ -64,8 +64,8 @@ internal static class RuntimeEtsCoreFacet
                     true,
                     arguments[3]
                 ),
-                (RuntimeEtsFacetNames.Select, 2) => core.CoreSelect409(context, arguments[0], arguments[1]),
-                (RuntimeEtsMatchNames.Function, 2) => core.CoreMatch411(context, arguments[0], arguments[1]),
+                (RuntimeEtsFacetNames.Select, 2) => await core.CoreSelect409(context, arguments[0], arguments[1]),
+                (RuntimeEtsMatchNames.Function, 2) => await core.CoreMatch411(context, arguments[0], arguments[1]),
                 (RuntimeEtsFacetNames.Member, 2) => core.CoreMember407(context, arguments[0], arguments[1]),
                 (RuntimeEtsFacetNames.Delete, 2) => await core.CoreDeleteKey407(context, arguments[0], arguments[1]).ConfigureAwait(false),
                 (RuntimeEtsFacetNames.Delete, 1) => await core.CoreDeleteTable407(context, arguments[0]).ConfigureAwait(false),

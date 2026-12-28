@@ -71,6 +71,7 @@ internal sealed partial class DirectOtpTraversalFunction
 
                     return identifier + ".Value";
                 case [N.Integer, _, 0L or 1L]:
+                case [N.Integer, _, long mask] when graph.Data && mask is >= 2 and <= byte.MaxValue:
                     return Number((long)row[2]);
                 case [T.Operator, _, L.BitwiseNot, var value]:
                     calls.Add(L.NotCall);
@@ -94,7 +95,8 @@ internal sealed partial class DirectOtpTraversalFunction
             }
         }
 
-        if (right is not ([N.Variable, _, _] or [N.Integer, _, 0L]))
+        if (right is not ([N.Variable, _, _] or [N.Integer, _, 0L])
+            && !(graph.Data && right is [N.Integer, _, long mask] && mask is >= 1 and <= byte.MaxValue))
             throw Unsupported(right);
         calls.Add(exact ? S.ExactCall : T.ExactComparison);
         checks.Add(Expression(left) + (exact ? " == " : " != ") + Expression(right));

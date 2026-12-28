@@ -4,6 +4,12 @@ Branch `feature/managed-otp-integration` starts at the [main merge of PR 175](ht
 
 ## Current checkpoint
 
+[PR 176](https://github.com/develmax/Erlang.Net/pull/176) contains [Part 2749](https://github.com/develmax/Erlang.Net/commit/ca371223bad5a241c950b145744b43ca8a8e3760). Resolve the Part 2750 commit with the command below and compare the current remote head before resuming.
+
+[Part 2750](../validation/part-2750/README.md) passes 11,408 Release tests after the compiler reflection and ETS growth test fixes. The four hosted dictionary signatures now match on the tested inputs. The register has 24 inherited and nine additional open signatures, 38 additional bounded fixes and 15 further order observations. Keep the failed cold loading diagnostics alongside the 14 passing default profiles. Verify CI and review on the latest commit before merging.
+
+### Part 2749
+
 This branch tracks [PR 176](https://github.com/develmax/Erlang.Net/pull/176). The [published parent](https://github.com/develmax/Erlang.Net/commit/bae7144dd265d1e755a858ab833cc9a967dee009) contains the tuple changes. Resolve the Part 2749 commit with the command below, then compare it with the remote branch before resuming. Verify the latest GitHub jobs, comments and head separately.
 
 The [promotion and driver checks](../validation/part-2749/README.md) cover physical rejection, small heap requests and retirement after an actual child kill. Of 420 mature-worker observations, 280 differed on merged main, 28 on the parent and zero on this build. All 15 refused probes retained their original physical capacity. The new observers also passed six accepted controls and repeated 16,978 earlier observations unchanged. The catalog measured 1,321 modules across 34 image-bearing applications and all 23 async controls passed locally. See the [first attempt](../validation/part-2749/initial.json) and [complete Release coverage](../validation/part-2749/coverage.json) for the test history.
@@ -34,6 +40,10 @@ The rebuilt [Release catalog](../validation/part-2744/full.json) passed all 10,7
 
 ## Registration measurements
 
+The [Part 2750 inventory](../validation/part-2750/inventory.json) counts 223 registered modules including 133 generated and 90 other providers across 25 of 34 applications with images. There are 206 complete export sets, 17 partial, 1,098 BEAM-only and zero certified modules. Of 43,369 public exports, 3,680 have direct registrations, 39,689 lack them and 43,165 remain unverified in the separate compatibility ledger. There are 14 unbound native entries, 13 unsupported markers, zero NotImplementedException markers and no exhaustive functional stub count.
+
+### Part 2748 measurements
+
 [Part 2748](../validation/part-2748/inventory.json) has 3,120 distinct non-metadata exports in 190 modules across 25 of 34 image-bearing libraries. Of those modules, 113 are generated C# and 77 use manual or host implementations. There are 178 complete export sets, 12 partial sets, 184 strict startup selections and zero certified modules or libraries. Of 1,321 modules, 1,131 still have only an original image at the module boundary. No primary module is missing both an image and a direct registration. Of 43,369 non-metadata exports, 40,249 lack direct C# registration and 43,165 remain unverified outside the known-divergence group. Fourteen native entries are unbound under catalog selection alone. The runtime and managed libraries contain zero NotImplementedException markers, and the managed libraries contain 13 NotSupportedException markers. No exhaustive functional stub count is established.
 
 Relative to Part 2743 this adds 149 modules and 1,379 direct functions. The [current inventory](OTP_RUNTIME_INVENTORY.md) and [module changes](../validation/part-2748/modules.md) separate source coverage from tested execution. The [register](divergences.json) retains 24 inherited open signatures. Another 31 signatures have corrections for the measured cases. Ten additional signatures remain open, including [three large ram_file replies](../validation/part-2748/ci-windows/large.json). Another 14 ordering observations remain separate. The 110 startup rows now matching OTP span seven inherited and eight additional signatures. Rows, signatures and modules have independent denominators.
@@ -54,7 +64,7 @@ The [default ledger](../mfa-compatibility.json) covers 745 MFA in 22 modules. It
 
 ## Work queue
 
-1. Reproduce all 610 host dictionary mismatches across four signatures. Preserve public dictionary enumeration, the 314 successful process inspection controls and all guest bucket tests. Recheck raw startup and literal controls without rescaling values.
+1. Trace the [cold and unreserved controls](../validation/part-2750/DIAGNOSTICS.md). Compare controller ETS metadata with OTP and rerun the bucket and identifier controls on the resulting build.
 2. Keep the original hibernation guards. Measure the first wake allocation and the next collections. Trace literal closures, delayed continuations, old generation size, heap fragments and live/max-heap charges through release. See [open cases](../validation/part-2748/process/README.md).
 3. Replay ordinary wire and deterministic graph inputs, preserving the first atom admission and exact output order. Retain the ambient observations. Expand standalone generation using the actual dependency closure and retain explicit original alternatives.
 4. Reproduce the three [256 MiB reply differences](../validation/part-2748/ci-windows/large.json). Track representation changes through slicing, serialization, process transfer and collection. Extend local file, archive, loader and I/O providers. Check callbacks, malformed input, timer cancellation, owner exit, path isolation, window and platform boundaries. Preserve the zlib suite timetrap separately from the exact stream replay.
@@ -74,7 +84,7 @@ $reference = "artifacts/otp2921"
 git -C $reference rev-parse 'OTP-29.2.1^{commit}'
 Get-Content "$oracle/releases/29/OTP_VERSION"
 git status -sb
-git log -1 --format=%H -- docs/validation/part-2749/full.json
+git log -1 --format=%H -- docs/validation/part-2750/full.json
 git ls-remote origin refs/heads/feature/managed-otp-integration refs/heads/main
 $dotnet = $sdk
 $otp = $oracle
@@ -83,8 +93,9 @@ $part = "docs/validation/part-2748"
 py -3 -B "$part/ci-windows/verify.py" --parent
 py -3 -B "$part/ci-windows/verify.py"
 py -3 -B "$part/tuple-heap/verify.py"
-py -3 -B docs/validation/part-2749/verify.py --source
-py -3 -B tools/Validation/Erlang.OtpInventory/check-divergences.py docs/validation/part-2749/full.json
+py -3 -B docs/validation/part-2749/verify.py
+py -3 -B docs/validation/part-2750/verify.py --source
+py -3 -B tools/Validation/Erlang.OtpInventory/check-divergences.py docs/validation/part-2750/full.json
 ```
 
 Continue with [the build, oracle and catalog commands](../validation/part-2748/INTEGRATION.md). The repository under `artifacts/otp2921` supplies the verified tag that was missing in the sibling checkout. SDK 10.0.400 includes runtime 10.0.11. Preserve the ignored staged inputs while they are in use. No persistent Codex goal API was available. This file and the inventory are the restart record.

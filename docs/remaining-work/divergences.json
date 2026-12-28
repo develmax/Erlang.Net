@@ -861,7 +861,7 @@
       "probe": "validation/part-2748/process/inline/run.py",
       "source": "erts/emulator/beam/erl_gc.c",
       "fixStatus": "Open",
-      "verification": "Part 2748. Ten assertion sets pass, including all hibernating actor observations. Eight of ten complete captures match. See validation/part-2748/process/results/inline.json.",
+      "verification": "Part 2748. Ten assertion sets pass, including all hibernating actor observations. Eight of ten complete captures match. See validation/part-2748/process/results/inline.json. Part 2750. All ten inline observations agree including both waiting peers. Pressure and unannotated frame coverage remain open. See validation/part-2750/SEQUENCE.md.",
       "acceptance": "Require whole observations for the data and both profiles, checked code replacement, resource pressure and unannotated frame controls.",
       "slabFollowUp": {
         "observation": "A nonmoving major sweep kept a former promotion slab with the old_heap label. Both actor entry points now complete eight of eight real message controls.",
@@ -903,7 +903,7 @@
       "probe": "validation/part-2748/process/inline/run.py",
       "source": "lib/stdlib/src/lists.erl",
       "fixStatus": "Open",
-      "verification": "Part 2748. The data and both captures retain this difference even with all sleeping frame assertions passing.",
+      "verification": "Part 2748. The data and both captures retain this difference even with all sleeping frame assertions passing. Part 2750. The original 1,024-element waiting peer matches 1,598 young and 4,184 total words. Under cold loading and unreserved calls, reduction history still differs on both .NET providers. For an unreserved length of five, OTP charges 5 and .NET charges 11. See validation/part-2750/DIAGNOSTICS.md.",
       "acceptance": "Recheck positive and negative steps, large integers, invalid ranges, interrupted allocation and the full mixed worker capture."
     },
     {
@@ -914,12 +914,13 @@
       "erlangNet": "In a spawned host callback using the Erlang BIFs, reversing insertion changes get_keys/0 for all eight pairs. The final dictionary observer fails in every lane. 204 results differ for this signature in each build on a 1635-call input.",
       "causeOrUnverifiedBoundary": "The host callback uses insertion order for the process dictionary snapshot. The guest bucket-order regression exercises a different execution path.",
       "requiredChange": "Preserve bucket traversal in host-initiated Erlang dictionary calls. Test replacement, removal, growth, shrinkage, activation of VM storage and atom-index hashing without altering public host enumeration.",
-      "regression": "runtime/process-dictionary/full-entries-and-bucket-order",
-      "probe": "validation/part-2748/process/dictionary/run.py",
+      "regression": "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+      "probe": "validation/part-2750/dictionary/README.md",
       "source": "erts/emulator/beam/erl_process_dict.c",
-      "fixStatus": "Open",
-      "verification": "Part 2748. The independent OTP control and the C# worker compare both insertion orders. See validation/part-2748/process/results/raw.json, dynamic-trace. The six guest captures precede the failing observer. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match.",
-      "acceptance": "Compare unsorted get_keys/0 with OTP on identical integer keys and check atom keys against the active runtime table. Preserve the complete raw profiles and verify owned roots across GC."
+      "fixStatus": "Fixed for the captured hosted calls and replacement matrices",
+      "verification": "Part 2748. The independent OTP control and the C# worker compare both insertion orders. See validation/part-2748/process/results/raw.json, dynamic-trace. The six guest captures precede the failing observer. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match. Part 2750. 204 original differences reduced to zero. Mixed and stripped runs matched all 1,635 calls and 314 process inspection controls. Bucket traversal under the dictionary lock preserves the position of an immediate replacement. Atom homes use the receiving runtime.",
+      "acceptance": "Compare unsorted get_keys/0 with OTP on identical integer keys and check atom keys against the active runtime table. Preserve the complete raw profiles and verify owned roots across GC.",
+      "previousProbe": "validation/part-2748/process/dictionary/run.py"
     },
     {
       "module": "erlang",
@@ -929,12 +930,13 @@
       "erlangNet": "The host-initiated BIF enumerates the public dictionary in host order. 204 results differ for this signature in each build on a 1635-call input.",
       "causeOrUnverifiedBoundary": "The host callback uses insertion order for the process dictionary snapshot. The guest bucket-order regression exercises a different execution path.",
       "requiredChange": "Preserve bucket traversal in host-initiated Erlang dictionary calls. Test replacement, removal, growth, shrinkage, activation of VM storage and atom-index hashing without altering public host enumeration.",
-      "regression": "runtime/process-dictionary/full-entries-and-bucket-order",
-      "probe": "validation/part-2748/process/dictionary/run.py",
+      "regression": "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+      "probe": "validation/part-2750/dictionary/README.md",
       "source": "erts/emulator/beam/erl_process_dict.c",
-      "fixStatus": "Open",
-      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match.",
-      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls."
+      "fixStatus": "Fixed for the captured hosted calls and replacement matrices",
+      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match. Part 2750. 204 original differences reduced to zero. Mixed and stripped runs matched all 1,635 calls and 314 process inspection controls. Bucket traversal under the dictionary lock preserves the position of an immediate replacement. Atom homes use the receiving runtime.",
+      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls.",
+      "previousProbe": "validation/part-2748/process/dictionary/run.py"
     },
     {
       "module": "erlang",
@@ -944,12 +946,13 @@
       "erlangNet": "The host-initiated BIF enumerates the public dictionary in host order. 195 results differ for this signature in each build on a 1635-call input.",
       "causeOrUnverifiedBoundary": "The host callback uses insertion order for the process dictionary snapshot. The guest bucket-order regression exercises a different execution path.",
       "requiredChange": "Preserve bucket traversal in host-initiated Erlang dictionary calls. Test replacement, removal, growth, shrinkage, activation of VM storage and atom-index hashing without altering public host enumeration.",
-      "regression": "runtime/process-dictionary/full-entries-and-bucket-order",
-      "probe": "validation/part-2748/process/dictionary/run.py",
+      "regression": "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+      "probe": "validation/part-2750/dictionary/README.md",
       "source": "erts/emulator/beam/erl_process_dict.c",
-      "fixStatus": "Open",
-      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match.",
-      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls."
+      "fixStatus": "Fixed for the captured hosted calls and replacement matrices",
+      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match. Part 2750. 195 original differences reduced to zero. Mixed and stripped runs matched all 1,635 calls and 314 process inspection controls. Bucket traversal under the dictionary lock preserves the position of an immediate replacement. Atom homes use the receiving runtime.",
+      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls.",
+      "previousProbe": "validation/part-2748/process/dictionary/run.py"
     },
     {
       "module": "erlang",
@@ -959,12 +962,13 @@
       "erlangNet": "The host-initiated BIF enumerates the public dictionary in host order. 7 results differ for this signature in each build on a 1635-call input.",
       "causeOrUnverifiedBoundary": "The host callback uses insertion order for the process dictionary snapshot. The guest bucket-order regression exercises a different execution path.",
       "requiredChange": "Preserve bucket traversal in host-initiated Erlang dictionary calls. Test replacement, removal, growth, shrinkage, activation of VM storage and atom-index hashing without altering public host enumeration.",
-      "regression": "runtime/process-dictionary/full-entries-and-bucket-order",
-      "probe": "validation/part-2748/process/dictionary/run.py",
+      "regression": "runtime/process-dictionary/host-bifs-use-otp-bucket-order",
+      "probe": "validation/part-2750/dictionary/README.md",
       "source": "erts/emulator/beam/erl_process_dict.c",
-      "fixStatus": "Open",
-      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match.",
-      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls."
+      "fixStatus": "Fixed for the captured hosted calls and replacement matrices",
+      "verification": "Part 2748. See validation/part-2748/process/results/dictionary.json. The two builds agree on the same 610 mismatches across four signatures. All 314 process_info controls match. Part 2750. 7 original differences reduced to zero. Mixed and stripped runs matched all 1,635 calls and 314 process inspection controls. Bucket traversal under the dictionary lock preserves the position of an immediate replacement. Atom homes use the receiving runtime.",
+      "acceptance": "Match the complete unsorted OTP trace, including updates, forced collection, growth, shrinkage and a final clear. Retain process_info and public host controls.",
+      "previousProbe": "validation/part-2748/process/dictionary/run.py"
     },
     {
       "module": "ram_file",
@@ -1043,6 +1047,96 @@
       "fixStatus": "Fixed for the observed guest tuple allocation and sharing profiles",
       "verification": "Part 2748. Identity, equality, subterm sharing and post-GC reads passed for seven sizes through three call routes. All four apply stack controls and the failing initializer rows agree with OTP. The ordinary and limited matrices are shared with make_tuple/2.",
       "acceptance": "Keep the observed overrides, badarg cases, heap classes and post-GC identities. Arbitrary recursion depth, resource failure and the entire apply family require separate gates."
+    },
+    {
+      "module": "lists",
+      "function": "seq",
+      "arity": 3,
+      "otp": "The unreserved nine-element case takes six reductions.",
+      "erlangNet": "Both .NET providers charge 17. Equal-start actors match all 117 deltas per provider.",
+      "causeOrUnverifiedBoundary": "Caller loading and collection history influence the cost. The shared cause has not yet been isolated.",
+      "requiredChange": "Measure the initial heap, first collection and resume position without changing the input.",
+      "regression": "runtime/lists-sequence-beam-caller-managed-source-locations-and-reductions",
+      "probe": "validation/part-2750/DIAGNOSTICS.md",
+      "source": "lib/stdlib/src/lists.erl",
+      "fixStatus": "Open",
+      "verification": "Part 2750. Two native schedules agree. Both managed and original providers reproduce the two unreserved differences across seq/2 and seq/3.",
+      "acceptance": "Match raw unreserved and cold deltas, initial and final snapshots, and reserved controls."
+    },
+    {
+      "module": "erl_posix_msg",
+      "function": "message",
+      "arity": 1,
+      "otp": "Preserve the original error reason and source frames for invalid message inputs.",
+      "erlangNet": "The local file selection omitted original exception frames.",
+      "causeOrUnverifiedBoundary": "The selected message provider lost the OTP call chain when converting invalid terms.",
+      "requiredChange": "Keep the original exception frames across both public entry points.",
+      "regression": "otp/local-file/messages-managed",
+      "probe": "validation/part-2750/README.md",
+      "source": "lib/stdlib/src/erl_posix_msg.erl",
+      "fixStatus": "Fixed for the local file message fixture",
+      "verification": "Part 2750. The shared fixture exposed 18 different rows. All 324 results now match for both selections.",
+      "acceptance": "Compare complete error terms in linked and managed operation."
+    },
+    {
+      "module": "file",
+      "function": "format_error",
+      "arity": 1,
+      "otp": "Preserve the original error reason and source frames for invalid message inputs.",
+      "erlangNet": "The local file selection omitted original exception frames.",
+      "causeOrUnverifiedBoundary": "The selected message provider lost the OTP call chain when converting invalid terms.",
+      "requiredChange": "Keep the original exception frames across both public entry points.",
+      "regression": "otp/local-file/messages-managed",
+      "probe": "validation/part-2750/README.md",
+      "source": "lib/kernel/src/file.erl",
+      "fixStatus": "Fixed for the local file message fixture",
+      "verification": "Part 2750. The shared fixture exposed 18 different rows. All 324 results now match for both selections.",
+      "acceptance": "Compare complete error terms in linked and managed operation."
+    },
+    {
+      "module": "logger",
+      "function": "compare_levels",
+      "arity": 2,
+      "otp": "The local filter dependency must resolve and preserve the OTP level order.",
+      "erlangNet": "Startup refused the dependency from logger_filters.",
+      "causeOrUnverifiedBoundary": "The local selection omitted the required logger export.",
+      "requiredChange": "Declare the required export and preserve level errors.",
+      "regression": "otp/local-logger/level-managed",
+      "probe": "validation/part-2750/README.md",
+      "source": "lib/kernel/src/logger.erl",
+      "fixStatus": "Fixed for the local logger level fixture",
+      "verification": "Part 2750. Both routes pass the 1,231 comparisons including 171 exception cases.",
+      "acceptance": "Validate local startup, all levels and invalid values on both routes."
+    },
+    {
+      "module": "ets",
+      "function": "info",
+      "arity": 1,
+      "otp": "The controller table reports read_concurrency enabled.",
+      "erlangNet": "The controller table metadata can report the wrong concurrency option.",
+      "causeOrUnverifiedBoundary": "The ETS metadata path does not preserve the selected read_concurrency option.",
+      "requiredChange": "Carry and expose the actual table option in both metadata forms.",
+      "regression": "otp/kernel-safe-controller",
+      "probe": "validation/part-2750/services/README.md",
+      "source": "erts/emulator/beam/erl_db.c",
+      "fixStatus": "Open",
+      "verification": "Part 2750. The native kernel controller capture records read_concurrency true. The service contracts alone do not establish metadata parity.",
+      "acceptance": "Compare both metadata queries on public and private controllers."
+    },
+    {
+      "module": "ets",
+      "function": "info",
+      "arity": 2,
+      "otp": "The controller table reports read_concurrency enabled.",
+      "erlangNet": "The controller table metadata can report the wrong concurrency option.",
+      "causeOrUnverifiedBoundary": "The ETS metadata path does not preserve the selected read_concurrency option.",
+      "requiredChange": "Carry and expose the actual table option in both metadata forms.",
+      "regression": "otp/kernel-safe-controller",
+      "probe": "validation/part-2750/services/README.md",
+      "source": "erts/emulator/beam/erl_db.c",
+      "fixStatus": "Open",
+      "verification": "Part 2750. The native kernel controller capture records read_concurrency true. The service contracts alone do not establish metadata parity.",
+      "acceptance": "Compare both metadata queries on public and private controllers."
     }
   ],
   "observations": [
@@ -1059,7 +1153,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 5,
         "Beam": 5,
@@ -1080,7 +1174,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 1,
         "Beam": 2,
@@ -1101,7 +1195,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 1,
         "Beam": 2,
@@ -1122,7 +1216,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 1,
         "Beam": 4,
@@ -1143,7 +1237,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 3,
@@ -1164,7 +1258,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 3,
@@ -1185,7 +1279,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 3,
@@ -1206,7 +1300,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 3,
@@ -1227,7 +1321,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 1,
@@ -1248,7 +1342,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 3,
         "Beam": 1,
@@ -1269,7 +1363,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 5,
         "Beam": 5,
@@ -1290,7 +1384,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 4,
         "Beam": 3,
@@ -1311,7 +1405,7 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 5,
         "Beam": 5,
@@ -1332,11 +1426,32 @@
       "probe": "validation/part-2748/direct-otp/run.ps1",
       "source": "lib/stdlib/src/graph.erl",
       "fixStatus": "Unresolved observation",
-      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json.",
+      "verification": "Part 2748. See validation/part-2748/direct-otp/graph-observations.json and integrated.json. Part 2750. The ordinary wire compiler control passes 3,297 rows on each route. Canonical transport retains 45 differences across the compiler group. See validation/part-2750/generation.zip.",
       "differences": {
         "Managed": 5,
         "Beam": 5,
         "Isolated": 5
+      },
+      "acceptance": "Compare unmodified caller results with equivalent preconditions. Do not sort outputs to make them equal."
+    },
+    {
+      "module": "beam_types",
+      "function": "limit_depth",
+      "arity": 1,
+      "category": "Order-sensitive result pending isolation",
+      "otp": "Preserve the exact native call result for an equivalent atom table. Observe unspecified ordering separately.",
+      "erlangNet": "Ambient map order changes one caller frame between lists:foldl/3 and lists:foldl_1/3 on the managed and isolated routes.",
+      "causeOrUnverifiedBoundary": "The profiles differ in atom admission, deterministic encoding and transfer into the runtime. These observations alone do not distinguish a library defect from different starting state.",
+      "requiredChange": "Decode ordinary and deterministic captures through the runtime and verify the source key order. Retain the ambient failures and both controlled comparisons.",
+      "regression": "runtime/types-otp/first-and-later-fold-callback-failure",
+      "probe": "validation/part-2750/README.md",
+      "source": "lib/compiler/src/beam_types.erl",
+      "fixStatus": "Unresolved observation",
+      "verification": "Part 2750. The 3,924 ordinary and canonical type controls match on all three routes. Preserve the separate ambient trace.",
+      "differences": {
+        "Managed": 1,
+        "Beam": 0,
+        "Isolated": 1
       },
       "acceptance": "Compare unmodified caller results with equivalent preconditions. Do not sort outputs to make them equal."
     }

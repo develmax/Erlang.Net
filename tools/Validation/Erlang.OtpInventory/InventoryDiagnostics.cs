@@ -10,7 +10,12 @@ internal static class InventoryDiagnostics
     internal const string Bifs = "The bif.tab inventory and erlang:system_info(snifs) are different";
     internal const string Registrations = "Registered MFA identities and ledger entries are different";
     internal const string OriginalCatalog = "Original image catalog differs from the installed OTP distribution";
-    internal const string RuntimeOnly = "Runtime registration is missing in the installed OTP distribution";
+
+    internal static string RuntimeOnly(string[] unexpected)
+        => $"Runtime registrations missing from the installed OTP distribution include {string.Join(", ", unexpected)}";
+
+    internal static string IncompleteSelection(string profile, IEnumerable<string> modules)
+        => $"Missing explicit choices in {profile} for {string.Join(", ", modules)}";
 
     internal static string Component(string name) => $"No public registration probe for the component {name}";
 

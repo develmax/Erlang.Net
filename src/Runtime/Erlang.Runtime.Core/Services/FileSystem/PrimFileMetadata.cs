@@ -43,7 +43,7 @@ internal static partial class PrimFileMetadata
                 result = PrimFileStorage.Invoke(context, PrimFileBuiltinNames.HandleInfo, [arguments[0]]);
             else
             {
-                var path = await new PrimFileEncodingWork(context).Run(PrimFileEncodingNames.ToNative, arguments[0]);
+                var path = await new PrimFileEncodingWork(context).FilePath(arguments[0]);
                 result = PrimFilePlatformOperations.ReadInfo(path, Term.I(operation == ReadFile ? 1 : 0), context.Cancellation);
             }
             if (result is TupleTerm { Items: [Atom { Name: CommonAtomNames.Error }, _] })

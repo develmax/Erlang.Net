@@ -1,0 +1,33 @@
+{
+  "captureSha256": "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49",
+  "erts": "17.1.4",
+  "manifestSha256": "A4E83304BF0B7E5B8E39E2D5A12A4BE72053069CF6B63B6A6B8E65327C9AB9CD",
+  "modules": [
+    {
+      "calls": 269,
+      "entries": 14,
+      "exceptions": 97,
+      "name": "erl_features"
+    },
+    {
+      "calls": 398,
+      "entries": 11,
+      "exceptions": 140,
+      "name": "erl_scan"
+    },
+    {
+      "calls": 1216,
+      "entries": 22,
+      "exceptions": 180,
+      "name": "io_lib"
+    },
+    {
+      "calls": 415,
+      "entries": 6,
+      "exceptions": 184,
+      "name": "epp"
+    }
+  ],
+  "otp": "29.2.1",
+  "profile": "release"
+}

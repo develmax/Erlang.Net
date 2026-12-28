@@ -53,7 +53,7 @@ internal static class OwnedDictionaryBifs
         var scope = context.CurrentOwned506;
         if (scope is not null && context.Dictionary.TrySnapshotGuest507(scope, erase, out Term result))
             return result;
-        Term fallback = Cons.From(context.Dictionary.Select(entry => Term.Tuple(entry.Key, entry.Value)));
+        Term fallback = Cons.From(context.Dictionary.SnapshotForBif().Select(entry => Term.Tuple(entry.Key, entry.Value)));
         if (erase)
             context.Dictionary.Clear();
 

@@ -54,6 +54,110 @@ def translations():
     return manifest, hashlib.sha256(path.read_bytes()).hexdigest().upper(), generated
 
 
+def check_profiles(report, entries):
+    profiles = report["startupProfiles"]
+    names = ["ordinary", "local-file-scan", "archive-text", "disk-service", "kernel-safe", "language-writer"]
+    require([p["name"] for p in profiles] == names, "profile roster")
+    strict = report["strictStartup"]
+    exports, native, assemblies = defaultdict(set), defaultdict(set), defaultdict(set)
+    recognized, selected, first = set(), set(), {}
+    for position, profile in enumerate(profiles):
+        label = profile["name"]
+        group = unique(profile["modules"], "module")
+        modules = set(group)
+        blocked = profile["missingDependencies"]
+        require(profile["localFileServer"] is (position != 0), f"{label} file server")
+        require(profile["strict"]["available"] == strict["available"], f"{label} policy")
+        require(profile["strict"]["modules"] == (sorted(modules) if strict["available"] else []),
+                f"{label} strict selection")
+        require(not modules.intersection(blocked), f"{label} both accepted and blocked")
+        for name, missing in blocked.items():
+            require(name in entries and missing and missing == sorted(set(missing) - modules)
+                    and set(missing) <= entries.keys(), f"{label} blocker {name}")
+        recognized.update(modules.union(blocked))
+        selected.update(modules)
+        require({"logger", "logger_filters", "prim_file"} <= modules, f"{label} provider set")
+        if position == 0:
+            require("io" in blocked and {"erl_parse", "erl_scan", "io_lib"} <= set(blocked["io"]),
+                    "ordinary io blockers")
+        else:
+            require(not blocked and {"io", "io_lib", "file_io_server", "init", "io_lib_format"} <= modules,
+                    f"{label} missing file dependencies")
+            require("io:request/2" in group["io"]["exports"] and "io_lib:scan_format/2" in group["io_lib"]["exports"],
+                    f"{label} file provider")
+            require(("io:format/2" in group["io"]["exports"]) == (position >= 2), f"{label} IO subset")
+            require("erl_posix_msg" in group["file"]["requires"]
+                    and "erl_posix_msg:message/1" in group["erl_posix_msg"]["exports"], f"{label} POSIX messages")
+            require("prim_file:write_file/2" in group["prim_file"]["exports"], f"{label} primitive write")
+        require("logger:compare_levels/2" in group["logger"]["exports"] and
+                "logger_filters:level/2" in group["logger_filters"]["exports"], f"{label} logger dependency")
+        if position >= 2:
+            require({"zip", "erl_tar", "disk_log", "disk_log_server", "disk_log_1", "wrap_log_reader"} <= modules,
+                    "archive clients")
+            require("io_lib:build_text/2" in group["io_lib"]["exports"]
+                    and "disk_log:chunk/3" in group["disk_log"]["exports"]
+                    and "disk_log_server:get_log_pid/1" in group["disk_log_server"]["exports"], "archive providers")
+            service = label in {"disk-service", "kernel-safe"}
+            require(("disk_log:open/1" in group["disk_log"]["exports"]) == service and
+                    ("disk_log_server:start_link/0" in group["disk_log_server"]["exports"]) == service,
+                    f"{label} disk service selection")
+            if service:
+                require({"disk_log_sup", "supervisor", "sys", "proc_lib"} <= modules
+                        and "erl_posix_msg" in group["disk_log"]["requires"], "service dependencies")
+        if label == "kernel-safe":
+            require({"kernel", "application", "application_controller"} <= modules, "kernel clients")
+            controller = group["application_controller"]
+            require({"kernel:init/1", "kernel:stop/1"} == set(group["kernel"]["exports"])
+                    and {"application", "application_controller"} == set(group["kernel"]["requires"]),
+                    "safe kernel callbacks")
+            require({"application", "erlang", "ets", "gen_server", "init", "io_lib", "lists", "proplists"}
+                    <= set(controller["requires"]), "controller dependencies")
+            require({"application_controller:get_env/2", "application_controller:get_all_env/1"}
+                    <= set(controller["exports"]) and len(controller["exports"]) == 33,
+                    "application environment")
+        if label == "language-writer":
+            require({"erl_scan", "erl_features", "erl_anno", "epp"} <= modules, "language selection")
+            require({"erl_scan:reserved_word/1", "erl_scan:category/1", "erl_scan:text/1"}
+                    <= set(group["erl_scan"]["exports"]), "token metadata")
+            require("erl_features:long/1" in group["erl_features"]["exports"]
+                    and "erl_features:used/1" not in group["erl_features"]["exports"], "feature inspection")
+            require("epp:read_encoding_from_binary/1" in group["epp"]["exports"], "source encodings")
+            require("io_lib:write_atom/1" in group["io_lib"]["exports"]
+                    and "io_lib" in group["io_lib_format"]["requires"]
+                    and "erl_scan" in group["io_lib"]["requires"], "selected atom writer")
+        for name, module in group.items():
+            require(name in entries, f"{label} unknown module {name}")
+            signatures = {name + ":" + fn for fn in entries[name]["original"]["exports"]}
+            published = set(module["exports"])
+            primitives = set(module["native"])
+            dependencies = set(module["requires"])
+            require(published and published <= signatures and sorted(published) == module["exports"],
+                    f"{label} invalid registration {name}")
+            require(primitives <= published and sorted(primitives) == module["native"], f"{label} native {name}")
+            require(dependencies <= modules and sorted(dependencies) == module["requires"], f"{label} {name} closure")
+            require(module["assemblies"] and sorted(set(module["assemblies"])) == module["assemblies"],
+                    f"{label} {name} assemblies")
+            first.setdefault(name, module["requires"])
+            exports[name].update(k[len(name) + 1:] for k in published)
+            native[name].update(k[len(name) + 1:] for k in primitives)
+            assemblies[name].update(module["assemblies"])
+
+    require(recognized == {n for n, r in entries.items() if r["startupRequires"] is not None}, "recognized choices")
+    require(selected == {n for n, r in entries.items() if r["startupAssemblies"] is not None}, "startup union")
+    require(strict["modules"] == (sorted(selected) if strict["available"] else []), "strict startup")
+    for name, row in entries.items():
+        require(row["selectedManaged"] == sorted(exports[name] - META), f"{name} managed union")
+        require(row["managedNativePrimitives"] == sorted(native[name] - META), f"{name} native union")
+        if name in selected:
+            require(sorted(assemblies[name]) == row["startupAssemblies"] and first[name] == row["startupRequires"],
+                    f"{name} first request or assemblies")
+        if name in recognized:
+            require(row["startupBlockers"] == sorted(set(row["startupRequires"]) - selected), f"{name} blockers")
+    totals = report["totals"]
+    require(totals["explicitManagedModules"] == len(selected) and totals["admittedManagedChoices"] == len(recognized)
+            and totals["explicitManagedMfa"] == sum(len(rows - META) for rows in exports.values()), "profile totals")
+
+
 def verify(report, oracle, sources, ledger, proof):
     baseline = report["baseline"]
     require(baseline["tag"] == sources["Tag"] == ledger["Tag"] == "OTP-" + oracle["version"] == "OTP-29.2.1", "tag")
@@ -161,9 +265,7 @@ def verify(report, oracle, sources, ledger, proof):
         require(app["generatedCSharp"] == sum(m["name"] in generated for m in members)
                 and app["partialManaged"] == sum(m["implementation"] == "Partially managed C#" for m in members),
                 f"{app['name']} implementation totals")
-    strict = report["strictStartup"]
-    require(set(strict["modules"]) == ({name for name, r in entries.items() if r["startupAssemblies"] is not None}
-                                       if strict["available"] else set()), "strict startup")
+    check_profiles(report, entries)
 
 
 def main():
@@ -175,7 +277,37 @@ def main():
     proof = translations()
     verify(report, oracle, sources, ledger, proof)
     example = next(row for row in report["modules"] if row["name"] in proof[2])
+    profiles = report["startupProfiles"]
+    ordinary, files, archive, service, kernel, language = profiles
+    writer = unique(language["modules"], "module")
+    boot = unique(kernel["modules"], "module")
+    scan = unique(files["modules"], "module")
+    readers = unique(archive["modules"], "module")
     controls = (
+        (report, "startupProfiles", profiles[:-1]),
+        (language, "modules", archive["modules"]),
+        (writer["io_lib"], "exports", readers["io_lib"]["exports"]),
+        (writer["erl_features"], "exports", sorted(writer["erl_features"]["exports"] + ["erl_features:used/1"])),
+        (writer["io_lib_format"], "requires", readers["io_lib_format"]["requires"]),
+        (writer["erl_scan"], "exports", ["erl_scan:reserved_word/1"]),
+        (kernel, "modules", service["modules"]),
+        (boot["kernel"], "exports", ["kernel:init/1"]),
+        (boot["application_controller"], "requires", [
+            name for name in boot["application_controller"]["requires"] if name != "ets"]),
+        (boot["application_controller"], "exports", boot["application_controller"]["exports"][:-1]),
+        (service, "modules", archive["modules"]),
+        (unique(service["modules"], "module")["disk_log"], "exports", readers["disk_log"]["exports"]),
+        (ordinary, "missingDependencies", {}),
+        (files, "localFileServer", False),
+        (archive["strict"], "modules", archive["strict"]["modules"][1:]),
+        (readers["wrap_log_reader"], "requires", ["unknown"]),
+        (readers["disk_log_server"], "exports", []),
+        (scan["io"], "exports", readers["io"]["exports"]),
+        (scan["logger"], "exports", [k for k in scan["logger"]["exports"] if k != "logger:compare_levels/2"]),
+        (scan["prim_file"], "exports", sorted(scan["prim_file"]["exports"] + ["prim_file:write_file/3"])),
+        (scan["prim_file"], "native", ["prim_file:write_file/3"]),
+        (scan["file"], "assemblies", []),
+        (report["totals"], "explicitManagedMfa", -1),
         (report, "generatedManifestSha256", ""),
         (example, "implementation", "Partially managed C#"),
         (example, "generatedSource", None),

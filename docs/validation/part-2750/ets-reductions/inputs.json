@@ -1,0 +1,214 @@
+{
+  "fixtures": {
+    "arithmetic_ets": {
+      "source": "918d5210ad6f6049118307209976d2e48ebc74ffb27c6d40f4632c93868740c2",
+      "oracle": "847febe863f996038058a95b28a4d40189c84e8d7e3fea9ee6a4f39aae82b3dc",
+      "image": "d370b9c0aacbbf8526b15a2f3726d4bc929412faf25cc725f86da77a6f1e25fd"
+    },
+    "arithmetic_bounds": {
+      "source": "ecde57e0cfd76171334ee11118417a698656486626dec5478ee893f1ac9714a5",
+      "oracle": "1fdb457db091bd49cef5e6ed77c23b72900c558a3a46211c609bdae2ac7248b9",
+      "image": "7542cefdfaa1cba1e57d6cbe628afca6d010083dd027084c913683cad68d2635"
+    },
+    "arithmetic_limits": {
+      "source": "ea823ec840c73c55849e87dcd0eb7a98867a4cf6bcc3a7280cff53dc9aff2281",
+      "oracle": "682ce1727b8cdf777de98717a2c73411a15923f9bb6a0423f54e8eaa9a5e9233",
+      "image": "f228561ca5734430467d0c81d7d5ce3f7375a55524200e889d123e5000570369"
+    },
+    "arithmetic_spec": {
+      "source": "a0374b6775270cfb59067c1fa6285e818e655a24d8b23585eda826ced55ca65f",
+      "oracle": "bdc24b17b51ae89afd9fd5c3905577060476acf138a6a91bf1e2e299ff42f36b",
+      "image": "7fc476ebb8952df8e16c8db238d2687019c49c35cf78e8fd6209281c1a4d2e19"
+    },
+    "ets_budget": {
+      "source": "de907da7e42e873e86eb84cbf29afe5eb21f086c6ffc6d905143f208b3373d0d",
+      "oracle": "f4ec7f5f4a9aeeca19b4bd11302568a633a8f7ffcb727d1f03405154c617d245",
+      "image": "1ef68e4a842ff0853df37c707030a5ea87c040bb81825f2cfb7ec8c495d0deb5"
+    },
+    "ets_changes": {
+      "source": "ba56150517a009692968ca8f08b3a72631505e8a4bde99046c99bf0dc1762c15",
+      "oracle": "945cb5dafe5a58dc817a4815df8bea5aad42acd2a562a69f93e4ab85ea07c233",
+      "image": "374c28f07fc1e7c92b23338a3ebb7a28fadc0ceeb19b1252c55509d1a25687f3"
+    },
+    "ets_slices": {
+      "source": "db46fdb0d3da90ab445c456aa0165ec520a4d1a14577f9382e4a7c67b3e80337",
+      "oracle": "ef0a5b0bc28cdde1e9b1951f25dbf7de4adb8b9761efe3ad282f52111cc38d7e",
+      "image": "dfad65fc5bac0a0b3ff49edf311b664c98c5ba47b5f04e4639c286955d5dba0e"
+    },
+    "ets_capacity": {
+      "source": "fe6889d6d52127814a3d1ee9292e437e9302e532c91f310ab3afc3c443dfc9a4",
+      "oracle": "2ccded15dd84356d22d5ba986f04386f8adc0fd13fb5d67185691e4d5d70d327",
+      "image": "fa572085a667d53710b707af3f4a614a43374fef18a07627870fa9236e2ba807"
+    },
+    "ets_chunks": {
+      "source": "623d1d11853062915f2ec4fe3e33ba787400d59986d394a68c414007846c761a",
+      "oracle": "0da9d24336673f49fbb96014e249f4b698e447a9fadf257791fbb4d825dc86d0",
+      "image": "99b15c99960d0604d10fe9d5520a712f796a5831ee1216e50861f64b8609848f"
+    },
+    "ets_insert_budget": {
+      "source": "5edde81dfb51da6ad10922e6a9c3d748ce9d2ef2ad69dc952731d57168537d71",
+      "oracle": "9059e8b6ae7fa63504a3030f30b526a92960ba48c720f79df3f509bce6ba7bef",
+      "image": "b3d30f8c8099fb9ca5a95bab0ae4e377f437a619ca566c30bf6b9bfd6216e3eb"
+    },
+    "ets_reverse_slice": {
+      "source": "b7cd27221e43badca51ad9be4a7620a0e477a88099d15f4eaba0ee72be6d904e",
+      "oracle": "6ef20a34b4289381914d75f3d880cb9f947bab8b348b0caf80fc9f4eff55a753",
+      "image": "68b2b09eb3248c1a1f9468c577fca56f22c4eb48a1e9c493730482c116562f9d"
+    },
+    "ets_matchspec": {
+      "source": "879c49b66af45d937d42e6a041f73a87fdbfd1ce434f1c0b49b631710265fed5",
+      "oracle": "ee32e2cecf46664f936ded2b69a5d4d77f9f63a04483b30f87555338faa6aacc",
+      "image": "e4191ae60e0280deb1eace1eba72ede29f1b82d6a63b06d0b211e4da8d38aeec"
+    }
+  },
+  "groups": {
+    "short": {
+      "module": "arithmetic_ets",
+      "cases": {
+        "set": 240,
+        "ordered_set": 240,
+        "compiled": 30
+      }
+    },
+    "stress": {
+      "module": "arithmetic_ets",
+      "cases": {
+        "hash_stress": 12,
+        "tree_stress": 12,
+        "compiled_stress": 9
+      }
+    },
+    "bounds": {
+      "module": "arithmetic_bounds",
+      "cases": {
+        "set": 410,
+        "ordered_set": 410,
+        "bag": 370,
+        "duplicate_bag": 410
+      }
+    },
+    "limits": {
+      "module": "arithmetic_limits",
+      "cases": {
+        "hash_stress": 35,
+        "tree_stress": 35,
+        "compiled_stress": 9
+      }
+    },
+    "spec": {
+      "module": "arithmetic_spec",
+      "cases": {
+        "test": 40,
+        "compiled": 20,
+        "set": 48,
+        "ordered_set": 48
+      }
+    },
+    "guest": {
+      "module": "ets_budget",
+      "cases": {
+        "hash": 140,
+        "tree": 161,
+        "bag": 152,
+        "compiled": 18,
+        "segments": 24
+      }
+    },
+    "changes": {
+      "module": "ets_changes",
+      "cases": {
+        "set": 494,
+        "ordered_set": 494,
+        "bag": 494,
+        "duplicate_bag": 494
+      }
+    },
+    "segments": {
+      "module": "ets_changes",
+      "cases": {
+        "hash": 133,
+        "tree": 133
+      }
+    },
+    "slices": {
+      "module": "ets_slices",
+      "cases": {
+        "tree_999": 138,
+        "tree_1000": 138,
+        "tree_1001": 138,
+        "tree_2001": 138,
+        "hash_1000": 138
+      }
+    },
+    "neighbors": {
+      "module": "ets_slices",
+      "cases": {
+        "tree_1999": 138,
+        "tree_2000": 138,
+        "tree_2002": 138,
+        "hash_999": 138,
+        "hash_1001": 138,
+        "hash_2001": 138
+      }
+    },
+    "capacity": {
+      "module": "ets_capacity",
+      "cases": {
+        "erase": 120,
+        "fixed": 135,
+        "refill": 135,
+        "large": 16
+      }
+    },
+    "chunks": {
+      "module": "ets_chunks",
+      "cases": {
+        "set": 307,
+        "ordered_set": 309,
+        "bag": 361,
+        "duplicate_bag": 361,
+        "compressed": 307
+      }
+    },
+    "insertbudget": {
+      "module": "ets_insert_budget",
+      "cases": {
+        "set": 108,
+        "bad_arg": 108,
+        "standard": 1296,
+        "blocked": 648,
+        "bag": 2268,
+        "tree": 1296
+      }
+    },
+    "parallel": {
+      "module": "ets_chunks",
+      "cases": {
+        "parallel": 307
+      }
+    },
+    "rs0": {
+      "module": "ets_reverse_slice",
+      "cases": {
+        "single": 1,
+        "short": 138,
+        "error": 92
+      }
+    },
+    "rsedge": {
+      "module": "ets_reverse_slice",
+      "cases": {
+        "edge": 138,
+        "budget": 138
+      }
+    },
+    "wrapper": {
+      "module": "ets_matchspec",
+      "cases": {
+        "short": 209,
+        "saturation": 209,
+        "traps": 33
+      }
+    }
+  }
+}

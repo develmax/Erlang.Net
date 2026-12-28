@@ -1,0 +1,31 @@
+{
+  "mode": "Stripped",
+  "inputs": {
+    "Erlang.Terms.dll": "e174bc3df491b9940e0fc521e760ecb2fb224cc90a3076b18bc7d84d66576a1b",
+    "Erlang.Runtime.dll": "bf2fccf7c2a730d533bf1ad6712ab42424d311cf40bf667597d1019bbc098ccc",
+    "Erlang.Otp.Stdlib.dll": "07b45576e028ad00ab021073717c744499b260eab4c167823893fac515cc50de",
+    "Erlang.Serialization.dll": "e3dae9203a1eef68c07e5aec566f0b556937dfe2157dbb68d1112a9d82ac1a8f",
+    "Erlang.Beam.Format.dll": "9dd7a1cf69a00d3fb2dae0dc3cd40afcb02f5dd7bac56d16817c598c18a24d50",
+    "Erlang.Otp.Kernel.dll": "ba470eb33eb1d76d182c45bb6038f0893bcd2f754089a426fc272dc0ac7bc34a"
+  },
+  "fixtures": {
+    "disk_reader_contract.etf": "86eba629b11c1f5a46c390330cb48552630b26032a32bce04d8f112523f668a5",
+    "disk_service_contract.etf": "e3c114ad90d0cfb9686e83d75c433515c04373d262d864fc45b25ab7e8b03c2a",
+    "kernel_safe_environment.etf": "821a219099e5c4bffcfc72b59bcd690d0e67060a231d7bbdb323a7aecefab750",
+    "kernel_safe_controller.etf": "501cd4b141b98f476fc6e6b9c334a5c9cb37790380c6ac03fd0137fd98749ebe",
+    "kernel_safe_owners.etf": "9157736f97cf117da70fdbd73435c7926826d6dc7ab57d690e01c9ea0e7389e0",
+    "init_embedded_arguments.etf": "a18da462887171d47f47de817f0cf6c2b64a8a483284e03e133ceaaba0206ac8"
+  },
+  "routes": {
+    "Stripped": [
+      "disk_reader_contract",
+      "disk_service_contract",
+      "kernel_safe_owners",
+      "kernel_safe_environment",
+      "kernel_safe_controller"
+    ]
+  },
+  "controller": "4d8985e3607499ac723d056f9c86926e574bbb37102696c16e3708ba56e7ef86",
+  "pins": "c71cb90c90ee16fee252edcb400249a975c177d26d77da189f44c890495fbd4c",
+  "runner": "fa5b1926b866276956261eb893cf51ad437151ba55a56ced270f06660dbb4638"
+}

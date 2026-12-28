@@ -9,10 +9,21 @@ internal static class LinkedReplay
     {
         var options = modules.Select(module => module.Select(root)).ToList();
         var declared = options.SelectMany(entry => entry.Dependencies).ToHashSet(StringComparer.Ordinal);
+        if (modules[0].Profile == UtilityCheckNames.Run)
+            UtilityReplay.AddHost(declared, options);
         if (modules[0].Profile == ServerCheckNames.Run)
             ServerReplay.AddHost(declared, options);
         if (modules[0].Profile == LibraryCheckNames.Run)
             LibraryReplay.AddHost(declared, options);
+        if (modules[0].Profile is SharingCheckNames.Run or CallTypeCheckNames.Run)
+            declared.ExceptWith(modules.Select(row => row.Base.Name));
+        if (modules[0].Profile is AssemblerCheckNames.Run or SsaCheckNames.Run)
+            AssemblerReplay.AddHost(modules, declared, options);
+        if (modules[0].Profile is DataCheckNames.Run or XmlExportCheckNames.Run)
+        {
+            DataReplay.AddHost(declared, options);
+            declared.ExceptWith(modules.Select(row => row.Base.Name));
+        }
         if (modules[0].Profile == ManagerCheckNames.Run)
             ManagerReplay.AddHost(declared, options);
         if (declared.Contains(ServiceCheckNames.GenEvent) && modules[0].Profile is not (ServerCheckNames.Run or ManagerCheckNames.Run or LibraryCheckNames.Run))
@@ -42,6 +53,7 @@ internal static class LinkedReplay
 
     private static async Task<DirectObservation[]> Exercise(ProcessRuntime runtime, LinkedCheckModule module)
     {
+        Pid? server = null;
         var done = new TaskCompletionSource<DirectObservation[]>(TaskCreationOptions.RunContinuationsAsynchronously);
         var worker = runtime.Spawn(async context =>
         {
@@ -54,6 +66,14 @@ internal static class LinkedReplay
                 }
                 if (module.Profile == LibraryCheckNames.Run)
                     await LibraryReplay.Configure(context, module.Base.Name);
+                if (module.Profile is DataCheckNames.Run or XmlExportCheckNames.Run)
+                    await DataReplay.Configure(context, module.Base.Name);
+                if (module.Profile == XmlExportCheckNames.Run && module.Base.Name == XmlExportCheckNames.Validator)
+                    await XmlExportReplay.Configure(context);
+                if (module.Profile == AssemblerCheckNames.Run && module.Base.Name == AssemblerCheckNames.Module)
+                    await CapturedFunctionAdmission.Literals.Verify(context);
+                if (module.Profile == TypeCheckNames.Run)
+                    await TypeCaptureAdmission.Verify(context);
                 if (module.Profile == CompilerCheckNames.Run && module.Base.Name == CompilerCheckNames.Pretty)
                     await CompilerCapture.Verify(context);
                 if (module.Profile is ServerCheckNames.Run or ManagerCheckNames.Run)
@@ -65,6 +85,8 @@ internal static class LinkedReplay
                     observations.Add(await LinkedSupervisor.Observe(context, test));
                 if (module.Profile == ServerCheckNames.Run)
                     await ServerReplay.Close(context, module.Base.Name);
+                if (module.Profile == UtilityCheckNames.Run && module.Base.Name == UtilityCheckNames.Names)
+                    server = await UtilityReplay.Server(context);
                 done.TrySetResult(observations.ToArray());
             }
             catch (Exception error)
@@ -82,6 +104,8 @@ internal static class LinkedReplay
         }
         var result = await done.Task;
         await worker.Completion.WaitAsync(Deadline);
+        if (server is not null)
+            await UtilityReplay.Terminated(runtime, server);
 
         return result;
     }
@@ -95,7 +119,18 @@ internal static class LinkedReplay
             {
                 try
                 {
-                    RuntimeModuleSelection.Managed(module.Base.Name, module.Dependencies.Where(item => item != name));
+                    var remaining = module.Dependencies.Where(item => item != name);
+                    if (module.Profile == AnnotationCheckNames.Run)
+                    {
+                        // The existing hand-written provider permits caller-chosen declarations.
+                        // Its explicit graph must reject each missing provider at selection time.
+                        _ = new RuntimeLibrarySelection([
+                            module.Select(null),
+                            .. remaining.Select(provider => RuntimeModuleSelection.Managed(provider))
+                        ]);
+                    }
+                    else
+                        RuntimeModuleSelection.Managed(module.Base.Name, remaining);
                     throw new InvalidDataException(Invalid);
                 }
                 catch (ArgumentException)
@@ -103,10 +138,14 @@ internal static class LinkedReplay
                     refused++;
                 }
             }
-            await using var one = await Start([module], null);
-            module.Base.Verify(one, false);
+            LinkedCheckModule[] group = module.Profile is DataCheckNames.Run or XmlExportCheckNames.Run or AssemblerCheckNames.Run or SharingCheckNames.Run or SsaCheckNames.Run or CallTypeCheckNames.Run
+                ? MarkupReplay.Reachable(module, modules)
+                : [module];
+            await using var one = await Start(group, null);
+            foreach (var item in group)
+                item.Base.Verify(one, false);
             bool logger = module.Dependencies.Contains(ServiceCheckNames.GenEvent, StringComparer.Ordinal);
-            if (modules.Any(sibling => sibling != module && one.Modules.IsModuleLoaded(sibling.Base.Name)
+            if (modules.Any(sibling => !group.Contains(sibling) && one.Modules.IsModuleLoaded(sibling.Base.Name)
                 && !(logger && sibling.Base.Name == ServiceCheckNames.ConfigModule)))
                 throw new InvalidDataException(WrongOwner + module.Base.Name);
             one.AssertManagedOnly();
@@ -115,14 +154,21 @@ internal static class LinkedReplay
         return refused;
     }
 
-    internal static async Task<int> Run(string[] args, bool ambientAtoms)
+    internal static async Task<int> Run(string[] args, bool ambientAtoms, byte[]? incoming)
     {
         string? root = args[2] == Original ? args[3] : null;
         byte[]? compiler = args[0] == CompilerCheckNames.Run ? File.ReadAllBytes(args[1]) : null;
+        byte[]? types = args[0] == TypeCheckNames.Run ? File.ReadAllBytes(args[1]) : null;
         Term capture = args[0] switch
         {
             LibraryCheckNames.Run => TraversalCapture.Read(args[1], library: true),
             CompilerCheckNames.Run => CompilerCapture.Read(compiler!),
+            TypeCheckNames.Run => TypeCaptureAdmission.Read(types!),
+            SharingCheckNames.Run => SharingCaptureAdmission.Read(File.ReadAllBytes(args[1])),
+            SsaCheckNames.Run => SsaCaptureAdmission.Read(File.ReadAllBytes(args[1])),
+            CallTypeCheckNames.Run => CallTypeCaptureAdmission.Read(File.ReadAllBytes(args[1])),
+            AssemblerCheckNames.Run => CapturedFunctionAdmission.Literals.ReadClosed(File.ReadAllBytes(args[1])),
+            DataCheckNames.Run => CapturedFunctionAdmission.Characters.Read(File.ReadAllBytes(args[1])),
             _ => ExternalTermFormat.Decode(File.ReadAllBytes(args[1]))
         };
         var (count, entries, cases) = args[0] switch
@@ -133,6 +179,15 @@ internal static class LinkedReplay
             ManagerCheckNames.Run => (ManagerCheckNames.Modules, ManagerCheckNames.Entries, ManagerCheckNames.Cases),
             LibraryCheckNames.Run => (LibraryCheckNames.Modules, LibraryCheckNames.Entries, LibraryCheckNames.Cases),
             CompilerCheckNames.Run => (CompilerCheckNames.Modules, CompilerCheckNames.Entries, CompilerCheckNames.Cases),
+            TypeCheckNames.Run => (TypeCheckNames.Modules, TypeCheckNames.Entries, TypeCheckNames.Cases),
+            SharingCheckNames.Run => (SharingCheckNames.Modules, SharingCheckNames.Entries, SharingCheckNames.Cases),
+            SsaCheckNames.Run => (SsaCheckNames.Modules, SsaCheckNames.Entries, SsaCheckNames.Cases),
+            CallTypeCheckNames.Run => (CallTypeCheckNames.Modules, CallTypeCheckNames.Entries, CallTypeCheckNames.Cases),
+            UtilityCheckNames.Run => (UtilityCheckNames.Modules, UtilityCheckNames.Entries, UtilityCheckNames.Cases),
+            AnnotationCheckNames.Run => (AnnotationCheckNames.Modules, AnnotationCheckNames.Entries, AnnotationCheckNames.Cases),
+            AssemblerCheckNames.Run => (AssemblerCheckNames.Modules, AssemblerCheckNames.Entries, AssemblerCheckNames.Cases),
+            XmlExportCheckNames.Run => (XmlExportCheckNames.Modules, XmlExportCheckNames.Entries, XmlExportCheckNames.Cases),
+            DataCheckNames.Run => (DataCheckNames.Modules, DataCheckNames.Entries, DataCheckNames.Cases),
             _ => (Modules, Entries, Cases)
         };
         var modules = Cons.Items(capture).Cast<TupleTerm>().Select(row => new LinkedCheckModule(row, args[0])).ToArray();
@@ -143,8 +198,30 @@ internal static class LinkedReplay
 
         int refused = root is null ? await Selections(modules) : 0;
         await using var runtime = await Start(modules, root);
-        if (compiler is not null && !ambientAtoms)
+        if (args[0] == XmlExportCheckNames.Run)
+            XmlExportReplay.Register(runtime.Modules);
+        if (incoming is not null)
+        {
+            if (!ambientAtoms)
+                throw new InvalidDataException(Invalid);
+            var received = CaptureTransport.Decode(
+                runtime,
+                args[0],
+                incoming,
+                capture
+            );
+            if (received is null)
+            {
+                Console.Error.WriteLine(CaptureTransport.Changed);
+
+                return CaptureTransport.Rejected;
+            }
+            modules = received;
+        }
+        else if (compiler is not null && !ambientAtoms)
             modules = CompilerCapture.InRuntime(runtime, compiler, capture);
+        else if (types is not null && !ambientAtoms)
+            modules = TypeCaptureAdmission.InRuntime(runtime, types, capture);
         var results = new List<DirectObservation>();
         long before = GC.GetTotalAllocatedBytes();
         foreach (var module in modules)
@@ -169,7 +246,8 @@ internal static class LinkedReplay
             exceptions = group.Count(item => item.Probe.Exception),
             traces = group.Count(item => item.SameTrace)
         });
-        var mismatches = results.Where(item => !item.Match).Take(MaxDifferences).Select(item => new
+        int limit = args[0] is DataCheckNames.Run or XmlExportCheckNames.Run or TypeCheckNames.Run or AssemblerCheckNames.Run or SharingCheckNames.Run or SsaCheckNames.Run or CallTypeCheckNames.Run or AnnotationCheckNames.Run or UtilityCheckNames.Run ? results.Count : MaxDifferences;
+        var mismatches = results.Where(item => !item.Match).Take(limit).Select(item => new
         {
             item.Probe.Module,
             item.Probe.Function,
@@ -182,6 +260,7 @@ internal static class LinkedReplay
         {
             mode = args[2],
             graphAtomOrder = compiler is not null && !ambientAtoms ? CompilerCheckNames.GraphAtoms : null,
+            typeAtomOrder = types is not null && !ambientAtoms ? TypeCheckNames.RecordAtoms : null,
             runtime.ManagedOnly,
             moduleCount = modules.Length,
             individuallySelected = root is null ? modules.Length : 0,
@@ -204,7 +283,8 @@ internal static class LinkedReplay
             peakWorkingSetBytes = System.Diagnostics.Process.GetCurrentProcess().PeakWorkingSet64,
             failures = mismatches
         };
-        Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+        object output = incoming is null ? report : CaptureTransport.Report(incoming, report);
+        Console.WriteLine(JsonSerializer.Serialize(output, new JsonSerializerOptions { WriteIndented = true }));
 
         return passed == cases && results.Count == cases ? 0 : 1;
     }

@@ -1,0 +1,511 @@
+{
+  "atomOrderChecks": [
+    {
+      "ambient": {
+        "exact": 3923,
+        "failures": [
+          {
+            "Function": "limit_depth",
+            "Module": "beam_types",
+            "actual": "{exception,error,function_clause,[{beam_types,'-limit_depth_record/2-inlined-0-',[{g,missing},#{f=>{present,{t_atom,[true]}},g=>missing}],[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{beam_types,limit_depth_record,2,[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]}]}",
+            "args": "[{t_record,{mod,name},#{f=>{present,{t_atom,[true]}},g=>missing}}]",
+            "expected": "{exception,error,function_clause,[{beam_types,'-limit_depth_record/2-inlined-0-',[{g,missing},#{f=>{present,{t_atom,[true]}},g=>missing}],[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{beam_types,limit_depth_record,2,[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]}]}"
+          }
+        ],
+        "reportSha256": "51251767E07C0F94B44A7B6EDDE8F0B32CAA8EC1F876D3D8DEB7AB73099436E4",
+        "total": 3924
+      },
+      "exactReportSha256": "5EEC2FFB2AD3D13D5554465E765BF4D13105A8D83B917ED3456763D639A97ECB",
+      "initialAtomOrder": [
+        "f",
+        "g"
+      ],
+      "mode": "Managed"
+    },
+    {
+      "ambient": {
+        "exact": 3924,
+        "failures": [],
+        "reportSha256": "FF280F8A39AC562271AFA4319DAD11BB95AFB753A793AAD572AA93C37A683D3A",
+        "total": 3924
+      },
+      "exactReportSha256": "9FB60BFC16AC1BCC3FA09F2895140309C9938D1495C4E9F553AAE9E41A451B71",
+      "initialAtomOrder": [
+        "f",
+        "g"
+      ],
+      "mode": "Beam"
+    },
+    {
+      "ambient": {
+        "exact": 3923,
+        "failures": [
+          {
+            "Function": "limit_depth",
+            "Module": "beam_types",
+            "actual": "{exception,error,function_clause,[{beam_types,'-limit_depth_record/2-inlined-0-',[{g,missing},#{f=>{present,{t_atom,[true]}},g=>missing}],[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{beam_types,limit_depth_record,2,[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]}]}",
+            "args": "[{t_record,{mod,name},#{f=>{present,{t_atom,[true]}},g=>missing}}]",
+            "expected": "{exception,error,function_clause,[{beam_types,'-limit_depth_record/2-inlined-0-',[{g,missing},#{f=>{present,{t_atom,[true]}},g=>missing}],[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{beam_types,limit_depth_record,2,[{file,[98,101,97,109,95,116,121,112,101,115,46,101,114,108]},{line,935}]}]}"
+          }
+        ],
+        "reportSha256": "56A6631A1A35D2FFE6AE29FF40A4CD7A8E20B0C6B4C4BE29EA9668B987FA72B9",
+        "total": 3924
+      },
+      "exactReportSha256": "48F2B43D2FF97C5CE8B9F666B526F5FCAED4F8DDA0E2EC14543113019B0B2BDB",
+      "initialAtomOrder": [
+        "f",
+        "g"
+      ],
+      "mode": "Isolated"
+    }
+  ],
+  "directCaptureSha256": "780F144B943CD19DDB3EE233645A5684F49438F61B937FF74C5916DEA13FD625",
+  "erts": "17.1.4",
+  "manifestSha256": "7FEDB43F49C09D79C444E47B5B4119D6815C87D03D50FFB2241C8A7CD5AFF143",
+  "mfaCount": 28,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "erts_internal",
+        "lists",
+        "maps",
+        "ordsets"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 155327528,
+      "exceptions": 267,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 3924 },
+      "mode": "Managed",
+      "moduleCount": 1,
+      "passed": 3924,
+      "peakWorkingSetBytes": 93147136,
+      "refused": 5,
+      "results": 3924,
+      "total": 3924,
+      "traces": 267,
+      "typeAtomOrder": [
+        "f",
+        "g"
+      ]
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "erts_internal",
+        "lists",
+        "maps",
+        "ordsets"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 2128749784,
+      "exceptions": 267,
+      "graphAtomOrder": null,
+      "individuallySelected": 0,
+      "kinds": { "direct": 3924 },
+      "mode": "Beam",
+      "moduleCount": 1,
+      "passed": 3924,
+      "peakWorkingSetBytes": 149544960,
+      "refused": 0,
+      "results": 3924,
+      "total": 3924,
+      "traces": 267,
+      "typeAtomOrder": [
+        "f",
+        "g"
+      ]
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "erts_internal",
+        "lists",
+        "maps",
+        "ordsets"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 155323264,
+      "exceptions": 267,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 3924 },
+      "mode": "Isolated",
+      "moduleCount": 1,
+      "passed": 3924,
+      "peakWorkingSetBytes": 93577216,
+      "refused": 5,
+      "results": 3924,
+      "total": 3924,
+      "traces": 267,
+      "typeAtomOrder": [
+        "f",
+        "g"
+      ]
+    }
+  ],
+  "moduleCount": 1,
+  "modules": [
+    {
+      "beamSha256": "407428B130E6C174C82B1D6F183EA499B5DC6BD7552FC8A4A8B9A6ED4D8FE559",
+      "callbackEntries": [
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-mtfv_1/1-anonymous-3-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 1,
+          "Name": "-mtfv_1/1-anonymous-2-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-limit_depth_record/2-inlined-0-",
+          "Free": 1,
+          "Index": 2,
+          "Name": "-limit_depth_record/2-anonymous-1-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-limit_depth_tuple/2-inlined-0-",
+          "Free": 1,
+          "Index": 3,
+          "Name": "-limit_depth_tuple/2-anonymous-1-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-do_convert_ext/3-inlined-0-",
+          "Free": 1,
+          "Index": 4,
+          "Name": "-do_convert_ext/3-anonymous-1-"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 5,
+          "Name": "-rearrange_fun/1-anonymous-1-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 6,
+          "Name": "-rearrange_fun/1-anonymous-0-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-decode_ext/1-inlined-0-",
+          "Free": 1,
+          "Index": 7,
+          "Name": "-decode_ext/1-anonymous-1-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-decode_extra/2-inlined-0-",
+          "Free": 1,
+          "Index": 8,
+          "Name": "-decode_extra/2-anonymous-1-"
+        },
+        {
+          "Arity": 3,
+          "ClauseName": "-encode_ext/1-inlined-0-",
+          "Free": 1,
+          "Index": 9,
+          "Name": "-encode_ext/1-anonymous-1-"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "erts_internal",
+        "lists",
+        "maps",
+        "ordsets"
+      ],
+      "dynamicCalls": [
+        "Order/2",
+        "Rearrange/1",
+        "ToOtp29/1"
+      ],
+      "entries": [
+        {
+          "calls": 480,
+          "exceptionStacks": 96,
+          "exercises": ["direct"],
+          "mfa": "convert_ext/2",
+          "values": 384
+        },
+        {
+          "calls": 80,
+          "exceptionStacks": 11,
+          "exercises": ["direct"],
+          "mfa": "decode_ext/1",
+          "values": 69
+        },
+        {
+          "calls": 80,
+          "exceptionStacks": 14,
+          "exercises": ["direct"],
+          "mfa": "encode_ext/1",
+          "values": 66
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "get_bs_matchable_unit/1",
+          "values": 61
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "get_singleton_value/1",
+          "values": 60
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 4,
+          "exercises": ["direct"],
+          "mfa": "get_tuple_element/2",
+          "values": 12
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_boolean_type/1",
+          "values": 61
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_bs_matchable_type/1",
+          "values": 61
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_numerical_type/1",
+          "values": 61
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "is_singleton_type/1",
+          "values": 60
+        },
+        {
+          "calls": 9,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "join/1",
+          "values": 6
+        },
+        {
+          "calls": 784,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "join/2",
+          "values": 784
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "limit_depth/1",
+          "values": 56
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 11,
+          "exercises": ["direct"],
+          "mfa": "make_atom/1",
+          "values": 3
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "make_boolean/0",
+          "values": 1
+        },
+        {
+          "calls": 30,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "make_cons/2",
+          "values": 30
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 11,
+          "exercises": ["direct"],
+          "mfa": "make_float/1",
+          "values": 3
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 9,
+          "exercises": ["direct"],
+          "mfa": "make_integer/1",
+          "values": 5
+        },
+        {
+          "calls": 30,
+          "exceptionStacks": 22,
+          "exercises": ["direct"],
+          "mfa": "make_integer/2",
+          "values": 8
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "make_type_from_value/1",
+          "values": 37
+        },
+        {
+          "calls": 9,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "meet/1",
+          "values": 6
+        },
+        {
+          "calls": 784,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "meet/2",
+          "values": 784
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "normalize/1",
+          "values": 45
+        },
+        {
+          "calls": 80,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "set_record_field/3",
+          "values": 60
+        },
+        {
+          "calls": 80,
+          "exceptionStacks": 9,
+          "exercises": ["direct"],
+          "mfa": "set_tuple_element/3",
+          "values": 71
+        },
+        {
+          "calls": 784,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "subtract/2",
+          "values": 784
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 15,
+          "exercises": ["direct"],
+          "mfa": "update_tuple/2",
+          "values": 34
+        },
+        {
+          "calls": 61,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "verified_type/1",
+          "values": 45
+        }
+      ],
+      "generatedSha256": "3FE2E1124D4D381A87D2E2724AA122B13BC1F3B7532C98A4445E79EB3EB12458",
+      "inlineDeclarations": [
+        "ext_type_mapping/0",
+        "glb_elements/2",
+        "glb_record_elements/2",
+        "is_identifier/1",
+        "lub_bs_matchable/2",
+        "new_tuple_set/1",
+        "number_from_range/1",
+        "total_compare/3"
+      ],
+      "module": "beam_types",
+      "privateBodies": 93,
+      "registryCalls": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:</2",
+        "erlang:=</2",
+        "erlang:>=/2",
+        "erlang:band/2",
+        "erlang:bit_size/1",
+        "erlang:bnot/1",
+        "erlang:bor/2",
+        "erlang:bsl/2",
+        "erlang:bsr/2",
+        "erlang:ceil/1",
+        "erlang:div/2",
+        "erlang:float/1",
+        "erlang:floor/1",
+        "erlang:fun_info/2",
+        "erlang:is_boolean/1",
+        "erlang:list_to_tuple/1",
+        "erlang:max/2",
+        "erlang:min/2",
+        "erlang:rem/2",
+        "erlang:setelement/3",
+        "erlang:tl/1",
+        "erlang:tuple_size/1",
+        "erlang:tuple_to_list/1",
+        "erts_internal:cmp_term/2",
+        "erts_internal:mc_iterator/1",
+        "erts_internal:mc_refill/1",
+        "lists:foldl/3",
+        "lists:mapfoldl/3",
+        "lists:reverse/1",
+        "lists:usort/1",
+        "maps:fold/3",
+        "maps:keys/1",
+        "maps:remove/2",
+        "maps:to_list/1",
+        "ordsets:intersection/2",
+        "ordsets:size/1",
+        "ordsets:subtract/2",
+        "ordsets:union/2"
+      ],
+      "releaseCallbacks": 10,
+      "sourceSha256": "68F0C4A54BB01C324BB6525DA3065125AB37D7ACFFB9AD13AAE0493FDC1588A7",
+      "stackFile": "beam_types.erl"
+    }
+  ],
+  "negativeGeneratorCases": 98,
+  "otp": "29.2.1",
+  "privateBodies": 93,
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

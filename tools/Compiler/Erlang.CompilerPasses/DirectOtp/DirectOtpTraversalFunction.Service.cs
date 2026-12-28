@@ -58,7 +58,8 @@ internal sealed partial class DirectOtpTraversalFunction
             && owner is [N.Literal, _, N.Erlang] && operation is [N.Literal, _, S.SetElementName]
             && P.Each(inputs).ToArray() is [object[] field, object[] source, object[] replacement]
             && field is [N.Integer, _, long index] && index > 1 && index <= members.Length + 1
-            && (replacement is [N.Variable, _, _] || graph.Library && replacement is [N.List or N.Tuple or N.Literal, ..] or [N.EmptyList, _]))
+            && (replacement is [N.Variable, _, _] || graph.Library && replacement is [N.List or N.Tuple or N.Literal, ..] or [N.EmptyList, _]
+                || graph.Module == DirectOtpCallTypeNames.Module && replacement is [N.Map, _, var pairs] && !P.Each(pairs).Any()))
         {
             if (replacement is [N.Variable, _, string slot] && slot == prepared)
                 prepared = null;

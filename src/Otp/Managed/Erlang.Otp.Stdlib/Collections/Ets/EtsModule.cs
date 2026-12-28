@@ -96,9 +96,8 @@ public static partial class EtsModule
 
                 return tables;
             case EtsFunctionNames.DeleteAllObjects:
-                await Call(
+                await TableCall(
                     context,
-                    Name,
                     EtsFunctionNames.InternalDeleteAll,
                     arguments[0],
                     A(EtsAtomNames.Undefined)
@@ -108,39 +107,47 @@ public static partial class EtsModule
             case EtsFunctionNames.SelectDelete:
                 if (arguments[1].Equals(Term.List(Term.Tuple(A(EtsAtomNames.Wildcard), Nil.Value, Term.List(A(EtsAtomNames.True))))))
                 {
-                    return await Call(
+                    return await TableCall(
                         context,
-                        Name,
                         EtsFunctionNames.InternalDeleteAll,
                         arguments[0],
                         A(EtsAtomNames.Undefined)
                     );
                 }
 
-                return await Call(
+                return await TableCall(
                     context,
-                    Name,
                     EtsFunctionNames.InternalSelectDelete,
                     arguments[0],
                     arguments[1]
                 );
             case EtsFunctionNames.Tab2list:
-                return await Call(
+                return await TableCall(
                     context,
-                    Name,
                     EtsFunctionNames.MatchObject,
                     arguments[0],
                     A(EtsAtomNames.Wildcard)
                 );
             case EtsFunctionNames.MatchDelete:
+                bool actor = RuntimeActorExecutionTurn.IsOwnedBy(context);
+                if (actor) await context.ExecutionCheckpoint();
                 await Invoke(
                     context,
                     EtsFunctionNames.SelectDelete,
                     [arguments[0], Term.List(Term.Tuple(arguments[1], Nil.Value, Term.List(A(EtsAtomNames.True))))]
                 );
+                if (actor) await context.ExecutionCheckpoint();
 
                 return A(EtsAtomNames.True);
             case EtsFunctionNames.MatchSpecRun:
+                // One source entry and a light call to match_spec_run_r.
+                // The final lists:reverse/1 is a tail call.
+                if (RuntimeActorExecutionTurn.IsOwnedBy(context))
+                {
+                    await context.ExecutionCheckpoint();
+                    await context.BeamLightCall();
+                }
+
                 return await Call(
                     context,
                     EtsDependencyModules.Lists,
@@ -220,6 +227,33 @@ public static partial class EtsModule
     private static bool Is(Term value, string atom) => value is Atom a && a.Name == atom;
 
     private static bool IsList(Term value) => value is Nil or Cons;
+
+    // The OTP wrapper enters a function, invokes its native primitive and
+    // returns to the caller. A failing primitive never reaches the return.
+    private static async ValueTask<Term> TableCall(
+        ProcessContext context,
+        string function,
+        Term table,
+        Term argument
+    )
+    {
+        bool actor = RuntimeActorExecutionTurn.IsOwnedBy(context);
+        if (actor)
+        {
+            await context.ExecutionCheckpoint();
+            await context.BeamLightCall();
+        }
+        Term result = await Call(
+            context,
+            Name,
+            function,
+            table,
+            argument
+        );
+        if (actor) await context.ExecutionCheckpoint();
+
+        return result;
+    }
 
     private static ValueTask<Term> Call(
         ProcessContext context,

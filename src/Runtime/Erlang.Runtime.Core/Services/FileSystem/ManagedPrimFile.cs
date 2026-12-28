@@ -162,7 +162,7 @@ internal sealed partial class ManagedPrimFile(ProcessContext context, bool writa
             }
         }
         if (!writable && writes) return Failure(Denied);
-        var path = await new PrimFileEncodingWork(context).Run(PrimFileEncodingNames.ToNative, name);
+        var path = await new PrimFileEncodingWork(context).FilePath(name);
         var open = Storage(PrimFileBuiltinNames.Open, path, modes);
         if (open is not TupleTerm { Items: [Atom { Name: Ok }, var handle] }) return open;
         try
@@ -193,7 +193,7 @@ internal sealed partial class ManagedPrimFile(ProcessContext context, bool writa
         if (name == WriteInfo) return await PrimFileMetadata.Write(context, args);
         if (name == WriteFile)
         {
-            Term modes = new Cons(Term.A(Write), new Cons(Term.A(Binary), args.Count == 2 ? Nil.Value : args[2]));
+            Term modes = new Cons(Term.A(Write), new Cons(Term.A(Binary), Nil.Value));
             var opened = await OpenFile(args[0], modes);
             if (opened is not TupleTerm { Items: [Atom { Name: Ok }, var fd] }) return opened;
             try
@@ -206,14 +206,16 @@ internal sealed partial class ManagedPrimFile(ProcessContext context, bool writa
             }
         }
         var encoding = new PrimFileEncodingWork(context);
-        var path = await encoding.Run(PrimFileEncodingNames.ToNative, args[0]);
+        var directory = context.Runtime.FileDirectory?.Current;
+        var path = await encoding.FilePath(args[0], directory);
 
         return name switch
         {
             ReadFile => PrimFilePlatformOperations.ReadFile(path, context.Cancellation),
             Delete => Storage(PrimFileBuiltinNames.Delete, path),
+            DelDir when directory?.IsCurrent(path) == true => Failure(Denied),
             DelDir => Storage(PrimFileBuiltinNames.RemoveDirectory, path),
-            Rename => Storage(PrimFileBuiltinNames.Rename, path, await encoding.Run(PrimFileEncodingNames.ToNative, args[1])),
+            Rename => Storage(PrimFileBuiltinNames.Rename, path, await encoding.FilePath(args[1], directory)),
             _ => throw new ErlangException(ErlangErrorReasons.UndefinedFunction)
         };
     }

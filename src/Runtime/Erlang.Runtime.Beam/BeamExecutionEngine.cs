@@ -101,6 +101,8 @@ internal static partial class BeamExecutionEngine
         long diagnosticSteps = 0;
         int sinceCall = 0;
         int projectionEnd = 0;
+        int completedArithmeticAt = -1;
+        (CanonicalValueBif Body, bool Reverse)? pendingAddition = null;
         using var stackDisplay = context.ObserveGuestStack(dump => registers.WriteBacktrace(
             dump,
             code,
@@ -1100,12 +1102,12 @@ internal static partial class BeamExecutionEngine
                             break;
                         case BeamLambdaNames.Create:
                             Term[] captured = operands.Skip(BeamLambdaNames.EnvironmentPrefixOperands).Select(operand => Read(code, registers, operand)).ToArray();
-                            FunctionTerm closure = BeamClosureFactory.Create(
+                            FunctionTerm closure = BeamClosureFactory.CreateInRegister(
                                 code,
                                 (int)operands[0].Value,
                                 captured,
                                 execution,
-                                entries: context.Runtime.Functions
+                                context
                             );
                             registers.Write(operands[1], closure);
                             break;
@@ -1470,11 +1472,109 @@ internal static partial class BeamExecutionEngine
                             break;
                         case BeamLinkNames.GuardBif:
                             registers.CheckLive((int)operands[1].Value);
+                            if (completedArithmeticAt == pc - 1)
+                            {
+                                // Keep both instruction checkpoints and live checks.
+                                completedArithmeticAt = -1;
+                                break;
+                            }
                             BeamExternalImport gcBinary = BeamRegisterValidation.GcBinaryImport815(code, (int)operands[2].Value);
                             try
                             {
                                 Term left = Read(code, registers, operands[3]);
                                 Term right = Read(code, registers, operands[4]);
+                                if (registers.HasOwnedRoots && gcBinary.Function is ErlangOperators.Multiply or ErlangOperators.Plus
+                                    or ErlangOperators.ShiftLeft or ErlangOperators.ShiftRight
+                                    or ErlangOperators.IntegerDivide or ErlangOperators.Remainder)
+                                {
+                                    bool productLast = false;
+                                    var increment = gcBinary.Function == ErlangOperators.Multiply
+                                        ? IncrementSource(
+                                            code,
+                                            function,
+                                            pc,
+                                            out productLast
+                                        ) : null;
+                                    string? companion = increment is null ? null : ErlangOperators.Plus;
+                                    int divisionPartner = gcBinary.Function is ErlangOperators.IntegerDivide or ErlangOperators.Remainder
+                                        ? DivisionPartner(
+                                            code,
+                                            function,
+                                            pc,
+                                            gcBinary.Function,
+                                            out companion
+                                        ) : -1;
+                                    var selected = pendingAddition is { } pending
+                                        ? (Current: pending.Body, Next: (CanonicalValueBif?)null)
+                                        : context.Runtime.Modules.SelectArithmeticInstructions(
+                                            context,
+                                            gcBinary.Function,
+                                            companion
+                                        );
+                                    // erts_mul_add uses mixed_plus(Product, Increment)
+                                    // in both orders, including badarith arguments.
+                                    if (pendingAddition is { Reverse: true })
+                                        (left, right) = (right, left);
+                                    pendingAddition = null;
+                                    if (selected.Current is { } current)
+                                    {
+                                        if (selected.Next is not null && divisionPartner >= 0
+                                            && left is Integer dividend && right is Integer divisor
+                                            && TryPublishDivisionPair(
+                                                context,
+                                                registers,
+                                                dividend,
+                                                divisor,
+                                                gcBinary.Function == ErlangOperators.Remainder,
+                                                operands[5],
+                                                code.Instructions[divisionPartner].Operands[5]
+                                            ))
+                                        {
+                                            completedArithmeticAt = divisionPartner;
+                                            break;
+                                        }
+                                        // emit_mul_add_guard_shared runs mixed_times and
+                                        // mixed_plus separately, including their charges.
+                                        if (selected.Next is not null && increment is not null && operands[0].Value == 0
+                                            && left is Integer factor && right is Integer multiplier
+                                            && Read(code, registers, increment) is Integer addend
+                                            && TryIntegerMultiplyAdd(
+                                                context,
+                                                registers,
+                                                operands[5],
+                                                factor,
+                                                multiplier,
+                                                addend
+                                            ))
+                                        {
+                                            completedArithmeticAt = pc;
+                                            break;
+                                        }
+                                        Term arithmeticResult = await ModuleRegistry.InvokeArithmeticInstruction(
+                                            context,
+                                            gcBinary.Function,
+                                            current,
+                                            left,
+                                            right
+                                        );
+                                        registers.WriteReturned(operands[5], arithmeticResult);
+                                        if (increment is not null && selected.Next is { } plus)
+                                            pendingAddition = (plus, productLast);
+                                        break;
+                                    }
+                                }
+                                // Integer operations can return an operand unchanged. Keep
+                                // the original literal or process block across the guest
+                                // call. Dispatch still isolates opaque replacement bodies.
+                                if (left is Integer && right is Integer && gcBinary.Function is
+                                    ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply
+                                    or ErlangOperators.IntegerDivide or ErlangOperators.Remainder
+                                    or ErlangOperators.BitwiseAnd or ErlangOperators.BitwiseOr or ErlangOperators.BitwiseXor)
+                                {
+                                    Term number = await BeamExternalImports.Invoke(context, gcBinary, [left, right]);
+                                    registers.WriteReturned(operands[5], number);
+                                    break;
+                                }
                                 Term value = gcBinary.Function == ErlangDataBifNames.BinaryPart
                                     ? await BeamExternalImports.Invoke(context, gcBinary, [left, right])
                                     : await context.Runtime.Modules.Call(
@@ -1536,6 +1636,8 @@ internal static partial class BeamExecutionEngine
                 catch (ErlangException error) when (handlers.Count != 0)
                 {
                     projectionEnd = 0;
+                    completedArithmeticAt = -1;
+                    pendingAddition = null;
                     // Capture before disposing any visible source frame. Handler execution
                     // must never recapture or truncate a previously saved trace.
                     ErlangException capturedError = context.CaptureSourceFailure(

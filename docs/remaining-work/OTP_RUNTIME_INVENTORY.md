@@ -9,15 +9,15 @@ The installed distribution has **36 library directories**, 35 application descri
 | Measure | Count |
 | --- | ---: |
 | Complete C# ports with separate standalone acceptance | 0 |
-| All modules with direct C# registrations | 190 |
-| Handwritten or host registrations with partial acceptance | 77 |
-| Generated C# modules selected by the measured profiles | 113 |
-| Direct API entries in generated modules | 447 |
-| Complete nonempty registration sets across both groups | 178 |
-| BEAM-only at the public module boundary | 1131 |
+| All modules with direct C# registrations | 223 |
+| Handwritten or host registrations with partial acceptance | 90 |
+| Generated C# modules selected by the measured profiles | 133 |
+| Direct API entries in generated modules | 706 |
+| Complete nonempty registration sets across both groups | 206 |
+| BEAM-only at the public module boundary | 1098 |
 | Primary modules missing both direct registration and packaged image | 0 |
-| Direct registered MFA union across separate profiles | 3120 |
-| Primary MFA without a direct registration | 40249 |
+| Direct registered MFA union across separate profiles | 3680 |
+| Primary MFA without a direct registration | 39689 |
 | Verified compatible in the readiness ledger | 180 |
 | Known divergence in the readiness ledger | 24 |
 | Unverified, excluding known divergences | 43165 |
@@ -45,9 +45,9 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 
 | Library | Version | Declared | Primary | API | Direct MFA | Partial hand ports | Generated C# | BEAM-only | Verified MFA | Known |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| asn1 | 5.5.3 | 1 | 22 | 232 | 11 | 0 | 2 | 20 | 0 | 0 |
+| asn1 | 5.5.3 | 1 | 22 | 232 | 18 | 0 | 3 | 19 | 0 | 0 |
 | common_test | 1.32 | 47 | 47 | 884 | 7 | 0 | 2 | 45 | 0 | 0 |
-| compiler | 10.0.10 | 59 | 59 | 521 | 303 | 3 | 7 | 49 | 0 | 0 |
+| compiler | 10.0.10 | 59 | 59 | 521 | 429 | 3 | 13 | 43 | 0 | 0 |
 | crypto | 5.11 | 2 | 2 | 106 | 0 | 0 | 0 | 2 | 0 | 0 |
 | debugger | 7.0 | 24 | 24 | 248 | 3 | 0 | 1 | 23 | 0 | 0 |
 | dialyzer | 6.1 | 29 | 29 | 396 | 0 | 0 | 0 | 29 | 0 | 0 |
@@ -55,13 +55,13 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 | edoc | 1.5 | 21 | 21 | 168 | 0 | 0 | 0 | 21 | 0 | 0 |
 | eldap | 1.4 | 2 | 2 | 158 | 0 | 0 | 0 | 2 | 0 | 0 |
 | erl_interface | 5.8.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| erts | 17.1.4 | 19 | 22 | 775 | 511 | 9 | 0 | 13 | 83 | 13 |
+| erts | 17.1.4 | 19 | 22 | 775 | 566 | 10 | 0 | 12 | 83 | 13 |
 | et | 1.8 | 6 | 6 | 62 | 6 | 0 | 1 | 5 | 0 | 0 |
 | eunit | 2.11 | 13 | 13 | 115 | 2 | 0 | 2 | 11 | 0 | 0 |
 | ftp | 1.2.6 | 6 | 6 | 99 | 5 | 0 | 2 | 4 | 0 | 0 |
 | inets | 9.8.3 | 63 | 63 | 552 | 9 | 0 | 5 | 58 | 0 | 0 |
 | jinterface | 1.16 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kernel | 11.0.6 | 104 | 104 | 1997 | 530 | 22 | 5 | 77 | 0 | 0 |
+| kernel | 11.0.6 | 104 | 104 | 1997 | 670 | 27 | 5 | 72 | 0 | 0 |
 | megaco | 4.9.2 | 65 | 65 | 2049 | 54 | 0 | 12 | 53 | 0 | 0 |
 | mnesia | 4.28 | 31 | 31 | 844 | 11 | 0 | 4 | 27 | 0 | 0 |
 | observer | 2.19 | 44 | 44 | 405 | 0 | 0 | 0 | 44 | 0 | 0 |
@@ -70,17 +70,17 @@ The [source inventory](../otp-inventory.md) has 1289 declaration rows. 35 lack a
 | parsetools | 2.8 | 4 | 4 | 22 | 0 | 0 | 0 | 4 | 0 | 0 |
 | public_key | 1.21.10 | 42 | 42 | 2820 | 0 | 0 | 0 | 42 | 0 | 0 |
 | reltool | 1.1 | 9 | 9 | 146 | 13 | 0 | 1 | 8 | 0 | 0 |
-| runtime_tools | 2.5.1 | 13 | 13 | 210 | 9 | 1 | 2 | 10 | 0 | 0 |
+| runtime_tools | 2.5.1 | 13 | 13 | 210 | 17 | 1 | 3 | 9 | 0 | 0 |
 | sasl | 4.4 | 17 | 17 | 168 | 12 | 0 | 1 | 16 | 0 | 0 |
 | snmp | 5.20.7 | 90 | 90 | 1540 | 42 | 0 | 18 | 72 | 0 | 0 |
 | ssh | 6.1.1 | 43 | 43 | 597 | 3 | 0 | 3 | 40 | 0 | 0 |
 | ssl | 11.8.1 | 78 | 78 | 1091 | 67 | 0 | 21 | 57 | 0 | 0 |
-| stdlib | 8.1.3 | 98 | 98 | 2507 | 1441 | 41 | 4 | 53 | 97 | 11 |
+| stdlib | 8.1.3 | 98 | 98 | 2507 | 1549 | 48 | 5 | 45 | 97 | 11 |
 | syntax_tools | 4.1.1 | 9 | 9 | 424 | 24 | 1 | 1 | 7 | 0 | 0 |
 | tftp | 1.4 | 8 | 8 | 51 | 11 | 0 | 3 | 5 | 0 | 0 |
 | tools | 4.2.3 | 16 | 16 | 379 | 0 | 0 | 0 | 16 | 0 | 0 |
 | wx | 2.7.1 | 241 | 241 | 22493 | 1 | 0 | 1 | 240 | 0 | 0 |
-| xmerl | 2.2.1 | 35 | 35 | 277 | 13 | 0 | 4 | 31 | 0 | 0 |
+| xmerl | 2.2.1 | 35 | 35 | 277 | 129 | 0 | 15 | 20 | 0 | 0 |
 
 ## Registration paths
 
@@ -90,14 +90,20 @@ Each column describes a separately measured profile. The union counts each MFA o
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | alarm_handler | 12 | 0 | 0 | 12 | 0 | 0 | 12 | 0 | 0 |
 | application | 39 | 0 | 9 | 39 | 0 | 0 | 39 | 0 | 0 |
-| application_controller | 46 | 0 | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
+| application_controller | 46 | 0 | 6 | 33 | 0 | 0 | 35 | 0 | 0 |
 | array | 50 | 0 | 0 | 50 | 0 | 0 | 50 | 0 | 0 |
 | asn1ct_eval_ext | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| asn1ct_name | 7 | 0 | 0 | 7 | 0 | 0 | 7 | 0 | 0 |
 | asn1ct_table | 9 | 0 | 0 | 9 | 0 | 0 | 9 | 0 | 0 |
 | base64 | 13 | 0 | 0 | 13 | 0 | 0 | 13 | 0 | 0 |
 | beam_bounds | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
+| beam_call_types | 3 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
+| beam_dict | 24 | 0 | 0 | 24 | 0 | 0 | 24 | 0 | 0 |
 | beam_flatten | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | beam_opcodes | 3 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
+| beam_ssa | 36 | 0 | 0 | 36 | 0 | 0 | 36 | 0 | 0 |
+| beam_ssa_ss | 19 | 0 | 0 | 19 | 0 | 0 | 19 | 0 | 0 |
+| beam_types | 28 | 0 | 0 | 28 | 0 | 0 | 28 | 0 | 0 |
 | beam_utils | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
 | binary | 31 | 31 | 31 | 31 | 0 | 0 | 31 | 31 | 0 |
 | calendar | 36 | 0 | 0 | 36 | 0 | 0 | 36 | 0 | 0 |
@@ -123,19 +129,26 @@ Each column describes a separately measured profile. The union counts each MFA o
 | dict | 21 | 0 | 0 | 21 | 0 | 0 | 21 | 0 | 0 |
 | digraph | 34 | 0 | 0 | 34 | 0 | 0 | 34 | 0 | 0 |
 | digraph_utils | 18 | 0 | 0 | 18 | 0 | 0 | 18 | 0 | 0 |
+| disk_log | 48 | 0 | 0 | 48 | 0 | 0 | 48 | 0 | 0 |
+| disk_log_1 | 44 | 0 | 0 | 44 | 0 | 0 | 44 | 0 | 0 |
+| disk_log_server | 12 | 0 | 0 | 12 | 0 | 0 | 12 | 0 | 0 |
 | disk_log_sup | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
 | dtls_connection_sup | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
 | dtls_listener_sup | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
 | dtls_server_sup | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
 | dtls_sup | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| epp | 24 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
 | erl_anno | 19 | 0 | 0 | 19 | 0 | 0 | 19 | 0 | 0 |
 | erl_bifs | 3 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
 | erl_bits | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 0 | 0 |
 | erl_comment_scan | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 0 | 0 |
 | erl_ddll | 18 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| erl_features | 15 | 0 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
 | erl_internal | 14 | 0 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
 | erl_posix_msg | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| erl_prim_loader | 20 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
+| erl_prim_loader | 20 | 0 | 0 | 20 | 0 | 0 | 20 | 0 | 0 |
+| erl_scan | 16 | 0 | 0 | 11 | 0 | 0 | 11 | 0 | 0 |
+| erl_tar | 14 | 0 | 0 | 14 | 0 | 0 | 14 | 0 | 0 |
 | erl_tracer | 4 | 0 | 0 | 4 | 0 | 0 | 4 | 0 | 0 |
 | erlang | 351 | 351 | 351 | 351 | 0 | 0 | 351 | 83 | 13 |
 | erpc | 33 | 0 | 3 | 33 | 0 | 0 | 33 | 0 | 0 |
@@ -164,8 +177,12 @@ Each column describes a separately measured profile. The union counts each MFA o
 | httpd_custom_api | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | inets_service | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | inets_sup | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
-| init | 23 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| io | 53 | 1 | 1 | 0 | 53 | 0 | 53 | 0 | 0 |
+| init | 23 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| io | 53 | 1 | 1 | 3 | 53 | 0 | 53 | 0 | 0 |
+| io_lib | 68 | 0 | 0 | 31 | 0 | 0 | 31 | 0 | 0 |
+| io_lib_format | 12 | 0 | 0 | 8 | 0 | 0 | 8 | 0 | 0 |
+| io_lib_fread | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| kernel | 4 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
 | kernel_refc | 8 | 0 | 0 | 8 | 0 | 0 | 8 | 0 | 0 |
 | lists | 91 | 91 | 91 | 91 | 0 | 0 | 91 | 0 | 0 |
 | logger | 77 | 0 | 26 | 77 | 0 | 0 | 77 | 0 | 0 |
@@ -201,7 +218,8 @@ Each column describes a separately measured profile. The union counts each MFA o
 | persistent_term | 7 | 0 | 0 | 7 | 0 | 7 | 7 | 0 | 0 |
 | prettypr | 20 | 0 | 0 | 20 | 0 | 0 | 20 | 0 | 0 |
 | prim_buffer | 11 | 0 | 0 | 10 | 0 | 0 | 10 | 0 | 0 |
-| prim_file | 51 | 0 | 0 | 8 | 0 | 0 | 8 | 0 | 0 |
+| prim_file | 51 | 0 | 0 | 36 | 0 | 0 | 36 | 0 | 0 |
+| prim_zip | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
 | proc_lib | 39 | 0 | 39 | 39 | 0 | 0 | 39 | 0 | 11 |
 | proplists | 22 | 22 | 22 | 22 | 0 | 0 | 22 | 22 | 0 |
 | queue | 38 | 38 | 38 | 38 | 0 | 0 | 38 | 38 | 0 |
@@ -215,6 +233,7 @@ Each column describes a separately measured profile. The union counts each MFA o
 | raw_file_io_inflate | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
 | raw_file_io_list | 19 | 0 | 0 | 17 | 0 | 0 | 17 | 0 | 0 |
 | re | 15 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| rec_env | 16 | 0 | 0 | 16 | 0 | 0 | 16 | 0 | 0 |
 | records | 8 | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
 | reltool_fgraph | 13 | 0 | 0 | 13 | 0 | 0 | 13 | 0 | 0 |
 | rpc | 35 | 0 | 2 | 35 | 0 | 0 | 35 | 0 | 0 |
@@ -272,20 +291,50 @@ Each column describes a separately measured profile. The union counts each MFA o
 | tls_sup | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
 | unicode | 22 | 0 | 0 | 22 | 0 | 0 | 22 | 0 | 0 |
 | unicode_util | 20 | 0 | 0 | 20 | 0 | 0 | 20 | 0 | 0 |
+| versions | 8 | 0 | 0 | 8 | 0 | 0 | 8 | 0 | 0 |
+| wrap_log_reader | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
 | wxDataObject | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| xmerl | 10 | 0 | 0 | 10 | 0 | 0 | 10 | 0 | 0 |
 | xmerl_b64Bin_scan | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| xmerl_html | 7 | 0 | 0 | 7 | 0 | 0 | 7 | 0 | 0 |
+| xmerl_lib | 41 | 0 | 0 | 41 | 0 | 0 | 41 | 0 | 0 |
+| xmerl_otpsgml | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
 | xmerl_sax_old_dom | 3 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
 | xmerl_sax_simple_dom | 3 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 |
+| xmerl_sgml | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
 | xmerl_text | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| xmerl_ucs | 31 | 0 | 0 | 31 | 0 | 0 | 31 | 0 | 0 |
+| xmerl_uri | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| xmerl_validate | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| xmerl_xml | 6 | 0 | 0 | 6 | 0 | 0 | 6 | 0 | 0 |
+| xmerl_xml_indent | 5 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 0 |
+| xmerl_xpath_scan | 2 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| zip | 22 | 0 | 0 | 22 | 0 | 0 | 22 | 0 | 0 |
 | zlib | 29 | 0 | 0 | 28 | 0 | 0 | 28 | 0 | 0 |
 
-Managed startup accepted 184 of 187 recognized choices together. The runtime assembly contains 2 BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.
+Across separate startup profiles the public API selected 219 distinct modules out of 221 recognized module names. Each profile selects one provider per module. The totals combine their distinct exports. A single VM may expose fewer functions.
 
-Strict Managed-only startup selected 184 modules with no recorded violation through startup. No export invocation is implied.
+| Profile | Local file server | Selected modules | Managed-only modules | Excluded choices |
+| --- | --- | ---: | ---: | ---: |
+| `ordinary` | False | 206 | 206 | 9 |
+| `local-file-scan` | True | 28 | 28 | 0 |
+| `archive-text` | True | 50 | 50 | 0 |
+| `disk-service` | True | 54 | 54 | 0 |
+| `kernel-safe` | True | 56 | 56 | 0 |
+| `language-writer` | True | 55 | 55 | 0 |
 
-- `code` needs selections for `beam_lib`, `code_server`, `erl_features`, `io`, `io_lib`.
-- `dets` needs selections for `dets_server`, `io`, `io_lib`, `qlc`.
-- `io` needs selections for `erl_parse`, `erl_scan`, `io_lib`.
+Strict Managed-only startup selected 219 distinct modules. Each profile matched its ordinary launch in exports, dependencies, assemblies and native delegates. Invocation requires separate tests.
+The runtime assembly contains 2 BEAM resources. The registry scan checks source ownership. Embedded helper use and callback dispatch need execution tests.
+
+- In `ordinary` the `code` choice needs `beam_lib`, `code_server`, `erl_features`, `io`, `io_lib`.
+- In `ordinary` the `dets` choice needs `dets_server`, `io`, `io_lib`, `qlc`.
+- In `ordinary` the `disk_log_1` choice needs `io`.
+- In `ordinary` the `erl_features` choice needs `io_lib`.
+- In `ordinary` the `erl_scan` choice needs `erl_features`.
+- In `ordinary` the `erl_tar` choice needs `io`.
+- In `ordinary` the `io` choice needs `erl_parse`, `erl_scan`, `io_lib`.
+- In `ordinary` the `wrap_log_reader` choice needs `disk_log`, `disk_log_1`.
+- In `ordinary` the `zip` choice needs `io`.
 
 ## Original backend admission
 
@@ -296,23 +345,23 @@ Strict Managed-only startup selected 184 modules with no recorded violation thro
 
 ## Dependencies
 
-The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1139 modules with registration gaps into 840 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
+The original import tables contain 60727 edges, with 2 distinct imported signatures absent from the reference export tables. The machine report orders 1111 modules with registration gaps into 835 dependency groups. The following ranking measures the number of distinct original callers importing at least one unregistered signature. It omits dynamic calls and can include dormant paths.
 
 | Missing dependency | Callers | Missing direct MFA | Prerequisite modules | Group |
 | --- | ---: | ---: | ---: | ---: |
-| io_lib | 358 | 68 | 5 | 97 |
-| wxe_util | 238 | 33 | 2 | 98 |
-| wxWindow | 105 | 201 | 2 | 99 |
-| wxEvtHandler | 88 | 7 | 1 | 98 |
-| inet | 77 | 99 | 12 | 97 |
-| erl_scan | 64 | 16 | 2 | 97 |
-| erl_parse | 61 | 24 | 4 | 97 |
-| wxEvent | 58 | 10 | 1 | 98 |
-| wx | 52 | 23 | 2 | 98 |
-| snmp_misc | 45 | 46 | 5 | 100 |
-| wxControl | 43 | 184 | 3 | 101 |
-| snmp_verbosity | 41 | 5 | 2 | 102 |
-| crypto | 40 | 103 | 2 | 97 |
-| epp | 39 | 24 | 6 | 97 |
-| re | 38 | 13 | 0 | 1 |
-| httpd_util | 36 | 37 | 8 | 222 |
+| wxe_util | 238 | 33 | 2 | 1 |
+| wxWindow | 105 | 201 | 2 | 2 |
+| wxEvtHandler | 88 | 7 | 1 | 1 |
+| inet | 77 | 99 | 12 | 240 |
+| erl_parse | 61 | 24 | 2 | 240 |
+| erl_scan | 58 | 5 | 0 | 3 |
+| wxEvent | 58 | 10 | 1 | 1 |
+| wx | 52 | 23 | 2 | 1 |
+| snmp_misc | 45 | 46 | 4 | 241 |
+| wxControl | 43 | 184 | 3 | 4 |
+| snmp_verbosity | 41 | 5 | 1 | 242 |
+| crypto | 40 | 103 | 1 | 5 |
+| re | 38 | 13 | 0 | 6 |
+| httpd_util | 36 | 37 | 7 | 252 |
+| wxSizer | 36 | 50 | 2 | 7 |
+| dbg | 34 | 69 | 7 | 243 |

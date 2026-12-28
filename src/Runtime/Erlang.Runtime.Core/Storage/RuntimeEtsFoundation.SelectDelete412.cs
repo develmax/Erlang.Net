@@ -5,11 +5,13 @@ internal sealed partial class RuntimeEtsFoundation
     internal async ValueTask<Term> CoreSelectDelete412(ProcessContext context, Term identifier, Term specification)
     {
         RuntimeEtsFoundationTable admitted;
+        RuntimeEtsCoreOptions options;
         lock (gate)
         {
             // Writable table/access validation retains native precedence over malformed specs.
             admitted = CoreResolve407(context, identifier, true);
             if (specification is Nil) return Term.I(0);
+            options = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
         }
         MatchSpecProgram program;
         try
@@ -22,55 +24,29 @@ internal sealed partial class RuntimeEtsFoundation
             throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
         }
 
-        RuntimeEtsObjectSlot[] snapshot;
-        RuntimeEtsReadLease?[] leases;
-        lock (gate)
+        var matches = new Dictionary<long, RuntimeEtsStoredObject>();
+
+        void Stage(RuntimeEtsObjectSlot source, Term value)
         {
-            var table = CoreResolve407(context, admitted.Handle, true);
-            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
-            snapshot = CoreRows420(table).ToArray();
-            leases = new RuntimeEtsReadLease?[snapshot.Length];
-            try
-            {
-                for (int index = 0; index < snapshot.Length; index++)
-                {
-                    context.Cancellation.ThrowIfCancellationRequested();
-                    leases[index] = snapshot[index].Payload.Acquire();
-                }
-            }
-            catch (Exception original)
-            {
-                EtsSelectRows.Release(leases, original);
-                throw;
-            }
-        }
-        TupleTerm[] values;
-        Exception? failure = null;
-        try
-        {
-            values = EtsSelectRows.Materialize(leases, context.Cancellation);
-        }
-        catch (Exception error)
-        {
-            failure = error;
-            throw;
-        }
-        finally
-        {
-            // No snapshot lease survives a guard callback or a retirement await.
-            EtsSelectRows.Release(leases, failure);
+            if (value is Atom { Name: ErlangBooleanAtoms.True })
+                matches.Add(source.Id, source.Payload);
         }
 
-        var matches = new Dictionary<long, RuntimeEtsStoredObject>();
-        for (int index = 0; index < snapshot.Length; index++)
-        {
-            context.Cancellation.ThrowIfCancellationRequested();
-            // Pure guard names may resolve mutable HOST callbacks. Evaluate only
-            // detached terms outside the runtime/foundation gate.
-            MatchSpecResult selected = program.Run(context, values[index], MatchSpecRunMode.Production);
-            if (selected.Matched && selected.Value is Atom { Name: ErlangBooleanAtoms.True })
-                matches.Add(snapshot[index].Id, snapshot[index].Payload);
-        }
+        var state = EtsCursorState.Begin(
+            identifier,
+            EtsCursorPattern.Analyze(specification, options.KeyPosition),
+            program,
+            reverse: false,
+            chunk: 0,
+            mutation: new EtsScanMutation(Replacing: false, Stage)
+        );
+        await ScanCursor420(
+            context,
+            admitted,
+            state,
+            options
+        );
+
         Task retirement;
         long count = 0;
         lock (gate)

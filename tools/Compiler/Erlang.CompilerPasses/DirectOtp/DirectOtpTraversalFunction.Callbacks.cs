@@ -73,10 +73,12 @@ internal sealed partial class DirectOtpTraversalFunction
         return true;
     }
 
-    private DirectOtpValue ApplyInline(object[] clause, DirectOtpValue[] args)
+    private DirectOtpValue ApplyInline(object[] clause, DirectOtpValue[] args, bool separateScope = false)
     {
         var outer = variables;
-        variables = new Dictionary<string, DirectOtpValue>(outer, StringComparer.Ordinal);
+        variables = separateScope
+            ? new Dictionary<string, DirectOtpValue>(StringComparer.Ordinal)
+            : new Dictionary<string, DirectOtpValue>(outer, StringComparer.Ordinal);
         object[] parameters = P.Each(clause[2]).ToArray();
         if (args.Length != parameters.Length)
             throw Unsupported(clause);

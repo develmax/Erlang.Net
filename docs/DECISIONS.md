@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2750 - Dictionary traversal and managed profiles
+
+Snapshot Erlang dictionary entries in bucket order under the owning lock and export the result after release. Preserve insertion order for public .NET consumers. Use the receiving runtime for atom homes. Validate each explicit managed profile with its own dependency set and retain a separate stripped build. See [measurements and scope](validation/part-2750/README.md).
+
 ## Part 2749 - Promotion admission and driver cleanup
 
 Compute the minor destination from the free gap through the stack and the larger of the existing size and the immediate request plus the reserved margin. Apply the physical peak check before changing generations. Charge shared headers early on wake only when their survival is established. Preserve the actual post-collection check for provisional transport headers.

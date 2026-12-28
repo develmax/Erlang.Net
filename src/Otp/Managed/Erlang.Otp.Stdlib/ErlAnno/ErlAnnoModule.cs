@@ -89,7 +89,12 @@ internal static class ErlAnnoModule
         return found && value is Nil;
     }
 
-    private static async ValueTask<Term> Get(ProcessContext context, Term anno, string key)
+    private static async ValueTask<Term> Get(
+        ProcessContext context,
+        Term anno,
+        string key,
+        string? caller = null
+    )
     {
         Term fallback = key switch
         {
@@ -104,7 +109,8 @@ internal static class ErlAnnoModule
             context,
             anno,
             key,
-            fallback
+            fallback,
+            caller is null ? null : ErlAnnoSource.Read(caller, key)
         );
     }
 
@@ -112,33 +118,51 @@ internal static class ErlAnnoModule
         ProcessContext context,
         Term anno,
         string key,
-        Term fallback
+        Term fallback,
+        CollectionFrame? caller
     )
     {
-        Term result = await context.Runtime.Modules.Call(
-            context,
-            ListModuleNames.Module,
-            Keyfind,
-            Term.A(key),
-            Term.I(1),
-            anno
-        );
+        using var continuation = caller?.Enter(context);
+        bool hasDefault = fallback is not Atom { Name: Undefined };
+        Term result;
+        try
+        {
+            result = await context.Runtime.Modules.Call(
+                context,
+                ListModuleNames.Module,
+                Keyfind,
+                Term.A(key),
+                Term.I(1),
+                anno
+            );
+        }
+        catch (ErlangException)
+        {
+            throw ErlAnnoSource.LookupError(
+                context,
+                anno,
+                key,
+                hasDefault ? fallback : null
+            );
+        }
 
+        // Exceptions in the "of" clauses are outside the protected expression.
         return result switch
         {
             Atom { Name: False } => fallback,
-            TupleTerm { Items.Count: 2 } pair => pair.Items[1],
-            _ => throw new ErlangException(Term.Tuple(Term.A(TryClause), result))
+            TupleTerm { Items.Count: 2 } pair when pair.Items[0] is Atom item && item.Name == key => pair.Items[1],
+            _ => throw ErlAnnoSource.LookupClause(context, result, hasDefault)
         };
     }
 
     private static async ValueTask<Term> Invoke(ProcessContext context, string name, IReadOnlyList<Term> args)
     {
+        using var tail = context.EnterSourceTailCall(Module, name);
         var anno = args[^1];
         switch (name)
         {
             case New:
-                return ValidLocation(anno) ? anno : throw new ErlangException(Badarg);
+                return ValidLocation(anno) ? anno : throw ErlAnnoSource.InvalidLocation(context, anno);
             case FromTerm:
                 if (anno is Integer old && old.Value < 0)
                     return Term.List(Term.Tuple(Term.A(Generated), Term.A(True)), Term.Tuple(Term.A(Location), new Integer(-old.Value)));
@@ -149,20 +173,42 @@ internal static class ErlAnnoModule
             case IsAnno:
                 return CoreModules.Boolean(await IsAnnotation(context, anno));
             case Line or Column:
-                var loc = await Get(context, anno, Location);
+                var loc = await Get(
+                    context,
+                    anno,
+                    Location,
+                    name
+                );
                 if (loc is TupleTerm { Items.Count: 2 } pair)
                     return pair.Items[name == Line ? 0 : 1];
 
                 return name == Line ? loc : Term.A(Undefined);
             case EndLocation:
-                var end = await Get(context, anno, EndLocation);
+                var end = await Get(
+                    context,
+                    anno,
+                    EndLocation,
+                    EndLocation
+                );
                 if (end is not Atom { Name: Undefined })
                     return end;
-                var text = await Get(context, anno, Text);
+                var text = await Get(
+                    context,
+                    anno,
+                    Text,
+                    EndLocation
+                );
                 if (text is Atom { Name: Undefined })
                     return text;
 
-                return await Advance(context, await Get(context, anno, Location), text);
+                var start = await Get(
+                    context,
+                    anno,
+                    Location,
+                    EndLocation
+                );
+
+                return await Advance(context, start, text);
             default:
                 if (args.Count == 1)
                     return await Get(context, anno, name);
@@ -181,16 +227,38 @@ internal static class ErlAnnoModule
             await context.ReduceAsync();
             if (cell.Head is Integer c && c.Value == 10)
             {
-                line = line is Integer l ? new Integer(l.Value + 1) : throw new ErlangException(Badarith);
+                line = column is null
+                    ? ErlAnnoSource.Increment(
+                        context,
+                        line,
+                        2,
+                        531
+                    )
+                    : ErlAnnoSource.Increment(
+                        context,
+                        line,
+                        3,
+                        524
+                    );
                 if (column is not null)
                     column = Term.I(1);
             }
             else if (column is not null)
-                column = column is Integer n ? new Integer(n.Value + 1) : throw new ErlangException(Badarith);
+                column = ErlAnnoSource.Increment(
+                    context,
+                    column,
+                    3,
+                    526
+                );
             text = cell.Tail;
         }
         if (text is not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            throw ErlAnnoSource.InvalidTail(
+                context,
+                text,
+                line,
+                column
+            );
 
         return column is null ? line : Term.Tuple(line, column);
     }
@@ -199,7 +267,12 @@ internal static class ErlAnnoModule
     {
         Term anno = args[1];
         Term value = args[0];
-        if (name == SetLine && await Get(context, anno, Location) is TupleTerm { Items.Count: 2 } pair)
+        if (name == SetLine && await Get(
+            context,
+            anno,
+            Location,
+            SetLine
+        ) is TupleTerm { Items.Count: 2 } pair)
             value = Term.Tuple(value, pair.Items[1]);
         string key = name switch
         {
@@ -213,7 +286,12 @@ internal static class ErlAnnoModule
         };
         bool reset = key is Generated or Record && value is Atom { Name: False };
         if (!reset && !Valid(key, value))
-            throw new ErlangException(Badarg);
+            throw ErlAnnoSource.InvalidValue(
+                context,
+                key,
+                value,
+                anno
+            );
         if (ValidLocation(anno))
         {
             if (key == Location)
@@ -221,12 +299,19 @@ internal static class ErlAnnoModule
             anno = Term.List(Term.Tuple(Term.A(Location), anno));
         }
         if (anno is not Cons)
-            throw new ErlangException(Badarg);
+            throw ErlAnnoSource.InvalidValue(
+                context,
+                key,
+                value,
+                anno
+            );
 
         var item = Term.A(key);
         var entry = Term.Tuple(item, value);
         Term result;
         if (reset)
+        {
+            using var continuation = ErlAnnoSource.Reset().Enter(context);
             result = await context.Runtime.Modules.Call(
                 context,
                 ListModuleNames.Module,
@@ -235,14 +320,18 @@ internal static class ErlAnnoModule
                 Term.I(1),
                 anno
             );
+        }
         else if (await Find(
             context,
             anno,
             key,
-            Term.A(Undefined)
+            Term.A(Undefined),
+            ErlAnnoSource.Update(473)
         ) is Atom { Name: Undefined })
             result = new Cons(entry, anno);
         else
+        {
+            using var continuation = ErlAnnoSource.Update(477).Enter(context);
             result = await context.Runtime.Modules.Call(
                 context,
                 ListModuleNames.Module,
@@ -252,6 +341,7 @@ internal static class ErlAnnoModule
                 anno,
                 entry
             );
+        }
 
         if (result is Cons { Tail: Nil, Head: TupleTerm { Items.Count: 2 } single } && single.Items[0] is Atom { Name: Location })
             return single.Items[1];

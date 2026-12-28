@@ -20,6 +20,8 @@ internal static class ListExtraFunctions
         Term list
     )
     {
+        if (operation == ListModuleNames.FlatMap)
+            return await ListFlatMap.Run(context, function, list);
         if (operation == ListModuleNames.Filter)
             return await ListCallbackSourceExecution.Run(
                 context,
@@ -36,9 +38,7 @@ internal static class ListExtraFunctions
         {
             await context.ReduceAsync();
             Term value = await callback.Invoke(context, [cell.Head]);
-            if (operation == ListModuleNames.FlatMap)
-                output.Add(value);
-            else if (operation == ListModuleNames.Unique)
+            if (operation == ListModuleNames.Unique)
             {
                 if (seen.Add(value))
                     output.Add(cell.Head);
@@ -64,14 +64,6 @@ internal static class ListExtraFunctions
             return Term.A(ListKeySearchAtoms.NotFound);
         if (operation == ListModuleNames.SplitWith)
             return Term.Tuple(Cons.From(output), Nil.Value);
-        if (operation == ListModuleNames.FlatMap)
-        {
-            Term result = Nil.Value;
-            for (int i = output.Count - 1; i >= 0; i--)
-                result = Cons.From(Cons.Items(output[i]), result);
-
-            return result;
-        }
 
         return Cons.From(output);
     }

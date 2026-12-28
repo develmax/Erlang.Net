@@ -27,6 +27,13 @@ public static class ListFunctions
                 list,
                 accumulator
             );
+        if (operation == ListModuleNames.MapFoldLeft)
+            return await ListMapFoldLeft.Run(
+                context,
+                function,
+                accumulator!,
+                list
+            );
         if (operation == ListModuleNames.FoldRight)
             return await ListFoldRight.Run(
                 context,
@@ -34,7 +41,7 @@ public static class ListFunctions
                 accumulator!,
                 list
             );
-        bool fold = operation is ListModuleNames.FoldLeft or ListModuleNames.FoldRight or ListModuleNames.MapFoldLeft or ListModuleNames.MapFoldRight;
+        bool fold = operation is ListModuleNames.FoldLeft or ListModuleNames.FoldRight or ListModuleNames.MapFoldRight;
         if (function is not FunctionTerm callback || callback.Arity != (fold ? 2 : 1))
             throw new ErlangException(ErlangErrorReasons.FunctionClause);
         bool right = operation is ListModuleNames.FoldRight or ListModuleNames.MapFoldRight;
@@ -77,13 +84,6 @@ public static class ListFunctions
             Term value = await callback.Invoke(context, fold ? new[] { cell.Head, accumulator! } : new[] { cell.Head });
             if (operation == ListModuleNames.FoldLeft)
                 accumulator = value;
-            else if (operation == ListModuleNames.MapFoldLeft)
-            {
-                if (value is not TupleTerm { Items.Count: 2 } pair)
-                    throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), value));
-                accepted.Add(pair.Items[0]);
-                accumulator = pair.Items[1];
-            }
             else if (operation == ListModuleNames.Map)
                 accepted.Add(value);
             else
@@ -117,7 +117,6 @@ public static class ListFunctions
             ListModuleNames.All => Term.A(ErlangBooleanAtoms.True),
             ListModuleNames.Any => Term.A(ErlangBooleanAtoms.False),
             ListModuleNames.FoldLeft => accumulator!,
-            ListModuleNames.MapFoldLeft => Term.Tuple(Cons.From(accepted), accumulator!),
             ListModuleNames.Partition => Term.Tuple(Cons.From(accepted), Cons.From(rejected)),
             ListModuleNames.DropWhile => Nil.Value,
             _ => Cons.From(accepted)

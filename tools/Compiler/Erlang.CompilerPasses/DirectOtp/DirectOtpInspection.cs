@@ -36,7 +36,7 @@ internal static class DirectOtpInspection
     }
 
     // Run exactly the input validator, source reader and emitter used by
-    // the compiler profile. One fresh emitter per candidate. No output file,
+    // the data profile. One fresh emitter per candidate. No output file,
     // module registration, BEAM preparation or source execution is involved.
     internal static int Run(string root, string plan)
     {
@@ -55,14 +55,14 @@ internal static class DirectOtpInspection
         var stage = Step.Input;
         try
         {
-            DirectOtpPlan.Validate(data with { Modules = [input] }, DirectOtpProfile.Compiler);
+            DirectOtpPlan.Validate(data with { Modules = [input] }, DirectOtpProfile.Data);
             stage = Step.Source;
-            var source = new DirectOtpSource(input, DirectOtpProfile.Compiler);
+            var source = new DirectOtpSource(input, DirectOtpProfile.Data);
             source.Read(root);
             stage = Step.Emission;
             var emitter = new DirectOtpEmitter();
             emitter.Emit(source);
-            var body = emitter.CompilerModules.Single();
+            var body = emitter.DataModules.Single();
             var closure = body.Closure ?? throw new InvalidDataException(D.Failure);
             Console.WriteLine(JsonSerializer.Serialize(new
             {

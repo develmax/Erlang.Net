@@ -35,13 +35,14 @@ internal sealed partial class RuntimeEtsFoundation
         IEnumerable<RuntimeEtsObjectSlot> live,
         IEnumerable<RuntimeEtsStoredObject> retirement,
         CancellationToken cancellation,
-        bool? fixedTable = null
+        bool? fixedTable = null,
+        bool resetDirectory = false
     )
     {
         using var keyCopies = new AtomicsHostCopyTransaction();
         var options = coreOptions407.GetValue(table, _ => throw new InvalidOperationException(EtsIndexNames.InvalidIndex));
         EtsPrimaryIndex index = EtsPrimaryIndex.Build(
-            table.Primary420,
+            resetDirectory ? null : table.Primary420,
             live,
             options,
             fixedTable ?? table.FixedCount420 != 0,

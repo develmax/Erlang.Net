@@ -18,7 +18,7 @@ public sealed partial class ProcessDictionary
         if (key is Integer number && ProcessTermHeap.IsImmediateInteger559(number))
             return unchecked((uint)(long)number.Value);
         if (key is Atom atom)
-            return (uint)AtomNameRegistry.IndexOf(atom.Name);
+            return (uint)context.Runtime.AtomNames.IndexOf(atom.Name);
         using var identities = context.Runtime.MapHashIdentityProvider(OtpMapHashLayoutProtocol.Append);
 
         return unchecked((uint)identities.Hash(key));
@@ -115,6 +115,22 @@ public sealed partial class ProcessDictionary
         ReplaceBucket(index, next);
     }
 
+    // ERTS checks the new value's tag when deciding whether a put moves
+    // an entry. Replacing private storage can be necessary in either case.
+    private bool KeepsBucketPosition(Term value)
+    {
+        var runtime = context.Runtime;
+
+        return value switch
+        {
+            Pid pid => runtime.IsCurrentLocal(pid),
+            PortTerm port => port.LocalIdentity is { } owner
+                ? ReferenceEquals(owner, runtime.LocalIdentity)
+                : port.WireIdentity == runtime.LocalIdentity.Snapshot,
+            _ => ProcessTermHeap.IsDictionaryImmediate(value)
+        };
+    }
+
     private void UpdatePair(
         int keySlot,
         int valueSlot,
@@ -132,8 +148,10 @@ public sealed partial class ProcessDictionary
             try
             {
                 owner.CreateDictionaryPair(replacement, key, value);
-                Entry head = new(key, replacement, hash);
-                var next = BuildBucket([head, .. prior.Entries.Where(entry => entry.PairSlot != valueSlot)]);
+                Entry updated = new(key, replacement, hash);
+                var next = BuildBucket(KeepsBucketPosition(value)
+                    ? [.. prior.Entries.Select(entry => entry.PairSlot == valueSlot ? updated : entry)]
+                    : [updated, .. prior.Entries.Where(entry => entry.PairSlot != valueSlot)]);
                 ReplaceBucket(index, next);
                 slots[key] = (keySlot, replacement, hash);
             }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Ericsson AB 2013-2025. All Rights Reserved.
-// Modified: lib/stdlib/src/maps.erl map/2 and fold/3 call sites from OTP-29.2.1 ported to C#.
+// Modified: lib/stdlib/src/maps.erl map/2, fold/3 and to_list/1 call sites from OTP-29.2.1 ported to C#.
 namespace Erlang;
 
 internal static class MapTransformSource
@@ -8,6 +8,7 @@ internal static class MapTransformSource
     private const string File = "maps.erl";
     private const string Helper = "map_1";
     private const string FoldHelper = "fold_1";
+    private const int ToListArity = 1;
     private const int MapArity = 2;
     private const int FoldArity = 3;
     private const int FoldHelperArity = 4;
@@ -24,6 +25,32 @@ internal static class MapTransformSource
         Term.Tuple(Term.A(ErlangSourceLocationNames.File), Term.String(File)),
         Term.Tuple(Term.A(ErlangSourceLocationNames.Line), Term.I(line))
     );
+
+    private static MapTerm ErrorInfo() => new([
+        new(Term.A(RuntimeExceptionNames.Module), Term.A(RuntimeExceptionNames.Formatter(MapModuleNames.Module)!))
+    ]);
+
+    // maps:to_list/1 converts an error from any next/1 step to a badmap
+    // error with the original argument, including after valid entries.
+    internal static Term ToList(ProcessContext context, Term source)
+    {
+        try
+        {
+            return MapOperations.ToList(source, context.Runtime);
+        }
+        catch (ErlangException error) when (error.Reason is TupleTerm { Items: [Atom { Name: ErlangErrorReasons.BadMap }, _] })
+        {
+            using var tail = context.EnterSourceTailCall(MapModuleNames.Module, MapModuleNames.ToList);
+            using var frame = context.EnterGeneratedFunction(
+                MapModuleNames.Module,
+                MapModuleNames.ToList,
+                ToListArity,
+                BadMap,
+                BadMap
+            );
+            throw error.WithCapturedStack(context.CaptureErrorStack(Term.List(source), ErrorInfo()));
+        }
+    }
 
     internal static ErlangException Error(
         ProcessContext context,
@@ -44,13 +71,9 @@ internal static class MapTransformSource
         Term reason = badMap
             ? Term.Tuple(Term.A(ErlangErrorReasons.BadMap), source)
             : Term.A(ErlangErrorReasons.BadArgument);
-        var info = new MapTerm([
-            new(Term.A(RuntimeExceptionNames.Module), Term.A(RuntimeExceptionNames.Formatter(MapModuleNames.Module)!))
-        ]);
-
         Term arguments = initial is null ? Term.List(function, source) : Term.List(function, initial, source);
 
-        return new ErlangException(reason).WithCapturedStack(context.CaptureErrorStack(arguments, info));
+        return new ErlangException(reason).WithCapturedStack(context.CaptureErrorStack(arguments, ErrorInfo()));
     }
 
     internal static async ValueTask<Term> Fold(

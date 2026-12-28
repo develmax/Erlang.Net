@@ -342,11 +342,71 @@ internal static class DirectOtpCatalog
             case DirectOtpModuleNames.Name_xmerl_sax_simple_dom:
                 DirectOtp_xmerl_sax_simple_dom.Register(registry);
                 break;
+            case DirectOtpModuleNames.Name_asn1ct_name:
+                DirectOtp_asn1ct_name.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_beam_call_types:
+                DirectOtp_beam_call_types.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_beam_dict:
+                DirectOtp_beam_dict.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_beam_ssa:
+                DirectOtp_beam_ssa.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_beam_ssa_ss:
+                DirectOtp_beam_ssa_ss.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_beam_types:
+                DirectOtp_beam_types.Register(registry);
+                break;
             case DirectOtpModuleNames.Name_graph:
                 DirectOtp_graph.Register(registry);
                 break;
             case DirectOtpModuleNames.Name_prettypr:
                 DirectOtp_prettypr.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_rec_env:
+                DirectOtp_rec_env.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_versions:
+                DirectOtp_versions.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_io_lib_fread:
+                DirectOtp_io_lib_fread.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl:
+                DirectOtp_xmerl.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_html:
+                DirectOtp_xmerl_html.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_lib:
+                DirectOtp_xmerl_lib.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_otpsgml:
+                DirectOtp_xmerl_otpsgml.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_sgml:
+                DirectOtp_xmerl_sgml.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_ucs:
+                DirectOtp_xmerl_ucs.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_uri:
+                DirectOtp_xmerl_uri.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_validate:
+                DirectOtp_xmerl_validate.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_xml:
+                DirectOtp_xmerl_xml.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_xml_indent:
+                DirectOtp_xmerl_xml_indent.Register(registry);
+                break;
+            case DirectOtpModuleNames.Name_xmerl_xpath_scan:
+                DirectOtp_xmerl_xpath_scan.Register(registry);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(name));

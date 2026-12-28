@@ -103,6 +103,14 @@ internal sealed class PrimFileEncodingWork(ProcessContext context)
         result.Add(unchecked((byte)(point >> PrimFileEncodingNames.ByteBits)));
     }
 
+    internal async ValueTask<Term> FilePath(Term name, VmDirectorySnapshot? snapshot = null)
+    {
+        snapshot ??= context.Runtime.FileDirectory?.Current;
+        var encoded = await ToNative(name);
+
+        return snapshot?.Resolve(encoded) ?? encoded;
+    }
+
     private async ValueTask<Term> ToNative(Term input)
     {
         var result = new List<byte>();

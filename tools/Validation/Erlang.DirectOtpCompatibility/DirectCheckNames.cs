@@ -30,7 +30,7 @@ internal static class DirectCheckNames
     internal const string ClrModel = "Erlang.Runtime.Clr";
     internal const string BeamPattern = "*.beam";
     internal const string DllExtension = ".dll";
-    internal const string Usage = "Expected [--traversal] CAPTURE Managed, CAPTURE Isolated, CAPTURE Beam ROOT, --traversal CAPTURE OriginalLists ROOT, CAPTURE Connected CONSUMER, --admission IMAGE --linked CAPTURE MODE [ROOT], --control CAPTURE MODE [ROOT], --service CAPTURE MODE [ROOT], --server CAPTURE MODE [ROOT], --manager CAPTURE MODE [ROOT], --library CAPTURE MODE [ROOT], --compiler CAPTURE MODE [ROOT], --monitor CAPTURE MODE [ROOT], --prefix CAPTURE MODE [ROOT], --tails CAPTURE MODE [ROOT] or --keys CAPTURE MODE [ROOT].";
+    internal const string Usage = "Expected [--traversal] CAPTURE Managed, CAPTURE Isolated, CAPTURE Beam ROOT, --traversal CAPTURE OriginalLists ROOT, CAPTURE Connected CONSUMER, --admission IMAGE --linked CAPTURE MODE [ROOT], --control CAPTURE MODE [ROOT], --service CAPTURE MODE [ROOT], --server CAPTURE MODE [ROOT], --manager CAPTURE MODE [ROOT], --library CAPTURE MODE [ROOT], --compiler CAPTURE MODE [ROOT], --data CAPTURE MODE [ROOT], --monitor CAPTURE MODE [ROOT], --fread CAPTURE MODE [ROOT], --prefix CAPTURE MODE [ROOT], --tails CAPTURE MODE [ROOT] or --keys CAPTURE MODE [ROOT].";
     internal const string Dependency = "Unexpected dependency in isolated replay.";
     internal const string ImagePath = "Unexpected original image path.";
     internal const string Invalid = "Incomplete, inconsistent or unexpected direct OTP fixture.";

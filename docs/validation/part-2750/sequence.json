@@ -1,0 +1,241 @@
+{
+  "libraries": {
+    "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "ebe389a0095c92872980fbe0944c08bdf30dc6c9f9bb9ead02847dd3a059f345",
+    "Erlang.Differential.dll": "7409b4856e4384d540c065ad92b0972a62a0bd3d880a6b8260d228f537ee4c90",
+    "Erlang.HaltProbe.dll": "15096d4707aa0556396d39a0ae1560b88d027d4a89054dc0781ab2e6187fe182",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "7fa7dc445860b98d64133b9ff80f361f7feac1571a9f9b8c2b814ce286384609",
+    "Erlang.Otp.Behaviours.dll": "9958fd2b389c1bd179fa58fd208cf7f3ff02ea6e701be09db4fd6a108bb172ac",
+    "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+    "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+    "Erlang.PortProbe.dll": "1ab9d46a168adf2245441e4df8d8ac7e07baabe1dc1a943252d1cce4401bf33d",
+    "Erlang.Runtime.Beam.dll": "de1a63843c9d960cdcfa6cc399f88ac1bc832c3c6205d67bc776296d1d54ddc8",
+    "Erlang.Runtime.Bundle.dll": "24d4ae85fc47f34dd9f92bd87c08332c14f3158d3351880317930516accf91cf",
+    "Erlang.Runtime.Clr.dll": "acba4dc690575febd43db266b7d3a7ee1cf94b0cc6b34171febf22246360ad7f",
+    "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+    "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2",
+    "Erlang.Style.dll": "9da346935f7218dc6f4166581e189ee7d4f9a4b6714cf7a03dd0dafb47932ed0",
+    "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3",
+    "Erlang.Tests.dll": "97664cd0b7557cb503ae03a9ad98f8b4c5eff4b37f181ae920796fe6606bb77f",
+    "Erlang.Tool.dll": "288033b5738aeebff0a4804571f72c2c0f7f4f8e6a30c35d38cc54987c8259b8"
+  },
+  "numericController": "2fde0c703ec7a948a6ce1194bfeb5d2396946853966089b436dc46daa0cae4be",
+  "profiles": {
+    "actors": {
+      "matrix": "7e2b3b2640bba272db067416b38f96c0cb5f87358abce19324cad0232c695629",
+      "providers": {
+        "beam": {
+          "byteEqualCases": 3,
+          "cases": 3,
+          "samples": 3,
+          "unit": "cases"
+        },
+        "managed": {
+          "byteEqualCases": 3,
+          "cases": 3,
+          "samples": 3,
+          "unit": "cases"
+        }
+      },
+      "receipt": "30f48bd7c0faffe1d4ceefd9e77d306d38d3a670c95be38a2e53618c9dd2c2ce",
+      "status": "equal"
+    },
+    "arithmetic": {
+      "matrix": "d3e985b69c772b5e024b00b8de0585e916207aee588905f63f7a0b02d3514b17",
+      "providers": {
+        "managed": {
+          "byteEqualCases": 8,
+          "cases": 8,
+          "samples": 252,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "99bc8a81c8802cd7c1db53798558cb59a2f7173176c0b7dfd9af3132347498e4",
+      "status": "equal"
+    },
+    "division": {
+      "matrix": "8ebd10e6d0f96a8c0c961313efac5c4bba658af9a78216409aa0f9c6d026505a",
+      "providers": {
+        "managed": {
+          "byteEqualCases": 7,
+          "cases": 7,
+          "samples": 210,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "3d4010278762d968ca961010738d89b6998a240c8b549e6587e61b36ebdc6dd5",
+      "status": "equal"
+    },
+    "fconv": {
+      "matrix": "dac0af6877aedad3e27524ae2e4124690f035e86f1cb203a6d4d58043be8aa22",
+      "runs": [
+        {
+          "byteEqual": true,
+          "errors": 32,
+          "exact": 565,
+          "workers": 1
+        },
+        {
+          "byteEqual": true,
+          "errors": 32,
+          "exact": 565,
+          "workers": 2
+        }
+      ],
+      "status": "equal"
+    },
+    "fraction": {
+      "matrix": "2ccd88ffd91edaba9abac73a370de0853c95dabb5fa90ba508cd9ea705a9ef8f",
+      "providers": {
+        "beam": {
+          "byteEqualCases": 7,
+          "cases": 7,
+          "samples": 168,
+          "unit": "worker rows"
+        },
+        "managed": {
+          "byteEqualCases": 7,
+          "cases": 7,
+          "samples": 168,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "77a28214802f0c9a4e034ceb639e5903f33fdf0652dd48b9e9178516a014260c",
+      "status": "equal"
+    },
+    "hibernate": {
+      "matrix": "899cdae119c0a80abc21e387d6719773dd9b317edfe7114a0cda5e1fa6613ea6",
+      "providers": {
+        "mixed": {
+          "byteEqualCases": 10,
+          "cases": 10,
+          "samples": 10,
+          "unit": "cases"
+        }
+      },
+      "receipt": "4301d82cc68d4c7a109be3d026a7b724d44a8f1b6b19311c5a3b614e50d72116",
+      "status": "equal"
+    },
+    "identity": {
+      "matrix": "19b85c218ba4c68ba8f42d24a03d4eae56f55709dd1887ea467c57cee515926a",
+      "providers": {
+        "managed": {
+          "byteEqualCases": 4,
+          "cases": 4,
+          "samples": 40,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "9c46d4901971462d79cd3ee95dfd154dba96dfc6d52e91037eaaaddb3fefa64d",
+      "status": "equal"
+    },
+    "original": {
+      "matrix": "952821263d6a8edddb7d7fe7aba77c9ba4ae22e6103064649eedf420f7e15222",
+      "providers": {
+        "beam": {
+          "byteEqualCases": 6,
+          "cases": 6,
+          "samples": 6,
+          "unit": "cases"
+        },
+        "managed": {
+          "byteEqualCases": 6,
+          "cases": 6,
+          "samples": 6,
+          "unit": "cases"
+        }
+      },
+      "receipt": "e0de5937955ba27eeb47884f433210e93c149b88e4ab3771834cb10e4c89d374",
+      "status": "equal"
+    },
+    "pair": {
+      "matrix": "e3a051d9cc378bcccddca821e092287ce7378d06ebb8042ee27a34d72566a0e5",
+      "providers": {
+        "managed": {
+          "byteEqualCases": 4,
+          "cases": 4,
+          "samples": 128,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "88e00e878ff97762e6ac8b43c1230b900b809817ac7f2ad040d26e218664bb29",
+      "status": "equal"
+    },
+    "private": {
+      "matrix": "66931e696aa9d0dbf9a5fdfaa3f8ed2529c156ffd4d68ae4d093ac67ad90514c",
+      "providers": {
+        "managed": {
+          "byteEqualCases": 4,
+          "cases": 4,
+          "samples": 128,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "4de750a60d940775214e4b48120c342436d574fb4f5ea72a6ca91a4b085d6a91",
+      "status": "equal"
+    },
+    "ranges": {
+      "matrix": "c97a2f20643698deddb7912e846b26425d9c3abc5eff1bf718ee139aabf5c0f7",
+      "providers": {
+        "beam": {
+          "byteEqualCases": 8,
+          "cases": 8,
+          "samples": 192,
+          "unit": "worker rows"
+        },
+        "managed": {
+          "byteEqualCases": 8,
+          "cases": 8,
+          "samples": 192,
+          "unit": "worker rows"
+        }
+      },
+      "receipt": "f128a78bc0bdeb603a6b1308ec93a4a086560a87430bf2bfa37b76cfedac2d78",
+      "status": "equal"
+    },
+    "sequence": {
+      "endpoints": 105,
+      "matrix": "0b27d2760bc6b4a8381eb45e8da142c35a97790b98bb600d2117163eb1412d9c",
+      "providers": {
+        "mixed": {
+          "byteEqualCases": 7,
+          "cases": 7,
+          "samples": 7,
+          "unit": "cases"
+        }
+      },
+      "receipt": "f0470cbb49b4ea0f38d5ed12f5816f15f4379d2d42138d28105d590596fbf6f5",
+      "snapshots": 105,
+      "status": "equal"
+    },
+    "sites": {
+      "matrix": "ae6415e4ed8d69d2a0fd26b6de8c81b7ea0841dd5744c11d74af6fff3fc4fc5c",
+      "providers": {
+        "beam": {
+          "byteEqualCases": 2,
+          "cases": 2,
+          "samples": 2,
+          "unit": "cases"
+        },
+        "managed": {
+          "byteEqualCases": 2,
+          "cases": 2,
+          "samples": 2,
+          "unit": "cases"
+        }
+      },
+      "receipt": "325afbf28a1cf88e0c3feadd25a397f36a330a3fb882ce28194e66890d7ef8fb",
+      "status": "equal"
+    },
+    "types": {
+      "noReturn": 6083,
+      "proof": "8c65488729cc2bf6b68a6f2bc8a65cb337adcf294bc7c274fed24c7e1db82d4c",
+      "rows": 8670,
+      "status": "equal"
+    }
+  },
+  "sourceManifest": "926bd156eaca55fe4271f36bcf5cd8f865d53ccc1c224b877985ce3bb983127d",
+  "summary": "68b4da35d22322b442116f5d4aa4dc278f6a4617bdc85cb9625c46d449340102"
+}

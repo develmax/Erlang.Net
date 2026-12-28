@@ -1,5 +1,7 @@
 internal static class DirectOtpFixtures
 {
+    internal static string Header(string module) => "-module(" + module + ").\n-export([run/1]).\n";
+
     internal const string Module = "direct_negative";
     internal const string Export = "run/1";
     internal const string Empty = "missing/0";

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Replay.cs;InitReplay.cs" />
+    <Compile Include="$(TestsRoot)/Runtime/Modules/Startup/Init*.cs" />
+    <Compile Include="$(TestsRoot)/Runtime/Modules/Startup/StartupEnvironment*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/Safe/*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/DiskLog/Services/*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/DiskLog/DiskStorage*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/DiskLog/Reader/*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/Logging/LocalLogger*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Archives/Zip*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Filename/FilenameContract*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/LocalFile/LocalFileContract*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Kernel/Os/OsContract*.cs" />
+    <Compile Include="$(TestsRoot)/Otp/Stdlib/Filelib/FilelibContractNames.cs" />
+    <Reference Include="runtime/Erlang.*.dll" Private="true" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Linked)' == 'true'">
+    <EmbeddedResource Include="$(TestsRoot)/Fixtures/StandardBootOriginal412/init.beam" LogicalName="Erlang.Tests.StandardBootOriginal412.init.beam" />
+    <EmbeddedResource Include="$(TestsRoot)/Resources/Beam/init_embedded_arguments.etf" LogicalName="Erlang.Tests.Resources.Beam.init_embedded_arguments.etf" />
+  </ItemGroup>
+</Project>

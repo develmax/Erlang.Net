@@ -1,0 +1,685 @@
+{
+  "manifestSha256": "CCF066D03901BD17D6427627A0487A16E172A5335E1DFCA315F102DFE41B3523",
+  "modules": [
+    {
+      "module": "beam_opcodes",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_opcodes.cs",
+      "sha256": "B2B89D9DC8A43EEE93B3C2D007A72737B0DA24ADC009AF37CBF2F0EC86C2374F",
+      "entrySha256": "66888BE1C87177F18F009C778DA0CB9C2F632DC49B570F943ECBF988B9D045D6"
+    },
+    {
+      "module": "ct_suite",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ct_suite.cs",
+      "sha256": "BD8850A1A21EC457883CDD6AEE1F85467FD1911B648ECE7592DFBF2BFD0D847F",
+      "entrySha256": "DF6AC9739FC262E03205C24DFF05ED5159BC0B830A64A8AFF6B8EF37EB09AF25"
+    },
+    {
+      "module": "erl_bifs",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_erl_bifs.cs",
+      "sha256": "E95286BEE505B2A951A62F9ECC2E1BA2BD00676B46E792B017B477A09A0657FC",
+      "entrySha256": "BD0A7E854CFFA659E978AB5E566F387CFD45207DB6364164AACF6908F1B68808"
+    },
+    {
+      "module": "httpd_custom_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_httpd_custom_api.cs",
+      "sha256": "CC23162C53D54D9087605098FA307482A7F3D59C91879816FBFEDAE3E2C26E5D",
+      "entrySha256": "6357F64C3A4EACEAC7AEB2DB6568472232358ECD1D902F1DC8EE0B4A4B428C84"
+    },
+    {
+      "module": "inets_service",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_inets_service.cs",
+      "sha256": "EF981B9DF34582907B7C760F4B4105C30D944B4BB9BF688EBCD25CB221469DE7",
+      "entrySha256": "52A184C93452D6BE6D6A616BE760BCAECBE0FD63DD78BAF70E0E346D1C9CBF3E"
+    },
+    {
+      "module": "logger_handler",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_logger_handler.cs",
+      "sha256": "719E159EDB718230671304A042B03BF4C8843CF094883355123674EBB4171D29",
+      "entrySha256": "3C2DBE2C33F02D135A07AE02AB209E46611CE952F2D3D3770AB912FA9A7912E2"
+    },
+    {
+      "module": "megaco_edist_compress",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_edist_compress.cs",
+      "sha256": "7DF25A6DB61887089D2C1249E097D705B7AD12DEEA58934A42EE1C82222EFAC7",
+      "entrySha256": "B90EC87ED7A93D4EDBB33194FC331CD3050622CB1DD7A3AEA462F7EF796C7B28"
+    },
+    {
+      "module": "megaco_encoder",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_encoder.cs",
+      "sha256": "DC0AA205A176A6C2ACA054A7F0CAF051AD2B10F5DC75256C964E4563264DF4D2",
+      "entrySha256": "518CD5CB36F56DDA5613CF35F0BEADC35762E4C6E6B9933653A8C9D81B3D1C90"
+    },
+    {
+      "module": "megaco_transport",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_transport.cs",
+      "sha256": "78755BC4CA5A7789C2D5BB9F619F065EBEEE558BCCF0F57256FB5AF360C37FF2",
+      "entrySha256": "1FB1237E0DFF9BD527783CDD4AB33FA9C7B3B5BCAB237CDAE7E2CC6154FF9B50"
+    },
+    {
+      "module": "megaco_user",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_user.cs",
+      "sha256": "D77F5560E79F36961992EEF871A7D1AFDC77349D27D9F18AF68DCA0FFBA16833",
+      "entrySha256": "8222E2FE0AB1A206D4D3B8189F7703AE8EFDB5C18AC6C6AF4FBD8C294A4FB636"
+    },
+    {
+      "module": "mnesia_backend_type",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_mnesia_backend_type.cs",
+      "sha256": "6E42DDE1426096139456CBB21AFB3F91CDCB99409841EA6FA90211E48948D009",
+      "entrySha256": "3EBBFB3FB272045208B6C3B1D9927D99664C3DDFE47DC3964AC6259339EEE789"
+    },
+    {
+      "module": "odbc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_odbc_sup.cs",
+      "sha256": "466942BC9495482E571513E1CE5A196A0E42B23BBEBF4682875F279AB8720D1C",
+      "entrySha256": "AB0A973ABBFC1AC6DA84B5E758B8450DB239826C810890BCCA6619257096AA02"
+    },
+    {
+      "module": "runtime_tools_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_runtime_tools_sup.cs",
+      "sha256": "3B1C7CD12C5FB62380BA3A42405C5DB18163AA56F64ACAF387D015570B70CD90",
+      "entrySha256": "AA1656D368E62952AEEEC1FD370D1EBA9B7F24FBC912BAC0BA0A2A322443FBEF"
+    },
+    {
+      "module": "snmpa_authentication_service",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_authentication_service.cs",
+      "sha256": "0E91364B0AAFAB742C095EBD7B51E9AE9BEAE3AF4AAC38DFE5169387AE3AE1F5",
+      "entrySha256": "9EB76AFF453FD6DB247339E3CAAC1C25D16BCE2719541209A39850D16D685BA3"
+    },
+    {
+      "module": "snmpa_discovery_handler_default",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_discovery_handler_default.cs",
+      "sha256": "DB79EE1E4F4C78CD9438C2008F56AD98632E61D1E3D8021640B38C77D0F3862B",
+      "entrySha256": "C1C70D44BFF2BC07B4A71B0FFA74F7304E4EAF75714372BD759B197A3DA752FB"
+    },
+    {
+      "module": "snmpa_error_report",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_error_report.cs",
+      "sha256": "0967E46C039A188475DA0A497863825E1BEEE8DFFE9BF19F2355E7F5A2062E6B",
+      "entrySha256": "CCC33F033F5C40BE9C36EEE27493BACFFB3A719BBB6852BFBDC3EA3D9F5FBD95"
+    },
+    {
+      "module": "snmpa_get_mechanism",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_get_mechanism.cs",
+      "sha256": "8C17FAF422C0F27376FC4A11429DD1D250FA705627E87FF5418BE0DCED934698",
+      "entrySha256": "0C5A5D85A560470A60E4F3B71607410603E92A1CC67A61BAADAACD28ED99214B"
+    },
+    {
+      "module": "snmpa_mib_data",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_mib_data.cs",
+      "sha256": "4BB41ECECA88ABFAA7E85894354943F6B72489EDD97589E65D18986A28503836",
+      "entrySha256": "28CB860B3E7EB923F31D39B11C9BC75CDEB8C39D3C9F6CEAB70E4EC8A9CC9E29"
+    },
+    {
+      "module": "snmpa_mib_storage",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_mib_storage.cs",
+      "sha256": "A4F6BE5ABB76151E311EC9CF443A82E30B8384EA9960F0C4E326FA5F7C6DCABD",
+      "entrySha256": "24340DE7F5B1A02E9F9D7CADAA1E7C0CD6E3EA3354F4E90B45C6E75AFCC950F1"
+    },
+    {
+      "module": "snmpa_net_if_filter",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_net_if_filter.cs",
+      "sha256": "329CABDEF338D93D8E6A63E311E8F0AF47527CC75FE1038708249CCF89B37608",
+      "entrySha256": "65B9178FF96F00059BED98596001C0A235F3D46A6FDA763DD8DF84505F6D4F0D"
+    },
+    {
+      "module": "snmpa_network_interface",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_network_interface.cs",
+      "sha256": "457F29D5F0789FC226C8F416CE1DA742E63A49A7C5821048540BD4D5443EE76A",
+      "entrySha256": "EB85F33921A71A0C789ECABA216377483376B082F82E8F33D218E10B3E8C8624"
+    },
+    {
+      "module": "snmpa_notification_filter",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_notification_filter.cs",
+      "sha256": "E33B0B2A35C4E33B24303FC4AF329911852268538EAC2B4B019C46CFA603EDDC",
+      "entrySha256": "2EB1758DD276B9F4947025887732F13C7FEE7BA1651672DC4EA52C46D3CF1140"
+    },
+    {
+      "module": "snmpa_set_mechanism",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_set_mechanism.cs",
+      "sha256": "5B6FD44B3B11A80A2197D6E3829F8F8A21CE7A9F3893202CCF1D33BD28855C8B",
+      "entrySha256": "F80EA2DB599CB3B7A9CE2685ABFD9D77F2E4541B8D4FCB43A3A4558162F12336"
+    },
+    {
+      "module": "snmpm_net_if_filter",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_net_if_filter.cs",
+      "sha256": "CCBA5917E3031D14D0D6A489B198DCE184F813B81792B6D1353152C69A35ACCD",
+      "entrySha256": "4FB339771A0ED141616280C672A2188FE6107C35E99E9380E359EFB9A5F900BF"
+    },
+    {
+      "module": "snmpm_network_interface",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_network_interface.cs",
+      "sha256": "99BF897535BC79B275D36DCF4DBEFD593B75B6F181A1CFDCF994F78C4B5D6B09",
+      "entrySha256": "20E920065583BA18BAD932D9EBFE4900E30E959E597CA330A2A9ADCEC51D6776"
+    },
+    {
+      "module": "snmpm_user",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_user.cs",
+      "sha256": "717242B1E2B981C59F54F879486E715BDA8D3FD61EF492BB7C5FCC6CE7C03242",
+      "entrySha256": "BADF7951A3806A9A22A74D99F564B9680B6280E22A4A4551ED5E4C00EFB88F5E"
+    },
+    {
+      "module": "snmpm_user_old",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_user_old.cs",
+      "sha256": "F9D9FFBBB5F7C80CC2BBACC45130F1F48C9F44BBB56BB10A2C4C31B397818A86",
+      "entrySha256": "D47DBE05ECF096869131CB43ABE8021B27C43FFC85A7BA66B01F75F7641BD056"
+    },
+    {
+      "module": "xmerl_text",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_xmerl_text.cs",
+      "sha256": "FFC43EAEBE923DA6EC9D1416799A66FB764CCC66DF217DF5925918C5479B095B",
+      "entrySha256": "8BCAE5C731CAF419A4AA929528C624BA97ED3BC7774629C6DE2AE18FCE93B9E3"
+    },
+    {
+      "module": "dets_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dets_sup.cs",
+      "sha256": "8D7A85B188B4214140F82C96211A852CFECE3E4096B5C7598ACC2D2168D6B843",
+      "entrySha256": "0A426BB9E46A782681E3FBCEC268424EE32F59AB92441DFA9DCBF5C7BF4D181E"
+    },
+    {
+      "module": "diameter_config_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_config_sup.cs",
+      "sha256": "160B94848DD48CD27F3436FE352089689368E9002FE581BF34090F220503136E",
+      "entrySha256": "7CFA6E7B1BFAA616FAF4D1A69E513F451D59B4EEE8343014E14499F817A71214"
+    },
+    {
+      "module": "diameter_peer_fsm_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_peer_fsm_sup.cs",
+      "sha256": "6861B651F646103BAB35246235856DAA3CFEDD54603D1D4A6E18362469BD441F",
+      "entrySha256": "1E5EFF456FFB1CB4BC82A8F25FFC60C385075BDFDC3529B4828BCD2296DAD543"
+    },
+    {
+      "module": "diameter_service_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_service_sup.cs",
+      "sha256": "AE891265A458D00CC0F5C8952556FE175B51C17702DC9D2481B35E528A101C85",
+      "entrySha256": "587DE43155A73110EFC0D1F059E9EBA42FC9E34271DF2D7E10D1217FC5A4107E"
+    },
+    {
+      "module": "diameter_transport_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_transport_sup.cs",
+      "sha256": "9FFDD0F9D282E2E32B97E4A814DB60A3C50CE576E62FFAB0AE22BE26B48C0CF7",
+      "entrySha256": "2C248666F494AFA0244D848794337C0E021143D2DC4A0499391571F389198582"
+    },
+    {
+      "module": "diameter_watchdog_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_watchdog_sup.cs",
+      "sha256": "34F2206A7C5CFBD09EB391249D17141FDBA23091D60F85AD47A2E40E8553BA48",
+      "entrySha256": "45C7C9E94D602B57A7A518B875033B686F9E7A78B2A80CDEDBE2ACBD0999C4F6"
+    },
+    {
+      "module": "disk_log_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_disk_log_sup.cs",
+      "sha256": "9DB73B4E5C261EA58B4159E21FDB6684F653F31433E0F08EAB03F8EE61C98A9A",
+      "entrySha256": "BE2A9D42D1C0F8EA7B40C9AC33DCDAF7C9B60208964EC2A6AE430FD1A4F045C7"
+    },
+    {
+      "module": "dtls_server_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dtls_server_sup.cs",
+      "sha256": "1AB61E1F8417A1D828972254999DC956E44663BD112249F55795B8B94E1674F5",
+      "entrySha256": "C562B9F50DCDB141E152D5F86556AF1411A3D5FB780B9CED7ACE64D4B5C76CA3"
+    },
+    {
+      "module": "dtls_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dtls_sup.cs",
+      "sha256": "BB066536983BCCA050D17FADF5B8A17E7F7CCC4C01285BE0CC5EE47A04FE6E12",
+      "entrySha256": "AE2E7B2E91D811A58AA04963D6ACB5475C637872E6A0C5C40D6260F27859ACDD"
+    },
+    {
+      "module": "ftp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ftp_sup.cs",
+      "sha256": "CF1CAE95918ADFFA52AA1EEBB4FA4EC7BAF9CF2FC4D51FC1B9AE211FB3EB4D00",
+      "entrySha256": "1732CADBE82CA38E69E0F532C34F85E70ABF6BD6BD475354C8133FAC72AC6C00"
+    },
+    {
+      "module": "httpc_handler_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_httpc_handler_sup.cs",
+      "sha256": "31FCB36499A63357DA6965C96A755A2E837CCDAD0F22CC127028DDA320EF6948",
+      "entrySha256": "F436DF90A1AC936FB8E9FEB369E160FF57D76D29AB8E0F700473D4461F197EB0"
+    },
+    {
+      "module": "httpc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_httpc_sup.cs",
+      "sha256": "A110D2929860C5AB7BBC9C692DB1D34A62846EDE6B1C4EB59386BCDEBAA4E0F8",
+      "entrySha256": "588435B62DB6271D1D61C4E343F0DDF4160EAD1D7556C7553313D22BA3FA709A"
+    },
+    {
+      "module": "megaco_tcp_accept_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_tcp_accept_sup.cs",
+      "sha256": "DDB1B57E70D62B6D188BD3DE7485C04BE05517BC0A046255618BA919F3DFBA11",
+      "entrySha256": "1A6AF83BB1B24375B2A44EF7E14E5811896AD8B95D3DF56CE5A0F561B82B70E0"
+    },
+    {
+      "module": "odbc_app",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_odbc_app.cs",
+      "sha256": "761818FEC34BEBC32A419A47312F19AF5F1AD8427E6BA89BE7836B52E0691219",
+      "entrySha256": "A5451B7425CC589C915C5542CBCA1F4BDA55DE045CA6CFA530F54BF61ABAF1D6"
+    },
+    {
+      "module": "runtime_tools",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_runtime_tools.cs",
+      "sha256": "C97412248F0CC586D1ABC7BC65A9FF577433E9283C0483886DC96EC3E4A64712",
+      "entrySha256": "FC78E866D10CB19DE385BBDF0BE76863E09B371EDC08684B3A742E4F9FF2CB7E"
+    },
+    {
+      "module": "ssl_connection_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_connection_sup.cs",
+      "sha256": "96B819EBD997C3A4D29F81E76D0995228929DC54579A191B66C7A74AB6D125B7",
+      "entrySha256": "0AE0C970BC9F115701D5B83DEB52ADE7C12ED6FD35FB42099026E8FB7F0EFAB4"
+    },
+    {
+      "module": "ssl_dist_connection_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_dist_connection_sup.cs",
+      "sha256": "0BBE6502886275D24840FB7B260F630AF2159150F6165DACA43D8893A661FC2D",
+      "entrySha256": "3C5FA0FEDE754944658D082266D81F283B848358D504E5E1FC9565E9E9177686"
+    },
+    {
+      "module": "ssl_listen_tracker_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_listen_tracker_sup.cs",
+      "sha256": "D13617E21413079DB75B10EF3D7201BE0BF8B49064EDF29406B3239E76D593AC",
+      "entrySha256": "7DBD7A41E97F7636F4751BB29BF0A45E87CECBE5C4633716A3389A874E034A60"
+    },
+    {
+      "module": "ssl_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_sup.cs",
+      "sha256": "9A06BAE06B0411DDDA48C6DCFF893ED0825B6044736ECFC6ABD06213F8D3403D",
+      "entrySha256": "2318F35EEF3BDE333F1C227B398FA6573BE13406B55D6A919D8DA46CAC389CC3"
+    },
+    {
+      "module": "tls_connection_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_connection_sup.cs",
+      "sha256": "7D9FFA4EDFCD14ACA65B88CEE513785B7A28AFAB3BDFB4F34AD2C6FE5B3F81A2",
+      "entrySha256": "275B5C3922941925E5DF0A00635783E8E9CDEE02995B5023292F6D6BB6F6D538"
+    },
+    {
+      "module": "tls_dist_server_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_dist_server_sup.cs",
+      "sha256": "4B9B87C41814AA4B95F0DF9F5A432D6075534BCF99B9820B244CEA6BB09BE2FE",
+      "entrySha256": "2D6B8A79A24E3B66BE20122AA1DAAF92C91A2B6A2C56CF01FA1B881DD0DC78E8"
+    },
+    {
+      "module": "tls_dist_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_dist_sup.cs",
+      "sha256": "665EEDECD343FFF8D984A5D2C842C6057073309557BB50F2BE43AFE5508924FE",
+      "entrySha256": "D337DCD34F324E156F92BEC5FAEB862890CC7018F3B87F2591859170A6412930"
+    },
+    {
+      "module": "tls_server_session_ticket_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_server_session_ticket_sup.cs",
+      "sha256": "9EA477A9A585E3E33F79E79DA8530E380F934ABC997D2E3DCF70AFC521AFC6BE",
+      "entrySha256": "64CE54E8817FE1BFB9EF6AAD81642AF9584FC70943C25015BB9E8F50974474CA"
+    },
+    {
+      "module": "tls_server_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_server_sup.cs",
+      "sha256": "31DA830ECFD7D0B64E90DFBB5614599A786B140E58E9ED33707F6E214A8AB64E",
+      "entrySha256": "A5DD947011F7D981BCE14DA41BCD24F69454E7C669EE191204E6416182795AE6"
+    },
+    {
+      "module": "tls_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_sup.cs",
+      "sha256": "C8411AFF670156E797977026D04DDE4BA06D1010DDB832BF2AAE01EB6AF7B125",
+      "entrySha256": "0AC9C096466FB8E4BA5AF9718FAA07B7C0BDCECAA9FCC1384872D7D07FB453C3"
+    },
+    {
+      "module": "beam_flatten",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_flatten.cs",
+      "sha256": "232CA2FD3B463EE6274519A5D83C9A4DB366610D6A9E8EB8F724D34B0ACC76BF",
+      "entrySha256": "C952B3443B2F6BE4F9C817CEEF0C46D415867D9FBBDBECF5B82D2F92A2E8D3D1"
+    },
+    {
+      "module": "beam_utils",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_utils.cs",
+      "sha256": "04E6BD81925CA51E415CE13D17D921C2A6E727DBB1C6538864D44C2645007AF8",
+      "entrySha256": "A0846948E51225CF0A1B22E9325D03CFA4E40C1BEF747064C8C1AD9E3980516E"
+    },
+    {
+      "module": "ct_master_status",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ct_master_status.cs",
+      "sha256": "81FE1F1457915E414D4ACCBA37F61C1ABBE6CC4AE5248412B5D0636469984F78",
+      "entrySha256": "38E86E235C896C2CA199183692821E04DE97CE8883CB7191DA2859D521EEDC02"
+    },
+    {
+      "module": "xmerl_b64Bin_scan",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_xmerl_b64Bin_scan.cs",
+      "sha256": "E9043DA464D3A7A580B40C4F20F856CEF4E18EC0C699EE071D9ABC48324F3761",
+      "entrySha256": "B0E0D145802EF82D2FF10CDC7B02292FC4DD4AAF0C9FD0AE80DC8D4DF564C546"
+    },
+    {
+      "module": "erl_bits",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_erl_bits.cs",
+      "sha256": "150B9C48EA691BF55ADF10D16F1A31B3A2BB6A74AE2698CE9B41358E8D92D938",
+      "entrySha256": "B73420590892A95AD6587621D18B629FCA08F68B5158AF8A78006681FFE082BE"
+    },
+    {
+      "module": "ftp_app",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ftp_app.cs",
+      "sha256": "8A3CF635F03BF0197AFAB1E049BB8DBD90602819851FF304B42AB304A2BC1378",
+      "entrySha256": "81F1B448B13E49EA0570617649C96449C891555C3D980E944B869A70D31A3377"
+    },
+    {
+      "module": "megaco_config_misc",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_config_misc.cs",
+      "sha256": "591D912BFB6CEBE3B7745976AC6301C87D5FB95514A4B9C8CCD0B0773EC0094C",
+      "entrySha256": "87ED6DB88DCCA1EB5285F036411103C98F0213462A7954E605FFE8718DA046E7"
+    },
+    {
+      "module": "snmpa_error",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_error.cs",
+      "sha256": "886C317B75F1C721BA5118A056B3A99C29EB570E099FFBD9158EE24BE52242A7",
+      "entrySha256": "FCFAB76D626A07C836275A18F6B7806C5594BC644825E70EA735CABB0D8DFEB4"
+    },
+    {
+      "module": "alarm_handler",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_alarm_handler.cs",
+      "sha256": "47C0D57E6AD3BE4855BC1D3F83FF25848B3414396CC70CB26433763BFFCDD6BF",
+      "entrySha256": "9A175AE0B4E25B4E8D44ABAE4E9F58710022CE223A2B385B159D99675AD084A2"
+    },
+    {
+      "module": "diameter_etcp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_etcp_sup.cs",
+      "sha256": "608CE8CB013491DFF6ABD934348C98EF312E30C7A252F308F83215ACC4DC0FCE",
+      "entrySha256": "7FCA7CC1475CB32AD0210C2AADB732793808957CA14BCACE69F5BC3E7C19F8BF"
+    },
+    {
+      "module": "diameter_sctp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_sctp_sup.cs",
+      "sha256": "080852EE43C3D1F0AFBB8BAEFC4D3BA478380426B766CFEA94E7D3169C3A4B0B",
+      "entrySha256": "7F03A2AC9701D93516BB7CF32AF2A1FB92630C7F570C38C7C4BE70FD6F76A133"
+    },
+    {
+      "module": "diameter_tcp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_tcp_sup.cs",
+      "sha256": "503ED0DB1DA990675DBDFBD8420C646E07B34C0A5A08C52CC472387D3529E796",
+      "entrySha256": "4579AB33BC450FC8ADA666DBFCF3DE4D3FD5BDCA2466DC5A4DC17BFEE142646C"
+    },
+    {
+      "module": "et",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_et.cs",
+      "sha256": "856AED9A5CB6967E4C1B8021BFE005F60823BA71B315BCD3E018DD4C6C45B10E",
+      "entrySha256": "51CD5C405BDE6448E1CC743A356DCDDEBFCCCF48DF80688EA622B67B1C8B24F2"
+    },
+    {
+      "module": "logger_config",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_logger_config.cs",
+      "sha256": "8B4757741BBC88E8659D9CE3E3DD2173C21E16DAB851EC38264E09F66DEA7D16",
+      "entrySha256": "81ECC365B2D3B4EE070238113D1D0F575CEB9120C7DC3F7849C874FE56EFE2BE"
+    },
+    {
+      "module": "megaco_misc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_misc_sup.cs",
+      "sha256": "9A10F718B82AD20F822F8E774B16569A15DCE99A42457A33C087E2B51A2DB8A9",
+      "entrySha256": "02045CC0A695AD3999CDF16163717F3D154CA3E1F60EE7D1EE1F42D1FBCA6EF2"
+    },
+    {
+      "module": "megaco_timer",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_timer.cs",
+      "sha256": "3109581F53952C71F8389EC93AD7F4C4F40B0432E698CF6238AA0E4E5BCF472E",
+      "entrySha256": "1B1E9909AFD5E52EAE1D8A39B6E1B89E49B09074CA1D332CBFAA35B0850A8B59"
+    },
+    {
+      "module": "megaco_trans_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_trans_sup.cs",
+      "sha256": "A3475EC71DBE2A5D78CCC59D5F4B0CCD762FA83E35C859296BE8B359924248EB",
+      "entrySha256": "0D8D2C54A109ACFA2F1CDB0D1F6001A4031A38158BA8264095C07C2E7F24F007"
+    },
+    {
+      "module": "mnesia_ext_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_mnesia_ext_sup.cs",
+      "sha256": "5AE1AE4EFC317E2596F8D50FCA01244141FBE9C63E3333D7708519F1B62CF3E3",
+      "entrySha256": "7E519535A4D22CDB3ED254B10D104056F0B9B6D779270876A901FEF8485EAB81"
+    },
+    {
+      "module": "snmpa_misc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpa_misc_sup.cs",
+      "sha256": "3391501F1D6011712DBFAC3CFB52D8C5680A57AEAEDF4A72FD488B042DAFFEE4",
+      "entrySha256": "56BA94969E9C8DEC5F0CF72EDB66B25EACAE5ABE457708B45EF0643E1AF67573"
+    },
+    {
+      "module": "snmpm_misc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_misc_sup.cs",
+      "sha256": "88F02FA399C686E06A03FFFF28E689070C905A44E3AF3FF090D3779EE65FCFC0",
+      "entrySha256": "D02B0C8A613B1B4CEE66D9B08A5B121DFFE068100E2DAC12D8CDC796DF84EFCC"
+    },
+    {
+      "module": "ssl_server_session_cache_db",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_server_session_cache_db.cs",
+      "sha256": "322B274AEDFFE02BF90F769D91337B598D48FAA54DE4AC895E78522B674FDB03",
+      "entrySha256": "E9A307618BD57C46546376EC2052EE8A2A4AD1AB4848C6A589BE7E152737D06F"
+    },
+    {
+      "module": "dbg_idb",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dbg_idb.cs",
+      "sha256": "BF803314BF5520A672B43BBA935253F66C88041D864A07A280036DFB252C2CCC",
+      "entrySha256": "EE27789F8710EDC42B138D7E8AC5940F57D5642A5CDA8BBE62D79565FB6C0D9C"
+    },
+    {
+      "module": "dtls_connection_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dtls_connection_sup.cs",
+      "sha256": "63C98630B63E5BE09D3AEFD07A432D6EEB0285548B770301E1F3DE2534429145",
+      "entrySha256": "EFAEE8348D714B188FF1447CAC9758D4A79F0634041F29820EE8E5B4BA4ED69E"
+    },
+    {
+      "module": "logger_filters",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_logger_filters.cs",
+      "sha256": "09073727AF6B195AB8159E6A637451BC619B1D673012A74374174B832DCAFFE5",
+      "entrySha256": "DD29141AE803037A695163E334EBE9083A1342C68A28722816FB2162B2A1EE8C"
+    },
+    {
+      "module": "logger_handler_watcher",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_logger_handler_watcher.cs",
+      "sha256": "B81A0B0B9D573FBDE519665B075560BF24907BB4A0F95659C3804A05E7A94079",
+      "entrySha256": "990B8878CB14B04CA3D7741EA9A36336B7847AAE8AAF6774501BF04851F4A045"
+    },
+    {
+      "module": "megaco_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_sup.cs",
+      "sha256": "BB0CD54D4512436EDD1C04E70089576FA96B9A101BBBE082FB87D48B7B722EF1",
+      "entrySha256": "069FBFA5362A44F32701226334CA34582AA1A3E029204328347DCECB35675D65"
+    },
+    {
+      "module": "megaco_tcp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_tcp_sup.cs",
+      "sha256": "9E707443ABB7150F967F19DE167E1041B49F94F957C0C6D8E80E8B9442D2E760",
+      "entrySha256": "7020DFE5BF14E3B42FFFF07FE0957C728FE053C088B84F7DA7B15283D628EDF9"
+    },
+    {
+      "module": "mnesia_kernel_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_mnesia_kernel_sup.cs",
+      "sha256": "ACA131706A249C1C6EA2F306ADB59F12A438CFA353AD73F00DD58C73D23B396A",
+      "entrySha256": "47552E93A747AF9B35D802A1F898B5D6E4B8730BB38FB9793DE1581006D900DD"
+    },
+    {
+      "module": "ssl_admin_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_admin_sup.cs",
+      "sha256": "FCE60CFAE3ECC252F6524EA66AB39086AE6B6F10EC1AB7069C2A1A60A06A7D3F",
+      "entrySha256": "5C21562AC44076184D652A83E3E467E9D6DCA4034DB0B94938D7FF81B4AF0039"
+    },
+    {
+      "module": "ssl_client_session_cache_db",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_client_session_cache_db.cs",
+      "sha256": "57D1570C152A6D112C017F02CC3D7564C9DD3157E4448A8C8797A6A648BC1779",
+      "entrySha256": "62DBCB309A6266506CF490D672B0637F31C922334D2DD19A2C7C4E64F774CDD9"
+    },
+    {
+      "module": "tftp_logger",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tftp_logger.cs",
+      "sha256": "3005F0F66BD02397234E885E0147C9708E9567A86E6BAB664098668B2BABBD12",
+      "entrySha256": "5602036049E2A60512A3264128BE85C4333ABE37C15997DACCF37D62E090856E"
+    },
+    {
+      "module": "tftp_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tftp_sup.cs",
+      "sha256": "45DE7985095C3B1C662D5D95F478113CFC35E379E5AAB93F1F19EAD8623A29F4",
+      "entrySha256": "1759C58BC17508A82DA900FE774B2C2122860C28C32057742683CA5F27EFB12F"
+    },
+    {
+      "module": "tls_dyn_connection_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tls_dyn_connection_sup.cs",
+      "sha256": "96F8638FA87C2CB83CC8B42DA2253764A9267A23F57B0B1F85B7B9C57B49F5E9",
+      "entrySha256": "0BACCE0A6DDB9F14B67DDE9B3089EDAEAF5619C931ABDD1E53BF38E1900BFEB7"
+    },
+    {
+      "module": "asn1ct_table",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_asn1ct_table.cs",
+      "sha256": "DB8EF0F65C9EEAA2C2C1565F96D940F49276B34186EF4C7CA0DA3A570FA9D95E",
+      "entrySha256": "4407C71425A108F8C665B51406E82F5DB03366337E369ACE0CC30D95E0BC0162"
+    },
+    {
+      "module": "diameter_misc_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_diameter_misc_sup.cs",
+      "sha256": "1BDC07BA42112111D5BCBA771EA048F35B9848DB5DFBE909CBC2B094429DBC65",
+      "entrySha256": "0CDD3B83AF2FF63F745CB8C4FC83C8FCAD71CC1ECF0C53B897938EFE025BB4FE"
+    },
+    {
+      "module": "megaco_stats",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_megaco_stats.cs",
+      "sha256": "DFE44BFAEB5FB0E1E14FB8B89060321A33272BA4603351E0814C04F6DBDD0094",
+      "entrySha256": "20001920723A664824954EAB34ABE9647E91EDA2C71CD378F1EAE7D77590C7C2"
+    },
+    {
+      "module": "mnesia_checkpoint_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_mnesia_checkpoint_sup.cs",
+      "sha256": "55E36E5628AB3B02E4CB0E0B3826B8B2FE8FD25634CCAD88B68EDFA0AD865085",
+      "entrySha256": "DED0F1C34A8EBD70070C0A6E1DBFCD0F06A3684667BB6EB2B52E538FB361CAD8"
+    },
+    {
+      "module": "random",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_random.cs",
+      "sha256": "11F305B7F53C26D87AD515ACFF6B11233695330977AC793DCB95C9ACD193E623",
+      "entrySha256": "1C96392BFA39CA42FEE021DF27BA5A997D3D01481D69E61D61D5CCD57C5E6D8B"
+    },
+    {
+      "module": "snmpm_user_default",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_snmpm_user_default.cs",
+      "sha256": "A881402DC162F360D42F093C09C2F00FE951C93C1DB43A88D4BC65D00E221B40",
+      "entrySha256": "5CF1127E09A3313669902E431A5922E2FA6B177C8C94FE4E035C30A08118F7DB"
+    },
+    {
+      "module": "ssh_client_key_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssh_client_key_api.cs",
+      "sha256": "C5BC43099F9A78BB6043632F2E9DF76CB19C74386FC395E52388270E9A1BBC85",
+      "entrySha256": "701CAD0FA9172E0973E1FDE7DDC18D07C9BD834C02F2A184ED7FFA0A754A7B55"
+    },
+    {
+      "module": "ssh_server_key_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssh_server_key_api.cs",
+      "sha256": "943933B8A83F329B1E0D0599FF40267245FCF9C27B8F38FFAEA4FBFD04AFCBC4",
+      "entrySha256": "70A4B1CE13A905B7DE7B14C2C71D5D1431D0AF3E96AE3D358C82892938C5493F"
+    },
+    {
+      "module": "ssh_sftpd_file_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssh_sftpd_file_api.cs",
+      "sha256": "550CCEEC760C33EE3B90B7E190C7A6CD46AD43A5273937A78F58CC4D3BAF23FB",
+      "entrySha256": "1D8077AAB52E1FA546EA4EBC9DB20835C0E8DF54F376DAC81A8E5E3E6D9C4E13"
+    },
+    {
+      "module": "ssl_crl_cache_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_crl_cache_api.cs",
+      "sha256": "D419B7017E23F0FC912EDFD4104D24CCD0D25C031F6AD71D7AC75A6730BCEE6E",
+      "entrySha256": "28E2CB0BE4A0DAD9950392ACD82772FE980C35836F0117C8457855DB5FB97C46"
+    },
+    {
+      "module": "ssl_dist_admin_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_dist_admin_sup.cs",
+      "sha256": "6B8AA3B5D9C3C479651771C0FE87C14ADDF004DAC9E62C9FB40F0F9AD058C45E",
+      "entrySha256": "2D7474CA9A80C334B5AE288D71F02BBD6811B2CC676ED358490DACEF80227F08"
+    },
+    {
+      "module": "ssl_session_cache_api",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_ssl_session_cache_api.cs",
+      "sha256": "B64BF2AB804A20C9837A5364B9FD25BC8923059A4113A82CEC2FAD7D52134698",
+      "entrySha256": "4847C6886773EFF908846F271A1C62E0B664FC1ECAB61C7F0ADDE1E87EFA6B4F"
+    },
+    {
+      "module": "tftp_app",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_tftp_app.cs",
+      "sha256": "2B3D4CD29BF5D9A1E07DD5ADB1953FE3FA5856A4734F68B84B6220864BC12AE7",
+      "entrySha256": "2956B92202FF9AD77E9ABC63E2BEE1AD241A04E632A00BAE1066395B3B33508A"
+    },
+    {
+      "module": "wxDataObject",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_wxDataObject.cs",
+      "sha256": "3FC74428E0FEFAD27F8FD91CAF3FE6C9B6FF64F304E37B5C2DECBE60AA286346",
+      "entrySha256": "D3D8FEDCC4CC7F1093300B3EC303BB4AC866244D87530187B87798782CDE6723"
+    },
+    {
+      "module": "asn1ct_eval_ext",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_asn1ct_eval_ext.cs",
+      "sha256": "8DD34156EB3B36FAFF7E2BDE13D6C214D621A20F7E57A712B4B9D4EA6C0D7EE3",
+      "entrySha256": "34C5D6EB6D41FD6DA221E30925A088FC536C53EBE8C30A46CFF96AED8F21EFBA"
+    },
+    {
+      "module": "beam_bounds",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_bounds.cs",
+      "sha256": "5A087F42D85B5A9233ADA83DDC180AA7640B72C6B68B94BEE8B93B508D0BF99E",
+      "entrySha256": "CC5B29414EDAE73714ECFB8C28789B39E3737901C056A2EE9F6E636ED5661948"
+    },
+    {
+      "module": "core_lib",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_core_lib.cs",
+      "sha256": "FD850BB6B1D5386EB1D953400383138866D1CF0ACB9E7ACDC64D11D91F9930B3",
+      "entrySha256": "42BB1D6CCC13E7BBAC3BD387442E8256BB5244B164768CF19E4E89DB4D15555D"
+    },
+    {
+      "module": "dtls_listener_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_dtls_listener_sup.cs",
+      "sha256": "37ED46B79C3EAFD82D34668AD2B7B543F57D289655843CAB597A23A56E17C205",
+      "entrySha256": "13EEA8048600654F1B5BE5890A31C1D8499470DD0A68AEC0D83F113111AFA0A2"
+    },
+    {
+      "module": "eunit_autoexport",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_eunit_autoexport.cs",
+      "sha256": "6DF3CEE3333B47E7A04D2C7A1092C253C072B903A0527DC38C5226F2EB831ABB",
+      "entrySha256": "CB1745F1B7CF7AC60CC9C89D03DA7E800C621232EACEDE707A451C9659B8FA08"
+    },
+    {
+      "module": "eunit_striptests",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_eunit_striptests.cs",
+      "sha256": "1A8C3DF4D81B4B60B434DEF5460D4B603A510828BA546274FD5F7D774A559E64",
+      "entrySha256": "560B600960281251F4C45567E2C4450385EB0B491F3E9700002C37CE33E613AF"
+    },
+    {
+      "module": "inets_sup",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_inets_sup.cs",
+      "sha256": "C7931BA15431E8F7D0290E52AECB1B89690D2001C334D2236369B472532B38FA",
+      "entrySha256": "6B6E3C42E943F3F8E113FC7C67155D4FDC9AF5051676FABE5E3D6008B9CA37C9"
+    },
+    {
+      "module": "reltool_fgraph",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_reltool_fgraph.cs",
+      "sha256": "119EC0D92A62AEDFD6A83B9F8935DDC60C3900BD190AF3F5B5B5713D9A634B2B",
+      "entrySha256": "3751ACDDB9A271542CB85BC69CBA3467D9B65F1E2418C12D54CFC1D812B9DE4E"
+    },
+    {
+      "module": "sys_core_fold_lists",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_sys_core_fold_lists.cs",
+      "sha256": "31D0A9FDE99D2EF1CFCC305C0F39D7E7EFF1631AEA0F25F7D0FC888D8FEE72F5",
+      "entrySha256": "24DFD2238258EDD301F2477ADC014972E61B03053E03944C543C8CD2BFAE7CD1"
+    },
+    {
+      "module": "xmerl_sax_old_dom",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_xmerl_sax_old_dom.cs",
+      "sha256": "1F4D6F23299153AADDE60F3F29BD6EAC635841055320B18DD96DF108745D30FB",
+      "entrySha256": "17DB7B079AA5870CF86A01363EE9CF81819382B4F756B6462B1ABB6A8448A7C3"
+    },
+    {
+      "module": "xmerl_sax_simple_dom",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_xmerl_sax_simple_dom.cs",
+      "sha256": "0AD6E6667316A4DC811E8FE0622CD334C4E1B972E8879EB53389D4C0743198DC",
+      "entrySha256": "F1A06F9E45DB9DA074522697FE3A196FB08E39328C34576695B794358AAC66E6"
+    }
+  ],
+  "shared": [
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpCatalog.cs",
+      "sha256": "DEA3C6A153A17C91ADA6481D2D981129167211E04856D4E23D26D2755319A6CB"
+    },
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpTerms.cs",
+      "sha256": "216C4EF6C714D63BC4E3B84C1B3042C6CE2DBCCAD016449B2C1A53DA7C072E3C"
+    },
+    {
+      "path": "src/Runtime/Erlang.Runtime.Core/Modules/DirectOtpModuleNames.cs",
+      "sha256": "93D5272A534774B89DBBB421A916822447FE44ACBF90574ABD922EDC44BFF1DA"
+    }
+  ]
+}

@@ -45,7 +45,7 @@ internal static class DirectOtpServiceNames
     internal const string GetValue = "get_value";
 
     internal static bool Library(string name) => name is EventModule or ErrorLoggerModule or TimerModule
-        or ProplistsModule or TreesModule or Persistent || DirectOtpServerNames.Library(name)
+        or ProplistsModule or TreesModule or Persistent or DirectOtpDataNames.Strings || DirectOtpServerNames.Library(name)
         || DirectOtpLibraryNames.Library(name) || DirectOtpCompilerNames.Library(name);
 
     internal static bool Intrinsic(string key) => key is LessCall or ExactCall or NotCall or AppendCall or SetElement

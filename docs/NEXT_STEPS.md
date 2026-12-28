@@ -1,5 +1,7 @@
 # Next steps
 
+Reproduce the [cold and unreserved list deltas](validation/part-2750/DIAGNOSTICS.md) without preloading the caller. Trace allocation and collection before the first differing charge. Verify read_concurrency through both ETS metadata queries and recheck the [controller routes](validation/part-2750/services/README.md).
+
 Check [PR 176](https://github.com/develmax/Erlang.Net/pull/176) at its current commit. Replay the [Part 2749 promotion and cleanup probes](validation/part-2749/README.md) after changes to the collector, stack, driver or source selection. Compare the archive, scan, file and default logger configurations using actual registrations and managed-only startup. Extend the compiler, archive and list providers with the original BEAM retained as an explicit alternative.
 
 Use the [current tuple validation](validation/part-2748/tuple-heap/README.md) for guest tuple identity, physical heap limits and the latest Windows results. Verify the actual PR head and main before continuing. Reproduce the segmented 80-word allocation with a guest caller. Preserve the observed total, peak and shared charges when comparing it with the contiguous control.

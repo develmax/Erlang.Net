@@ -20,6 +20,13 @@ internal static class PrimFileWindowsPaths
     {
         path = string.Empty;
         error = PrimFileWindowsNames.Invalid;
+
+        return Decode(term, out string name) && Full(name, out path, out error);
+    }
+
+    internal static bool Decode(Term term, out string name)
+    {
+        name = string.Empty;
         if (term is not BitString { IsBinary: true } binary) return false;
         byte[] bytes = binary.ToArray();
         if (bytes.Length < 2 || bytes.Length % 2 != 0) return false;
@@ -36,7 +43,9 @@ internal static class PrimFileWindowsPaths
         }
         if (firstNull < 0) return false;
 
-        return Full(new string(chars, 0, firstNull), out path, out error);
+        name = new string(chars, 0, firstNull);
+
+        return true;
     }
 
     internal static bool Full(string input, out string path, out string error)

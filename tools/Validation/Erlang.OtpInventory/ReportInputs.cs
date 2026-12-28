@@ -40,8 +40,9 @@ internal sealed record ReportInputs(
         var registrations = selections.Runtime.Concat(selections.Managed).Concat(selections.Host)
             .Concat(selections.Readiness).Concat(selections.Catalog).ToHashSet(StringComparer.Ordinal);
         var exports = capture.Modules.SelectMany(m => m.Exports.Select(signature => $"{m.Name}:{signature}")).ToHashSet(StringComparer.Ordinal);
-        if (registrations.Except(exports).Any())
-            throw new InvalidDataException(InventoryDiagnostics.RuntimeOnly);
+        string[] unexpected = Sorted(registrations.Except(exports));
+        if (unexpected.Length > 0)
+            throw new InvalidDataException(InventoryDiagnostics.RuntimeOnly(unexpected));
         var plan = new DependencyPlan(capture.Modules, registrations);
         var prepared = await BeamProbe.Capture(files.Images);
 

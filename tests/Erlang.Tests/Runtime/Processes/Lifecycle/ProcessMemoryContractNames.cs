@@ -13,6 +13,12 @@ internal static class ProcessMemoryContractNames
     internal const string CallbackFree = "YoungFreeWords";
     internal const string CallbackMinimum = "min_heap_size";
     internal const string IdentityCase = "runtime/process-info/duplicate-keys-and-owned-dictionary-identity";
+    internal const string HostDictionaryCase = "runtime/process-dictionary/host-bifs-use-otp-bucket-order";
+    internal const string DictionaryCalls = "dictionary_host_calls";
+    internal const string DictionaryExpected = "dictionary_host_expected";
+    internal const int DictionaryCallCount = 1635;
+    internal const int DictionaryInfoCount = 314;
+    internal const int DictionaryHomeSlots = 8;
     internal const string DictionaryCase = "runtime/process-dictionary/full-entries-and-bucket-order";
     internal const string SnapshotCase = "runtime/copying-gc/spawn-root-handoff-and-dictionary-snapshot";
     internal const string EraseCase = "runtime/copying-gc/erase-promoted-pairs-and-young-contraction";

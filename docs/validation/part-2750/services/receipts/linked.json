@@ -1,0 +1,40 @@
+{
+  "mode": "Linked",
+  "inputs": {
+    "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3",
+    "Erlang.Runtime.Beam.dll": "de1a63843c9d960cdcfa6cc399f88ac1bc832c3c6205d67bc776296d1d54ddc8",
+    "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+    "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+    "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+    "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+    "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2"
+  },
+  "fixtures": {
+    "disk_reader_contract.etf": "86eba629b11c1f5a46c390330cb48552630b26032a32bce04d8f112523f668a5",
+    "disk_service_contract.etf": "e3c114ad90d0cfb9686e83d75c433515c04373d262d864fc45b25ab7e8b03c2a",
+    "kernel_safe_environment.etf": "821a219099e5c4bffcfc72b59bcd690d0e67060a231d7bbdb323a7aecefab750",
+    "kernel_safe_controller.etf": "501cd4b141b98f476fc6e6b9c334a5c9cb37790380c6ac03fd0137fd98749ebe",
+    "kernel_safe_owners.etf": "9157736f97cf117da70fdbd73435c7926826d6dc7ab57d690e01c9ea0e7389e0",
+    "init_embedded_arguments.etf": "a18da462887171d47f47de817f0cf6c2b64a8a483284e03e133ceaaba0206ac8"
+  },
+  "routes": {
+    "Managed": [
+      "disk_reader_contract",
+      "disk_service_contract",
+      "kernel_safe_owners",
+      "kernel_safe_environment",
+      "kernel_safe_controller"
+    ],
+    "Beam": [
+      "disk_reader_contract",
+      "disk_service_contract",
+      "kernel_safe_owners"
+    ]
+  },
+  "controller": "4d8985e3607499ac723d056f9c86926e574bbb37102696c16e3708ba56e7ef86",
+  "pins": "c71cb90c90ee16fee252edcb400249a975c177d26d77da189f44c890495fbd4c",
+  "otp": "29.2.1",
+  "source": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "verifiedTag": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "runner": "3698ffeebfe440b77ae2576266e86b9dcc99751c690baf109dd4e5d89d24ab47"
+}

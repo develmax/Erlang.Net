@@ -9,7 +9,7 @@ internal static class DirectOtpProgram
     {
         if (args is [N.Inspect, var sourceRoot, var inspection])
             return DirectOtpInspection.Run(sourceRoot, inspection);
-        if (args is not ([N.Generate, _, _] or [N.Check or N.Reject or N.RejectLinked or N.RejectTraversal or N.RejectControl or N.RejectService or N.RejectServer or N.RejectManager or N.RejectLibrary or N.RejectCompiler, _]))
+        if (args is not ([N.Generate, _, _] or [N.Check or N.Reject or N.RejectLinked or N.RejectTraversal or N.RejectControl or N.RejectService or N.RejectServer or N.RejectManager or N.RejectLibrary or N.RejectCompiler or N.RejectData, _]))
         {
             Console.Error.WriteLine(D.Usage);
 
@@ -27,6 +27,8 @@ internal static class DirectOtpProgram
                 return DirectOtpLinkedChecks.Run(root, plans[DirectOtpProfile.Linked]);
             case N.RejectTraversal:
                 return DirectOtpTraversalChecks.Run(root, plans[DirectOtpProfile.Traversal], DirectOtpProfile.Traversal);
+            case N.RejectData:
+                return DirectOtpTraversalChecks.Run(root, plans[DirectOtpProfile.Data], DirectOtpProfile.Data);
             case N.RejectCompiler:
                 return DirectOtpTraversalChecks.Run(root, plans[DirectOtpProfile.Compiler], DirectOtpProfile.Compiler);
             case N.RejectLibrary:
@@ -66,7 +68,7 @@ internal static class DirectOtpProgram
         var dependencies = Directory.EnumerateFiles(Path.Combine(root, N.CompilerGenerator), "*" + N.GeneratedExtension)
             .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
             .Concat(Enum.GetValues<DirectOtpProfile>().Select(DirectOtpPlan.InputFile))
-            .Concat([N.RuntimeFrame, N.RuntimeLibrary, N.RuntimeManager, N.RuntimeServer, N.RuntimeControl, N.RecordPass, N.RecordSource, N.RuntimeTraversal, N.RuntimeClosure, N.CompilerEntry, N.CompilerParser, N.CompilerPredefined, N.CompilerPredefinedSource, N.RuntimeFailure])
+            .Concat([N.RuntimeCompilerBinary, N.RuntimeBinary, N.RuntimeBinaryLayout, N.RuntimeFrame, N.RuntimeLibrary, N.RuntimeManager, N.RuntimeServer, N.RuntimeControl, N.RecordPass, N.RecordSource, N.RuntimeTraversal, N.RuntimeClosure, N.CompilerEntry, N.CompilerParser, N.CompilerPredefined, N.CompilerPredefinedSource, N.RuntimeFailure])
             .Order(StringComparer.Ordinal)
             .Select(path => new
             {
@@ -75,7 +77,7 @@ internal static class DirectOtpProgram
             });
         var report = new
         {
-            Format = 9,
+            Format = 10,
             plan.Otp,
             plan.Commit,
             GeneratorInputs = dependencies,
@@ -114,7 +116,11 @@ internal static class DirectOtpProgram
             CompilerModuleCount = emitter.CompilerModules.Count,
             CompilerFunctionCount = emitter.CompilerModules.Sum(module => module.Functions.Length),
             CompilerHelperCount = emitter.CompilerModules.Sum(module => module.Closure!.PrivateFunctions.Length),
-            emitter.CompilerModules
+            emitter.CompilerModules,
+            DataModuleCount = emitter.DataModules.Count,
+            DataFunctionCount = emitter.DataModules.Sum(module => module.Functions.Length),
+            DataHelperCount = emitter.DataModules.Sum(module => module.Closure!.PrivateFunctions.Length),
+            emitter.DataModules
         };
         string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 

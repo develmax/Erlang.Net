@@ -41,6 +41,7 @@ internal static partial class HibernateFramesChecks
                         A(Arena.StackSize),
                         A(Arena.HeapSize),
                         A(Arena.Total),
+                        A(Arena.Collection),
                         A(Budget.Minimum)
                     )
                 );
@@ -52,6 +53,10 @@ internal static partial class HibernateFramesChecks
                 // the pre-wake bound and the minimum after the first allocate.
                 int compact = (int)((Integer)Item(fields, Arena.HeapSize)).Value;
                 Require(compact <= 20);
+                // Six cons words, the exit frame and four reserved words.
+                // The empty lambda is stored once in the sealed image.
+                Equal(I(11), I(compact));
+                Equal(I(6), Item(Item(fields, Arena.Collection), Arena.HeapSize));
                 Equal(I(compact), Item(fields, Arena.Total));
                 var heap = Property(child, Collector.Heap);
 

@@ -13,7 +13,25 @@ internal sealed partial class DirectOtpTraversalFunction
 
     private string Operand(object node)
     {
-        if (node is not object[] fields || fields is not ([N.Variable, _, _] or [N.Integer, _, _]))
+        if (graph.Module == DirectOtpUtilityNames.NameServer && node is object[] ascii
+            && ascii is [T.Operator, _, S.Add or S.Subtract, object[] digit, object[] step]
+            && digit is [T.Character, _, long character] && character is >= '0' and <= '9' && step is [N.Integer, _, 1L])
+            return "Term.I(" + Number(character + (ascii[2] is S.Add ? 1 : -1)) + ")";
+        if (graph.Module == DirectOtpCallTypeNames.Module && node is object[] signed
+            && signed is [T.Operator, _, S.Subtract, object[] literal] && literal is [N.Integer, _, long magnitude] && magnitude >= 0)
+            return code.Render(Value(signed));
+        if (graph.Compiler && !graph.Data && node is object[] edge
+            && edge is [T.Operator, _, S.Subtract, object[] shift, .. var delta]
+            && ConstantPower(shift, out long power)
+            && (delta.Length == 0 || delta is [object[] offset] && offset is [N.Integer, _, 1L]))
+        {
+            long endpoint = delta.Length == 0 ? -power : power - 1;
+
+            return "Term.I(" + Number(endpoint) + ")";
+        }
+        if (node is not object[] fields || fields is not ([N.Variable, _, _] or [N.Integer, _, _])
+            && !(graph.Data && fields is [T.Character, _, _])
+            && !(graph.Compiler && !graph.Data && AssemblerZero(fields)))
             throw Unsupported(node);
 
         return code.Render(Value(node));
@@ -26,6 +44,12 @@ internal sealed partial class DirectOtpTraversalFunction
         bool evaluate = false
     )
     {
+        if (!evaluate && comparison == T.Equal && graph.Module is DirectOtpUtilityNames.NameServer or DirectOtpUtilityNames.Versions)
+        {
+            calls.Add(T.Comparison);
+
+            return Operand(left) + ".NumericEquals(" + Operand(right) + ")";
+        }
         (string operationName, string condition) = comparison switch
         {
             C.Greater => (C.GreaterCall, " > 0"),
@@ -39,10 +63,48 @@ internal sealed partial class DirectOtpTraversalFunction
             graph.ReversedBounds = true;
         calls.Add(operationName);
 
+        if (!evaluate && graph.Module == DirectOtpCallTypeNames.Module && comparison == C.AtMost
+            && left is object[] length && length is [N.Call, _, object[] remote, var inputs]
+            && remote is [N.Remote, _, object[] owner, object[] method]
+            && owner is [N.Literal, _, N.Erlang] && method is [N.Literal, _, DirectOtpSsaNames.Length]
+            && P.Each(inputs).ToArray() is [object[] list] && list is [N.Variable, _, _]
+            && right is object[] limit && limit is [N.Integer, _, long maximum]
+            && maximum is >= 0 and <= DirectOtpCallTypeNames.MaximumSpawnRequestArity)
+        {
+            // A bounded length guard needs only this many cons cells and a nil tail.
+            // An improper list must fail the guard even if its prefix fits the bound.
+            calls.Add(DirectOtpLibraryNames.LengthCall);
+            string shape = "Nil";
+            for (int index = 0; index < maximum; index++)
+                shape = "Nil or Cons { Tail: " + shape + " }";
+
+            return "(" + Operand(list) + " is " + shape + ")";
+        }
+        if (graph.Compiler && !evaluate && left is object[] first && first is [N.Call, _, _, _]
+            && right is object[] second && second is [N.Call, _, _, _])
+        {
+            string a = Fresh();
+            string b = Fresh();
+
+            return "(" + GuardMap(first, a) + " && " + GuardMap(second, b) + " && "
+                + a + ".Entries.Count.CompareTo(" + b + ".Entries.Count)" + condition + ")";
+        }
         if (evaluate && graph.Compiler)
             return code.Render(Value(left)) + ".CompareTo(" + code.Render(Value(right)) + ")" + condition;
 
         return Operand(left) + ".CompareTo(" + Operand(right) + ")" + condition;
+    }
+
+    private string GuardMap(object[] call, string local)
+    {
+        if (call is not [N.Call, _, object[] remote, var args]
+            || remote is not [N.Remote, _, object[] module, object[] name]
+            || module is not [N.Literal, _, N.Erlang] || name is not [N.Literal, _, K.MapSize]
+            || P.Each(args).ToArray() is not [object[] value] || value is not [N.Variable, _, _])
+            throw Unsupported(call);
+        calls.Add(K.MapSizeCall);
+
+        return Operand(value) + " is MapTerm " + local;
     }
 
     private string Guard(object test)
@@ -61,11 +123,33 @@ internal sealed partial class DirectOtpTraversalFunction
 
                 return "(" + Operand(value) + " is TupleTerm { Items.Count: " + Number(count) + " } " + tuple
                     + " && " + tuple + ".Items[0] is Atom { Name: " + emitter.Atom(record) + " })";
+            case [T.Operator, _, K.Unequal, object[] x, object[] y] when graph.Module == DirectOtpXmlNames.Validate
+                && x is [N.Variable, _, _] && y is [N.Literal, _, string omitted]:
+                calls.Add(K.UnequalCall);
+
+                return Operand(x) + " is not Atom { Name: " + emitter.Atom(omitted) + " }";
+            case [T.Operator, _, T.Equal, object[] x, object[] y] when graph.Module == DirectOtpXmlNames.Validate
+                && y is [N.Integer, _, 0L] && Remote(
+                    x,
+                    N.Erlang,
+                    DirectOtpSsaNames.Length,
+                    out var input
+                )
+                && input is [object[] list] && list is [N.Variable, _, _]:
+                calls.Add(T.Comparison);
+                calls.Add(DirectOtpLibraryNames.LengthCall);
+
+                return Operand(list) + " is Nil";
             case [T.Operator, _, DirectOtpCompilerNames.Unequal, object[] x, object[] y] when graph.Compiler
                 && x is [N.Variable, _, _] && y is [N.Variable, _, _]:
                 calls.Add(DirectOtpCompilerNames.UnequalCall);
 
                 return Operand(x) + ".CompareTo(" + Operand(y) + ") != 0";
+            case [N.Call, _, object[] ranged, var arguments] when (graph.Data || graph.Module == DirectOtpCallTypeNames.Module)
+                && ranged is [N.Remote, _, object[] owner, object[] function]
+                && owner is [N.Literal, _, N.Erlang] && function is [N.Literal, _, N.IntegerGuard]
+                && P.Each(arguments).ToArray() is [object[] value, var lower, var upper] && value is [N.Variable, _, _]:
+                return IntegerRange(value, lower, upper);
             case [N.Call, _, object[] remote, var arguments] when remote is [N.Remote, _, object[] owner, object[] function]
                 && owner is [N.Literal, _, N.Erlang] && function is [N.Literal, _, N.IntegerGuard]
                 && P.Each(arguments).ToArray() is [object[] value] && value is [N.Variable, _, _]:
@@ -102,6 +186,17 @@ internal sealed partial class DirectOtpTraversalFunction
                 return Operand(term) + pattern;
             case [N.Variable, _, _] when graph.Library:
                 return Operand(row) + " is Atom { Name: ErlangBooleanAtoms.True }";
+            case [T.Operator, _, S.Exact, object[] x, object[] y] when graph.Compiler && !graph.Data
+                && x is [N.Call, _, _, _] && y is [N.Integer, _, 0L]:
+                calls.Add(S.ExactCall);
+                string map = Fresh();
+
+                return "(" + GuardMap(x, map) + " && " + map + ".Entries.Count == 0)";
+            case [T.Operator, _, S.Exact, object[] x, object[] y] when graph.Compiler
+                && x is [N.Variable, _, _] && y is [N.Map, _, var entries] && !P.Each(entries).Any():
+                calls.Add(S.ExactCall);
+
+                return Operand(x) + " is MapTerm { Entries.Count: 0 }";
             case [T.Operator, _, S.Exact or T.ExactMismatch, object[] x, object[] y] when graph.Compiler
                 && x is [N.Variable, _, _] && y is [N.EmptyList, _]:
                 calls.Add(row[2] is S.Exact ? S.ExactCall : T.ExactComparison);
@@ -113,16 +208,19 @@ internal sealed partial class DirectOtpTraversalFunction
                 && (op is [T.Operator, _, DirectOtpManagerNames.And, _, _]
                     || graph.Compiler && op is [T.Operator, _, DirectOtpManagerNames.Remainder, _, _]):
                 return IntegerTest(op, literal, row[2] is S.Exact);
-            case [T.Operator, _, T.ExactMismatch, object[] x, object[] y] when graph.Library && y is [N.Integer, _, _]:
+            case [T.Operator, _, T.ExactMismatch, object[] x, object[] y] when graph.Library
+                && (y is [N.Integer, _, _] || graph.Data && y is [T.Character, _, _]):
                 calls.Add(T.ExactComparison);
 
                 return "!" + Operand(x) + ".Equals(" + Operand(y) + ")";
-            case [T.Operator, _, S.Exact, object[] x, object[] y] when graph.Library && y is [N.Integer, _, _]:
+            case [T.Operator, _, S.Exact, object[] x, object[] y] when graph.Library
+                && (y is [N.Integer, _, _] || graph.Data && x is [N.Variable, _, _] && y is [T.Character, _, _]):
                 calls.Add(S.ExactCall);
 
                 return Operand(x) + ".Equals(" + Operand(y) + ")";
             case [T.Operator, _, T.Equal, object[] x, object[] y] when graph.Library
-                && x is [N.Variable, _, _] && y is [N.Variable, _, _]:
+                && x is [N.Variable, _, _]
+                && (y is [N.Variable, _, _] || graph.Data && y is [T.Character or N.Integer, _, _]):
                 calls.Add(T.Comparison);
 
                 return Operand(x) + ".CompareTo(" + Operand(y) + ") == 0";
@@ -162,6 +260,8 @@ internal sealed partial class DirectOtpTraversalFunction
                 calls.Add(C.AndAlsoCall);
 
                 return code.JoinConditions([Guard(left), Guard(right)], "&&", 2);
+            case [T.Operator, _, DirectOtpAssemblerNames.GeneratedAnd, _, _] when graph.Compiler && !graph.Data:
+                return AssemblerRecordGuard(row);
             case [T.Operator, _, string op, var left, var right]:
                 return Compare(op, left, right);
             default:
@@ -189,6 +289,8 @@ internal sealed partial class DirectOtpTraversalFunction
 
     private DirectOtpValue Bind(object[] target, object source, int position)
     {
+        if (graph.Data)
+            graph.ObserveTupleMatch(target, source, variables);
         var value = Store(Value(source));
         var conditions = new List<string>();
         var matcher = new DirectOtpPattern(

@@ -53,39 +53,6 @@ internal static class ListBasicOperations
         return Term.A(listLength >= suffixLength && ListOperations.NthTail(Term.I(listLength - suffixLength), list).Equals(suffix) ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False);
     }
 
-    public static Term Sublist(Term list, Term length, Term? start = null)
-    {
-        if (start is not null)
-        {
-            if (start is not Integer index || index.Value < 1)
-                throw new ErlangException(ErlangErrorReasons.FunctionClause);
-            BigInteger position = index.Value;
-            while (position >= 2)
-            {
-                if (list is Nil)
-                    return Nil.Value;
-                if (list is not Cons cell)
-                    throw new ErlangException(ErlangErrorReasons.FunctionClause);
-                list = cell.Tail;
-                position--;
-            }
-        }
-        if (list is not (Cons or Nil) || length is not Integer count || count.Value < 0)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
-        BigInteger remaining = count.Value;
-        var output = new List<Term>();
-        while (remaining > 0 && list is Cons cell)
-        {
-            output.Add(cell.Head);
-            list = cell.Tail;
-            remaining--;
-        }
-        if (remaining > 0 && list is not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
-
-        return Cons.From(output);
-    }
-
     public static Term Extreme(Term list, bool maximum)
     {
         if (list is not Cons first)

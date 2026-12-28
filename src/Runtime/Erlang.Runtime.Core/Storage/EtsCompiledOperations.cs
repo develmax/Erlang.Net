@@ -76,7 +76,7 @@ internal static class EtsCompiledOperations
                 entryList = cursor;
                 entryAccumulator = result;
                 reductions = 0;
-                await Task.Yield();
+                await EtsScanWork.Pause(context, ProcessSchedulingLimits.CooperativeSlice);
                 continue;
             }
             MatchSpecResult match = execution.RunCompiled638(context, cell.Head);
@@ -84,6 +84,9 @@ internal static class EtsCompiledOperations
             cursor = cell.Tail;
         }
         if (cursor is not Nil) throw new EtsCompiledRunFailure(entryList, resource, entryAccumulator);
+
+        // erl_db.c ets_match_spec_run_r_3 uses BIF_RET2 only on a proper tail.
+        EtsScanWork.Charge(context, reductions);
 
         return result;
     }

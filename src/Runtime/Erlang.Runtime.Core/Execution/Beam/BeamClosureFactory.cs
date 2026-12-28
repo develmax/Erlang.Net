@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace Erlang;
 
-internal static class BeamClosureFactory
+internal static partial class BeamClosureFactory
 {
     private static readonly ConditionalWeakTable<FunctionTerm, BeamClosureBinding> bindings = new();
 
@@ -27,14 +27,7 @@ internal static class BeamClosureFactory
         BeamLambdaEntry lambda = code.Lambdas[tableIndex];
         IReadOnlyList<Term> captured = Array.AsReadOnly(environment.ToArray());
         BeamLinkedFunction target = code.Functions.Single(function => function.EntryLabel == lambda.Label);
-        var identity = new LocalFunctionIdentity(
-            Term.A(code.Structure.Atoms[1]!),
-            Term.A(code.Structure.Atoms[lambda.FunctionAtomIndex]!),
-            lambda.StoredIndex,
-            lambda.OldUniqueness,
-            BeamChecksumReader.Read(code),
-            tableIndex
-        );
+        var identity = Identity(code, tableIndex);
         LocalFunctionIdentity? first = legacyIdentity ?? entries?.GetCanonicalIdentityForHash(identity, lambda.TotalArity - lambda.FreeVariables);
         if (first is not null)
             identity = identity with { OldUnique = first.OldUnique, LegacyIndex = first.OldIndex };

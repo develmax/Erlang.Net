@@ -1,0 +1,1074 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "initialCaptureSha256": "79E427D6BB392F36FBD7951FAD75680787F6BDEBA6F5E307DD3974996EDFD3B3",
+  "firstAdmission": {
+    "managedDiagnosticSha256": "8E2FC73832232CDE2E082FABE45F4A1F1438A0B3F436D68A713C11B0589A2E14",
+    "beamDiagnosticSha256": "8E2FC73832232CDE2E082FABE45F4A1F1438A0B3F436D68A713C11B0589A2E14",
+    "result": "badarg",
+    "operation": "ExternalTermFormat.Reader.Read",
+    "format": "NEW_FUN_EXT",
+    "cause": "The default decoder has no local function factory. The capture retains local funs in expected guest exception terms.",
+    "disposition": "The validation runner supplies factories for one decode. Local funs are inert. The default runtime decoder keeps its previous policy."
+  },
+  "comparisons": [
+    {
+      "version": "First replay after admitting the callback terms",
+      "captureSha256": "79E427D6BB392F36FBD7951FAD75680787F6BDEBA6F5E307DD3974996EDFD3B3",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "E7C332705CFF0F57D22DCEB1E1E6B53E4624FAB693C0B4DA0ACA556D29041415",
+          "calls": 6257,
+          "passed": 6191,
+          "valuesOrReasons": 6257,
+          "guestExceptions": 420,
+          "completeStacks": 354,
+          "differingEntries": [
+            {
+              "module": "beam_bounds",
+              "function": "bounds",
+              "arity": 2,
+              "total": 108,
+              "passed": 107,
+              "results": 108,
+              "exceptions": 37,
+              "traces": 36
+            },
+            {
+              "module": "core_lib",
+              "function": "is_var_used",
+              "arity": 2,
+              "total": 171,
+              "passed": 162,
+              "results": 171,
+              "exceptions": 74,
+              "traces": 65
+            },
+            {
+              "module": "eunit_autoexport",
+              "function": "parse_transform",
+              "arity": 2,
+              "total": 91,
+              "passed": 77,
+              "results": 91,
+              "exceptions": 42,
+              "traces": 28
+            },
+            {
+              "module": "eunit_striptests",
+              "function": "parse_transform",
+              "arity": 2,
+              "total": 91,
+              "passed": 77,
+              "results": 91,
+              "exceptions": 48,
+              "traces": 34
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "size",
+              "arity": 1,
+              "total": 20,
+              "passed": 4,
+              "results": 20,
+              "exceptions": 16,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "foreach",
+              "arity": 2,
+              "total": 6,
+              "passed": 2,
+              "results": 6,
+              "exceptions": 4,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "foldl",
+              "arity": 3,
+              "total": 3,
+              "passed": 1,
+              "results": 3,
+              "exceptions": 2,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "map",
+              "arity": 2,
+              "total": 6,
+              "passed": 2,
+              "results": 6,
+              "exceptions": 4,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 2,
+              "total": 3,
+              "passed": 2,
+              "results": 3,
+              "exceptions": 1,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 3,
+              "total": 4,
+              "passed": 3,
+              "results": 4,
+              "exceptions": 1,
+              "traces": 0
+            }
+          ],
+          "mismatches": [
+            {
+              "Module": "beam_bounds",
+              "Function": "bounds",
+              "args": "[bnot,{x,1.0}]",
+              "expected": "{exception,error,badarith,[{erlang,'-',[x],[{error_info,#{module=>erl_erts_errors}}]},{beam_bounds,bounds,2,[{file,[98,101,97,109,95,98,111,117,110,100,115,46,101,114,108]},{line,546}]}]}",
+              "actual": "{exception,error,badarith,[{erlang,'-',[x],[{error_info,#{module=>erl_erts_errors}}]},{beam_bounds,inf_neg,1,[{file,[98,101,97,109,95,98,111,117,110,100,115,46,101,114,108]},{line,546}]},{beam_bounds,bounds,2,[{file,[98,101,97,109,95,98,111,117,110,100,115,46,101,114,108]},{line,53}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[x,{c_letrec,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-anonymous-8-',[unknown,x],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[x,{c_fun,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-anonymous-1-',[unknown,x],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[x,{c_binary,[],[unknown]}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-anonymous-1-',[unknown,x],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[y,{c_letrec,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-anonymous-8-',[unknown,y],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[y,{c_fun,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-anonymous-1-',[unknown,y],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[y,{c_binary,[],[unknown]}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-anonymous-1-',[unknown,y],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[z,{c_letrec,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_expr/2-anonymous-8-',[unknown,z],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,89}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[z,{c_fun,[],[unknown],{c_var,[],x}}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_var_list/2-anonymous-1-',[unknown,z],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,180}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]},{core_lib,vu_expr,2,[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,74}]}]}"
+            },
+            {
+              "Module": "core_lib",
+              "Function": "is_var_used",
+              "args": "[z,{c_binary,[],[unknown]}]",
+              "expected": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-inlined-0-',[unknown],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}",
+              "actual": "{exception,error,function_clause,[{core_lib,'-vu_seg_list/2-anonymous-1-',[unknown,z],[{file,[99,111,114,101,95,108,105,98,46,101,114,108]},{line,124}]},{lists,any,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2349}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "step",
+              "args": "[[node_a,node_b],[{node_a,node_b}]]",
+              "expected": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},{0,0}],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{reltool_fgraph,composition,[{7.374832613109093,19.852342679287165},{0,0}],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,point_attraction,4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,136}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "step",
+              "args": "[[node_a,node_b],[{node_a,node_b}],bad]",
+              "expected": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},bad],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{reltool_fgraph,composition,[{7.374832613109093,19.852342679287165},bad],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,point_attraction,4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,136}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,[node_a,node_b]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,[node_a,node_b]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foldl",
+              "args": "[bad,0,[node_a,node_b]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[#Fun<21/1>,[node_a,node_b]]",
+              "expected": "{exception,error,badarg,[{erlang,abs,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}],[{error_info,#{module=>erl_erts_errors}}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,abs,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[#Fun<22/2>,[node_a,node_b]]",
+              "expected": "{exception,error,{badarity,{#Fun<23/2>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}]}},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badarity,{#Fun<22/2>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}]}},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foldl",
+              "args": "[#Fun<24/1>,0,[node_a,node_b]]",
+              "expected": "{exception,error,{badarity,{#Fun<25/1>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}},0]}},[{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]}]}",
+              "actual": "{exception,error,{badarity,{#Fun<24/1>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}},0]}},[{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{reltool_fgraph,'-foldl/3-anonymous-0-',3,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,96}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[ok]",
+              "expected": "{exception,error,badarg,[{erlang,length,[ok],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[ok],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[false]",
+              "expected": "{exception,error,badarg,[{erlang,length,[false],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[false],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[undefined]",
+              "expected": "{exception,error,badarg,[{erlang,length,[undefined],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[undefined],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[0]",
+              "expected": "{exception,error,badarg,[{erlang,length,[0],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[0],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[1]",
+              "expected": "{exception,error,badarg,[{erlang,length,[1],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[1],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[-1]",
+              "expected": "{exception,error,badarg,[{erlang,length,[-1],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[-1],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[1.0]",
+              "expected": "{exception,error,badarg,[{erlang,length,[1.0],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[1.0],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[-0.0]",
+              "expected": "{exception,error,badarg,[{erlang,length,[-0.0],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[-0.0],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[1361129467683753853853498429727072845824]",
+              "expected": "{exception,error,badarg,[{erlang,length,[1361129467683753853853498429727072845824],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[1361129467683753853853498429727072845824],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[<<>>]",
+              "expected": "{exception,error,badarg,[{erlang,length,[<<>>],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[<<>>],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[<<2:3>>]",
+              "expected": "{exception,error,badarg,[{erlang,length,[<<2:3>>],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[<<2:3>>],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[<<116,101,120,116>>]",
+              "expected": "{exception,error,badarg,[{erlang,length,[<<116,101,120,116>>],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[<<116,101,120,116>>],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[[a|b]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[[a|b]],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[[a|b]],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[{}]",
+              "expected": "{exception,error,badarg,[{erlang,length,[{}],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[{}],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[{x,1.0}]",
+              "expected": "{exception,error,badarg,[{erlang,length,[{x,1.0}],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[{x,1.0}],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "size",
+              "args": "[#{0=>a,0.0=>b}]",
+              "expected": "{exception,error,badarg,[{erlang,length,[#{0=>a,0.0=>b}],[{error_info,#{module=>erl_erts_errors}}]},{reltool_fgraph,size,1,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,75}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,length,[#{0=>a,0.0=>b}],[{error_info,#{module=>erl_erts_errors}}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,none]",
+              "expected": "{exception,error,function_clause,[{lists,foreach_1,[#Fun<27/1>,none],[{file,[108,105,115,116,115,46,101,114,108]},{line,2640}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,function_clause,[{lists,foreach,[#Fun<468/1>,none],[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,[node_a|bad]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,none]",
+              "expected": "{exception,error,function_clause,[{lists,foreach_1,[#Fun<28/1>,none],[{file,[108,105,115,116,115,46,101,114,108]},{line,2640}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{lists,foreach,[#Fun<471/1>,none],[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,[node_a|bad]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            }
+          ]
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "A459A9D5A67FA454A9CC04211104D56150E575CB46E49D34404B531678593809",
+          "calls": 6257,
+          "passed": 6219,
+          "valuesOrReasons": 6257,
+          "guestExceptions": 420,
+          "completeStacks": 382,
+          "differingEntries": [
+            {
+              "module": "eunit_autoexport",
+              "function": "parse_transform",
+              "arity": 2,
+              "total": 91,
+              "passed": 77,
+              "results": 91,
+              "exceptions": 42,
+              "traces": 28
+            },
+            {
+              "module": "eunit_striptests",
+              "function": "parse_transform",
+              "arity": 2,
+              "total": 91,
+              "passed": 77,
+              "results": 91,
+              "exceptions": 48,
+              "traces": 34
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "foreach",
+              "arity": 2,
+              "total": 6,
+              "passed": 2,
+              "results": 6,
+              "exceptions": 4,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "map",
+              "arity": 2,
+              "total": 6,
+              "passed": 2,
+              "results": 6,
+              "exceptions": 4,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 2,
+              "total": 3,
+              "passed": 2,
+              "results": 3,
+              "exceptions": 1,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 3,
+              "total": 4,
+              "passed": 3,
+              "results": 4,
+              "exceptions": 1,
+              "traces": 0
+            }
+          ],
+          "mismatches": [
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,60}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_autoexport",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_autoexport,form,5,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_autoexport,parse_transform,2,[{file,[101,117,110,105,116,95,97,117,116,111,101,120,112,111,114,116,46,101,114,108]},{line,54}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[before,{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2465}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,{unit,[]}},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{attribute,1,export,[{alpha_test,0},{other,0}]},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_test_suffix,no}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[no],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,64}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "eunit_striptests",
+              "Function": "parse_transform",
+              "args": "[[{attribute,1,module,unittest},{function,2,alpha_test,0,[]},{function,2,beta_test_,0,[]},{function,2,gamma_exported_,0,[]},{function,2,other,0,[]},{function,2,eunit_wrapper_,1,[]},{function,2,other_test,2,[]},{function,2,alpha_test,0,[]}],[{eunit_generator_suffix,42}]]",
+              "expected": "{exception,error,badarg,[{erlang,length,[42],[{error_info,#{module=>erl_erts_errors}}]},{lists,suffix,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,413}]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}",
+              "actual": "{exception,error,badarg,[{lists,suffix,2,[]},{eunit_striptests,form,6,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,65}]},{lists,foldl_1,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,2470}]},{eunit_striptests,parse_transform,2,[{file,[101,117,110,105,116,95,115,116,114,105,112,116,101,115,116,115,46,101,114,108]},{line,58}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "step",
+              "args": "[[node_a,node_b],[{node_a,node_b}]]",
+              "expected": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},{0,0}],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},{0,0}],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "step",
+              "args": "[[node_a,node_b],[{node_a,node_b}],bad]",
+              "expected": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},bad],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{reltool_fgraph,'-inlined-composition/2-',[{7.374832613109093,19.852342679287165},bad],[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,168}]},{reltool_fgraph,'-step/3-anonymous-0-',4,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,118}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,[node_a,node_b]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,[node_a,node_b]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[#Fun<21/1>,[node_a,node_b]]",
+              "expected": "{exception,error,badarg,[{erlang,abs,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}],[{error_info,#{module=>erl_erts_errors}}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,badarg,[{erlang,abs,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}],[{error_info,#{module=>erl_erts_errors}}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[#Fun<22/2>,[node_a,node_b]]",
+              "expected": "{exception,error,{badarity,{#Fun<23/2>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}]}},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badarity,{#Fun<22/2>,[{node_a,{fg_v,{7.374832613109093,19.852342679287165},{-8.041579353035782,-0.9665146549233399},5.0,1.0,dynamic,default,undefined,false}}]}},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,none]",
+              "expected": "{exception,error,function_clause,[{lists,foreach_1,[#Fun<27/1>,none],[{file,[108,105,115,116,115,46,101,114,108]},{line,2640}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,function_clause,[{lists,foreach,[#Fun<2151/1>,none],[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "foreach",
+              "args": "[bad,[node_a|bad]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-foreach/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,83}]},{lists,foreach,2,[]},{reltool_fgraph,foreach,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,82}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,none]",
+              "expected": "{exception,error,function_clause,[{lists,foreach_1,[#Fun<28/1>,none],[{file,[108,105,115,116,115,46,101,114,108]},{line,2640}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,function_clause,[{lists,foreach,[#Fun<2165/1>,none],[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            },
+            {
+              "Module": "reltool_fgraph",
+              "Function": "map",
+              "args": "[bad,[node_a|bad]]",
+              "expected": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach_1,2,[{file,[108,105,115,116,115,46,101,114,108]},{line,2641}]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}",
+              "actual": "{exception,error,{badfun,bad},[{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{reltool_fgraph,'-map/2-anonymous-0-',2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,89}]},{lists,foreach,2,[]},{reltool_fgraph,map,2,[{file,[114,101,108,116,111,111,108,95,102,103,114,97,112,104,46,101,114,108]},{line,88}]}]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "After restoring the list dependency frames",
+      "captureSha256": "79E427D6BB392F36FBD7951FAD75680787F6BDEBA6F5E307DD3974996EDFD3B3",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "71605C606366B01749CEBB2D96E2D49C0A8A02A54478884A3116DC890C079B71",
+          "calls": 6257,
+          "passed": 6224,
+          "valuesOrReasons": 6257,
+          "guestExceptions": 420,
+          "completeStacks": 387,
+          "differingEntries": [
+            {
+              "module": "beam_bounds",
+              "function": "bounds",
+              "arity": 2,
+              "total": 108,
+              "passed": 107,
+              "results": 108,
+              "exceptions": 37,
+              "traces": 36
+            },
+            {
+              "module": "core_lib",
+              "function": "is_var_used",
+              "arity": 2,
+              "total": 171,
+              "passed": 162,
+              "results": 171,
+              "exceptions": 74,
+              "traces": 65
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "size",
+              "arity": 1,
+              "total": 20,
+              "passed": 4,
+              "results": 20,
+              "exceptions": 16,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "foreach",
+              "arity": 2,
+              "total": 6,
+              "passed": 3,
+              "results": 6,
+              "exceptions": 4,
+              "traces": 1
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "foldl",
+              "arity": 3,
+              "total": 3,
+              "passed": 1,
+              "results": 3,
+              "exceptions": 2,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 2,
+              "total": 3,
+              "passed": 2,
+              "results": 3,
+              "exceptions": 1,
+              "traces": 0
+            },
+            {
+              "module": "reltool_fgraph",
+              "function": "step",
+              "arity": 3,
+              "total": 4,
+              "passed": 3,
+              "results": 4,
+              "exceptions": 1,
+              "traces": 0
+            }
+          ]
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "D546EEAC5A10DF988BD6410C438C469275C3FE7E169F242BC320BB29D2277D26",
+          "calls": 6257,
+          "passed": 6257,
+          "valuesOrReasons": 6257,
+          "guestExceptions": 420,
+          "completeStacks": 420,
+          "differingEntries": []
+        }
+      ]
+    },
+    {
+      "version": "After lowering folded helpers and tail call_fun frames",
+      "captureSha256": "79E427D6BB392F36FBD7951FAD75680787F6BDEBA6F5E307DD3974996EDFD3B3",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "ED713CC1A8AA0072697BF53D51373622A0E9BBEF0C6C2A6270568F8B510623E2",
+          "calls": 6257,
+          "passed": 6257,
+          "valuesOrReasons": 6257,
+          "guestExceptions": 420,
+          "completeStacks": 420,
+          "differingEntries": []
+        }
+      ]
+    }
+  ],
+  "admissionControls": {
+    "initialDiagnosticSha256": "6D96FC0774DC751CBEE5BD24AE264E9EBA4A65C41A0FB7B1C6549E81A77F5F67",
+    "cause": "The initial rejection test expected a host exception. DecodePacket maps a rejected factory to the guest error badarg.",
+    "disposition": "Require the guest error badarg. The decoder remains unchanged.",
+    "captureSha256": "4CFF0B2BD84833A7D218A86820B5681893ACDE087A31805FE21CA7A02DB1B164",
+    "mode": {
+      "mode": "Managed",
+      "rawSha256": "4964B1404D0773E1B166241510258BAF2219A6E25D4452B59D567413F326FC62",
+      "calls": 6257,
+      "passed": 6257,
+      "valuesOrReasons": 6257,
+      "guestExceptions": 420,
+      "completeStacks": 420,
+      "differingEntries": []
+    },
+    "externallyCallableMfas": 6,
+    "inertIdentities": 5,
+    "defaultDecoderRejections": 22,
+    "traversalProfileRejections": 11,
+    "wrongExternalArities": 6,
+    "changedLocalIdentitiesOrShapes": 25,
+    "inertInvocationRejections": 5
+  },
+  "deterministicCaptureSha256": "EA24B57DBED261C4C58C6707DB5C94574C7C8532ECA10B100D89F8969871FFEA",
+  "isolatedListCaptureSha256": "7084BA43A6D022EBE3F900A884B5AE3C7D79C579EB6DE7F0C484ED18FC8DC212"
+}

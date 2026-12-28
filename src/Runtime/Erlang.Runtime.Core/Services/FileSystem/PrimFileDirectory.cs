@@ -21,7 +21,7 @@ internal static class PrimFileDirectory
         try
         {
             var encoding = new PrimFileEncodingWork(context);
-            var path = await encoding.Run(PrimFileEncodingNames.ToNative, name);
+            var path = await encoding.FilePath(name);
             if (operation == Make)
                 return MakeDirectory(path, context.Cancellation);
             bool listing = operation is List or ListAll;

@@ -52,7 +52,7 @@ internal static class EtsCursorTerms
             context.Cancellation.ThrowIfCancellationRequested();
             if (--remaining == 0)
             {
-                await Task.Yield();
+                await EtsScanWork.Pause(context, ProcessSchedulingLimits.CooperativeSlice);
                 entryList = rest;
                 entryResult = result;
                 remaining = EtsCursorNames.TreeReverseBudget;
@@ -71,6 +71,10 @@ internal static class EtsCursorTerms
             true,
             Nil.Value
         );
+
+        // The trap helper rounds a partially consumed group up.
+        int cost = ProcessSchedulingLimits.CooperativeSlice - remaining / EtsCursorNames.ReverseItemsPerReduction;
+        EtsScanWork.Charge(context, cost);
 
         return Term.Tuple(result, continuation);
     }

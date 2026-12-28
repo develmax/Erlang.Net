@@ -4,6 +4,9 @@ graph_cases(M) ->
     %% Flat atom maps use atom-table ordinals. Check the oracle's
     %% registration order independently before capturing graph results.
     [c,b,a,d,e] = maps:keys(#{a => 0,b => 0,c => 0,d => 0,e => 0}),
+    graph_inputs(M).
+
+graph_inputs(M) ->
     Build = fun(Options,Vertices,Edges) ->
         G0 = lists:foldl(fun(V,Acc) -> M:add_vertex(Acc,V,{vertex,V}) end,M:new(Options),Vertices),
         lists:foldl(fun({A,B,L},Acc) -> M:add_edge(Acc,A,B,L) end,G0,Edges)

@@ -19,7 +19,7 @@ internal sealed partial class DirectOtpTraversalFunction
         foreach (object field in fields)
         {
             if (field is not object[] parts || parts is not [N.Field or T.ExactField, _, object[] key, var value]
-                || key is not ([N.Literal, _, _] or [N.Variable, _, _]))
+                || key is not ([N.Literal, _, _] or [N.Variable, _, _] or [N.Integer, _, _]))
                 throw Unsupported(field);
             pending.Add((Value(key), Store(Value(value)), parts[0] is T.ExactField));
         }

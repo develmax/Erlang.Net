@@ -18,46 +18,7 @@ internal sealed partial class RuntimeEtsFoundation
         foreach (Term item in Cons.Items(specification))
             if (item is not TupleTerm clause || !EtsReplaceKeyProof.KeepsKey(clause, options.KeyPosition))
                 throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
-        RuntimeEtsObjectSlot[] snapshot;
-        RuntimeEtsReadLease?[] leases;
-        lock (gate)
-        {
-            var table = CoreResolve407(context, admitted.Handle, true);
-            if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
-            var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
-            snapshot = (options.Kind == EtsCoreTableKind.OrderedSet
-                ? index.Ordered.Reverse().SelectMany(group => group.Rows)
-                : index.Buckets.SelectMany(bucket => bucket).SelectMany(group => group.Rows.Reverse())).ToArray();
-            leases = new RuntimeEtsReadLease?[snapshot.Length];
-            try
-            {
-                for (int i = 0; i < snapshot.Length; i++)
-                {
-                    context.Cancellation.ThrowIfCancellationRequested();
-                    leases[i] = snapshot[i].Payload.Acquire();
-                }
-            }
-            catch (Exception error)
-            {
-                EtsSelectRows.Release(leases, error);
-                throw;
-            }
-        }
-        TupleTerm[] values;
-        Exception? materializeFailure = null;
-        try
-        {
-            values = EtsSelectRows.Materialize(leases, context.Cancellation);
-        }
-        catch (Exception error)
-        {
-            materializeFailure = error;
-            throw;
-        }
-        finally
-        {
-            EtsSelectRows.Release(leases, materializeFailure);
-        }
+
         var staged = new Dictionary<long, (RuntimeEtsStoredObject Original, RuntimeEtsStoredObject Replacement)>();
         var transferred = new HashSet<RuntimeEtsStoredObject>(ReferenceEqualityComparer.Instance);
         var cleanupFailures = new List<Exception>();
@@ -68,13 +29,9 @@ internal sealed partial class RuntimeEtsFoundation
         long replaced = 0;
         try
         {
-            for (int i = 0; i < snapshot.Length; i++)
+            void Stage(RuntimeEtsObjectSlot source, Term value)
             {
-                context.Cancellation.ThrowIfCancellationRequested();
-                // No lease or foundation gate survives mutable HOST guard evaluation/copy.
-                var selected = program.Run(context, values[i], MatchSpecRunMode.Production);
-                if (!selected.Matched) continue;
-                if (selected.Value is not TupleTerm tuple || tuple.Items.Count < options.KeyPosition)
+                if (value is not TupleTerm tuple || tuple.Items.Count < options.KeyPosition)
                     throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 var copy = RuntimeEtsStoredObject.CaptureCompressed438(
                     accounting,
@@ -86,7 +43,7 @@ internal sealed partial class RuntimeEtsFoundation
                 );
                 try
                 {
-                    staged.Add(snapshot[i].Id, (snapshot[i].Payload, copy));
+                    staged.Add(source.Id, (source.Payload, copy));
                 }
                 catch
                 {
@@ -94,6 +51,22 @@ internal sealed partial class RuntimeEtsFoundation
                     throw;
                 }
             }
+
+            var state = EtsCursorState.Begin(
+                identifier,
+                EtsCursorPattern.Analyze(specification, options.KeyPosition),
+                program,
+                reverse: false,
+                chunk: 0,
+                mutation: new EtsScanMutation(Replacing: true, Stage)
+            );
+            await ScanCursor420(
+                context,
+                admitted,
+                state,
+                options
+            );
+
             lock (gate)
             {
                 var table = CoreResolve407(context, admitted.Handle, true);

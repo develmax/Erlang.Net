@@ -1,0 +1,1211 @@
+{
+  "directCaptureSha256": "B64F23DEE9F294C6CE5513726F6F35ECD47CAE364F41129A9DC3ACA26ADBDE02",
+  "erts": "17.1.4",
+  "manifestSha256": "7914D5439FACAF033E8E7C5DF9403DAF505BDC03277FC7FD3BDC820A059D3BCF",
+  "mfaCount": 105,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "e0918ab2-c873-468e-827d-e9d14da0fa11"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 687627008,
+      "exceptions": 1713,
+      "graphAtomOrder": null,
+      "individuallySelected": 9,
+      "kinds": {
+        "direct": 10338,
+        "xml_stream": 18,
+        "xml_transform": 13
+      },
+      "mode": "Managed",
+      "moduleCount": 9,
+      "passed": 10369,
+      "peakWorkingSetBytes": 112648192,
+      "refused": 21,
+      "results": 10369,
+      "total": 10369,
+      "traces": 1713
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 4149405304,
+      "exceptions": 1713,
+      "graphAtomOrder": null,
+      "individuallySelected": 0,
+      "kinds": {
+        "direct": 10338,
+        "xml_stream": 18,
+        "xml_transform": 13
+      },
+      "mode": "Beam",
+      "moduleCount": 9,
+      "passed": 10369,
+      "peakWorkingSetBytes": 229994496,
+      "refused": 0,
+      "results": 10369,
+      "total": 10369,
+      "traces": 1713
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "error_logger",
+        "ets",
+        "lists",
+        "logger",
+        "logger_config",
+        "persistent_term",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "40efe8b0-a13f-4346-ad55-0d40821b9030"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 687631152,
+      "exceptions": 1713,
+      "graphAtomOrder": null,
+      "individuallySelected": 9,
+      "kinds": {
+        "direct": 10338,
+        "xml_stream": 18,
+        "xml_transform": 13
+      },
+      "mode": "Isolated",
+      "moduleCount": 9,
+      "passed": 10369,
+      "peakWorkingSetBytes": 111222784,
+      "refused": 21,
+      "results": 10369,
+      "total": 10369,
+      "traces": 1713
+    }
+  ],
+  "moduleCount": 9,
+  "modules": [
+    {
+      "beamSha256": "2D87012E0934A23CD83CC9F033AB8CB5D3FC0E22A38C2437B57F3FE1169CB286",
+      "callbackEntries": [],
+      "directDependencies": [
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#cdata#/1",
+          "values": 10
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#comment#/1",
+          "values": 10
+        },
+        {
+          "calls": 168,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "#element#/5",
+          "values": 165
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "#root#/4",
+          "values": 8
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#text#/1",
+          "values": 10
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "#xml-inheritance#/0",
+          "values": 1
+        },
+        {
+          "calls": 32,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "p/4",
+          "values": 32
+        }
+      ],
+      "generatedSha256": "989061604D93F3FFCC3B84BB16F748D195D357D3B3703F9C0E7FD9CA0F55A525",
+      "module": "xmerl_html",
+      "privateBodies": 3,
+      "registryCalls": [
+        "xmerl_lib:end_tag/1",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:find_attribute/2",
+        "xmerl_lib:is_empty_data/1",
+        "xmerl_lib:start_tag/2"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "3294214863729C690C350E59FA4FAAD7661951130D476153F8E0EBD2D661FBFE",
+      "stackFile": "xmerl_html.erl"
+    },
+    {
+      "beamSha256": "348D2A829CA2F2B0F0DCFD31C5D43F0F7395C0AE0C2CDDFC7C5455852F49F71C",
+      "callbackEntries": [
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 0,
+          "Name": "-mapxml/2-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 1,
+          "Name": "-foldxml/3-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 2,
+          "Name": "-mapfoldxml/3-fun-0-"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "xmerl_ucs"
+      ],
+      "dynamicCalls": [
+        "AFun/1",
+        "AFun/2",
+        "AFun/2",
+        "F/1",
+        "Fun/1",
+        "Fun/2",
+        "Fun/2",
+        "P/1"
+      ],
+      "entries": [
+        {
+          "calls": 19,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "detect_charset/1",
+          "values": 18
+        },
+        {
+          "calls": 133,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "detect_charset/2",
+          "values": 130
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "empty_tag/1",
+          "values": 7
+        },
+        {
+          "calls": 84,
+          "exceptionStacks": 70,
+          "exercises": ["direct"],
+          "mfa": "empty_tag/2",
+          "values": 14
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "end_tag/1",
+          "values": 7
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 6,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "expand_attributes/1",
+          "values": 9
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 6,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "expand_attributes/3",
+          "values": 9
+        },
+        {
+          "calls": 17,
+          "exceptionStacks": 6,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "expand_content/1",
+          "values": 11
+        },
+        {
+          "calls": 31,
+          "exceptionStacks": 19,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "expand_content/3",
+          "values": 12
+        },
+        {
+          "calls": 19,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "expand_element/1",
+          "values": 13
+        },
+        {
+          "calls": 38,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "expand_element/3",
+          "values": 26
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "export_attribute/1",
+          "values": 11
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "export_cdata/1",
+          "values": 9
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "export_comment/1",
+          "values": 9
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "export_text/1",
+          "values": 9
+        },
+        {
+          "calls": 24,
+          "exceptionStacks": 9,
+          "exercises": ["direct"],
+          "mfa": "find_attribute/2",
+          "values": 15
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "flatten_text/1",
+          "values": 9
+        },
+        {
+          "calls": 9,
+          "exceptionStacks": 4,
+          "exercises": ["direct","xml_transform"],
+          "mfa": "foldxml/3",
+          "values": 5
+        },
+        {
+          "calls": 69,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_builtin_simple_type/1",
+          "values": 69
+        },
+        {
+          "calls": 282,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_char/1",
+          "values": 282
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_empty_data/1",
+          "values": 14
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_facet/1",
+          "values": 14
+        },
+        {
+          "calls": 1582,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_letter/1",
+          "values": 1582
+        },
+        {
+          "calls": 20,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "is_name/1",
+          "values": 14
+        },
+        {
+          "calls": 1582,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_namechar/1",
+          "values": 1582
+        },
+        {
+          "calls": 20,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "is_ncname/1",
+          "values": 14
+        },
+        {
+          "calls": 69,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_xsd_string/1",
+          "values": 69
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 4,
+          "exercises": ["direct","xml_transform"],
+          "mfa": "mapfoldxml/3",
+          "values": 4
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 4,
+          "exercises": ["direct","xml_transform"],
+          "mfa": "mapxml/2",
+          "values": 4
+        },
+        {
+          "calls": 112,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "markup/2",
+          "values": 112
+        },
+        {
+          "calls": 48,
+          "exceptionStacks": 40,
+          "exercises": ["direct"],
+          "mfa": "markup/3",
+          "values": 8
+        },
+        {
+          "calls": 17,
+          "exceptionStacks": 6,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "normalize_content/1",
+          "values": 11
+        },
+        {
+          "calls": 31,
+          "exceptionStacks": 19,
+          "exercises": ["direct","xml_stream"],
+          "mfa": "normalize_content/3",
+          "values": 12
+        },
+        {
+          "calls": 19,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "normalize_element/1",
+          "values": 13
+        },
+        {
+          "calls": 38,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "normalize_element/3",
+          "values": 26
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 4,
+          "exercises": ["direct"],
+          "mfa": "remove_whitespace/1",
+          "values": 10
+        },
+        {
+          "calls": 14,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "simplify_content/1",
+          "values": 7
+        },
+        {
+          "calls": 19,
+          "exceptionStacks": 9,
+          "exercises": ["direct"],
+          "mfa": "simplify_element/1",
+          "values": 10
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "start_tag/1",
+          "values": 7
+        },
+        {
+          "calls": 84,
+          "exceptionStacks": 70,
+          "exercises": ["direct"],
+          "mfa": "start_tag/2",
+          "values": 14
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "to_lower/1",
+          "values": 8
+        }
+      ],
+      "generatedSha256": "D66071B182F7538DA29035A32A09A82A319631EF76A370596173B4903F65D541",
+      "module": "xmerl_lib",
+      "privateBodies": 23,
+      "registryCalls": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:atom_to_list/1",
+        "erlang:binary_to_list/1",
+        "erlang:element/2",
+        "erlang:integer_to_list/1",
+        "erlang:list_to_atom/1",
+        "erlang:setelement/3",
+        "lists:flatten/1",
+        "lists:foldl/3",
+        "lists:keysearch/3",
+        "lists:map/2",
+        "lists:mapfoldl/3",
+        "lists:reverse/1",
+        "xmerl_ucs:from_ucs4be/1",
+        "xmerl_ucs:from_ucs4le/1",
+        "xmerl_ucs:from_utf16be/1",
+        "xmerl_ucs:from_utf16le/1",
+        "xmerl_ucs:from_utf8/1"
+      ],
+      "releaseCallbacks": 3,
+      "sourceSha256": "302F7228BBFE32E4A335F07B4C5DA33A1945C9A91F2897D521F39B0CD816DD48",
+      "stackFile": "xmerl_lib.erl"
+    },
+    {
+      "beamSha256": "345C61BAB4BEB4F9C2266F22C7C158CA85B6AFE130639FD4A8DDACC04E2D38EA",
+      "callbackEntries": [],
+      "directDependencies": [
+        "erlang",
+        "error_logger",
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#cdata#/1",
+          "values": 10
+        },
+        {
+          "calls": 168,
+          "exceptionStacks": 9,
+          "exercises": ["direct"],
+          "mfa": "#element#/5",
+          "values": 159
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "#root#/4",
+          "values": 8
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#text#/1",
+          "values": 10
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "#xml-inheritance#/0",
+          "values": 1
+        },
+        {
+          "calls": 32,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "p/4",
+          "values": 32
+        }
+      ],
+      "generatedSha256": "CA956D44BA90DFDB86B0B07747110060698D2389B30BBA88492DBA8DF7CD1495",
+      "module": "xmerl_otpsgml",
+      "privateBodies": 5,
+      "registryCalls": [
+        "erlang:setelement/3",
+        "error_logger:warning_msg/2",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:is_empty_data/1",
+        "xmerl_lib:markup/3",
+        "xmerl_lib:start_tag/2"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "1A809399684E1C872C1D77E3A49F74014DA4283268533300F320CC7CF9F30BBD",
+      "stackFile": "xmerl_otpsgml.erl"
+    },
+    {
+      "beamSha256": "FE4A8102F159E0E12F975B847FB042F1D3D4B1A4037EB9C8F7D5AF6F9EF681FF",
+      "callbackEntries": [],
+      "directDependencies": [
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#cdata#/1",
+          "values": 10
+        },
+        {
+          "calls": 168,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "#element#/5",
+          "values": 165
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "#root#/4",
+          "values": 8
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#text#/1",
+          "values": 10
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "#xml-inheritance#/0",
+          "values": 1
+        }
+      ],
+      "generatedSha256": "A03ACA0A568E3202A8FB71D5F444801E2C79A4A9C91A9534F99843F3B0E1455F",
+      "module": "xmerl_sgml",
+      "privateBodies": 0,
+      "registryCalls": [
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:find_attribute/2",
+        "xmerl_lib:markup/3"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "EA12E8BB5A6930793C3C90DB5AA7E8DD6F0F81D333456F8491445B3B64007831",
+      "stackFile": "xmerl_sgml.erl"
+    },
+    {
+      "beamSha256": "4544F0125500CC25C5D5B6DAB9D5068BF73953A3D997181FE5507D1616596A50",
+      "callbackEntries": [
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 0,
+          "Name": "to_ucs4be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 1,
+          "Name": "to_ucs4le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 2,
+          "Name": "to_ucs2be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 3,
+          "Name": "to_ucs2le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 4,
+          "Name": "to_utf16be"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 5,
+          "Name": "to_utf16le"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 6,
+          "Name": "to_utf8"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 7,
+          "Name": "is_iso646_basic"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 8,
+          "Name": "is_unicode"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 9,
+          "Name": "is_latin1"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 10,
+          "Name": "is_ascii"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "error_logger",
+        "lists"
+      ],
+      "dynamicCalls": [
+        "Fun/1"
+      ],
+      "entries": [
+        {
+          "calls": 8,
+          "exceptionStacks": 2,
+          "exercises": ["direct"],
+          "mfa": "from_latin9/1",
+          "values": 6
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 22,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2be/1",
+          "values": 15
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 88,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2be/2",
+          "values": 60
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2le/1",
+          "values": 21
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 64,
+          "exercises": ["direct"],
+          "mfa": "from_ucs2le/2",
+          "values": 84
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4be/1",
+          "values": 21
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 64,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4be/2",
+          "values": 84
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4le/1",
+          "values": 25
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 48,
+          "exercises": ["direct"],
+          "mfa": "from_ucs4le/2",
+          "values": 100
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "from_utf16be/1",
+          "values": 25
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 48,
+          "exercises": ["direct"],
+          "mfa": "from_utf16be/2",
+          "values": 100
+        },
+        {
+          "calls": 37,
+          "exceptionStacks": 10,
+          "exercises": ["direct"],
+          "mfa": "from_utf16le/1",
+          "values": 27
+        },
+        {
+          "calls": 148,
+          "exceptionStacks": 40,
+          "exercises": ["direct"],
+          "mfa": "from_utf16le/2",
+          "values": 108
+        },
+        {
+          "calls": 30,
+          "exceptionStacks": 18,
+          "exercises": ["direct"],
+          "mfa": "from_utf8/1",
+          "values": 12
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_ascii/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_bmpchar/1",
+          "values": 60
+        },
+        {
+          "calls": 586,
+          "exceptionStacks": 243,
+          "exercises": ["direct"],
+          "mfa": "is_incharset/2",
+          "values": 343
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_iso10646/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_iso646_basic/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_latin1/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_unicode/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_visible_ascii/1",
+          "values": 60
+        },
+        {
+          "calls": 60,
+          "exceptionStacks": 4,
+          "exercises": ["direct"],
+          "mfa": "is_visible_latin1/1",
+          "values": 56
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs2be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs2le/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs4be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_ucs4le/1",
+          "values": 48
+        },
+        {
+          "calls": 585,
+          "exceptionStacks": 122,
+          "exercises": ["direct"],
+          "mfa": "to_unicode/2",
+          "values": 463
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf16be/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf16le/1",
+          "values": 48
+        },
+        {
+          "calls": 68,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "to_utf8/1",
+          "values": 48
+        }
+      ],
+      "generatedSha256": "55A89DD84C03E4783D1F737C4282DFDD71D6ACEBC06741EBBAC5A2363B4E41E1",
+      "module": "xmerl_ucs",
+      "privateBodies": 18,
+      "registryCalls": [
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:band/2",
+        "erlang:binary_to_list/1",
+        "erlang:bor/2",
+        "erlang:bsl/2",
+        "erlang:bsr/2",
+        "erlang:list_to_binary/1",
+        "error_logger:error_msg/2",
+        "lists:all/2",
+        "lists:flatmap/2",
+        "lists:reverse/1",
+        "lists:reverse/2"
+      ],
+      "releaseCallbacks": 11,
+      "sourceSha256": "164B6FDC2DA3317178FC5BF888FC7662BE125B67079C6C161C5A03D6BDED13B7",
+      "stackFile": "xmerl_ucs.erl"
+    },
+    {
+      "beamSha256": "F5476549F364883188856FA0B664165E849AE4B888FBFAA6CA0E247CDF7F6EAE",
+      "callbackEntries": [],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "string"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 1062,
+          "exceptionStacks": 165,
+          "exercises": ["direct"],
+          "mfa": "parse/1",
+          "values": 897
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "resolve/2",
+          "values": 15
+        }
+      ],
+      "generatedSha256": "D4EDA97148DA26CE14DD064914681CA88B3FB25E477ACE10ED80B9A434EA8C90",
+      "module": "xmerl_uri",
+      "privateBodies": 27,
+      "registryCalls": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:bor/2",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_integer/1",
+        "lists:append/1",
+        "lists:reverse/1",
+        "string:tokens/2"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "67270AAECE7679D0DB572D6DE87C4CB2FD86CC2E1C418EC19D4A4576A48A8D77",
+      "stackFile": "xmerl_uri.erl"
+    },
+    {
+      "beamSha256": "A1E440A99529A906FEC1AD9FF1242977A34B1F00F006DAF6E6C88537D01620EC",
+      "callbackEntries": [],
+      "directDependencies": [
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#cdata#/1",
+          "values": 10
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#comment#/1",
+          "values": 10
+        },
+        {
+          "calls": 168,
+          "exceptionStacks": 3,
+          "exercises": ["direct"],
+          "mfa": "#element#/5",
+          "values": 165
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "#root#/4",
+          "values": 8
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#text#/1",
+          "values": 10
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "#xml-inheritance#/0",
+          "values": 1
+        }
+      ],
+      "generatedSha256": "8F85BB22B72F3E00400DC9D34D87E761C511A6806025255E32BD4C3C910234BD",
+      "module": "xmerl_xml",
+      "privateBodies": 0,
+      "registryCalls": [
+        "xmerl_lib:empty_tag/2",
+        "xmerl_lib:export_cdata/1",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:markup/3"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "AB31BDE2FEFAFC3CEE038EC9E3216AC49FA8C95BBC5EEF136B6A50A3DBF08874",
+      "stackFile": "xmerl_xml.erl"
+    },
+    {
+      "beamSha256": "0778AE55D290A15F051D382F97F59659101046824A6E56920449DFEE7AFF34C4",
+      "callbackEntries": [],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#comment#/1",
+          "values": 10
+        },
+        {
+          "calls": 177,
+          "exceptionStacks": 35,
+          "exercises": ["direct"],
+          "mfa": "#element#/5",
+          "values": 142
+        },
+        {
+          "calls": 16,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "#root#/4",
+          "values": 8
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 5,
+          "exercises": ["direct"],
+          "mfa": "#text#/1",
+          "values": 10
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "#xml-inheritance#/0",
+          "values": 1
+        }
+      ],
+      "generatedSha256": "D18D0E503BF3032CD194EE328D59B09B19CA4B846AB287E20DDACFB93A31FFA5",
+      "module": "xmerl_xml_indent",
+      "privateBodies": 2,
+      "registryCalls": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:length/1",
+        "lists:duplicate/2",
+        "xmerl_lib:empty_tag/2",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:markup/3"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "C4BAF5101F4D1C716FACE109AA9C79361FA61F6ABEE9B358BD4B5745D760A654",
+      "stackFile": "xmerl_xml_indent.erl"
+    },
+    {
+      "beamSha256": "65ACA3EBD340F1B6A92E49098DFE33295A8E44E9BDBAA6D47AB75FCC520F541E",
+      "callbackEntries": [],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "xmerl_lib"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 30,
+          "exceptionStacks": 12,
+          "exercises": ["direct"],
+          "mfa": "scan_number/1",
+          "values": 18
+        },
+        {
+          "calls": 224,
+          "exceptionStacks": 38,
+          "exercises": ["direct"],
+          "mfa": "tokens/1",
+          "values": 186
+        }
+      ],
+      "generatedSha256": "9A025570909EBE3353CD08BAB49564C4D6C842F95EED1167F0C2423678F0DEE8",
+      "module": "xmerl_xpath_scan",
+      "privateBodies": 14,
+      "registryCalls": [
+        "erlang:++/2",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_float/1",
+        "erlang:list_to_integer/1",
+        "lists:reverse/1",
+        "lists:sublist/3",
+        "xmerl_lib:is_letter/1",
+        "xmerl_lib:is_namechar/1"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "9B9C960F0854D6FB66A4365732FECA0AD8D625BEDC74321CD787132AC46CDDC5",
+      "stackFile": "xmerl_xpath_scan.erl"
+    }
+  ],
+  "negativeGeneratorCases": 54,
+  "otp": "29.2.1",
+  "privateBodies": 92,
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

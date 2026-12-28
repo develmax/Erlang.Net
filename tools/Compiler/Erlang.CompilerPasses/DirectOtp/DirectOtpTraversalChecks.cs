@@ -9,16 +9,20 @@ using R = DirectOtpServerFixtures;
 using M = DirectOtpManagerFixtures;
 using L = DirectOtpLibraryFixtures;
 using K = DirectOtpCompilerFixtures;
+using B = DirectOtpDataFixtures;
+using X = DirectOtpMarkupFixtures;
 using P = Erlang.Compiler.Passes.PassPrimitives;
 
 internal static class DirectOtpTraversalChecks
 {
     internal static int Run(string root, DirectOtpPlan plan, DirectOtpProfile profile)
     {
-        var fixture = plan.Modules.First() with { Module = F.Module, Exports = [F.Export], StackFile = F.Module + N.ErlangExtension };
-        string identity = profile is DirectOtpProfile.Library or DirectOtpProfile.Compiler
+        var fixture = plan.Modules.First() with { Module = F.Module, Exports = [F.Export], StackFile = F.Module + N.ErlangExtension, ExpandedLookup = null };
+        string identity = profile is DirectOtpProfile.Library or DirectOtpProfile.Compiler or DirectOtpProfile.Data
             ? plan.Modules.First(module => module.CallbackFingerprint is not null).CallbackFingerprint!
             : plan.Modules.Single(module => module.CallbackFingerprint is not null).CallbackFingerprint!;
+
+        DirectOtpSource? bifs = null;
 
         void Check(
             string source,
@@ -26,18 +30,36 @@ internal static class DirectOtpTraversalChecks
             bool callback,
             bool reject,
             DirectOtpPlan.Callback[]? sites = null,
-            string[]? folded = null
+            string[]? folded = null,
+            bool lookup = false,
+            bool evaluate = false,
+            bool callTypes = false,
+            string? fixtureModule = null
         )
         {
+            string module = fixtureModule ?? (callTypes ? DirectOtpCallTypeNames.Module : evaluate ? DirectOtpSsaNames.Module : F.Module);
+            string header = fixtureModule is not null ? F.Header(module)
+                : callTypes ? DirectOtpCallTypeFixtures.Header : evaluate ? DirectOtpSsaFixtures.Header : F.Source;
             var parsed = BeamPassCompiler.AnalyzeSource(
-                Path.Combine(root, F.Module + N.ErlangExtension),
-                F.Source + source + "\n",
+                Path.Combine(root, module + N.ErlangExtension),
+                header + (lookup ? DirectOtpTypeFixtures.LookupExport : string.Empty) + source + "\n",
                 (_, _, _) => null
             );
             if (parsed.Lint is not object[] { Length: 2 } lint || lint[0] is not N.Success)
                 throw new InvalidDataException(D.Lint + source);
             var input = new DirectOtpSource(
-                fixture with { Imports = imports, CallbackFingerprint = callback ? identity : null, Callbacks = sites, Folded = folded },
+                fixture with
+                {
+                    Imports = imports,
+                    CallbackFingerprint = callback ? identity : null,
+                    Callbacks = sites,
+                    Folded = folded,
+                    Module = module,
+                    StackFile = module + N.ErlangExtension,
+                    Exports = evaluate ? [DirectOtpSsaFixtures.Entry]
+                        : lookup ? [DirectOtpTypeFixtures.LookupMfa, F.Export] : fixture.Exports,
+                    ExpandedLookup = lookup ? DirectOtpTypeFixtures.LookupMfa : null
+                },
                 profile
             );
             object forms = Pass_erl_internal.Run_add_predefined_functions_1(parsed.Forms);
@@ -46,6 +68,8 @@ internal static class DirectOtpTraversalChecks
             {
                 input.ReadForms(forms);
                 var emitter = new DirectOtpEmitter();
+                if (evaluate)
+                    emitter.Emit(bifs!);
                 emitter.Emit(input);
                 emitter.EmitShared();
             }
@@ -55,6 +79,59 @@ internal static class DirectOtpTraversalChecks
             }
             if (reject)
                 throw new InvalidOperationException(D.Rejected + source);
+        }
+
+        if (profile == DirectOtpProfile.Data)
+        {
+            foreach (var row in B.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    row.Sites is not null,
+                    false,
+                    row.Sites
+                );
+            foreach (var row in B.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    row.Sites is not null,
+                    true,
+                    row.Sites
+                );
+            foreach (var row in X.Accept.Concat(DirectOtpRangeFixtures.Accept))
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false
+                );
+            foreach (var row in X.Reject.Concat(DirectOtpRangeFixtures.Reject))
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true
+                );
+            foreach (var row in DirectOtpXmlFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false,
+                    fixtureModule: row.Module
+                );
+            foreach (var row in DirectOtpXmlFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true,
+                    fixtureModule: row.Module
+                );
+            Console.WriteLine(B.Reject.Length + X.Reject.Length + DirectOtpRangeFixtures.Reject.Length + DirectOtpXmlFixtures.Reject.Length);
+
+            return 0;
         }
 
         if (profile == DirectOtpProfile.Compiler)
@@ -75,7 +152,118 @@ internal static class DirectOtpTraversalChecks
                     true,
                     row.Sites
                 );
-            Console.WriteLine(K.Reject.Length);
+            foreach (var row in DirectOtpTypeFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false
+                );
+            foreach (var row in DirectOtpTypeFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true
+                );
+            Check(
+                DirectOtpTypeFixtures.Lookup,
+                [],
+                false,
+                false,
+                lookup: true
+            );
+            foreach (string source in DirectOtpTypeFixtures.RejectLookup)
+                Check(
+                    source,
+                    [],
+                    false,
+                    true,
+                    lookup: true
+                );
+            foreach (var row in DirectOtpAssemblerFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false
+                );
+            foreach (var row in DirectOtpAssemblerFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true
+                );
+            foreach (var row in DirectOtpSharingFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false
+                );
+            foreach (var row in DirectOtpSharingFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true
+                );
+            var primitives = DirectOtpPlan.Load(root, DirectOtpProfile.Standalone).Modules.Single(item => item.Module == DirectOtpSsaNames.Bifs);
+            bifs = new DirectOtpSource(primitives, DirectOtpProfile.Standalone);
+            bifs.Read(root);
+            foreach (var row in DirectOtpSsaFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false,
+                    evaluate: row.Evaluate
+                );
+            foreach (var row in DirectOtpSsaFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true,
+                    evaluate: row.Evaluate
+                );
+            foreach (var row in DirectOtpCallTypeFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false,
+                    callTypes: true
+                );
+            foreach (var row in DirectOtpCallTypeFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true,
+                    callTypes: true
+                );
+            foreach (var row in DirectOtpUtilityFixtures.Accept)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    false,
+                    fixtureModule: row.Module
+                );
+            foreach (var row in DirectOtpUtilityFixtures.Reject)
+                Check(
+                    row.Source,
+                    row.Imports,
+                    false,
+                    true,
+                    fixtureModule: row.Module
+                );
+            Console.WriteLine(K.Reject.Length + DirectOtpTypeFixtures.Reject.Length
+                + DirectOtpTypeFixtures.RejectLookup.Length + DirectOtpAssemblerFixtures.Reject.Length
+                + DirectOtpSharingFixtures.Reject.Length + DirectOtpSsaFixtures.Reject.Length
+                + DirectOtpCallTypeFixtures.Reject.Length + DirectOtpUtilityFixtures.Reject.Length);
 
             return 0;
         }

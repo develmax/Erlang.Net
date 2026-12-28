@@ -130,12 +130,14 @@ internal sealed partial class ProcLibReportPrettyPrinter(ProcessRuntime runtime)
         bool latin1
     )
     {
+        if (formatEntries is not null && !System.Runtime.CompilerServices.RuntimeHelpers.TryEnsureSufficientExecutionStack())
+            throw new ErlangException(ErlangErrorReasons.SystemLimit);
         switch (term)
         {
             case Nil:
                 return ProcLibReportPrettyNode.Leaf(ProcLibReportPrettyNames.EmptyList);
             case Atom:
-                return ProcLibReportPrettyNode.Leaf(ProcLibReportCharacters.FlattenUnicode(ProcLibReportAtomWriter.Write(term, encoding)));
+                return ProcLibReportPrettyNode.Leaf(ProcLibReportCharacters.FlattenUnicode(AtomText(term, encoding)));
             case Integer integer:
                 return ProcLibReportPrettyNode.Leaf(integer.Value.ToString(CultureInfo.InvariantCulture));
             case FloatTerm:
@@ -334,7 +336,7 @@ internal sealed partial class ProcLibReportPrettyPrinter(ProcessRuntime runtime)
             );
 
         var sequence = BuildMapRemainder(
-            TermDisplayMapOrder.Entries(map),
+            formatEntries?.Invoke(map) ?? TermDisplayMapOrder.Entries(map),
             0,
             depth,
             Decrement(depth),
@@ -359,8 +361,8 @@ internal sealed partial class ProcLibReportPrettyPrinter(ProcessRuntime runtime)
         bool latin1
     )
     {
-        Term moduleName = ProcLibReportAtomWriter.Write(record.Module, encoding);
-        Term recordName = ProcLibReportAtomWriter.Write(record.Name, encoding);
+        Term moduleName = AtomText(record.Module, encoding);
+        Term recordName = AtomText(record.Name, encoding);
         Term qualifiedName = Term.List(
             Term.I('#'),
             moduleName,
@@ -410,13 +412,13 @@ internal sealed partial class ProcLibReportPrettyPrinter(ProcessRuntime runtime)
             sequence.Tail,
             name.EnumerateRunes().Count() + ProcLibReportPrettyParameters.TupleDelimiters
         );
-        if (printStrings)
+        if (printStrings || formatEntries is not null)
             return node;
 
         var plainFields = new List<Term>();
         for (int index = 0; index < record.FieldNames.Count; index++)
         {
-            plainFields.Add(ProcLibReportAtomWriter.Write(record.FieldNames[index], encoding));
+            plainFields.Add(AtomText(record.FieldNames[index], encoding));
             plainFields.Add(Term.String(ProcLibReportPrettyNames.FieldAssignment));
             plainFields.Add(node.Elements[index].Elements[0].Write());
             if (index + 1 < record.FieldNames.Count)

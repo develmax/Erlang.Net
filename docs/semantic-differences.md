@@ -1,5 +1,7 @@
 # Semantic differences
 
+[Part 2750](validation/part-2750/README.md) resolves the four hosted dictionary cases for the captured inputs. Nine additional signatures remain open alongside the original 24. The [register](remaining-work/divergences.json) keeps 15 order-sensitive observations separate. In particular, the [negative list controls](validation/part-2750/DIAGNOSTICS.md) still differ after the original waiting-peer heap results were corrected.
+
 [Mature-worker comparison](validation/part-2749/matrix.json) narrowed 280 differing rows on merged main to 28 after the tuple change and zero after correcting minor destination sizing. [Physical rejection](validation/part-2749/README.md) removed 15 unwanted allocations at cancellation. These counts describe different tests. Full process inspection and spawn semantics remain open. The post-merge [catalog cleanup failure](validation/part-2749/catalog.json) concerns validation of one retiring driver and does not change the guest API ledger.
 
 The [tuple allocation comparison](validation/part-2748/tuple-heap/matrix.json) resolves 3,514 ordinary and 4,408 limited observations. The limit set distinguishes 449 missed kills, 192 extra kills and 66 late exits from 3,701 size differences. Under synthetic pressure an 80-word request can still need a fragment if 86 free words span two segments. The [storage log](validation/part-2748/tuple-heap/storage.txt) preserves both totals and planned peaks. The two measured tuple corrections leave the wider process contracts and their original status intact.

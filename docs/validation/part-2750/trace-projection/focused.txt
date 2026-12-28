@@ -1,0 +1,9 @@
+PASS runtime/beam-exception-projection/triple-to-typed-registers
+PASS runtime/beam-exception-projection/deny-observable-triple
+PASS runtime/beam-exception-projection/deny-invalid-target-slots
+PASS runtime/beam-exception-projection/values-and-cooked-traces
+PASS runtime/beam-trimmed-exception/atom-to-x0-before-no-return
+PASS runtime/beam-trimmed-exception/no-register-transfer
+PASS runtime/beam-trimmed-exception/no-ordinary-continuation
+PASS runtime/beam-trimmed-exception/definite-roots-on-both-sides
+8/8 passed

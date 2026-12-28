@@ -1,0 +1,98 @@
+{
+  "arithmetic": {
+    "cases": {
+      "big_small": {
+        "otp": "01ff7f7a3ae18845fce8ca4d3339c261a8f2f7220e08ea24feb0bf4e10b00344",
+        "rows": 651
+      },
+      "cap": {
+        "otp": "96e6b353ac075b2e74d67a7736f1b4c6f4059cf87b37a6fb9e8dfebf3d22a2ed",
+        "rows": 48
+      },
+      "even_size": {
+        "otp": "870b04fc41a4d3aca5f8e520a38ea744f7fede16078c746a26948ffe59989179",
+        "rows": 651
+      },
+      "identity": {
+        "otp": "877341a894f831ae73809e5f7d885f26c1a8f494af7c5c452adceb8112b77e5a",
+        "rows": 310
+      },
+      "negative": {
+        "otp": "4944c6885470e7bce903f748571d22b1e4164fd3e13a2f07e3ac2cd65aeca4c3",
+        "rows": 651
+      },
+      "positive": {
+        "otp": "0643fe0b1d30da9bd830fc7ec791926a15a8cee186c9289bea09cb7a33fe0099",
+        "rows": 651
+      },
+      "reverse": {
+        "otp": "8723447572da7df421a5d4ed568e446a4f986e0bf495f52a2292d31cff52c236",
+        "rows": 651
+      },
+      "shifts": {
+        "otp": "95356627b2112e255466c1701bac3c0c0a79c0776ee44e230be763b9dab8e880",
+        "rows": 340
+      },
+      "small": {
+        "otp": "eb892f1d2d60bb525a45281a816e097b1d742d3489f2ec8e592f9e10a503a809",
+        "rows": 248
+      },
+      "small_big": {
+        "otp": "3a2a575edd4090587fd61c0b25d42f31f3eb0c28d9d24c5aaab0c3d874a66453",
+        "rows": 651
+      },
+      "zero": {
+        "otp": "1e87a7504a1444253018a14bb459fa86700bd0f7208aa3b5be80d11d4c999eca",
+        "rows": 51
+      }
+    },
+    "image": "24a0db2e3e870fa83eba44fe44197ed132053c81f3724b89326ee2876831ce2a",
+    "module": "arithmetic_work",
+    "oracle": "7b65afb3ef0309722eca4144f35809092aabedba54696aa43e408189c5b8d661",
+    "source": "fc08386d900b7796af3c55475a0b41fcf810ca8adfc2086abbe4537d25181c00"
+  },
+  "carries": {
+    "cases": {
+      "alias": {
+        "otp": "dafdebd6c8a8d171c0aa47b968a624e327548b4dc49a2aac90a711e9c6b9f0c1",
+        "rows": 558
+      },
+      "carry": {
+        "otp": "d2eb7a9201cbf1b32145edb958a7e9076c6b07f7a054b8e748a661fe0990a0df",
+        "rows": 930
+      },
+      "power": {
+        "otp": "bc1f4c9b9df789536b8e2b109f677953e5a1deaf1dd2b4c42e12220226f3e6aa",
+        "rows": 682
+      }
+    },
+    "image": "745609e74fedab081f49181744d394c1cefef27da62202ffb702fbf727751a31",
+    "module": "arithmetic_carry",
+    "oracle": "df44bee59e7aa5bc1c20b8e788135cbd5129af81631115f47950f25dd75f7e80",
+    "source": "eb79d10a361660da7c5a37d8e43332da63f2f1e4de9ad568c525ff1e06c62fc0"
+  },
+  "edges": {
+    "cases": {
+      "exceptions": {
+        "otp": "2752b1439a57faa0076e23047eaa01c7b4743d00a859048e1ad49b4a194ffcb3",
+        "rows": 160
+      },
+      "guards": {
+        "otp": "8069cec45ae2a3f52d698a2e6b039173cde106c5a49f193d397c1f9f4bed82b7",
+        "rows": 80
+      },
+      "shift_mirror": {
+        "otp": "802bf50baa05f85b41a24761d0b57aa8bb4499a77bf8a2205cce70ffc9cefecf",
+        "rows": 420
+      },
+      "spec": {
+        "otp": "353052d69006ed478d82b7b09c4a9c7c12a3d4c31aa58e2079e05d42d98c47f8",
+        "rows": 16
+      }
+    },
+    "image": "f1c852270679c5bf3ba88a1518de56fb146ae7e6c5523a3303489091c698c78f",
+    "module": "arithmetic_edges",
+    "oracle": "3b1d181053a6010b5f66f610e30fbd523b1e57b56f691287082488f09bb7ca8d",
+    "source": "14d5c88cbc892d6192bf7fdcd5876968b1a315e366b46a16fdd548d63f00a5e5"
+  }
+}

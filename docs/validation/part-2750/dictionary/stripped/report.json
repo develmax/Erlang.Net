@@ -1,0 +1,163 @@
+{
+  "assemblies": {
+    "Erlang.Beam.Format.dll": "9DD7A1CF69A00D3FB2DAE0DC3CD40AFCB02F5DD7BAC56D16817C598C18A24D50",
+    "Erlang.Otp.Kernel.dll": "BA470EB33EB1D76D182C45BB6038F0893BCD2F754089A426FC272DC0AC7BC34A",
+    "Erlang.Otp.Stdlib.dll": "07B45576E028AD00AB021073717C744499B260EAB4C167823893FAC515CC50DE",
+    "Erlang.Runtime.dll": "BF2FCCF7C2A730D533BF1AD6712AB42424D311CF40BF667597D1019BBC098CCC",
+    "Erlang.Serialization.dll": "E3DAE9203A1EEF68C07E5AEC566F0B556937DFE2157DBB68D1112A9D82AC1A8F",
+    "Erlang.Terms.dll": "E174BC3DF491B9940E0FC521E760ECB2FB224CC90A3076B18BC7D84D66576A1B"
+  },
+  "nativeSha256": "A616362B4211D96A4F281F1D0AAAD1938DB10783C49BDB5678F81A5BA231279F",
+  "probe": {
+    "Directory.Build.props": "7376999B217CD189E7417E5DDC309C28FB030607A5E2AFA37E276DF3AD910179",
+    "Directory.Build.targets": "17284CB74605517CBEC8A8153505DA71A685B28694B67B5EF80608CD79B1C0EA",
+    "Probe.csproj": "9F0B3CF2949F163333A3E3228C32FC11146665449A32DE34F8A5C5D969F4940D",
+    "Program.cs": "F37ECA48895BD30EDEA1B341EECB45C15ABECC943F0AB0FF9CA9EB6B215492C6"
+  },
+  "checks": {
+    "stripped/host": {
+      "exit": 0,
+      "runtimeSha256": "BF2FCCF7C2A730D533BF1AD6712AB42424D311CF40BF667597D1019BBC098CCC",
+      "strict": true,
+      "beam": false,
+      "pinned": 0,
+      "mode": "stripped",
+      "pass": true,
+      "summaries": [
+        {
+          "name": "expected",
+          "count": 1635,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+          "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+        },
+        {
+          "name": "self",
+          "count": 314,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+          "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+        },
+        {
+          "name": "observer",
+          "count": 0,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+          "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+        }
+      ],
+      "groups": {}
+    },
+    "stripped/observer": {
+      "exit": 0,
+      "runtimeSha256": "BF2FCCF7C2A730D533BF1AD6712AB42424D311CF40BF667597D1019BBC098CCC",
+      "strict": true,
+      "beam": false,
+      "pinned": 0,
+      "mode": "stripped",
+      "pass": true,
+      "summaries": [
+        {
+          "name": "expected",
+          "count": 1635,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+          "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+        },
+        {
+          "name": "self",
+          "count": 314,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+          "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+        },
+        {
+          "name": "observer",
+          "count": 314,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+          "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+        }
+      ],
+      "groups": {}
+    },
+    "stripped/collisions": {
+      "exit": 0,
+      "runtimeSha256": "BF2FCCF7C2A730D533BF1AD6712AB42424D311CF40BF667597D1019BBC098CCC",
+      "strict": true,
+      "beam": false,
+      "pinned": 0,
+      "mode": "stripped",
+      "pass": true,
+      "summaries": [
+        {
+          "name": "expected",
+          "count": 4753,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9",
+          "actualSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9"
+        },
+        {
+          "name": "self",
+          "count": 1188,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882",
+          "actualSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882"
+        },
+        {
+          "name": "observer",
+          "count": 0,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+          "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+        }
+      ],
+      "groups": {}
+    },
+    "stripped/identifiers": {
+      "exit": 0,
+      "runtimeSha256": "BF2FCCF7C2A730D533BF1AD6712AB42424D311CF40BF667597D1019BBC098CCC",
+      "strict": true,
+      "beam": false,
+      "pinned": 0,
+      "mode": "stripped",
+      "pass": true,
+      "summaries": [
+        {
+          "name": "expected",
+          "count": 1729,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56",
+          "actualSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56"
+        },
+        {
+          "name": "self",
+          "count": 432,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A",
+          "actualSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A"
+        },
+        {
+          "name": "observer",
+          "count": 0,
+          "mismatches": 0,
+          "identical": true,
+          "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+          "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+        }
+      ],
+      "groups": {}
+    }
+  }
+}

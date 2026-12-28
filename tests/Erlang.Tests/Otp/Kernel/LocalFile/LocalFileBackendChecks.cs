@@ -46,6 +46,31 @@ internal static class LocalFileBackendChecks
         test(linked, () => LocalFileContract.Relative(Input(), Image));
     }
 
+    internal static void RegisterDirectoryTimes(Action<string, Func<Task>> test)
+    {
+        const string managed = "otp/local-directory-times-managed";
+        const string linked = "otp/local-directory-times-original";
+
+        byte[] Input() => Read(LocalFileContract.TimeFile, LocalFileContract.TimeDigest);
+
+        test(managed, () => LocalFileContract.DirectoryTimes(Input(), null));
+        test(linked, () => LocalFileContract.DirectoryTimes(Input(), Image));
+    }
+
+    internal static void RegisterWorkingDirectory(Action<string, Func<Task>> test)
+    {
+        const string isolation = "otp/local-directory-isolation";
+        const string managed = "otp/local-directory-changes-managed";
+        const string linked = "otp/local-directory-changes-original";
+
+        byte[] Input() => Read(LocalFileContract.CwdFile, LocalFileContract.CwdDigest);
+
+        test(isolation, LocalFileContract.DirectoryIsolation);
+        if (!OperatingSystem.IsWindows()) return;
+        test(managed, () => LocalFileContract.WorkingDirectory(Input(), null));
+        test(linked, () => LocalFileContract.WorkingDirectory(Input(), Image));
+    }
+
     internal static Task ManagedOwner() => Owner(null);
 
     internal static Task OriginalOwner() => Owner(Image);

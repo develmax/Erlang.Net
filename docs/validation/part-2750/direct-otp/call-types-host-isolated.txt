@@ -1,0 +1,11 @@
+PASS runtime/compiler-otp/isolated-owners-and-private-helpers
+PASS runtime/call-types/integer-range-through-bounds
+PASS runtime/call-types/negative-divisor-limit
+PASS runtime/call-types/spawn-request-arity-limit
+PASS runtime/call-types/improper-list-falls-through-guard
+PASS runtime/call-types/keyfind-tuple-index-limit
+PASS runtime/call-types/boolean-external-function
+PASS runtime/call-types/record-set-closure
+PASS runtime/call-types/zip-list-and-cons-callbacks
+PASS runtime/call-types/tuple-update-preserves-source
+Result 10/10

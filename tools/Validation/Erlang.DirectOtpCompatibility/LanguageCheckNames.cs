@@ -1,0 +1,79 @@
+internal static class LanguageCheckNames
+{
+    internal const string Run = "--language";
+    internal const string FeatureFlag = "OTP_TEST_FEATURES";
+    internal const string On = "true";
+    internal const string Test = "test_features";
+    internal const string Release = "release";
+    internal const string ReleaseDigest = "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49";
+    internal const string TestDigest = "B9FC2797093704456BEEF13D279EA203C982921AC5B023410CB782448157EEA6";
+    internal const string Manifest = "tools/Validation/Erlang.DirectOtpCompatibility/language-inputs.json";
+    internal const string PlanDigest = "A4E83304BF0B7E5B8E39E2D5A12A4BE72053069CF6B63B6A6B8E65327C9AB9CD";
+    internal const string Modules = "Modules";
+    internal const string Helpers = "SupportingImages";
+    internal const string ModuleField = "Module";
+    internal const string ImageField = "Image";
+    internal const string HashField = "ImageSha256";
+    internal const string ImportField = "Imports";
+    internal const string Features = "erl_features";
+    internal const string Scan = "erl_scan";
+    internal const string Writer = "io_lib";
+    internal const string Epp = "epp";
+    internal const string Io = "io";
+    internal const string Format = "io_lib_format";
+    internal const string Pretty = "io_lib_pretty";
+    internal const string Init = "init";
+    internal const string FileApi = "file";
+    internal const string Server = "gen_server";
+    internal const string Gen = "gen";
+    internal const string Application = "application";
+    internal const string Terms = "persistent_term";
+    internal const string Os = "os";
+    internal const string Binary = "binary";
+    internal const string TextModule = "string";
+    internal const string Unicode = "unicode";
+    internal const string Utility = "unicode_util";
+    internal const string Filename = "filename";
+    internal const string Anno = "erl_anno";
+    internal const string Proplists = "proplists";
+    internal const string Maps = "maps";
+    internal const string Records = "records";
+    internal const string MathApi = "math";
+    internal const string BeamLib = "beam_lib";
+    internal const string Code = "code";
+    internal const string IntegerPredicate = "is_integer";
+    internal const string Keywords = "keyword_fun";
+    internal const string Initialize = "init_parse_state";
+    internal const string Update = "update_parse_state";
+    internal const string Success = "ok";
+    internal const string External = "external";
+    internal const string Local = "local";
+    internal const string Used = "used";
+    internal const string Reserved = "reserved_word";
+    internal const string FixedReserved = "f_reserved_word";
+    internal const string WriteAtom = "write_atom";
+    internal const string Syntax = "string";
+    internal const string Tokens = "tokens";
+    internal const string ParseFile = "parse_file";
+    internal const string NotAvailable = "undef";
+    internal const string Load = "get";
+    internal const string Configured = "init_done";
+    internal const string Active = "enabled_features";
+    internal const string SpecialWords = "keywords";
+    internal const string Definitions = "feature_specs";
+    internal const string Enabled = "enabled";
+    internal const string Info = "info";
+    internal const int WorkerCount = 4;
+    internal const int Methods = 53;
+    internal const int FeatureCount = 14;
+    internal const int ScannerCount = 11;
+    internal const int WriterCount = 22;
+    internal const int EppCount = 6;
+    internal const int Images = 7;
+
+    internal static readonly string[] Words =
+    [
+        "maybe", "else", "unless", "ifn", "while", "until", "return", "missing"
+    ];
+    internal const string AdditionalWord = "foo";
+}

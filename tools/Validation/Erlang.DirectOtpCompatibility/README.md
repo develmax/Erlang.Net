@@ -1,6 +1,6 @@
 # Direct OTP compatibility replay
 
-Run the [validation script](../../../docs/validation/part-2748/direct-otp/run.ps1) from the repository root to pin inputs, regenerate C#, capture OTP 29.2.1 calls and compare all implementations.
+Run the [validation script](../../../docs/validation/part-2750/direct-otp/run.ps1) from the repository root to pin inputs, regenerate C#, capture OTP 29.2.1 calls and compare all implementations.
 
 The capture reads the installed OTP code and verifies each image hash, public export and import against the development manifest. It enumerates literal function heads in `erl_bifs` and `beam_opcodes`, perturbs names and arities and covers obsolete codes. It also checks callback declarations, malformed arguments, exact numeric distinctions, binary and list forms, supervisor contributions and guard alternatives.
 
@@ -13,7 +13,7 @@ The capture reads the installed OTP code and verifies each image hash, public ex
 
 The direct ETF file contains only calls, terms, API metadata and expectations. The connected image lives in a separate fixture. Each lane compares values, exception class, reason and the captured source frames. Direct comparisons run in paired batches on separate actors. The isolated replay verifies the process environment and the assembly list. Process allocation and peak working set counters describe the measured run only.
 
-The connected fixture adds release consumers `beam_call_types` and `beam_ssa` plus a focused compiler-suite decoder image. Run the tool with `--admission IMAGE` to observe the complete suite’s preparation result independently. The [original diagnostic](../../../docs/validation/part-2748/direct-otp/full-suite-admission.txt) explains the smaller export set used for the decoder replay. The oracle always observes the full image.
+The connected fixture adds release consumers `beam_call_types` and `beam_ssa` plus a focused compiler-suite decoder image. Run the tool with `--admission IMAGE` to observe the complete suite’s preparation result independently. The [original diagnostic](../../../docs/validation/part-2750/direct-otp/full-suite-admission.txt) explains the smaller export set used for the decoder replay. The oracle always observes the full image.
 
 The compiler translation uses the source terms while generating C#. The runtime files contain direct methods, domain constants and registrations. See [generator instructions](../../Compiler/Erlang.CompilerPasses/DirectOtp/README.md).
 
@@ -55,4 +55,4 @@ Use `--manager` to capture and replay the seventh group. Each module runs its se
 
 The counter cases verify the local `ets:match/2` order before comparing keyed results. Set bucket order can differ across runtimes. The test separately checks the outer handle order obtained from the reversed list of matches with duplicate handles removed. It retains integer and float keys as distinct terms when their numeric values coincide. For a caught missing-table exception embedded inside the reason, the test verifies the complete guest prefix and removes the outer validation script frames.
 
-See [the validation report](../../../docs/validation/part-2748/direct-otp/README.md) for observed failures, per-entry counts, explicit runtime selection and isolation checks.
+See [the validation report](../../../docs/validation/part-2750/direct-otp/README.md) for observed failures, per-entry counts, explicit runtime selection and isolation checks.

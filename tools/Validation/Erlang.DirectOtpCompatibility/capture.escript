@@ -12,11 +12,54 @@
 -include("manager_capture.hrl").
 -include("library_capture.hrl").
 -include("compiler_capture.hrl").
+-include("map_transport_capture.hrl").
+-include("types_capture.hrl").
+-include("assembler_capture.hrl").
+-include("sharing_capture.hrl").
+-include("ssa_capture.hrl").
+-include("ssa_cases.hrl").
+-include("call_type_capture.hrl").
+-include("call_type_cases.hrl").
+-include("annotation_capture.hrl").
+-include("utility_capture.hrl").
+-include("language_capture.hrl").
+-include("language_literal_cases.hrl").
+-include("data_capture.hrl").
+-include("xml_export_capture.hrl").
+-include("xml_export_cases.hrl").
+-include("xml_validation_cases.hrl").
+-include("xmerl_ucs_capture.hrl").
+-include("xmerl_lib_cases.hrl").
+-include("xmerl_render_cases.hrl").
+-include("xmerl_uri_cases.hrl").
+-include("xmerl_xpath_cases.hrl").
 -include("prettypr_capture.hrl").
 -include("graph_capture.hrl").
 -include("monitor_capture.hrl").
 -include("key_capture.hrl").
 
+main([Root,Output,"--language"]) ->
+    language_capture(Root,Output);
+main([Root,Output,"--utilities"]) ->
+    utility_capture(Root,Output);
+main([Root,Output,"--annotations"]) ->
+    annotation_capture(Root,Output);
+main([Root,Output,"--map-transport"]) ->
+    map_transport_capture(Root,Output);
+main([Root,Output,"--xml-export"]) ->
+    xml_export_capture(Root,Output);
+main([Root,Output,"--data"]) ->
+    data_capture(Root,Output);
+main([Root,Output,"--sharing"]) ->
+    sharing_capture(Root,Output);
+main([Root,Output,"--call-types"]) ->
+    call_type_capture(Root,Output);
+main([Root,Output,"--ssa"]) ->
+    ssa_capture(Root,Output);
+main([Root,Output,"--assembler"]) ->
+    assembler_capture(Root,Output);
+main([Root,Output,"--types"]) ->
+    types_capture(Root,Output);
 main([Root,Output,"--compiler"]) ->
     compiler_capture(Root,Output);
 main([Root,Output,"--library"]) ->

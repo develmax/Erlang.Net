@@ -1,0 +1,13 @@
+PASS runtime/compiler-otp/isolated-owners-and-private-helpers
+PASS runtime/compiler-otp/tab-columns-and-zero-width-markup
+PASS runtime/compiler-otp/choose-page-and-ribbon-boundary
+PASS runtime/compiler-otp/indentation-and-forced-line-break
+PASS runtime/compiler-otp/long-text-tail-recursion
+PASS runtime/compiler-otp/malformed-doc-and-no-layout
+PASS runtime/compiler-otp/graph-persistent-edges
+PASS runtime/compiler-otp/graph-reject-back-edges
+PASS runtime/compiler-otp/graph-connected-components
+PASS runtime/compiler-otp/graph-shortest-and-reverse-traversal
+PASS runtime/compiler-otp/graph-distinct-vertex-keys
+PASS runtime/compiler-otp/graph-fold-over-hamt
+Result 12/12

@@ -1,0 +1,7 @@
+*.zip binary
+*.json -text whitespace=cr-at-eol
+*.py -text
+*.escript -text
+*.ps1 -text
+*.out -text whitespace=cr-at-eol
+SHA256SUMS -text whitespace=cr-at-eol

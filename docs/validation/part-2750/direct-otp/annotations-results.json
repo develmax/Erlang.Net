@@ -1,0 +1,477 @@
+{
+  "beamSha256": "10A4ABA835D064318C70287ABDED31EC09309F7B30B3B19232E328A7012F2F82",
+  "connected": [
+    {
+      "functions": [
+        "new",
+        "is_anno",
+        "generated",
+        "end_location",
+        "file",
+        "line",
+        "location",
+        "record",
+        "text",
+        "bad",
+        "parse_abstract",
+        "mapfold_anno"
+      ],
+      "images": [
+        {
+          "Dependencies": [
+            "dict",
+            "erl_anno",
+            "erl_parse",
+            "erlang",
+            "io",
+            "lists"
+          ],
+          "Digest": "BD7EAC391A9DB81DA0F2160449B9F11D36849C4BF3DD9F949559760481796F4E",
+          "Name": "erl_anno_SUITE"
+        },
+        {
+          "Dependencies": [
+            "code",
+            "erl_anno",
+            "erl_eval",
+            "erl_features",
+            "erl_lint",
+            "erl_parse",
+            "erl_scan",
+            "erlang",
+            "erts_internal",
+            "file",
+            "filename",
+            "io",
+            "io_lib",
+            "lists",
+            "maps",
+            "os",
+            "proplists",
+            "string",
+            "unicode"
+          ],
+          "Digest": "5DBA7F8AFFDC9FE14A549383B20F658AB59575426E2ABCA94D19062F7C505616",
+          "Name": "epp"
+        },
+        {
+          "Dependencies": [
+            "code",
+            "epp",
+            "erl_scan",
+            "erlang",
+            "io",
+            "io_lib_format",
+            "io_lib_fread",
+            "io_lib_pretty",
+            "lists",
+            "maps",
+            "records",
+            "string",
+            "unicode"
+          ],
+          "Digest": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+          "Name": "io_lib"
+        },
+        {
+          "Dependencies": [
+            "erl_bits",
+            "erl_eval",
+            "erlang",
+            "lists"
+          ],
+          "Digest": "B8C6F4039287827BBAAC4A9D0D80DE1016D21FEAA24E880AEE77A9AE48060641",
+          "Name": "eval_bits"
+        },
+        {
+          "Dependencies": [
+            "epp",
+            "erl_anno",
+            "erl_internal",
+            "erl_scan",
+            "erlang",
+            "eval_bits",
+            "io_lib",
+            "lists",
+            "maps",
+            "proplists",
+            "unicode"
+          ],
+          "Digest": "59806B5CF03EE36BE9425B4065A723CBE86B64B4C315E5FB5E9B94C4F9095584",
+          "Name": "erl_parse"
+        }
+      ],
+      "managedOnly": false,
+      "mode": "Managed",
+      "passed": 12
+    },
+    {
+      "functions": [
+        "new",
+        "is_anno",
+        "generated",
+        "end_location",
+        "file",
+        "line",
+        "location",
+        "record",
+        "text",
+        "bad",
+        "parse_abstract",
+        "mapfold_anno"
+      ],
+      "images": [
+        {
+          "Dependencies": [
+            "dict",
+            "erl_anno",
+            "erl_parse",
+            "erlang",
+            "io",
+            "lists"
+          ],
+          "Digest": "BD7EAC391A9DB81DA0F2160449B9F11D36849C4BF3DD9F949559760481796F4E",
+          "Name": "erl_anno_SUITE"
+        },
+        {
+          "Dependencies": [
+            "code",
+            "erl_anno",
+            "erl_eval",
+            "erl_features",
+            "erl_lint",
+            "erl_parse",
+            "erl_scan",
+            "erlang",
+            "erts_internal",
+            "file",
+            "filename",
+            "io",
+            "io_lib",
+            "lists",
+            "maps",
+            "os",
+            "proplists",
+            "string",
+            "unicode"
+          ],
+          "Digest": "5DBA7F8AFFDC9FE14A549383B20F658AB59575426E2ABCA94D19062F7C505616",
+          "Name": "epp"
+        },
+        {
+          "Dependencies": [
+            "code",
+            "epp",
+            "erl_scan",
+            "erlang",
+            "io",
+            "io_lib_format",
+            "io_lib_fread",
+            "io_lib_pretty",
+            "lists",
+            "maps",
+            "records",
+            "string",
+            "unicode"
+          ],
+          "Digest": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+          "Name": "io_lib"
+        },
+        {
+          "Dependencies": [
+            "erl_bits",
+            "erl_eval",
+            "erlang",
+            "lists"
+          ],
+          "Digest": "B8C6F4039287827BBAAC4A9D0D80DE1016D21FEAA24E880AEE77A9AE48060641",
+          "Name": "eval_bits"
+        },
+        {
+          "Dependencies": [
+            "epp",
+            "erl_anno",
+            "erl_internal",
+            "erl_scan",
+            "erlang",
+            "eval_bits",
+            "io_lib",
+            "lists",
+            "maps",
+            "proplists",
+            "unicode"
+          ],
+          "Digest": "59806B5CF03EE36BE9425B4065A723CBE86B64B4C315E5FB5E9B94C4F9095584",
+          "Name": "erl_parse"
+        }
+      ],
+      "managedOnly": false,
+      "mode": "Beam",
+      "passed": 12
+    }
+  ],
+  "entries": [
+    {
+      "calls": 189,
+      "exceptionStacks": 22,
+      "mfa": "column/1",
+      "values": 167
+    },
+    {
+      "calls": 287,
+      "exceptionStacks": 68,
+      "mfa": "end_location/1",
+      "values": 219
+    },
+    {
+      "calls": 151,
+      "exceptionStacks": 21,
+      "mfa": "file/1",
+      "values": 130
+    },
+    {
+      "calls": 82,
+      "exceptionStacks": 0,
+      "mfa": "from_term/1",
+      "values": 82
+    },
+    {
+      "calls": 151,
+      "exceptionStacks": 20,
+      "mfa": "generated/1",
+      "values": 131
+    },
+    {
+      "calls": 160,
+      "exceptionStacks": 0,
+      "mfa": "is_anno/1",
+      "values": 160
+    },
+    {
+      "calls": 160,
+      "exceptionStacks": 22,
+      "mfa": "line/1",
+      "values": 138
+    },
+    {
+      "calls": 210,
+      "exceptionStacks": 22,
+      "mfa": "location/1",
+      "values": 188
+    },
+    {
+      "calls": 168,
+      "exceptionStacks": 47,
+      "mfa": "new/1",
+      "values": 121
+    },
+    {
+      "calls": 151,
+      "exceptionStacks": 21,
+      "mfa": "record/1",
+      "values": 130
+    },
+    {
+      "calls": 438,
+      "exceptionStacks": 369,
+      "mfa": "set_end_location/2",
+      "values": 69
+    },
+    {
+      "calls": 150,
+      "exceptionStacks": 99,
+      "mfa": "set_file/2",
+      "values": 51
+    },
+    {
+      "calls": 179,
+      "exceptionStacks": 128,
+      "mfa": "set_generated/2",
+      "values": 51
+    },
+    {
+      "calls": 434,
+      "exceptionStacks": 368,
+      "mfa": "set_line/2",
+      "values": 66
+    },
+    {
+      "calls": 445,
+      "exceptionStacks": 362,
+      "mfa": "set_location/2",
+      "values": 83
+    },
+    {
+      "calls": 150,
+      "exceptionStacks": 126,
+      "mfa": "set_record/2",
+      "values": 24
+    },
+    {
+      "calls": 275,
+      "exceptionStacks": 154,
+      "mfa": "set_text/2",
+      "values": 121
+    },
+    {
+      "calls": 283,
+      "exceptionStacks": 21,
+      "mfa": "text/1",
+      "values": 262
+    },
+    {
+      "calls": 179,
+      "exceptionStacks": 0,
+      "mfa": "to_term/1",
+      "values": 179
+    }
+  ],
+  "erts": "17.1.4",
+  "implementation": "handwritten",
+  "inputSha256": "49BC669675E749C4E3DF26D8240F983CAAC3DA33F5A82803673ED4955CE02CFF",
+  "mfaCount": 19,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 38602464,
+      "exceptions": 1870,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 4242 },
+      "mode": "Managed",
+      "moduleCount": 1,
+      "passed": 4242,
+      "peakWorkingSetBytes": 76988416,
+      "refused": 2,
+      "results": 4242,
+      "total": 4242,
+      "traces": 1870,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 677923056,
+      "exceptions": 1870,
+      "graphAtomOrder": null,
+      "individuallySelected": 0,
+      "kinds": { "direct": 4242 },
+      "mode": "Beam",
+      "moduleCount": 1,
+      "passed": 4242,
+      "peakWorkingSetBytes": 109559808,
+      "refused": 0,
+      "results": 4242,
+      "total": 4242,
+      "traces": 1870,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "f4df2fd7-a914-436b-ae07-7c9a76c6fa2e"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 38602136,
+      "exceptions": 1870,
+      "graphAtomOrder": null,
+      "individuallySelected": 1,
+      "kinds": { "direct": 4242 },
+      "mode": "Isolated",
+      "moduleCount": 1,
+      "passed": 4242,
+      "peakWorkingSetBytes": 76992512,
+      "refused": 2,
+      "results": 4242,
+      "total": 4242,
+      "traces": 1870,
+      "typeAtomOrder": null
+    }
+  ],
+  "module": "erl_anno",
+  "moduleSourceSha256": "3B69F4802909870B89AD540126876872DDA5EF7E06005A23BC643489BA1BB71D",
+  "oracle": {
+    "captureSha256": "68886AB37E8B3000F4A7976D703F6A862C4A217CFD16EE714ABAB6EB21D0B4B0",
+    "cases": [
+      {
+        "calls": 1,
+        "name": "new"
+      },
+      {
+        "calls": 24,
+        "name": "is_anno"
+      },
+      {
+        "calls": 325,
+        "name": "generated"
+      },
+      {
+        "calls": 202,
+        "name": "end_location"
+      },
+      {
+        "calls": 70,
+        "name": "file"
+      },
+      {
+        "calls": 50,
+        "name": "line"
+      },
+      {
+        "calls": 209,
+        "name": "location"
+      },
+      {
+        "calls": 312,
+        "name": "record"
+      },
+      {
+        "calls": 82,
+        "name": "text"
+      },
+      {
+        "calls": 11,
+        "name": "bad"
+      },
+      {
+        "calls": 88,
+        "name": "parse_abstract"
+      },
+      {
+        "calls": 88,
+        "name": "mapfold_anno"
+      }
+    ],
+    "controls": 2780,
+    "errors": 1870,
+    "suiteCalls": 1462,
+    "suiteImageSha256": "BD7EAC391A9DB81DA0F2160449B9F11D36849C4BF3DD9F949559760481796F4E",
+    "suiteSourceSha256": "226B0B4DEC466601980FDB3D74D946CAADFD4212689D9C35F7066B4E343C0D21",
+    "total": 4242,
+    "warnings": 10
+  },
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "sourceFramesSha256": "58689127099742A11639324B06F11D7AD94A2DA14E0E6785CA7769E8DB4D59BB",
+  "sourceSha256": "C1230BD58705EF8F5F070BED0A516A7D919458EF3D76DA7758B518524BBAE387"
+}

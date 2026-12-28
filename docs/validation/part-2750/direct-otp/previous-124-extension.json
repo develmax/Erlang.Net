@@ -1,0 +1,26 @@
+{
+  "manifestSha256": "7FEDB43F49C09D79C444E47B5B4119D6815C87D03D50FFB2241C8A7CD5AFF143",
+  "previousSha256": "CC5D288B54720396227F8670CCEA296D636FBE29C2F30FCA65346C6E74EF65C3",
+  "modules": [
+    {
+      "module": "beam_dict",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_dict.cs",
+      "sha256": "793BE6F06388E9D2136DD5A578FDFE59B9D25ABCA3967C9117EC2770245F9B44",
+      "entrySha256": "BBFC8F584C5CA83077C85161550C1C90F15BAFAEDDC081097B3A9633E106104B"
+    }
+  ],
+  "shared": [
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpCatalog.cs",
+      "sha256": "61B69434020303AB3ADC94A7FB37A8E9F36D1C169C77371BB4D72DBFE2CE7CE1"
+    },
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpTerms.cs",
+      "sha256": "EF7E5D1A5684E257865CBD39DF51F6A9D3E829F61523EF5646C5CA6A1942FB78"
+    },
+    {
+      "path": "src/Runtime/Erlang.Runtime.Core/Modules/DirectOtpModuleNames.cs",
+      "sha256": "B022FAE3BB07F2BE7809E6F64CE3959D4B4939732556216DE733315730FB83AA"
+    }
+  ]
+}

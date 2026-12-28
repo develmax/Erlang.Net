@@ -23,6 +23,7 @@ internal sealed partial class DirectOtpTraversalGraph
         Manager = source.Manager;
         Library = source.Library;
         Compiler = source.Compiler;
+        Data = source.Data;
         Service = source.Service;
         inline = source.Inline;
         RelativeLocation = source.Input.StackFile?.Contains('/') == true;
@@ -31,6 +32,7 @@ internal sealed partial class DirectOtpTraversalGraph
         functions = source.Functions.ToDictionary(body => DirectOtpEmitter.Mfa((string)body[2], (long)body[3]), StringComparer.Ordinal);
         exports = source.Input.Exports.ToHashSet(StringComparer.Ordinal);
         folded = source.Input.Folded ?? [];
+        lookup = source.Input.ExpandedLookup;
         if (source.Input.Folded is not null && (!Library || folded.Length == 0
             || !folded.SequenceEqual(folded.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
             || folded.Any(key => exports.Contains(key) || !functions.ContainsKey(key) || inline.Contains(key))))
@@ -45,6 +47,7 @@ internal sealed partial class DirectOtpTraversalGraph
     internal bool Manager { get; }
     internal bool Library { get; }
     internal bool Compiler { get; }
+    internal bool Data { get; }
     internal bool Service { get; }
     internal bool RelativeLocation { get; }
     private readonly ISet<string> inline;
@@ -70,6 +73,24 @@ internal sealed partial class DirectOtpTraversalGraph
     internal string External(string owner, string name, int arity)
     {
         string key = owner + ":" + DirectOtpEmitter.Mfa(name, arity);
+        if (Data && Module == DirectOtpXmlNames.Module && key == DirectOtpCompilerNames.HeadCall)
+            return key;
+        if (Data && (DirectOtpDataNames.Allowed(key) || DirectOtpXmlNames.Allowed(Module, key)) && imports.Contains(key))
+            return key;
+        if (Compiler && !Data && Module == DirectOtpUtilityNames.Environment && key == DirectOtpUtilityNames.TruncateCall)
+            return key;
+        if (Compiler && !Data && DirectOtpUtilityNames.Allowed(Module, key) && imports.Contains(key))
+            return key;
+        if (Compiler && !Data && Module == DirectOtpCallTypeNames.Module
+            && DirectOtpCallTypeNames.Allowed(key) && imports.Contains(key))
+            return key;
+        if (Compiler && !Data && Module == DirectOtpSsaNames.Module
+            && (key == DirectOtpSsaNames.MapPut || key == DirectOtpSsaNames.Apply && imports.Contains(key)))
+            return key;
+        if (Compiler && !Data && DirectOtpSharingNames.Allowed(key) && imports.Contains(key))
+            return key;
+        if (Compiler && !Data && DirectOtpAssemblerNames.Allowed(key) && imports.Contains(key))
+            return key;
         if (Compiler && DirectOtpCompilerNames.Allowed(key) && imports.Contains(key))
             return key;
         if (Library && (L.Optimized(key) || imports.Contains(key) && (L.Allowed(key) || owner == Module && Export(name, arity))))
@@ -93,6 +114,13 @@ internal sealed partial class DirectOtpTraversalGraph
 
     internal void Callbacks(string key, object[] arguments, ISet<string> dynamicCalls)
     {
+        if (Data && key is DirectOtpDataNames.AllItems or DirectOtpDataNames.FlatMap or DirectOtpDataNames.VariableMap
+            && arguments is [object[] unary, _] && unary is [N.Variable, _, string callbackSlot])
+        {
+            dynamicCalls.Add(DirectOtpEmitter.Mfa(callbackSlot, 1));
+
+            return;
+        }
         if (Compiler && key is DirectOtpCompilerNames.MapFold or DirectOtpCompilerNames.ListFold or DirectOtpCompilerNames.MapListFold
             && arguments is [object[] callback, _, _] && callback is [N.Variable, _, string slot])
         {
@@ -183,6 +211,8 @@ internal sealed partial class DirectOtpTraversalGraph
 
     internal DirectOtpGraph.Closure Validate(DirectOtpEmitter.Function[] graph)
     {
+        if (lookup is not null && lookupSites != 1)
+            throw new InvalidDataException(D.Pin);
         var map = graph.ToDictionary(function => function.Mfa, StringComparer.Ordinal);
         var visiting = new HashSet<string>(StringComparer.Ordinal);
         var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -200,6 +230,7 @@ internal sealed partial class DirectOtpTraversalGraph
                 string target = call switch
                 {
                     S.SourceMapGet => S.PrimitiveMapGet,
+                    DirectOtpAssemblerNames.SourceMapSize => DirectOtpCompilerNames.MapSizeCall,
                     R.SourceIsKey => R.PrimitiveIsKey,
                     R.SendCall => R.SendTarget,
                     _ => call
@@ -208,6 +239,10 @@ internal sealed partial class DirectOtpTraversalGraph
                 {
                     if (target != S.SetElement && !(Server && R.Optimized(target))
                         && !(Manager && M.Optimized(target)) && !(Library && L.Optimized(target))
+                        && !(Module == DirectOtpSsaNames.Module && target == DirectOtpSsaNames.MapPut)
+                        && !(Module == DirectOtpUtilityNames.Environment && target == DirectOtpUtilityNames.TruncateCall)
+                        && !(Module == DirectOtpCallTypeNames.Module && target == C.BooleanCall)
+                        && !(Module == DirectOtpXmlNames.Module && target == DirectOtpCompilerNames.HeadCall)
                         && !(Compiler && DirectOtpCompilerNames.Comparison(target)) || imports.Contains(target))
                         used.Add(target);
                 }
@@ -217,7 +252,10 @@ internal sealed partial class DirectOtpTraversalGraph
                     if (child != key)
                         Visit(child);
                 }
-                else if (Compiler && DirectOtpCompilerNames.Intrinsic(call) || Control && C.Intrinsic(call)
+                else if (Module == DirectOtpCallTypeNames.Module && call is DirectOtpDataNames.IntegerRange or L.LengthCall
+                    || Module == DirectOtpSsaNames.Module && call == R.PrimitiveIsKey
+                    || Compiler && !Data && call is DirectOtpAssemblerNames.ElementCall or DirectOtpAssemblerNames.AndCall
+                    || Compiler && DirectOtpCompilerNames.Intrinsic(call) || Control && C.Intrinsic(call)
                     || Service && S.Intrinsic(call) || Server && R.Intrinsic(call)
                     || Manager && call == T.ExactComparison || Library && call is L.FloatGuardCall or L.AbsoluteCall or L.ShiftCall or L.AndCall or L.AddCall or L.NotCall)
                 {
@@ -245,6 +283,8 @@ internal sealed partial class DirectOtpTraversalGraph
             used.Add(C.RaiseCall);
         if (Control && imports.Contains(C.BooleanCall) && functions.Values.Any(BooleanPredicate))
             used.Add(C.BooleanCall);
+        if (Data)
+            DataImports(used);
         if (!used.SetEquals(imports))
             throw new InvalidDataException(D.CallMismatch(Module, imports.Except(used), used.Except(imports)));
         if (visited.Count != map.Count || issued.Count != sites.Length || expansions.Count != 0

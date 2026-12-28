@@ -1449,6 +1449,19 @@ internal static class BeamFrameValidation
                         LocalArguments(operands[0], operands[1]);
                     else
                         Arguments((int)operands[0].Value);
+                    // Arguments verified every live X and Y root and queued the
+                    // exceptional edge. A disjoint argument type can rule out
+                    // normal return into this exact try_case (beam_validator).
+                    if (name == BeamLinkNames.ExternalCall && state.Handler is { } installed
+                        && state.Pc + 1 == installed.Target
+                        && BeamListCallFailureProof.Prove(
+                            code,
+                            function,
+                            state.Pc,
+                            installed.Installation,
+                            installed.Slot
+                        ))
+                        continue;
                     if (name == BeamLinkNames.ExternalCall && (BeamNoReturnAnalysis.Import(code, (int)operands[1].Value)
                             || Class(new(BeamOperandParameters.X, BeamTryParameters.RawRaiseClassRegister))
                                 && BeamRaiseEmptyTraceProof.Prove(code, function, state.Pc))

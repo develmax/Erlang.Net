@@ -71,6 +71,15 @@ internal sealed class ProcLibReportPrettyNode
         }
     }
 
+    internal Term BinarySegment()
+    {
+        int separator = Text.IndexOf(':');
+
+        return separator < 0
+            ? Term.List(Write())
+            : Term.List(Term.String(Text[..separator]), Term.I(':'), Term.String(Text[(separator + 1)..]));
+    }
+
     private Term Body(char tailSeparator)
     {
         if (Elements.Count == 0)
@@ -82,22 +91,17 @@ internal sealed class ProcLibReportPrettyNode
             if (index != 0)
                 parts.Add(Term.I(','));
             if (Kind == ProcLibReportPrettyKind.Binary && Elements[index].Text.Contains(':'))
-            {
-                int separator = Elements[index].Text.IndexOf(':');
-                parts.Add(Term.String(Elements[index].Text[..separator]));
-                parts.Add(Term.I(':'));
-                parts.Add(Term.String(Elements[index].Text[(separator + 1)..]));
-            }
+                parts.AddRange(Cons.Items(Elements[index].BinarySegment()));
             else
                 parts.Add(Elements[index].Write());
         }
         if (Tail is not null)
         {
             parts.Add(Term.I(tailSeparator));
-            if (Kind != ProcLibReportPrettyKind.Binary && Tail.Dots == 3 && Tail.Text == ProcLibReportPrettyNames.Ellipsis)
-                parts.AddRange(Cons.Items(Tail.Write()));
-            else
-                parts.Add(Tail.Write());
+            // OTP io_lib_pretty:write_tail/2 puts write(E) in the tail,
+            // so the final sequence shares its elements with this list.
+            if (Kind != ProcLibReportPrettyKind.Binary) return Cons.From(parts, Tail.Write());
+            parts.Add(Tail.Write());
         }
 
         return Cons.From(parts);
